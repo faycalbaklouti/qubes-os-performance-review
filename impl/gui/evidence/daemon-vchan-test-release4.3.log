@@ -17,7 +17,7 @@ EOF
 FAIL: agent closes the vchan, new message: vchan_at_eof is called: the daemon exited instead of returning to its main loop
 make: *** [Makefile:13: check] Error 1
 ### make check exit status: 2
-### r43-postfix: 21d4a59 trayicon: tint only the updated area, using a lookup table 
+### r43-postfix: 162f261 trayicon: tint only the updated area, using a lookup table 
 ### gui-common/txrx-vchan.c sha1 7a4b591b9ebb62ca050b82a480adfcd50214de77
 vchan model: Xen
   1000 messages: 0 event requests, 0 events from the agent

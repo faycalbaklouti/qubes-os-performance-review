@@ -5,13 +5,36 @@ corrections are applied below. Work dir: `aws:/srv/qubes-lab/runs/perf-broad-202
 (clones `qubes-gui-agent-linux/`, `qubes-gui-daemon/`; scripts `*.sh`; logs `evidence/`; live-lab files `live/`).
 Nothing was pushed; no PR or issue was opened; nobody was contacted.
 
+## Changelog
+
+- **Round 2 (after `notes/verify-impl-gui-fable.md` and `notes/verify-impl-gui-gemini.md`; all three commits:
+  draft PRs).** Commit messages only, on `main` and `release4.3`; code and trees unchanged (`8c1cc9e`/`c4b8572`
+  agent, `3a8e9ff`/`c8d74a7` daemon), so the commit hashes changed:
+  agent `2c9f372` → `f826b47` (release4.3 `aecde15` → `2166b2f`); daemon vchan `40c0723` → `cd45fdc`
+  (`1006efb` → `00f99c1`); daemon tray `4144c36` → `597b89e` (`21d4a59` → `162f261`, message unchanged, rebased).
+  - Agent message shortened to upstream length; details moved to `impl/gui/pr-drafts/`. Microbenchmark corrected:
+    3.2–3.6 ms vs 0.55–1.2 ms is allocate+free only (difference 2.0–3.0 ms); the 3.5–5.2 ms saving is
+    allocate+write+free (5.5–6.7 ms through gntalloc vs 1.5–2.0 ms with `calloc`). The sentence implying the final
+    commit was seen in dom0 is removed (only the reviewer's prototype run was; with the final commit, the dom0
+    display and tray icons were never observed). The lab A/B stays "lab only, relative" (Xorg 2.45 % → 1.45 %).
+    Test description corrected (below).
+  - vchan message: the evidence is a single-threaded model plus compile-only checks, `qubes-guid` was not linked or
+    run, no wakeup or CPU saving was measured; the behaviour change on agent close with room in the ring
+    (`exit(0)` → `restart_guid`) is stated.
+  - PR description drafts with a "Before leaving draft" checklist: `impl/gui/pr-drafts/`.
+  - Patches re-exported (same file names); `git am` on fresh `origin/main`/`origin/release4.3` gives the tested
+    trees. Unit tests re-run under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 -- bash
+    ./run-all-tests.sh`: exit 0 in 94 s, same results as below (logs in `evidence/` regenerated with the new
+    hashes).
+- **Round 1**: implementation, tests and lab re-run (the rest of this report).
+
 ## Summary
 
 | # | Fix | Repo, branch `perf/gui` (main) | release4.3 | Unit test, before → after | Performance evidence (tier) |
 |---|---|---|---|---|---|
-| 1 | Grant-share only window backing pixmaps (`CREATE_PIXMAP_USAGE_BACKING_PIXMAP`) | qubes-gui-agent-linux `2c9f372` | `aecde15`, clean cherry-pick, file identical | 15 checks fail → all pass | real-hardware correlation, microbenchmark, reviewer's lab A/B; my lab re-run: Xorg CPU −41 %, kernel −88 %, gntalloc churn 31 MB/s → 0 |
-| 2 | Flush the dom0 double buffer with a non-blocking `libvchan_write()` | qubes-gui-daemon `40c0723` | `1006efb`, clean | 1000 events per 1000 messages → 0; EOF case fixed | model test only; not live-tested |
-| 3 | Tray tint: upload only the updated area, (min,max) lookup table keyed on `tint_h`/`tint_s` | qubes-gui-daemon `4144c36` | `21d4a59`, clean | 3,539,072 extra uploaded pixels → 0; 302 M pixels identical | model test + microbenchmark; not live-tested |
+| 1 | Grant-share only window backing pixmaps (`CREATE_PIXMAP_USAGE_BACKING_PIXMAP`) | qubes-gui-agent-linux `f826b47` | `2166b2f`, clean cherry-pick, file identical | 15 checks fail → all pass | real-hardware correlation, microbenchmark, reviewer's lab A/B; my lab re-run: Xorg CPU −41 %, kernel −88 %, gntalloc churn 31 MB/s → 0 |
+| 2 | Flush the dom0 double buffer with a non-blocking `libvchan_write()` | qubes-gui-daemon `cd45fdc` | `00f99c1`, clean | 1000 events per 1000 messages → 0; EOF case fixed | model test only; not live-tested |
+| 3 | Tray tint: upload only the updated area, (min,max) lookup table keyed on `tint_h`/`tint_s` | qubes-gui-daemon `597b89e` | `162f261`, clean | 3,539,072 extra uploaded pixels → 0; 302 M pixels identical | model test + microbenchmark; not live-tested |
 
 Exported patches (`git format-patch`, prefixed `gui-`):
 
@@ -36,7 +59,7 @@ agent's SIGCHLD check rely on the 1 s wakeup), damage coalescing (not worth it),
 
 ## Fix 1 — qubes-gui-agent-linux: grant-share only window backing pixmaps
 
-**Commit** `2c9f372` "dummyqbs: grant-share only window backing pixmaps" (release4.3: `aecde15`).
+**Commit** `f826b47` "dummyqbs: grant-share only window backing pixmaps" (release4.3: `2166b2f`).
 
 **Diff** (`xf86-video-dummy/src/dummy_driver.c`, +11 lines in `qubes_create_pixmap()`): after the existing
 zero-size early return, `if (hint != CREATE_PIXMAP_USAGE_BACKING_PIXMAP) return fbCreatePixmap(pScreen, width,
@@ -45,8 +68,9 @@ unmodified driver source into the test, `test-pixmap-grants.c`, `stubs.c`), `.gi
 
 **Test** (`make -C xf86-video-dummy/test check`): the real `dummy_driver.c` is compiled into the test and linked
 against stubs of the X server and libxengnttab (`stubs.c` aborts on any X server function outside the pixmap
-path). It creates and destroys pixmaps with each usage hint through `pScreen->CreatePixmap`/`DestroyPixmap` as
-`DUMMYScreenInit()` installs them, counts `xengntshr_share_pages()`/`xengntshr_unshare()`, checks that window
+path). It installs the `CreatePixmap`/`DestroyPixmap` hooks itself, the same way `DUMMYScreenInit()` does (screen
+initialisation is not run or tested), and keeps the xf86-qubes-common private in the stub pixmap instead of the
+real dix private mechanism. It creates and destroys pixmaps with each usage hint through those hooks, counts `xengntshr_share_pages()`/`xengntshr_unshare()`, checks that window
 backing pixmaps (depth 24 and 32) still live in exactly `ceil(stride*h/4096)` granted pages, that every pixmap has
 usable pixel memory of the right size (all bytes written under AddressSanitizer), that nothing leaks (also in the
 grant-failure path). Built with `-Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all`
@@ -72,7 +96,7 @@ ok: window backing pixmap, grant allocation fails
 ### make check exit status: 2
 ```
 
-With the fix (`2c9f372`):
+With the fix (`f826b47`):
 
 ```
 ok: client pixmap (for example a GTK frame)
@@ -89,7 +113,7 @@ all tests passed
 ### make check exit status: 0
 ```
 
-release4.3 (`a7528d1` + test → 15 failures; `aecde15` → all pass); `dummy_driver.c` is byte-identical on both
+release4.3 (`a7528d1` + test → 15 failures; `2166b2f` → all pass); `dummy_driver.c` is byte-identical on both
 branches.
 
 **Build with the repository build system** (`build-driver.sh`, `evidence/agent-driver-build.log`): autotools
@@ -107,18 +131,21 @@ package, also only extracted.
   terminal all day — a heavy workload, not a typical desktop, Fable): 100.6 TB through gntalloc in 8.3 days
   (140 MB/s average); Xorg kernel time = 0.43 % + 0.041 %·MB/s (R² 0.96). This is a correlation, not an A/B; there
   is no real-hardware A/B (Fable).
-- *Microbenchmark, real hardware*: 13.4 MB pixmap, gntalloc alloc+free 3.2–3.6 ms vs `calloc`+free 0.55–1.2 ms →
-  saving about 3.5–5.2 ms per 13.4 MB frame. `fbCreatePixmap()` → `AllocatePixmap()` uses `calloc`, so
+- *Microbenchmark, real hardware*, one 13.4 MB pixmap: allocate+free 3.2–3.6 ms through gntalloc vs 0.55–1.2 ms
+  with `calloc` (difference 2.0–3.0 ms); allocate+write once+free 5.5–6.7 ms vs 1.5–2.0 ms (difference about
+  3.5–5.2 ms per 13.4 MB frame). `fbCreatePixmap()` → `AllocatePixmap()` uses `calloc`, so
   non-window pixmaps are still zeroed and the earlier `malloc`-based figure (4.4–5.3 ms) overstated the saving
   slightly (Gemini, Fable).
-- *Lab A/B (reviewer, nested, relative only)*: Xorg CPU 4.4 % → 2.5 %, kernel −94 %, gntalloc churn 55 MB/s → 0,
-  live grant mappings 71 → 1.
+- *Lab A/B (reviewer, nested, relative only, with the reviewer's prototype — same code, other comment)*: Xorg CPU
+  4.4 % → 2.5 %, kernel −94 %, gntalloc churn 55 MB/s → 0, live grant mappings 71 → 1. A terminal window rendered
+  by that prototype was displayed in dom0. With the final commit, the dom0 display and tray icons were never
+  observed.
 - *Lab re-run (this session)*: lab only (nested; relative numbers), `evidence/live-ab.log`. Throwaway qube
   `pb-gui-1` (fedora-44-xfce, Xorg 21.1.26, gui-agent 4.3.21), second private Xorg `:1` with a composite-redirect
   client (the reviewer's `ab3.sh` method and its `redirect.py`/`abmeas.py`), `xfce4-terminal` 120x40 doing a full
   redraw 4×/s, 40 s per run, order patched/stock/patched/stock. Drivers: Fable's Fedora-44-header builds — stock
   `baa8202c…` (2ff799a) and patched `68364257…` (2ff799a + the reviewer's prototype). The prototype and commit
-  `2c9f372` give token-identical preprocessed `dummy_driver.c` (only the `__FILE__` strings of `assert()` differed,
+  `f826b47` give token-identical preprocessed `dummy_driver.c` (only the `__FILE__` strings of `assert()` differed,
   from my temporary file names; same line numbers), and `objdump` shows the hint comparison only in the patched
   build, so this is the code of the commit.
 
@@ -143,7 +170,7 @@ package, also only extracted.
   the agent) and the display in dom0 — the dom0 desktop session was not logged in after the lab reboot, so no
   `qubes-guid` ran and the agent never started its Xorg; I did not log in or start GUI daemons in dom0.
 
-The real-hardware numbers, the corrected microbenchmark, the reviewer's lab A/B and a summary of this re-run are in the commit message, each with its tier.
+The commit message is short (upstream style) and keeps one microbenchmark and one lab number, each with its tier; all measurements are in the PR draft `impl/gui/pr-drafts/qubes-gui-agent-linux-dummyqbs-backing-pixmaps.md`.
 
 **Security argument.** Qube-only change (invariant 3): dom0 and `qubes-guid` are unchanged and keep validating
 everything. The pixmaps whose grants can reach the GUI daemon are exactly the composite backing pixmaps — both
@@ -166,7 +193,7 @@ behind them goes away.
 
 ## Fix 2 — qubes-gui-daemon: ask for vchan read events only when the ring is full
 
-**Commit** `40c0723` "gui-common: ask for vchan read events only when the ring is full" (release4.3: `1006efb`).
+**Commit** `cd45fdc` "gui-common: ask for vchan read events only when the ring is full" (release4.3: `00f99c1`).
 
 **Diff.**
 
@@ -216,7 +243,7 @@ findings: the socket build fails (`implicit declaration of function 'libvchan_se
 Xen model `FAIL: agent closes the vchan, ring full: ... the daemon exited instead of returning to its main loop`
 (Fable).
 
-With the fix (`40c0723` alone and `4144c36`), both models:
+With the fix (`cd45fdc` alone and `597b89e`), both models:
 
 ```
 vchan model: Xen
@@ -232,7 +259,7 @@ vchan model: socket
 all tests passed
 ```
 
-release4.3: `0542143` + test → same failures; `1006efb`/`21d4a59` → all pass
+release4.3: `0542143` + test → same failures; `00f99c1`/`162f261` → all pass
 (`evidence/daemon-vchan-test-release4.3.log`).
 
 **Build against the real headers** (`build-daemon-objs.sh`, `evidence/daemon-objs-build.log`): the gui-daemon
@@ -243,7 +270,9 @@ Makefile rules (`-Wall -Wextra -Werror -Werror=missing-prototypes …`) compile 
 `perf/gui-release4.3`; the prototype fails for socket. Linking `qubes-guid` was not possible here (no
 libvchan-xen/libqubes-pure binaries on the host).
 
-**Measurements.** Model only: with the agent keeping up, stock asks for 3 events per message (two
+**Measurements.** Single-threaded model plus compile-only checks; `qubes-guid` was not linked or run with this
+change and no wakeup or CPU saving was measured (now stated in the commit message and the PR draft). In the model,
+with the agent keeping up, stock asks for 3 events per message (two
 `write_data()` calls and the main-loop flush) and gets 1 event per message back; the fix gets none. In a
 permanently full ring both need about the same number of events (18,140 vs 18,139 for seed 1), as expected.
 Lab evidence from the review: `qubes-guid` 235 wakeups/s during 100 motion events/s; how many of those are these
@@ -272,7 +301,7 @@ input; measure `qubes-guid` wakeups per input event on real hardware.
 
 ## Fix 3 — qubes-gui-daemon: tray tint of the updated area only, with a lookup table
 
-**Commit** `4144c36` "trayicon: tint only the updated area, using a lookup table" (release4.3: `21d4a59`).
+**Commit** `597b89e` "trayicon: tint only the updated area, using a lookup table" (release4.3: `162f261`).
 
 **Diff** (`gui-daemon/trayicon.c`): `tint_tray_and_update()` creates a `w×h` pixmap, uploads only
 `(x, y, w, h)` of the shared image to `(0, 0)` and reads it back from `(0, 0)`; per pixel `tint_pixel()` looks up
@@ -308,7 +337,7 @@ ok: all colours tinted as by the per-pixel conversion
 Reviewer prototype (`proto/tray`): `FAIL: tint follows changed parameters: 65536 wrong pixels after tint_h and
 tint_s changed` (its file-static table is only reset in `init_tray_tint()`), everything else ok.
 
-With the fix (`4144c36`):
+With the fix (`597b89e`):
 
 ```
   2000 updates: 0 pixels uploaded beyond the updated areas
@@ -342,12 +371,18 @@ through the real file for all colours), so tray-icon tinting as a security indic
 | Gemini, Fable | `AllocatePixmap()` uses `calloc`: non-window pixmaps stay zeroed; the `malloc` microbenchmark overstated the saving | Commit message and security argument updated; saving stated as 3.5–5.2 ms per 13.4 MB frame |
 | Fable | Headline numbers come from one unusual qube; no real-hardware A/B; "11–14 %" extrapolated; 4K-frame mmap claim wrong | Commit message says "a heavy workload, not a typical desktop" and "no A/B on real hardware"; the other claims are not repeated |
 | Fable | End-to-end evidence thin (tray, ARGB, override-redirect, resize never live with the patched driver) | Normal/resized/remapped, ARGB, override-redirect and shaped windows checked in the qube with the patched driver (one grant-backed backing pixmap each, same contents as stock); tray icons and the dom0 display still unchecked (no dom0 desktop session after the lab reboot); openQA GUI tests still recommended |
-| Fable, Gemini | Open PR #277 touches the same function | Mentioned in the commit message |
+| Fable, Gemini | Open PR #277 touches the same function | Mentioned in the PR draft |
 | Gemini | `libvchan_set_blocking()` missing in the socket backend | Guarded with `BACKEND_VMM_xen` (Makefile define); socket build and socket model tested |
 | Fable | Prototype exits in `write_data()` on EOF with a full ring | Return and let the poll path call `vchan_at_eof`; tested (and the ring-with-room case) |
-| Gemini, Fable | "137 event-channel reads/s" misattributed; saving not measured | Commit message cites only the 235 wakeups/s with that caveat; "not live-tested" |
+| Gemini, Fable | "137 event-channel reads/s" misattributed; saving not measured | The PR draft cites only the 235 wakeups/s, as a problem observation with that caveat; commit message and PR say "no wakeup or CPU saving was measured" |
 | Gemini | Key the tint table on `(tint_h, tint_s)` (PR #187 reload) | Implemented and tested (the prototype fails that test) |
 | Fable | Reporter's tint proof was a standalone model | Equivalence now shown through the real `trayicon.c` |
+| Gemini, Fable (round 2) | Microbenchmark sentence mixed allocate+free with allocate+write+free | Corrected in commit message, report and PR draft |
+| Fable (round 2) | Commit message implied the final commit was observed in dom0 | Removed; attributed to the reviewer's prototype run in the report and PR draft |
+| Fable (round 2) | Test does not run `DUMMYScreenInit()` and stubs the private storage | Test description corrected (report, PR draft) |
+| Fable (round 2) | Agent commit message too long | Shortened; details in the PR draft |
+| Fable (round 2) | vchan: evidence is a single-threaded model plus compile-only; behaviour change on close belongs in the PR | Stated in the commit message and PR draft |
+| Fable (round 2) | vchan commit bundles several changes | PR draft offers a split (NULL `memcpy` fix, Makefile define) |
 | Gemini | Infinite poll timeouts unsafe | Not implemented |
 | Gemini, Fable | Motion cache needs XFlush/seeding/fallback | Not implemented (future work) |
 
@@ -380,6 +415,8 @@ windows (`qubes.c:629` before the size check; source reading only, no security i
 
 ## Files
 
+- PR description drafts: `impl/gui/pr-drafts/qubes-gui-agent-linux-dummyqbs-backing-pixmaps.md`,
+  `qubes-gui-daemon-vchan-nonblocking-flush.md`, `qubes-gui-daemon-trayicon-tint.md`.
 - Branches (in `impl/gui/<repo>`): `perf/gui`, `perf/gui-release4.3`; prototypes for comparison: `proto/vchan`,
   `proto/tray` (qubes-gui-daemon).
 - Scripts: `run-all-tests.sh` (runs the five below), `run-agent-test.sh`, `build-driver.sh`,

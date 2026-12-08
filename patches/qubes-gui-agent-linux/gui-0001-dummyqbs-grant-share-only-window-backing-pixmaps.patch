@@ -1,66 +1,33 @@
-From 2c9f3727a27992be9e51c17bc60124e968ee1adf Mon Sep 17 00:00:00 2001
+From f826b476cdc588f3c4b19890c2b62b85e4236620 Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 05:44:41 +0000
 Subject: [PATCH] dummyqbs: grant-share only window backing pixmaps
 
-qubes_create_pixmap() allocates every pixmap with a non-zero size as
-grant pages shared with the GUI domain: gntalloc allocates and zeroes
-the pages and grants them, and Xorg maps them; destroying the pixmap
-unmaps, revokes and frees them again.  But the only grants ever sent to
-the GUI daemon are those of a window: dump_window_grant_refs() sends the
-grants of GetWindowPixmap() of a top-level window, and as the agent
-redirects all top-level windows, that is a pixmap composite allocated
-with CREATE_PIXMAP_USAGE_BACKING_PIXMAP (otherwise it is the screen
-pixmap, which has no grants since PR #233).  Glyph pictures, scratch
-pixmaps and all client pixmaps never leave the X server, yet pay the
-full cost of grant allocation.
+qubes_create_pixmap() backs every pixmap with a non-zero size by grant
+pages shared with the GUI domain, so creating and destroying any pixmap
+allocates, grants, maps, unmaps and revokes pages.  But only window
+contents are ever sent to the GUI daemon: dump_window_grant_refs() sends
+the grants of the window pixmap, which for the redirected top-level
+windows is a composite backing pixmap (CREATE_PIXMAP_USAGE_BACKING_PIXMAP).
+Glyphs, scratch pixmaps and client pixmaps never leave the X server.
+This is costly with GTK3, which paints every frame into a new pixmap the
+size of the repainted area.
 
-This is expensive with GTK3, which (through cairo-xlib) paints each
-frame into a new pixmap the size of the repainted area and frees it at
-the end of the frame.  Every frame thus allocates, zeroes, grants, maps,
-unmaps (with a TLB shootdown) and revokes the whole repainted area.
+Allocate all other pixmaps with fbCreatePixmap(), as zero-sized pixmaps
+already are (AllocatePixmap() zero-fills them too).  Window pixmaps are
+allocated as before, so nothing changes for the GUI daemon, and the GUI
+domain can map fewer of the qube's pages.  A pixmap without grants that
+reached dump_window_grant_refs() would be refused, as the screen pixmap
+is today.
 
-Measurements, by evidence tier:
-- Real hardware, read-only /proc of one disposable qube (Fedora 44,
-  gui-agent 4.3.21) whose terminal applications repainted a 2560x1385
-  window all day; a heavy workload, not a typical desktop.  Xorg's
-  gntalloc file offset, which only grows, shows 100.6 TB allocated in
-  8.3 days (140 MB/s on average).  32% of Xorg's CPU time is kernel
-  time, and over 74 samples it follows the gntalloc churn
-  (sys% = 0.43 + 0.041 * MB/s, R^2 = 0.96).  There is no A/B
-  comparison on real hardware.
-- Microbenchmark on the same machine: allocating and freeing a 13.4 MB
-  pixmap through gntalloc costs 3.2-3.6 ms, against 0.55-1.2 ms for
-  calloc(), which fbCreatePixmap() uses via AllocatePixmap() (so
-  non-window pixmaps are still zeroed).  That saves about 3.5-5.2 ms per
-  13.4 MB frame; a first comparison against malloc() overstated it
-  slightly (4.4-5.3 ms).
-- Nested lab (Xen in KVM, so only relative numbers are meaningful),
-  same redraw work with the stock and the patched driver: Xorg CPU
-  4.4% -> 2.5%, its kernel time -94%, gntalloc churn 55 MB/s -> 0,
-  live grant mappings 71 -> 1 (the window).  A second run with a
-  smaller terminal: Xorg CPU -41%, kernel time -88%, 31 MB/s -> 0.
-  A terminal window rendered by the patched driver was displayed in
-  dom0 through the normal agent and GUI daemon path.  Normal (resized,
-  remapped), ARGB, override-redirect and shaped windows each still got
-  one grant-backed pixmap with the expected contents (checked in the
-  qube; tray icons not checked).
+Measurements (details in the pull request): on real hardware,
+allocating, writing once and freeing a 13.4 MB pixmap took 5.5-6.7 ms
+through gntalloc and 1.5-2.0 ms with calloc() (microbenchmark).  In a
+nested test lab (lab only, relative numbers), the Xorg CPU time for a
+redrawing terminal went from 2.45% to 1.45%.
 
-Allocate all pixmaps other than composite backing pixmaps with
-fbCreatePixmap(), as zero-sized pixmaps already are.  Nothing changes
-for the GUI daemon: the pixmaps whose grants it can receive are
-allocated as before, and dom0 validates everything as before.  The GUI
-domain can map strictly fewer pages of the qube.  Should a pixmap
-without grants ever reach dump_window_grant_refs(), it is refused as
-the screen pixmap is today ("can't dump window without grant table
-allocation").
-
-Add a unit test that builds the driver against stubs of the X server
-and libxengnttab and checks which pixmaps get grant pages:
-make -C xf86-video-dummy/test check
-
-The open PR #277 (follow GUI domain changes) touches the same function
-and will need a rebase; it then has far fewer pixmaps to re-share.
+Add a unit test of the pixmap hooks, built against stubs of the X
+server and libxengnttab: make -C xf86-video-dummy/test check
 
 Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
 ---

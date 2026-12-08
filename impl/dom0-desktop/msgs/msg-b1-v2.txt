@@ -1,0 +1,20 @@
+qui-domains: read the disk usage of a qube when its tooltip is shown
+
+Each row computed the "Private storage" line of its tooltip when it was
+created: for every qube at widget start, and on every domain-add. That
+is one admin.vm.volume.List and five admin.vm.volume.Info calls per
+qube, and qubesd may have to run lvs to answer them. A qube with 0
+bytes used was read again on each later tooltip update, because 0 was
+taken as "not read yet". Rows of halted qubes are hidden, so for most
+qubes the result was never shown.
+
+Read the disk usage the first time the tooltip is about to be shown
+(query-tooltip) and keep it, as before. Qubes running at widget start
+still get it right away. The tooltip text is the same.
+
+If qubesd does not answer at that moment, show no tooltip, log it once
+for that qube and try again on the next query. The used and the maximum
+size are stored together, so a failure between the two reads cannot
+leave only one of them set.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

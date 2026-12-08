@@ -1,0 +1,27 @@
+## (a) 1e5b4b3 mutated to overwrite unconditionally: test_014 must fail
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+E       AssertionError: 'Running' != 'Halting'
+E       - Running
+E       + Halting
+E       AssertionError: 'Halted' != 'Running'
+E       - Halted
+E       + Running
+FAILED qubesadmin/tests/app.py::TC_00_VMCollection::test_014_refresh_keeps_cached_power_state
+FAILED qubesadmin/tests/app.py::TC_10_QubesBase::test_050_automatic_reset_cache
+## (b) be7b8c3 test without the domain-add event must fail (test depends on the dispatcher)
+ 1 file changed, 1 deletion(-)
+E       AssertionError: assert [] == ['new-qube']
+E         Right contains one more item: 'new-qube'
+E         Use -v to get more diff
+FAILED qui/tests/test_disk_space.py::test_qube_created_later_is_checked - Ass...
+1 failed, 3 warnings in 0.07s
+## (c) 4aef464: hover a row while qubesd is down (5 query-tooltip emissions)
+RESULT back: return=True markup='<b>work</b>\nTemplate: <b>fedora-36</b>\nNetworking: <b>sys-firewall</b>\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>'
+17 passed, 5 warnings in 0.27s
+## (d) vmupdate: _parse_progress fuzz (20000 bounded) and bar with non-finite values
+RESULT parse: outside finite 0..100: 0 | differs from old code on well-formed 0.00-100.00: 0
+RESULT parse samples: {'nan': None, 'inf': None, '1e999': None, '250': 100.0, '-3': 0.0, '1_0': 10.0, '１２': 12.0, '   ': None, 'x 100': 100.0, '-0.0': -0.0}
+RESULT bar non-finite: no exception; lines: ['vm1 updating nan', 'vm1 done success']
+RESULT accumulate: final=100.00000000001425 lines=102 first='vm2 updating 0.0' last3=['vm2 updating 99.00000000001374', 'vm2 updating 100.00000000001425', 'vm2 done success']
+## (e) tarwriter: 150 random files (<= 2 MiB), parent function vs commit function
+RESULT tarwriter: cases=150 with-zero-buffer=85 map-differences=0 short-read-equal=True

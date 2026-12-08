@@ -1,4 +1,4 @@
-From 45e2f0df5cfaf5c61c41741fbf375e43a62e49dd Mon Sep 17 00:00:00 2001
+From 102f8f33dc0a87118751d51b2fe0e30f0053b425 Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 03:35:07 +0000
 Subject: [PATCH 2/5] qmemman: do not re-send unchanged memory targets
@@ -65,7 +65,7 @@ index 5c799262..c0f33079 100644
  
          # mem_actual must include the targets just set
 diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
-index c2724da2..e444adbb 100644
+index 25c1bc0b..ada64965 100644
 --- a/qubes/tests/qmemman.py
 +++ b/qubes/tests/qmemman.py
 @@ -733,6 +733,35 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):

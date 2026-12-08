@@ -1,0 +1,30 @@
+From 994098fd49be7eee65db099c0d3b33397478516a Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 06:57:57 +0000
+Subject: [PATCH] amend! qmemman: ignore meminfo values too large to be a
+ memory size
+
+qmemman: ignore meminfo values too large to be a memory size
+
+sanitize_and_parse_meminfo() accepts a string of digits of any length,
+and a few hundred digits that a qube writes to its memory/meminfo key
+are enough: pref_mem() multiplies the value by CACHE_FACTOR, which
+raises OverflowError when the integer does not fit in a float (about
+306 digits of KiB, above about 1.8e308 bytes).
+algo.balance() and algo.balloon() then raise too, so while a qube
+reports such a value every do_balance() fails, and so does every
+do_balloon() that has to take memory from other qubes.
+
+Treat values above 2^40 KiB (1 PiB) as invalid, like any other malformed
+meminfo: the qube is then left out of balancing, as a qube that reports
+no meminfo. The limit is far above any real memory size and far below
+the float range.
+
+This is a robustness fix of existing code, independent of the previous
+commits. Found by code review; reproduced in a unit test only, not
+demonstrated on a live system.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+-- 
+2.43.0
+

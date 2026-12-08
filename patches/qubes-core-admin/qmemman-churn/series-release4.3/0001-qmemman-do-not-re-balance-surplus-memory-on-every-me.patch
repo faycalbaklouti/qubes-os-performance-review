@@ -1,4 +1,4 @@
-From 1b1112e9269116d96f3fa65e923604afd5a0a0af Mon Sep 17 00:00:00 2001
+From e81ca7e32e0d4bc9ed56efe93e5f15f5ef2ed687 Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 02:22:33 +0000
 Subject: [PATCH 1/5] qmemman: do not re-balance surplus memory on every
@@ -36,8 +36,11 @@ wait loop, with GLOBAL_LOCK held, 78% of the time.
   qube that does not hold its maxmem yet grew by more than 300 MiB since
   the last balance (its target is not raised meanwhile, a fast growing
   qube could run out of memory). That growth is counted only up to the
-  qube's maxmem, so reporting ever larger numbers does not switch the
-  rate limit off. do_balloon() (VM start) is not changed.
+  qube's maxmem, so a single qube cannot switch the rate limit off by
+  reporting ever larger numbers; two qubes taking turns can still have
+  every 300 MiB rise applied at once. The rate limit saves work, it is
+  not a defence against hostile qubes. do_balloon() (VM start) is not
+  changed.
 
 The timer does not balance while Xen runs a domain that qmemman does not
 know yet (#1389). force_refresh_domain_list is now set only after memory
@@ -55,9 +58,9 @@ Related to QubesOS/qubes-issues#11121
 Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
 ---
  qubes/qmemman/systemstate.py | 154 ++++++-
- qubes/tests/qmemman.py       | 782 +++++++++++++++++++++++++++++++++++
+ qubes/tests/qmemman.py       | 787 +++++++++++++++++++++++++++++++++++
  qubes/tools/qmemmand.py      |  62 ++-
- 3 files changed, 977 insertions(+), 21 deletions(-)
+ 3 files changed, 982 insertions(+), 21 deletions(-)
 
 diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
 index ff39dc71..343e19e9 100644
@@ -290,7 +293,7 @@ index ff39dc71..343e19e9 100644
 +            return
 +        self.last_avail_mem = avail_mem
 diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
-index b520227c..c2724da2 100644
+index b520227c..25c1bc0b 100644
 --- a/qubes/tests/qmemman.py
 +++ b/qubes/tests/qmemman.py
 @@ -16,8 +16,14 @@
@@ -349,7 +352,7 @@ index b520227c..c2724da2 100644
  def construct_dominfo(
      domid,
      mem_used=None,
-@@ -315,3 +355,745 @@ class TC_00_Qmemman_algo(qubes.tests.QubesTestCase):
+@@ -315,3 +355,750 @@ class TC_00_Qmemman_algo(qubes.tests.QubesTestCase):
                  ("5", 697932185),
              ],
          )
@@ -1027,7 +1030,12 @@ index b520227c..c2724da2 100644
 +        return handler.request.responses
 +
 +    def run_timers(self, until):
++        runs = 0
 +        while self.timers and min(t.due for t in self.timers) <= until:
++            # A timer re-armed without its due time moving on would run here
++            # forever, and the fake clock's mock would record every call.
++            runs += 1
++            self.assertLess(runs, 100, "timers keep firing, time does not pass")
 +            timer = min(self.timers, key=lambda t: t.due)
 +            self.timers.remove(timer)
 +            self.now = max(self.now, timer.due)

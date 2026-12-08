@@ -1,8 +1,33 @@
 diff --git a/agent/qrexec-agent.c b/agent/qrexec-agent.c
-index 3a263c8..3a11ecf 100644
+index 94fa05c..76c8a43 100644
 --- a/agent/qrexec-agent.c
 +++ b/agent/qrexec-agent.c
-@@ -861,6 +861,41 @@ static void expire_trigger_clients(void)
+@@ -85,7 +85,7 @@ static pid_t wait_for_session_pid = -1;
+ 
+ static int trigger_fd;
+ 
+-static int terminate_requested;
++static volatile sig_atomic_t terminate_requested;
+ 
+ static int meminfo_write_started = 0;
+ 
+@@ -772,6 +772,15 @@ static void sigterm_handler(int x __attribute__((__unused__)))
+     terminate_requested = 1;
+ }
+ 
++/* SIGTERM is blocked outside of ppoll(), and ppoll() delivers a signal only
++ * when no file descriptor is ready. Check for it explicitly, so that a busy
++ * main loop cannot postpone termination. */
++static bool sigterm_pending(void)
++{
++    sigset_t pending;
++    return sigpending(&pending) == 0 && sigismember(&pending, SIGTERM) == 1;
++}
++
+ static int find_connection(int pid)
+ {
+     int i;
+@@ -861,6 +870,41 @@ static void expire_trigger_clients(void)
      }
  }
  
@@ -44,26 +69,29 @@ index 3a263c8..3a11ecf 100644
  /* Return 1 when the whole buffer was read, 0 when more data is needed, and
   * -1 on EOF or error. */
  static int read_trigger_client(struct trigger_client *client, void *buf,
-@@ -1051,6 +1086,9 @@ int main(int argc, char **argv)
+@@ -1051,6 +1095,10 @@ int main(int argc, char **argv)
  
      sigemptyset(&selectmask);
      sigaddset(&selectmask, SIGCHLD);
 +    /* Also SIGTERM, so that it cannot arrive between the check of
-+     * terminate_requested and ppoll(), which may wait without a timeout. */
++     * terminate_requested and ppoll(), which may wait without a timeout.
++     * handle_new_process() unblocks it again in the processes it forks. */
 +    sigaddset(&selectmask, SIGTERM);
      sigprocmask(SIG_BLOCK, &selectmask, NULL);
      sigemptyset(&selectmask);
  
-@@ -1059,7 +1097,7 @@ int main(int argc, char **argv)
+@@ -1058,8 +1106,8 @@ int main(int argc, char **argv)
+     fds[0] = (struct pollfd) { libvchan_fd_for_select(ctrl_vchan), POLLIN | POLLHUP, 0 };
      fds[1] = (struct pollfd) { trigger_fd, POLLIN | POLLHUP, 0 };
  
-     while (!terminate_requested) {
+-    while (!terminate_requested) {
 -        struct timespec timeout = { 1, 0 };
++    while (!terminate_requested && !sigterm_pending()) {
 +        struct timespec timeout_buf, *timeout;
          size_t nfds = 1;
          int ret;
  
-@@ -1067,6 +1105,7 @@ int main(int argc, char **argv)
+@@ -1067,6 +1115,7 @@ int main(int argc, char **argv)
              reap_children();
  
          expire_trigger_clients();
@@ -71,7 +99,7 @@ index 3a263c8..3a11ecf 100644
  
          if (libvchan_buffer_space(ctrl_vchan) > (int)sizeof(struct msg_header)) {
              /* vchan has space, so poll for clients */
-@@ -1082,7 +1121,7 @@ int main(int argc, char **argv)
+@@ -1082,7 +1131,7 @@ int main(int argc, char **argv)
              }
          }
  

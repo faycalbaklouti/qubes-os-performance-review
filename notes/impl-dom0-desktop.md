@@ -7,14 +7,53 @@ The verifiers' corrections are applied as binding (see "Verifier concerns" in ea
 Work tree: `aws:/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/` (clones, harnesses in
 `harness/`, raw outputs in `logs/`). Nothing was pushed and no PR or issue was opened.
 
+## Changelog
+
+**Round 2 (2026-12-08, after the final reviews `notes/verify-impl-maintenance-dom0-desktop-fable.md`
+and `...-gemini.md`).** All tests in this round ran under
+`systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`.
+
+1. **Rebased** the four desktop-linux-manager commits onto upstream `main` `969aa38` (it was `61f1abe`;
+   16 new upstream commits; checked with `git ls-remote`). New hashes: `be7b8c3` -> `9bc9ff0`,
+   `9ee965d` -> `cec2e4e`, `771b68a` -> `4d94852`, `4aef464` -> `f5d9bc9`. The three disk-space commits
+   applied unchanged. The only conflict was in `qui/tests/test_domains.py` in the fourth commit:
+   upstream `ef4e5cf` added `local_name="dom0"` to the same `create()` fixture line and
+   `test_local_gui_domain_like_dom0` at the same place. Both sides are kept
+   (`create(..., local_name="dom0", halted=())`, both tests). The `decorators.py` change merged
+   cleanly; upstream only changed icon sizes there. The rebased commit before step 2 is kept as branch
+   `perf/dom0-desktop-rebased-pre-hardening` (`824ce7e`), and the old branch tip as
+   `perf/dom0-desktop-before-rebase`.
+2. **Fourth commit hardened (the fix-first item).** `on_query_tooltip()` now catches
+   `qubesadmin.exc.QubesException`. While qubesd does not answer, the row shows no tooltip (rather
+   than a wrong one), a warning without traceback is logged once for that qube, and the next query
+   tries again. The used size and the maximum size are now stored together (both or neither), so
+   qubesd stopping between the two reads cannot leave half-read numbers (Gemini's note), which
+   would have blocked the tooltip for good. New test `test_storage_tooltip_while_qubesd_is_down`
+   (qubesd stops after the usage reads, before the private volume size): it fails on the rebased
+   commit without this step (no log line, the exception escapes into a printed traceback) and
+   passes with it. Mutation check: removing either half of the change makes it fail again
+   (`logs/mutation-hardening.log`). One paragraph added to the commit message; the subject is
+   unchanged, so the patch file names are the same.
+3. **Re-verified:** per-commit pre/post tests on the rebased branch (`logs/prepost-rebased-969aa38.log`);
+   `qui` 137 -> 142 passed and the CI command (`qubes_config/tests qui`) 442 -> 447 passed (1 skipped
+   each) on `969aa38`; black and pylint unchanged; patches re-exported under the same names; `git am`
+   of all five patches onto fresh clones of current upstream `main` (desktop-linux-manager `969aa38`,
+   core-admin-client `9bd168a`) succeeds, the resulting trees are identical to the branches, and `qui`
+   passes there (142) with core-admin-client `main` with or without fix 3. The core-admin-client commit
+   `1e5b4b3` is unchanged (its upstream `main` did not move).
+4. **release4.3 re-checked** with the new commits: the three disk-space commits still cherry-pick
+   cleanly; the hardened fourth commit now also conflicts in `qui/decorators.py`, but only in context
+   (the new logger line sits next to `main`'s icon-size code). Resolved in scratch branch
+   `r43-check-dlm`: `91 passed` with core-admin-client 4.3.36 (pristine release4.3: 86).
+
 ## Summary
 
 | # | Repo / file | What the commit does (plain English) | Commit (branch `perf/dom0-desktop`) | Test: before -> after | Measured effect |
 |---|---|---|---|---|---|
-| 1a | desktop-linux-manager `qui/tray/disk_space.py` | **Bug fix.** The disk space widget now notices qubes created after login (including disposables). Before, it listed the qubes once at login and never checked new ones for low disk space. | `be7b8c3` | new test fails (pre-fix tree has no events dispatcher) -> passes | mock: new qube checked: no -> yes. Calls per 120-s tick 23 -> 18 |
-| 1b | same | **Bug fix.** One failed check (for example while qubesd restarts during a dom0 update) no longer stops all later disk space warnings until the widget restarts (usually the next login). | `9ee965d` | new test fails (`QubesDaemonCommunicationError` escapes the tick) -> passes | real GLib timer, qubesd down, 1 s at 20 ms: 1 tick -> 46 ticks |
-| 1c | same | Ask qubesd about each storage pool once per check instead of three times. Disk usage is still read fresh on every check. | `771b68a` | new test fails (3 calls per pool) -> passes | mock: 18 -> 10 calls/tick. **Lab: 54 -> 17 calls/tick** (1a+1c, 23 qubes, 8 running), identical results |
-| 2 | desktop-linux-manager `qui/decorators.py` | qui-domains reads a qube's disk usage when its tooltip is first shown, not for every hidden (halted) qube at startup. Tooltip text unchanged. | `4aef464` | new test fails (storage calls for halted qubes at startup) -> passes | mock (30 halted qubes): startup 369 -> 58 calls, 37/37 tooltips identical. **Lab: startup 218 -> 93 calls, 15/15 halted-row tooltips identical** |
+| 1a | desktop-linux-manager `qui/tray/disk_space.py` | **Bug fix.** The disk space widget now notices qubes created after login (including disposables). Before, it listed the qubes once at login and never checked new ones for low disk space. | `9bc9ff0` | new test fails (pre-fix tree has no events dispatcher) -> passes | mock: new qube checked: no -> yes. Calls per 120-s tick 23 -> 18 |
+| 1b | same | **Bug fix.** One failed check (for example while qubesd restarts during a dom0 update) no longer stops all later disk space warnings until the widget restarts (usually the next login). | `cec2e4e` | new test fails (`QubesDaemonCommunicationError` escapes the tick) -> passes | real GLib timer, qubesd down, 1 s at 20 ms: 1 tick -> 46 ticks |
+| 1c | same | Ask qubesd about each storage pool once per check instead of three times. Disk usage is still read fresh on every check. | `4d94852` | new test fails (3 calls per pool) -> passes | mock: 18 -> 10 calls/tick. **Lab: 54 -> 17 calls/tick** (1a+1c, 23 qubes, 8 running), identical results |
+| 2 | desktop-linux-manager `qui/decorators.py` | qui-domains reads a qube's disk usage when its tooltip is first shown, not for every hidden (halted) qube at startup. Tooltip text unchanged. | `f5d9bc9` | new tests fail (storage calls for halted qubes at startup; qubesd-down case) -> pass | mock (30 halted qubes): startup 369 -> 58 calls, 37/37 tooltips identical. **Lab: startup 218 -> 93 calls, 15/15 halted-row tooltips identical** |
 | 3 | core-admin-client `qubesadmin/app.py` | After a (re)connection, take each qube's power state from the qube list qubesd already sent, but only where nothing is cached, so event-maintained values such as "Halting" are never overwritten. | `1e5b4b3` | new test 013 fails (extra `admin.vm.CurrentState`) -> passes; test 014 guards against overwriting | **Lab: 23 -> 0 `CurrentState` calls after connection-established, 0 mismatches** |
 
 Exported patches (generated with `git format-patch`, verified with `git am` on a fresh `origin/main`
@@ -30,8 +69,10 @@ worktree, the result is identical to the branch):
 All commits: author `faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>`, trailer
 `Co-authored-by: sisyphus-dev-ai <...>`, no `Signed-off-by`, secret regex scan of the patch files clean.
 
-Base commits (current upstream `main`, fetched 2026-12-08, same as `notes/upstream-commits.txt`):
-desktop-linux-manager `61f1abe`, core-admin-client `9bd168a`.
+Base commits (current upstream `main`, re-checked with `git ls-remote` in round 2):
+desktop-linux-manager `969aa38` (round 1: `61f1abe`), core-admin-client `9bd168a`. Test outputs quoted
+below are from `logs/prepost-rebased-969aa38.log` (round 2); lab and harness numbers are from round 1
+(the code they measured is unchanged except for the round-2 hardening of the fourth commit).
 
 **Evidence tiers used here.** UNIT = pytest/unittest with the qubesadmin mock app (deterministic).
 HARNESS = the same mock app driven by a script, including the real GTK/GLib machinery under Xvfb
@@ -50,7 +91,7 @@ repo's rc file / CI command, mypy (core-admin-client `app.py`).
 
 ## Fix 1: qui-disk-space (three commits)
 
-### 1a `be7b8c3` Disk space widget: check qubes created after it started
+### 1a `9bc9ff0` Disk space widget: check qubes created after it started
 
 **Diff** (`qui/tray/disk_space.py` +31/-6, new `qui/tests/test_disk_space.py`): `DiskSpace` takes the
 Qubes app and an events dispatcher (`DiskSpace(qubes_app, dispatcher)`, like the other widgets),
@@ -67,15 +108,14 @@ asked every qube for `CurrentState` and every running one for `property.Get temp
 
 **Test** `test_qube_created_later_is_checked`: qubesd lists `new-qube` (running, 95 % full) only after
 the widget started; the test switches the mock `admin.vm.List` reply and delivers `domain-add` through
-the widget's dispatcher, then runs a tick. Pre/post (`logs/prepost.log`):
+the widget's dispatcher, then runs a tick. Pre/post (`logs/prepost-rebased-969aa38.log`):
 
 ```
-### desktop-linux-manager: tests of be7b8c3, code of 61f1abe (PRE-FIX)
+### desktop-linux-manager: tests of 9bc9ff0, code of 969aa38 (PRE-FIX)
 E       TypeError: DiskSpace.__init__() takes 1 positional argument but 3 were given
 FAILED qui/tests/test_disk_space.py::test_qube_created_later_is_checked - Typ...
 1 failed, 1 warning in 0.04s
-### desktop-linux-manager: tests of be7b8c3, code of be7b8c3 (POST-FIX)
-PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+### desktop-linux-manager: tests of 9bc9ff0, code of 9bc9ff0 (POST-FIX)
 1 passed, 4 warnings in 0.06s
 ```
 
@@ -94,7 +134,7 @@ tree: .../qubes-desktop-linux-manager/qui/tray/disk_space.py | constructor: patc
 (Fable's live `t_list.py` already confirmed the frozen list on the lab: a cache-off client never saw a
 new qube, a dispatcher client did.)
 
-### 1b `9ee965d` Disk space widget: keep checking after a failed refresh
+### 1b `cec2e4e` Disk space widget: keep checking after a failed refresh
 
 **Diff** (+12/-2): `refresh_icon()` (the 120-s GLib callback, also used for the first check) now calls
 the unchanged body, renamed `check_disk_usage()`, inside `try/except Exception`, logs with
@@ -110,14 +150,11 @@ one bad tick ended all later checks (Fable's finding, SOURCE + GLib model).
 with a 97 % full pool and the next tick must warn.
 
 ```
-### desktop-linux-manager: tests of 9ee965d, code of be7b8c3 (PRE-FIX)
+### desktop-linux-manager: tests of cec2e4e, code of 9bc9ff0 (PRE-FIX)
 E       qubesadmin.exc.QubesDaemonCommunicationError: Failed to connect to qubesd service
 FAILED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error - qub...
 1 failed, 1 passed, 4 warnings in 0.09s
-### desktop-linux-manager: tests of 9ee965d, code of 9ee965d (POST-FIX)
-ERROR    qui-disk-space:disk_space.py:401 Failed to check disk usage
-PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
-PASSED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error
+### desktop-linux-manager: tests of cec2e4e, code of cec2e4e (POST-FIX)
 2 passed, 4 warnings in 0.07s
 ```
 
@@ -125,7 +162,7 @@ HARNESS with the real GLib main loop (the widget's tick registered as a 20 ms GL
 down for 1 s): upstream `ticks run in 1 s: 1` (timer gone after the first exception), patched
 `ticks run in 1 s: 46`.
 
-### 1c `771b68a` Disk space widget: read the usage of each pool once per refresh
+### 1c `4d94852` Disk space widget: read the usage of each pool once per refresh
 
 **Diff** (+5/-3): `PoolWrapper` reads `usage_details` once and takes `size = usage_details.get("data_size")`,
 `usage = usage_details.get("data_usage")` from that reply. `Pool.size` / `Pool.usage` are exactly
@@ -141,17 +178,14 @@ changed to 97 % and sys-net's private volume to 95 %, and the next tick must war
 (freshness, no caching across ticks).
 
 ```
-### desktop-linux-manager: tests of 771b68a, code of 9ee965d (PRE-FIX)
+### desktop-linux-manager: tests of 4d94852, code of cec2e4e (PRE-FIX)
 E       AssertionError: assert ['file', 'fil...-kernel', ...] == ['file', 'lin...m', 'vm-pool']
 E         At index 1 diff: 'file' != 'linux-kernel'
 E         Left contains 8 more items, first extra item: 'linux-kernel'
 E         Use -v to get more diff
 FAILED qui/tests/test_disk_space.py::test_refresh_reads_each_pool_once - Asse...
 1 failed, 2 passed, 4 warnings in 0.08s
-### desktop-linux-manager: tests of 771b68a, code of 771b68a (POST-FIX)
-PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
-PASSED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error
-PASSED qui/tests/test_disk_space.py::test_refresh_reads_each_pool_once
+### desktop-linux-manager: tests of 4d94852, code of 4d94852 (POST-FIX)
 3 passed, 4 warnings in 0.07s
 ```
 
@@ -223,22 +257,29 @@ reads the properties of running qubes once (and, without fix 3, N `CurrentState`
 `disk_space.py` is byte-identical in `main`, v4.3.26 and the lab's installed copy (sha256
 `44430821...`). All three commits cherry-pick cleanly onto `origin/release4.3` (`abed786`). With
 core-admin-client release4.3 (v4.3.36) the `qui` tests on release4.3 + the 4 commits pass:
-`90 passed` (pristine release4.3: `86 passed`). The harness gives the same numbers on that tree
+`91 passed` in round 2 (`90` in round 1; pristine release4.3: `86 passed`). The harness gives the same numbers on that tree
 (23 -> 10 calls/tick, new qube checked, 47 ticks with qubesd down).
 
 ---
 
 ## Fix 2: qui-domains reads disk usage when the tooltip is shown (finding 2.B1)
 
-### `4aef464` qui-domains: read the disk usage of a qube when its tooltip is shown
+### `f5d9bc9` qui-domains: read the disk usage of a qube when its tooltip is shown
 
-**Diff** (`qui/decorators.py` +14/-2):
+**Diff** (`qui/decorators.py` +33/-6, round 2 included):
 - `VMName.__init__`: for a qube that is not an AdminVM, `label.set_has_tooltip(True)` and connect
   `query-tooltip` to the new `on_query_tooltip()`.
-- `update_tooltip()`: the storage numbers are read only when `storage_changed=True`. If they were never
-  read, it updates the template/netvm fields as before and returns without setting the markup.
+- `update_tooltip()`: the storage numbers are read only when `storage_changed=True`, into local
+  variables, and then stored together (`self.cur_storage, self.max_storage = ...`), so they are either
+  both set or both still `None`. If they were never read, it updates the template/netvm fields as
+  before and returns without setting the markup.
 - `on_query_tooltip()`: if the numbers were never read, call `update_tooltip(storage_changed=True)`
-  (which sets the markup), then return `False` so GTK's default handler shows the markup.
+  (which sets the markup), then return `False` so GTK's default handler shows the markup. If that
+  raises `qubesadmin.exc.QubesException` (qubesd restarting or not answering), no markup is set, so
+  no tooltip is shown; one warning without traceback is logged per qube
+  (`Cannot read the disk usage of <qube>: <error>`, logger `qui-domains`), and the next query, which
+  GTK sends on pointer motion, tries again. An access-denied `volume.Info` is still handled inside
+  `update_tooltip()` as upstream does (shown as `0.00GB`).
 - Unchanged: qubes running at widget start still get the numbers right away
   (`initialize_menu()` calls `update_tooltip(storage_changed=True)`); the 120-s `refresh_tooltips`
   one-shot timer (7a) is untouched and not turned into polling; the tooltip format and translatable
@@ -251,15 +292,40 @@ starts, `query-tooltip` is emitted twice on its label through GTK, the markup mu
 `<b>work</b>\nTemplate: <b>fedora-36</b>\nNetworking: <b>sys-firewall</b>\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>`,
 and the numbers must be read once (1 `volume.List` + 5 `volume.Info`), not on every query.
 
+**Test** `test_storage_tooltip_while_qubesd_is_down` (round 2): `work` starts; qubesd then answers
+the usage reads (1 `volume.List` + 4 `volume.Info`) and stops before the private volume size is read,
+the worst moment for a half-filled state. Three queries: the label must have no tooltip markup,
+exactly one log record `Cannot read the disk usage of work: Failed to connect to qubesd`, and no
+`Traceback` on stderr. qubesd answers again: the next query must show exactly the normal tooltip.
+
+Pre/post on the rebased branch, against upstream's `decorators.py` and against the rebased commit
+without the round-2 hardening (`824ce7e`):
+
 ```
-### desktop-linux-manager: tests of 4aef464, code of 771b68a (PRE-FIX)
+### desktop-linux-manager: tests of f5d9bc9, code of 4d94852 (PRE-FIX)
 E       AssertionError: assert not [('personal', 'admin.vm.volume.List', None, None), ('personal', 'admin.vm.volume.Info', 'root', None), ...
+E       AssertionError: assert '<b>work</b>\nTemplate: <b>fedora-36</b>\nNetworking: <b>sys-firewall</b>\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>' is None
 FAILED qui/tests/test_domains.py::test_storage_read_when_tooltip_shown - Asse...
-1 failed, 15 passed, 5 warnings in 0.23s
-### desktop-linux-manager: tests of 4aef464, code of 4aef464 (POST-FIX)
-PASSED qui/tests/test_domains.py::test_storage_read_when_tooltip_shown
-16 passed, 5 warnings in 0.22s
+FAILED qui/tests/test_domains.py::test_storage_tooltip_while_qubesd_is_down
+2 failed, 16 passed, 5 warnings in 0.26s
+### desktop-linux-manager: tests of f5d9bc9, code of f5d9bc9 (POST-FIX)
+18 passed, 5 warnings in 0.24s
+### desktop-linux-manager: tests of f5d9bc9, code of 824ce7e (PRE-FIX)
+E       AssertionError: assert [] == ['Cannot read...ct to qubesd']
+E         Right contains one more item: 'Cannot read the disk usage of work: Failed to connect to qubesd'
+E         Use -v to get more diff
+FAILED qui/tests/test_domains.py::test_storage_tooltip_while_qubesd_is_down
+1 failed, 17 passed, 5 warnings in 0.28s
+### desktop-linux-manager: tests of f5d9bc9, code of f5d9bc9 (POST-FIX)
+18 passed, 5 warnings in 0.24s
 ```
+
+(Upstream fails the qubesd-down test differently: it reads the numbers when the row is created, so a
+tooltip is already set; that is the startup cost fixed by this commit, not a wrong display.)
+Mutation check (`harness/mutants.sh`, `logs/mutation-hardening.log`): with only the `try/except`
+(numbers stored one by one) the test fails because the tooltip never recovers after qubesd is back
+(`assert False where False = query_tooltip(...)`); with only the "both or neither" storing it fails
+because the error escapes (`assert [] == ['Cannot read...']`).
 
 ### Measurements (fix 2)
 
@@ -292,6 +358,12 @@ unchanged (invariant 1). Disk usage in a tooltip is not a security indicator.
 - Both verifiers: do not fix 7a by polling. Not touched.
 - This also removes the widget's storage reads at a qube's creation and first start, which the reviewer
   saw coincide with qubesd `lvs` runs during qube starts (finding 3, about 36 ms of `lvs` per Fable).
+- Final review, Fable correction 2 (round 2): `on_query_tooltip()` caught nothing, so with qubesd down
+  every query printed a traceback. Now caught, logged once per qube, no tooltip shown, retried on the
+  next query.
+- Final review, Gemini note (round 2): qubesd stopping between the two reads could leave `cur_storage`
+  set and `max_storage` `None` (a later `TypeError`, and the tooltip never read again). Both are now
+  stored together; covered by the new test and the mutation check.
 
 ### Regression risks (fix 2)
 
@@ -302,14 +374,19 @@ unchanged (invariant 1). Disk usage in a tooltip is not a security indicator.
 - Setting the tooltip markup inside `query-tooltip` makes GTK query once more (measured: one extra
   emission, then stable; no loop). For dom0 (AdminVM) no handler is connected, since its tooltip never
   has storage numbers.
+- While qubesd does not answer, each query of a never-read row makes one failed qubesd call (a refused
+  connection; no traceback, one log line per qube). If qubesd is stalled rather than down, that first
+  hover waits, as noted above.
 
 ### release4.3
 
-The `decorators.py` hunks apply to release4.3; the test hunk conflicts only because `main` has an
-extra test (`test_change_of_qube_without_row`, `9a8c681`) next to the insertion point. Resolved by
-dropping that context in a scratch branch: release4.3 + 4 commits `90 passed` with core-admin-client
-4.3.36 (see 1c). The lab's installed 4.3.26 `decorators.py` differs from both branches, but the same
-hunks applied to it unchanged (LAB row above).
+Round 2 (hardened commit `f5d9bc9`): it conflicts on release4.3 in both files, in context only:
+in `qui/decorators.py` the new logger line sits next to `main`'s icon-size code, and in
+`qui/tests/test_domains.py` `main` has extra tests and the `local_name` fixture argument. Resolved in
+scratch branch `r43-check-dlm` (keep the release4.3 side plus the new lines): release4.3 + 4 commits
+`91 passed` with core-admin-client 4.3.36 (pristine release4.3: 86). The lab's installed 4.3.26
+`decorators.py` differs from both branches; the round-1 storage hunks applied to it unchanged (LAB
+row above). (Round 1: the unhardened commit conflicted only in the test file; 90 passed.)
 
 ---
 
@@ -398,12 +475,14 @@ backport of `6543311`. Neither backport is done here, as instructed. Test 014 us
 
 | check | upstream | patched |
 |---|---|---|
-| desktop-linux-manager `pytest qui` (xvfb-run) | 123 passed | 127 passed |
-| desktop-linux-manager `pytest qubes_config/tests qui` (the CI command), repeated | 426 passed, 1 skipped, in 10 of 10 runs | 430 passed, 1 skipped, in 9 of 10 runs; 1 run aborted (see below) |
-| desktop-linux-manager release4.3 `pytest qui`, core-admin-client 4.3.36 | 86 passed | 90 passed (4 commits) |
+| desktop-linux-manager `pytest qui` (xvfb-run), round 2 on `969aa38` | 137 passed | 142 passed (also 142 after `git am` on a fresh clone, with core-admin-client `main` with or without fix 3) |
+| same, round 1 on `61f1abe` | 123 passed | 127 passed |
+| desktop-linux-manager `pytest qubes_config/tests qui` (the CI command), round 2 on `969aa38`, one run each | 442 passed, 1 skipped | 447 passed, 1 skipped |
+| same, round 1 on `61f1abe`, repeated | 426 passed, 1 skipped, in 10 of 10 runs | 430 passed, 1 skipped, in 9 of 10 runs; 1 run aborted (see below) |
+| desktop-linux-manager release4.3 `pytest qui`, core-admin-client 4.3.36 | 86 passed | 91 passed (4 commits, round 2; 90 in round 1) |
 | core-admin-client full suite, upstream runner (`unittest discover`, xvfb-run) | Ran 892, OK (skipped=25, expected failures=2) | Ran 894, OK (skipped=25, expected failures=2) |
-| black 26.12.0 `-l88 --check` (touched desktop-linux-manager files) | | unchanged |
-| pylint (repo rc / CI command), each touched file compared with upstream | existing `no-member`/`arguments-differ` messages about GTK calls | no new and no removed message in `disk_space.py`, `decorators.py`, `test_domains.py`; none in the new `test_disk_space.py`; core-admin-client `app.py` + `tests/app.py`: 0 before, 0 after |
+| black 26.12.0 `-l88 --check` (touched desktop-linux-manager files, rounds 1 and 2) | | unchanged |
+| pylint (repo rc / CI command), each touched file compared with upstream (round 2: `decorators.py`, `test_domains.py` against `969aa38`) | existing `no-member`/`arguments-differ` messages about GTK calls | no new and no removed message in `disk_space.py`, `decorators.py`, `test_domains.py`; none in the new `test_disk_space.py`; core-admin-client `app.py` + `tests/app.py`: 0 before, 0 after |
 | mypy core-admin-client `qubesadmin/app.py` | 67 errors (pre-existing) | same 67, identical list |
 
 The one aborted patched run (the first full run) died with `Fatal Python error: Aborted` inside
@@ -447,11 +526,16 @@ runner and with `-s`, before and after.
 
 - Clones/branches: `impl/dom0-desktop/qubes-desktop-linux-manager` and `impl/dom0-desktop/qubes-core-admin-client`
   (branch `perf/dom0-desktop`). The desktop-linux-manager clone also keeps the scratch branch
-  `r43-check-dlm` (release4.3 + the 4 commits, test conflict resolved) used for the release4.3 check.
+  `r43-check-dlm` (release4.3 + the 4 round-2 commits, context conflicts resolved) used for the
+  release4.3 check, `perf/dom0-desktop-rebased-pre-hardening` (`824ce7e`, rebased fourth commit
+  before the round-2 hardening, used for its pre-fix run) and `perf/dom0-desktop-before-rebase`
+  (round-1 branch tip on `61f1abe`).
 - Commit messages: `impl/dom0-desktop/msgs/`; `git format-patch` output: `impl/dom0-desktop/export/`.
-- Harnesses: `impl/dom0-desktop/harness/{ds_harness.py,b1_compare.py,b1_hover.py,live_check.py,prepost.sh,pylint_cmp.sh}`.
+- Harnesses: `impl/dom0-desktop/harness/{ds_harness.py,b1_compare.py,b1_hover.py,live_check.py,prepost.sh,prepost2.sh,mutants.sh,pylint_cmp.sh}`
+  (`prepost2.sh` and `mutants.sh` are round 2 and run pytest under the `systemd-run` memory limit).
   They expect worktrees named `wt-dlm-upstream`, `wt-cac-upstream`, ... (`git worktree add`); those
   scratch worktrees and the tool venv (black, pylint, mypy) were removed after the runs to save disk.
   gbulb for the tests stays in `impl/dom0-desktop/pydeps`.
-- Raw outputs: `impl/dom0-desktop/logs/` (`prepost.log`, `live-check-lab-20261208T0250Z.out`,
+- Raw outputs: `impl/dom0-desktop/logs/` (round 2: `prepost-rebased-969aa38.log`,
+  `mutation-hardening.log`, `full-969aa38-*.log`; round 1: `prepost.log`, `live-check-lab-20261208T0250Z.out`,
   `b1-tooltips-*.json`, `cac-*-unittest.log`, `full-*.log`, `flake-runs.txt`, pylint/mypy lists).

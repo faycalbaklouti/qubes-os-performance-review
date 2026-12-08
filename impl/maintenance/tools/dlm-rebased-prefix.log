@@ -1,0 +1,117 @@
+................................F....................................... [ 78%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_handle_err_line_progress_values _____________________
+
+real_builder = <Gtk.Builder object at 0x7334572c90c0 (GtkBuilder at 0x1ad35520)>
+mock_next_button = <conftest.MockWidget object at 0x733445087ad0>
+mock_cancel_button = <conftest.MockWidget object at 0x733445086150>
+mock_label = <conftest.MockWidget object at 0x733444eb9670>
+updateable_vms_list = <qui.updater.utils.ListWrapper object at 0x733444dc2f30>
+
+    @patch("gi.repository.GLib.idle_add", lambda func, *args: func(*args))
+    def test_handle_err_line_progress_values(
+        real_builder,
+        mock_next_button,
+        mock_cancel_button,
+        mock_label,
+        updateable_vms_list,
+    ):
+        sut = ProgressPage(
+            real_builder,
+            Mock(),
+            mock_label,
+            mock_next_button,
+            mock_cancel_button,
+            Mock(),
+        )
+        rows = {row.name: row for row in updateable_vms_list}
+        row = updateable_vms_list[0]
+        for info, expected in (
+            ("42.7", 42),
+            ("nan", 42),
+            ("inf", 42),
+            ("-Infinity", 42),
+            ("1e999", 42),
+            ("garbage", 42),
+            ("250", 100),
+            ("-3", 0),
+        ):
+>           sut.handle_err_line(f"{row.name} updating {info}\n".encode(), rows)
+
+qui/updater/tests/test_progress_page.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <qui.updater.progress_page.ProgressPage object at 0x733444cc64e0>
+untrusted_line = b'dom0 updating inf\n'
+rows = {'dom0': <qui.updater.intro_page.UpdateRowWrapper object at 0x733444cc41d0>, 'fedora-35': <qui.updater.intro_page.Upda... object at 0x733444cc4950>, 'test-standalone': <qui.updater.intro_page.UpdateRowWrapper object at 0x733444cc4cb0>, ...}
+
+    def handle_err_line(self, untrusted_line, rows):
+        line = self._sanitize_line(untrusted_line)
+        try:
+            name, status, info = line.split()
+            if status == "updating":
+>               progress = int(float(info))
+E               OverflowError: cannot convert float infinity to integer
+
+qui/updater/progress_page.py:274: OverflowError
+=============================== warnings summary ===============================
+qui/updater/tests/test_intro_page.py::test_qapp_impl
+  /usr/lib/python3/dist-packages/_pytest/python.py:198: PytestReturnNotNoneWarning: Expected None, but qui/updater/tests/test_intro_page.py::test_qapp_impl returned <qubesadmin.tests.mock_app.MockQubesComplete object at 0x733447404860>, which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?
+    warnings.warn(
+
+qui/updater/tests/test_progress_page.py::test_perform_update
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/scratch-dlm-pre/qui/updater/tests/conftest.py:33: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+
+qui/updater/tests/test_updater.py::test_setup
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/scratch-dlm-pre/qubes_config/widgets/gtk_utils.py:302: DeprecationWarning: Gtk.StyleContext.get_background_color is deprecated
+    background_color: Gdk.RGBA = style_context.get_background_color(
+
+qui/updater/tests/test_updater.py: 21 warnings
+qui/updater/tests/test_updater_settings.py: 12 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/scratch-dlm-pre/qui/updater/updater_settings.py:102: PyGTKDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "value, lower, upper, step_increment, page_increment, page_size" or use a class specific constructor. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    adj = Gtk.Adjustment(
+
+qui/updater/tests/test_updater.py: 21 warnings
+qui/updater/tests/test_updater_settings.py: 12 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/scratch-dlm-pre/qui/updater/updater_settings.py:167: PyGTKDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "value, lower, upper, step_increment, page_increment, page_size" or use a class specific constructor. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    adj = Gtk.Adjustment(
+
+qui/updater/tests/test_updater.py::test_setup
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/scratch-dlm-pre/qui/updater/updater.py:269: DeprecationWarning: Gdk.Screen.get_width is deprecated
+    width = min(width, screen.get_width() - 12)
+
+qui/updater/tests/test_updater.py::test_setup
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/scratch-dlm-pre/qui/updater/updater.py:270: DeprecationWarning: Gdk.Screen.get_height is deprecated
+    height = min(int(width * 1.2), screen.get_height() - 100)
+
+qui/updater/tests/test_updater.py::test_exit_cancels_event_listener
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:932: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    + str(feature).encode()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_window_close_interrupts_running_update
+qui/updater/tests/test_updater.py::test_cancel_twice_schedules_single_notice
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:487: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    properties_getall += f"{prop} {value}\n".encode()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_window_close_exits_when_idle
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:556: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    self.qapp.expected_calls[
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_interrupt_and_wait_waits_then_exits
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:506: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    for feature_name, value in self.features.items():
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED qui/updater/tests/test_progress_page.py::test_handle_err_line_progress_values
+1 failed, 91 passed, 76 warnings in 2.77s

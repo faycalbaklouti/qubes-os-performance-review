@@ -1,0 +1,45 @@
+### desktop-linux-manager: tests of 9bc9ff0, code of 969aa38 (PRE-FIX)
+E       TypeError: DiskSpace.__init__() takes 1 positional argument but 3 were given
+FAILED qui/tests/test_disk_space.py::test_qube_created_later_is_checked - Typ...
+1 failed, 1 warning in 0.04s
+### desktop-linux-manager: tests of 9bc9ff0, code of 9bc9ff0 (POST-FIX)
+1 passed, 4 warnings in 0.06s
+### desktop-linux-manager: tests of cec2e4e, code of 9bc9ff0 (PRE-FIX)
+E       qubesadmin.exc.QubesDaemonCommunicationError: Failed to connect to qubesd service
+FAILED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error - qub...
+1 failed, 1 passed, 4 warnings in 0.09s
+### desktop-linux-manager: tests of cec2e4e, code of cec2e4e (POST-FIX)
+2 passed, 4 warnings in 0.07s
+### desktop-linux-manager: tests of 4d94852, code of cec2e4e (PRE-FIX)
+E       AssertionError: assert ['file', 'fil...-kernel', ...] == ['file', 'lin...m', 'vm-pool']
+E         At index 1 diff: 'file' != 'linux-kernel'
+E         Left contains 8 more items, first extra item: 'linux-kernel'
+E         Use -v to get more diff
+FAILED qui/tests/test_disk_space.py::test_refresh_reads_each_pool_once - Asse...
+1 failed, 2 passed, 4 warnings in 0.08s
+### desktop-linux-manager: tests of 4d94852, code of 4d94852 (POST-FIX)
+3 passed, 4 warnings in 0.07s
+### desktop-linux-manager: tests of f5d9bc9, code of 4d94852 (PRE-FIX)
+E       AssertionError: assert not [('personal', 'admin.vm.volume.List', None, None), ('personal', 'admin.vm.volume.Info', 'root', None), ('personal', 'a...one), ('personal', 'admin.vm.volume.Info', '
+E       AssertionError: assert '<b>work</b>\nTemplate: <b>fedora-36</b>\nNetworking: <b>sys-firewall</b>\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>' is None
+E        +  where '<b>work</b>\nTemplate: <b>fedora-36</b>\nNetworking: <b>sys-firewall</b>\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>' = gi.FunctionInfo(get_tooltip_markup, bound=<Gtk.Label objec
+E        +    where gi.FunctionInfo(get_tooltip_markup, bound=<Gtk.Label object at 0x791ef49e8e00 (GtkLabel at 0x11c51360)>) = <Gtk.Label object at 0x791ef49e8e00 (GtkLabel at 0x11c51360)>.get_tooltip
+FAILED qui/tests/test_domains.py::test_storage_read_when_tooltip_shown - Asse...
+FAILED qui/tests/test_domains.py::test_storage_tooltip_while_qubesd_is_down
+2 failed, 16 passed, 5 warnings in 0.26s
+### desktop-linux-manager: tests of f5d9bc9, code of f5d9bc9 (POST-FIX)
+18 passed, 5 warnings in 0.24s
+### desktop-linux-manager: tests of f5d9bc9, code of 824ce7e (PRE-FIX)
+E       AssertionError: assert [] == ['Cannot read...ct to qubesd']
+E         Right contains one more item: 'Cannot read the disk usage of work: Failed to connect to qubesd'
+E         Use -v to get more diff
+FAILED qui/tests/test_domains.py::test_storage_tooltip_while_qubesd_is_down
+1 failed, 17 passed, 5 warnings in 0.28s
+### desktop-linux-manager: tests of f5d9bc9, code of f5d9bc9 (POST-FIX)
+18 passed, 5 warnings in 0.24s
+### core-admin-client: tests of 1e5b4b3, code of 9bd168a (PRE-FIX)
+E           AssertionError: Unexpected call ('vm1', 'admin.vm.CurrentState', None, None)
+FAILED qubesadmin/tests/app.py::TC_00_VMCollection::test_013_refresh_fills_power_state_cache
+1 failed, 1 passed, 66 deselected in 0.09s
+### core-admin-client: tests of 1e5b4b3, code of 1e5b4b3 (POST-FIX)
+2 passed, 66 deselected in 0.07s

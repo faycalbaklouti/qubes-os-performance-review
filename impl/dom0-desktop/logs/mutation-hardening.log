@@ -1,0 +1,10 @@
+### mutant catch-only:  1 file changed, 4 insertions(+), 6 deletions(-)
+E       assert False
+E        +  where False = query_tooltip(<Gtk.Label object at 0x72bb1409ca00 (GtkLabel at 0x1589f0b0)>)
+FAILED qui/tests/test_domains.py::test_storage_tooltip_while_qubesd_is_down
+1 failed, 17 deselected, 5 warnings in 0.10s
+### mutant assign-together-only:  1 file changed, 1 insertion(+), 10 deletions(-)
+E       AssertionError: assert [] == ['Cannot read...ct to qubesd']
+E         Right contains one more item: 'Cannot read the disk usage of work: Failed to connect to qubesd'
+E         Use -v to get more diff
+FAILED qui/tests/test_domains.py::test_storage_tooltip_while_qubesd_is_down

@@ -1,0 +1,29 @@
+dummyqbs: grant-share only window backing pixmaps
+
+qubes_create_pixmap() backs every pixmap with a non-zero size by grant
+pages shared with the GUI domain, so creating and destroying any pixmap
+allocates, grants, maps, unmaps and revokes pages.  But only window
+contents are ever sent to the GUI daemon: dump_window_grant_refs() sends
+the grants of the window pixmap, which for the redirected top-level
+windows is a composite backing pixmap (CREATE_PIXMAP_USAGE_BACKING_PIXMAP).
+Glyphs, scratch pixmaps and client pixmaps never leave the X server.
+This is costly with GTK3, which paints every frame into a new pixmap the
+size of the repainted area.
+
+Allocate all other pixmaps with fbCreatePixmap(), as zero-sized pixmaps
+already are (AllocatePixmap() zero-fills them too).  Window pixmaps are
+allocated as before, so nothing changes for the GUI daemon, and the GUI
+domain can map fewer of the qube's pages.  A pixmap without grants that
+reached dump_window_grant_refs() would be refused, as the screen pixmap
+is today.
+
+Measurements (details in the pull request): on real hardware,
+allocating, writing once and freeing a 13.4 MB pixmap took 5.5-6.7 ms
+through gntalloc and 1.5-2.0 ms with calloc() (microbenchmark).  In a
+nested test lab (lab only, relative numbers), the Xorg CPU time for a
+redrawing terminal went from 2.45% to 1.45%.
+
+Add a unit test of the pixmap hooks, built against stubs of the X
+server and libxengnttab: make -C xf86-video-dummy/test check
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

@@ -1,4 +1,4 @@
-From 88dcc04ce8dd52f99b2927d092444583f13986a5 Mon Sep 17 00:00:00 2001
+From daa6d551026e3460b825c875cdf7df37de4c3308 Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 03:35:38 +0000
 Subject: [PATCH 3/5] qmemman: read static-max only when hotplug-max is absent
@@ -33,7 +33,7 @@ index d404de74..708ccf8d 100644
                  dom.mem_max = int(hotplug_max) * 1024
                  dom.use_hotplug = True
 diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
-index e444adbb..d8ec72c0 100644
+index ada64965..ace46a3e 100644
 --- a/qubes/tests/qmemman.py
 +++ b/qubes/tests/qmemman.py
 @@ -762,6 +762,29 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):

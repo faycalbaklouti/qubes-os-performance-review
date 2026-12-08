@@ -1,0 +1,17 @@
+build+first run ft-current: rc=0
+build+first run ft-upstream: rc=0
+build+first run fixed: rc=0
+build+first run ft-r43-current: rc=1
+build+first run ft-r43-upstream: rc=0
+build+first run r43-fixed: rc=0
+main-current: 0 passed, 5 failed (of 5)
+main-upstream: 3 passed, 0 failed (of 3)
+main-fixed: 10 passed, 0 failed (of 10)
+main-fixed-cpu100: 5 passed, 0 failed (of 5)
+main-fixed-cpu200: 5 passed, 0 failed (of 5)
+main-current-cpu100: 3 passed, 0 failed (of 3)
+r43-current: 0 passed, 3 failed (of 3)
+r43-upstream: 2 passed, 0 failed (of 2)
+r43-fixed: 5 passed, 0 failed (of 5)
+r43-fixed-cpu100: 3 passed, 0 failed (of 3)
+FLOOD-DONE

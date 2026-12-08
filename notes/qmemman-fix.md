@@ -4,7 +4,9 @@ Area `qmemman-fix`, 2026-12-08, subagent on `anthropic/claude-opus-5-5`. Builds 
 `notes/dom0-mgmt.md` (findings 1 and 2) and its two verifier reports; round 2 folds in the adversarial
 reviews of round 1: `notes/verify-qmemman-fix-gemini.md` (Gemini) and `notes/verify-qmemman-fix-fable.md`
 (Fable); round 3 folds in the reviews of round 2: `notes/verify-qmemman-fix-gemini-r2.md` (Gemini: ship)
-and `notes/verify-qmemman-fix-fable-r2.md` (Fable: not final yet). Everything is under
+and `notes/verify-qmemman-fix-fable-r2.md` (Fable: not final yet); round 4 applies the wording corrections
+of the round-3 reviews, which both say "ship as a draft PR": `notes/verify-qmemman-fix-gemini-r3.md` and
+`notes/verify-qmemman-fix-fable-r3.md`. Everything is under
 `aws:/srv/qubes-lab/runs/perf-broad-20261208/qmemman-fix/`.
 
 ## Changelog
@@ -17,13 +19,17 @@ and `notes/verify-qmemman-fix-fable-r2.md` (Fable: not final yet). Everything is
 | 3 | **`755bee58` / `1b1112e9`** (tags `qmemman-fix-r3`, `qmemman-fix-r3-r4.3`; 2 more fixups on `perf/qmemman-churn-dev`, in `qmemman-fix/round3-fixups/0001-0002`) | (1) the growth bypass counts a qube's growth only up to its maxmem and ignores a qube whose target already is its maxmem, so a qube writing ever larger numbers no longer switches the rate limit off for everybody (Fable correction 1, Gemini 3); (2) `has_unknown_domains()` runs inside the timer's `try`; a failure is logged and retried after the interval (Fable 4) |
 | 3 | series (tags `qmemman-series-r3`, `qmemman-series-r3-r4.3`): main `755bee58 45e2f0df 6600ee81 b96b1a37 94b40402`, release4.3 `1b1112e9 ac2232f2 88dcc04c a1a60ca4 5a7098bc` | commit 2 never skips a domain's **first** `mem_set()` (Fable 5; `amend!` commits `round3-fixups/0003-0004`, message now quotes the replay's 55 skipped writes); **new commit 5**, a robustness fix of existing upstream code, not part of the performance change: meminfo values above 2^40 KiB are rejected like other invalid input (Fable side observation 6) |
 | 3 | report | §6 "capped qube" sentence corrected, and the commit message now says what the bypass counts; Fable's 10-scenario real-hardware A/B plan added as the required next step (§10); GPG note for the submitter (§2, §10) |
+| 4 | **`9d4b0bee` / `e81ca7e3`** (tags `qmemman-fix-r4`, `qmemman-fix-r4-r4.3`; on `perf/qmemman-churn-dev` one test-only fixup and one `amend!` commit, in `qmemman-fix/round4-fixups/0001-0002`) | **no behaviour change.** Message: one qube cannot switch the rate limit off, two qubes taking turns can, and the rate limit is not a defence (Fable r3 correction 1). Test: `TC_40 run_timers()` fails after 100 timer runs in one call, so the mutant that caused the 05:15 UTC host OOM now fails in seconds (§3) |
+| 4 | series (tags `qmemman-series-r4`, `qmemman-series-r4-r4.3`): main `9d4b0bee 102f8f33 d34c28f0 db99de02 0909d464`, release4.3 `e81ca7e3 940e2583 daa6d551 a228487b e82e6399` | commit 5 message: "a few hundred digits (about 306)" instead of "a few thousand", still "not demonstrated on a live system" (`amend!` commit `round4-fixups/0003`); commits 2–4 changed only in their parent |
+| 4 | report | §4.5, §6 and the summary give the bound for **one** qube and add Fable's two-qube result; the claim "balance count at or below today's in every hostile run" is removed; §4.3, §6 and §7 name a second exception to "never shorter of memory than today"; §8 has the corrected digit count; §3 records the 05:15 UTC OOM and the test guard |
 
 Round-2 wording corrections from the reviews are applied below: #11121 is an **open-loop replay** of an
 issue upstream still marks "needs diagnosis" (the patch limits the rate of the oscillation, it does not
 remove its cause); the "never shorter of memory than today" claim is restated with its one exception;
 lock-wait maximum is reported; both security nuances are added. Round 3 corrects one security sentence
 (§6): the rate limit is a performance measure; round 2 could be switched off by one qube, round 3 cannot be
-switched off that way, but the patch is not presented as reducing what a hostile qube can signal.
+switched off that way, but the patch is not presented as reducing what a hostile qube can signal. Round 4
+(Fable r3): that holds for one qube only; two cooperating qubes still switch it off (§4.5, §6).
 
 ## Summary
 
@@ -32,7 +38,7 @@ recomputes the memory target of *every* qube, so memory is pushed back and forth
 times per second, the qubes' balloon drivers burn CPU following it, and qmemmand spends most of its time
 sleeping in its balance loop while it holds the lock that VM starts need.
 
-**The fix (one commit, 3 files, +977/−21 of which 782 lines are tests):**
+**The fix (one commit, 3 files, +982/−21 of which 787 lines are tests):**
 1. The significance test no longer counts the 0.1 % of memory that `balance()` deliberately leaves free
    (nor memory no qube can take because all are at maxmem) as an imbalance.
 2. Balances that only redistribute *surplus* memory run at most once every 5 s: the first after a quiet
@@ -44,24 +50,26 @@ sleeping in its balance loop while it holds the lock that VM starts need.
 3. The timer waits only while Xen runs a domain qmemman does not know yet (#1389); `qmemman-avail-mem`
    is current after every decision (incl. right after a balance) and not rewritten when unchanged.
 
-**Numbers (tier in brackets; round-3 code, simulator drives the real qmemmand glue):**
+**Numbers (tier in brackets; round-3 code, unchanged in round 4; simulator drives the real qmemmand glue):**
 
 | what | before → after | tier |
 |---|---|---|
 | #11121 debug log, open-loop replay (82 s): rebalances / target writes / gross target movement | 337 → 17 (−95 %) / 2696 → 135 (−95 %; 80 with series commit 2) / 179 → 29 GiB (−84 %) | MODEL (real code, recorded input) |
 | same: time `GLOBAL_LOCK` is held / wait of a VM-start request for it: mean, max | 82 % → 13 % / 112 → 36 ms, **602 → 799 ms** | MODEL |
 | user's machine (real own-meminfo traces + matched model): busy qube's target writes / its gross movement | −80…−86 % / −57…−58 % | MODEL on REAL-HW input |
-| Fable's growth cases, 10 machines × 6–8 seeds: time some qube has less memory than it uses | today 0 in 5 cases → v1 2.4–6.9 qube-s in 2 of them → **final 0**; final ≤ today in 9 of 10 cases; exception: overcommitted 8 GiB/5 qubes 1.1 → 1.7 qube-s (worst shortfall 39 → 15 MiB) | MODEL |
+| Fable's growth cases, 10 machines × 6–8 seeds: time some qube has less memory than it uses | today 0 in 5 cases → v1 2.4–6.9 qube-s in 2 of them → **final 0**; final ≤ today in 9 of these 10 cases. Known exceptions: overcommitted 8 GiB/5 qubes 1.1 → 1.7 qube-s (worst shortfall 39 → 15 MiB); and (Fable r3) maxmem raised 1500 → 8000 MiB exactly when a 1 GiB/s growth starts: 0 → 2.5 s short by up to 240 MiB (the realistic variant equals today) | MODEL |
 | quiet desktop, `set_mem` + shutdown inside a window (Gemini bug A) | v1: 3014 MiB stranded, a timer thread every 5 s → final: handed out after 5.1 s, 1 timer | MODEL (real glue) |
-| hostile qube writing ever larger meminfo numbers (Fable's counter, 60 s, 6 seeds): applied balances per minute | today 131 → round 2 123 → **round 3 12.7** (= 12.7 with no attacker) | MODEL (real code, Fable's harness) |
+| **one** hostile qube writing ever larger meminfo numbers (Fable's counter, 60 s, 6 seeds): applied balances per minute | today 131 → round 2 123 → **round 3 12.7** (= 12.7 with no attacker) | MODEL (real code, Fable's harness) |
+| **two** cooperating hostile qubes taking turns rising by 301 MiB (Fable r3, 6 seeds): applied balances per minute | 10 reports/s: today 201.8 → rounds 2 and 3 170.7 (12.7 with no attacker); 50 reports/s: today 228–233 → round 3 387–397, **more than today**, while the honest qubes' targets move 9–11 GiB against 124–128 GiB today | MODEL (Fable's harness) |
 | qube whose target already is its maxmem steps its usage +305 MiB nine times in 0.9 s (Gemini's case, rebuilt) | immediate balances today 9 → round 2 9 → **round 3 1** (+1 by the timer), same final targets | MODEL |
 | a qube writes a 400-digit meminfo value (existing upstream bug, series commit 5) | `balance()` and `balloon()` raise `OverflowError` on upstream → value rejected as invalid | UNIT (not tested live) |
 | nested lab, 305 s windows, stock → patched (v1) → stock: `memory/target` / `static-max` writes | 1667 / 1390 → **0 / 0** → 1562 / 1269 | LAB-LIVE (counts only, round-1 code) |
 | unit tests of the fix (30 new): upstream / v1 / round-2 code / final, main and release4.3 | 25 fail / 13 fail / 4 fail / **37 pass** (42 with the 5-commit series) | UNIT |
 
-The patch was never run on real hardware. Round 2 was reviewed (Gemini: ship; Fable: not final, its
-points are fixed here); **round 3 itself has not been adversarially reviewed**. The real-hardware A/B
-plan in §10 is the required next step before any performance claim.
+The patch was never run on real hardware. Round 3 was reviewed by Gemini and Fable: both say "ship as a
+draft PR", with wording corrections only, which round 4 applies (plus one test guard, no behaviour
+change); round 4 itself has not been reviewed. The real-hardware A/B plan in §10 is the required next
+step before any performance claim.
 
 ## Evidence tiers (kept apart)
 - **UNIT** — pytest on the real source (`qubes/tests/qmemman.py`), each new test failing before and
@@ -112,18 +120,20 @@ the oscillation, it does not remove its cause. The commit says "Related to", not
 
 ## 2. The change
 
-Branch `perf/qmemman-churn` → **`755bee58`** (main 73933dd, current upstream tip, re-checked with
-`git ls-remote` today); `perf/qmemman-churn-r4.3` → **`1b1112e9`** (release4.3 16d5a73 = 4.3.53, clean
+Branch `perf/qmemman-churn` → **`9d4b0bee`** (main 73933dd, current upstream tip, unchanged in fresh
+GitHub clones today); `perf/qmemman-churn-r4.3` → **`e81ca7e3`** (release4.3 16d5a73 = 4.3.53, clean
 cherry-pick). Patch: `qmemman-fix/0001-qmemman-do-not-re-balance-surplus-memory-on-every-me.patch`
-(== `git format-patch` of `755bee58`; also in `patches/qubes-core-admin/qmemman-churn/`; `git am` applies it
-alone to fresh GitHub clones of main and release4.3). Author/committer
+(== `git format-patch` of `9d4b0bee`; also in `patches/qubes-core-admin/qmemman-churn/`; `git am` applies it
+alone to fresh GitHub clones of main and release4.3). Round 4 changed only the commit message and one test
+helper; the code is that of round 3. Author/committer
 `faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>` (git config of this environment),
 trailer `Co-authored-by: sisyphus-dev-ai <…>`. **Not GPG-signed:** the signing key is not on the AWS host,
 so the submitter has to sign every commit with their own key before opening a PR (for example
 `git rebase --exec 'git commit --amend --no-edit -S' origin/main` on the series branch; this changes the
 hashes quoted here). The development history with one fixup per review point is kept on
-`perf/qmemman-churn-dev` (`be9ed466` + 5 round-2 + 2 round-3 fixups, `git rebase --autosquash` gives a tree
-identical to `755bee58`, whose message was then updated); later corrections can be added the same way.
+`perf/qmemman-churn-dev` (`be9ed466` + 5 round-2 + 2 round-3 fixups + the round-4 test fixup and an
+`amend!` commit carrying the message; `git rebase -i --autosquash origin/main` gives exactly `9d4b0bee`,
+tree and message); later corrections can be added the same way.
 
 ### 2.1 Design decisions
 
@@ -154,7 +164,11 @@ identical to `755bee58`, whose message was then updated); later corrections can 
    showed that its rising `pref` could otherwise still shift memory between two other qubes through the
    equal split of the remainder in `balance_when_enough_mem()` until `pref` reaches maxmem). The shortage
    figures of all 10 growth cases and the #11121 replay of the fix are unchanged by this; three growth
-   cases need 7–19 fewer rebalances (§4.3, §4.1). Tests `TC_20 test_007-009`.
+   cases need 7–19 fewer rebalances (§4.3, §4.1). Tests `TC_20 test_007-009`. **This stops one qube, not
+   two** (Fable r3): the baseline is renewed at every applied balance, so two qubes that take turns (A
+   rises, A drops, B rises, …) get every rise applied at once (§4.5). A later refinement Fable suggests,
+   not done here: fire the bypass only when the growing qube's headroom (`last_target` minus its new
+   `pref`) is actually small; it would need the starvation cases re-run.
 4. **First-report bypass (round 2, Gemini 3)**: a new qube (memory 400, maxmem 4000) whose first report
    (≈ 240 MiB used, pref 312 < 384 MiB) is not urgent waited up to 5 s for its share. It reuses the growth
    baseline: a domain without a baseline is new. A qube alternating invalid and valid meminfo therefore
@@ -168,7 +182,9 @@ identical to `755bee58`, whose message was then updated); later corrections can 
    is not in `dom_dict` (`has_unknown_domains()`), otherwise it clears a stale flag and balances. Round 3:
    that hypercall runs inside the timer's `try`, and the due time is moved on before it, so a failure is
    logged and retried after 5 s instead of leaving the timer thread with an exception (`TC_30 test_005`,
-   real-thread case 5). The timer never touches the watcher's xenstore handle.
+   real-thread case 5). A failure inside `do_balance()` itself is logged and **not** retried (the due time
+   is cleared before the call); that balance then waits for the next event, as in round 2 (Fable r3). The
+   timer never touches the watcher's xenstore handle.
 6. **`qmemman-avail-mem`**: written by `update_avail_mem_file()` on every `do_balance()` exit including
    the abort path, after a balance from refreshed `mem_actual` (round 2: it was too low by the memory just
    handed out — 1082 MiB in Fable's test, 1.55 GiB in mine; an existing upstream bug made larger by
@@ -188,7 +204,7 @@ no-op balances there (`results/rl-all-at-maxmem.txt`, round 1) and is what fixes
 xenstore fd (depends on libxenstore internals); urgency at `target < 1.15 × pref` instead of the growth
 bypass (on the user's machine, T/P 1.015–1.05, every qube would always be "urgent").
 
-### 2.2 Diff (code; the 782 test lines are in the patch file)
+### 2.2 Diff (code; the 787 test lines are in the patch file)
 
 ```diff
 diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
@@ -571,14 +587,14 @@ the stubs again; `FakeXen` replaces xc/xs; round 2 adds `FakeWatchHandle`/`FakeR
 | `TC_30 test_005` (r3) | `has_unknown_domains()` raising in the timer: lock released, no balance, retried after the interval with a new timer | upstream, **round 2** |
 | `TC_40 test_000-002` (r2) | real watcher + handler: memory freed by `set_mem` + kill is handed out within the interval with no timer left (v1: stranded); failed start; new domain known only after `@introduceDomain` | upstream, **v1** |
 
-Runs on clean `git archive` trees with the round-3 test file (`results/round3/unit-fix-commit.txt`,
-`unit-runners.txt`):
+Runs on clean `git archive` trees with the final test file (round 4, inside a 4 GiB memory-limited scope;
+`results/round4/unit-fix-commit.txt`, `runners-lint.txt`; same counts as with the round-3 file):
 ```
                           main                         release4.3
 upstream + new tests      25 failed, 12 passed         25 failed, 12 passed
 v1 code + new tests       13 failed, 24 passed         13 failed, 24 passed
 round-2 code + new tests   4 failed, 33 passed          4 failed, 33 passed   (the 4 round-3 tests)
-final (755bee58)          37 passed                    37 passed (1b1112e9)
+final (9d4b0bee)          37 passed                    37 passed (e81ca7e3)
 series tip                42 passed                    42 passed   python3 -m unittest: OK; qubes.tests.run: Ran 42 tests ... OK
 ```
 Each fixup was checked the same way before it was committed (`results/round2/fixup{1..5}-*.txt`,
@@ -587,6 +603,27 @@ passes). black 26.12 `-l 80` and pylint (repo `.pylintrc`) 10.00/10 on the five 
 series, both branches; mypy (CI flags) reports only an existing error in `qubes/vm/dispvm.py:773`, the same
 on unmodified upstream (`results/round3/lint.txt`). The CI's pinned black/pylint versions were not used.
 The 7 original qmemman tests pass everywhere.
+
+**Test guard (round 4) and the 05:15 UTC host OOM.** The round-3 Fable verifier ran mutations of the
+round-3 lines. With the mutant that removes the "try later" assignment in `deferred_balance()`, its test
+run did not end (Fable: no result within its 300 s timeout). According to the coordinator that mutation
+loop caused the AWS host's out-of-memory event at 05:15 UTC. The host's kernel log shows a global OOM
+started by a `python3` process at 05:15:10 that killed `qemu-system-x86` (pid 1502412, 25 GB resident:
+the nested Qubes lab VM, which is why Fable found lab dom0 unreachable at 05:16; a new lab VM has been
+running since about 05:24), then `python3` processes of 41 GB at 05:17:28 and 05:21:33. Cause, reproduced
+here: `TC_40.run_timers()` runs timers while one is due; the mutant re-arms a waiting timer with its old
+due time, so the loop never ends, and the fake clock is a `unittest.mock.Mock` that records every call,
+so the test process grows without bound. **Guard:** `run_timers()` now fails the test after 100 timer
+runs in one call (legitimate calls need at most about 15). Test only, no behaviour change. Checked inside
+`systemd-run --user --scope -p MemoryMax=512M -p MemorySwapMax=0` (`results/round4/guard-check.txt`, round-3
+fix tree and both final series tips):
+```
+real code, old or guarded test file           all pass (37 / 42)
+mutant, old test file                         killed by the scope's 512 MiB limit after 4.2-4.6 s
+mutant, guarded test file                     ends after 1.6-3.5 s: TC_30 test_002, test_005, TC_40 test_002 fail
+```
+Those three kills were confined to their scopes (kernel: `CONSTRAINT_MEMCG`, about 509 MiB each); there was
+no global OOM after 05:21. All round-4 test runs used such a scope (4 GiB for the per-commit runs).
 
 **Real threads, real clock** (`sim/timer_realthread.py`, `results/round3/timer-realthread.txt`), on the
 final and series trees, main and release4.3: timer fires once from another thread with `GLOBAL_LOCK` held;
@@ -607,7 +644,8 @@ waiting for an event (round 2: exception out of the timer thread).
 Harness: `sim/sim.py` (round 2: real `XSWatcher`, `QMemmanReqHandler` and timer of each variant),
 `sim/replay11121.py`, `sim/replay_rh.py`, `sim/stress.py`, `sim/starvation.py` (Fable's growth cases and
 seeds), variants built by `sim/mkvariants.py` from git refs (`base` = main, `fixA` = significance change
-only, `v1` = `be9ed466`, `final` = `755bee58`, `series` = the 5-commit series; `algo.py`/`domainstate.py`
+only, `v1` = `be9ed466`, `final` = `755bee58` (round 3; round 4 changed no code, so the model results
+below are those of round 3), `series` = the 5-commit series; `algo.py`/`domainstate.py`
 come from the clone's working tree, checked out at the series tip). Tables are generated by
 `sim/tables.py` from the JSON results in `results/round3/` (round 2: `results/round2/`; every round-3 line
 that differs from round 2 is named below). "memory < demand" = a qube's allocation below what it uses (it
@@ -695,8 +733,14 @@ One qube grows (start 40–45 s), the others oscillate, 1 GiB/s balloons, same m
   not the modelled balloon retry backoff (identical with backoff disabled,
   `results/round2/starvation-8g-backoff.txt`): the grower grows exactly as fast as the modelled balloon,
   so a target raised a little later is never caught up. Only a 150 MiB growth threshold closes it, which
-  halves the #11121 gain. So "never shorter of memory than today" holds in 9 of the 10 cases, not in
+  halves the #11121 gain. So "never shorter of memory than today" holds in 9 of these 10 cases, not in
   general; in the remaining one the extra shortfall is ≤ 15 MiB for ≤ 0.6 s per run.
+- **Second known exception (Fable r3, not in these 10 cases):** maxmem raised from 1500 to 8000 MiB at the
+  moment a 1 GiB/s growth starts. The qube sits at its old maxmem with about 700 MiB of headroom; today's
+  code rebalances at its first report, the patch waits for 300 MiB of growth, and in the model the balloon
+  (1000 MiB/s) then never catches up with the growth (1024 MiB/s) until the ramp ends: 0 → 2.5 s per run
+  short of memory by up to 240 MiB. The realistic variant (maxmem raised because the qube is already
+  short) equals today (19.4 against 19.5). Same in rounds 2 and 3.
 - Round 3 (maxmem clamp and guard): the shortage columns are identical to round 2 in all 10 cases, digit
   for digit; only the rebalance count of the final/series variants drops in the three cases where the
   grower reaches its maxmem (32 GiB: 106 → 99 and 126 → 107; 64 GiB: 156 → 146).
@@ -741,7 +785,7 @@ qube writing `memory/meminfo` 10 times a second for 60 s. Applied balances per m
 | hostile qube does | today | round 2 | round 3 (fix and series) |
 |---|---|---|---|
 | nothing | 131.3 | 12.7 | 12.7 |
-| counter: qube 9 (maxmem 1000 MiB) writes a number 301 MiB larger each time | 131.2 | 123.0 | **12.7** |
+| counter, **one qube**: qube 9 (maxmem 1000 MiB) writes a number 301 MiB larger each time | 131.2 | 123.0 | **12.7** |
 | counter + qube 8 (maxmem 4000 MiB) alternating 500 / 2500 MiB | 222.7 | 215.7 | **23.3** |
 | qube 8 alternating only | 223.0 | 23.3 | 23.3 |
 | qube 8 alternating invalid / valid values (first-report bypass) | 220.2 | 32.0 | 32.0 |
@@ -755,10 +799,38 @@ its reported use from 305 to 3050 MiB in nine +305 MiB steps at 10 Hz. Balances 
 today 9, round 2 9, **round 3 1** (+1 by the timer 5 s later). All variants end with the same targets
 (qube 1 4072 → 7238 MiB, qube 2 20510 → 17338 MiB). Gemini measured 8 for round 2 with its setup.
 
-What remains by design: a qube whose target is below its maxmem and that really reports 300 MiB more
-each time still forces balances, at most about (maxmem / 1.3) / 300 MiB per 5 s window (Gemini's bound;
-sawtooth row: 0.5 per second against 4 per second today). That is the growth bypass doing its job: it
-cannot tell such a qube from one that grows fast for real, and the result is never more than today.
+What remains for **one** qube: if its target is below its maxmem and it really reports 300 MiB more
+each time, it still forces balances, at most about (maxmem / 1.3) / 300 MiB per 5 s window (Gemini's
+bound; sawtooth row: 0.5 per second against 4 per second today). That is the growth bypass doing its job:
+it cannot tell such a qube from one that grows fast for real. Round 3 is not better than round 2 in every
+one-qube trace (Fable r3 `stair` mode: 41.7 → 49.0 per minute, today 234.7).
+
+**Two cooperating qubes (Fable r3, `verify-qmemman-fix-fable-r3`, `adv_l_r3.py`; MODEL) still switch the
+rate limit off.** The growth baseline is renewed at every applied balance. One qube cannot use that: after
+its rise is applied it has to drop and wait for the next balance. Two qubes can: A rises (applied; B is
+recorded low), A drops, B rises (applied; A is recorded low), and so on, without using real memory or a
+large maxmem. Applied balances per minute, 10 reports per second, mean of 6 seeds:
+
+| pattern | today | round 2 | round 3 |
+|---|---|---|---|
+| one qube alternating (`osc1`) | 148.8 | 17.7 | 17.7 |
+| two qubes, 2000 MiB steps (`osc2`) | 148.8 | 86.8 | 86.8 |
+| two qubes, 301 MiB steps (`osc2-small`; every rise goes through) | 201.8 | 170.7 | 170.7 |
+
+At 50 reports per second (3 seeds), round 3 applies **more balances than today**, because each of its
+balances is shorter (only the two attackers move), so more fit into a minute; the honest qubes' targets
+moved about as little as with no attacker:
+
+| 50 reports/s | applied per minute | honest qubes' targets moved | attackers' own targets moved |
+|---|---|---|---|
+| today, no attacker | 117–147 | 23–28 GiB | |
+| today, two qubes | 228–233 | 124–128 GiB | 157–164 GiB |
+| round 3, no attacker | 12–13 | 7–10 GiB | |
+| round 3, two qubes | 387–397 | 9–11 GiB | 577–600 GiB |
+
+So for two or more cooperating qubes the only limit on the number of balances is how fast qmemmand can
+balance. Not a round-3 regression (round 2 gives the same numbers), and the other qubes are disturbed far
+less than today; but the patch gives no bound on the balance count against cooperating hostile qubes.
 
 ## 5. Live lab test (LAB-LIVE, counts only; round-1 code)
 
@@ -810,7 +882,7 @@ its 1500 MiB at its first report, `qvm-shutdown`/`qvm-remove` worked; 0 errors. 
 `scrub_pages=1`. Lab-wide "latest + security-testing" freshness not re-verified (no dom0 updates allowed);
 qubes-core-dom0 4.3.53 is the current release4.3 tip.
 
-## 6. Security argument (round-2 reviews: no invariant broken; one sentence corrected in round 3)
+## 6. Security argument (no invariant broken; hostile-qube statements corrected in rounds 3 and 4)
 
 - **Invariant 1 (qube data untrusted):** the only qube-controlled input is still `memory/meminfo`, parsed
   by the digits-only `sanitize_and_parse_meminfo()`, unchanged by the fix; series commit 5 only makes it
@@ -827,11 +899,13 @@ qubes-core-dom0 4.3.53 is the current release4.3 tip.
   than 5 s after the previous one now tells a qube that some qube was short of memory, grew by more than
   300 MiB (below its maxmem), had just started, or memory is short. The size of other qubes' changes already leaks today, so
   this adds a label, not a channel; it is not a weakening.
-- **No qube can force more than today (upper bound, confirmed by both reviews):** a qube cannot keep
-  others' surplus postponed (fixed leading-edge due time; stress "busy writer": 0.71 s ≤ 5 s), and every
-  forced balance is one that today's code runs anyway (a balance per meminfo update); reporting high use
-  gets a qube up to its maxmem, as today. In every hostile run of both reviewers and of §4.5 the balance
-  count stayed at or below today's.
+- **What hostile qubes can and cannot do:** a qube cannot keep others' surplus postponed (fixed
+  leading-edge due time; stress "busy writer": 0.71 s ≤ 5 s), and reporting high use gets a qube up to its
+  maxmem, as today. The number of balances is bounded for **one** qube (below). It is **not** bounded for
+  two or more cooperating qubes: taking turns, they get every rise applied at once, and at 50 reports per
+  second Fable measured more applied balances per minute than today's code (387–397 against 228–233)
+  while the honest qubes' targets moved 9–11 GiB against 124–128 GiB today (§4.5). The round-3 sentence
+  that the balance count stayed at or below today's in every hostile run is withdrawn.
 - **Corrected in round 3 — can one qube switch the rate limit off?** Round 2 said "a capped qube's reports
   do not change any target, so its requests stay insignificant". That was wrong as a statement about the
   rate limit (Fable correction 1, Gemini 3): its *own* requests stay insignificant, but the growth bypass
@@ -840,14 +914,18 @@ qubes-core-dom0 4.3.53 is the current release4.3 tip.
   minute in Fable's run, today 131). Gemini also showed that a qube whose target already is its maxmem can
   still shift memory between two other qubes while its `pref` rises towards maxmem. Round 3 counts growth
   only up to maxmem and ignores qubes that already hold their maxmem: the counter now gives 12.7 balances
-  per minute, the same as with no attacker, and Gemini's case 1 instead of 9 (§4.5). What a qube can still
-  do is report real-looking growth below its maxmem: at most about (maxmem / 1.3) / 300 MiB extra balances
-  per 5 s window, never more than today. The first-report bypass works at most once per applied balance.
+  per minute, the same as with no attacker, and Gemini's case 1 instead of 9 (§4.5). What **one** qube can
+  still do is report real-looking growth below its maxmem: at most about (maxmem / 1.3) / 300 MiB extra
+  balances per 5 s window. That bound holds for one qube only (round 4, Fable r3): two qubes taking turns
+  have every rise applied, see the previous point. The first-report bypass works at most once per applied
+  balance.
   **The rate limit is a performance measure, not a defence:** the patch must not be described as reducing
   the cross-qube signal a hostile qube can produce (Fable), only as not increasing it.
 - **Starvation:** urgent paths unchanged and tested; `do_balloon` unchanged (same results in all VM-start
-  cases); growth model: never shorter of memory than today in 9 of 10 cases, one overcommitted case
-  slightly longer at smaller amounts (§4.3).
+  cases); growth model: never shorter of memory than today in 9 of the implementer's 10 cases, with two
+  known exceptions (§4.3): an overcommitted case slightly longer at smaller amounts, and a qube with about
+  700 MiB of headroom whose maxmem is raised exactly when it starts growing at 1 GiB/s (2.5 s short by up
+  to 240 MiB; the realistic variant equals today).
 - **Xen memory limit (series commit 2, round 3):** commit 2 skipped `mem_set()` whenever the target was
   unchanged, which could skip the very first call for a new qube and with it the Xen limit
   (`domain_setmaxmem`, the limit that stops a qube ignoring its balloon target). It now skips only after
@@ -864,7 +942,9 @@ qubes-core-dom0 4.3.53 is the current release4.3 tip.
    acceptor. Mean wait and total lock time drop by 68–95 %. No cheap mitigation without changing the wait
    loop's semantics was found; documented as a cost.
 3. **Overcommitted machines:** in the 8 GiB / 5-qube case a growing qube is short of memory slightly longer
-   than today (1.7 vs 1.1 qube-s per 8 runs, ≤ 15 MiB). Tight machines with spare memory (16 GiB, T/P
+   than today (1.7 vs 1.1 qube-s per 8 runs, ≤ 15 MiB). **Little headroom, fast growth (Fable r3):** a qube
+   with about 700 MiB of headroom that starts growing at 1 GiB/s (maxmem raised at that moment) is short
+   for 2.5 s by up to 240 MiB, where today's code is not; the realistic variant equals today. Tight machines with spare memory (16 GiB, T/P
    1.08–1.2) spend a little more time a few tens of MiB under their preferred memory (+2.2 qube-s per
    70 s in the tight growth case), never below their use.
 4. **Stuck balances** more frequent at 1 GiB/s balloons (0 → 6 per 82 s on #11121), far fewer than today
@@ -872,7 +952,8 @@ qubes-core-dom0 4.3.53 is the current release4.3 tip.
 5. **Threads:** at most one pending `threading.Timer`, ≤ 1 start per applied/postponed balance window; a
    failed start is logged and retried at the next event (round 2); a failing `has_unknown_domains()` is
    logged and retried every 5 s (round 3; if the hypercall kept failing, every `do_balance()` would fail
-   too, so the timer would only add one log entry per 5 s).
+   too, so the timer would only add one log entry per 5 s); a failure inside `do_balance()` in the timer is
+   logged and not retried, the balance waits for the next event (Fable r3).
 5b. **Residual, not changed (Fable 1a, low):** while the refresh flag is set and Xen keeps a non-dying
    domain that qmemman does not know, the timer retries every 5 s without balancing until the next domain
    or meminfo event (Fable's H4: 60 timer runs in 300 s, unchanged in round 3). Both reviewers found no
@@ -903,22 +984,25 @@ independent of all of this.
 Combined series, each commit with its own upstream-layout test, both branches
 (`qmemman-fix/series-main/`, `qmemman-fix/series-release4.3/`, also in
 `patches/qubes-core-admin/qmemman-churn/`). `git am` of each directory onto fresh shallow GitHub clones of
-main (73933dd) and release4.3 (16d5a73) gives trees identical to the branch tips; the code change of every
-commit is identical on both branches (`results/round3/git-am.txt`):
+main (73933dd) and release4.3 (16d5a73) gives trees identical to the branch tips; the change and the
+message of every commit are identical on both branches (`results/round4/git-am.txt`):
 
 | # | main / release4.3 | commit | its test | parent + test → commit |
 |---|---|---|---|---|
-| 1 | `755bee58` / `1b1112e9` | qmemman: do not re-balance surplus memory on every meminfo update | 30 tests (§3) | 25 failed → 37 passed |
-| 2 | `45e2f0df` / `ac2232f2` | qmemman: do not re-send unchanged memory targets | `TC_20 test_020` (capped qube inside an applied balance is not rewritten); `test_021` (round 3: a new domain whose first target equals the libxl one still gets its target and Xen limit; fails on the round-2 commit 2, passes on commit 1) | 1 failed → 39 passed |
-| 3 | `6600ee81` / `88dcc04c` | qmemman: read static-max only when hotplug-max is absent | `TC_20 test_030` | 1 failed → 40 passed |
-| 4 | `b96b1a37` / `a1a60ca4` | qmemmand: do not wake up every 0.5s to check for a shutdown request (`serve_requests()`: `handle_request()` loop, no undocumented `poll_interval=None`) | `TC_50 test_000` (≤ 1 wakeup in 1.5 s, still answers; the same test with `serve_forever()` wakes 3 times) | 1 failed → 41 passed |
-| 5 | `94b40402` / `5a7098bc` | qmemman: ignore meminfo values too large to be a memory size (**robustness fix of existing code, not part of the performance change**) | `TC_00 test_001` (a 400-digit value: `balance()` / `balloon()` must not raise and must ignore it; 2^40 KiB accepted, 2^40 + 1 rejected) | 1 failed (`OverflowError`) → 42 passed |
+| 1 | `9d4b0bee` / `e81ca7e3` | qmemman: do not re-balance surplus memory on every meminfo update | 30 tests (§3) | 25 failed → 37 passed |
+| 2 | `102f8f33` / `940e2583` | qmemman: do not re-send unchanged memory targets | `TC_20 test_020` (capped qube inside an applied balance is not rewritten); `test_021` (round 3: a new domain whose first target equals the libxl one still gets its target and Xen limit; fails on the round-2 commit 2, passes on commit 1) | 1 failed → 39 passed |
+| 3 | `d34c28f0` / `daa6d551` | qmemman: read static-max only when hotplug-max is absent | `TC_20 test_030` | 1 failed → 40 passed |
+| 4 | `db99de02` / `a228487b` | qmemmand: do not wake up every 0.5s to check for a shutdown request (`serve_requests()`: `handle_request()` loop, no undocumented `poll_interval=None`) | `TC_50 test_000` (≤ 1 wakeup in 1.5 s, still answers; the same test with `serve_forever()` wakes 3 times) | 1 failed → 41 passed |
+| 5 | `0909d464` / `e82e6399` | qmemman: ignore meminfo values too large to be a memory size (**robustness fix of existing code, not part of the performance change**) | `TC_00 test_001` (a 400-digit value: `balance()` / `balloon()` must not raise and must ignore it; 2^40 KiB accepted, 2^40 + 1 rejected) | 1 failed (`OverflowError`) → 42 passed |
 
-(`results/round3/series-per-commit.txt`; round-2 `series4-before-serve_forever.txt` still applies.)
+(`results/round4/series-per-commit.txt`, run inside `systemd-run --user --scope -p MemoryMax=4G
+-p MemorySwapMax=0`; round-2 `series4-before-serve_forever.txt` still applies.)
 
 **Commit 5, the existing meminfo overflow (Fable side observation 6).** `sanitize_and_parse_meminfo()`
-accepts any string of digits, and a qube can write a few thousand to its own `memory/meminfo`. `pref_mem()`
-multiplies the value by 1.3, which raises `OverflowError` once it does not fit in a float. On unmodified
+accepts a string of digits of any length, and a few hundred digits written by a qube to its own
+`memory/meminfo` are enough: `pref_mem()` multiplies the value by 1.3, which raises `OverflowError` once it
+does not fit in a float (about 306 digits of KiB; how many digits xenstored accepts was not verified).
+Round 4 corrects the commit message, which said "a few thousand digits" (Fable r3). On unmodified
 upstream main and release4.3 the new test fails with exactly that error (`algo.py:56`), and a one-off check
 shows both `balance()` and `balloon()` raising (`results/round3/c5-upstream.txt`). Fable's model
 (`adv_k_misc.py`, `results/round3/adv_k_misc.txt`; real modules, fake Xen) shows the consequence for the
@@ -934,18 +1018,24 @@ were seen only in a unit test and a model).
 
 ## 9. Artifacts and reproduction
 
-- Fix: `qmemman-fix/0001-qmemman-do-not-re-balance-surplus-memory-on-every-me.patch` (`755bee58`; `git am`
+- Fix: `qmemman-fix/0001-qmemman-do-not-re-balance-surplus-memory-on-every-me.patch` (`9d4b0bee`; `git am`
   applies it alone to main and release4.3); round-1 version `qmemman-fix/v1/`; fixups
   `qmemman-fix/round2-fixups/`, `qmemman-fix/round3-fixups/` (0001–0002 for the fix, 0003–0004 `amend!`
-  commits for series commit 2); series `qmemman-fix/series-{main,release4.3}/` (5 patches each). Clone
+  commits for series commit 2), `qmemman-fix/round4-fixups/` (0001 test guard and 0002 `amend!` message
+  for the fix, 0003 `amend!` message for commit 5); series `qmemman-fix/series-{main,release4.3}/`
+  (5 patches each). Clone
   `qmemman-fix/qubes-core-admin`: branches `perf/qmemman-churn`, `perf/qmemman-churn-r4.3`,
   `perf/qmemman-churn-dev`, `perf/qmemman-series`, `perf/qmemman-series-r4.3`, `perf/qmemman-series-dev`
   (series history: commit 2, its two `amend!` commits, 3, 4, 5; `git rebase -i --autosquash
-  perf/qmemman-churn` gives the series tree); tags `qmemman-fix-{v1,r2,r3}` and `-r4.3`,
-  `qmemman-series-{r2,r3}` and `-r4.3`.
+  perf/qmemman-churn` gives the series tree and messages); tags `qmemman-fix-{v1,r2,r3,r4}` and `-r4.3`,
+  `qmemman-series-{r2,r3,r4}` and `-r4.3`.
 - Tests: `git archive perf/qmemman-series qubes | tar -x -C X && cd X && python3 -m pytest qubes/tests/qmemman.py`;
   per commit: `bash qmemman-fix/sim/percommit.sh <repo> origin/main perf/qmemman-series <scratch dir>`.
   Round-3 hostile-writer, H/K, round-1 reproducer and real-thread runs: `qmemman-fix/sim/round3_adv.sh`.
+  Round 4 (per-commit tests in a 4 GiB scope, runners, lint, guard check, exports, `git am`):
+  `qmemman-fix/sim/round4_verify_export.sh` and `qmemman-fix/sim/guard_check.sh`; results in
+  `results/round4/`. Run unit tests and mutants inside a memory-limited scope, e.g.
+  `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 -- python3 -m pytest …`.
 - Models: `cd qmemman-fix/sim && python3 mkvariants.py ../qubes-core-admin variants && QMM_RESULTS=../results/round3
   python3 replay11121.py qmemman2.log ../qubes-core-admin && QMM_RESULTS=... python3 replay_rh.py
   ../qubes-core-admin && QMM_RESULTS=... python3 stress.py && python3 starvation.py && python3 tables.py
@@ -992,8 +1082,13 @@ every qube; `qvm-start` time of a 400 MiB qube, 10 times; Xen free memory once a
 
 Report only these measured numbers as the performance result; the replays and models above are not one.
 
+How to submit (both round-3 reviews): as a **draft** PR that says the evidence is model and unit tests
+only and that the real-hardware A/B above is pending; commit 5 is an independent robustness fix of
+existing code and can go into its own small PR if the maintainers prefer.
+
 Still open:
-- **Adversarial review of round 3** (the round-2 reviews are folded in; nobody has reviewed these changes).
+- **Review of round 4** (wording and one test guard only; the round-3 code was reviewed by Gemini and Fable,
+  both "ship as a draft PR").
 - **Commits are not GPG-signed** (no key on the AWS host). The submitter must sign every commit with their
   own key before a PR (§2); signing changes the hashes in this report.
 - Residual timer retry in one unusual state (§7 5b) and Gemini's optional `has_unknown_domains()` xenstore

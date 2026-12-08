@@ -14,6 +14,6 @@ run() { # name rev [test-only]
     [ "$mode" = test-only ] && git -C "$wt" checkout -q perf/gui -- gui-daemon/Makefile gui-daemon/tests
     echo "### $name: $(git -C "$wt" log --oneline -1 | cut -c1-70)${mode:+ + test files only}"
     echo "### gui-daemon/trayicon.c sha1 $(git -C "$wt" hash-object gui-daemon/trayicon.c)"
-    (cd "$wt/gui-daemon" && systemd-run --user --scope -q -p MemoryMax=4G -- make -s check CFLAGS="-I$inc" 2>&1; echo "### make check exit status: $?")
+    (cd "$wt/gui-daemon" && systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 -- make -s check CFLAGS="-I$inc" 2>&1; echo "### make check exit status: $?")
     git -C "$repo" worktree remove --force "$wt"
 }

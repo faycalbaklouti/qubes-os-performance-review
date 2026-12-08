@@ -14,9 +14,9 @@ was changed in the lab.
 |---|---|---|---|---|---|---|
 | 1 | Template install: `rpm2archive -n` and plain `tar` (no gzip round trip) | qubes-core-admin-client | `93840cc60df0` | 7 failures / 145 OK | extract 6.72 s -> 0.37 s, import 6.84 s -> 0.51 s on a 167 MB archive, one core (microbenchmark) | yes, cleanly (136 OK) |
 | 2 | Backup sparse scan: one comparison for a whole zero buffer | qubes-core-admin (the task said core-admin-client; `tarwriter.py` lives in core-admin) | `0aa8b8e75026` | 1 failure (`3200 != 800`) / 21 OK | 2.1-2.4x less scan CPU on zero-heavy images, no change on random data (microbenchmark) | code yes; test hunk needs another anchor (verified: 14 OK) |
-| 3a | Updater: accept only finite progress values (0-100) from a qube | qubes-core-admin-linux | `38be5723a13f` | 3 failures / 48 passed | robustness, no speed claim | no (older code); same bug present |
-| 3b | Updater: print only the bar that changed, only on status or whole-percent change | qubes-core-admin-linux | `cd5dd0a7b8a5` | 1 failure (`14436 <= 1212`) / 49 passed | 8 qubes x 10,000 steps: 1,280,192 -> 816 lines; GTK replay 31.67 s -> 0.02 s GUI CPU (microbenchmark) | no (older code); same O(N^2) design present |
-| 3c | Updater GUI: no crash on `inf` progress | qubes-desktop-linux-manager | `8cbbf07a09d4` | 1 failure (`OverflowError`) / 89 passed | robustness, no speed claim, no security impact claimed | no (older file); same code present |
+| 3a | Updater: accept only finite progress values (0-100) from a qube | qubes-core-admin-linux | `8f950ea99284` | 3 failures / 48 passed | robustness, no speed claim | no (older code); same bug present |
+| 3b | Updater: print only the bar that changed, only on status or whole-percent change | qubes-core-admin-linux | `d79e5af39588` | 1 failure (`14436 <= 1212`) / 49 passed | 8 qubes x 10,000 steps: 1,280,192 -> 816 lines; GTK replay 31.67 s -> 0.02 s GUI CPU (microbenchmark) | no (older code); same O(N^2) design present |
+| 3c | Updater GUI: no crash on `inf` progress | qubes-desktop-linux-manager | `549e2d6b6944` | 1 failure (`OverflowError`) / 89 passed (92 after the rebase onto current `main`) | robustness, no speed claim, no security impact claimed | no (older file); same code present |
 
 Exported patches (`git format-patch origin/main..perf/maintenance`), all under
 `aws:/srv/qubes-lab/runs/perf-broad-20261208/patches/`:
@@ -30,7 +30,8 @@ Exported patches (`git format-patch origin/main..perf/maintenance`), all under
 Work trees: `aws:/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/<repo>` (branch
 `perf/maintenance`, based on the current upstream `main`, which matched GitHub at the time:
 core-admin-client `9bd168a0688e`, core-admin `73933dd1f5c4`, core-admin-linux `a2ff2c3b2864`,
-desktop-linux-manager `61f1abeab488`). Each commit uses the requested author and ends with the
+desktop-linux-manager `61f1abeab488`, rebased onto `969aa382ccab` in the final round; see the
+changelog). Each commit uses the requested author and ends with the
 `Co-authored-by: sisyphus-dev-ai ...` trailer, without `Signed-off-by`. A secret regex scan of the
 patches found nothing.
 
@@ -274,7 +275,7 @@ the updater GUI; a line of only spaces made the stderr reader crash with `IndexE
 This commit comes **before** the output change (3b), so no commit in the series has the crash the
 verifiers found in the reviewer's prototype for 3b (`ValueError`/`OverflowError` on `nan`/`inf`).
 
-**Commit** `38be5723a13f6dabeecd15c0a14161a2b41325b3`
+**Commit** `8f950ea992847be04ef548958ee0904786f62adc`
 "vmupdate: accept only finite progress values from qubes" (2 files, +157/-10).
 
 **Diff summary** (`vmupdate/qube_connection.py`):
@@ -339,7 +340,7 @@ use, every 0.01% step of any qube printed the line of every bar, twice. A run wi
 2 x N x N x 10,000 lines (1.28 million for 8 qubes), and the GUI parses each line and queues two GTK
 updates for it.
 
-**Commit** `cd5dd0a7b8a5ba7a4c5765417f638dc860967fa0`
+**Commit** `d79e5af39588e8069782d39973581ffa2b2a2b03`
 "vmupdate: print only the progress bar that changed" (2 files).
 
 **Diff summary**
@@ -431,7 +432,7 @@ only `ValueError`, so the line `<qube> updating inf`, which upstream `qubes-vm-u
 qube reported `inf`, raised `OverflowError` and ended the coroutine that reads `qubes-vm-update`'s
 stderr.
 
-**Commit** `8cbbf07a09d43e3118558aa9e24f25f78c153b55`
+**Commit** `549e2d6b6944acaae10c4f8fcf9f7f4f9f2735db`
 "qui-updater: ignore progress values that are not finite numbers" (2 files, +38/-1).
 
 **Diff summary:** `qui/updater/progress_page.py` `handle_err_line()` ignores a progress value that is
@@ -449,7 +450,8 @@ FAILED qui/updater/tests/test_progress_page.py::test_handle_err_line_progress_va
 ```
 
 **After the fix:** `test_progress_page.py` 13 passed; all updater tests (`qui/updater/tests`)
-89 passed (upstream 88). black -l88 clean, pylint messages unchanged.
+89 passed (upstream 88). black -l88 clean, pylint messages unchanged. After the rebase onto
+`969aa382ccab`: without the code change 1 failed (`OverflowError`), 91 passed; with it 92 passed.
 
 **Security argument and claim:** no security impact is claimed (as instructed, and as Fable found
 none). This is robustness only. With 3a, `qubes-vm-update` no longer prints non-finite values; this
@@ -475,3 +477,42 @@ one.
   it is not committed.
 - Local scratch copies on `disp4869` under `/home/user/qubes-perf1/broad-review/tmp-maintenance/` were
   deleted after copying this report.
+
+---
+
+## Changelog
+
+### 2026-12-08, final review round (wording only, no code change)
+
+Final reviews: `notes/verify-impl-maintenance-dom0-desktop-fable.md` and
+`notes/verify-impl-maintenance-dom0-desktop-gemini.md`. Both say: ship all five commits as draft
+PRs.
+
+- **core-admin-linux, commit messages amended.** The trees are identical to before (0 diff lines),
+  and the vmupdate tests on the new commits give 49 passed.
+  - `38be5723a13f` became `8f950ea99284` ("vmupdate: accept only finite progress values from
+    qubes"). The message now states the behaviour change Fable found: a value above 100 is limited
+    to 100, and reaching 100 ends progress parsing for that qube (upstream kept parsing). A stray
+    stderr line that ends in a number of 100 or more therefore leaves that qube's bar at 100%. The
+    final status is not affected, because it comes from the agent's exit code.
+  - `cd5dd0a7b8a5` became `d79e5af39588` ("vmupdate: print only the progress bar that changed").
+    The message now says it must not be merged without the previous commit: on its own it prints
+    `<qube> updating nan`.
+- **desktop-linux-manager, rebased.** Upstream `main` moved from `61f1abeab488` to `969aa382ccab`
+  (16 commits). The rebase had no conflict: `8cbbf07a09d4` became `549e2d6b6944`, with the same
+  added and removed lines. Results of `qui/updater/tests` on `969aa382ccab`:
+  - unmodified `main`: 91 passed;
+  - with only the new test: 1 failed (`OverflowError`), 91 passed;
+  - with the fix: 92 passed.
+- **core-admin-client and core-admin unchanged.** `93840cc60df0` and `0aa8b8e75026` stay as they
+  were; their upstream `main` has not moved.
+- **Patches re-exported** to `patches/<repo>/` with the same file names: 3 updated, 2 byte-identical.
+  `git am` (without `--3way`) applies all of them onto a fresh `origin/main` of all four
+  repositories, and the resulting trees are identical to the branches (0 diff lines).
+- **PR description drafts** are in `impl/maintenance/pr-drafts/`: qvm-template, tarwriter, vmupdate
+  (both commits, with the merge-order note) and qui-updater. The tarwriter draft says that
+  `test_022` patches the name `range` in the module, and offers two alternatives: count the calls
+  of a small helper with `mock.patch.object(..., wraps=...)`, or drop the test and keep
+  `test_020`/`test_021`.
+- **Left as is (cosmetic, from the final review):** `_parse_progress("-0")` returns `-0.0`. The bars
+  and the GUI show it as 0.

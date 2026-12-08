@@ -1,0 +1,96 @@
+
+### 2026-12-08T07:04:04Z create throwaway qubes
+
+### 2026-12-08T07:05:07Z qubes started
+pb-platform-1                               11  1484     2     -b----      47.3
+pb-platform-2                               12   400     2     r-----      34.1
+
+### 2026-12-08T07:05:07Z copy the patched module to pb-platform-1, the userspace frontend to pb-platform-2
+dff1676f401fb88240cd9b01bad788121e50a8d5d77cb8fbae0f3fbbbea56e7e  /root/pb/xen-blkback-freezable.ko
+4edd11e401127b0f0591b6478ebf32703ca2429c4de5b6856d4cec75e8eacf5b  /root/pb/ufront.py
+
+### 2026-12-08T07:05:09Z backend setup (stock xen-blkback from the qube's modules.img)
+6.18.64-1.qubes.fc41.x86_64
+2
+/dev/loop0
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+stock srcversion  taint=0 pm_test levels: [none] core processors platform devices freezer
+frontend: xen bus autoprobe 0 (blkfront will not bind; ufront.py drives the device)
+
+### 2026-12-08T07:05:18Z STOCK (control): attach pb-platform-1:loop0 -> pb-platform-2
+
+### 2026-12-08T07:05:22Z S2-stock: frontend sends a bogus ring index (req_prod +1000), the ring thread halts; then pm_test=freezer in the backend
+[   73.049738] xen-blkback: Frontend provided bogus ring requests (1002 - 2 = 1000). Halting ring processing on dev=700000
+ring threads: 12.xvdi-0(S) 
+bash: line 3: echo: write error: Device or resource busy
+FREEZER S2-stock: rc=1 elapsed=20.12s
+[   80.222891] PM: suspend entry (s2idle)
+[   80.305754] Freezing user space processes
+[   80.308828] Freezing user space processes completed (elapsed 0.002 seconds)
+[   80.310359] Freezing remaining freezable tasks
+[  100.311843] Freezing remaining freezable tasks failed after 20.000 seconds (1 tasks refusing to freeze, wq_busy=0):
+[  100.313389] task:12.xvdi-0       state:R stack:0     pid:787   tgid:787   ppid:2      task_flags:0x200040 flags:0x00080000
+[  100.318799]  xen_blkif_schedule+0x3a5/0x5c0 [xen_blkback]
+[  100.320766]  ? __pfx_xen_blkif_schedule+0x10/0x10 [xen_blkback]
+[  100.334000] PM: suspend exit
+after the freezer test: 12.xvdi-0 state=S wchan=xen_blkif_schedule
+[uf   0.141 up=43.10] bogus: connected with 1 ring, verify before: True
+[uf   0.141 up=43.10] bogus: wrote req_prod = +1000 (ring has 32 slots) and notified; holding 45s
+[uf  46.145 up=89.10] bogus: responses after the bogus index: 0 (0 = ring processing halted)
+[uf  46.173 up=89.13] bogus: disconnect: True
+[uf  46.262 up=89.22] bogus: reconnect with 2 rings + verified I/O: True
+[uf  46.305 up=89.26] bogus: final disconnect: True
+--- backend kernel log, problem lines so far (after-stock):
+[   14.157145] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+--- end (taint=0)
+detach rc=0
+
+### 2026-12-08T07:06:14Z swap to stock + the freezer patch
+RMMOD_STOCK_OK
+INSMOD_FREEZABLE_OK
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+patched srcversion  taint=12288
+
+### 2026-12-08T07:06:14Z PATCHED: attach pb-platform-1:loop0 -> pb-platform-2
+
+### 2026-12-08T07:06:17Z S2-freezable: frontend sends a bogus ring index (req_prod +1000), the ring thread halts; then pm_test=freezer in the backend
+[  128.863767] xen-blkback: Frontend provided bogus ring requests (1002 - 2 = 1000). Halting ring processing on dev=700000
+ring threads: 12.xvdi-0(S) 
+FREEZER S2-freezable: rc=0 elapsed=5.51s
+[  136.070851] PM: suspend entry (s2idle)
+[  136.155657] Freezing user space processes
+[  136.158812] Freezing user space processes completed (elapsed 0.002 seconds)
+[  136.160777] Freezing remaining freezable tasks
+[  136.162778] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  136.163985] PM: suspend debug: Waiting for 5 second(s).
+[  141.575924] PM: suspend exit
+after the freezer test: 12.xvdi-0 state=S wchan=xen_blkif_schedule
+[uf   0.083 up=98.91] bogus: connected with 1 ring, verify before: True
+[uf   0.083 up=98.91] bogus: wrote req_prod = +1000 (ring has 32 slots) and notified; holding 45s
+[uf  46.088 up=144.91] bogus: responses after the bogus index: 0 (0 = ring processing halted)
+[uf  46.127 up=144.95] bogus: disconnect: True
+[uf  46.235 up=145.06] bogus: reconnect with 2 rings + verified I/O: True
+[uf  46.273 up=145.10] bogus: final disconnect: True
+--- backend kernel log, problem lines so far (after-freezable):
+[   14.157145] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[  125.155059] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+[  136.163985] PM: suspend debug: Waiting for 5 second(s).
+--- end (taint=12288)
+
+### 2026-12-08T07:07:05Z teardown, restore the stock module
+detach rc=0
+RMMOD_FREEZABLE_OK
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+stock restored: 
+--- backend kernel log, problem lines so far (final):
+[   14.157145] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[  125.155059] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+[  136.163985] PM: suspend debug: Waiting for 5 second(s).
+--- end (taint=12288)
+
+### 2026-12-08T07:07:09Z done
+
+### 2026-12-08T07:07:09Z cleanup: removing pb-platform-1 pb-platform-2
+remaining pb-platform qubes: 0
+
+### 2026-12-08T07:07:24Z cleanup done

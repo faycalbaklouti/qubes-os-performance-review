@@ -1,0 +1,13 @@
+APPLIES  dom0-desktop-0001-Disk-space-widget-check-qubes-created-afte
+APPLIES  dom0-desktop-0002-Disk-space-widget-keep-checking-after-a-fa
+APPLIES  dom0-desktop-0003-Disk-space-widget-read-the-usage-of-each-p
+CONFLICT dom0-desktop-0004-qui-domains-read-the-disk-usage-of-a-qube-: qui/tests/test_domains.py 
+APPLIES  0001-qui-updater-ignore-progress-values-that-are-not-fini.pa
+12bc204 qui-updater: ignore progress values that are not finite numbers
+c84f391 Disk space widget: read the usage of each pool once per refresh
+dee68ba Disk space widget: keep checking after a failed refresh
+f7c41af Disk space widget: check qubes created after it started
+tests on upstream 969aa38 + applied patches:
+141 passed, 85 warnings in 3.52s
+pristine upstream 969aa38:
+137 passed, 83 warnings in 3.38s

@@ -1,6 +1,6 @@
 # Platform review: hypervisor, kernels, storage stack, backend drivers
 
-Area: `platform`. Reviewer: anthropic/claude-opus-5-5 (subagent). Date: 2026-12-08 (round 3: see the changelog).
+Area: `platform`. Reviewer: anthropic/claude-opus-5-5 (subagent). Date: 2026-12-08 (round 4: see the changelog).
 Scope: Xen and dom0/VM kernel settings that Qubes ships, the Linux backend
 drivers in dom0 (xen-blkback, xen-netback, gntdev, gntalloc, evtchn, pciback,
 balloon), the libvirt template, the stubdomain, and the storage stack (LVM
@@ -23,6 +23,58 @@ own kernel, not the real dom0.
 
 ## Changelog
 
+### Round 4 (2026-12-08), after the round-3 reviews of v3
+
+Reviews of v3: `notes/verify-platform-gemini-r3.md` (Gemini: ready for an RFC)
+and `notes/verify-platform-fable-r3.md` (Fable: no defect, ready for an RFC).
+
+* **No code change to v3.** The two blkback patches are now exported as a
+  2-patch series, the freezer fix first, because it applies to stock and
+  mainline on its own:
+  * 1/2: `patches/platform-linux-xen-blkback-series-v3-1of2-halted-ring-freezable.patch`
+    (commit `b9befaa`, tag `blkback-halted-ring-freezable`). The same change is
+    in `patches/platform-linux-xen-blkback-halted-ring-freezable.patch`, now cut
+    on stock instead of on top of v3.
+  * 2/2: `patches/platform-linux-xen-blkback-series-v3-2of2-idle-wakeups.patch`
+    (commit `2da5439`, tag `blkback-series-v3`): the v3 code unchanged, with
+    the corrected commit message. The reviewed v3 stays tagged
+    `blkback-idle-v3` (`e0c6a95`).
+  * Checks:
+    * The series applies in order to v6.18.64, v7.3.7 and mainline
+      (`platform/evidence/series-v3-apply-check.txt`).
+    * Stock plus 1/2 is byte-identical to the source of the tested
+      `freezable-on-stock` module.
+    * The end state (v3 plus the freezer fix) builds with
+      `W=1 KCFLAGS=-Werror`, 0 warnings (`platform/build/series-v3/`, module
+      sha256 `771be457...`; built under a 4 GiB memory cap).
+    * checkpatch reports the same items as before: the missing `Signed-off-by:`,
+      the Co-authored-by trailer, and (2/2 only) the one style CHECK.
+* **Wording** (commit message and this report), from Fable's round-3 review:
+  * Unused grants are unmapped "within one 100 ms interval of expiry, plus the
+    same timer rounding (up to ~8 ms) as stock". The 96 ms model figure only
+    covers a single batch of grants. A later batch whose predecessor's unmap
+    work is still pending can be unmapped up to ~106-107 ms after its expiry,
+    against 103 ms for an idle stock ring. Stock has the same 101-108 jiffy
+    period right after a request wakes it.
+  * Purges can be 100 jiffies apart instead of stock's 101 (`time_after_eq()`
+    against `time_after()`). That means about 1 % more grant-tree walks on a
+    ring that never sleeps at HZ=1000, and 10 % at HZ=100.
+* **Optional polish, not taken (left to the maintainers)**, so that the reviewed
+  and tested code stays exactly as it is:
+  * Gemini: read `pgrant_timeout` once per check. `persistent_gnt_timeout()` and
+    the expiry computation read it twice. If root writes 0 in between, one scan
+    treats an unused grant as expired and unmaps it. This is harmless, and stock
+    also reads it twice in the source.
+  * Gemini: on 64-bit, use `MAX_SCHEDULE_TIMEOUT` for the "nothing can expire"
+    sleep, to avoid arming a timer on every idle sleep
+    (`BITS_PER_LONG < 64 ? MAX_JIFFY_OFFSET : MAX_SCHEDULE_TIMEOUT`).
+  * Fable: split v3 into three patches: publish-after-init, the timeout helper
+    (it changes the meaning of timeouts above 49.7 days, which wrapped in
+    stock), and the idle sleep. Also `smp_store_mb()` on the thread side.
+* **Freezer fix tested in the lab** (the test Fable's round-3 review asked
+  for): stock fails to freeze, the patched module freezes and the ring stays
+  halted after the thaw (§1.9).
+
 ### Round 3 (2026-12-08), after the round-2 reviews of v2
 
 Reviews of v2:
@@ -39,9 +91,9 @@ The v2 -> v3 diff only touches `blkback.c` (+42/-25 lines):
 |---|---|---|
 | 1 | Missing barrier: a kick could be lost | `smp_mb()` right after `WRITE_ONCE(ring->kicked, false)`, as for `waiting_reqs`, **and** `smp_mb()` in `xen_blkif_ring_kick()` before the flag is set. The kernel memory model needs both: this is its "R" pattern (`tools/memory-model/litmus-tests/R+fencembonceonces.litmus`: "weakening either of the barriers would cause the resulting test to be allowed"). On x86, which keeps stores in order, the first barrier alone is enough; the second one matters for arm64 dom0s. |
 | 2 | No expiry when grants never expire | `purge_persistent_gnt()` only sets `pgnt_expires_valid` when `persistent_grant_unused_seconds` is not 0. That setting no longer costs an extra grant-tree walk per request burst. |
-| 3 | Purge at most every 100 ms, as stock | `xen_blkif_pgnt_expired()` is removed; the purge condition is again only `time_after_eq(jiffies, next_lru)`. The idle sleep now targets the later of the oldest grant's expiry and `next_lru`. |
+| 3 | Purge at most every 100 ms, as stock | `xen_blkif_pgnt_expired()` is removed; the purge condition is again only `time_after_eq(jiffies, next_lru)`. The idle sleep now targets the later of the oldest grant's expiry and `next_lru`. *Round 4:* purges are at least 100 jiffies apart, against 101 in stock (`time_after()`). |
 | 4 | Gemini's polish | New `pgrant_timeout_jiffies()` = `min_t(u64, (u64)secs * HZ, MAX_JIFFY_OFFSET)`, used by `persistent_gnt_timeout()` and by the expiry computation. `secs_to_jiffies()` itself multiplies in the argument's type (32 bits) and would wrap like `HZ * pgrant_timeout`. Plus `READ_ONCE(vbd->size)` at the loop top. |
-| 5 | Wording | The commit message and this report now say "unmapped within one 100 ms interval of expiry, as before" instead of "at once", and list the two bounded extra-work cases. §1.4 item 4 now names all the contexts disconnect runs in. |
+| 5 | Wording | The commit message and this report now say "unmapped within one 100 ms interval of expiry, as before" instead of "at once" (*round 4:* "plus the same timer rounding, up to ~8 ms, as stock"), and list the two bounded extra-work cases. §1.4 item 4 now names all the contexts disconnect runs in. |
 | 6 | Pre-existing freezer finding | Recorded separately in §1.9, with a separate one-line patch proposal. It is not part of v3. |
 | 7 | **New, found while preparing v3:** on 32-bit kernels the purge could stop for weeks | v1, v2 and v3-rc1 slept with `MAX_SCHEDULE_TIMEOUT` when nothing could expire. On a 32-bit kernel, after more than 2^31 jiffies of idleness (24.8 days at HZ=1000), `time_after_eq(jiffies, next_lru)` is false, so after the I/O resumed the purge would not run for up to 24.8 more days. v3 sleeps at most `MAX_JIFFY_OFFSET` (12.4 days on 32-bit), and each such timeout runs the purge check. **Model only** (`platform/scripts/jiffies32-model.py`, output in `platform/evidence/jiffies32-model-output.txt`), first purge after the I/O resumes, for idle times of 0-120 days: v3-rc1 up to 24.8 days late in 398 of 966 cases; v3 and stock at most 0.1 s. Cost on 64-bit: the idle wait now arms a timer, which the timer wheel fires after about 12 days; the thread then goes back to sleep without running its loop. Nothing was run on a 32-bit kernel. |
 
@@ -83,7 +135,8 @@ in below.
     Measured live: no later than stock (§1.6). *Round 3 correction:* that
     precision held only for the oldest batch of grants, and v2 could purge more
     often than every 100 ms. v3 keeps the stock purge limit. The correct
-    statement is "within one 100 ms interval of expiry, as before".
+    statement is "within one 100 ms interval of expiry, plus the same timer
+    rounding (up to ~8 ms) as stock".
   * **Negative timeout fixed** (Gemini bug 2). v1 read `jiffies` twice when it
     computed the sleep time. A tick in between could pass a negative timeout to
     `schedule_timeout()`, which prints an error and a stack dump. v2 reads
@@ -99,7 +152,7 @@ in below.
     * The unmap check uses `time_after_eq()` and also runs when the expiry is
       reached (Gemini bug 3). *Round 3:* the "also runs when the expiry is
       reached" part was removed again; the purge runs at most once per 100 ms,
-      as in stock.
+      as in stock (at least 100 jiffies apart, against 101 in stock).
     * `vbd->size` and `buffer_squeeze_end` use `READ_ONCE()`/`WRITE_ONCE()`
       where they are shared (Gemini 4).
     * `reclaim_memory()` also checks `be->blkif`. This is defensive only:
@@ -133,7 +186,7 @@ in below.
 
 | # | Finding | Evidence tier | Typical desktop impact | Fix |
 |---|---|---|---|---|
-| 1 | Every xen-blkback ring thread wakes ~10 times/s while idle | Source (exact tag); lab dom0 (56-80 rings, 9.6/s each); two-qube tests in throwaway qubes (lab, a qube as backend): v3 0 idle wake-ups vs 9.6/s per ring, 224 MiB verified I/O, grants unmapped within ~100 ms of expiry as stock, parameter wake-up OK (§1.6); v2 also passed resize, memory-pressure, freezer, unload and Fable's hostile-frontend runs; built with the kernel's own compiler | ~70-80 rings on a typical desktop: ~700 wake-ups/s in dom0, each a timer expiry and often a wake-up IPI | `patches/platform-linux-xen-blkback-idle-wakeups-v3.patch` (dom0 kernel; conditions before shipping in §1.8); stop-gap: fewer queues |
+| 1 | Every xen-blkback ring thread wakes ~10 times/s while idle | Source (exact tag); lab dom0 (56-80 rings, 9.6/s each); two-qube tests in throwaway qubes (lab, a qube as backend): v3 0 idle wake-ups vs 9.6/s per ring, 224 MiB verified I/O, grants unmapped within ~100 ms of expiry as stock, parameter wake-up OK (§1.6); v2 also passed resize, memory-pressure, freezer, unload and Fable's hostile-frontend runs; built with the kernel's own compiler | ~70-80 rings on a typical desktop: ~700 wake-ups/s in dom0, each a timer expiry and often a wake-up IPI | `patches/platform-linux-xen-blkback-series-v3-2of2-idle-wakeups.patch` (v3, patch 2/2 after the freezer fix; dom0 kernel; conditions before shipping in §1.8); stop-gap: fewer queues |
 | 2 | dom0 "CAL" IPIs (~455-557/s at idle) are wake-up IPIs; ~60 % wake blkback ring threads | Source; lab (Fable's ftrace attribution: 1522 of 2455 CAL in 5 s) | Falls with #1 | None beyond #1 |
 | 3 | KFENCE re-arms a non-deferrable 100 ms timer in every Qubes kernel | Real hardware (9.6 runs/s in this qube); lab A/B | Up to 10 timer wake-ups/s per running kernel. Lab, idle qube, `kfence.deferrable=1`: KFENCE 9.6 -> 6.2 runs/s, timer interrupts 82 -> 65/s | Maintainer trade-off (it also samples less): boot option `kfence.deferrable=1` (preferred, easy to revert) or `CONFIG_KFENCE_DEFERRABLE=y` |
 | 4 | Stubdomain QEMU refreshes the emulated VGA every 30 ms with no viewer (sys-net, sys-usb by default) | Source; syntax-level compile check of both patch variants; lab CPU-time A/B by Fable (the display is about 90 % of an idle stubdomain's CPU time); the wake-up rate itself cannot be measured in the lab | ~33 stubdomain wake-ups/s per HVM qube (from source) | `patches/platform-qubes-gui-agent-xen-hvm-stubdom-idle-refresh.patch` (main, R4.4) and `...-idle-refresh-release4.3.patch` (R4.3) |
@@ -238,10 +291,13 @@ v1 and v2 are listed in the changelog. What v3 does:
      expires (recorded by `purge_persistent_gnt()` while it walks the tree anyway),
      and when the next purge is allowed (`next_lru`). Sleep at most 7/8 of the
      remaining time, then look again.
-   * The purge itself keeps the stock rule: at most once per 100 ms.
+   * The purge itself keeps the stock limit of once per 100 ms. It can run
+     100 jiffies after the previous one, where stock's `time_after()` needs 101:
+     about 1 % more grant-tree walks on a ring that never sleeps at HZ=1000
+     (10 % at HZ=100).
    * Result: unused grants are unmapped **within one 100 ms interval of their
-     expiry, as before**, at the cost of a few wake-ups per expiry instead of 600
-     a minute.
+     expiry, plus the same timer rounding (up to ~8 ms) as stock**, at the cost
+     of a few wake-ups per expiry instead of 600 a minute.
    * Why 7/8: timer-wheel timeouts never fire early, and fire late by at most
      8/63 of the timeout (about 1/8; `kernel/time/timer.c`, where level 0
      rounds up by 1 jiffy). So a 7/8 sleep wakes up at most 1 jiffy after the
@@ -258,6 +314,12 @@ v1 and v2 are listed in the changelog. What v3 does:
      | v1 | 4.1 s (32.8 s at 600 s) | | |
      | v2 | 1 ms | | 4-5 |
      | v3 | 96 ms | 51 ms | 4-5 (5-7 at 600 s) |
+
+     The model covers one batch of grants. A later batch whose predecessor's
+     unmap work is still pending is unmapped up to ~106-107 ms after its
+     expiry, against 103 ms for an idle stock ring (Fable's round-3 model).
+     The thread then sleeps a plain 100 ms timeout, which the timer wheel
+     rounds up by 1-8 jiffies, as in stock.
 2. **Suspend**: the first wait is `wait_event_freezable_timeout()`, so a thread
    that sleeps for a long time can still be frozen.
 3. **Explicit wake-ups replace the periodic one** (`xen_blkif_ring_kick()`, a flag
@@ -298,8 +360,10 @@ v1 and v2 are listed in the changelog. What v3 does:
 5. **Intended behaviour changes: none.**
    * Parameter writes still reach idle rings.
    * The resize latency bound is unchanged (100 ms).
-   * Unused grants are unmapped within one 100 ms interval of expiry, as before.
-   * The purge runs at most once per 100 ms, as before.
+   * Unused grants are unmapped within one 100 ms interval of expiry, plus the
+     same timer rounding (up to ~8 ms) as stock.
+   * The purge runs at most once per 100 ms (at least 100 jiffies apart; stock
+     101).
    * **Two bounded cases of extra work** (found by Fable). Both need an admin to
      resize the backing device; a frontend cannot cause either on its own:
      * (a) On a resize every ring of the VBD runs `xen_vbd_resize()`: N xenstore
@@ -454,8 +518,9 @@ idle behaviour and resize. The two-qube runs above replace it.
     once the pools are empty (measured with v2, §1.6).
   * Bounded extra work: the two admin-triggered cases in §1.4 item 5.
 * **Invariant 2:** grant revocation, scrubbing and IOMMU are untouched. Unused
-  grants are unmapped within one 100 ms interval of expiry, as before, and the
-  cap on persistent grants per ring is unchanged. Fable's round-2 run against
+  grants are unmapped within one 100 ms interval of expiry, plus the same
+  timer rounding as stock, and the cap on persistent grants per ring is
+  unchanged. Fable's round-2 run against
   v2: a frontend that stopped reading responses and then died still had all
   its grants unmapped on time.
 * **Invariant 4:** online resize, the grant timeout, memory pressure, parameter
@@ -466,7 +531,8 @@ idle behaviour and resize. The two-qube runs above replace it.
 ### 1.8 Regression risk and conditions before shipping
 
 **Risk: low to medium.**
-* The reviews found no blocking defect in v2.
+* The reviews found no blocking defect in v2. In round 3 both reviewers found
+  no defect in v3 and called it ready for an RFC.
 * v3 only adds the small fixes listed in the changelog, and passed one live
   re-test.
 * The publish-before-init fix is argued from source; tests only ran that path.
@@ -490,14 +556,25 @@ is met yet):
    `git apply --check` is not a build.
 7. **Real-hardware numbers for the benefit**: wake-ups and package C-state
    residency in dom0. The lab can only count wake-ups.
-8. **A decision on the halted-ring freezer issue** (§1.9), tested on a private
-   dom0 first.
+8. **The freezer fix** (§1.9, patch 1/2): it passed one lab test in a qube
+   (stock fails to freeze, the patched module freezes). It still needs dom0 as
+   the backend and real S3, then a maintainer decision.
 9. **A `Signed-off-by:`** from the person who submits it (xen-devel; maintainers
    Roger Pau Monné and Juergen Gross), or carry it in `qubes-linux-kernel`.
 10. **The round-2 lab tests repeated with v3**: resize, memory-pressure kicks,
     freezer, and Fable's hostile frontend. v3 changed code they exercised; the
     round-3 re-test covered only idle, I/O, grant expiry, a parameter change
     and unload.
+
+For an RFC cover letter (Fable, round 3), state the testing as it is:
+* v3 had one lab run with a qube as the backend and a normal Linux frontend.
+* The hostile-frontend, resize, memory-pressure and freezer tests of the perf
+  patch ran on v2 only. The freezer fix had one run in a qube.
+* There was no dom0 backend and no real suspend. Only 2 rings were used, on
+  x86-64 only. arm64 and 32-bit were covered by reasoning and models only.
+
+The submitter must also add a `Signed-off-by:` and credit tool help as described
+in `Documentation/process/coding-assistants.rst` (mainline).
 
 For upstream only (Qubes OS is x86-64 only): the second barrier and the 32-bit
 sleep cap were checked against the kernel memory model's documented litmus
@@ -524,15 +601,34 @@ the kernel mailing list archive could not be searched from the lab host.
 * **Not tested:** dom0 as the backend, and real S3 with the Qubes suspend scripts.
   Whether a qube can stop the host from suspending this way is an open question.
   **No security impact demonstrated.**
-* **Proposal for the kernel maintainers**, separate from the idle-wake-up patch:
-  `patches/platform-linux-xen-blkback-halted-ring-freezable.patch` (commit
-  `0bf1c42`, tag `blkback-halted-ring-freezable`). It is one change: the wait
-  becomes `wait_event_freezable(ring->shutdown_wq, kthread_should_stop())`;
-  `kthread_stop()` still ends it.
-  * Checked: built on stock 6.18.64 with gcc 14.3.1, `W=1 -Werror`, 0 warnings;
-    `git apply --check` passes on v7.3.7 and mainline.
-  * **Not run.** Before proposing it, run the verifier's bogus-index +
-    `pm_test=freezer` case with it, and test it on a private dom0.
+* **Proposal for the kernel maintainers**, separate from the idle-wake-up patch
+  and first in the series:
+  `patches/platform-linux-xen-blkback-series-v3-1of2-halted-ring-freezable.patch`
+  (the same change as `patches/platform-linux-xen-blkback-halted-ring-freezable.patch`;
+  commit `b9befaa`, tag `blkback-halted-ring-freezable`, cut on stock v6.18.64).
+  It is one change: the wait becomes
+  `wait_event_freezable(ring->shutdown_wq, kthread_should_stop())`.
+  * Checked: built on stock 6.18.64 with gcc 14.3.1, `W=1 -Werror`, 0 warnings
+    (module sha256 `dff1676f...`); applies to v7.3.7 and mainline without an
+    offset.
+  * **Tested in the lab (round 4), one run:** Fable's round-2 case again, with
+    `platform/scripts/orchestrate-freezer.sh` (log
+    `platform/evidence/live-freezer-two-qube.log`). Two throwaway qubes, both
+    removed afterwards: the backend `pb-platform-1`, and `pb-platform-2`
+    running Fable's userspace frontend (`ufront.py`) as root. The frontend
+    wrote a bogus request index, then `pm_test=freezer` ran in the backend qube
+    while the ring was halted:
+
+    | | Stock 6.18.64 (control) | Stock + the patch (module `dff1676f...`) |
+    |---|---|---|
+    | Ring halted | yes ("Halting ring processing") | yes |
+    | `echo freeze > /sys/power/state` with `pm_test=freezer` | **rc=1 (EBUSY) after 20.12 s**: "Freezing remaining freezable tasks failed after 20.000 seconds (1 tasks refusing to freeze ...)", stack in `xen_blkif_schedule` | **rc=0 after 5.51 s** (5 s of it is the test delay): "Freezing remaining freezable tasks completed (elapsed 0.001 seconds)" |
+    | After the thaw | thread asleep (`S`) in `xen_blkif_schedule` | thread asleep (`S`) in `xen_blkif_schedule`; the frontend's next notify, about 30 s after the thaw, got **0 responses**: the ring stays halted |
+    | Frontend disconnects, reconnects with 2 rings, verified I/O | OK | OK: `kthread_stop()` still ends the freezable wait |
+    | Backend kernel log, problem lines | none | none |
+
+  * Still not tested: dom0 as the backend, real S3 (see above), and a debug
+    kernel.
 
 ---
 
@@ -791,7 +887,7 @@ the kernel mailing list archive could not be searched from the lab host.
 
 ## 8. Adversarial review status
 
-Four reviews have been done, each counted once:
+Six reviews have been done, each counted once:
 
 | Round | Reviewer | What it covered | Verdict | Report |
 |---|---|---|---|---|
@@ -799,17 +895,18 @@ Four reviews have been done, each counted once:
 | 1 | google/gemini-4-carbon | Round-1 report; source and objdump only | Same crash window, double `jiffies` read, release4.3 stubdomain mismatch, compaction downgraded | `notes/verify-platform-gemini.md` |
 | 2 | anthropic/claude-fable-5-2 | v2; ran a hostile userspace frontend in the lab | No blocking defect. "No-ship to users; RFC after small fixes" | `notes/verify-platform-fable-r2.md` |
 | 2 | google/gemini-4-carbon | v2; source, objdump, wheel arithmetic | "Conditional ship": test in dom0 and real S3, Signed-off-by, 32-bit polish | `notes/verify-platform-gemini-r2.md` |
+| 3 | anthropic/claude-fable-5-2 | v3 and the freezer fix; source, models, and their own reading of the live run | No defect. "Ready to send as an RFC"; wording corrections (applied in round 4); freezer fix: "hold until tested" (now tested, §1.9) | `notes/verify-platform-fable-r3.md` |
+| 3 | google/gemini-4-carbon | v3; source and objdump | Ready for an RFC; optional polish (not taken, listed in the round-4 changelog) | `notes/verify-platform-gemini-r3.md` |
 
-Every defect and correction from these four reviews is addressed in v2 or v3
-(see the changelog). Two exceptions are deliberate:
+Every defect and correction from these six reviews is addressed in v2, v3 or
+the round-4 wording (see the changelog). Two exceptions are deliberate:
 * Fable's optional "do the resize in one ring only" is not done. The duplicate
   work is listed as bounded instead.
 * The freezer side finding is kept separate (§1.9).
 
-v3 itself (including the second barrier and the 32-bit sleep cap, changelog
-items 1 and 7) and the freezer one-liner have not been reviewed adversarially
-yet. The author of this report compile-checked both and re-tested the final
-v3 live once in two throwaway qubes (§1.6). The freezer one-liner was not run.
+Round 4 changed no code: wording, the series order and the freezer test
+only. The optional polish the round-3 reviewers listed is left to the
+maintainers (round-4 changelog).
 
 ## 9. Files
 
@@ -818,12 +915,19 @@ All paths are relative to `aws:/srv/qubes-lab/runs/perf-broad-20261208/`.
 * **Report:** `notes/platform.md` (this file).
 * **Patches** (git format-patch; commits on branch `fix/security-hardening` of
   small import repos `platform/kpatch`, `platform/stubgui`, `platform/stubgui-r43`):
-  * `patches/platform-linux-xen-blkback-idle-wakeups-v3.patch`: commit `e0c6a95`,
-    tag `blkback-idle-v3`, against Linux v6.18.64. **Current.** The build used
-    for the first live re-test is tag `blkback-idle-v3-rc1` (commit `a1e019b`).
-  * `patches/platform-linux-xen-blkback-halted-ring-freezable.patch`: commit
-    `0bf1c42` (on top of v3; also applies to stock). A separate proposal
-    (§1.9), not part of the perf patch, not run.
+  * **Current: a 2-patch series, in this order** (against Linux v6.18.64):
+    * 1/2 `patches/platform-linux-xen-blkback-series-v3-1of2-halted-ring-freezable.patch`:
+      commit `b9befaa`, tag `blkback-halted-ring-freezable`; the same change as
+      `patches/platform-linux-xen-blkback-halted-ring-freezable.patch`. Tested
+      once in the lab (§1.9).
+    * 2/2 `patches/platform-linux-xen-blkback-series-v3-2of2-idle-wakeups.patch`:
+      commit `2da5439`, tag `blkback-series-v3`: v3 with the round-4 commit
+      message.
+  * `patches/platform-linux-xen-blkback-idle-wakeups-v3.patch`: v3 as reviewed
+    in round 3 (commit `e0c6a95`, tag `blkback-idle-v3`; same code as 2/2, older
+    commit message). Other tags: `blkback-idle-v3-rc1` (`a1e019b`, the build of
+    the first live re-test) and `blkback-halted-ring-freezable-on-v3`
+    (`0bf1c42`, the freezer fix cut on top of v3).
   * `patches/platform-linux-xen-blkback-idle-wakeups-v2.patch` (tag
     `blkback-idle-v2`) and `...-idle-wakeups.patch` (v1, tag `blkback-idle-v1`):
     superseded, kept for reference only.
@@ -831,12 +935,15 @@ All paths are relative to `aws:/srv/qubes-lab/runs/perf-broad-20261208/`.
     (R4.4), against `9c7c030`.
   * `patches/platform-qubes-gui-agent-xen-hvm-stubdom-idle-refresh-release4.3.patch`:
     release4.3, against `397b35c`.
-* **Builds:** `platform/build/{orig,v3,freezable-on-stock}/` (`build-W1.log`,
-  `xen-blkback.ko`; v3 sha256 `5b2f3750...`, freezable-on-stock `dff1676f...`).
+* **Builds:** `platform/build/{orig,v3,freezable-on-stock,series-v3}/`
+  (`build-W1.log`, `xen-blkback.ko`; v3 sha256 `5b2f3750...`, freezable-on-stock
+  `dff1676f...`, series-v3 (v3 plus the freezer fix) `771be457...`).
   Older builds: `platform/build/v3-rc1/` (`7232e4ac...`), `platform/build/v2/`
   (`9790033a...`) and `platform/build/patched/` (v1, `9fd66a4e...`).
 * **Scripts:** `platform/scripts/`:
   * `orchestrate-v3.sh`: round-3 re-test.
+  * `orchestrate-freezer.sh`: round-4 test of the freezer fix (stock control
+    and patched).
   * `orchestrate-v2.sh`, `orchestrate-v2b.sh`: round-2 two-qube tests.
   * `wheel-model.py`: timer-wheel model of stock, v1, v2 and v3.
   * `jiffies32-model.py`: 32-bit jiffies model of the purge check (round 3,
@@ -849,11 +956,13 @@ All paths are relative to `aws:/srv/qubes-lab/runs/perf-broad-20261208/`.
   * `stubgui-syntax-check.md`: how the stubdomain patches were syntax-checked.
 * **Evidence:** `platform/evidence/`:
   * `live-v3-two-qube.log` (final v3), `live-v3-rc1-two-qube.log` (v3-rc1);
+  * `live-freezer-two-qube.log` (round 4, freezer fix and stock control);
   * `live-v2-two-qube-run1.log`, `live-v2-two-qube-run2.log`;
   * `live-blkback-ab.txt` (round 1);
   * `dom0-sample1.txt`, `kfence-ab.txt`, `realhw-workqueue-20s.txt`;
   * `wheel-model-output.txt`, `jiffies32-model-output.txt`,
-    `v3-build-checkpatch.txt`, `v3-apply-check.txt`, `v2-apply-check.txt`,
+    `v3-build-checkpatch.txt`, `v3-apply-check.txt`, `series-v3-apply-check.txt`,
+    `v2-apply-check.txt`,
     `stubgui-syntax-check.txt`.
 * **Verifier material:** `verify-platform-fable/`, `verify-platform-fable-r2/`.
 * **Sources used for line numbers:** `platform/src/` (exact upstream files,

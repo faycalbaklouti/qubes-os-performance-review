@@ -1,4 +1,4 @@
-From 4aef46467b4ca16f9c28d1a04c8885d615ebb611 Mon Sep 17 00:00:00 2001
+From f5d9bc946595a409545144b1be8798cb0527583c Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 02:42:54 +0000
 Subject: [PATCH 4/4] qui-domains: read the disk usage of a qube when its
@@ -16,17 +16,44 @@ Read the disk usage the first time the tooltip is about to be shown
 (query-tooltip) and keep it, as before. Qubes running at widget start
 still get it right away. The tooltip text is the same.
 
+If qubesd does not answer at that moment, show no tooltip, log it once
+for that qube and try again on the next query. The used and the maximum
+size are stored together, so a failure between the two reads cannot
+leave only one of them set.
+
 Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
 ---
- qui/decorators.py         | 16 ++++++++++++++--
- qui/tests/test_domains.py | 34 +++++++++++++++++++++++++++++++++-
- 2 files changed, 47 insertions(+), 3 deletions(-)
+ qui/decorators.py         | 39 ++++++++++++++++----
+ qui/tests/test_domains.py | 75 ++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 107 insertions(+), 7 deletions(-)
 
 diff --git a/qui/decorators.py b/qui/decorators.py
-index 129f1ca..c9e5347 100644
+index 461c01a..2d33ac9 100644
 --- a/qui/decorators.py
 +++ b/qui/decorators.py
-@@ -60,6 +60,10 @@ class DomainDecorator(PropertiesDecorator):
+@@ -13,10 +13,13 @@ from qubesadmin import exc
+ from qubesadmin.utils import size_to_human
+ 
+ import gettext
++import logging
+ 
+ t = gettext.translation("desktop-linux-manager", fallback=True)
+ _ = t.gettext
+ 
++logger = logging.getLogger("qui-domains")
++
+ #: Icon pixel size at the default 96 DPI; scaled up by :func:`icon_size`.
+ BASE_ICON_SIZE = 16
+ 
+@@ -69,6 +72,7 @@ class DomainDecorator(PropertiesDecorator):
+             self.netvm_name = None
+             self.cur_storage = None
+             self.max_storage = None
++            self.storage_error_logged = False
+ 
+             self.updates_available = False
+             self.outdated = False
+@@ -77,6 +81,10 @@ class DomainDecorator(PropertiesDecorator):
              self.label = Gtk.Label(xalign=0)
              if self.vm:
                  self.label.set_label(self.vm.name)
@@ -37,35 +64,50 @@ index 129f1ca..c9e5347 100644
              else:
                  self.label.set_markup(_("<b>Qube</b>"))
              self.pack_start(self.label, False, False, 0)
-@@ -157,17 +161,19 @@ class DomainDecorator(PropertiesDecorator):
+@@ -174,17 +182,21 @@ class DomainDecorator(PropertiesDecorator):
                          _("None") if not self.netvm_name else str(self.netvm_name)
                      )
  
 -                if not self.cur_storage or storage_changed:
 +                if storage_changed:
                      try:
-                         self.cur_storage = self.vm.get_disk_utilization() / 1024**3
+-                        self.cur_storage = self.vm.get_disk_utilization() / 1024**3
++                        cur_storage = self.vm.get_disk_utilization() / 1024**3
                      except (exc.QubesDaemonNoResponseError, KeyError):
-                         self.cur_storage = 0
+-                        self.cur_storage = 0
++                        cur_storage = 0
  
 -                if not self.max_storage or storage_changed:
                      try:
-                         self.max_storage = self.vm.volumes["private"].size / 1024**3
+-                        self.max_storage = self.vm.volumes["private"].size / 1024**3
++                        max_storage = self.vm.volumes["private"].size / 1024**3
                      except (exc.QubesDaemonNoResponseError, KeyError):
-                         self.max_storage = 0
+-                        self.max_storage = 0
++                        max_storage = 0
++                    # both or neither, if qubesd stops answering in between
++                    self.cur_storage, self.max_storage = cur_storage, max_storage
 +                elif self.cur_storage is None:
 +                    # not read yet, on_query_tooltip() will do it
 +                    return
  
                  if self.max_storage == 0:
                      perc_storage = 0
-@@ -205,6 +211,12 @@ class DomainDecorator(PropertiesDecorator):
+@@ -222,6 +234,21 @@ class DomainDecorator(PropertiesDecorator):
  
              self.label.set_tooltip_markup(tooltip)
  
 +        def on_query_tooltip(self, *_args):
 +            if self.cur_storage is None:
-+                self.update_tooltip(storage_changed=True)
++                try:
++                    self.update_tooltip(storage_changed=True)
++                except exc.QubesException as ex:
++                    # no tooltip rather than a wrong one, try again on the
++                    # next query; this runs on every pointer motion
++                    if not self.storage_error_logged:
++                        logger.warning(
++                            "Cannot read the disk usage of %s: %s", self.vm.name, ex
++                        )
++                        self.storage_error_logged = True
 +            # let Gtk show the tooltip markup set by update_tooltip()
 +            return False
 +
@@ -73,19 +115,27 @@ index 129f1ca..c9e5347 100644
          namebox = DomainDecorator.VMName(self.vm)
          return namebox
 diff --git a/qui/tests/test_domains.py b/qui/tests/test_domains.py
-index f98a2d1..736f302 100644
+index 3b82450..7f2f3c9 100644
 --- a/qui/tests/test_domains.py
 +++ b/qui/tests/test_domains.py
-@@ -26,7 +26,7 @@ def widget_factory(monkeypatch):
+@@ -5,6 +5,7 @@
+ import pytest
+ 
+ import qui.tray.domains as domains_widget
++from qubesadmin import exc
+ from qubesadmin.tests.mock_app import MockDispatcher, MockQube, MockQubes
+ 
+ 
+@@ -26,7 +27,7 @@ def widget_factory(monkeypatch):
      )
      widgets = []
  
--    def create(*, running=True, guivm="dom0", gui="1"):
-+    def create(*, running=True, guivm="dom0", gui="1", halted=()):
+-    def create(*, running=True, guivm="dom0", gui="1", local_name="dom0"):
++    def create(*, running=True, guivm="dom0", gui="1", local_name="dom0", halted=()):
          qapp = MockQubes()
+         qapp._local_name = local_name
          qapp._qubes["untrusted"] = MockQube(
-             name="untrusted",
-@@ -35,6 +35,8 @@ def widget_factory(monkeypatch):
+@@ -36,6 +37,8 @@ def widget_factory(monkeypatch):
              guivm=guivm,
              features={"gui": gui},
          )
@@ -94,10 +144,31 @@ index f98a2d1..736f302 100644
          for mock_vm in qapp._qubes.values():
              mock_vm.features["expert-mode"] = None
              mock_vm.features.setdefault("gui", None)
-@@ -154,6 +156,36 @@ def test_change_of_qube_without_row(widget_factory, event, kwargs, caplog):
-     assert not caplog.records
+@@ -170,6 +173,76 @@ def test_local_gui_domain_like_dom0(widget_factory, monkeypatch):
+     assert "untrusted" not in unpaused
  
  
++WORK_TOOLTIP = (
++    "<b>work</b>"
++    "\nTemplate: <b>fedora-36</b>"
++    "\nNetworking: <b>sys-firewall</b>"
++    "\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>"
++)
++
++
++def start_qube(widget, name):
++    """Start a qube that was halted at widget start, return its row's label."""
++    widget.dispatcher.handle(name, "domain-pre-start")
++    widget.qapp._qubes[name].running = True
++    widget.qapp.update_vm_calls()
++    widget.dispatcher.handle(name, "domain-start")
++    return widget.menu_items[widget.qapp.domains[name]].name.label
++
++
++def query_tooltip(label):
++    return label.emit("query-tooltip", 0, 0, False, domains_widget.Gtk.Tooltip())
++
++
 +def test_storage_read_when_tooltip_shown(widget_factory):
 +    halted = ["personal", "work"]
 +    widget = widget_factory(halted=halted)
@@ -107,25 +178,44 @@ index f98a2d1..736f302 100644
 +        if call[0] in halted and call[1].startswith("admin.vm.volume.")
 +    ]
 +
-+    vm = widget.qapp.domains["work"]
-+    widget.dispatcher.handle("work", "domain-pre-start")
-+    widget.qapp._qubes["work"].running = True
-+    widget.qapp.update_vm_calls()
-+    widget.dispatcher.handle("work", "domain-start")
++    label = start_qube(widget, "work")
 +    widget.qapp.actual_calls.clear()
-+    label = widget.menu_items[vm].name.label
 +    for _ in range(2):
-+        assert label.emit("query-tooltip", 0, 0, False, domains_widget.Gtk.Tooltip())
-+    assert label.get_tooltip_markup() == (
-+        "<b>work</b>"
-+        "\nTemplate: <b>fedora-36</b>"
-+        "\nNetworking: <b>sys-firewall</b>"
-+        "\nPrivate storage: <b>0.75GB/1.00GB (75.0%)</b>"
-+    )
++        assert query_tooltip(label)
++    assert label.get_tooltip_markup() == WORK_TOOLTIP
 +    # read once, not on every query
 +    assert [call[1] for call in widget.qapp.actual_calls] == [
 +        "admin.vm.volume.List"
 +    ] + ["admin.vm.volume.Info"] * 5
++
++
++def test_storage_tooltip_while_qubesd_is_down(widget_factory, caplog, capfd):
++    widget = widget_factory(halted=["work"])
++    label = start_qube(widget, "work")
++    answering = widget.qapp.qubesd_call
++    calls = []
++
++    def stops_answering(*args, **kwargs):
++        # qubesd stops after the disk usage, before the private volume size
++        calls.append(args)
++        if len(calls) > 5:
++            raise exc.QubesDaemonCommunicationError("Failed to connect to qubesd")
++        return answering(*args, **kwargs)
++
++    widget.qapp.qubesd_call = stops_answering
++    for _ in range(3):
++        query_tooltip(label)
++    # no tooltip rather than half-read numbers, one log line, no traceback
++    assert label.get_tooltip_markup() is None
++    assert [record.getMessage() for record in caplog.records] == [
++        "Cannot read the disk usage of work: Failed to connect to qubesd"
++    ]
++    assert "Traceback" not in capfd.readouterr().err
++
++    # qubesd is back: the next query shows the right tooltip
++    del widget.qapp.qubesd_call
++    assert query_tooltip(label)
++    assert label.get_tooltip_markup() == WORK_TOOLTIP
 +
 +
  def test_disconnect_guivm_reset_handler(widget_factory):

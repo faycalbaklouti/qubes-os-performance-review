@@ -1,4 +1,4 @@
-From cd5dd0a7b8a5ba7a4c5765417f638dc860967fa0 Mon Sep 17 00:00:00 2001
+From d79e5af39588e8069782d39973581ffa2b2a2b03 Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 02:40:57 +0000
 Subject: [PATCH 2/2] vmupdate: print only the progress bar that changed
@@ -20,6 +20,11 @@ steps of 1%.
 
 TerminalMultiBar is no longer used; remove it and its mock from the
 tests, which now run the real printing.
+
+This must not be merged without the previous commit, "vmupdate: accept
+only finite progress values from qubes". int() is applied only to
+finite values here, so nothing crashes without it, but a qube that
+reports nan as its progress would make this print "<qube> updating nan".
 
 Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
 ---

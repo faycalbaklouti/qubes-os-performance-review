@@ -1,4 +1,4 @@
-From 38be5723a13f6dabeecd15c0a14161a2b41325b3 Mon Sep 17 00:00:00 2001
+From 8f950ea992847be04ef548958ee0904786f62adc Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 02:37:36 +0000
 Subject: [PATCH 1/2] vmupdate: accept only finite progress values from qubes
@@ -15,6 +15,14 @@ Take as progress only a finite number at the end of the line, limited
 to 0-100. Other lines are passed on as text, like any other line that
 is not progress. Progress from a well-behaving agent (0.00-100.00) is
 handled as before.
+
+One behaviour change: a value above 100 is now limited to 100, and
+reaching 100 ends the progress parsing for that qube (before, only
+exactly 100 did; after e.g. 250 parsing went on). So a stray stderr
+line that ends in a number of 100 or more, before the real end, now
+leaves that qube's bar at 100%, and its later progress lines are passed
+on as text. The final status of the qube is not affected; it comes from
+the exit code of the agent.
 
 Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
 ---

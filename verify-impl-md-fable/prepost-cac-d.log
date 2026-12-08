@@ -1,0 +1,10 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin-client tests of 1e5b4b3 on code of 9bd168a (PRE)
+E           AssertionError: Unexpected call ('vm1', 'admin.vm.CurrentState', None, None)
+FAILED qubesadmin/tests/app.py::TC_00_VMCollection::test_013_refresh_fills_power_state_cache
+1 failed, 67 passed in 0.18s
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin-client tests of 1e5b4b3 on code of 1e5b4b3 (POST)
+68 passed in 0.15s

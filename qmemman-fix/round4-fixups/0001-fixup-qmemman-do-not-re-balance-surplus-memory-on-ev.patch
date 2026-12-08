@@ -1,0 +1,36 @@
+From e080eded969af0f41772a39896039c366270b619 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 06:57:42 +0000
+Subject: [PATCH 1/2] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+tests: TC_40 run_timers() fails after 100 timer runs in one call. With
+the "try later" assignment in deferred_balance() removed (a mutation a
+reviewer tried), a waiting timer was re-armed with its old due time and
+the loop never ended; the mocked clock recorded every call, so the test
+process grew without bound and exhausted the host's memory. Test only,
+no change in behaviour.
+---
+ qubes/tests/qmemman.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index c2724da2..25c1bc0b 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -1029,7 +1029,12 @@ class TC_40_Qmemmand_balance(qubes.tests.QubesTestCase):
+         return handler.request.responses
+ 
+     def run_timers(self, until):
++        runs = 0
+         while self.timers and min(t.due for t in self.timers) <= until:
++            # A timer re-armed without its due time moving on would run here
++            # forever, and the fake clock's mock would record every call.
++            runs += 1
++            self.assertLess(runs, 100, "timers keep firing, time does not pass")
+             timer = min(self.timers, key=lambda t: t.due)
+             self.timers.remove(timer)
+             self.now = max(self.now, timer.due)
+-- 
+2.43.0
+

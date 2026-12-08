@@ -1,0 +1,26 @@
+vmupdate: print only the progress bar that changed
+
+With --just-print-progress, which the updater GUI and qubes-dom0-update
+use, every progress step of any qube printed the line of every bar,
+twice (once for the description, once for the progress). The agent
+reports progress in steps of 0.01%, so a run with N qubes could print
+2 * N * N * 10000 lines, 1.28 million for 8 qubes, and the GUI parses
+each line and queues two GTK updates for it.
+
+Let each bar print only its own line, and only when its status or its
+whole percent changes. The line format is unchanged. The GUI uses only
+the status and int(percent) of these lines, so it shows the same state
+after every event (compared on 1500 random progress traces); the
+"<qube> pending None" lines and empty lines repeated for the other bars
+are gone. The caller of qubes-dom0-update now gets the dom0 progress in
+steps of 1%.
+
+TerminalMultiBar is no longer used; remove it and its mock from the
+tests, which now run the real printing.
+
+This must not be merged without the previous commit, "vmupdate: accept
+only finite progress values from qubes". int() is applied only to
+finite values here, so nothing crashes without it, but a qube that
+reports nan as its progress would make this print "<qube> updating nan".
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

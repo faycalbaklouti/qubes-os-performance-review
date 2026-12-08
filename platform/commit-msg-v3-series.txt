@@ -1,0 +1,75 @@
+xen-blkback: don't wake up idle ring threads every 100 ms
+
+Every blkback ring thread waits for requests with a 100 ms timeout
+(LRU_INTERVAL) so that it can purge persistent grants, trim its free page
+pool and notice a resize of the backing device.  An idle ring therefore
+wakes up about 10 times per second even when there is nothing to do.
+A dom0 serving a desktop with many guests has one such thread per ring:
+guests x disks x queues (a 4 vCPU guest with 4 disks alone has 16), i.e.
+hundreds of timer wakeups and remote-wakeup IPIs per second.
+
+Only do the periodic housekeeping while it can have an effect:
+
+ - While requests are in flight, purge work is pending, the free page
+   pool is above max_buffer_pages, a memory-pressure squeeze is active,
+   the grant tree is above max_persistent_grants or overflowed, or
+   log_stats is set, keep the LRU_INTERVAL timeout, as before.
+ - Otherwise, if unused persistent grants remain and they can expire,
+   sleep until the oldest one expires (as computed by
+   purge_persistent_gnt() while it already walks the tree), but not before
+   the next purge is allowed.  Timer wheel timeouts expire up to 1/8 late,
+   so sleep at most 7/8 of the remaining time and look again.  Unused
+   grants are still unmapped within one LRU_INTERVAL of their expiry, plus
+   the same timer rounding (up to ~8 ms) as stock, and the purge still
+   runs at most once per LRU_INTERVAL; it just runs a few times per expiry
+   instead of all the time.  The purge check is now time_after_eq(), the
+   test xen_blkif_sleep_time() uses for "due", so purges can be 100
+   jiffies apart instead of 101: about 1% more tree walks on a ring that
+   never sleeps at HZ=1000 (10% at HZ=100).
+ - Otherwise sleep for as long as possible.  The limit is MAX_JIFFY_OFFSET
+   rather than MAX_SCHEDULE_TIMEOUT: on 32-bit, a ring idle for more than
+   LONG_MAX jiffies (24.8 days at HZ=1000) would otherwise find next_lru
+   in the future and not purge for up to as long again.
+
+Things that used to be noticed by the periodic wakeup now wake the
+threads explicitly:
+
+ - reclaim_memory() (memory pressure) kicks rings whose free page pool is
+   not empty, so the squeeze is applied promptly even on idle rings
+   (before, an idle ring saw the 10 ms squeeze window only by chance).
+ - Writing max_buffer_pages, max_persistent_grants,
+   persistent_grant_unused_seconds or log_stats kicks all rings, so that
+   e.g. lowering the grant timeout still takes effect on idle rings.
+ - Online resize of the backing device is detected by one delayed work
+   that polls the size of all VBDs every 100 ms and kicks all rings of a
+   VBD whose size changed; the resize itself is still done by the ring
+   threads.  The interval is kept because toolstacks rely on the backend
+   noticing a resize without guest I/O: Qubes OS extends the LV and then
+   runs a guest service that reads the disk through the page cache and
+   grows the filesystem.  This leaves 10 wakeups per second for the whole
+   backend instead of 10 per ring.  As all rings of the VBD are kicked,
+   each of them may write the new size to xenstore, as can happen today
+   when the rings race.  If no ring thread can do the resize because
+   bogus requests halted them, the poll kicks them every 100 ms until the
+   frontend reconnects; each kick is a flag write and an empty wake_up().
+
+A kick sets a flag and wakes the thread.  A full barrier before setting
+and after clearing the flag makes sure that a kick sent while the thread
+handles the previous one is not lost (this is the "R" pattern of
+tools/memory-model, which needs smp_mb() on both sides).
+
+The size poll, the parameter hook and reclaim_memory() look at the rings
+of any VBD under rings_lock, so xen_blkif_alloc_rings() now initialises
+the rings before publishing them; before, the array was published first
+and its wait queues initialised afterwards.  vbd->size and
+buffer_squeeze_end are now accessed with READ_ONCE()/WRITE_ONCE() where
+they are shared, the sleep time is computed from a single read of
+jiffies, and the unused grant timeout is converted to jiffies by one
+helper, with a 64-bit multiplication clamped to MAX_JIFFY_OFFSET
+(HZ * persistent_grant_unused_seconds is an unsigned int product and
+can wrap).
+
+As the thread may now sleep for a very long time, wait in a freezable
+state so that it can still be frozen for system suspend.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

@@ -1,0 +1,23 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin-client tests of 93840cc on code of 9bd168a (PRE)
+__file__ /srv/qubes-lab/runs/perf-broad-20261208/verify-impl-md-fable/wt/qubesadmin/tools/qvm_template.py
+FAIL: test_010_extract_rpm_success (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_010_extract_rpm_success)
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[523 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[481 chars]one)]
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=1)
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[358 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[319 chars]one)]
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=2)
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[358 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[319 chars]one)]
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=3)
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[523 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[481 chars]one)]
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=4)
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[523 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[481 chars]one)]
+FAIL: test_012_extract_rpm_uncompressed (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_012_extract_rpm_uncompressed)
+AssertionError: '-n' not found in ['rpm2archive', '-']
+FAIL: test_003_import_root_img_tar_uncompressed (qubesadmin.tests.tools.qvm_template_postprocess.TC_00_qvm_template_postprocess.test_003_import_root_img_tar_uncompressed)
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin-client tests of 93840cc on code of 93840cc (POST)
+__file__ /srv/qubes-lab/runs/perf-broad-20261208/verify-impl-md-fable/wt/qubesadmin/tools/qvm_template.py
+Ran 145 tests in 0.390s
+OK (skipped=2)

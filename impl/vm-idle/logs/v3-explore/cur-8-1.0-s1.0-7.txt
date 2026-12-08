@@ -1,0 +1,82 @@
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+ELAPSED 1.0001
+F
+=================================== FAILURES ===================================
+____________ TestAgent.test_sigterm_while_trigger_socket_is_flooded ____________
+
+self = <qrexec.tests.socket.agent.TestAgent testMethod=test_sigterm_while_trigger_socket_is_flooded>
+
+    def test_sigterm_while_trigger_socket_is_flooded(self):
+        # SIGTERM must end the agent promptly even when its main loop has
+        # something to do on every iteration: here, connections queued on the
+        # trigger socket. The flood makes the agent log an error per
+        # connection, so its stderr is discarded.
+        self.start_agent(stderr=subprocess.DEVNULL)
+        self.connect_dom0()
+        flood = (
+            "import socket, sys\n"
+            "while True:\n"
+            "    s = socket.socket(socket.AF_UNIX)\n"
+            "    try:\n"
+            "        s.connect(sys.argv[1])\n"
+            "    except OSError:\n"
+            "        pass\n"
+            "    s.close()\n"
+        )
+        path = os.path.join(self.tempdir, "agent.sock")
+    
+        def backlog_full():
+            with socket.socket(socket.AF_UNIX) as sock:
+                sock.setblocking(False)
+                try:
+                    sock.connect(path)
+                except BlockingIOError:
+                    return True
+                except OSError:
+                    pass
+            return False
+    
+        flooders = [
+            subprocess.Popen([sys.executable, "-c", flood, path])
+            for _ in range(int(os.environ.get("XFLOODERS", "16")))
+        ]
+        try:
+            # wait (at most 5 s) until connections queue up on the socket
+            deadline = time.monotonic() + 5
+            while not backlog_full() and time.monotonic() < deadline:
+                time.sleep(0.01)
+            settle = float(os.environ.get("XSETTLE", "0"))
+            if settle:
+                time.sleep(settle)
+                deadline = time.monotonic() + 5
+                while not backlog_full() and time.monotonic() < deadline:
+                    time.sleep(0.01)
+            self.assertIsNone(self.agent.poll())
+            self.agent.terminate()
+            start = time.monotonic()
+            try:
+                self.agent.wait(timeout=float(os.environ.get("XWINDOW", "1")))
+            except subprocess.TimeoutExpired:
+                pass
+            elapsed = time.monotonic() - start
+            print("ELAPSED %.4f" % elapsed, file=sys.stderr)
+        finally:
+            for flooder in flooders:
+                flooder.kill()
+                flooder.wait()
+        self.agent.wait(timeout=5)
+        self.agent = None
+>       self.assertLess(
+            elapsed,
+            float(os.environ.get("XWINDOW", "1")),
+            "SIGTERM not honoured while the trigger socket was flooded",
+        )
+E       AssertionError: 1.000117208051961 not less than 1.0 : SIGTERM not honoured while the trigger socket was flooded
+
+qrexec/tests/socket/agent.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED qrexec/tests/socket/agent.py::TestAgent::test_sigterm_while_trigger_socket_is_flooded
+1 failed, 81 deselected in 2.13s

@@ -1,0 +1,63 @@
+From d5e1b9ef96deeaf122e87a01c4f9e6dbd1ebbcb3 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 06:57:42 +0000
+Subject: [PATCH 2/2] amend! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+qmemman: do not re-balance surplus memory on every meminfo update
+
+do_balance() runs on every meminfo update (a qube's used memory changed
+by 30 MB) and recomputes the targets of all qubes proportionally to
+pref_mem(). A small change in one qube therefore re-targets every qube,
+and with plenty of free memory the transfer is amplified by
+total/sum(pref). On real machines this moves GiBs of memory back and
+forth per minute while the balloon drivers in the qubes burn CPU
+following the targets. The debug log attached to
+QubesOS/qubes-issues#11121 (not diagnosed upstream) shows 4.3 balances/s,
+2.2 GiB/s of target changes and qmemmand sleeping in the do_balance()
+wait loop, with GLOBAL_LOCK held, 78% of the time.
+
+- is_balance_req_significant() added abs(xenfree - XEN_FREE_MEM_LEFT),
+  but balance() leaves 0.1% of the balanced memory free on purpose (and
+  any memory no qube can take because all are at their maxmem). The
+  fixed 150 MiB threshold thus shrank with RAM (by ~65 MiB on 64 GiB,
+  to nothing at ~150 GiB), and unassignable free memory made every
+  update significant. Count the net memory the request takes from (or
+  gives back to) Xen free memory instead.
+
+- Apply requests that only redistribute surplus memory at most once per
+  MIN_SURPLUS_BALANCE_INTERVAL_S (5s): the first one after a quiet
+  period is applied at once, later ones are postponed to the end of the
+  interval (later updates do not move it) and recomputed then from the
+  current state, from a timer in qmemmand. This limits the rate of the
+  oscillation, it does not remove its cause. Still applied at once:
+  requests that give memory to a qube below its pref_mem(), requests
+  made when Xen free memory is too low or when there is not enough
+  memory for every qube's pref_mem(), after a qube reported its usage
+  for the first time (a new qube gets its share at once), and after a
+  qube that does not hold its maxmem yet grew by more than 300 MiB since
+  the last balance (its target is not raised meanwhile, a fast growing
+  qube could run out of memory). That growth is counted only up to the
+  qube's maxmem, so a single qube cannot switch the rate limit off by
+  reporting ever larger numbers; two qubes taking turns can still have
+  every 300 MiB rise applied at once. The rate limit saves work, it is
+  not a defence against hostile qubes. do_balloon() (VM start) is not
+  changed.
+
+The timer does not balance while Xen runs a domain that qmemman does not
+know yet (#1389). force_refresh_domain_list is now set only after memory
+was freed for a new domain and cleared whenever the domain list is
+refreshed, so a stale flag cannot keep postponing the balance.
+
+qmemman-avail-mem is written whenever its value changes, also when a
+balance is skipped, postponed or aborted; after a balance it is computed
+from refreshed mem_actual (it was too low by the memory just handed
+out). When do_balance() stops waiting for a slow donor, the rest of the
+balance is scheduled instead of waiting for the next meminfo update.
+
+Related to QubesOS/qubes-issues#11121
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+-- 
+2.43.0
+

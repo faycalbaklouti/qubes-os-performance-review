@@ -1,0 +1,37 @@
+gui-common: ask for vchan read events only when the ring is full
+
+write_data() calls libvchan_buffer_space() for every message the daemon
+sends and before every poll().  With the Xen backend this always asks
+the agent to signal after its next read from the ring
+(VCHAN_NOTIFY_READ), so after every message it reads (mouse motion,
+keys, focus, ...) the agent sends an event that wakes up qubes-guid for
+nothing.  The daemon needs that event only while data waits in its
+double buffer for room in the ring.
+
+Flush the double buffer with a non-blocking libvchan_write() instead:
+libxenvchan then asks for the event only if the data does not fit, and
+re-reads the free space after asking, so no wakeup is lost.  As before,
+only what fits is written, the rest stays queued in order, and the
+daemon never waits for the agent in write_data().  Return early when
+nothing is queued, and do not pass NULL to double_buffer_append()
+(memcpy() from NULL is undefined).
+
+Behaviour change: if the agent closed the vchan while the daemon had
+queued data and the ring had room, qubes-guid exited (exit(0)) in
+write_data().  Now it keeps the data and returns, and the poll path
+calls vchan_at_eof (restart_guid), as it already did when the ring was
+full.
+
+The socket backend has no libvchan_set_blocking(), and its
+libvchan_buffer_space() has no side effects, so it keeps the old logic;
+gui-daemon/Makefile now defines BACKEND_VMM_<backend>, like shmoverride.
+What the daemon reads from the agent, and how it validates it, does not
+change.
+
+Testing: a unit test runs txrx-vchan.c against a single-threaded model
+of each backend (make -C gui-common check), and the objects were
+compiled against the real Xen and socket libvchan headers.  qubes-guid
+was not linked or run with this change, and no wakeup or CPU saving was
+measured.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

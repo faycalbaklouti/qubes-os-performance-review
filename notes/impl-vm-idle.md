@@ -1,7 +1,8 @@
 # impl-vm-idle: verified fixes for three idle-waste findings
 
 Implementer: anthropic/claude-opus-5-5, 2026-12-08. Inputs: `notes/vm-idle.md` (review),
-`notes/verify-vm-idle-fable.md` and `notes/verify-vm-idle-gemini.md` (verifiers, binding).
+`notes/verify-vm-idle-fable.md` and `notes/verify-vm-idle-gemini.md` (verifiers, binding), and Fable's review of the
+final commits, `notes/verify-impl-vm-idle-fable.md`.
 Work tree: `aws:/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/` (branch `perf/vm-idle` in each repo clone).
 All branches are based on the current upstream `main` (checked with `git ls-remote` on 2026-12-08; unchanged since the
 `src/` clones): qubes-linux-utils `caf6beb0f4a5`, qubes-core-qrexec `af105736920a`, qubes-core-agent-linux
@@ -9,29 +10,44 @@ All branches are based on the current upstream `main` (checked with `git ls-remo
 
 ## Changelog
 
+- **v3 (after Fable's review of the final commits).** Verdicts: the swapinfo commit and the printer-applet commit
+  ship unchanged; the qrexec commit needed one follow-up.
+  - **Finding.** SIGTERM is now blocked outside `ppoll()`, and `ppoll()` delivers a pending signal only when no file
+    descriptor is ready. A main loop kept busy every iteration therefore postponed SIGTERM. Fable's flood of the
+    trigger socket: no exit within 10 s on main, 2518 ms on release4.3; upstream 3.2 ms.
+  - **Fix.** Fable's 9-line suggestion: the loop condition also checks `sigpending()` for SIGTERM. That is one system
+    call per loop iteration, and none while idle. It was folded into the qrexec commit with `git commit --fixup` +
+    `git rebase -i --autosquash`, on main and on release4.3. The commit message now explains it.
+  - **New commits:** `8b65d12` (main) and `7e12797` (release4.3). Earlier commits are kept on branches only for
+    reference: v1 on `old/vm-idle-v1` and `old/r43-check-vm-idle-v1`, v2 (`0614400`, `12c32b7`) on `old/vm-idle-v2`
+    and `old/r43-check-vm-idle-v2`.
+  - **New committed test** `test_sigterm_while_trigger_socket_is_flooded`. It fails on the v2 commit and passes after
+    (numbers in section 2). `start_agent()` gained an optional `stderr` argument, because the flood makes the agent
+    log one error per connection.
+  - **Re-verified on the final C code:**
+    - idle-wakeup test still 0;
+    - child signal state still identical to upstream, as user and as root;
+    - full suites on main and release4.3: per-test outcomes identical to upstream, plus 4 new tests that pass;
+    - timing checks.
+  - All tests now run under `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`.
+  - All four patches were re-exported from my branches and verified with `git am` on fresh upstream trees. The
+    swapinfo and printer-applet patch files are byte-identical to v2.
+  - Section 3 now includes Fable's scope correction: the saving applies to Debian templates.
 - **v2 (after coordinator review).** A performance fix must not change behaviour.
   - qubes-core-qrexec: the v1 commit "agent: do not pass main loop signal setup to child processes" was dropped. It
     set SIGTERM to the default action in the data-handling process (so SIGTERM killed it, and a root PAM wrapper died
     with exit code 143), and it started `logger` with an empty mask. Both are behaviour changes.
-  - The only child-side change left is "unblock SIGTERM in the process `handle_new_process()` forks". It exists
-    only to undo the SIGTERM block that the wakeup change adds, so it is folded into that commit. qrexec is now a
-    single commit: `0614400` on main, `12c32b7` on release4.3. `volatile sig_atomic_t` is kept, in the same commit.
-  - New check: the signal state of every child type matches upstream. Data-handling process, logger, service, PAM
-    wrapper and wait-for-session child, as the test user and as root (PAM path). `SigBlk`, `SigIgn`, `SigCgt` and the
-    reaction to SIGTERM are identical to upstream on main and on release4.3.
-  - Committed tests: removed `test_exec_service_logger_signal_mask` and `test_exec_service_data_process_sigterm`,
-    because they asserted the v1 behaviour change. Added `test_data_process_sigterm_not_blocked`. All tests now read
-    the masks first and assert only after the service call has finished. A failing first draft had left the
-    data-handling process waiting indefinitely for a data vchan the test never created; it had to be killed by hand.
-  - Full suites rerun on main and release4.3.
-  - No optional follow-up commit: see "Upstream child behaviour" in section 2.
-  - All patches re-exported from my own branches, overwriting the old files. The obsolete v1 qrexec files were
-    deleted. Another implementer had deleted and rebuilt
-    `patches/qubes-core-agent-linux/vm-idle-0001-Start-the-printer-applet-only-if-the-cups-service-is.patch`; before
-    overwriting it, I compared it with a fresh `git format-patch` of `5319c39`, and it was byte-identical. Every
-    exported patch was then applied with `git am` to a fresh upstream tree: each applies, the tree matches my branch,
-    and author and message are identical. Old v1 commits are kept, for reference only, on branches `old/vm-idle-v1`
-    and `old/r43-check-vm-idle-v1` in my qrexec clone.
+  - The only child-side change left is "unblock SIGTERM in the process `handle_new_process()` forks". It exists only
+    to undo the SIGTERM block that the wakeup change adds, so it is folded into that commit. qrexec became a single
+    commit. `volatile sig_atomic_t` is kept, in the same commit.
+  - New check: the signal state of every child type matches upstream, as the test user and as root.
+  - Committed tests: removed the two v1 tests that asserted the behaviour change; added
+    `test_data_process_sigterm_not_blocked`. Tests read the masks first and assert only after the service call has
+    finished. A failing first draft had left the data-handling process waiting indefinitely for a data vchan the test
+    never created.
+  - No optional follow-up commit (section 2, "Upstream child behaviour").
+  - Patches re-exported. Another implementer had deleted and rebuilt the core-agent patch file; it was byte-identical
+    to a fresh export of `5319c39`, and I overwrote it with my own export.
 - **v1.** First version: three repos, four commits (qrexec as 2a + 2b).
 
 ## Summary
@@ -39,19 +55,18 @@ All branches are based on the current upstream `main` (checked with `git ls-remo
 | # | What is fixed (plain English) | Repo / commit | Test before -> after | release4.3 |
 |---|---|---|---|---|
 | 1 | Every qube with memory balancing (and dom0) rewrites `memory/swapinfo` in xenstore 10 times a second while it uses no swap. Now it writes once, then only on real changes. | qubes-linux-utils `b085942` | new `make -C qmemman check`: 4 of 5 scenarios fail (50 writes in 50 polls) -> 0 fail (1 write) | not affected (no swapinfo code) |
-| 2 | qrexec-agent no longer wakes up once a second when idle. Every process it starts keeps exactly the signal state it has today. | qubes-core-qrexec `0614400` | idle test: 5 context switches in 5 s -> 0; leak tests pass on upstream, fail with the wakeup change alone, pass with the commit | separate export `12c32b7`, tested |
-| 3 | Debian GUI qubes no longer start the printer tray applet (about 18 MB of memory) when the cups service is off. | qubes-core-agent-linux `5319c39` | script: drop-in missing, applet started with cups off -> drop-in installed, not started with cups off, started with cups on | applies with `git am` |
+| 2 | qrexec-agent no longer wakes up once a second when idle. Every process it starts keeps exactly the signal state it has today, and SIGTERM is still honoured at once under load. | qubes-core-qrexec `8b65d12` | idle test: 5 context switches in 5 s -> 0; leak tests pass on upstream, fail with the main-loop change alone, pass with the commit; flood test fails on the v2 commit, passes with the commit and on upstream | separate export `7e12797`, tested |
+| 3 | Debian-based GUI qubes no longer start the printer tray applet (about 18 MB of memory) when the cups service is off. | qubes-core-agent-linux `5319c39` | script: drop-in missing, applet started with cups off -> drop-in installed, not started with cups off, started with cups on | applies with `git am` |
 
-Exported patches (re-exported in v2; sha256 prefix in brackets):
+Exported patches (re-exported in v3; sha256 prefix in brackets):
 
 - `patches/qubes-linux-utils/vm-idle-0001-meminfo-writer-do-not-rewrite-swapinfo-on-every-samp.patch` (`ae5ea94f`)
-- `patches/qubes-core-qrexec/vm-idle-0001-agent-do-not-wake-up-every-second-when-idle.patch` (`c54e3274`)
+- `patches/qubes-core-qrexec/vm-idle-0001-agent-do-not-wake-up-every-second-when-idle.patch` (`c6ec1362`)
 - `patches/qubes-core-qrexec/vm-idle-release4.3-0001-agent-do-not-wake-up-every-second-when-idle.patch`
-  (`b5abd071`). Same commit rebased onto release4.3; applies there with plain `git am`. The main patch needs
-  `git am -3` on release4.3 and then gives the identical tree.
+  (`a05d69d4`). Same commit rebased onto release4.3; applies there with plain `git am`.
 - `patches/qubes-core-agent-linux/vm-idle-0001-Start-the-printer-applet-only-if-the-cups-service-is.patch` (`1001fca6`)
 
-Verification of the exports (v2): `git am` on a fresh worktree of the base; result compared with my branch.
+Verification of the exports (v3): `git am` on a fresh worktree of the base; result compared with my branch.
 
 | patch | base | result |
 |---|---|---|
@@ -72,7 +87,7 @@ hardware, and no patched qrexec-agent ran inside a Xen qube.
 
 ## 1. qubes-linux-utils: `memory/swapinfo` rewritten on every sample (main only)
 
-Unchanged in v2 (patch re-exported and re-verified).
+Unchanged since v1. Fable's final review: CONFIRMED, ship (main only).
 
 **Diff** (`qmemman/meminfo-writer.c`, 2 lines): `long prev_used_swap = -1; /* nothing reported yet */` and
 `|| prev_used_swap < 0` instead of `|| prev_used_swap == 0`. The value 0 meant both "nothing reported yet" and
@@ -142,47 +157,86 @@ not use it. A compromised qube could already write any value at any time, so dom
 corrections addressed: patch paths are now repo-relative (`a/qmemman/meminfo-writer.c`); the first write is covered
 by the test and by the live window.
 
-**Regression risk.** Low. One visible difference: before, any swap value that followed a reported 0 was reported even
-below the threshold (and could then stay stale, e.g. "20480" while 40960 kB was in use, see the threshold scenario);
-now swap changes follow the same 30 MB threshold as memory. Nothing in dom0 relies on per-sample rewrites.
+**Behaviour note** (Fable asks to keep it visible upstream): swap that grows from 0 by 30 MB or less is no longer
+reported. Before, the first non-zero sample was reported and could then stay stale, e.g. "20480" while 40960 kB was in
+use (see the threshold scenario). Now swap changes follow the same 30 MB threshold as memory. The commit message says
+so ("later changes are reported when they exceed the same threshold as before"). Nothing in dom0 relies on per-sample
+rewrites.
 
 **release4.3:** not affected. `git grep swap origin/release4.3 -- qmemman/` finds nothing (release4.3 = v4.3.20,
 `252cbdb3450b`); the swapinfo code exists only on main and v4.4.0.
 
-## 2. qubes-core-qrexec: idle wakeup, without changing any child's signal behaviour (v2)
+## 2. qubes-core-qrexec: idle wakeup, with unchanged child signal state and prompt SIGTERM (v3)
 
-### What changed (single commit `0614400`, "agent: do not wake up every second when idle")
+### What changed (single commit `8b65d12`, "agent: do not wake up every second when idle")
 
 - **Main loop.** The fixed 1 s `ppoll()` timeout is gone. The only time-based work in the loop is expiring incomplete
   trigger requests after `TRIGGER_CLIENT_TIMEOUT` (5 s).
   - New `trigger_clients_timeout()` returns the time left until the oldest pending trigger request expires, or NULL
     (no timeout) when there is none. When idle it does not even call `clock_gettime()`; if `clock_gettime()` fails, it
     falls back to the old 1 s.
-  - SIGTERM is now blocked outside `ppoll()`, like SIGCHLD. A SIGTERM that arrives between the `terminate_requested`
-    check and `ppoll()` is then delivered as soon as `ppoll()` starts, instead of waiting for an unrelated event
-    (before: up to 1 s).
-- **`handle_new_process()` child** (the data-handling process): right after `fork()`, unblock SIGTERM again. Nothing
-  else changes: SIGCHLD stays blocked as upstream, and the SIGTERM handler inherited from the main loop stays. The
-  wait-for-session child already sets an empty mask before exec (upstream code), and `logger` and services are
-  descendants of the data-handling process, so they inherit upstream's mask again.
-- `terminate_requested` is now `volatile sig_atomic_t`. It is written from a signal handler; this has no observable
-  effect.
+- **SIGTERM.**
+  - It is blocked outside `ppoll()`, like SIGCHLD, so it cannot get lost between the `terminate_requested` check and
+    a `ppoll()` without a timeout.
+  - New in v3, Fable's suggestion: the loop condition is now
+    `while (!terminate_requested && !sigterm_pending())`. `sigterm_pending()` asks `sigpending()` whether SIGTERM is
+    waiting. A loop that finds a ready descriptor on every `ppoll()` therefore still ends at its next iteration,
+    exactly where upstream's handler would have ended it.
+  - Cost: one `rt_sigpending` call per loop iteration; none while idle, because the loop does not iterate then.
+  - When the loop ends this way, `main()` returns 0 with the signal still pending, the same exit status as upstream.
+- **`handle_new_process()` child** (the data-handling process): unblock SIGTERM again right after `fork()`. SIGCHLD stays
+  blocked and the inherited handler stays, as upstream. The wait-for-session child already clears its mask (upstream
+  code), and `logger` and services descend from the data-handling process.
+- `terminate_requested` is now `volatile sig_atomic_t`.
+
+### The flood test (new in v3)
+
+`TestAgent::test_sigterm_while_trigger_socket_is_flooded`:
+1. Start the agent with its stderr discarded.
+2. Start 16 local processes that connect to the trigger socket and close the connection, in a loop. The agent's
+   `listen()` backlog is 5, so extra connections wait in the kernel and refill the backlog after each `accept()`.
+3. Wait (at most 5 s) until a non-blocking test connect gets `EAGAIN` (backlog full), let the flood settle for 1 s,
+   and check again.
+4. Send SIGTERM and require the agent to exit within 1 s, with exit status 0.
+
+How it was tuned (`logs/v3-explore*.out`, scratch trees):
+- Sending SIGTERM as soon as the backlog was first full let the v2 commit escape in 2-7 of 20 runs. Some flooders
+  were still starting, so the loop sometimes went idle.
+- With the 1 s settle, v2 failed 20 of 20 runs with 8, 16 and 24 flooders.
+- 1 s is a wide margin for the fixed agent, which exits in milliseconds.
+
+Results (`logs/v3-flood/`, `logs/v3c-flood/`; every run is a fresh pytest in a 4 GiB scope; v2 = previous commit
+`0614400` / `12c32b7` with the new test):
+
+| tree | runs (as user) | result |
+|---|---|---|
+| main, v2 commit | 20 + 10 + 5 under coverage, plus 1 build run | **35 of 36 failed** (`1.0001 not less than 1 : SIGTERM not honoured ...`); one escape after about 0.3 s |
+| release4.3, v2 commit | 10 + 5, plus 1 build run | **16 of 16 failed** |
+| main, upstream | 5 + 3, plus 1 build run | all passed |
+| release4.3, upstream | 3, plus 1 build run | all passed |
+| main, this commit | 20 + 10 + 5 under coverage, plus 1 build run | all passed; SIGTERM-to-exit 1.1-4.4 ms in 8 extra measured runs |
+| main, this commit, `CPUQuota=200%` / `100%` / `50%` for the whole test | 5 / 15 / 8 | all passed |
+| release4.3, this commit | 10 + 5, plus 1 build run; `CPUQuota=100%` 5 + 3 | all passed |
+| main, v2 commit, `CPUQuota=100%` | 5 | passed: the test cannot detect the bug on one CPU |
+
+The fixed agent never failed, including with all test processes limited to half a CPU. On the v2 commit the test fails
+whenever the flooders can run in parallel with the agent; 1 of 52 runs of the final test escaped on this 16-vCPU host. On a single
+CPU the flooders cannot refill the backlog while the agent runs, so the bug does not show; the test then passes but
+proves nothing.
 
 ### Child processes: identical signal state and SIGTERM behaviour (main and release4.3)
 
 Script `scripts/qrx-childstate.sh` with `scripts/test_vmidle_childstate.py` (not committed). For every child type it
 records `SigBlk`/`SigIgn`/`SigCgt` from `/proc/<pid>/status` while the process is blocked. In separate runs it sends
 SIGTERM to that one process and records whether it exits within 2 s.
-- It runs twice: as the test user, and as root, where `do_exec()` takes its PAM path and the PAM wrapper process
-  exists. The root run uses a private mount namespace (`sudo unshare -m`) with a bind-mounted, test-only
-  `/etc/pam.d` (`qrexec`: `pam_rootok` / `pam_permit`), so the host's PAM configuration was not changed.
-- Trees: upstream main, the wakeup change alone (`scripts/wakeup-only-intermediate.diff`: main-loop change without
-  the child unblock), the branch, release4.3, and release4.3 with the commit.
-- Logs: `logs/v2-cs-*-{user,root,childstate}.txt`.
+- It runs twice: as the test user, and as root, where `do_exec()` takes its PAM path and the PAM wrapper exists. The
+  root run uses a private mount namespace with a bind-mounted, test-only `/etc/pam.d` (`pam_rootok` / `pam_permit`).
+- Trees: upstream main, the main-loop change alone (`scripts/wakeup-only-intermediate.diff`, now including
+  `sigpending`), this commit, release4.3, and release4.3 with this commit.
 
-Result: **the 32 lines (16 states + 16 SIGTERM reactions) are identical between upstream main and the branch, and
-between release4.3 and release4.3 + commit** (`diff` empty; main and release4.3 upstream are also identical). The
-values, the same for upstream and branch:
+v3 result (`logs/v3-cs-*`): **the 32 lines (16 states + 16 SIGTERM reactions) are identical between upstream main
+and this commit, and between release4.3 and release4.3 + this commit.** They are also identical to the v2 run. The
+values (upstream = branch):
 
 | child (both runs unless noted) | SigBlk | SigIgn | SigCgt | SIGTERM |
 |---|---|---|---|---|
@@ -193,113 +247,103 @@ values, the same for upstream and branch:
 | PAM wrapper (root run, both message types) | 0x0 | 0x7 | 0x1000046c0 (SIGTERM caught) | ignored |
 | wait-for-session child | 0x0 | 0x1007 | 0x10000 | exits |
 
-`SigIgn` 0x1000 is SIGPIPE, ignored by the agent. 0x7 (SIGHUP, SIGINT, SIGQUIT) comes from the background `nohup`
-launch of the test runner, and is the same for every tree in the run.
-
-With the wakeup change alone, exactly the leak the verifiers found shows up: data-handling process `SigBlk 0x14000`,
-logger `SigBlk 0x14000` and logger no longer exits on SIGTERM, in both runs and both message types (10 differing
-lines). The branch removes all of them.
+`SigIgn` 0x1000 is SIGPIPE, ignored by the agent. 0x7 comes from the background launch of the test runner, and is
+the same for every tree. With the main-loop change alone, 10 lines differ: SIGTERM is blocked in the data-handling
+process and in `logger` (`SigBlk 0x14000`), and logger no longer exits on SIGTERM. Fable reproduced the identity from
+the exported patches and also checked the fork-server path: no change there.
 
 ### Committed tests (upstream layout, `qrexec/tests/socket/agent.py`, run through the upstream `./run-tests`)
 
-- `TestAgent::test_no_wakeups_when_idle`: after the handshake, the agent's context switches over 5 s must be 0.
-- `TestAgentExecQubesRpc::test_exec_service_sigterm_not_blocked`: SIGTERM is not blocked in the service process and in
-  `logger` of a running QUBESRPC call.
-- `TestAgentExecQubesRpc::test_data_process_sigterm_not_blocked`: SIGTERM is not blocked in the data-handling process
-  while it waits for the data vchan, when `/proc` shows its real mask.
-
-The two leak tests check only "SIGTERM is not blocked", which also holds on upstream. They pin the property this
-commit must keep without asserting any other part of upstream's child behaviour.
-
-Build/run: `USE_ASAN=1 xvfb-run -a ./run-tests` (clang, `-fsanitize=address,undefined`, the repo's own sanitizer mode;
-the Makefiles add `-Wall -Wextra -Werror`), socket vchan from qubes-core-vchan-socket `e1da6da` built in `deps/`
-(its `.pc` file carries an rpath), `PANDOC=true` because pandoc is not installed on the host (only the man page is
-affected), Python venv with pytest 9.2.0, pytest-asyncio, psutil, gbulb. Wrapper: `scripts/qrx-run-tests.sh`.
-
-| test | upstream main | wakeup change alone | branch | release4.3 | release4.3 + commit |
+| test | upstream main | main-loop change alone | this commit | release4.3 | release4.3 + commit |
 |---|---|---|---|---|---|
-| `test_no_wakeups_when_idle` | FAIL `5 != 0 : qrexec-agent woke up while idle` | pass | pass | FAIL `5 != 0` | pass |
-| `test_data_process_sigterm_not_blocked` | pass | FAIL `SIGTERM blocked in data handling process (SigBlk 0x14000)` | pass | pass | pass |
-| `test_exec_service_sigterm_not_blocked` | pass | FAIL `SIGTERM blocked in logger (SigBlk 0x14000)` | pass | pass | pass |
+| `test_no_wakeups_when_idle` | FAIL `5 != 0` | pass | pass | FAIL `5 != 0` | pass |
+| `test_sigterm_while_trigger_socket_is_flooded` | pass | pass (has `sigpending`) | pass | pass | pass |
+| `test_data_process_sigterm_not_blocked` | pass | FAIL `SigBlk 0x14000` | pass | pass | pass |
+| `test_exec_service_sigterm_not_blocked` | pass | FAIL `SigBlk 0x14000` (logger) | pass | pass | pass |
 
-Full upstream suite (`./run-tests` = `pytest -v qrexec/tests`, clang ASan/UBSan), compared test by test
-(`logs/v2-fullsuite-*`):
+On the v2 commit (no `sigpending` check) the flood test fails; see the table above. Logs: `logs/v3c-cs-*-committed.txt`.
+
+Build/run: `USE_ASAN=1 xvfb-run -a ./run-tests` (clang, `-fsanitize=address,undefined`; the Makefiles add
+`-Wall -Wextra -Werror`), socket vchan from qubes-core-vchan-socket `e1da6da` built in `deps/`, `PANDOC=true` (no
+pandoc on the host), Python venv with pytest 9.2.0, pytest-asyncio, psutil, gbulb. In v3 everything ran in
+`systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0`. Wrappers: `scripts/qrx-run-tests.sh` (with rebuild)
+and `scripts/qrx-pytest.sh` (no rebuild; optional coverage and CPU quota).
+
+Full upstream suite (`./run-tests` = `pytest -v qrexec/tests`), compared test by test:
 
 | tree | result | per-test outcomes vs. its base |
 |---|---|---|
-| main upstream `af10573` | 399 passed, 5 failed | - (same as the v1 baseline) |
-| branch `0614400` | 402 passed, 5 failed | the 404 upstream tests: identical; 3 new tests pass |
-| release4.3 `205db68` | 383 passed, 5 failed | - (same as the v1 baseline) |
-| release4.3 + `12c32b7` | 386 passed, 5 failed | identical; 3 new tests pass |
+| main upstream `af10573` | 399 passed, 5 failed | - |
+| this commit `8b65d12` | 403 passed, 5 failed | the 404 upstream tests: identical; 4 new tests pass |
+| release4.3 `205db68` | 383 passed, 5 failed | - |
+| release4.3 + `7e12797` | 387 passed, 5 failed | identical; 4 new tests pass |
 
 The same 5 tests fail everywhere (`test_service_close_stdout_stderr_early`, `TestAgentStreams::test_buffer_stdin`,
 `test_close_stdin_early`, `test_close_stdout_stderr_early`, `test_exit_before_closing_streams`): this host's `/bin/sh` is
-dash, whose `read` needs a variable name (`sh: 1: read: arg count`), and those test services use bash-style `read`
-under `#!/bin/sh`. No sanitizer report appears in any v2 log, and re-running the branch suite with
-`UBSAN_OPTIONS=halt_on_error=1` gives the same outcomes (`logs/v2-fullsuite-branch-ubsanhalt.txt`).
+dash, whose `read` needs a variable name, and those test services use bash-style `read` under `#!/bin/sh`. No sanitizer
+report appears in any v3 log.
 
-### Measurements (branch `0614400`, socket-vchan harness, `logs/v2-cs-branch-timing.txt`)
+### Measurements (this commit, socket-vchan harness, `logs/v3-cs-branch-timing.txt`)
 
-| check | upstream (v1 run) | branch v2 |
+| check | upstream (v1 run) | this commit |
 |---|---|---|
 | idle agent context switches in 10 s | 9-10 | 0 |
-| SIGTERM to an idle agent at 25 random times: max / mean latency | 3.6 / 2.3 ms | 3.4 / 2.3 ms |
+| SIGTERM to an idle agent at 25 random times: max / mean latency | 3.6 / 2.3 ms | 3.2 / 1.6 ms |
 | SIGTERM with a pending trigger client | 3.2 ms | 1.1 ms |
-| incomplete trigger request closed after | 5.006 s | 5.006 s |
-| two incomplete requests 2.5 s apart closed after | 5.504 / 5.006 s | 5.002 / 5.003 s |
+| SIGTERM while the trigger socket is flooded (16 flooders) | 3.2 ms (Fable; v2 commit: not within 10 s) | 1.1-4.4 ms (8 runs); 2.6-65 ms with `CPUQuota=100%` (3 runs) |
+| incomplete trigger request closed after | 5.006 s | 5.004 s |
+| two incomplete requests 2.5 s apart closed after | 5.504 / 5.006 s | 5.003 / 5.003 s |
 | context switches in 3 s after both expired | 3 | 0 |
-| `MSG_CONNECTION_TERMINATED` after the service ends | 0.7 ms | 0.6 ms |
+| `MSG_CONNECTION_TERMINATED` after the service ends | 0.7 ms | 0.7 ms |
 
-RH, unpatched qrexec 4.3.15, read-only: main agent PID 681 had 740,009 schedule slices in 715,659 s =
-**1.034 wakeups/s** (27.7 s CPU in total). Expected saving: about 1 wakeup per second per running qube. Not measured
-on Xen or real hardware with the patch.
+RH, unpatched qrexec 4.3.15, read-only: 1.03 wakeups/s per qube (re-measured by me and by Fable). Expected saving:
+about 1 wakeup per second per running qube; counts only, no CPU or power benefit measured.
 
 ### Security argument
 
 Qube-side only: dom0's qrexec-daemon, policy and protocol are untouched, so dom0 handling of qube data is unchanged.
 The trigger-request timeout is still enforced (now exactly 5 s after accept, before 5 to 6 s), and incomplete-request
-eviction is unchanged (`test_oldest_incomplete_trigger_is_dropped_at_capacity` passes). SIGTERM to the agent is still
-honoured within milliseconds. Every process the agent starts has the same signal mask and dispositions as today (table
-above). No new parsing, channel or privilege.
+eviction is unchanged. SIGTERM to the agent is honoured within milliseconds, idle or busy, as upstream. Every process the
+agent starts has the same signal mask and dispositions as today. No new parsing, channel or privilege.
 
 ### Regression risks
 
 - **Waiting without a timeout** relies on every event being signalled:
   - vchan data (checked before `ppoll`);
-  - vchan buffer space (`libvchan_buffer_space()` requests a notification in vchan-xen);
+  - vchan buffer space (`libvchan_buffer_space()` requests a notification);
   - the trigger socket and the fork-server sockets;
   - SIGCHLD, which is unblocked only inside `ppoll`.
 
-  This is sound by reading, and both verifiers agree. The "vchan full" path is not exercised by any test, and
-  nothing ran on Xen. Nothing else in the loop depended on the tick.
-- In the main process, a SIGTERM that arrives during a blocking vchan operation is now delivered when the loop
-  reaches `ppoll()`. Before, the handler only set a flag that was also checked only at the top of the loop, so in
-  practice the effect is the same.
+  This is sound by reading, and Fable re-checked it with races, bursts and a shim that reports the vchan as full. The
+  real Xen "vchan full" path is still not exercised by any test.
+- **SIGTERM.** Covered by the `sigpending()` check, the random-timing tests and the flood test. One case is the same
+  as upstream on both trees: a SIGTERM during a blocking vchan send to a peer that never reads.
+- **SIGCHLD.** A busy loop can postpone the reaping of children, as upstream already can (Fable), because SIGCHLD was
+  already blocked outside `ppoll()`. That is not changed here.
 - Child processes: no change (measured above).
 
 ### Upstream child behaviour (no follow-up commit prepared)
 
 Upstream's children have two oddities.
 - **SIGTERM is ignored without exec.** The data-handling process and the root PAM wrapper inherit the main loop's
-  SIGTERM handler, which only sets a flag they never read, so SIGTERM has no effect on them.
+  SIGTERM handler, which only sets a flag they never read.
 - **logger inherits two dispositions.** It starts with SIGCHLD blocked and SIGPIPE ignored.
 
 I found no harm from either:
-- `qubes-qrexec-agent.service` uses `KillMode=process`, so stopping it signals only the main process.
-- Nothing in Qubes sends SIGTERM to these processes; services use SIGUSR1 on `$QREXEC_AGENT_PID`.
+- `qubes-qrexec-agent.service` uses `KillMode=process`.
+- Nothing in Qubes sends SIGTERM to these processes.
 - During shutdown, a data-handling process ends when its service or peer ends.
 
-No shutdown delay or other effect was demonstrated, so this does not meet the bar for a fix, and no follow-up commit
-was prepared. If maintainers want consistency with qrexec-fork-server, whose data-handling processes have the default
-SIGTERM action, that would be a separate behaviour change. It would need its own justification. It would also need
-care for the PAM wrapper, for example forwarding SIGTERM to the child and closing the session, as util-linux `su` does.
+No effect was demonstrated, so no follow-up commit was prepared. Fable confirms these states are unchanged from
+upstream.
 
-**release4.3:** the commit cherry-picks cleanly (`12c32b7`, exported separately); the main patch needs `git am -3`
-there because of a context difference in `handle_new_process()`. Tests: table above.
+**release4.3:** the commit (`7e12797`) changes the same lines as on main (checked with `diff -U0`) and is exported
+separately; tests are in the tables above.
 
-## 3. qubes-core-agent-linux: printer applet in every Debian GUI qube
+## 3. qubes-core-agent-linux: printer applet in Debian-based GUI qubes
 
-Unchanged in v2 (patch re-exported and re-verified, see Changelog).
+Unchanged since v1 (patch re-exported and re-verified in v2 and v3). Fable's final review: CONFIRMED with a scope
+correction, ship.
 
 **Diff:** new 2-line `autostart-dropins/print-applet.desktop`:
 
@@ -315,9 +359,16 @@ Same form as the existing `org.gnome.Evolution-alarm-notify.desktop` drop-in. `/
 `autostart-dropins/Makefile` installs the file as `/etc/qubes/autostart/print-applet.desktop.d/30_qubes.conf`.
 - `install-common` runs that Makefile; Debian's `install-deb` and the RPM build (`install-vm`) both use it.
 - Both packages already ship `etc/qubes/autostart/*` by glob, so no packaging change is needed.
-- It is installed for every distribution, like all other drop-ins. Debian installs `print-applet.desktop` by default
-  (qubes-core-agent Recommends system-config-printer). Fedora ships the same file in the optional
-  `system-config-printer-applet` subpackage. A drop-in has no effect where the base file is absent.
+- It is installed for every distribution, like all other drop-ins, and has no effect where the base file is absent.
+
+**Scope (Fable's correction).** Only templates that install the applet benefit. Debian installs
+`print-applet.desktop` by default (qubes-core-agent Recommends system-config-printer). It is absent on real-hardware
+Fedora 44 and on the lab's fedora-44-xfce and whonix-gateway-18 qubes; Fedora has it only with the optional
+`system-config-printer-applet` package. So this is a saving for Debian-based qubes, not for every GUI qube.
+
+**Wording (Fable).** `init/control-printer-icon.sh` is also called from the legacy sysvinit script
+`vm-init.d/qubes-core:26`, so "it runs only as ExecStartPost of cups.service" holds for systemd qubes, which are all
+current templates. The commit message is left as it is.
 
 **Test** (`scripts/test-print-applet-dropin.sh`, output `logs/print-applet-dropin.txt`). Steps:
 - take the real `/etc/xdg/autostart/print-applet.desktop` from Debian 13's `system-config-printer_1.5.18-4_all.deb`
@@ -359,11 +410,15 @@ The qube was removed afterwards (`qvm-remove -f`), and nothing was left in dom0'
 **Printing still works when the cups service is enabled:** that is boot C. With the service off, cupsd cannot start at
 all (pre-existing Qubes behaviour), so the applet had nothing to show.
 
-One edge case (both verifiers): a user who prints to a remote CUPS server through `client.conf`, without enabling the
-local service, loses the job tray icon. They can enable the `cups` service, or copy `print-applet.desktop` to
-`~/.config/autostart/`, which takes priority over drop-ins.
+Edge cases (both verifiers, and Fable):
+- A user who prints to a remote CUPS server through `client.conf`, without enabling the local service, loses the job
+  tray icon.
+- So does a user who starts `cupsd` by hand without the service flag.
+- Both can enable the `cups` service, or copy `print-applet.desktop` to `~/.config/autostart/`, which takes priority
+  over drop-ins.
 
-Saving: about 18 MB of anonymous memory per Debian GUI qube with cups off (about 23 MB in qmemman's 1.3 x accounting).
+Saving: about 18 MB of anonymous memory per Debian-based GUI qube with cups off (about 23 MB in qmemman's 1.3 x
+accounting).
 
 **Security:** none affected; it is a tray icon, and nothing changes in dom0. `init/control-printer-icon.sh` is left
 alone (its hide/show `sed` lines are not inverses, as both verifiers noted; with the drop-in its hide branch is no
@@ -388,23 +443,28 @@ Both verifiers downgraded it, so it is not implemented. Conditions for any futur
 
 ## Reproduction
 
-On `aws`, under `impl/vm-idle/`:
+On `aws`, under `impl/vm-idle/`; every test command runs in `systemd-run --user --scope -p MemoryMax=4G
+-p MemorySwapMax=0` (built into the wrappers):
 - `scripts/run-mw-tests.sh` (fix 1, all compiler/sanitizer variants) -> `logs/mw-tests.txt`.
-- `scripts/qrx-childstate.sh setup` creates the five qrexec trees under `scratch/` (removed after the run). Then
-  `scripts/qrx-childstate.sh run cs-upstream cs-wakeup-only cs-branch cs-r43 cs-r43-branch` writes
-  `logs/v2-cs-*`. The root part needs passwordless `sudo` and uses `deps/pam.d/`.
-- `scripts/qrx-v2-final.sh`: committed tests on all trees, then the full suites -> `logs/v2-*`.
+- `scripts/qrx-v3-final.sh`: flood-test repeats on six trees, child state (user and root), committed tests, full
+  suites and timing -> `logs/v3-*`.
+- `scripts/qrx-v3b.sh`: the re-run after the exit-status check was added to the flood test -> `logs/v3c-*`.
+- `scripts/qrx-childstate.sh setup|run` (child state; the root part needs passwordless `sudo` and uses `deps/pam.d/`).
 - `scripts/qrx-run-tests.sh TREE [pytest args]`: the upstream `./run-tests` with `USE_ASAN=1`.
+- `scripts/qrx-pytest.sh TREE [pytest args]`: pytest without a rebuild; `QRX_COVERAGE=1` runs it under coverage like
+  `./run-tests`, `QRX_SCOPE_PROPS="-p CPUQuota=100%"` limits the CPU.
 - `scripts/test-print-applet-dropin.sh` (fix 3) -> `logs/print-applet-dropin.txt`.
 
 ## Not done / limits
 
-- No independent Fable/Gemini review of these final commits yet; the design follows both verifiers' corrections and
-  the coordinator's behaviour-preservation rule.
-- No patched qrexec-agent ran in a Xen qube; the "vchan full" path without a timeout is verified by reading only.
-- The PAM wrapper was observed with a test-only PAM configuration (rootok/permit), not a qube's real `/etc/pam.d/qrexec`.
-  The wrapper's signal state comes from qrexec code (`do_exec()` and inheritance), and it is identical across the trees
-  measured.
+- Gemini's review of the final commits was still running when this was written. Fable's review is done; see the
+  verdicts in the Changelog.
+- No patched qrexec-agent ran in a Xen qube. The "vchan full" path without a timeout is verified by reading and by
+  Fable's shim only.
+- The flood test cannot detect the v2 behaviour on a single CPU, and on 16 vCPUs it missed it in 1 of 52 runs.
+  It never failed on the fixed commit, including at half a CPU.
+- The PAM wrapper was observed with a test-only PAM configuration (rootok/permit), not a qube's real
+  `/etc/pam.d/qrexec`.
 - No real-hardware run of any patched binary; no power measurements.
 - The `.gitlab-ci.yml` change in qubes-linux-utils (add `xen-devel`, run `make -C qmemman check`) was not run in GitLab.
 - The qubes-core-agent-linux full `./run-tests` was not run (it needs qubes-utils libraries; the change is a data

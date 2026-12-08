@@ -1,48 +1,42 @@
-From 1006efbf469d5894d2a73861c02b9856942472ed Mon Sep 17 00:00:00 2001
+From 00f99c1cb5d9348f52b4ff5d7938fc1166435ebc Mon Sep 17 00:00:00 2001
 From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 05:51:46 +0000
 Subject: [PATCH 1/2] gui-common: ask for vchan read events only when the ring
  is full
 
 write_data() calls libvchan_buffer_space() for every message the daemon
-sends, and wait_for_vchan_or_argfd_once() calls write_data() before
-every poll().  With the Xen backend, libxenvchan_buffer_space() always
-asks the peer to signal after it next reads from the ring
-(VCHAN_NOTIFY_READ).  So after reading any message from dom0 (mouse
-motion, keys, crossing, focus, configure, clipboard) the GUI agent sends
-an event back, which wakes up qubes-guid for nothing.  The daemon only
-needs that event while data waits in its double buffer for room in the
-ring.
+sends and before every poll().  With the Xen backend this always asks
+the agent to signal after its next read from the ring
+(VCHAN_NOTIFY_READ), so after every message it reads (mouse motion,
+keys, focus, ...) the agent sends an event that wakes up qubes-guid for
+nothing.  The daemon needs that event only while data waits in its
+double buffer for room in the ring.
 
-Flush the double buffer with a non-blocking libvchan_write() instead.
+Flush the double buffer with a non-blocking libvchan_write() instead:
 libxenvchan then asks for the event only if the data does not fit, and
-re-reads the free space after asking (fast_get_buffer_space()), so no
-wakeup can be lost.  As before, only what fits is written, the rest stays
-queued in order in the double buffer, and the daemon never waits for the
-agent in write_data().  Return early when nothing is queued, and do not
-pass NULL to double_buffer_append() (memcpy() from NULL is undefined).
+re-reads the free space after asking, so no wakeup is lost.  As before,
+only what fits is written, the rest stays queued in order, and the
+daemon never waits for the agent in write_data().  Return early when
+nothing is queued, and do not pass NULL to double_buffer_append()
+(memcpy() from NULL is undefined).
 
-If the agent has closed the vchan, keep the queued data and return; the
-poll path of wait_for_vchan_or_argfd_once() then calls vchan_at_eof
-(restart_guid), as it already did when the ring was full.  Before, the
-daemon exited in write_data() instead when the ring had room.
+Behaviour change: if the agent closed the vchan while the daemon had
+queued data and the ring had room, qubes-guid exited (exit(0)) in
+write_data().  Now it keeps the data and returns, and the poll path
+calls vchan_at_eof (restart_guid), as it already did when the ring was
+full.
 
 The socket backend has no libvchan_set_blocking(), and its
-libvchan_buffer_space() has no side effects, so keep using that there.
+libvchan_buffer_space() has no side effects, so it keeps the old logic;
 gui-daemon/Makefile now defines BACKEND_VMM_<backend>, like shmoverride.
+What the daemon reads from the agent, and how it validates it, does not
+change.
 
-Nothing changes in what the daemon reads from the agent, or in how it
-parses and validates it; this only changes when the agent signals dom0.
-
-Evidence: source reading (Xen tools/libs/vchan/io.c).  In the nested
-lab, qubes-guid woke up 235 times/s during 100 mouse motion events/s,
-but the share caused by these events was not measured, and the change
-is not live-tested.  The new unit test (make -C gui-common check) runs
-txrx-vchan.c against a model of each backend.  With the Xen model, 1000
-messages made the agent send 1000 events before and none after.  It
-also checks the byte order across partial writes in a 64-byte ring,
-that no wakeup is lost, that write_data() never blocks, and the
-end-of-vchan cases above.
+Testing: a unit test runs txrx-vchan.c against a single-threaded model
+of each backend (make -C gui-common check), and the objects were
+compiled against the real Xen and socket libvchan headers.  qubes-guid
+was not linked or run with this change, and no wakeup or CPU saving was
+measured.
 
 Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
 ---

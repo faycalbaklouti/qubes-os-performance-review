@@ -1,0 +1,12 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin tests of 0aa8b8e on code of 73933dd (PRE)
+FAIL: qubes.tests.tarwriter/TC_00_TarWriter/test_022_sparse_map_zero_buffers
+AssertionError: 3200 != 800
+Ran 15 tests in 0.493s
+FAILED (failures=1)
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin tests of 0aa8b8e on code of 0aa8b8e (POST)
+Ran 15 tests in 0.489s
+OK

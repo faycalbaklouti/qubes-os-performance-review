@@ -1,0 +1,10 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-desktop-linux-manager tests of 8cbbf07 on code of 61f1abe (PRE)
+E               OverflowError: cannot convert float infinity to integer
+FAILED qui/updater/tests/test_progress_page.py::test_handle_err_line_progress_values
+1 failed, 88 passed, 76 warnings in 2.97s
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-desktop-linux-manager tests of 8cbbf07 on code of 8cbbf07 (POST)
+89 passed, 76 warnings in 2.71s

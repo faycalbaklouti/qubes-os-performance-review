@@ -1,0 +1,19 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin-linux tests of 38be572 on code of a2ff2c3 (PRE)
+E       assert [10.5, nan, i...nf, -inf, ...] == [10.5, 0.0, 42.0, 100.0]
+E         At index 1 diff: nan != 0.0
+E         Left contains 6 more items, first extra item: inf
+E         Use -v to get more diff
+E                   ValueError: could not convert string to float: '   '
+E                       IndexError: list index out of range
+E       assert False
+E        +  where False = all(<generator object test_progress_from_qube_printed_for_gui.<locals>.<genexpr> at 0x770266c3a740>)
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited
+FAILED vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui
+3 failed, 45 passed, 2 warnings in 0.34s
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+### qubes-core-admin-linux tests of 38be572 on code of 38be572 (POST)
+48 passed, 1 warning in 0.30s
