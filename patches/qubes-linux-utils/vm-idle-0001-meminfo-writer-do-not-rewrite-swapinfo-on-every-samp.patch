@@ -1,0 +1,461 @@
+From b085942cd88ee34e3759c196dcf7c764727d26ab Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:07:22 +0000
+Subject: [PATCH] meminfo-writer: do not rewrite swapinfo on every sample
+
+prev_used_swap == 0 was used to mean "nothing reported yet", but 0 is
+also the normal value while no swap is in use. In that case the
+condition stays true and "0" is written to memory/swapinfo on every
+sample: 10 xenstore writes per second from every qube with memory
+balancing, and from dom0, each one handled by xenstored in dom0. It
+also reports any swap usage that follows a reported 0, regardless of
+the threshold. Commit dbf2372 ("Assign previously used swap") fixed
+this only for the case where swap is in use.
+
+Use -1 as the "not reported yet" value instead. The first sample is
+still reported, and later changes are reported when they exceed the
+same threshold as before. dom0 reads memory/swapinfo only on demand,
+so nothing relies on it being rewritten.
+
+Add a test that runs the main loop of meminfo-writer against simulated
+/proc/meminfo contents and a fake xenstore, and checks every write it
+makes. Without this change it sees 50 swapinfo writes in 50 polls of a
+qube that uses no swap; with it, 1.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ .gitignore                    |   1 +
+ .gitlab-ci.yml                |   3 +-
+ qmemman/Makefile              |   7 +-
+ qmemman/meminfo-writer-test.c | 342 ++++++++++++++++++++++++++++++++++
+ qmemman/meminfo-writer.c      |   4 +-
+ 5 files changed, 353 insertions(+), 4 deletions(-)
+ create mode 100644 qmemman/meminfo-writer-test.c
+
+diff --git a/.gitignore b/.gitignore
+index 309245f..2da8384 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -11,5 +11,6 @@ debian/changelog.*
+ /qrexec-lib/unicode-class-table.c
+ /qrexec-lib/unicode-generator
+ /qrexec-lib/validator-test
++/qmemman/meminfo-writer-test
+ /qrexec-lib/libqubes-*.so*
+ /imgconverter/qubesimgconverter.egg-info/
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index ad97b19..58a67bf 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -4,7 +4,7 @@ checks:tests:
+   - (cd gptfixer; gcov *.c || :)
+   - ./ci/codecov-wrapper --gcov
+   before_script:
+-  - sudo dnf install -y python3-pip 'pkgconfig(icu-uc)' sequoia-sqv
++  - sudo dnf install -y python3-pip 'pkgconfig(icu-uc)' sequoia-sqv xen-devel
+   - export PATH="$PATH:$HOME/.local/bin"
+   - pip3 install --quiet -r ci/requirements.txt
+   - git config --global --add safe.directory "$PWD"
+@@ -12,6 +12,7 @@ checks:tests:
+   - python3 -m coverage run -m unittest discover -v imgconverter -p test.py
+   - export CFLAGS="--coverage -DCOVERAGE" LDFLAGS=--coverage
+   - make -C qrexec-lib check NO_REBUILD_TABLE=1
++  - make -C qmemman check
+   - gptfixer/test.sh
+   stage: checks
+   tags:
+diff --git a/qmemman/Makefile b/qmemman/Makefile
+index f19c8cf..faa3ab7 100644
+--- a/qmemman/Makefile
++++ b/qmemman/Makefile
+@@ -10,6 +10,11 @@ endif
+ 
+ meminfo-writer: meminfo-writer.o
+ 	$(CC) $(LDFLAGS) -g -o meminfo-writer meminfo-writer.o -lxenstore
++meminfo-writer-test.o: meminfo-writer.c
++meminfo-writer-test: meminfo-writer-test.o
++	$(CC) $(LDFLAGS) -g -o meminfo-writer-test meminfo-writer-test.o
++check: meminfo-writer-test
++	./meminfo-writer-test
+ install:
+ 	install -D meminfo-writer $(DESTDIR)/$(BINDIR)/meminfo-writer
+ ifeq (1,${DEBIANBUILD})
+@@ -20,4 +25,4 @@ else
+ 	install -m 0644 qubes-meminfo-writer*service $(DESTDIR)/usr/lib/systemd/system/
+ endif
+ clean:
+-	rm -f meminfo-writer xenstore-watch *.o
++	rm -f meminfo-writer meminfo-writer-test xenstore-watch *.o
+diff --git a/qmemman/meminfo-writer-test.c b/qmemman/meminfo-writer-test.c
+new file mode 100644
+index 0000000..cea4ce7
+--- /dev/null
++++ b/qmemman/meminfo-writer-test.c
+@@ -0,0 +1,342 @@
++/*
++ * Tests for meminfo-writer.
++ *
++ * The main loop of meminfo-writer.c runs against simulated /proc/meminfo
++ * contents and balloon size, and a fake xenstore. All xenstore writes it
++ * makes are compared with the expected ones. Every scenario runs in its own
++ * process, so meminfo-writer starts with its state as at program start.
++ */
++#include <fcntl.h>
++#include <unistd.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stdbool.h>
++#include <string.h>
++#include <errno.h>
++#include <setjmp.h>
++#include <signal.h>
++#include <syslog.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++#ifdef USE_XENSTORE_H /* Xen >= 4.2 */
++#include <xenstore.h>
++#else
++#include <xs.h>
++#endif
++
++static int test_open(const char *path, int flags, ...);
++static ssize_t test_pread(int fd, void *buf, size_t count, off_t offset);
++static int test_usleep(useconds_t usec);
++static pid_t test_fork(void);
++static struct xs_handle *test_xs_domain_open(void);
++static bool test_xs_write(struct xs_handle *h, xs_transaction_t t,
++		const char *path, const void *data, unsigned int len);
++
++/* The system headers are already included above, so this replaces only the
++ * calls made by meminfo-writer.c itself. */
++#define open test_open
++#define pread test_pread
++#define usleep test_usleep
++#define fork test_fork
++#define xs_domain_open test_xs_domain_open
++#define xs_write test_xs_write
++#define main meminfo_writer_main
++#include "meminfo-writer.c"
++#undef open
++#undef pread
++#undef usleep
++#undef fork
++#undef xs_domain_open
++#undef xs_write
++#undef main
++
++/* arguments used by qubes-meminfo-writer.service */
++#define THRESHOLD_ARG "30000"
++#define DELAY_ARG "100000"
++#define DELAY_US 100000
++
++#define BALLOON_KB 1048576LL
++#define BUFFERS_KB 10240LL
++#define SWAP_TOTAL_KB 1048576LL
++
++#define FD_MEMINFO 100
++#define FD_CURRENT_KB 101
++
++#define MAX_PHASES 4
++#define MAX_EXPECTED 8
++#define MAX_WRITES 512
++
++struct phase {
++	int polls;
++	long long used_kb; /* used memory as reported to qmemman (swap included) */
++	long long swap_kb; /* used swap */
++};
++
++struct xs_report {
++	int poll;
++	const char *key;
++	long long value;
++};
++
++struct scenario {
++	const char *name;
++	struct phase phases[MAX_PHASES];
++	struct xs_report expected[MAX_EXPECTED];
++};
++
++static const struct scenario scenarios[] = {
++	{
++		"no swap in use",
++		{ { 50, 307200, 0 } },
++		{
++			{ 0, "memory/meminfo", 307200 },
++			{ 0, "memory/swapinfo", 0 },
++		},
++	},
++	{
++		"swap used, then freed",
++		{ { 10, 307200, 0 }, { 10, 307200, 51200 }, { 10, 307200, 0 } },
++		{
++			{ 0, "memory/meminfo", 307200 },
++			{ 0, "memory/swapinfo", 0 },
++			{ 10, "memory/swapinfo", 51200 },
++			{ 20, "memory/swapinfo", 0 },
++		},
++	},
++	{
++		"swap in use from the start",
++		{ { 20, 409600, 102400 } },
++		{
++			{ 0, "memory/meminfo", 409600 },
++			{ 0, "memory/swapinfo", 102400 },
++		},
++	},
++	{
++		"swap change below the threshold",
++		{ { 10, 307200, 0 }, { 10, 307200, 20480 }, { 10, 307200, 40960 } },
++		{
++			{ 0, "memory/meminfo", 307200 },
++			{ 0, "memory/swapinfo", 0 },
++			{ 20, "memory/swapinfo", 40960 },
++		},
++	},
++	{
++		"used memory changes",
++		{ { 10, 307200, 0 }, { 10, 327680, 0 }, { 10, 358400, 0 } },
++		{
++			{ 0, "memory/meminfo", 307200 },
++			{ 0, "memory/swapinfo", 0 },
++			{ 20, "memory/meminfo", 358400 },
++		},
++	},
++};
++
++static const struct scenario *scenario;
++static int poll_count;
++static int poll_no;
++static bool unexpected_delay;
++static jmp_buf scenario_done;
++static struct xs_report writes[MAX_WRITES];
++static char write_keys[MAX_WRITES][32];
++static int nwrites;
++
++static const struct phase *current_phase(void)
++{
++	int end = 0;
++
++	for (const struct phase *p = scenario->phases; p->polls; p++) {
++		end += p->polls;
++		if (poll_no < end)
++			return p;
++	}
++	abort();
++}
++
++static int format_meminfo(char *buf, size_t size, const struct phase *p)
++{
++	long long ram_used = p->used_kb - p->swap_kb;
++	long long cached = BALLOON_KB - BUFFERS_KB - ram_used - 20480;
++	long long free_kb;
++
++	if (cached > 204800)
++		cached = 204800;
++	free_kb = BALLOON_KB - BUFFERS_KB - cached - ram_used;
++	return snprintf(buf, size,
++			"MemTotal:        %8lld kB\n"
++			"MemFree:         %8lld kB\n"
++			"MemAvailable:    %8lld kB\n"
++			"Buffers:         %8lld kB\n"
++			"Cached:          %8lld kB\n"
++			"SwapCached:             0 kB\n"
++			"Active:            262144 kB\n"
++			"Inactive:          131072 kB\n"
++			"SwapTotal:       %8lld kB\n"
++			"SwapFree:        %8lld kB\n"
++			"Zswap:                  0 kB\n"
++			"Zswapped:               0 kB\n"
++			"Dirty:                  0 kB\n",
++			BALLOON_KB * 3 / 2, free_kb, free_kb + BUFFERS_KB + cached,
++			BUFFERS_KB, cached, SWAP_TOTAL_KB, SWAP_TOTAL_KB - p->swap_kb);
++}
++
++static int test_open(const char *path, int flags __attribute__((unused)), ...)
++{
++	if (strcmp(path, "/proc/meminfo") == 0)
++		return FD_MEMINFO;
++	if (strcmp(path, "/sys/devices/system/xen_memory/xen_memory0/info/current_kb") == 0)
++		return FD_CURRENT_KB;
++	errno = ENOENT;
++	return -1;
++}
++
++static ssize_t test_pread(int fd, void *buf, size_t count, off_t offset)
++{
++	char text[1024];
++	int len;
++
++	if (offset != 0)
++		abort();
++	if (fd == FD_CURRENT_KB)
++		len = snprintf(text, sizeof(text), "%lld\n", BALLOON_KB);
++	else if (fd == FD_MEMINFO)
++		len = format_meminfo(text, sizeof(text), current_phase());
++	else
++		abort();
++	if (len < 0 || (size_t)len >= sizeof(text) || (size_t)len > count)
++		abort();
++	memcpy(buf, text, (size_t)len);
++	return len;
++}
++
++/* one call per poll; ends the scenario after its last poll */
++static int test_usleep(useconds_t usec)
++{
++	if (usec != DELAY_US)
++		unexpected_delay = true;
++	if (++poll_no == poll_count)
++		longjmp(scenario_done, 1);
++	return 0;
++}
++
++/* continue as the background process */
++static pid_t test_fork(void)
++{
++	return 0;
++}
++
++static struct xs_handle *test_xs_domain_open(void)
++{
++	static int handle;
++
++	return (struct xs_handle *)&handle;
++}
++
++static bool test_xs_write(struct xs_handle *h, xs_transaction_t t,
++		const char *path, const void *data, unsigned int len)
++{
++	char value[32];
++	char *end;
++
++	if (h != test_xs_domain_open() || t != XBT_NULL || nwrites == MAX_WRITES ||
++			strlen(path) >= sizeof(write_keys[0]) || len == 0 ||
++			len >= sizeof(value))
++		abort();
++	memcpy(value, data, len);
++	value[len] = '\0';
++	strcpy(write_keys[nwrites], path);
++	writes[nwrites].poll = poll_no;
++	writes[nwrites].key = write_keys[nwrites];
++	writes[nwrites].value = strtoll(value, &end, 10);
++	if (*end != '\0')
++		abort();
++	nwrites++;
++	return true;
++}
++
++static void run_writer(void)
++{
++	char *argv[] = { "meminfo-writer", THRESHOLD_ARG, DELAY_ARG, NULL };
++
++	if (setjmp(scenario_done) == 0)
++		meminfo_writer_main(3, argv);
++}
++
++static int count_key(const struct xs_report *r, int n, const char *key)
++{
++	int count = 0;
++
++	for (int i = 0; i < n; i++)
++		count += strcmp(r[i].key, key) == 0;
++	return count;
++}
++
++static void print_reports(const char *label, const struct xs_report *r, int n)
++{
++	printf("  %-9s", label);
++	for (int i = 0; i < n && i < 6; i++)
++		printf(" %d:%s=%lld", r[i].poll, r[i].key + strlen("memory/"), r[i].value);
++	if (n > 6)
++		printf(" ... (%d more)", n - 6);
++	printf("\n");
++}
++
++static bool run_scenario(const struct scenario *s)
++{
++	int nexpected = 0;
++	bool ok;
++
++	scenario = s;
++	for (const struct phase *p = s->phases; p->polls; p++)
++		poll_count += p->polls;
++	run_writer();
++
++	while (nexpected < MAX_EXPECTED && s->expected[nexpected].key)
++		nexpected++;
++	ok = !unexpected_delay && nwrites == nexpected;
++	for (int i = 0; ok && i < nwrites; i++)
++		ok = writes[i].poll == s->expected[i].poll &&
++			strcmp(writes[i].key, s->expected[i].key) == 0 &&
++			writes[i].value == s->expected[i].value;
++
++	printf("%s: %s: %d polls, %d meminfo + %d swapinfo writes",
++			ok ? "PASS" : "FAIL", s->name, poll_count,
++			count_key(writes, nwrites, "memory/meminfo"),
++			count_key(writes, nwrites, "memory/swapinfo"));
++	if (ok) {
++		printf("\n");
++	} else {
++		printf(" (expected %d + %d)\n",
++				count_key(s->expected, nexpected, "memory/meminfo"),
++				count_key(s->expected, nexpected, "memory/swapinfo"));
++		if (unexpected_delay)
++			printf("  unexpected delay between polls\n");
++		print_reports("got:", writes, nwrites);
++		print_reports("expected:", s->expected, nexpected);
++	}
++	return ok;
++}
++
++int main(void)
++{
++	size_t n = sizeof(scenarios) / sizeof(scenarios[0]);
++	size_t failed = 0;
++
++	for (size_t i = 0; i < n; i++) {
++		pid_t pid;
++		int status;
++
++		fflush(stdout);
++		pid = fork();
++		if (pid < 0) {
++			perror("fork");
++			return 1;
++		}
++		if (pid == 0)
++			exit(run_scenario(&scenarios[i]) ? 0 : 1);
++		if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status) ||
++				WEXITSTATUS(status) != 0)
++			failed++;
++	}
++	printf("%zu of %zu scenarios failed\n", failed, n);
++	return failed != 0;
++}
+diff --git a/qmemman/meminfo-writer.c b/qmemman/meminfo-writer.c
+index 4ea8272..06a5be4 100644
+--- a/qmemman/meminfo-writer.c
++++ b/qmemman/meminfo-writer.c
+@@ -12,7 +12,7 @@
+ #include <signal.h>
+ 
+ long prev_used_mem;
+-long prev_used_swap;
++long prev_used_swap = -1; /* nothing reported yet */
+ int used_mem_change_threshold;
+ int used_swap_change_threshold;
+ int delay;
+@@ -97,7 +97,7 @@ UsedMem *parse(const char *meminfo_buf, const char* dom_current_buf)
+ 		used_swap_diff = used_swap - prev_used_swap;
+ 		if (used_swap_diff < 0)
+ 			used_swap_diff = -used_swap_diff;
+-		if (used_swap_diff > used_swap_change_threshold || prev_used_swap == 0) {
++		if (used_swap_diff > used_swap_change_threshold || prev_used_swap < 0) {
+ 			prev_used_swap = used_swap;
+ 			snprintf(used_swap_buf, sizeof(used_swap_buf), "%lld", used_swap);
+ 			ret_swap = used_swap_buf;
+-- 
+2.43.0
+

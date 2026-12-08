@@ -1,0 +1,22 @@
+== versions: qubes-core-agent-4.3.48-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.x86_64 qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64 systemd-259.10-1.fc44.x86_64 
+== kernel: 6.18.64-1.qubes.fc41.x86_64  guest_type: PVH
+== files: mount-dirs body f9cd8360081bebab qubes-session body ff6a4e686beb4a9b desktop 8a815a54dcdd9a00
+== systemd-analyze: Startup finished in 18.974s (kernel) + 21.146s (userspace) = 40.120s 
+qubes-qrexec-agent.service +135ms
+== reload lines (count 1):
+Dec 08 02:55:02.950348 fedora systemd[1]: Reload requested from client PID 412 ('systemctl') (unit qubes-mount-dirs.service)...
+Dec 08 02:55:03.334056 fedora systemd[1]: Reloading finished in 381 ms.
+== state: running  failed: 0  units: 361  md5(unit,active,sub): f4d60011
+== mounts: /home <- /dev/xvdb[/home]  /usr/local <- /dev/xvdb[/usrlocal]
+== session timeline:
+Dec 08 02:55:13.299554 pb-startup-1 systemd[668]: Reached target graphical-session.target - Current graphical user session.
+Dec 08 02:55:13.305057 pb-startup-1 systemd[668]: Reached target qubes-graphical-session.target - Qubes graphical session.
+fork server socket ctime: 2026-12-08 02:55:14.698187478 +0000
+== fork server processes (cmdline /usr/bin/qrexec-fork-server):
+  pid 919 ppid 1 SigIgn: 0000000001011000 start Tue Dec  8 02:55:14 2026
+== autostart / session errors:
+Errors from xkbcomp are not fatal to the X server
+(xfsettingsd:845): xfsettingsd-WARNING **: 02:55:15.383: Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+(xfsettingsd:845): xfsettingsd-WARNING **: 02:55:20.669: Failed to get the _NET_NUMBER_OF_DESKTOPS property.
+2026-12-08 02:55:22.129 qrexec-fork-server[958]: qrexec-agent-data.c:274:handle_new_process_common: executed: QUBESRPC qubes.VMShell+ dom0 (pid 960)
+2026-12-08 02:55:22.263 qrexec-fork-server[958]: qrexec-agent-data.c:309:handle_new_process_common: pid 960 exited with 0

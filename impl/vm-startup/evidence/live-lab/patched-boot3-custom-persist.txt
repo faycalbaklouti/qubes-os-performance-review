@@ -1,0 +1,16 @@
+== service flag: 1 flags: disable_persistent_home_dir disable_persistent_usrlocal_dir 
+== reload lines: 0
+○ home.mount - /home
+     Active: inactive (dead)
+  Condition: start condition unmet at Tue 2026-12-08 03:04:34 UTC; 7s ago
+Dec 08 03:04:31 fedora systemd[1]: home.mount - /home skipped, unmet condition check ConditionPathExists=!/var/run/qubes/disable_persistent_home_dir
+Dec 08 03:04:34 pb-startup-1 systemd[1]: home.mount - /home skipped, unmet condition check ConditionPathExists=!/var/run/qubes/disable_persistent_home_dir
+Dec 08 03:04:34 pb-startup-1 systemd[1]: home.mount - /home skipped, unmet condition check ConditionPathExists=!/var/run/qubes/disable_persistent_home_dir
+Dec 08 03:04:34 pb-startup-1 systemd[1]: home.mount - /home skipped, unmet condition check ConditionPathExists=!/var/run/qubes/disable_persistent_home_dir
+○ usr-local.mount - /usr/local
+== mounts: /home <-   /usr/local <- 
+== state: running  failed: 0
+Dec 08 03:04:31.319862 fedora mount-dirs.sh[346]: initialize_home: populating unconditionally /home/user from /etc/skel
+Dec 08 03:04:31.365778 fedora mount-dirs.sh[346]: initialize_home: adjusting permissions unconditionally on /home/user
+Dec 08 03:04:31.404800 fedora mount-dirs.sh[346]: Disabling persistent /usr/local
+Dec 08 03:04:31.414014 fedora systemd[1]: Finished qubes-mount-dirs.service - Initialize and mount /rw and /home.

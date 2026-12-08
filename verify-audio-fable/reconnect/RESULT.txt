@@ -1,0 +1,10 @@
+===== pre (upstream 4d8c251, GLib adapter)
+event before reconnect: wait enter=1 return=1 syscall=7
+reconnect lines: 1
+ONE event after reconnect: wait enter=2 return=2 syscall=7 (3 s later)
+9 s later: syscall=7 -> back in the main loop (responsive)
+===== post (patched, pa_mainloop)
+event before reconnect: wait enter=1 return=1 syscall=271
+reconnect lines: 1
+ONE event after reconnect: wait enter=3 return=2 syscall=0 (3 s later)
+9 s later: syscall=0 -> HUNG in read() inside libvchan_wait: no timer, no QubesDB mic control, no PulseAudio I/O

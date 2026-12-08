@@ -1,0 +1,27 @@
+### interoperability: mixed ends, 1 GiB random file, 2026-12-08T02:39:48Z
+## sender=stock (upstream main) receiver=both (this branch)
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+round 0: ok, 368 MB/s, CPU s/GiB sender 2.911 receiver 1.522 (sender exit 0, receiver exit 0, copy identical)
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+round 1: ok, 363 MB/s, CPU s/GiB sender 2.958 receiver 1.575 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+## sender=both receiver=stock
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+round 0: ok, 379 MB/s, CPU s/GiB sender 0.892 receiver 2.817 (sender exit 0, receiver exit 0, copy identical)
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+round 1: ok, 371 MB/s, CPU s/GiB sender 0.809 receiver 2.855 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+## negative control: sender=stock receiver=badcrc (CRC off by one bit), must fail
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2
+File transfer failed: checksum mismatchround 0: FAILED, 369 MB/s, CPU s/GiB sender 2.906 receiver 1.550 (sender exit 1, receiver exit 0, copy identical)
+exit status: 1
+## negative control: sender=badcrc receiver=both, must fail
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2
+File transfer failed: checksum mismatchround 0: FAILED, 1210 MB/s, CPU s/GiB sender 0.821 receiver 0.872 (sender exit 1, receiver exit 0, copy identical)
+exit status: 1

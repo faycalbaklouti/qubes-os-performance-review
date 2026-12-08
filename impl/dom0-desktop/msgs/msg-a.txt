@@ -1,0 +1,21 @@
+Disk space widget: check qubes created after it started
+
+The widget used its own Qubes() object without an events dispatcher.
+Without one, qubesadmin lists the qubes once and never again, so qubes
+created after the widget started, including every disposable, were
+never checked for low disk space. The client cache was off too, so
+every refresh (every 120 s and on every click) asked qubesd for the
+power state of each qube and the template property of each running
+one.
+
+Run an EventsDispatcher, as the other widgets do. It drops the cached
+qube list on domain-add and domain-delete, and keeps power states and
+properties in the client cache, updated by events. Disk usage is not
+cached: pool and volume usage are still read from qubesd on every
+refresh. Only the choice of which qubes to check comes from the cache,
+the same one the domains widget uses to show which qubes are running.
+
+The widget now runs on the asyncio loop instead of Gtk.main(), like
+the other widgets, and adds one admin.Events subscription in qubesd.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

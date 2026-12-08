@@ -1,0 +1,102 @@
+From 9947b253e893f5b82f0179792b249b26c11654e8 Mon Sep 17 00:00:00 2001
+From: lab <lab@localhost>
+Date: Tue, 8 Dec 2026 01:55:07 +0000
+Subject: [PATCH] agent: do not wake up every second when idle
+
+The main loop used a fixed 1 s ppoll() timeout, so every running qube
+woke qrexec-agent once per second even when nothing happened. The only
+time-based work left in the loop is expiring incomplete trigger clients
+after TRIGGER_CLIENT_TIMEOUT. Compute the timeout from the oldest pending
+trigger client and wait without a timeout when there is none. SIGCHLD
+already is only unblocked inside ppoll(); do the same for SIGTERM so that
+a termination request arriving just before ppoll() cannot be missed.
+---
+ qrexec-agent.c | 44 ++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 2 deletions(-)
+
+diff --git a/qrexec-agent.c b/qrexec-agent.c
+index 94fa05c..b416feb 100644
+--- a/qrexec-agent.c
++++ b/qrexec-agent.c
+@@ -861,6 +861,41 @@ static void expire_trigger_clients(void)
+     }
+ }
+ 
++/* Time left until the earliest pending trigger client expires, or NULL (wait
++ * indefinitely) when there is none. */
++static struct timespec *trigger_clients_timeout(struct timespec *buf)
++{
++    struct timespec now;
++    struct timespec *ret = NULL;
++
++    if (clock_gettime(CLOCK_MONOTONIC, &now) < 0) {
++        PERROR("clock_gettime");
++        *buf = (struct timespec) { 1, 0 };
++        return buf;
++    }
++    for (size_t i = 0; i < MAX_FDS; i++) {
++        const struct trigger_client *client = &trigger_clients[i];
++        struct timespec left;
++
++        if (client->fd == -1)
++            continue;
++        left.tv_sec = client->accepted_at.tv_sec + TRIGGER_CLIENT_TIMEOUT - now.tv_sec;
++        left.tv_nsec = client->accepted_at.tv_nsec - now.tv_nsec;
++        if (left.tv_nsec < 0) {
++            left.tv_nsec += 1000000000L;
++            left.tv_sec--;
++        }
++        if (left.tv_sec < 0)
++            left = (struct timespec) { 0, 0 };
++        if (!ret || left.tv_sec < buf->tv_sec ||
++            (left.tv_sec == buf->tv_sec && left.tv_nsec < buf->tv_nsec)) {
++            *buf = left;
++            ret = buf;
++        }
++    }
++    return ret;
++}
++
+ /* Return 1 when the whole buffer was read, 0 when more data is needed, and
+  * -1 on EOF or error. */
+ static int read_trigger_client(struct trigger_client *client, void *buf,
+@@ -1051,6 +1086,9 @@ int main(int argc, char **argv)
+ 
+     sigemptyset(&selectmask);
+     sigaddset(&selectmask, SIGCHLD);
++    /* only delivered inside ppoll(), so a SIGTERM cannot be missed while
++     * waiting without a timeout */
++    sigaddset(&selectmask, SIGTERM);
+     sigprocmask(SIG_BLOCK, &selectmask, NULL);
+     sigemptyset(&selectmask);
+ 
+@@ -1059,7 +1097,8 @@ int main(int argc, char **argv)
+     fds[1] = (struct pollfd) { trigger_fd, POLLIN | POLLHUP, 0 };
+ 
+     while (!terminate_requested) {
+-        struct timespec timeout = { 1, 0 };
++        struct timespec timeout_buf;
++        struct timespec *timeout;
+         size_t nfds = 1;
+         int ret;
+ 
+@@ -1067,6 +1106,7 @@ int main(int argc, char **argv)
+             reap_children();
+ 
+         expire_trigger_clients();
++        timeout = trigger_clients_timeout(&timeout_buf);
+ 
+         if (libvchan_buffer_space(ctrl_vchan) > (int)sizeof(struct msg_header)) {
+             /* vchan has space, so poll for clients */
+@@ -1082,7 +1122,7 @@ int main(int argc, char **argv)
+             }
+         }
+ 
+-        ret = ppoll_vchan(ctrl_vchan, fds, nfds, &timeout, &selectmask);
++        ret = ppoll_vchan(ctrl_vchan, fds, nfds, timeout, &selectmask);
+         if (ret < 0) {
+             if (errno == EINTR)
+                 continue;
+-- 
+2.43.0
+

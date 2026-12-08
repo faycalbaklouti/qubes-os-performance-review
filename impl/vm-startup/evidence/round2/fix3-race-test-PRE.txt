@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/qubes-desktop-linux-common
+plugins: platformdirs-4.14.9
+collecting ... collected 29 items / 20 deselected / 9 selected
+
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_create PASSED [ 11%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_guivm PASSED [ 22%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_not_removed PASSED [ 33%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_not_updated PASSED [ 44%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_dispvm_feature_needs_property PASSED [ 55%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_dispvm_removed_if_it_may_have_menus PASSED [ 66%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_named_dispvm_removed_name_reused FAILED [ 77%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_named_dispvm_updated PASSED [ 88%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_template_for_dispvms_needs_feature PASSED [100%]
+
+=================================== FAILURES ===================================
+____ TC_00_Appmenus.test_000_appmenus_ext_named_dispvm_removed_name_reused _____
+
+self = <qubesappmenus.tests.TC_00_Appmenus testMethod=test_000_appmenus_ext_named_dispvm_removed_name_reused>
+
+    def test_000_appmenus_ext_named_dispvm_removed_name_reused(self):
+        # a named qube is still being removed when a new auto-cleanup
+        # disposable gets the same name
+        ext = qubesappmenusext.AppmenusExtension()
+        named = TestAppmenusExtVM(klass='DispVM', name='disp5')
+        ext.on_domain_init(named, 'domain-init')
+        new = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True,
+            name='disp5')
+        ext.on_domain_init(new, 'domain-init')
+>       self.assertEqual(self.removals_scheduled(ext, named), 2)
+E       AssertionError: 0 != 2
+
+qubesappmenus/tests.py:360: AssertionError
+=========================== short test summary info ============================
+FAILED qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_named_dispvm_removed_name_reused
+================== 1 failed, 8 passed, 20 deselected in 0.16s ==================

@@ -1,0 +1,20 @@
+app: take power states from admin.vm.List when none is cached
+
+With the cache enabled, the admin.vm.List reply includes the power
+state of each VM, but refresh_cache() used it only for VM objects
+created afterwards. On connection-established (the first connection
+and every qubesd restart) all cached data is dropped, and clients like
+qui-domains and qvm-start-daemon then call get_power_state() for every
+VM, so each existing object made its own admin.vm.CurrentState call.
+
+Fill the power state of existing objects from the same reply, but only
+where none is cached. A cached value is kept up to date by events and
+can be ahead of the reply: domain-pre-shutdown sets "Halting" before
+qubesd reports it, and refresh_cache() also runs when another VM is
+added or removed.
+
+qubesd computes the state in both replies with the same
+vm.get_power_state(). Events received after the reply still update the
+cache, as for objects created from the list.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

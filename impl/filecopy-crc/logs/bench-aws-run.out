@@ -1,0 +1,77 @@
+### 2026-12-08T02:38:43Z ip-172-31-28-42  Intel(R) Xeon(R) 6975P-C nproc=16 load=4.44 4.36 4.47
+### branch: 67757b0 qrexec-lib: copy file data in 64 KiB chunks 84b9171 qrexec-lib: compute the file copy CRC-32 eight bytes at a time  base caf6beb; gcc 13.3.0
+stock: crc32.c 7f2f49fefd25 copy-file.c 20b322a52bd4 char buf[4096]
+crc: crc32.c daec9def9539 copy-file.c 20b322a52bd4 char buf[4096]
+buf: crc32.c 7f2f49fefd25 copy-file.c e07b7f5ff68d char buf[65536]
+both: crc32.c daec9def9539 copy-file.c e07b7f5ff68d char buf[65536]
+badcrc: crc32.c 6f87cffa44b9 copy-file.c e07b7f5ff68d char buf[65536]
+### crcdiff stock (upstream main) vs both (this branch), 2026-12-08T02:38:45Z load=4.73 4.42 4.48
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 0 mismatches
+stream: 4295045073 bytes (4.00 GiB), old 0x6f87b5d7 new 0x6f87b5d7, equal after every MiB
+CRC only: old 473 MB/s 2.272 CPU-s/GiB | new 2250 MB/s 0.477 CPU-s/GiB | x4.8
+exit status: 0
+### crcdiff stock vs badcrc (negative control, must report mismatches)
+STREAM MISMATCH after 1048576 bytes
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 296337 mismatches
+stream: 16854993 bytes (0.02 GiB), old 0xb9b986ec new 0x2249f6ae, NOT equal after every MiB
+exit status: 1
+### fcpair, 1 GiB random file, /dev/shm source and destination, 2026-12-08T02:39:09Z load=4.92 4.50 4.51
+## sender=stock receiver=stock (rep 1)
+round 0: ok, 376 MB/s, CPU s/GiB sender 2.766 receiver 2.847 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 370 MB/s, CPU s/GiB sender 2.796 receiver 2.888 (sender exit 0, receiver exit 0, copy identical)
+## sender=buf receiver=buf (rep 1)
+round 0: ok, 406 MB/s, CPU s/GiB sender 2.603 receiver 2.634 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 409 MB/s, CPU s/GiB sender 2.574 receiver 2.624 (sender exit 0, receiver exit 0, copy identical)
+## sender=crc receiver=crc (rep 1)
+round 0: ok, 1023 MB/s, CPU s/GiB sender 0.972 receiver 1.046 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 922 MB/s, CPU s/GiB sender 1.041 receiver 1.147 (sender exit 0, receiver exit 0, copy identical)
+## sender=both receiver=both (rep 1)
+round 0: ok, 1244 MB/s, CPU s/GiB sender 0.795 receiver 0.842 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 1231 MB/s, CPU s/GiB sender 0.809 receiver 0.850 (sender exit 0, receiver exit 0, copy identical)
+## sender=stock receiver=stock (rep 2)
+round 0: ok, 372 MB/s, CPU s/GiB sender 2.790 receiver 2.878 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 376 MB/s, CPU s/GiB sender 2.770 receiver 2.847 (sender exit 0, receiver exit 0, copy identical)
+## sender=buf receiver=buf (rep 2)
+round 0: ok, 408 MB/s, CPU s/GiB sender 2.573 receiver 2.629 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 407 MB/s, CPU s/GiB sender 2.579 receiver 2.636 (sender exit 0, receiver exit 0, copy identical)
+## sender=crc receiver=crc (rep 2)
+round 0: ok, 966 MB/s, CPU s/GiB sender 1.016 receiver 1.098 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 920 MB/s, CPU s/GiB sender 1.030 receiver 1.154 (sender exit 0, receiver exit 0, copy identical)
+## sender=both receiver=both (rep 2)
+round 0: ok, 1114 MB/s, CPU s/GiB sender 0.887 receiver 0.938 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 1096 MB/s, CPU s/GiB sender 0.884 receiver 0.927 (sender exit 0, receiver exit 0, copy identical)
+## libraries actually loaded (one round of both)
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+round 0: ok, 1192 MB/s, CPU s/GiB sender 0.833 receiver 0.868 (sender exit 0, receiver exit 0, copy identical)
+### interoperability: mixed ends, 1 GiB random file, 2026-12-08T02:39:48Z
+## sender=stock (upstream main) receiver=both (this branch)
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+round 0: ok, 368 MB/s, CPU s/GiB sender 2.911 receiver 1.522 (sender exit 0, receiver exit 0, copy identical)
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+round 1: ok, 363 MB/s, CPU s/GiB sender 2.958 receiver 1.575 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+## sender=both receiver=stock
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+round 0: ok, 379 MB/s, CPU s/GiB sender 0.892 receiver 2.817 (sender exit 0, receiver exit 0, copy identical)
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+round 1: ok, 371 MB/s, CPU s/GiB sender 0.809 receiver 2.855 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+## negative control: sender=stock receiver=badcrc (CRC off by one bit), must fail
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2
+File transfer failed: checksum mismatchround 0: FAILED, 369 MB/s, CPU s/GiB sender 2.906 receiver 1.550 (sender exit 1, receiver exit 0, copy identical)
+exit status: 1
+## negative control: sender=badcrc receiver=both, must fail
+  receiver uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2
+File transfer failed: checksum mismatchround 0: FAILED, 1210 MB/s, CPU s/GiB sender 0.821 receiver 0.872 (sender exit 1, receiver exit 0, copy identical)
+exit status: 1

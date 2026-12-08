@@ -1,0 +1,11 @@
+rpm 2831194 bytes; good content sha256 a3cc0ec6d2fe134c
+offset 2827098, rpm2archive -: rc=240 content=31a53fc62f1588e6 DIFFERENT err=Error reading file from rpm payload Error reading file from rpm payload 
+offset 2827098, rpm2archive -n -: rc=240 content=31a53fc62f1588e6 DIFFERENT err=Error reading file from rpm payload Error reading file from rpm payload 
+offset 1831194, rpm2archive -: rc=0 content=656bf567e1ad39c0 DIFFERENT err=
+offset 1831194, rpm2archive -n -: rc=0 content=656bf567e1ad39c0 DIFFERENT err=
+offset 1415597, rpm2archive -: rc=0 content=4c46e7bd3eb0d1d0 DIFFERENT err=
+offset 1415597, rpm2archive -n -: rc=0 content=4c46e7bd3eb0d1d0 DIFFERENT err=
+-: DIGESTS NOT OK
+rpmkeys --checksig (digest level) rc=1
+-: digests OK
+rpmkeys --checksig (digest level) on the good rpm rc=0

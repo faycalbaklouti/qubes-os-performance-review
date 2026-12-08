@@ -1,0 +1,28 @@
+From: (proposal, untested build) vm-lifecycle perf review
+Subject: [PATCH] x86/xen: use Xen-provided TSC frequency for cpu_khz in HVM/PVH guests
+
+PVH guests have no emulated PIT, but native_calibrate_cpu_early() still runs
+quick_pit_calibrate(): pit_expect_msb(0xff) reads port 0x42 50000 times (2 inb
+per iteration, each a VM exit) and then fails, printing "Fast TSC calibration
+failed". cpu_khz is then set to tsc_khz from Xen anyway. KVM, Hyper-V, VMware,
+ACRN and Jailhouse already set calibrate_cpu along with calibrate_tsc.
+
+Measured gap between "HVMOP_pagetable_dying not supported" and "tsc: Fast TSC
+calibration failed": 67 ms on real hardware (Qubes 4.3, Xen 4.19, kernel 7.3.4),
+14.6-23.9 s in a nested Xen-on-KVM lab.
+
+--- a/arch/x86/xen/time.c	2026-12-08 00:50:55.699246732 +0000
++++ b/arch/x86/xen/time.c	2026-12-08 00:50:55.714765563 +0000
+@@ -632,6 +632,12 @@
+ 	}
+ 
+ 	xen_init_time_common();
++	/*
++	 * Xen provides the exact TSC frequency, so skip the native CPU
++	 * frequency calibration: in PVH guests it reads the unemulated PIT
++	 * ports ~100000 times (each a VM exit) before giving up.
++	 */
++	x86_platform.calibrate_cpu = xen_tsc_khz;
+ 
+ 	x86_init.timers.setup_percpu_clockev = xen_time_init;
+ 	x86_cpuinit.setup_percpu_clockev = xen_hvm_setup_cpu_clockevents;

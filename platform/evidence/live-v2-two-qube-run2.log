@@ -1,0 +1,106 @@
+
+### 2026-12-08T03:57:09Z create throwaway qubes
+
+### 2026-12-08T03:58:13Z qubes started
+pb-platform-1                              284  1484     2     -b----      56.5
+pb-platform-2                              285   400     2     r-----      35.0
+
+### 2026-12-08T03:58:13Z copy helpers + v2 module to pb-platform-1, load v2, create the loop device
+9790033a139fcaf42fb06f16d66f94a3781e9ec7b90b2df5e3674e87a8a65445  /root/pb/xen-blkback-v2.ko
+INSMOD_V2_OK taint=12288 has_kick_all=2
+/dev/loop0
+
+### 2026-12-08T03:58:23Z S2: frontend connects only after the backing device was resized (rings are published while the size poll kicks), 5 cycles
+autoprobe off; backend: VBD exists, rings: 0, resized to 65 MiB; cycle 1: frontend size 133120 (expect 133120)
+   read in the new last MiB OK
+   backend: 2 VBD Resize lines so far; rings: 2
+
+### 2026-12-08T03:58:29Z detach rc=0 in 0.2 s
+autoprobe off; backend: VBD exists, rings: 0, resized to 66 MiB; cycle 2: frontend size 135168 (expect 135168)
+   read in the new last MiB OK
+   backend: 4 VBD Resize lines so far; rings: 2
+
+### 2026-12-08T03:58:40Z detach rc=0 in 0.2 s
+autoprobe off; backend: VBD exists, rings: 0, resized to 67 MiB; cycle 3: frontend size 137216 (expect 137216)
+   read in the new last MiB OK
+   backend: 6 VBD Resize lines so far; rings: 2
+
+### 2026-12-08T03:58:51Z detach rc=0 in 0.2 s
+autoprobe off; backend: VBD exists, rings: 0, resized to 68 MiB; cycle 4: frontend size 139264 (expect 139264)
+   read in the new last MiB OK
+   backend: 8 VBD Resize lines so far; rings: 2
+
+### 2026-12-08T03:59:02Z detach rc=0 in 0.2 s
+autoprobe off; backend: VBD exists, rings: 0, resized to 69 MiB; cycle 5: frontend size 141312 (expect 141312)
+   read in the new last MiB OK
+   backend: 10 VBD Resize lines so far; rings: 2
+
+### 2026-12-08T03:59:12Z detach rc=0 in 0.3 s
+1
+
+### 2026-12-08T03:59:18Z G1: V2: freezer while both rings sleep without a timeout
+xvdi present, 141312 sectors, queues=2
+
+### 2026-12-08T03:59:18Z attached pb-platform-1:loop0 -> pb-platform-2 in 0.6 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+# per-thread wakeups/s over 10.0s: 285.xvdi-0=0.00 285.xvdi-1=0.00
+# total wakeups/s: 0.00
+FREEZER G1-v2-idle: rc=0 elapsed=5.50s
+[  204.662244] Freezing user space processes completed (elapsed 0.003 seconds)
+[  204.664089] Freezing remaining freezable tasks
+[  204.666214] Freezing remaining freezable tasks completed (elapsed 0.000 seconds)
+[  204.669117] PM: suspend debug: Waiting for 5 second(s).
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T04:00:46Z G2: V2: freezer while the frontend is doing I/O
+FREEZER G2-v2-busy: rc=0 elapsed=5.43s
+[  221.307230] Freezing user space processes completed (elapsed 0.002 seconds)
+[  221.309027] Freezing remaining freezable tasks
+[  221.311207] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  221.312484] PM: suspend debug: Waiting for 5 second(s).
+G2 frontend: 100 writes, errors=0, slowest write 5.23s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T04:01:26Z R: V2: 3 detach/attach cycles with I/O
+
+### 2026-12-08T04:01:27Z detach rc=0 in 0.3 s
+xvdi present, 141312 sectors, queues=2
+
+### 2026-12-08T04:01:32Z attached pb-platform-1:loop0 -> pb-platform-2 in 0.6 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T04:01:33Z detach rc=0 in 0.3 s
+xvdi present, 141312 sectors, queues=2
+
+### 2026-12-08T04:01:39Z attached pb-platform-1:loop0 -> pb-platform-2 in 0.5 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T04:01:39Z detach rc=0 in 0.3 s
+xvdi present, 141312 sectors, queues=2
+
+### 2026-12-08T04:01:45Z attached pb-platform-1:loop0 -> pb-platform-2 in 0.6 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T04:01:46Z H: teardown, unload v2 module, restore stock
+
+### 2026-12-08T04:01:46Z detach rc=0 in 0.3 s
+size-poll work runs in 5 s with no VBD: 0
+RMMOD_V2_OK
+stock restored, has_kick_all=0
+--- backend kernel log, problem lines:
+--- end (taint=12288)
+--- frontend kernel log, problem lines:
+--- end
+
+### 2026-12-08T04:01:57Z done
+
+### 2026-12-08T04:01:57Z cleanup: removing pb-platform-1 pb-platform-2
+remaining pb-platform qubes: 0
+
+### 2026-12-08T04:02:14Z cleanup done

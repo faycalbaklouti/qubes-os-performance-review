@@ -1,0 +1,8 @@
+== r43-v4.3.19
+  sum |delta reported| = 3994 MB, reports with |delta| > 60 MB: 18; time spent at interval 100ms/200/400/800/>800: 120/0/0/0/0 s
+trace: 120 s, samples=1196 (10.01/s), meminfo_writes=86, swapinfo_writes=0
+  dom0 view stale by >30MB: 4.83 s, >60MB: 0.96 s, >100MB: 0.20 s; max staleness 169320 kB; time in nearly-full range 10.9 s
+== r43-adaptive
+  sum |delta reported| = 3874 MB, reports with |delta| > 60 MB: 20; time spent at interval 100ms/200/400/800/>800: 34/26/32/22/6 s
+trace: 120 s, samples=580 (4.85/s), meminfo_writes=77, swapinfo_writes=0
+  dom0 view stale by >30MB: 10.15 s, >60MB: 2.20 s, >100MB: 0.71 s; max staleness 195064 kB; time in nearly-full range 10.9 s

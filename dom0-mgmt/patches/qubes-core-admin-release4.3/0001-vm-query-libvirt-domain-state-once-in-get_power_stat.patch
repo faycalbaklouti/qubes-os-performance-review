@@ -1,0 +1,51 @@
+From a913ad58e5ca4c9ffcd8c26754253caa746a7c54 Mon Sep 17 00:00:00 2001
+From: perf-review <perf-review@invalid>
+Date: Tue, 8 Dec 2026 01:00:29 +0000
+Subject: [PATCH 1/4] vm: query libvirt domain state once in get_power_state()
+
+get_power_state() called libvirt_domain.state() once per comparison, so
+a running qube cost one isActive() plus five state() libvirt round trips
+on every call. admin.vm.List calls it for every qube, and
+admin.vm.CurrentState (used by is_running() in qubesadmin) once more,
+so this multiplies the cost of every qvm-* tool and of the qrexec system
+info rebuild. Take one state() snapshot and compare it; the returned
+values are unchanged. (main already caches the power state instead.)
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/vm/qubesvm.py | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/qubes/vm/qubesvm.py b/qubes/vm/qubesvm.py
+index 2b3f55a..4a87032 100644
+--- a/qubes/vm/qubesvm.py
++++ b/qubes/vm/qubesvm.py
+@@ -2465,18 +2465,17 @@ class QubesVM(qubes.vm.mix.net.NetVMMixin, qubes.vm.LocalVM):
+ 
+         try:
+             if libvirt_domain.isActive():
+-                # pylint: disable=line-too-long
+-                if libvirt_domain.state()[0] == libvirt.VIR_DOMAIN_PAUSED:
++                # one libvirt round trip, not one per comparison
++                state = libvirt_domain.state()[0]
++                if state == libvirt.VIR_DOMAIN_PAUSED:
+                     return "Paused"
+-                if libvirt_domain.state()[0] == libvirt.VIR_DOMAIN_CRASHED:
++                if state == libvirt.VIR_DOMAIN_CRASHED:
+                     return "Crashed"
+-                if libvirt_domain.state()[0] == libvirt.VIR_DOMAIN_SHUTDOWN:
++                if state == libvirt.VIR_DOMAIN_SHUTDOWN:
+                     return "Halting"
+-                if libvirt_domain.state()[0] == libvirt.VIR_DOMAIN_SHUTOFF:
++                if state == libvirt.VIR_DOMAIN_SHUTOFF:
+                     return "Dying"
+-                if (
+-                    libvirt_domain.state()[0] == libvirt.VIR_DOMAIN_PMSUSPENDED
+-                ):  # nopep8
++                if state == libvirt.VIR_DOMAIN_PMSUSPENDED:
+                     return "Suspended"
+                 if not self.is_fully_usable():
+                     return "Transient"
+-- 
+2.43.0
+

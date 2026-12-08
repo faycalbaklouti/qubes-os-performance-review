@@ -1,0 +1,9 @@
+1796690346.172312 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Starting qube pb-start-1
+1796690347.740519 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Setting Qubes DB info for the qube
+1796690347.740519 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Starting Qubes DB
+1796690347.773197 dom0 runuser[2442416]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796690347.818776 dom0 runuser[2442416]: pam_unix(runuser:session): session closed for user user
+1796690347.874429 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Activating qube
+1796690347.915637 dom0 runuser[2442430]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796690383.476232 dom0 runuser[2442430]: pam_unix(runuser:session): session closed for user user
+1796690383.587263 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-start-1') with payload of 0 bytes

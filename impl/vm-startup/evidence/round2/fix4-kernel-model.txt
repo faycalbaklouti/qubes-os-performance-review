@@ -1,0 +1,8 @@
+# model: changed functions compiled with stub declarations (gcc -Wall -Wextra -Werror -fsanitize=address,undefined); NOT a kernel build
+v7.3.7 upstream:      pv: calibrate_cpu native_calibrate_cpu_early;hvm: calibrate_cpu native_calibrate_cpu_early;hvm-delayed: calibrate_cpu native_calibrate_cpu_early;
+v7.3.7 round-2 patch: pv: calibrate_cpu xen_tsc_khz;hvm: calibrate_cpu xen_tsc_khz;hvm-delayed: calibrate_cpu native_calibrate_cpu_early;
+v6.18.62 upstream:      pv: calibrate_cpu native_calibrate_cpu_early;hvm: calibrate_cpu native_calibrate_cpu_early;hvm-delayed: calibrate_cpu native_calibrate_cpu_early;
+v6.18.62 round-2 patch: pv: calibrate_cpu xen_tsc_khz;hvm: calibrate_cpu xen_tsc_khz;hvm-delayed: calibrate_cpu native_calibrate_cpu_early;
+v6.6.44 upstream:      pv: calibrate_cpu native_calibrate_cpu_early;hvm: calibrate_cpu native_calibrate_cpu_early;hvm-delayed: calibrate_cpu native_calibrate_cpu_early;
+v6.6.44 round-2 patch: pv: calibrate_cpu xen_tsc_khz;hvm: calibrate_cpu xen_tsc_khz;hvm-delayed: calibrate_cpu native_calibrate_cpu_early;
+v7.3.7 round-1 patch: pv: calibrate_cpu xen_tsc_khz;hvm: calibrate_cpu xen_tsc_khz;hvm-delayed: calibrate_cpu xen_tsc_khz;

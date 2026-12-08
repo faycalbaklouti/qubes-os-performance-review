@@ -1,0 +1,65 @@
+............F                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_handle_err_line_progress_values _____________________
+
+real_builder = <Gtk.Builder object at 0x75bdb898d080 (GtkBuilder at 0x3e2b2780)>
+mock_next_button = <conftest.MockWidget object at 0x75bdb8bdf950>
+mock_cancel_button = <conftest.MockWidget object at 0x75bdb8c40290>
+mock_label = <conftest.MockWidget object at 0x75bdb890e420>
+updateable_vms_list = <qui.updater.utils.ListWrapper object at 0x75bdb8828ef0>
+
+    @patch("gi.repository.GLib.idle_add", lambda func, *args: func(*args))
+    def test_handle_err_line_progress_values(
+        real_builder,
+        mock_next_button,
+        mock_cancel_button,
+        mock_label,
+        updateable_vms_list,
+    ):
+        sut = ProgressPage(
+            real_builder,
+            Mock(),
+            mock_label,
+            mock_next_button,
+            mock_cancel_button,
+            Mock(),
+        )
+        rows = {row.name: row for row in updateable_vms_list}
+        row = updateable_vms_list[0]
+        for info, expected in (
+            ("42.7", 42),
+            ("nan", 42),
+            ("inf", 42),
+            ("-Infinity", 42),
+            ("1e999", 42),
+            ("garbage", 42),
+            ("250", 100),
+            ("-3", 0),
+        ):
+>           sut.handle_err_line(f"{row.name} updating {info}\n".encode(), rows)
+
+qui/updater/tests/test_progress_page.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <qui.updater.progress_page.ProgressPage object at 0x75bdb889c440>
+untrusted_line = b'dom0 updating inf\n'
+rows = {'dom0': <qui.updater.intro_page.UpdateRowWrapper object at 0x75bdb8828fe0>, 'fedora-35': <qui.updater.intro_page.Upda... object at 0x75bdb882a870>, 'test-standalone': <qui.updater.intro_page.UpdateRowWrapper object at 0x75bdb882abd0>, ...}
+
+    def handle_err_line(self, untrusted_line, rows):
+        line = self._sanitize_line(untrusted_line)
+        try:
+            name, status, info = line.split()
+            if status == "updating":
+>               progress = int(float(info))
+E               OverflowError: cannot convert float infinity to integer
+
+qui/updater/progress_page.py:274: OverflowError
+=============================== warnings summary ===============================
+qui/updater/tests/test_progress_page.py::test_perform_update
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/tests/conftest.py:33: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED qui/updater/tests/test_progress_page.py::test_handle_err_line_progress_values
+1 failed, 12 passed, 1 warning in 0.31s

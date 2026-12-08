@@ -1,0 +1,43 @@
+From ca05f3d64d4721c521a81f74b14c3ebaa7f985c9 Mon Sep 17 00:00:00 2001
+From: lab <lab@localhost>
+Date: Tue, 8 Dec 2026 01:55:19 +0000
+Subject: [PATCH 1/2] meminfo-writer: do not rewrite swapinfo on every tick
+ while no swap is used
+
+prev_used_swap == 0 is used to mean "nothing reported yet", but 0 is
+also the normal value when no swap is in use. In that case the condition
+stays true and memory/swapinfo is rewritten with "0" on every sample,
+i.e. 10 xenstore writes per second per qube (and in dom0), each waking
+xenstored in dom0. dbf2372 ("Assign previously used swap") fixed the
+case where swap is in use, but not this one.
+
+Use -1 as the "not reported yet" marker instead.
+---
+ meminfo-writer.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/meminfo-writer.c b/meminfo-writer.c
+index 4ea8272..968e4d4 100644
+--- a/meminfo-writer.c
++++ b/meminfo-writer.c
+@@ -12,7 +12,7 @@
+ #include <signal.h>
+ 
+ long prev_used_mem;
+-long prev_used_swap;
++long prev_used_swap = -1;
+ int used_mem_change_threshold;
+ int used_swap_change_threshold;
+ int delay;
+@@ -97,7 +97,7 @@ UsedMem *parse(const char *meminfo_buf, const char* dom_current_buf)
+ 		used_swap_diff = used_swap - prev_used_swap;
+ 		if (used_swap_diff < 0)
+ 			used_swap_diff = -used_swap_diff;
+-		if (used_swap_diff > used_swap_change_threshold || prev_used_swap == 0) {
++		if (used_swap_diff > used_swap_change_threshold || prev_used_swap < 0) {
+ 			prev_used_swap = used_swap;
+ 			snprintf(used_swap_buf, sizeof(used_swap_buf), "%lld", used_swap);
+ 			ret_swap = used_swap_buf;
+-- 
+2.43.0
+

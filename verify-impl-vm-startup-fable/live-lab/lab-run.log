@@ -1,0 +1,67 @@
+pb-verify-1: Cloning root volume
+prefs: mem 400/1500 netvm= virt=pvh vcpus=2
+===== boot 0: add timestamp marks
+marks applied
+===== boot 1: BASELINE (unmodified gui-agent 4.3.21 logic + marks)
+dom0: qvm-start 39.373938314 s, then qubes.WaitForSession returned after 8.307630699 s (dom0 clock at return: 1796700854.188449413)
+versions: qubes-gui-agent-4.3.21-1.fc44.x86_64 qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64 qubes-core-agent-4.3.48-1.fc44.x86_64 
+session has fork server line: 0  desktop NotShowIn: 0
+state: running reloads: 1
+1796700851.776664 pb-verify-1 systemd[637]: Reached target qubes-graphical-session.target - Qubes graphical se
+1796700847.434235 pb-verify-1 systemd[1]: Startup finished in 24.278s (kernel) + 12.948s (userspace) = 37.226s
+1796700847.751179 pb-verify-1 systemd[637]: Startup finished in 1.006s.
+socket ctime: 1796700853.2026-12-08 03:34:13.413158419 +0000
+-- marks:
+session-target-started 1796700851.789170
+autostart-begin 1796700851.789838
+wfs-socket-ok 1796700853.507088263
+wfs-exit 1796700853.570839269
+autostart-end 1796700854.200141
+-- processes of interest when the first WaitForSession exited:
+    481      10 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    654       6 /usr/bin/pipewire
+    838       2 xfsettingsd --replace
+    853       1 /usr/bin/python3 /usr/bin/qubes-session-autostart QUBES X-QUBES X-AppVM X-UpdateableVM
+    894       0 /usr/bin/sh /usr/lib/qubes/qubes-keymap.sh
+    897       0 /usr/bin/python3 /usr/lib/qubes/icon-sender
+    911       0 /usr/bin/gnome-keyring-daemon --start --components=pkcs11
+    928       0 /usr/bin/gnome-keyring-daemon --start --components=ssh
+    935       0 /usr/bin/qrexec-fork-server
+    947       0 /usr/libexec/gio-launch-desktop /usr/bin/gnome-keyring-daemon --start --components=secrets
+-- now:
+fork server pid 935 ppid 1 SigIgn: 0000000001011000
+    481      24 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    894      14 /usr/bin/sh /usr/lib/qubes/qubes-keymap.sh
+    897      14 /usr/bin/python3 /usr/lib/qubes/icon-sender
+    949      13 /usr/bin/gnome-keyring-daemon --start --components=pkcs11
+===== apply fix 2
+fix 2 applied
+===== boot 2: FIX 2 (foreground fork server + NotShowIn) + marks
+dom0: qvm-start 40.599945238 s, then qubes.WaitForSession returned after 38.014925342 s (dom0 clock at return: 1796700954.692023155)
+versions: qubes-gui-agent-4.3.21-1.fc44.x86_64 qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64 qubes-core-agent-4.3.48-1.fc44.x86_64 
+session has fork server line: 1  desktop NotShowIn: 1
+state: running reloads: 1
+1796700952.531571 pb-verify-1 systemd[632]: Reached target qubes-graphical-session.target - Qubes graphical se
+1796700919.884572 pb-verify-1 systemd[1]: Startup finished in 21.864s (kernel) + 18.766s (userspace) = 40.631s
+1796700924.754807 pb-verify-1 systemd[632]: Startup finished in 6.850s.
+socket ctime: 1796700952.2026-12-08 03:35:52.665379442 +0000
+-- marks:
+session-target-started 1796700952.564346
+forkserver-returned 1796700952.702985
+autostart-begin 1796700952.703455
+wfs-socket-ok 1796700952.870619334
+wfs-exit 1796700953.102936231
+autostart-end 1796700959.130428
+-- processes of interest when the first WaitForSession exited:
+    483      41 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    649      33 /usr/bin/pipewire
+    895       1 xfsettingsd --replace
+    914       0 /usr/bin/qrexec-fork-server
+    915       0 /usr/bin/python3 /usr/bin/qubes-session-autostart QUBES X-QUBES X-AppVM X-UpdateableVM
+-- now:
+fork server pid 914 ppid 1 SigIgn: 0000000000011000
+    483      58 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    955      14 /usr/bin/sh /usr/lib/qubes/qubes-keymap.sh
+    957      14 /usr/bin/python3 /usr/lib/qubes/icon-sender
+    997      11 /usr/bin/gnome-keyring-daemon --start --components=pkcs11
+removed: yes

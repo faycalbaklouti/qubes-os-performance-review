@@ -1,0 +1,27 @@
+window after start-up: 82.3 s, 661 meminfo events, 2824 mem-set calls, 661 balance() snapshots
+wait-loop sleeps (0.1 s each, GLOBAL_LOCK held): 641 = 64.1 s = 78 % of the window
+meminfo events repeating the previous value of the same domain: 255 of 661
+balloon down: 28 target changes reached within 10 s: delay median 0.12 s p90 0.42 s (step median 132 MiB); apparent rate median 910 MiB/s (upper bound of the delay: next snapshot)
+last snapshot: xen_free_mem-50MiB = 28 MiB
+  dom     0 mem_max  4096 MiB cur  4080 last_target  4096 used  2792 hotplug False
+  dom  7837 mem_max  4000 MiB cur  3984 last_target  4000 used   626 hotplug True
+  dom  9243 mem_max   400 MiB cur   384 last_target   384 used  None hotplug False
+  dom  9244 mem_max   144 MiB cur   144 last_target   144 used  None hotplug False
+  dom  9245 mem_max  4000 MiB cur  3615 last_target  3631 used   524 hotplug True
+  dom  9246 mem_max   400 MiB cur   384 last_target   384 used  None hotplug False
+  dom  9247 mem_max   144 MiB cur   144 last_target   144 used  None hotplug False
+  dom  9248 mem_max  4000 MiB cur  3984 last_target  4000 used   657 hotplug True
+  dom  9249 mem_max  4000 MiB cur  3134 last_target  3149 used   413 hotplug True
+  dom  9250 mem_max  4000 MiB cur  3984 last_target  4000 used   646 hotplug True
+  dom  9255 mem_max  4000 MiB cur  3048 last_target  3461 used   485 hotplug True
+  dom  9256 mem_max  4000 MiB cur  3169 last_target  3159 used   325 hotplug True
+  dom  9287 mem_max  4000 MiB cur   400 last_target   400 used   240 hotplug True
+  dom  9288 mem_max  4000 MiB cur   374 last_target   295 used   274 hotplug True
+  dom  9289 mem_max  4000 MiB cur   400 last_target   400 used   243 hotplug True
+meminfo changes per domain (count, rate/s, median |d used| MiB):
+  dom  9249   99 1.20/s median 73 MiB
+  dom  9245   93 1.13/s median 75 MiB
+  dom  9255   89 1.08/s median 79 MiB
+  dom  9256   84 1.02/s median 66 MiB
+  dom  7837   29 0.35/s median 36 MiB
+  dom  9248    6 0.07/s median 34 MiB

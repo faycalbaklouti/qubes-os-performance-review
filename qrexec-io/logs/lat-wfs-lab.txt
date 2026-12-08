@@ -1,0 +1,5 @@
+# 2026-12-08 01:30:35 wait-for-session, lab under heavy load N=12 per variant, interleaved; ms
+svc no wait-for-session (fork-server) median    55.3  p10    36.1  p90  8893.3  fails 0
+svc wait-for-session=1 (fork-server) median   105.4  p10    82.4  p90  3634.0  fails 1
+qvm-run --no-gui --service test.Echo median   191.7  p10   166.6  p90  7992.9  fails 1
+qvm-run (gui) --service test.EchoWfs median   241.4  p10   214.1  p90  3923.7  fails 2

@@ -1,0 +1,104 @@
+
+
+Report
+======
+3266 statements analysed.
+
+Statistics by type
+------------------
+
++---------+-------+-----------+-----------+------------+---------+
+|type     |number |old number |difference |%documented |%badname |
++=========+=======+===========+===========+============+=========+
+|module   |4      |NC         |NC         |50.00       |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|class    |12     |NC         |NC         |58.33       |8.33     |
++---------+-------+-----------+-----------+------------+---------+
+|method   |163    |NC         |NC         |7.36        |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|function |82     |NC         |NC         |98.78       |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+
+
+
+External dependencies
+---------------------
+::
+
+    qubesadmin (qubesadmin.tools.qvm_template,qubesadmin.tools.qvm_template_postprocess)
+      \-exc (qubesadmin.tests.tools.qvm_template_postprocess,qubesadmin.tools.qvm_template,qubesadmin.tools.qvm_template_postprocess)
+      \-tests (qubesadmin.tests.tools.qvm_template,qubesadmin.tests.tools.qvm_template_postprocess)
+      \-tools 
+      | \-qvm_template (qubesadmin.tests.tools.qvm_template)
+      | \-qvm_template_postprocess (qubesadmin.tests.tools.qvm_template_postprocess)
+      \-utils (qubesadmin.tools.qvm_template)
+      \-vm (qubesadmin.tools.qvm_template)
+    rpm (qubesadmin.tests.tools.qvm_template,qubesadmin.tools.qvm_template)
+    tqdm (qubesadmin.tools.qvm_template)
+    xdg 
+      \-BaseDirectory (qubesadmin.tools.qvm_template)
+
+
+
+9572 lines have been analyzed
+
+Raw metrics
+-----------
+
++----------+-------+------+---------+-----------+
+|type      |number |%     |previous |difference |
++==========+=======+======+=========+===========+
+|code      |6570   |68.64 |NC       |NC         |
++----------+-------+------+---------+-----------+
+|docstring |2185   |22.83 |NC       |NC         |
++----------+-------+------+---------+-----------+
+|comment   |354    |3.70  |NC       |NC         |
++----------+-------+------+---------+-----------+
+|empty     |463    |4.84  |NC       |NC         |
++----------+-------+------+---------+-----------+
+
+
+
+Duplication
+-----------
+
++-------------------------+------+---------+-----------+
+|                         |now   |previous |difference |
++=========================+======+=========+===========+
+|nb duplicated lines      |0     |NC       |NC         |
++-------------------------+------+---------+-----------+
+|percent duplicated lines |0.000 |NC       |NC         |
++-------------------------+------+---------+-----------+
+
+
+
+Messages by category
+--------------------
+
++-----------+-------+---------+-----------+
+|type       |number |previous |difference |
++===========+=======+=========+===========+
+|convention |0      |NC       |NC         |
++-----------+-------+---------+-----------+
+|refactor   |0      |NC       |NC         |
++-----------+-------+---------+-----------+
+|warning    |0      |NC       |NC         |
++-----------+-------+---------+-----------+
+|error      |0      |NC       |NC         |
++-----------+-------+---------+-----------+
+
+
+
+Messages
+--------
+
++-----------+------------+
+|message id |occurrences |
++===========+============+
+
+
+
+
+------------------------------------
+Your code has been rated at 10.00/10
+

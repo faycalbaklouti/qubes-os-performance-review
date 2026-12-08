@@ -1,0 +1,78 @@
+### main-prefix: 2ff799a Merge remote-tracking branch 'origin/pr/276' + test files only
+### dummy_driver.c sha1 d8b1a9ff17705d6c6c4545ec4fdb61c10fa78815
+FAIL: client pixmap (for example a GTK frame): grant pages allocated 1 time(s), expected 0
+FAIL: client pixmap (for example a GTK frame): 900 grant pages shared with the GUI domain
+FAIL: client pixmap (for example a GTK frame): grant pages released 1 time(s), expected 0
+FAIL: client bitmap: grant pages allocated 1 time(s), expected 0
+FAIL: client bitmap: 1 grant pages shared with the GUI domain
+FAIL: client bitmap: grant pages released 1 time(s), expected 0
+FAIL: scratch pixmap: grant pages allocated 1 time(s), expected 0
+FAIL: scratch pixmap: 4 grant pages shared with the GUI domain
+FAIL: scratch pixmap: grant pages released 1 time(s), expected 0
+FAIL: glyph picture: grant pages allocated 1 time(s), expected 0
+FAIL: glyph picture: 1 grant pages shared with the GUI domain
+FAIL: glyph picture: grant pages released 1 time(s), expected 0
+FAIL: shared pixmap: grant pages allocated 1 time(s), expected 0
+FAIL: shared pixmap: 64 grant pages shared with the GUI domain
+FAIL: shared pixmap: grant pages released 1 time(s), expected 0
+ok: window backing pixmap
+ok: ARGB window backing pixmap
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+15 check(s) failed
+make: *** [Makefile:18: check] Error 1
+### make check exit status: 2
+### main-postfix: 2c9f372 dummyqbs: grant-share only window backing pixmaps
+### dummy_driver.c sha1 b81c72a93e5f2d6db2b763e3df8d390dca74a838
+ok: client pixmap (for example a GTK frame)
+ok: client bitmap
+ok: scratch pixmap
+ok: glyph picture
+ok: shared pixmap
+ok: window backing pixmap
+ok: ARGB window backing pixmap
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+all tests passed
+### make check exit status: 0
+### release4.3-prefix: a7528d1 version 4.3.21 + test files only
+### dummy_driver.c sha1 d8b1a9ff17705d6c6c4545ec4fdb61c10fa78815
+FAIL: client pixmap (for example a GTK frame): grant pages allocated 1 time(s), expected 0
+FAIL: client pixmap (for example a GTK frame): 900 grant pages shared with the GUI domain
+FAIL: client pixmap (for example a GTK frame): grant pages released 1 time(s), expected 0
+FAIL: client bitmap: grant pages allocated 1 time(s), expected 0
+FAIL: client bitmap: 1 grant pages shared with the GUI domain
+FAIL: client bitmap: grant pages released 1 time(s), expected 0
+FAIL: scratch pixmap: grant pages allocated 1 time(s), expected 0
+FAIL: scratch pixmap: 4 grant pages shared with the GUI domain
+FAIL: scratch pixmap: grant pages released 1 time(s), expected 0
+FAIL: glyph picture: grant pages allocated 1 time(s), expected 0
+FAIL: glyph picture: 1 grant pages shared with the GUI domain
+FAIL: glyph picture: grant pages released 1 time(s), expected 0
+FAIL: shared pixmap: grant pages allocated 1 time(s), expected 0
+FAIL: shared pixmap: 64 grant pages shared with the GUI domain
+FAIL: shared pixmap: grant pages released 1 time(s), expected 0
+ok: window backing pixmap
+ok: ARGB window backing pixmap
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+15 check(s) failed
+make: *** [Makefile:18: check] Error 1
+### make check exit status: 2
+### release4.3-postfix: aecde15 dummyqbs: grant-share only window backing pixmaps
+### dummy_driver.c sha1 b81c72a93e5f2d6db2b763e3df8d390dca74a838
+ok: client pixmap (for example a GTK frame)
+ok: client bitmap
+ok: scratch pixmap
+ok: glyph picture
+ok: shared pixmap
+ok: window backing pixmap
+ok: ARGB window backing pixmap
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+all tests passed
+### make check exit status: 0

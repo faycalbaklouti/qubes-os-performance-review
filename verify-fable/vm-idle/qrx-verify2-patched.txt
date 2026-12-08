@@ -1,0 +1,47 @@
+2026-12-08 02:33:11.666 qrexec-agent[4157640]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 4157642)
+2026-12-08 02:33:11.668 qrexec-agent[4157640]: qrexec-agent-data.c:314:handle_new_process_common: pid 4157642 exited with 3
+RESULT CONNECTION_TERMINATED after 0.7 ms
+.2026-12-08 02:33:11.730 qrexec-agent[4157646]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 4157648)
+2026-12-08 02:33:14.733 qrexec-agent[4157646]: qrexec-agent-data.c:314:handle_new_process_common: pid 4157648 exited with 0
+RESULT child qrexec-agent   SigBlk=0x0 TERM_blocked=False CHLD_blocked=False
+RESULT child qubes.Service  SigBlk=0x0 TERM_blocked=False CHLD_blocked=False
+RESULT child logger         SigBlk=0x14000 TERM_blocked=True CHLD_blocked=True
+RESULT child sleep          SigBlk=0x0 TERM_blocked=False CHLD_blocked=False
+RESULT agent SigBlk=0x0
+F
+=================================== FAILURES ===================================
+________________________ TestVerify.test_child_sigmask _________________________
+
+self = <qrexec.tests.socket.test_verify_fable.TestVerify testMethod=test_child_sigmask>
+
+    def test_child_sigmask(self):
+        self.make_executable_service("rpc", "qubes.Service", "#!/bin/sh\nsleep 3\n")
+        target, dom0 = self.execute_qubesrpc("qubes.Service", "domX")
+        time.sleep(1)
+        res = {}
+        for c in psutil.Process(self.agent.pid).children(recursive=True):
+            try:
+                res[c.pid] = (c.name(), sigblk(c.pid))
+            except Exception:
+                pass
+        for pid, (name, blk) in sorted(res.items()):
+            print("RESULT child %-14s SigBlk=%#x TERM_blocked=%s CHLD_blocked=%s" % (name, blk, bool(blk & TERM), bool(blk & CHLD)))
+        print("RESULT agent SigBlk=%#x" % sigblk(self.agent.pid))
+        target.send_message(qrexec.MSG_DATA_STDIN, b"")
+        target.recv_all_messages()
+        self.check_dom0(dom0)
+        bad = [v for v in res.values() if v[0] not in ("qrexec-agent",) and v[1] & TERM]
+>       self.assertEqual(bad, [], "exec()ed children inherit a blocked SIGTERM")
+E       AssertionError: Lists differ: [('logger', 81920)] != []
+E       
+E       First list contains 1 additional elements.
+E       First extra element 0:
+E       ('logger', 81920)
+E       
+E       - [('logger', 81920)]
+E       + [] : exec()ed children inherit a blocked SIGTERM
+
+qrexec/tests/socket/test_verify_fable.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED qrexec/tests/socket/test_verify_fable.py::TestVerify::test_child_sigmask
+1 failed, 1 passed, 5 deselected in 3.29s

@@ -1,0 +1,44 @@
+# Live lab re-check of gui finding 1 by verify-gui-fable, throwaway qube pb-verify-gui-1 (fedora-44-xfce,
+# qubes-gui-agent 4.3.21-1.fc44, xorg-x11-server-Xorg 21.1.26-1.fc44, xen-libs 4.21.2-6.fc44), label red.
+# LAB ONLY (nested). INCOMPLETE: the lab VM was killed by the AWS host OOM killer at 05:15:06 UTC while the
+# PATCHED variant was starting (see notes/INCIDENT-lab-vm-oom-killed-20261208-0515.md). Only the two STOCK
+# control runs below completed. There is NO patched-driver result from this session.
+#
+# Drivers built on the AWS host from qubes-gui-agent-linux 2ff799a against the Fedora 44 headers
+# (xorg-x11-server-devel-21.1.26-1.fc44 etc., extracted from the RPMs; gcc -O2 -fPIC -fvisibility=hidden):
+#   stock   sha256 baa8202c58260974b081f750d8f83f2fcb71c0ab9a44f0584cf8b8dac9a97948
+#   patched sha256 683642579a7438e6847a1d2160b1ba2ff214f546bc0460b6df93d7bf918513ce
+#   installed driver in the qube: sha256 ef2ccd62454a7355...
+# The undefined-symbol set of my build is identical to the installed 4.3.21 driver on real hardware (97 symbols).
+#
+# Test client wins.py (qube): normal depth-24 window (map, resize, unmap/map, client pixmap copied in), ARGB
+# depth-32 window (+resize), override-redirect window (+resize), shaped window, XEMBED tray icon.
+# d0check.py (dom0, python-xlib GetImage): pixel colours dom0 really displays for each window of the qube.
+
+## Control 1: INSTALLED stock driver (05:10 UTC), dom0 view
+0x3e001a0                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000          <- raw XEMBED icon: black
+0x3e00199                 240x140  map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800   override-redirect, resized
+0x3e0019d                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=11aa33 (110,110)=9933cc   shaped (corner outside the shape shows the window behind)
+0x3e00193                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc  ARGB depth 32, resized
+0x3e00192                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff  normal, resized + remapped; (110,110) is the copied client pixmap
+qube: granted mappings: 6, pages 311, by size (pages:count) [(1, 2), (33, 1), (38, 1), (65, 1), (173, 1)]
+qube: Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0 ; agent failed-dump-lines=0
+  (173 pages = 520x340, 65 = 300x220 ARGB, 38 = 240x160 shaped, 33 = 240x140 override-redirect: one grant mapping per
+   window backing pixmap; the rest are single-page pixmaps)
+
+## Control 2: REBUILT stock driver baa8202c..., bind-mounted, qubes-gui-agent restarted (05:11:30-05:12:36 UTC),
+## plus xfce4-terminal, glxgears and `xrandr --fb 2000x1300` (rc=0) before the dom0 check
+0x3e001a9                1017x719  map=2 or=0 (8,8)=f6f5f4 (508,359)=000000 (1009,711)=7e8182 (110,110)=000000   xfce4-terminal (GTK3)
+0x3e001a5                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800    glxgears (llvmpipe GLX)
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484    raw XEMBED icon: black
+0x3e00198                 240x140  map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=11aa33 (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=11aa33   (copied pixmap gone after the screen resize: window re-cleared to its background)
+qube: granted mappings: 76, pages 1150, by size (pages:count) [(1, 68), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (715, 1)]
+qube: Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0 ; agent failed-dump-lines=0
+
+## Patched driver 683642579a...: started 05:13:08 UTC, NO OUTPUT (lab VM killed at 05:15:06 UTC). Not tested.
+## Known weakness of the control itself: my raw XEMBED icon showed up black in dom0 with the stock driver, so the
+## tray path was not shown to carry real pixels even for stock; a GTK StatusIcon client (tray.py) was added for the
+## patched run but never ran.

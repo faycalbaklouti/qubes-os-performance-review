@@ -1,0 +1,16 @@
+Skip PIT based CPU frequency calibration in the stubdomain kernel
+
+The stubdomain is an unprivileged PV guest without access to the PIT
+ports, but its kernel still tries to calibrate cpu_khz with the PIT on
+every start: port 0x42 reads as 0xff, so quick_pit_calibrate() does
+about 100000 port reads, each trapping into Xen, before it fails ("tsc:
+Fast TSC calibration failed" in the stubdomain console log) and cpu_khz
+is set to the TSC frequency from Xen anyway. This happens on every start
+of an HVM qube (sys-net, sys-usb, ...). The time it takes on real
+hardware was not measured, the stubdomain console log has no
+timestamps; in a PVH qube the same loop takes 67 ms on an Intel Core
+Ultra 7 270K Plus.
+
+Not built or boot tested yet, only checked that it applies to 6.6.44.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

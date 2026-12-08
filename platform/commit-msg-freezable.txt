@@ -1,0 +1,14 @@
+xen-blkback: make the halted-ring wait freezable
+
+When a frontend publishes an impossible request producer index,
+__do_block_io_op() logs "Frontend provided bogus ring requests ...
+Halting ring processing" and the ring thread then waits on shutdown_wq
+until the backend is disconnected.  The thread called set_freezable(),
+but that wait is not freezable, so the freezer can neither freeze the
+thread nor make it reach try_to_freeze(): suspend of the backend domain
+fails with "Freezing remaining freezable tasks failed ... (1 tasks
+refusing to freeze)" until the frontend reconnects or goes away.
+
+Wait in a freezable state instead; kthread_stop() still ends the wait.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

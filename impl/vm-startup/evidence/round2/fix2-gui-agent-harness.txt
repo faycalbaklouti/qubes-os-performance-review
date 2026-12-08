@@ -1,0 +1,46 @@
+=== upstream
+test_000_syntax PASSED [ 12%]
+test_010_single_fork_server_started_by_session FAILED [ 25%]
+test_011_socket_ready_before_autostart FAILED [ 37%]
+test_020_sigint_sigquit_not_ignored PASSED [ 50%]
+test_030_guivm_session_unchanged PASSED [ 62%]
+test_031_xfce4_session_still_starts_entry PASSED [ 75%]
+test_040_without_fork_server_binary PASSED [ 87%]
+test_050_desktop_file_valid PASSED [100%]
+test_010_single_fork_server_started_by_session
+test_011_socket_ready_before_autostart
+========================= 2 failed, 6 passed in 1.00s ==========================
+=== prototype-0004
+test_000_syntax PASSED [ 12%]
+test_010_single_fork_server_started_by_session PASSED [ 25%]
+test_011_socket_ready_before_autostart FAILED [ 37%]
+test_020_sigint_sigquit_not_ignored FAILED [ 50%]
+test_030_guivm_session_unchanged PASSED [ 62%]
+test_031_xfce4_session_still_starts_entry PASSED [ 75%]
+test_040_without_fork_server_binary PASSED [ 87%]
+test_050_desktop_file_valid FAILED [100%]
+test_011_socket_ready_before_autostart
+test_020_sigint_sigquit_not_ignored
+test_050_desktop_file_valid
+========================= 3 failed, 5 passed in 0.91s ==========================
+=== trap-variant
+test_000_syntax PASSED [ 12%]
+test_010_single_fork_server_started_by_session PASSED [ 25%]
+test_011_socket_ready_before_autostart FAILED [ 37%]
+test_020_sigint_sigquit_not_ignored PASSED [ 50%]
+test_030_guivm_session_unchanged PASSED [ 62%]
+test_031_xfce4_session_still_starts_entry PASSED [ 75%]
+test_040_without_fork_server_binary PASSED [ 87%]
+test_050_desktop_file_valid PASSED [100%]
+test_011_socket_ready_before_autostart
+========================= 1 failed, 7 passed in 0.89s ==========================
+=== fixed
+test_000_syntax PASSED [ 12%]
+test_010_single_fork_server_started_by_session PASSED [ 25%]
+test_011_socket_ready_before_autostart PASSED [ 37%]
+test_020_sigint_sigquit_not_ignored PASSED [ 50%]
+test_030_guivm_session_unchanged PASSED [ 62%]
+test_031_xfce4_session_still_starts_entry PASSED [ 75%]
+test_040_without_fork_server_binary PASSED [ 87%]
+test_050_desktop_file_valid PASSED [100%]
+============================== 8 passed in 1.03s ===============================

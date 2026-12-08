@@ -1,0 +1,36 @@
+up-finaltest               san  BUG: copy_file() copied 197608 bytes in 49 chunks, the first of 4096 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes  exit=134
+up-crctest                 san   exit=0
+s8-c1                      san   exit=0
+s8-final                   san   exit=0
+s4-c1                      san   exit=0
+s4-c1-fulltest             san  BUG: copy_file() copied 197608 bytes in 49 chunks, the first of 4096 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes  exit=134
+s4-final                   san   exit=0
+up-s4test                  san  BUG: copy_file() copied 197608 bytes in 49 chunks, the first of 4096 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes  exit=134
+r43-final                  san   exit=0
+vm-s8-wide-keephigh        san  BUG: previous value wider than 32 bits: CRC 0xd4d4befbe7, expected 0x6879d694 (previous value 0xd4b47371a792183b, 2259 bytes)  exit=134
+vm-s8-last-entry           san  BUG: check value: CRC 0xcbf43927, expected 0xcbf43926 (previous value 0x0, 9 bytes)  exit=134
+vm-s8-nomask               san  crc32.c:370:28: runtime error: index 16777165 out of bounds for type 'uint32_t [256]'  exit=1
+vm-s8-shift                san  BUG: byte value: CRC 0x45b74192, expected 0xecbb4b55 (previous value 0x0, 16 bytes)  exit=134
+vm-s8-crc-count            san  BUG: copy_file() from a stream: CRC 0xb612312c, expected 0xb9cc8622 (previous value 0x0, 300000 bytes)  exit=134
+vm-s8-buf128k              san  BUG: copy_file() copied 197608 bytes in 2 chunks, the first of 131072 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes  exit=134
+vm-s8-plus1                san  filecopy-test: filecopy-test.c:257: test_copy_file_regular: Assertion `lseek(infd, 0, SEEK_CUR) == (off_t)size' failed.  exit=134
+vm-s8-skip-tail-crc        san  BUG: copy_file(): CRC 0x543df86e, expected 0x95822c37 (previous value 0x12345678, 197608 bytes)  exit=134
+vm-s4-wide-keephigh        san  BUG: previous value wider than 32 bits: CRC 0xd4d4befbe7, expected 0x6879d694 (previous value 0xd4b47371a792183b, 2259 bytes)  exit=134
+vm-s4-last-entry           san  BUG: check value: CRC 0xcbf43927, expected 0xcbf43926 (previous value 0x0, 9 bytes)  exit=134
+vm-s4-nomask               san  crc32.c:223:28: runtime error: index 16777165 out of bounds for type 'uint32_t [256]'  exit=1
+vm-s4-shift                san  BUG: check value: CRC 0xc9b2877f, expected 0xcbf43926 (previous value 0x0, 9 bytes)  exit=134
+vm-s4-crc-count            san  BUG: copy_file() from a stream: CRC 0x1f8ae82b, expected 0xb9cc8622 (previous value 0x0, 300000 bytes)  exit=134
+vm-s4-buf128k              san  BUG: copy_file() copied 197608 bytes in 2 chunks, the first of 131072 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes  exit=134
+vm-s4-plus1                san  filecopy-test: filecopy-test.c:257: test_copy_file_regular: Assertion `lseek(infd, 0, SEEK_CUR) == (off_t)size' failed.  exit=134
+vm-s4-skip-tail-crc        san  BUG: copy_file(): CRC 0x543df86e, expected 0x95822c37 (previous value 0x12345678, 197608 bytes)  exit=134
+om-s4-table-entry          san  BUG: byte value: CRC 0xfd3e7419, expected 0xfd3e7409 (previous value 0xffffffff, 8 bytes)  exit=134
+om-s4-swapped              san  BUG: check value: CRC 0xad459fb7, expected 0xcbf43926 (previous value 0x0, 9 bytes)  exit=134
+om-s4-no-guard             san  BUG: NULL buffer: CRC 0x0, expected 0x100000000 (previous value 0x100000000, 0 bytes)  exit=134
+om-s4-null0                san  BUG: NULL buffer: CRC 0x0, expected 0x1 (previous value 0x1, 0 bytes)  exit=134
+om-s4-tail                 san  BUG: check value: CRC 0x9ae0daaf, expected 0xcbf43926 (previous value 0x0, 9 bytes)  exit=134
+om-s4-unbounded            san  filecopy-test: filecopy-test.c:257: test_copy_file_regular: Assertion `lseek(infd, 0, SEEK_CUR) == (off_t)size' failed.  exit=134
+74624 /srv/qubes-lab/runs/perf-broad-20261208/verify-fable-filecopy-crc/lib-s4.so
+78728 /srv/qubes-lab/runs/perf-broad-20261208/verify-fable-filecopy-crc/lib-s8.so
+74416 /srv/qubes-lab/runs/perf-broad-20261208/verify-fable-filecopy-crc/lib-up.so
+33272 /srv/qubes-lab/runs/perf-broad-20261208/verify-fable-filecopy-crc/libqubes-pure.so.0
+34M

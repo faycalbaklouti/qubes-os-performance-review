@@ -1,0 +1,338 @@
+
+### 2026-12-08T02:46:55Z create throwaway qubes
+
+### 2026-12-08T02:48:03Z qubes started
+pb-verify-pf1                              260  1484     2     r-----      61.2
+pb-verify-pf2                              261   400     2     r-----      34.9
+
+### 2026-12-08T02:48:03Z copy helpers + modules to pb-verify-pf1
+da2b811b69c9e857501e0f7a5d3a785823f78fed9d4ce80e6925b3d565b2ef8d  /root/pb/xen-blkback-orig.ko
+9fd66a4e9390d45fb84c7624f1bce68b404188af72d6a268963709d96c6f289b  /root/pb/xen-blkback-patched.ko
+
+### 2026-12-08T02:48:04Z backend setup (stock xen-blkback from the qube's modules.img)
+6.18.64-1.qubes.fc41.x86_64
+2
+/dev/loop0
+xen_blkback            69632  0
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+stock srcversion  taint=0
+/sys/module/xen_blkback/parameters/max_queues:2
+/sys/module/xen_blkback/parameters/persistent_grant_unused_seconds:60
+/sys/module/xen_blkback/parameters/max_persistent_grants:1056
+/sys/module/xen_blkback/parameters/max_buffer_pages:1024
+/sys/module/xen_blkback/parameters/buffer_squeeze_duration_ms:10
+/sys/kernel/tracing/set_ftrace_filter
+/sys/power/pm_test
+pb-verify-pf1:loop0  Block_Storage: hosted by pb-verify-pf1 /tmp/pbdisk.img  
+
+### 2026-12-08T02:48:13Z A1: STOCK module, idle ring, 60 s
+xvdi present, 131072 sectors, queues=2
+
+### 2026-12-08T02:48:13Z attached pb-verify-pf1:loop0 -> pb-verify-pf2 in 0.8 s
+=== A1-stock-idle 2026-12-08T02:48:12Z module= taint=0
+   1068 261.xvdi-0
+   1069 261.xvdi-1
+# threads: 261.xvdi-0=1068 261.xvdi-1=1069
+t=   5.0 49 48
+t=  10.0 48 48
+t=  15.0 48 48
+t=  20.0 48 48
+t=  25.0 48 48
+t=  30.0 48 48
+t=  35.0 48 49
+t=  40.1 49 48
+t=  45.1 48 48
+t=  50.1 48 48
+t=  55.1 48 48
+t=  60.1 48 48
+# per-thread wakeups/s over 60.1s: 261.xvdi-0=9.62 261.xvdi-1=9.61
+# total wakeups/s: 19.23
+# whole-qube over 60s: CAL/s=18 timer-virq/s=0 ctxt/s=112
+
+### 2026-12-08T02:49:14Z A2: STOCK: small I/O then watch persistent grant purge
+tr: cannot trace xen_blkif_ring_kick
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+PGSTAT A2-stock-before (uptime 135.46):
+[  134.501870] xen-blkback: (261.xvdi-1): oo   0  |  rd  184  |  wr   32  |  f    0  |  ds    0 | pg:  295/1056
+[  134.542944] xen-blkback: (261.xvdi-0): oo   0  |  rd   97  |  wr   32  |  f    0  |  ds    0 | pg:  264/1056
+# threads: 261.xvdi-0=1068 261.xvdi-1=1069
+t=   5.0 48 48
+t=  10.0 48 49
+t=  15.0 48 48
+t=  20.0 48 48
+t=  25.0 48 48
+t=  30.0 48 48
+t=  35.0 48 48
+t=  40.0 48 48
+t=  45.1 48 48
+t=  50.1 49 48
+t=  55.1 48 49
+t=  60.1 48 48
+t=  65.1 48 48
+t=  70.1 48 48
+t=  75.1 48 48
+t=  80.1 48 48
+t=  85.1 48 48
+t=  90.1 48 48
+t=  95.1 48 48
+t= 100.1 48 48
+# per-thread wakeups/s over 100.1s: 261.xvdi-0=9.60 261.xvdi-1=9.61
+# total wakeups/s: 19.21
+TRACE A2-stock: last frontend event: 135.079131:  events: 141
+TRACE A2-stock: purge work runs:
+    kworker/0:3-257 194.286063: xen_blkbk_unmap_purged_grants
+    kworker/1:0-26 194.503120: xen_blkbk_unmap_purged_grants
+    kworker/0:3-257 194.606024: xen_blkbk_unmap_purged_grants
+    kworker/1:0-26 195.126030: xen_blkbk_unmap_purged_grants
+    kworker/0:3-257 195.127498: xen_blkbk_unmap_purged_grants
+TRACE A2-stock: ring kicks: 0
+PGSTAT A2-stock-after (uptime 238.24):
+[  237.070829] xen-blkback: (261.xvdi-0): oo   0  |  rd    1  |  wr    0  |  f    0  |  ds    0 | pg:    0/1056
+[  237.072527] xen-blkback: (261.xvdi-1): oo   0  |  rd    1  |  wr    0  |  f    0  |  ds    0 | pg:    0/1056
+
+### 2026-12-08T02:51:00Z A3: STOCK: freezer control
+FREEZER A3-stock: rc=0 elapsed=5.55s
+[  239.261113] Freezing user space processes
+[  239.268049] Freezing user space processes completed (elapsed 0.003 seconds)
+[  239.269804] Freezing remaining freezable tasks
+[  239.297867] Freezing remaining freezable tasks completed (elapsed 0.026 seconds)
+[  239.299278] PM: suspend debug: Waiting for 5 second(s).
+[  244.727944] PM: suspend exit
+
+### 2026-12-08T02:51:06Z detach rc=0 in 0.2 s
+
+### 2026-12-08T02:51:11Z swap to PATCHED module
+RMMOD_STOCK_OK
+INSMOD_PATCHED_OK
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+patched srcversion  taint=12288
+[  250.404821] xen_blkback: loading out-of-tree module taints kernel.
+[  250.405706] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+
+### 2026-12-08T02:51:12Z B1: PATCHED module, idle ring, 60 s
+xvdi present, 131072 sectors, queues=2
+
+### 2026-12-08T02:51:12Z attached pb-verify-pf1:loop0 -> pb-verify-pf2 in 0.7 s
+=== B1-patched-idle 2026-12-08T02:51:11Z module= taint=12288
+   1444 261.xvdi-0
+   1445 261.xvdi-1
+# threads: 261.xvdi-0=1444 261.xvdi-1=1445
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.0 0 0
+t=  20.0 0 0
+t=  25.0 0 0
+t=  30.0 0 0
+t=  35.1 0 0
+t=  40.1 0 0
+t=  45.1 0 0
+t=  50.1 0 0
+t=  55.1 0 0
+t=  60.1 0 0
+# per-thread wakeups/s over 60.1s: 261.xvdi-0=0.00 261.xvdi-1=0.00
+# total wakeups/s: 0.00
+# whole-qube over 60s: CAL/s=48 timer-virq/s=0 ctxt/s=145
+size-poll work runs in 10 s (1 VBD attached): 96
+
+### 2026-12-08T02:52:23Z C: PATCHED: heavy frontend I/O with checksums (6 x 32 MiB write + read back, O_DIRECT, then 2 parallel buffered jobs)
+pass 1 off 32M sha256 398da8ac495ae4ec2e67a30af423b06d93477e927d59c0b4785ef0ceb7248815 OK
+pass 2 off 0M sha256 8af8e35d3fd145d4f487cf79d438559a893660ececd694bee0fc7ae66ba33435 OK
+pass 3 off 32M sha256 4c1df34dd3ac5cba6426a07499b0629f0fb24f029c8a2f0056c782585ca80c45 OK
+pass 4 off 0M sha256 683b3cb8d606d5ba9afec18d5b454963780ef965aaa3bb23fbaf3fb20eeb2853 OK
+pass 5 off 32M sha256 281d199b49c7e0dd69d5b171776c71c2fe23c6829d9b92b5b51abc3cd834bf6a OK
+pass 6 off 0M sha256 6520a77bd6d27a86c474602b82871cc526aea22a264d882905ef70bb296d09f3 OK
+parallel job 0 OK
+parallel job 1 OK
+HEAVYIO ok=8 bad=0 written=224MiB read=224MiB elapsed=6.1s
+[   39.104007] blkfront: xvdi: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[  218.228379] blkfront: xvdi: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+
+### 2026-12-08T02:52:30Z D1: PATCHED: ring wakeups for 100 s after the heavy I/O (grants expire ~60 s after last use)
+=== D1-patched-after-heavy-io 2026-12-08T02:52:29Z module= taint=12288
+   1444 261.xvdi-0
+   1445 261.xvdi-1
+# threads: 261.xvdi-0=1444 261.xvdi-1=1445
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.0 0 0
+t=  20.0 0 0
+t=  25.0 0 0
+t=  30.0 0 0
+t=  35.0 0 0
+t=  40.1 0 0
+t=  45.1 0 0
+t=  50.1 0 0
+t=  55.1 0 0
+t=  60.1 0 0
+t=  65.1 2 4
+t=  70.1 0 0
+t=  75.1 0 0
+t=  80.1 0 0
+t=  85.1 0 0
+t=  90.1 0 0
+t=  95.1 0 0
+t= 100.2 0 0
+# per-thread wakeups/s over 100.2s: 261.xvdi-0=0.02 261.xvdi-1=0.04
+# total wakeups/s: 0.06
+# whole-qube over 100s: CAL/s=12 timer-virq/s=0 ctxt/s=89
+
+### 2026-12-08T02:54:11Z D2: PATCHED: small I/O then watch persistent grant purge
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+PGSTAT D2-patched-before (uptime 433.72):
+[  432.749779] xen-blkback: (261.xvdi-0): oo   0  |  rd 1248  |  wr  721  |  f    1  |  ds    0 | pg:  295/1056
+[  432.767823] xen-blkback: (261.xvdi-1): oo   0  |  rd 1370  |  wr 1147  |  f    1  |  ds    0 | pg:  265/1056
+# threads: 261.xvdi-0=1444 261.xvdi-1=1445
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.1 0 0
+t=  20.2 0 0
+t=  25.3 0 0
+t=  30.3 0 0
+t=  35.3 0 0
+t=  40.3 0 0
+t=  45.3 0 0
+t=  50.3 0 0
+t=  55.3 0 0
+t=  60.3 2 2
+t=  65.3 0 0
+t=  70.3 0 0
+t=  75.3 0 0
+t=  80.3 0 0
+t=  85.3 0 0
+t=  90.4 0 0
+t=  95.4 0 0
+t= 100.4 0 0
+# per-thread wakeups/s over 100.4s: 261.xvdi-0=0.02 261.xvdi-1=0.02
+# total wakeups/s: 0.04
+TRACE D2-patched: last frontend event: 433.078748:  events: 77
+TRACE D2-patched: purge work runs:
+    kworker/1:3-472 493.238779: xen_blkbk_unmap_purged_grants
+    kworker/1:1-1591 493.251578: xen_blkbk_unmap_purged_grants
+TRACE D2-patched: ring kicks: 0
+PGSTAT D2-patched-after (uptime 537.10):
+[  536.388943] xen-blkback: (261.xvdi-0): oo   0  |  rd    1  |  wr    0  |  f    1  |  ds    0 | pg:    1/1056
+[  536.408027] xen-blkback: (261.xvdi-1): oo   0  |  rd    1  |  wr    0  |  f    1  |  ds    0 | pg:    1/1056
+
+### 2026-12-08T02:55:59Z F: PATCHED: memory-pressure kick (free page pool is non-empty after the purge; drop_caches runs the xenbus backend shrinker)
+drop_caches #1 at ~6.5s
+drop_caches #2 at ~12.5s
+# threads: 261.xvdi-0=1444 261.xvdi-1=1445
+t=   1.0 0 0
+t=   2.0 0 0
+t=   3.0 0 0
+t=   4.0 0 0
+t=   5.0 0 0
+t=   6.0 0 0
+t=   7.0 2 2
+t=   8.1 0 0
+t=   9.1 0 0
+t=  10.1 0 0
+t=  11.1 0 0
+t=  12.1 0 0
+t=  13.1 0 0
+t=  14.1 0 0
+t=  15.1 0 0
+t=  16.1 0 0
+t=  17.1 0 0
+t=  18.1 0 0
+t=  19.1 0 0
+t=  20.1 0 0
+# per-thread wakeups/s over 20.1s: 261.xvdi-0=0.10 261.xvdi-1=0.10
+# total wakeups/s: 0.20
+reclaim_memory calls: 9  ring kicks: 2
+   kick bash-1820 545.052972:
+   kick bash-1820 545.053312:
+
+### 2026-12-08T02:56:20Z E: PATCHED: online resize while the ring sleeps
+t=   4.0 0 0
+# per-thread wakeups/s over 4.0s: 261.xvdi-0=0.00 261.xvdi-1=0.00
+# total wakeups/s: 0.00
+losetup -c at uptime 562.25..562.28
+[  562.934390] xen-blkback: VBD Resize: Domid: 261, Device: (7, 0)
+[  562.935068] xen-blkback: VBD Resize: new size 196608
+frontend xvdi size now: 196608 sectors (expect 196608)
+NEW AREA (80-88 MiB) DATA_OK
+
+### 2026-12-08T02:56:28Z G1: PATCHED: freezer with idle rings (sleeping without timeout); wait 70 s first so the grants are gone
+# per-thread wakeups/s over 5.0s: 261.xvdi-0=0.00 261.xvdi-1=0.00
+# total wakeups/s: 0.00
+FREEZER G1-patched-idle: rc=0 elapsed=5.55s
+[  642.609982] Freezing user space processes
+[  642.614542] Freezing user space processes completed (elapsed 0.003 seconds)
+[  642.616494] Freezing remaining freezable tasks
+[  642.620579] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  642.621908] PM: suspend debug: Waiting for 5 second(s).
+[  648.081686] PM: suspend exit
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T02:57:50Z G2: PATCHED: freezer while the frontend is doing I/O (requests must survive the freeze)
+FREEZER G2-patched-busy: rc=0 elapsed=5.53s
+[  659.505499] Freezing user space processes
+[  659.510526] Freezing user space processes completed (elapsed 0.003 seconds)
+[  659.514448] Freezing remaining freezable tasks
+[  659.519662] Freezing remaining freezable tasks completed (elapsed 0.003 seconds)
+[  659.521325] PM: suspend debug: Waiting for 5 second(s).
+[  664.980328] PM: suspend exit
+G2 frontend: 100 writes, errors=0, slowest write 5.37s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T02:58:32Z R: PATCHED: 3 detach/attach cycles with I/O
+
+### 2026-12-08T02:58:32Z detach rc=0 in 0.4 s
+xvdi present, 196608 sectors, queues=2
+
+### 2026-12-08T02:58:38Z attached pb-verify-pf1:loop0 -> pb-verify-pf2 in 0.5 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T02:58:39Z detach rc=0 in 0.3 s
+xvdi present, 196608 sectors, queues=2
+
+### 2026-12-08T02:58:44Z attached pb-verify-pf1:loop0 -> pb-verify-pf2 in 0.5 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T02:58:45Z detach rc=0 in 0.3 s
+xvdi present, 196608 sectors, queues=2
+
+### 2026-12-08T02:58:51Z attached pb-verify-pf1:loop0 -> pb-verify-pf2 in 0.6 s
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+
+### 2026-12-08T02:58:51Z H: teardown, unload patched module, restore stock
+
+### 2026-12-08T02:58:52Z detach rc=0 in 0.4 s
+size-poll work runs in 5 s with no VBD: 0
+RMMOD_PATCHED_OK
+0
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+stock restored: 
+--- backend kernel log (problems only):
+[    0.000000] Command line: systemd.machine_id=13670611653d4b9f9cf9671bb26f8867 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 selinux=1 security=selinux
+[   16.105773] Kernel command line: systemd.machine_id=13670611653d4b9f9cf9671bb26f8867 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 selinux=1 security=selinux
+[   17.004532] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[   22.155804] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   22.611784] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[  239.299278] PM: suspend debug: Waiting for 5 second(s).
+[  250.405706] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+[  642.621908] PM: suspend debug: Waiting for 5 second(s).
+[  659.521325] PM: suspend debug: Waiting for 5 second(s).
+--- end (taint=12288)
+--- frontend kernel log (problems only):
+[    0.000000] Command line: systemd.machine_id=61b3f5c55a024783baf0887372bc4a13 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 selinux=1 security=selinux
+[   15.702299] Kernel command line: systemd.machine_id=61b3f5c55a024783baf0887372bc4a13 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 selinux=1 security=selinux
+[   16.569251] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[   22.225185] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   22.672969] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+--- end
+
+### 2026-12-08T02:59:03Z done
+
+### 2026-12-08T02:59:03Z cleanup: removing pb-verify-pf1 pb-verify-pf2
+0
+
+### 2026-12-08T02:59:27Z cleanup done

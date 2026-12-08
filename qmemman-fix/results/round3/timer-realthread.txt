@@ -1,0 +1,54 @@
+== v1
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [] flag after True
+3: calls while lock held 0 after release []
+4: start failed: False timer after failure: <Timer(Thread-6, stopped daemon 125055351129792)> calls after retry []
+5: has_unknown_domains() failed once: lock free True calls before the retry 0 after []
+REAL-THREAD CHECK FAIL
+   stderr: 0 x 'Deferred balance failed' logged, 1 x unhandled 'Exception in thread'
+== r2final
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+5: has_unknown_domains() failed once: lock free True calls before the retry 0 after []
+REAL-THREAD CHECK FAIL
+   stderr: 0 x 'Deferred balance failed' logged, 1 x unhandled 'Exception in thread'
+== r3final
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+5: has_unknown_domains() failed once: lock free True calls before the retry 0 after [(0.6, True)]
+REAL-THREAD CHECK PASS
+   stderr: 1 x 'Deferred balance failed' logged, 0 x unhandled 'Exception in thread'
+== r3series
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+5: has_unknown_domains() failed once: lock free True calls before the retry 0 after [(0.6, True)]
+REAL-THREAD CHECK PASS
+   stderr: 1 x 'Deferred balance failed' logged, 0 x unhandled 'Exception in thread'
+== r3final43
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+5: has_unknown_domains() failed once: lock free True calls before the retry 0 after [(0.6, True)]
+REAL-THREAD CHECK PASS
+   stderr: 1 x 'Deferred balance failed' logged, 0 x unhandled 'Exception in thread'
+== r3series43
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+5: has_unknown_domains() failed once: lock free True calls before the retry 0 after [(0.6, True)]
+REAL-THREAD CHECK PASS
+   stderr: 1 x 'Deferred balance failed' logged, 0 x unhandled 'Exception in thread'

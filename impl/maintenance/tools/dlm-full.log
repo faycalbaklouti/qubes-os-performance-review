@@ -1,0 +1,65 @@
+........................................................................ [ 80%]
+.................                                                        [100%]
+=============================== warnings summary ===============================
+qui/updater/tests/test_intro_page.py::test_qapp_impl
+  /usr/lib/python3/dist-packages/_pytest/python.py:198: PytestReturnNotNoneWarning: Expected None, but qui/updater/tests/test_intro_page.py::test_qapp_impl returned <qubesadmin.tests.mock_app.MockQubesComplete object at 0x74f088530f80>, which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?
+    warnings.warn(
+
+qui/updater/tests/test_progress_page.py::test_perform_update
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/tests/conftest.py:33: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+
+qui/updater/tests/test_updater.py::test_setup
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qubes_config/widgets/gtk_utils.py:297: DeprecationWarning: Gtk.StyleContext.get_background_color is deprecated
+    background_color: Gdk.RGBA = style_context.get_background_color(
+
+qui/updater/tests/test_updater.py: 21 warnings
+qui/updater/tests/test_updater_settings.py: 12 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/updater_settings.py:102: PyGTKDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "value, lower, upper, step_increment, page_increment, page_size" or use a class specific constructor. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    adj = Gtk.Adjustment(
+
+qui/updater/tests/test_updater.py: 21 warnings
+qui/updater/tests/test_updater_settings.py: 12 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/updater_settings.py:167: PyGTKDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "value, lower, upper, step_increment, page_increment, page_size" or use a class specific constructor. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    adj = Gtk.Adjustment(
+
+qui/updater/tests/test_updater.py::test_setup
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/updater.py:253: DeprecationWarning: Gdk.Screen.get_width is deprecated
+    width = min(width, screen.get_width() - 12)
+
+qui/updater/tests/test_updater.py::test_setup
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/updater.py:254: DeprecationWarning: Gdk.Screen.get_height is deprecated
+    height = min(int(width * 1.2), screen.get_height() - 100)
+
+qui/updater/tests/test_updater.py::test_exit_cancels_event_listener
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:932: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    + str(feature).encode()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_window_close_interrupts_running_update
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:428: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    def __getattr__(self, item):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_window_close_exits_when_idle
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:487: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    properties_getall += f"{prop} {value}\n".encode()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_interrupt_and_wait_waits_then_exits
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/mock_app.py:109: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    return f"default={self.default} type={self.type} {self.value}"
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_cancel_twice_schedules_single_notice
+  /usr/lib/python3.12/copy.py:220: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    for key, value in x.items():
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+89 passed, 76 warnings in 2.70s

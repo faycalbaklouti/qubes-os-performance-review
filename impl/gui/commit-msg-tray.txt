@@ -1,0 +1,35 @@
+trayicon: tint only the updated area, using a lookup table
+
+For every update of a tray icon, tint_tray_and_update() creates a pixmap
+of the whole icon and uploads the whole icon into it, even if only a
+part of it changed.  Then it converts each pixel of the updated area to
+HLS and back, in double precision.
+
+Create the pixmap with the size of the updated area and upload only that
+area.  do_shm_update() has already clamped the area to the shared image
+and calls this only for a non-empty area, so the request stays inside
+the image.  As before, the pixels are copied once from the shared memory
+into a private pixmap, which is then read back and tinted.
+
+The tinted colour depends only on the lightness of a pixel, which
+rgb_to_hls() computes from its smallest and largest channel.  Keep a
+table with the result for every (smallest, largest) pair, computed with
+the same functions, so the tinted pixels are bit for bit the same.  The
+table (256 KiB) is computed when a qubes-guid process first tints a tray
+icon, and again whenever tint_h or tint_s differ from the values it was
+computed for, so a change of the label colour (for example a
+configuration reload) cannot use a stale table.  If the table cannot be
+allocated, the pixels are converted one by one as before.
+
+Evidence: source reading, and a microbenchmark of a copy of the tint
+functions (about 25 ns -> 1-2 ns per pixel, or 55 -> 2.5 us for a 48x48
+update).  Not measured live; this only matters for animated tray icons.
+
+The new unit test (make -C gui-daemon check) runs trayicon.c against a
+model of the X server that checks the bounds of the requests.  All 2^24
+colours, for the 8 label colours and one light colour, with and without
+reduced saturation, give the same pixels as the per-pixel conversion.
+Random partial updates upload exactly the updated area (before: the
+whole icon), and a change of tint_h and tint_s is followed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

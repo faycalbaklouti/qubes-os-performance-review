@@ -1,0 +1,32 @@
+SIGTERM root/connecting/data: exited=False
+SIGTERM root/exec_cmdline/data(in ppoll): exited=False
+SIGTERM root/exec_cmdline/logger: exited=True
+SIGTERM root/exec_cmdline/pam-wrapper: exited=False
+SIGTERM root/exec_cmdline/service: exited=True
+SIGTERM root/just_exec/logger: exited=True
+SIGTERM root/just_exec/pam-wrapper: exited=False
+SIGTERM root/just_exec/service: exited=True
+SIGTERM root/wait_for_session/child: exited=True
+SIGTERM user/connecting/data: exited=False
+SIGTERM user/exec_cmdline/data(in ppoll): exited=False
+SIGTERM user/exec_cmdline/logger: exited=True
+SIGTERM user/exec_cmdline/service: exited=True
+SIGTERM user/just_exec/logger: exited=True
+SIGTERM user/just_exec/service: exited=True
+SIGTERM user/wait_for_session/child: exited=True
+STATE root/connecting/data: name=qrexec-agent SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x1000144c0
+STATE root/exec_cmdline/data(in ppoll): name=qrexec-agent SigBlk=0x0 SigIgn=0x1000 SigCgt=0x1000146c0
+STATE root/exec_cmdline/logger: name=logger SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x0
+STATE root/exec_cmdline/pam-wrapper: name=qrexec-agent SigBlk=0x0 SigIgn=0x0 SigCgt=0x1000046c0
+STATE root/exec_cmdline/service: name=qubes.Service SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+STATE root/just_exec/logger: name=logger SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x0
+STATE root/just_exec/pam-wrapper: name=qrexec-agent SigBlk=0x0 SigIgn=0x0 SigCgt=0x1000046c0
+STATE root/just_exec/service: name=qubes.Service SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+STATE root/wait_for_session/child: name=qubes.WaitForSe SigBlk=0x0 SigIgn=0x1000 SigCgt=0x10002
+STATE user/connecting/data: name=qrexec-agent SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x1000144c0
+STATE user/exec_cmdline/data(in ppoll): name=qrexec-agent SigBlk=0x0 SigIgn=0x1000 SigCgt=0x1000146c0
+STATE user/exec_cmdline/logger: name=logger SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x0
+STATE user/exec_cmdline/service: name=qubes.Service SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+STATE user/just_exec/logger: name=logger SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x0
+STATE user/just_exec/service: name=qubes.Service SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+STATE user/wait_for_session/child: name=qubes.WaitForSe SigBlk=0x0 SigIgn=0x1000 SigCgt=0x10002

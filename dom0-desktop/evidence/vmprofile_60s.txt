@@ -1,0 +1,132 @@
+# host=dom0 interval=60.0s ncpu=10
+# cpu split: user=0.28% nice=0.00% system=0.38% idle=97.89% iowait=0.11% irq=0.26% softirq=0.11% steal=0.98%
+# processes:   cpu%  wakeups/s  writeKiB/s   pid  cmd
+          1.47        0.6         0.0      81  [kauditd]
+          0.60        4.4         0.0 2421765  sshd-session: root@notty
+          0.40       27.3         0.0 1542263  /usr/bin/python3 /usr/bin/qubesd
+          0.38       99.0         0.0    3376  /usr/sbin/virtxend --timeout 120
+          0.17       43.6         0.0 2422913  [kworker/u40:5-kcryptd-252:0-1]
+          0.15        1.7        32.8    2446  /usr/lib/systemd/systemd-journald
+          0.13       29.5         0.0 2421297  [kworker/u40:2-events_unbound]
+          0.12       32.2         0.0 2421583  [kworker/u40:4-kcryptd-252:0-1]
+          0.12       21.2         2.1    3225  /usr/sbin/xenconsoled -i --log=all --log-dir=/var/log/xen/console --replace-escape --timestamp=all
+          0.10       28.3         0.0 2428229  [200.xvda-0]
+          0.08       15.4         0.0 2428238  [kworker/u40:3-kcryptd-252:0-1]
+          0.08        0.0         0.0 2430073  python3 /tmp/vmprofile-perfbroad.py 60 400
+          0.07        2.4         0.0 2405662  [kworker/7:1-events]
+          0.07       21.4         0.0 2428230  [200.xvda-1]
+          0.05       20.2         0.0    2232  [dmcrypt_write/252:0]
+          0.05       10.0         0.0    3584  /usr/bin/meminfo-writer 30000 100000
+          0.05        8.4         0.0    3195  /usr/sbin/xenstored --pid-file /var/run/xen/xenstored.pid
+          0.03        4.8         0.0 2423457  [kworker/u40:10-kcryptd-252:0-1]
+          0.03        1.0         0.0 2428247  /usr/bin/qubes-guid -N pb-idle-2 -c 0x555555 -i /usr/share/icons/hicolor/128x128/devices/appvm-gray.
+          0.03        9.6         0.0 2427883  [199.xvdb-0]
+          0.03        0.3         0.0 2274383  /usr/bin/python3 /usr/bin/qui-domains
+          0.03       11.4         0.0    5221  [6.xvda-1]
+          0.03       23.2         0.0      16  [rcu_preempt]
+          0.02       10.1         0.0    5220  [6.xvda-0]
+          0.02        9.9         0.0    4603  [3.xvda-1]
+          0.02       10.0         0.0    4887  [5.xvda-0]
+          0.02        9.8         0.0    4602  [3.xvda-0]
+          0.02        9.8         0.0    4888  [5.xvda-1]
+          0.02        9.7         0.0    4890  [5.xvdb-1]
+          0.02        9.7         0.0    4597  [1.xvdb-1]
+          0.02        9.6         0.0    4605  [3.xvdb-1]
+          0.02        9.6         0.0    4889  [5.xvdb-0]
+          0.02        9.6         0.0    4248  [2.xvdd-0]
+          0.02        9.6         0.0    4514  [4.xvda-0]
+          0.02        9.6         0.0    4517  [4.xvdd-0]
+          0.02        9.6         0.0    4600  [1.xvdd-0]
+          0.02        9.6         0.0    4607  [3.xvdc-1]
+          0.02        9.6         0.0    4892  [5.xvdc-1]
+          0.02        9.6         0.0    4894  [5.xvdd-1]
+          0.02        9.6         0.0    5222  [6.xvdb-0]
+          0.02        9.6         0.0    5223  [6.xvdb-1]
+          0.02        9.6         0.0    5225  [6.xvdc-1]
+          0.02        9.6         0.0    5227  [6.xvdd-1]
+          0.02        9.6         0.0    4609  [3.xvdd-1]
+          0.02       10.8         0.0 2427882  [199.xvda-1]
+          0.02        2.7         0.0 2421602  [kworker/1:1-mm_percpu_wq]
+          0.02        2.3         0.0 2421595  [kworker/3:2-mm_percpu_wq]
+          0.02        1.6         0.0 2428237  [kworker/u40:0-kcryptd-252:0-1]
+          0.02        0.4         0.0 2421762  sshd-session: root [priv]
+          0.02        9.6         0.0 2427888  [199.xvdd-1]
+          0.02        9.6         0.0 2428232  [200.xvdb-1]
+          0.02        9.6         0.0 2428233  [200.xvdc-0]
+          0.02        9.6         0.0 2429738  [201.xvdc-0]
+          0.02        9.6         0.0 2429739  [201.xvdc-1]
+          0.02        1.3         0.0 2427879  /usr/sbin/qrexec-daemon -q -u 7e4eaa71-c4f4-473f-a3b3-90b6ceee4006 -- 199 pb-idle-1 user
+          0.02        1.1         0.0 2429448  /usr/sbin/qrexec-daemon -q -u 998cb24e-684c-4bfe-8e53-f4fff3330688 -- 201 pb-start-1 user
+          0.02        0.5         0.0 2428839  systemd-userwork: waiting...
+          0.02        9.8         0.0 2429737  [201.xvdb-1]
+          0.02        9.7         0.0 2429736  [201.xvdb-0]
+          0.02        9.6         0.0 2427885  [199.xvdc-0]
+          0.02        9.6         0.0 2427886  [199.xvdc-1]
+          0.02        9.6         0.0 2428234  [200.xvdc-1]
+          0.02        9.6         0.0 2428235  [200.xvdd-0]
+          0.02        9.6         0.0 2428236  [200.xvdd-1]
+          0.02        9.6         0.0 2429741  [201.xvdd-1]
+          0.02        2.4         0.0 2427892  [kworker/5:1-events]
+          0.02       11.0         0.0 2429734  [201.xvda-0]
+          0.02       10.6         0.0 2429735  [201.xvda-1]
+          0.02        4.0         0.0 2422881  [kworker/0:1-events]
+          0.02       12.8         0.0 2427881  [199.xvda-0]
+          0.02        4.7         0.0     101  [kworker/0:1H-kblockd]
+          0.02        2.4         0.0 2388681  [kworker/9:1-events]
+          0.02        2.2         0.0 2347796  [kworker/2:1-mm_percpu_wq]
+          0.02        1.1         0.0    4530  /usr/sbin/qrexec-daemon -q -u 7eb24f70-0601-4504-82ee-f035eff728db -- 3 sys-net user
+          0.02        1.0         0.0 2274572  /usr/bin/qubes-guid -N sys-net -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png
+          0.02        0.6         0.0     276  [kworker/9:1H-kblockd]
+          0.02       10.2         0.0    4595  [1.xvda-1]
+          0.02       10.0         0.0    4594  [1.xvda-0]
+          0.02        9.7         0.0    4604  [3.xvdb-0]
+          0.02        9.6         0.0    4515  [4.xvdb-0]
+          0.02        9.6         0.0    4599  [1.xvdc-1]
+          0.02        9.6         0.0    4601  [1.xvdd-1]
+          0.02        9.6         0.0    5226  [6.xvdd-0]
+          0.02        4.9         0.0    3111  /usr/bin/python3 /usr/bin/qmemmand
+          0.02        1.2         0.0       1  /usr/lib/systemd/systemd --switched-root --system --deserialize=34 placeholder
+          0.00        9.6         0.0    4245  [2.xvda-0]
+          0.00        9.6         0.0    4246  [2.xvdb-0]
+          0.00        9.6         0.0    4247  [2.xvdc-0]
+          0.00        9.6         0.0    4516  [4.xvdc-0]
+          0.00        9.6         0.0    4596  [1.xvdb-0]
+          0.00        9.6         0.0    4598  [1.xvdc-0]
+          0.00        9.6         0.0    4608  [3.xvdd-0]
+          0.00        9.6         0.0    4891  [5.xvdc-0]
+          0.00        9.6         0.0    4893  [5.xvdd-0]
+          0.00        9.6         0.0 2427884  [199.xvdb-1]
+          0.00        9.6         0.0 2427887  [199.xvdd-0]
+          0.00        9.6         0.0 2428231  [200.xvdb-0]
+          0.00        9.6         0.0 2429740  [201.xvdd-0]
+          0.00        9.6         0.0    4606  [3.xvdc-0]
+          0.00        9.6         0.0    5224  [6.xvdc-0]
+          0.00        3.0         0.0 2414396  [kworker/8:2-events]
+          0.00        2.5         0.0 2398340  [kworker/6:0-mm_percpu_wq]
+          0.00        2.4         0.0     273  [kworker/7:1H-kblockd]
+          0.00        2.0         0.0 2370299  [kworker/4:0-events]
+          0.00        2.0         0.0      87  [kcompactd0]
+          0.00        1.4         0.0     279  [kworker/3:1H-kblockd]
+          0.00        1.4         0.0    2476  /usr/sbin/dmeventd -f
+          0.00        1.2         0.0    4851  /usr/sbin/qrexec-daemon -q -u 781292ea-340e-4056-830e-ec7189670e78 -- 5 sys-firewall user
+          0.00        1.1         0.0 2428131  /usr/sbin/qrexec-daemon -q -u b39845d2-ae43-42d3-93d8-939e87f0738a -- 200 pb-idle-2 user
+          0.00        1.1         0.0    5155  /usr/sbin/qrexec-daemon -q -u 80fbc596-9e88-44b3-a09f-0630f9836ac9 -- 6 sys-whonix user
+          0.00        1.1         0.0    4315  /usr/sbin/qrexec-daemon -q -u 3bd2525c-a5bb-44e3-b364-6d3ffafc9174 -- 1 sys-usb user
+          0.00        1.0         0.0 2274580  /usr/bin/qubes-guid -N sys-usb -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png
+          0.00        1.0         0.0 2274564  /usr/bin/qubes-guid -N sys-firewall -c 0x73d216 -i /usr/share/icons/hicolor/128x128/devices/appvm-gr
+          0.00        1.0         0.0 2274619  /usr/bin/qubes-guid -N sys-whonix -c 0x000000 -i /usr/share/icons/hicolor/128x128/devices/appvm-blac
+          0.00        1.0         0.0 2427909  /usr/bin/qubes-guid -N pb-idle-1 -c 0x555555 -i /usr/share/icons/hicolor/128x128/devices/appvm-gray.
+          0.00        1.0         0.0 2429872  /usr/bin/qubes-guid -N pb-start-1 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.
+          0.00        0.7         0.0     230  [kworker/6:1H-kblockd]
+          0.00        0.7         0.0     241  [kworker/8:1H-kblockd]
+          0.00        0.6         0.0     232  [kworker/5:1H-kblockd]
+          0.00        0.5         0.0 2274070  /usr/bin/pipewire
+          0.00        0.5         1.6    2363  [jbd2/dm-4-8]
+          0.00        0.5         0.0 2427897  systemd-userwork: waiting...
+          0.00        0.5         0.0 2428921  systemd-userwork: waiting...
+          0.00        0.4         0.0     298  [kworker/1:1H-kblockd]
+          0.00        0.4         0.0    3398  /usr/sbin/virtnodedevd --timeout 120
+          0.00        0.3         0.0      54  [migration/6]
+# interrupts/s: CAL=898.9 (Function call interrupts); 55=148.4 (xen-percpu -virq timer6); 60=145.2 (xen-percpu -virq timer7); 24=143.3 (xen-percpu -virq timer0); 50=143.2 (xen-percpu -virq timer5); 70=141.3 (xen-percpu -virq timer9); 65=134.5 (xen-percpu -virq timer8); 30=133.3 (xen-percpu -virq timer1); 45=128.6 (xen-percpu -virq timer4); 28=127.3 (xen-percpu -ipi callfuncsingle0); 35=120.0 (xen-percpu -virq timer2); 40=118.8 (xen-percpu -virq timer3)
+# softirqs/s: TIMER=272.5 NET_RX=0.6 SCHED=369.6 RCU=144.2
+# disk: sda: r/s=41.42 w/s=36.69 wKiB/s=817.0; sda3: r/s=41.42 w/s=36.69 wKiB/s=817.0; dm-0: r/s=41.45 w/s=48.03 wKiB/s=817.0; dm-1: r/s=0.00 w/s=0.60 wKiB/s=2.0; dm-2: r/s=0.00 w/s=9.84 wKiB/s=60.2; dm-3: r/s=0.00 w/s=9.79 wKiB/s=60.2; dm-4: r/s=0.00 w/s=9.74 wKiB/s=57.0; dm-7: r/s=0.87 w/s=7.99 wKiB/s=28.0; dm-8: r/s=40.59 w/s=29.59 wKiB/s=726.8; dm-9: r/s=40.59 w/s=29.09 wKiB/s=726.8; dm-54: r/s=1.40 w/s=0.57 wKiB/s=7.6; dm-56: r/s=0.00 w/s=0.10 wKiB/s=0.3; dm-57: r/s=0.63 w/s=1.13 wKiB/s=12.1; dm-58: r/s=0.00 w/s=0.13 wKiB/s=0.5; dm-60: r/s=0.65 w/s=0.52 wKiB/s=9.8; dm-62: r/s=0.00 w/s=0.17 wKiB/s=0.5; dm-63: r/s=0.00 w/s=10.33 wKiB/s=392.0; dm-71: r/s=3.95 w/s=2.21 wKiB/s=17.1; dm-76: r/s=33.06 w/s=1.77 wKiB/s=62.1; dm-81: r/s=0.00 w/s=0.35 wKiB/s=3.6; dm-82: r/s=0.57 w/s=9.59 wKiB/s=67.7

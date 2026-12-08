@@ -1,0 +1,132 @@
+From 6bd395738fc9f53b9849eb3f62c0f51e7648ab7b Mon Sep 17 00:00:00 2001
+From: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:00:57 +0000
+Subject: [PATCH] pacat-simple-vchan: use libpulse's main loop instead of
+ GLib's
+
+libpulse's GLib adapter registers a non-recursive GSource.  For such a
+source GLib removes every file descriptor from the context before each
+dispatch and adds it back afterwards, and each of these operations writes
+to the GLib wakeup eventfd.  With the two vchan event channels, the
+QubesDB watch and the PulseAudio socket this costs 10-20 write(2) calls and
+an extra main loop iteration per vchan event (measured in dom0: ~2,400
+writes/s for one qube playing with a 256-frame quantum, average write size
+8 bytes).  libpulse's own pa_mainloop does not do this (0-1 writes per
+event in a microbenchmark).  GLib is still used for GMutex.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ pulse/Makefile             |  2 +-
+ pulse/pacat-simple-vchan.c | 31 ++++++++++++++++++-------------
+ pulse/pacat-simple-vchan.h |  2 +-
+ 3 files changed, 20 insertions(+), 15 deletions(-)
+
+diff --git a/pulse/Makefile b/pulse/Makefile
+index e37b16c..94ebf17 100644
+--- a/pulse/Makefile
++++ b/pulse/Makefile
+@@ -10,7 +10,7 @@ pacat-simple-vchan.o: pacat-simple-vchan.c
+ 	$(CC) $(CFLAGS) -c $(VCHANCFLAGS) -I. $(GLIBCFLAGS) pacat-simple-vchan.c
+ pacat-simple-vchan: pacat-simple-vchan.o
+ 	$(CC) -o pacat-simple-vchan $^ \
+-		$(VCHANLIBS) -lpulse -lpulse-mainloop-glib -lqubesdb $(GLIBLIBS)
++		$(VCHANLIBS) -lpulse -lqubesdb $(GLIBLIBS)
+ clean:
+ 	rm -f ./*~ ./*.o ./*.so ./pacat-simple-vchan
+ .PHONY: clean all
+diff --git a/pulse/pacat-simple-vchan.c b/pulse/pacat-simple-vchan.c
+index c1b8351..dab2a69 100644
+--- a/pulse/pacat-simple-vchan.c
++++ b/pulse/pacat-simple-vchan.c
+@@ -62,7 +62,7 @@
+ #include <pulse/pulseaudio.h>
+ #include <pulse/error.h>
+ #include <pulse/gccmacro.h>
+-#include <pulse/glib-mainloop.h>
++#include <pulse/mainloop.h>
+ #include <libvchan.h>
+ 
+ #include "pacat-simple-vchan.h"
+@@ -119,7 +119,7 @@ void pacat_log(const char *fmt, ...) {
+ static void quit(struct userdata *u, int ret) {
+     assert(u->loop);
+     u->ret = ret;
+-    g_main_loop_quit(u->loop);
++    pa_mainloop_quit(u->loop, ret);
+ }
+ 
+ void pulseaudio_reconnect(struct userdata *u) {
+@@ -1167,7 +1167,7 @@ int main(int argc, char *argv[])
+ {
+     struct timeval tv;
+     struct userdata u;
+-    pa_glib_mainloop* m = NULL;
++    pa_mainloop *m = NULL;
+     pa_time_event *time_event = NULL;
+     char *pidfile_path;
+     int pidfile_fd;
+@@ -1276,17 +1276,17 @@ main:
+     pa_proplist_sets(u.proplist, PA_PROP_APPLICATION_NAME, u.name);
+     pa_proplist_sets(u.proplist, PA_PROP_MEDIA_NAME, u.name);
+ 
+-    /* Set up a new main loop */
+-    if (!(u.loop = g_main_loop_new (NULL, FALSE))) {
+-        pacat_log("g_main_loop_new() failed.");
+-        goto quit;
+-    }
+-    if (!(m = pa_glib_mainloop_new(g_main_loop_get_context(u.loop)))) {
+-        pacat_log("pa_glib_mainloop_new() failed.");
++    /* Set up a new main loop.  libpulse's own main loop is used instead of
++     * GLib's: the GLib adapter's GSource is non-recursive, so GLib removes
++     * and re-adds each of its file descriptors around every dispatch and
++     * signals its wakeup eventfd each time (10-20 write(2) calls per event). */
++    if (!(m = pa_mainloop_new())) {
++        pacat_log("pa_mainloop_new() failed.");
+         goto quit;
+     }
++    u.loop = m;
+ 
+-    u.mainloop_api = pa_glib_mainloop_get_api(m);
++    u.mainloop_api = pa_mainloop_get_api(m);
+ 
+     pa_gettimeofday(&tv);
+     pa_timeval_add(&tv, (pa_usec_t) 5 * 1000 * PA_USEC_PER_MSEC);
+@@ -1327,7 +1327,10 @@ main:
+     u.ret = 0;
+ 
+     /* Run the main loop */
+-    g_main_loop_run (u.loop);
++    if (pa_mainloop_run(m, NULL) < 0) {
++        pacat_log("pa_mainloop_run() failed.");
++        u.ret = 1;
++    }
+ 
+ quit:
+     if (u.control_socket_event) {
+@@ -1385,7 +1388,9 @@ quit:
+ 
+     if (m) {
+         pa_signal_done();
+-        pa_glib_mainloop_free(m);
++        pa_mainloop_free(m);
++        m = NULL;
++        u.loop = NULL;
+     }
+ 
+     if (u.proplist)
+diff --git a/pulse/pacat-simple-vchan.h b/pulse/pacat-simple-vchan.h
+index 292eb2b..e01a6a7 100644
+--- a/pulse/pacat-simple-vchan.h
++++ b/pulse/pacat-simple-vchan.h
+@@ -12,7 +12,7 @@
+ 
+ struct userdata {
+     pa_mainloop_api *mainloop_api;
+-    GMainLoop *loop;
++    pa_mainloop *loop;
+     const char *name;
+     int ret;
+ 
+-- 
+2.43.0
+

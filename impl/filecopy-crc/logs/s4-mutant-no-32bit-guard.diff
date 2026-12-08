@@ -1,0 +1,11 @@
+--- crc32.c	2026-12-08 03:29:01.000000000 +0000
++++ /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/testbuild/mut-no-32bit-guard/qrexec-lib/crc32.c	2026-12-08 03:31:05.639409605 +0000
+@@ -220,7 +220,7 @@
+      * whole buffer if 'inCrc32' does not fit in 32 bits (no caller passes such
+      * a value), so the result is exactly what the plain byte loop gives for
+      * every input. */
+-    if (crc32 == (uint32_t)crc32) {
++    if (1) {
+         c = (uint32_t)crc32;
+         for (; bufLen >= 4; bufLen -= 4, byteBuf += 4) {
+             c = crcTable[3][(c ^ byteBuf[0]) & 0xFF] ^

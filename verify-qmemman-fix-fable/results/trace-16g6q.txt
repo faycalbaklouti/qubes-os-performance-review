@@ -1,0 +1,7 @@
+base: growth starts t0=40.67 (800 MiB -> +1 GiB/s for 3 s); grower target changes (t-t0 s: target MiB / demand MiB):
+   +2.24: 5910/3095  +2.35: 6044/3202  +2.45: 6158/3306  +2.55: 6279/3411  +2.65: 6397/3515  +2.75: 6512/3620  +2.86: 6614/3726  +2.96: 6726/3831  +3.06: 6833/3872  +3.17: 6915/3872  +3.17: 6823/3872  +3.38: 6893/3872  +3.58: 6961/3872  +3.80: 7012/3872
+   (base: 47 target changes in the window, first 4: -5.82: 2442/800  -5.34: 2406/800  -5.10: 2430/800  -5.02: 2400/800)
+   memory<demand 0.0 qube-s, max deficit 0 MiB, grower min headroom +691 MiB
+full: growth starts t0=40.67 (800 MiB -> +1 GiB/s for 3 s); grower target changes (t-t0 s: target MiB / demand MiB):
+   -5.07: 2430/800  -0.06: 2395/800  +1.62: 4286/2457  +3.02: 6130/3872
+   memory<demand 1.5 qube-s, max deficit 93 MiB, grower min headroom -133 MiB

@@ -1,0 +1,103 @@
++ case $0 in
++ cd ./.
++ command -v dnf
++ pkg-config vchan-socket
++ [[ -n 1 ]]
++ export CFLAGS=-fsanitize=address,undefined
++ CFLAGS=-fsanitize=address,undefined
++ export LDFLAGS=-fsanitize=address,undefined
++ LDFLAGS=-fsanitize=address,undefined
++ export CC=clang
++ CC=clang
++ export ASAN_OPTIONS=leak_check_at_exit=0
++ ASAN_OPTIONS=leak_check_at_exit=0
++ make -C libqrexec BACKEND_VMM=socket clean all
+make: Entering directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final/libqrexec'
+rm -f -- *.o *~ *.a *.so *.so.* *.o.dep *.gcda *.gcno
+clang unix-server.c -c -o unix-server.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF unix-server.o.dep
+clang ioall.c -c -o ioall.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF ioall.o.dep
+clang buffer.c -c -o buffer.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF buffer.o.dep
+clang exec.c -c -o exec.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF exec.o.dep
+clang txrx-vchan.c -c -o txrx-vchan.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF txrx-vchan.o.dep
+clang write-stdin.c -c -o write-stdin.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF write-stdin.o.dep
+clang replace.c -c -o replace.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF replace.o.dep
+clang remote.c -c -o remote.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF remote.o.dep
+clang process_io.c -c -o process_io.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF process_io.o.dep
+clang log.c -c -o log.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF log.o.dep
+clang toml.c -c -o toml.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF toml.o.dep
+clang open_logger.c -c -o open_logger.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF open_logger.o.dep
+clang vchan_timeout.c -c -o vchan_timeout.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF vchan_timeout.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -shared -Wl,-soname,libqrexec-utils.so.4 -o libqrexec-utils.so.4 unix-server.o ioall.o buffer.o exec.o txrx-vchan.o write-stdin.o replace.o remote.o process_io.o log.o toml.o open_logger.o vchan_timeout.o -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread 
+clang: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
+ln -sf libqrexec-utils.so.4 libqrexec-utils.so
+make: Leaving directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final/libqrexec'
++ make -C agent BACKEND_VMM=socket clean all
+make: Entering directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final/agent'
+rm -f -- *.o *~ qrexec-agent qrexec-client-vm *.o.dep *.gcda *.gcno
+clang qrexec-agent.c -c -o qrexec-agent.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-agent.o.dep
+clang qrexec-agent-data.c -c -o qrexec-agent-data.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-agent-data.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-agent qrexec-agent.o qrexec-agent-data.o -lqrexec-utils -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lpam
+clang qrexec-client-vm.c -c -o qrexec-client-vm.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-client-vm.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-client-vm qrexec-client-vm.o qrexec-agent-data.o -lqrexec-utils -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lpam
+clang qrexec-fork-server.c -c -o qrexec-fork-server.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-fork-server.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-fork-server qrexec-fork-server.o qrexec-agent-data.o -lqrexec-utils -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lpam
+make: Leaving directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final/agent'
++ make -C daemon BACKEND_VMM=socket clean all
+make: Entering directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final/daemon'
+rm -f -- *.o *~ qrexec-daemon qrexec-client *.o.dep *.gcda *.gcno
+clang qrexec-daemon.c -c -o qrexec-daemon.o -fsanitize=address,undefined -I../libqrexec -g -O2 -Wall -Wextra -Werror -fPIC -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fvisibility=hidden -fno-strict-aliasing -Wvla -MD -MP -MF qrexec-daemon.o.dep
+clang qrexec-daemon-common.c -c -o qrexec-daemon-common.o -fsanitize=address,undefined -I../libqrexec -g -O2 -Wall -Wextra -Werror -fPIC -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fvisibility=hidden -fno-strict-aliasing -Wvla -MD -MP -MF qrexec-daemon-common.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-daemon qrexec-daemon.o qrexec-daemon-common.o -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lqrexec-utils
+clang qrexec-client.c -c -o qrexec-client.o -fsanitize=address,undefined -I../libqrexec -g -O2 -Wall -Wextra -Werror -fPIC -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fvisibility=hidden -fno-strict-aliasing -Wvla -MD -MP -MF qrexec-client.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-client qrexec-client.o qrexec-daemon-common.o -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lqrexec-utils
+make: Leaving directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final/daemon'
++ [[ 3 = 0 ]]
++ set -x
++ python3 -m coverage run -m pytest -o 'python_files=*.py' -v -s qrexec/tests/socket/test_vmidle_extra.py
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/qrx-final
+plugins: asyncio-1.5.0, platformdirs-4.14.9
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 9 items
+
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_child_reaped_when_idle 2026-12-08 03:24:59.795 qrexec-agent[59757]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 59759)
+2026-12-08 03:24:59.797 qrexec-agent[59757]: qrexec-agent-data.c:314:handle_new_process_common: pid 59759 exited with 3
+RESULT MSG_CONNECTION_TERMINATED 0.7 ms after the service output ended
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_data_process_mask_while_connecting 2026-12-08 03:25:00.475 qrexec-agent[59763]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 59784)
+2026-12-08 03:25:00.477 qrexec-agent[59763]: qrexec-agent-data.c:314:handle_new_process_common: pid 59784 exited with 0
+RESULT data process while connecting: SigBlk=0x10000 SIGTERM blocked=False caught=False
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_exec_cmdline_children_masks 2026-12-08 03:25:00.539 qrexec-agent[59788]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 59790)
+2026-12-08 03:25:00.702 qrexec-agent[59788]: qrexec-agent-data.c:314:handle_new_process_common: pid 59790 exited with 0
+RESULT MSG_EXEC_CMDLINE logger         SigBlk=0x0 SIGTERM blocked=False caught=False
+RESULT MSG_EXEC_CMDLINE qrexec-agent   SigBlk=0x0 SIGTERM blocked=False caught=False
+RESULT MSG_EXEC_CMDLINE qubes.Service  SigBlk=0x0 SIGTERM blocked=False caught=False
+RESULT MSG_EXEC_CMDLINE logger exited on SIGTERM: True
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_idle_ctxsw_10s RESULT idle agent context switches in 10 s: 0
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_just_exec_logger_mask 2026-12-08 03:25:11.828 qrexec-agent[60451]: qrexec-agent-data.c:184:handle_just_exec: executed (nowait): /tmp/tmpbpucm_54/rpc/qubes.Service qubes.Service domX (pid 60453)
+RESULT MSG_JUST_EXEC logger SigBlk=0x0 SIGTERM blocked=False
+RESULT MSG_JUST_EXEC logger exited on SIGTERM: True
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_sigterm_idle_random RESULT SIGTERM to idle agent, 25 random times: max 3.3 ms, mean 1.8 ms
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_sigterm_with_pending_trigger RESULT SIGTERM with a pending trigger client: 1.2 ms
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_trigger_timeout_precision 2026-12-08 03:25:35.059 qrexec-agent[60668]: qrexec-agent.c:858:expire_trigger_clients: Timed out waiting for trigger request
+RESULT incomplete trigger closed after 5.005 s
+PASSED
+qrexec/tests/socket/test_vmidle_extra.py::TestVmIdleExtra::test_two_staggered_triggers 2026-12-08 03:25:40.121 qrexec-agent[60856]: qrexec-agent.c:858:expire_trigger_clients: Timed out waiting for trigger request
+2026-12-08 03:25:42.622 qrexec-agent[60856]: qrexec-agent.c:858:expire_trigger_clients: Timed out waiting for trigger request
+RESULT staggered triggers closed after 5.003 s and 5.003 s
+RESULT context switches in 3 s after both expired: 0
+PASSED
+
+============================== 9 passed in 46.45s ==============================

@@ -1,0 +1,37 @@
+Start qrexec fork server before processing autostart entries
+
+Applications started from dom0 (qubes.StartApp from the menu, "open in
+disposable") first wait in qubes.WaitForSession until the qrexec fork
+server socket exists. The fork server was started as one of the XDG
+autostart entries by qubes-session-autostart, which first imports pyxdg,
+GLib/Gio and dbus and then launches the entries one by one, so the first
+application in a freshly started qube or disposable waited for that
+too. On a Fedora 44 disposable the socket appeared 0.5 s after
+qubes-graphical-session.target was reached, and the first application
+started 0.18 s after the socket.
+
+Start the fork server from qubes-session right after
+qubes-graphical-session.target, and skip its autostart entry in this
+session with NotShowIn=X-QUBES, because a second instance would unlink
+and re-bind the socket, leaving the first one running but unreachable.
+Sessions of a full desktop environment (GuiVM with xfce4-session) do not
+check X-QUBES and keep starting it from the autostart entry.
+
+Run it in the foreground: it creates the socket and then forks into
+background itself, so the socket is ready once the command returns, and
+it does not block when the socket already exists (it is replaced) or
+cannot be created (it exits with an error). Do not use "&": an
+asynchronous command of a non-interactive shell gets SIGINT and SIGQUIT
+ignored, and the fork server would pass that on to every program started
+through it. Its output must not be captured either: the background
+process keeps stdout and stderr open.
+
+This changes when qubes.WaitForSession returns: it used to wait until
+the autostart program had launched the fork server entry, now it can
+return before any autostart entry has been launched. dom0 pauses a
+preloaded disposable as soon as qubes.WaitForSession returns, so the
+autostart work of a preloaded disposable (about 0.5 s on the machine
+above) now runs after it is unpaused, at its first use. Whether this is
+a net gain for preloaded disposables has not been measured yet.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

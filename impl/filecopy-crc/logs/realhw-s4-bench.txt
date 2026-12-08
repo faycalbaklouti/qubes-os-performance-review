@@ -1,0 +1,53 @@
+### 2026-12-08T03:26:30Z disp4869  Intel(R) Core(TM) Ultra 7 270K Plus nproc=4 load=1.15 1.24 1.16
+### qubes-utils-libs-4.3.19-1.fc44.x86_64 glibc-2.43-9.fc44.x86_64  kernel 7.3.4-1.qubes.fc41.x86_64
+### installed = /usr/lib64/libqubes-rpc-filecopy.so.2 (Fedora build of 4.3.19); AWS-built (gcc 13, upstream Makefile flags): stock = upstream main, s4crc = slicing-by-4 + 4 KiB buffer (commit 1), s4both = slicing-by-4 + 64 KiB (commits 1+2), s4badcrc = s4both with the CRC off by one bit
+e9ed46ba02597baa  /usr/lib64/libqubes-rpc-filecopy.so.2
+a324a3168abdc3d2  s4badcrc/libqubes-rpc-filecopy.so.2
+f264e40d9e1cad78  s4both/libqubes-rpc-filecopy.so.2
+fd90dee336805a13  s4crc/libqubes-rpc-filecopy.so.2
+fdbb3b1288a8e004  stock/libqubes-rpc-filecopy.so.2
+## crcdiff installed vs s4both: 296 337 cases + 64 MiB stream (old 4 KiB pieces, new 64 KiB pieces)
+differential: 296337 cases, 0 mismatches
+stream: 67186641 bytes (0.06 GiB), old 0x424715be new 0x424715be, equal after every MiB
+CRC only: old 692 MB/s 1.552 CPU-s/GiB | new 1693 MB/s 0.634 CPU-s/GiB | x2.4
+exit status: 0
+## fcpair, 128 MiB random file on /home (ext4); same library on both ends unless noted
+# installed (rep 1)
+round 0: ok, 50 MB/s, CPU s/GiB sender 2.412 receiver 2.648 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 223 MB/s, CPU s/GiB sender 2.184 receiver 2.518 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 81 MB/s, CPU s/GiB sender 2.271 receiver 2.545 (sender exit 0, receiver exit 0, copy identical)
+# s4both (rep 1)
+round 0: ok, 356 MB/s, CPU s/GiB sender 1.050 receiver 0.990 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 438 MB/s, CPU s/GiB sender 1.023 receiver 0.980 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 529 MB/s, CPU s/GiB sender 1.009 receiver 0.955 (sender exit 0, receiver exit 0, copy identical)
+# installed (rep 2)
+round 0: ok, 271 MB/s, CPU s/GiB sender 2.180 receiver 2.399 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 314 MB/s, CPU s/GiB sender 2.152 receiver 2.421 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 318 MB/s, CPU s/GiB sender 2.159 receiver 2.416 (sender exit 0, receiver exit 0, copy identical)
+# s4both (rep 2)
+round 0: ok, 672 MB/s, CPU s/GiB sender 1.018 receiver 0.947 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 602 MB/s, CPU s/GiB sender 1.019 receiver 0.964 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 564 MB/s, CPU s/GiB sender 1.005 receiver 0.966 (sender exit 0, receiver exit 0, copy identical)
+# stock (upstream main rebuilt like the s4 builds)
+round 0: ok, 292 MB/s, CPU s/GiB sender 2.185 receiver 2.470 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 87 MB/s, CPU s/GiB sender 2.149 receiver 2.339 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 325 MB/s, CPU s/GiB sender 2.168 receiver 2.419 (sender exit 0, receiver exit 0, copy identical)
+# s4crc (commit 1 only)
+round 0: ok, 459 MB/s, CPU s/GiB sender 1.175 receiver 1.356 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 443 MB/s, CPU s/GiB sender 1.185 receiver 1.361 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 340 MB/s, CPU s/GiB sender 1.188 receiver 1.381 (sender exit 0, receiver exit 0, copy identical)
+## mixed ends with the installed library
+# sender=installed receiver=s4both
+round 0: ok, 275 MB/s, CPU s/GiB sender 2.293 receiver 1.426 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 295 MB/s, CPU s/GiB sender 2.171 receiver 1.357 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+# sender=s4both receiver=installed
+round 0: ok, 260 MB/s, CPU s/GiB sender 1.046 receiver 2.332 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 272 MB/s, CPU s/GiB sender 1.067 receiver 2.341 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+# negative control: sender=installed receiver=s4badcrc, must fail
+File transfer failed: checksum mismatchround 0: FAILED, 332 MB/s, CPU s/GiB sender 2.231 receiver 1.350 (sender exit 1, receiver exit 0, copy identical)
+
+exit status: 0
+### CPU time used by this script and its children: 15.6 s
+# NOTE added after the run: the 'exit status:' lines printed after the mixed-end and negative-control runs show the status of the shell function (its last command is grep), not of fcpair. The per-round fields 'sender exit N, receiver exit N' and 'ok'/'FAILED' are the real results: the negative control failed as intended (sender exit 1, 'File transfer failed: checksum mismatch').

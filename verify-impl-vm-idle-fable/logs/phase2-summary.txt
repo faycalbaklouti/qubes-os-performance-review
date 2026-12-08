@@ -1,0 +1,18 @@
+up cs-user rc=0
+up cs-root rc=0
+wo cs-user rc=0
+wo cs-root rc=0
+fix cs-user rc=0
+fix cs-root rc=0
+r43 cs-user rc=0
+r43 cs-root rc=0
+r43fix cs-user rc=0
+r43fix cs-root rc=0
+fix2 cs-user rc=0
+fix2 cs-root rc=0
+up full rc=1
+fix full rc=1
+r43 full rc=1
+r43fix full rc=1
+fix2 full rc=1
+DONE

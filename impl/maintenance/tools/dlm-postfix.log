@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/../venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager
+plugins: platformdirs-4.14.9
+collecting ... collected 13 items
+
+qui/updater/tests/test_progress_page.py::test_init_update PASSED         [  7%]
+qui/updater/tests/test_progress_page.py::test_perform_update PASSED      [ 15%]
+qui/updater/tests/test_progress_page.py::test_update_templates[interrupted] PASSED [ 23%]
+qui/updater/tests/test_progress_page.py::test_update_templates[not interrupted] PASSED [ 30%]
+qui/updater/tests/test_progress_page.py::test_do_update_selected PASSED  [ 38%]
+qui/updater/tests/test_progress_page.py::test_get_update_summary PASSED  [ 46%]
+qui/updater/tests/test_progress_page.py::test_set_active_row PASSED      [ 53%]
+qui/updater/tests/test_progress_page.py::test_set_active_row_none PASSED [ 61%]
+qui/updater/tests/test_progress_page.py::test_restart_update PASSED      [ 69%]
+qui/updater/tests/test_progress_page.py::test_restart_update_ignored_while_updating PASSED [ 76%]
+qui/updater/tests/test_progress_page.py::test_perform_update_given_rows PASSED [ 84%]
+qui/updater/tests/test_progress_page.py::test_restart_button_after_failed_update PASSED [ 92%]
+qui/updater/tests/test_progress_page.py::test_handle_err_line_progress_values PASSED [100%]
+
+=============================== warnings summary ===============================
+qui/updater/tests/test_progress_page.py::test_perform_update
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-desktop-linux-manager/qui/updater/tests/conftest.py:33: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 0.28s =========================

@@ -1,0 +1,42 @@
+--- a/qubes/storage/lvm.py	2026-12-08 00:07:16.213810292 +0000
++++ b/qubes/storage/lvm.py	2026-12-08 00:51:50.453326448 +0000
+@@ -999,9 +999,37 @@
+     qubes.storage.lvm.size_cache_time = time.monotonic()
+ 
+ 
++_reset_cache_lock = None
++_reset_cache_started = 0
++_reset_cache_done = 0
++
++
++def _get_reset_cache_lock():
++    global _reset_cache_lock  # pylint: disable=global-statement
++    loop = asyncio.get_running_loop()
++    if _reset_cache_lock is None or _reset_cache_lock[0] is not loop:
++        _reset_cache_lock = (loop, asyncio.Lock())
++    return _reset_cache_lock[1]
++
++
+ async def reset_cache_coro():
+-    qubes.storage.lvm.size_cache = await init_cache_coro()
+-    qubes.storage.lvm.size_cache_time = time.monotonic()
++    """Refresh the cache after an LVM change made by the caller.
++
++    Concurrent callers (e.g. the volumes of one qube being started or
++    stopped together) share a single lvs call when it started after
++    their request, because it already reflects their change.
++    """
++    # pylint: disable=global-statement
++    global _reset_cache_started, _reset_cache_done
++    requested_after = _reset_cache_started
++    async with _get_reset_cache_lock():
++        if _reset_cache_done > requested_after:
++            return
++        _reset_cache_started += 1
++        seq = _reset_cache_started
++        qubes.storage.lvm.size_cache = await init_cache_coro()
++        qubes.storage.lvm.size_cache_time = time.monotonic()
++        _reset_cache_done = seq
+ 
+ 
+ def refresh_cache():

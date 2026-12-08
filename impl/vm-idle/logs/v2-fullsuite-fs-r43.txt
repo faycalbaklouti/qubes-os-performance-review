@@ -1,0 +1,750 @@
++ case $0 in
++ cd ./.
++ command -v dnf
++ pkg-config vchan-socket
++ [[ -n 1 ]]
++ export CFLAGS=-fsanitize=address,undefined
++ CFLAGS=-fsanitize=address,undefined
++ export LDFLAGS=-fsanitize=address,undefined
++ LDFLAGS=-fsanitize=address,undefined
++ export CC=clang
++ CC=clang
++ export ASAN_OPTIONS=leak_check_at_exit=0
++ ASAN_OPTIONS=leak_check_at_exit=0
++ make -C libqrexec BACKEND_VMM=socket clean all
+make: Entering directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43/libqrexec'
+rm -f -- *.o *~ *.a *.so *.so.* *.o.dep *.gcda *.gcno
+clang unix-server.c -c -o unix-server.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF unix-server.o.dep
+clang ioall.c -c -o ioall.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF ioall.o.dep
+clang buffer.c -c -o buffer.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF buffer.o.dep
+clang exec.c -c -o exec.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF exec.o.dep
+clang txrx-vchan.c -c -o txrx-vchan.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF txrx-vchan.o.dep
+clang write-stdin.c -c -o write-stdin.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF write-stdin.o.dep
+clang replace.c -c -o replace.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF replace.o.dep
+clang remote.c -c -o remote.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF remote.o.dep
+clang process_io.c -c -o process_io.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF process_io.o.dep
+clang log.c -c -o log.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF log.o.dep
+clang toml.c -c -o toml.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF toml.o.dep
+clang open_logger.c -c -o open_logger.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF open_logger.o.dep
+clang vchan_timeout.c -c -o vchan_timeout.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fno-delete-null-pointer-checks -fvisibility=hidden -Wvla -Wformat=2 -MD -MP -MF vchan_timeout.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -shared -Wl,-soname,libqrexec-utils.so.4 -o libqrexec-utils.so.4 unix-server.o ioall.o buffer.o exec.o txrx-vchan.o write-stdin.o replace.o remote.o process_io.o log.o toml.o open_logger.o vchan_timeout.o -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread 
+clang: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
+ln -sf libqrexec-utils.so.4 libqrexec-utils.so
+make: Leaving directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43/libqrexec'
++ make -C agent BACKEND_VMM=socket clean all
+make: Entering directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43/agent'
+rm -f -- *.o *~ qrexec-agent qrexec-client-vm *.o.dep *.gcda *.gcno
+clang qrexec-agent.c -c -o qrexec-agent.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-agent.o.dep
+clang qrexec-agent-data.c -c -o qrexec-agent-data.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-agent-data.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-agent qrexec-agent.o qrexec-agent-data.o -lqrexec-utils -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lpam
+clang qrexec-client-vm.c -c -o qrexec-client-vm.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-client-vm.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-client-vm qrexec-client-vm.o qrexec-agent-data.o -lqrexec-utils -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lpam
+clang qrexec-fork-server.c -c -o qrexec-fork-server.o -fsanitize=address,undefined -I. -I../libqrexec -g -O2 -Wall -Wextra -Werror -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -fPIC -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -DHAVE_PAM -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -Werror=vla -MD -MP -MF qrexec-fork-server.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-fork-server qrexec-fork-server.o qrexec-agent-data.o -lqrexec-utils -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lpam
+true -s -t man qrexec-client-vm.rst > qrexec-client-vm.1
+gzip -f qrexec-client-vm.1
+make: Leaving directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43/agent'
++ make -C daemon BACKEND_VMM=socket clean all
+make: Entering directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43/daemon'
+rm -f -- *.o *~ qrexec-daemon qrexec-client *.o.dep *.gcda *.gcno
+clang qrexec-daemon.c -c -o qrexec-daemon.o -fsanitize=address,undefined -I../libqrexec -g -O2 -Wall -Wextra -Werror -fPIC -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fvisibility=hidden -fno-strict-aliasing -Wvla -MD -MP -MF qrexec-daemon.o.dep
+clang qrexec-daemon-common.c -c -o qrexec-daemon-common.o -fsanitize=address,undefined -I../libqrexec -g -O2 -Wall -Wextra -Werror -fPIC -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fvisibility=hidden -fno-strict-aliasing -Wvla -MD -MP -MF qrexec-daemon-common.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-daemon qrexec-daemon.o qrexec-daemon-common.o -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lqrexec-utils
+clang qrexec-client.c -c -o qrexec-client.o -fsanitize=address,undefined -I../libqrexec -g -O2 -Wall -Wextra -Werror -fPIC -I/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/include/vchan-socket  -fstack-protector -fstack-protector-strong -std=gnu11 -D_POSIX_C_SOURCE=200809L -D_GNU_SOURCE -Wstrict-prototypes -Wold-style-definition -Wmissing-declarations -fvisibility=hidden -fno-strict-aliasing -Wvla -MD -MP -MF qrexec-client.o.dep
+clang -fsanitize=address,undefined -pie -Wl,-z,relro,-z,now -L../libqrexec -pie -g -o qrexec-client qrexec-client.o qrexec-daemon-common.o -L/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -Wl,-rpath,/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/deps/prefix/lib -lvchan-socket -pthread  -lqrexec-utils
+make: Leaving directory '/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43/daemon'
++ [[ 0 = 0 ]]
++ set -- -v qrexec/tests
++ set -x
++ python3 -m coverage run -m pytest -o 'python_files=*.py' -v qrexec/tests
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/fs-r43
+plugins: asyncio-1.5.0, platformdirs-4.14.9
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 388 items
+
+qrexec/tests/cli.py::test_000_allow PASSED                               [  0%]
+qrexec/tests/cli.py::test_001_allow_notify PASSED                        [  0%]
+qrexec/tests/cli.py::test_002_allow_notify_failed PASSED                 [  0%]
+qrexec/tests/cli.py::test_004_allow_no_guivm PASSED                      [  1%]
+qrexec/tests/cli.py::test_010_ask_allow PASSED                           [  1%]
+qrexec/tests/cli.py::test_011_ask_allow_notify PASSED                    [  1%]
+qrexec/tests/cli.py::test_012_ask_allow_notify_no_argument PASSED        [  1%]
+qrexec/tests/cli.py::test_015_ask_deny PASSED                            [  2%]
+qrexec/tests/cli.py::test_016_ask_deny_notify PASSED                     [  2%]
+qrexec/tests/cli.py::test_017_ask_default_target PASSED                  [  2%]
+qrexec/tests/cli.py::test_018_ask_invalid_response PASSED                [  2%]
+qrexec/tests/cli.py::test_013_ask_no_guivm PASSED                        [  3%]
+qrexec/tests/cli.py::test_020_deny PASSED                                [  3%]
+qrexec/tests/cli.py::test_021_deny_no_notify PASSED                      [  3%]
+qrexec/tests/cli.py::test_022_deny_no_guivm PASSED                       [  3%]
+qrexec/tests/cli.py::test_030_just_evaluate_allow PASSED                 [  4%]
+qrexec/tests/cli.py::test_031_just_evaluate_deny PASSED                  [  4%]
+qrexec/tests/cli.py::test_032_just_evaluate_ask PASSED                   [  4%]
+qrexec/tests/cli.py::test_033_just_evaluate_ask_assume_yes PASSED        [  4%]
+qrexec/tests/cli.py::test_034_allow_policy_exec PASSED                   [  5%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_icon PASSED    [  5%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_icon_only_entry PASSED [  5%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_icon_only_existing PASSED [  5%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_model PASSED   [  6%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_model_only_combobox PASSED [  6%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_model_whitelist PASSED [  6%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_apply_model_with_entry PASSED [  6%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_entries_gets_loaded PASSED [  7%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_invalid_qube_name PASSED [  7%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_valid_qube_name PASSED [  7%]
+qrexec/tests/gtkhelpers.py::VMListModelerTest::test_valid_qube_name_whitelist PASSED [  7%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_invalidate_completed PASSED [  8%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_more_tasks PASSED [  8%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_more_tasks_cancel PASSED [  8%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_nothing_runs_automatically PASSED [  9%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_schedule_and_cancel_one_task PASSED [  9%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_schedule_one_task PASSED [  9%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_subsequent_tasks PASSED [  9%]
+qrexec/tests/gtkhelpers.py::GtkOneTimerHelperTest::test_two_tasks PASSED [ 10%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_focus_cycle PASSED [ 10%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_focus_then_unfocus PASSED [ 10%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_focus_with_late_request PASSED [ 10%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_focus_with_request PASSED [ 11%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_immediate_defocus PASSED [ 11%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_nothing_runs_automatically PASSED [ 11%]
+qrexec/tests/gtkhelpers.py::FocusStealingHelperTest::test_nothing_runs_automatically_with_request PASSED [ 11%]
+qrexec/tests/policy_admin.py::test_api_list PASSED                       [ 12%]
+qrexec/tests/policy_admin.py::test_api_get PASSED                        [ 12%]
+qrexec/tests/policy_admin.py::test_api_replace PASSED                    [ 12%]
+qrexec/tests/policy_admin.py::test_api_replace_check_token PASSED        [ 12%]
+qrexec/tests/policy_admin.py::test_api_replace_validate PASSED           [ 13%]
+qrexec/tests/policy_admin.py::test_api_remove PASSED                     [ 13%]
+qrexec/tests/policy_admin.py::test_api_remove_check_token PASSED         [ 13%]
+qrexec/tests/policy_admin.py::test_api_remove_validate PASSED            [ 13%]
+qrexec/tests/policy_admin.py::test_api_get_files PASSED                  [ 14%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_00_policy_init PASSED [ 14%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_10_file_created PASSED [ 14%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_11_file_changed PASSED [ 14%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_12_file_deleted PASSED [ 15%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_13_no_change PASSED  [ 15%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_14_policy_move PASSED [ 15%]
+qrexec/tests/policy_cache.py::TestPolicyCache::test_20_policy_updates PASSED [ 15%]
+qrexec/tests/policy_graph.py::test_simple_graph PASSED                   [ 16%]
+qrexec/tests/policy_graph.py::test_simple_ask PASSED                     [ 16%]
+qrexec/tests/policy_graph.py::test_simple_service PASSED                 [ 16%]
+qrexec/tests/policy_graph.py::test_simple_service_arg PASSED             [ 17%]
+qrexec/tests/policy_graph.py::test_simple_service_arg_single PASSED      [ 17%]
+qrexec/tests/policy_graph.py::test_simple_service_no_wildcard PASSED     [ 17%]
+qrexec/tests/policy_graph.py::test_simple_service_no_wildcard_full PASSED [ 17%]
+qrexec/tests/policy_graph.py::test_simple_redirect PASSED                [ 18%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_010_Source PASSED     [ 18%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_020_Target PASSED     [ 18%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_021_Target_expand PASSED [ 18%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_030_Redirect PASSED   [ 19%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_040_IntendedTarget PASSED [ 19%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_100_match_single PASSED [ 19%]
+qrexec/tests/policy_parser.py::TC_00_VMToken::test_101_match_single_access_denied PASSED [ 19%]
+qrexec/tests/policy_parser.py::TC_01_Request::test_000_init PASSED       [ 20%]
+qrexec/tests/policy_parser.py::TC_01_Request::test_001_invalid_argument PASSED [ 20%]
+qrexec/tests/policy_parser.py::TC_01_Request::test_002_invalid_target 
+qrexec/tests/policy_parser.py::TC_01_Request::test_002_invalid_target PASSED [ 20%]
+qrexec/tests/policy_parser.py::TC_01_Request::test_003_non_existing_target PASSED [ 20%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_000_init PASSED          [ 21%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_020_line_simple PASSED   [ 21%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_021_line_simple PASSED   [ 21%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_022_line_simple PASSED   [ 21%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_023_line_simple PASSED   [ 22%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_024_line_simple PASSED   [ 22%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_030_line_invalid 
+qrexec/tests/policy_parser.py::TC_10_Rule::test_030_line_invalid PASSED  [ 22%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_050_match PASSED         [ 22%]
+qrexec/tests/policy_parser.py::TC_10_Rule::test_060_serialization PASSED [ 23%]
+qrexec/tests/policy_parser.py::test_line_notify[deny-Deny-True] PASSED   [ 23%]
+qrexec/tests/policy_parser.py::test_line_notify[ask-Ask-False] PASSED    [ 23%]
+qrexec/tests/policy_parser.py::test_line_notify[allow-Allow-False] PASSED [ 23%]
+qrexec/tests/policy_parser.py::test_line_autostart[ask-Ask] PASSED       [ 24%]
+qrexec/tests/policy_parser.py::test_line_autostart[allow-Allow] PASSED   [ 24%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_020_line_simple PASSED [ 24%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_021_line_simple PASSED [ 25%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_022_line_simple PASSED [ 25%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_023_line_simple PASSED [ 25%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_024_line_simple PASSED [ 25%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_025_line_simple_compat PASSED [ 26%]
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_030_line_invalid 
+qrexec/tests/policy_parser.py::TC_11_Rule_service::test_030_line_invalid PASSED [ 26%]
+qrexec/tests/policy_parser.py::TC_20_Policy::test_000_load PASSED        [ 26%]
+qrexec/tests/policy_parser.py::TC_20_Policy::test_002_include PASSED     [ 26%]
+qrexec/tests/policy_parser.py::TC_20_Policy::test_003_include_service PASSED [ 27%]
+qrexec/tests/policy_parser.py::TC_20_Policy::test_010_find_rule PASSED   [ 27%]
+qrexec/tests/policy_parser.py::TC_20_Policy::test_020_collect_targets_for_ask PASSED [ 27%]
+qrexec/tests/policy_parser.py::TC_30_Resolution::test_000_allow_init PASSED [ 27%]
+qrexec/tests/policy_parser.py::TC_30_Resolution::test_001_allow_notify PASSED [ 28%]
+qrexec/tests/policy_parser.py::TC_30_Resolution::test_100_ask_init PASSED [ 28%]
+qrexec/tests/policy_parser.py::TC_30_Resolution::test_101_ask_init PASSED [ 28%]
+qrexec/tests/policy_parser.py::TC_30_Resolution::test_102_ask_notify PASSED [ 28%]
+qrexec/tests/policy_parser.py::TC_30_Resolution::test_103_ask_default_target_None PASSED [ 29%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_000_deny PASSED      [ 29%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_001_deny_no_notify PASSED [ 29%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_030_eval_simple PASSED [ 29%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_031_eval_default PASSED [ 30%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_032_eval_no_autostart PASSED [ 30%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_040_eval_ask PASSED  [ 30%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_041_eval_ask PASSED  [ 30%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_042_eval_ask_no_targets PASSED [ 31%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_043_eval_ask_invalid_default_target PASSED [ 31%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_043_eval_ask_no_autostart PASSED [ 31%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_050_eval_resolve_dispvm PASSED [ 31%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_051_eval_resolve_dispvm_fail PASSED [ 32%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_052_eval_resolve_dispvm_template_without_default PASSED [ 32%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_053_eval_resolve_dispvm_from_any PASSED [ 32%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_054_eval_resolve_dispvm_from_target PASSED [ 32%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_055_eval_resolve_dispvm_from_default_target PASSED [ 33%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_060_eval_to_dom0 PASSED [ 33%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_061_eval_to_dom0_keyword PASSED [ 33%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_062_eval_to_dom0_literal PASSED [ 34%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_063_eval_to_dom0_literal_policy PASSED [ 34%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_064_eval_to_dom0_deny PASSED [ 34%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_070_eval_to_dom0_ask_default_target PASSED [ 34%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_071_eval_to_dom0_ask_default_target PASSED [ 35%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_072_eval_to_dom0_ask_default_target PASSED [ 35%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_073_eval_to_dom0_ask_default_target PASSED [ 35%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_074_eval_to_default_dom0 PASSED [ 35%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_080_eval_override_target PASSED [ 36%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_081_eval_override_target_dispvm PASSED [ 36%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_082_eval_override_target_dispvm_specific PASSED [ 36%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_083_eval_override_target_dispvm_none PASSED [ 36%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_084_eval_override_target_dom0 PASSED [ 37%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_085_eval_override_target_adminvm PASSED [ 37%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_086_eval_override_target_invalid PASSED [ 37%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_087_eval_override_target_uuid PASSED [ 37%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_088_eval_override_target_uuid_dom0 PASSED [ 38%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_089_eval_override_target_dispvm_uuid PASSED [ 38%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_110_handle_user_response_allow PASSED [ 38%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_111_handle_user_response_allow_notify PASSED [ 38%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_112_handle_user_response_deny_invalid PASSED [ 39%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_113_handle_user_response_deny_normal PASSED [ 39%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_114_handle_user_response_deny_normal_notify PASSED [ 39%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_115_handle_user_response_with_default_target PASSED [ 39%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_120_execute PASSED   [ 40%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_121_execute_dom0 PASSED [ 40%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_121_execute_dom0_keyword PASSED [ 40%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_122_execute_dispvm PASSED [ 40%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_123_execute_already_running PASSED [ 41%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_124_execute_local_to_remotevm_simple PASSED [ 41%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_125_valid_remote_to_local_allow_resolution PASSED [ 41%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_126_relay_impersonating_another_relay_error PASSED [ 42%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_127_relay_impersonating_localvm_error PASSED [ 42%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_128_execute_remotevm_to_remotevm PASSED [ 42%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_129_execute_remote_to_dispvm PASSED [ 42%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_130_execute_unexistent_source PASSED [ 43%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_131_execute_no_transport_rpc PASSED [ 43%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_132_execute_no_relayvm PASSED [ 43%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_133_execute_loopback PASSED [ 43%]
+qrexec/tests/policy_parser.py::TC_40_evaluate::test_134_execute_localvm_to_remotevm_with_user PASSED [ 44%]
+qrexec/tests/policy_parser.py::TC_50_Misc::test_000_qubesd_call PASSED   [ 44%]
+qrexec/tests/policy_parser.py::TC_50_Misc::test_001_qubesd_call_arg_payload PASSED [ 44%]
+qrexec/tests/policy_parser.py::TC_50_Misc::test_002_qubesd_call_exception PASSED [ 44%]
+qrexec/tests/policy_parser.py::TC_90_Compat40::test_001_loader PASSED    [ 45%]
+qrexec/tests/policy_parser.py::TC_90_Compat40::test_100_implicit_deny PASSED [ 45%]
+qrexec/tests/qrexec_legacy_convert.py::test_simplest_convert PASSED      [ 45%]
+qrexec/tests/qrexec_legacy_convert.py::test_multiple_files PASSED        [ 45%]
+qrexec/tests/qrexec_legacy_convert.py::test_complex_rules PASSED         [ 46%]
+qrexec/tests/qrexec_legacy_convert.py::test_input_rules_simple PASSED    [ 46%]
+qrexec/tests/qrexec_legacy_convert.py::test_input_multiple_rules PASSED  [ 46%]
+qrexec/tests/qrexec_legacy_convert.py::test_input_multiple_sys_usbs PASSED [ 46%]
+qrexec/tests/qrexec_legacy_convert.py::test_paste_rules PASSED           [ 47%]
+qrexec/tests/qrexec_legacy_convert.py::test_openinvm_rules PASSED        [ 47%]
+qrexec/tests/qrexec_legacy_convert.py::test_u2f_rules PASSED             [ 47%]
+qrexec/tests/qrexec_legacy_convert.py::test_merge_files PASSED           [ 47%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_simple_request PASSED [ 48%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_complex_request PASSED [ 48%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_complex_request2 PASSED [ 48%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_too_short_request PASSED [ 48%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_duplicate_arg PASSED [ 49%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_wrong_arg PASSED [ 49%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_simple_qrexec_request_succeeds[Simple] PASSED [ 49%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_simple_qrexec_request_succeeds[GUI] PASSED [ 50%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_simple_qrexec_request[Simple] PASSED [ 50%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_simple_qrexec_request[GUI] PASSED [ 50%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_not_guivm PASSED [ 50%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_not_guivm_2 PASSED [ 51%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_not_guivm_3 PASSED [ 51%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_unfinished_request[Simple] PASSED [ 51%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_unfinished_request[GUI] PASSED [ 51%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_too_long_qrexec_request[Simple] PASSED [ 52%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_too_long_qrexec_request[GUI] PASSED [ 52%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_too_long_source_qube_name[Simple] PASSED [ 52%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_too_long_source_qube_name[GUI] PASSED [ 52%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_too_long_destination_qube_name[Simple] PASSED [ 53%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_too_long_destination_qube_name[GUI] PASSED [ 53%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_no_nul_separator[Simple] PASSED [ 53%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_no_nul_separator[GUI] PASSED [ 53%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_empty_argument[Simple] PASSED [ 54%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_empty_argument[GUI] PASSED [ 54%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_empty_eval_service[Simple] PASSED [ 54%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_empty_eval_service[GUI] PASSED [ 54%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_no_argument[Simple] PASSED [ 55%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_no_argument[GUI] PASSED [ 55%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_wrong_service_gui PASSED [ 55%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_wrong_service_simple PASSED [ 55%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_bad_source_name[Simple] PASSED [ 56%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_bad_source_name[GUI] PASSED [ 56%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_bad_destination_name[Simple] PASSED [ 56%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_bad_destination_name[GUI] PASSED [ 56%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_two_nul_chars[Simple] PASSED [ 57%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_two_nul_chars[GUI] PASSED [ 57%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_trailing_nul_char[Simple] PASSED [ 57%]
+qrexec/tests/qrexec_policy_daemon.py::TestPolicyDaemon::test_qrexec_request_trailing_nul_char[GUI] PASSED [ 57%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_escape_and_format_rpc_text PASSED [ 58%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_has_linked_the_fields PASSED [ 58%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_is_showing_operation PASSED [ 58%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_is_showing_source PASSED [ 59%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_lifecycle_open_cancel PASSED [ 59%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_lifecycle_open_exit PASSED [ 59%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_lifecycle_open_select_cancel PASSED [ 59%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_lifecycle_open_select_exit PASSED [ 60%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestBase::test_lifecycle_open_select_ok PASSED [ 60%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_escape_and_format_rpc_text PASSED [ 60%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_has_linked_the_fields PASSED [ 60%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_is_showing_operation PASSED [ 61%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_is_showing_source PASSED [ 61%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_lifecycle_open_cancel PASSED [ 61%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_lifecycle_open_exit PASSED [ 61%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_lifecycle_open_ok PASSED [ 62%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_lifecycle_open_select_cancel PASSED [ 62%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_lifecycle_open_select_exit PASSED [ 62%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTarget::test_lifecycle_open_select_ok PASSED [ 62%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_escape_and_format_rpc_text PASSED [ 63%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_has_linked_the_fields PASSED [ 63%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_is_showing_operation PASSED [ 63%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_is_showing_source PASSED [ 63%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_lifecycle_open_cancel PASSED [ 64%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_lifecycle_open_exit PASSED [ 64%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_lifecycle_open_ok PASSED [ 64%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_lifecycle_open_select_cancel PASSED [ 64%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_lifecycle_open_select_exit PASSED [ 65%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithDispVMTarget::test_lifecycle_open_select_ok PASSED [ 65%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTargetInvalid::test_empty PASSED [ 65%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTargetInvalid::test_equals_source PASSED [ 65%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWithTargetInvalid::test_unknown PASSED [ 66%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWhitelist::test_all_allowed_domains PASSED [ 66%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWhitelist::test_all_red_domains PASSED [ 66%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWhitelist::test_all_red_domains_plus_nonexistent PASSED [ 67%]
+qrexec/tests/rpcconfirmation.py::RPCConfirmationWindowTestWhitelist::test_no_domains PASSED [ 67%]
+qrexec/tests/server.py::test_server PASSED                               [ 67%]
+qrexec/tests/server.py::test_call_socket_service_local PASSED            [ 67%]
+qrexec/tests/socket/agent.py::TestAgent::test_001_just_exec_socket PASSED [ 68%]
+qrexec/tests/socket/agent.py::TestAgent::test_002_just_exec PASSED       [ 68%]
+qrexec/tests/socket/agent.py::TestAgent::test_003_just_exec_rpc PASSED   [ 68%]
+qrexec/tests/socket/agent.py::TestAgent::test_disconnected_trigger_does_not_block_agent PASSED [ 68%]
+qrexec/tests/socket/agent.py::TestAgent::test_exec_cmdline PASSED        [ 69%]
+qrexec/tests/socket/agent.py::TestAgent::test_fragmented_trigger_request PASSED [ 69%]
+qrexec/tests/socket/agent.py::TestAgent::test_handshake PASSED           [ 69%]
+qrexec/tests/socket/agent.py::TestAgent::test_incomplete_trigger_does_not_block_agent PASSED [ 69%]
+qrexec/tests/socket/agent.py::TestAgent::test_incomplete_trigger_times_out PASSED [ 70%]
+qrexec/tests/socket/agent.py::TestAgent::test_invalid_trigger_does_not_block_agent PASSED [ 70%]
+qrexec/tests/socket/agent.py::TestAgent::test_just_exec_rpc_not_found PASSED [ 70%]
+qrexec/tests/socket/agent.py::TestAgent::test_max_size_trigger_service PASSED [ 70%]
+qrexec/tests/socket/agent.py::TestAgent::test_oldest_incomplete_trigger_is_dropped_at_capacity PASSED [ 71%]
+qrexec/tests/socket/agent.py::TestAgent::test_trigger_service PASSED     [ 71%]
+qrexec/tests/socket/agent.py::TestAgent::test_trigger_service_refused PASSED [ 71%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket PASSED [ 71%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_exit_on_stdin_eof PASSED [ 72%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_exit_on_stdin_eof_user PASSED [ 72%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_exit_on_stdout_eof PASSED [ 72%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_exit_on_stdout_eof_user PASSED [ 72%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_no_metadata PASSED [ 73%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_no_metadata_user PASSED [ 73%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp PASSED [ 73%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_empty_host PASSED [ 73%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_host_and_port_from_arg PASSED [ 74%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_ipv6 PASSED [ 74%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_ipv6_service_arg PASSED [ 74%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_missing_host PASSED [ 75%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_missing_port PASSED [ 75%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_no_port PASSED [ 75%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_no_port_ipv6 PASSED [ 75%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_port_from_arg PASSED [ 76%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_connect_socket_tcp_unexpected_host PASSED [ 76%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_broken_specific_service PASSED [ 76%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_null_argument_finds_service_for_empty_argument PASSED [ 76%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service PASSED [ 77%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_bad_service PASSED [ 77%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_keyword PASSED [ 77%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_not_found PASSED [ 77%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_stderr_redirection PASSED [ 78%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_arg PASSED [ 78%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_config PASSED [ 78%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_1 PASSED [ 78%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_2 PASSED [ 79%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_3 PASSED [ 79%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_4 PASSED [ 79%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_5 PASSED [ 79%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_6 PASSED [ 80%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_service_with_invalid_config_path PASSED [ 80%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_exec_symlink PASSED [ 80%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_service_close_stdout_stderr_early FAILED [ 80%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_socket_null_argument_finds_service_for_empty_argument PASSED [ 81%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_wait_for_session PASSED [ 81%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_wait_for_session_config_in_location_sans_argument PASSED [ 81%]
+qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_wait_for_session_huge_path PASSED [ 81%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_buffer_stdin FAILED [ 82%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_close_stdin_early FAILED [ 82%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_close_stdout_stderr_early FAILED [ 82%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_exit_before_closing_streams FAILED [ 82%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_pass_stdin PASSED   [ 83%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_stdin_stderr PASSED [ 83%]
+qrexec/tests/socket/agent.py::TestAgentStreams::test_stdio_socket PASSED [ 83%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client PASSED       [ 84%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_bidirectional_shutdown PASSED [ 84%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_bidirectional_shutdown_early_exit PASSED [ 84%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_eof PASSED   [ 84%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_failed PASSED [ 85%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_refused PASSED [ 85%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_replace_chars PASSED [ 85%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_vchan_disconnect PASSED [ 85%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_with_local_proc PASSED [ 86%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_with_local_proc_disconnect PASSED [ 86%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_with_local_proc_local_proc_failed PASSED [ 86%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_with_local_proc_refused PASSED [ 86%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_with_local_proc_service_failed PASSED [ 87%]
+qrexec/tests/socket/agent.py::TestClientVm::test_run_client_with_source_qube PASSED [ 87%]
+qrexec/tests/socket/agent.py::TestClientVm::test_stdio_socket PASSED     [ 87%]
+qrexec/tests/socket/agent.py::TestClientVm::test_stdio_socket_closed_stdin PASSED [ 87%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_bad_new_style_request PASSED [ 88%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_bad_old_style_request PASSED [ 88%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_bad_request_id_1 PASSED  [ 88%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_bad_request_id_bad_byte_after_nul_terminator PASSED [ 88%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_bad_request_id_empty PASSED [ 89%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_exec PASSED       [ 89%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_exec_allocates_next_port PASSED [ 89%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_exec_connection_terminated PASSED [ 89%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_handshake PASSED  [ 90%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_service_connect PASSED [ 90%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_service_connect_double PASSED [ 90%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_client_service_connect_unexpected PASSED [ 90%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_handshake PASSED         [ 91%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_new_style_request PASSED [ 91%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_qsb_089 PASSED           [ 91%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_restart_agent PASSED     [ 92%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_terminate_before_restart PASSED [ 92%]
+qrexec/tests/socket/daemon.py::TestDaemon::test_trigger_service_refused PASSED [ 92%]
+qrexec/tests/socket/daemon.py::TestClient::test_buffer_stdin PASSED      [ 92%]
+qrexec/tests/socket/daemon.py::TestClient::test_close_stdin_early PASSED [ 93%]
+qrexec/tests/socket/daemon.py::TestClient::test_dom0_to_dom0 PASSED      [ 93%]
+qrexec/tests/socket/daemon.py::TestClient::test_dom0_to_dom0_v1 PASSED   [ 93%]
+qrexec/tests/socket/daemon.py::TestClient::test_dom0_to_dom0_v2 PASSED   [ 93%]
+qrexec/tests/socket/daemon.py::TestClient::test_exec_service_with_invalid_config_1 PASSED [ 94%]
+qrexec/tests/socket/daemon.py::TestClient::test_exec_service_with_invalid_config_2 PASSED [ 94%]
+qrexec/tests/socket/daemon.py::TestClient::test_exec_service_with_invalid_config_3 PASSED [ 94%]
+qrexec/tests/socket/daemon.py::TestClient::test_exec_service_with_invalid_config_4 PASSED [ 94%]
+qrexec/tests/socket/daemon.py::TestClient::test_exec_service_with_invalid_config_5 PASSED [ 95%]
+qrexec/tests/socket/daemon.py::TestClient::test_exec_service_with_invalid_config_6 PASSED [ 95%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_command_and_connect_vm PASSED [ 95%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_3_args PASSED [ 95%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_5_args PASSED [ 96%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_exec PASSED [ 96%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_exec_keyword PASSED [ 96%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_exec_nogui PASSED [ 96%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_not_found PASSED [ 97%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_socket PASSED [ 97%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_socket_close PASSED [ 97%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_socket_no_read PASSED [ 97%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_socket_no_send_descriptor PASSED [ 98%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_socket_shutdown_rd PASSED [ 98%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_socket_shutdown_wr PASSED [ 98%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_dom0_service_wait_for_session PASSED [ 98%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_vm_command_and_connect_vm PASSED [ 99%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_vm_command_from_dom0 PASSED [ 99%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_vm_command_from_dom0_reject_stdin PASSED [ 99%]
+qrexec/tests/socket/daemon.py::TestClient::test_run_vm_command_from_dom0_with_local_command PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ TestAgentExecQubesRpc.test_service_close_stdout_stderr_early _________
+
+self = <qrexec.tests.socket.agent.TestAgentExecQubesRpc testMethod=test_service_close_stdout_stderr_early>
+
+        def test_service_close_stdout_stderr_early(self):
+            self.make_executable_service(
+                "rpc",
+                "qubes.Service",
+                """\
+    #!/bin/sh
+    read
+    echo closing stdout
+    exec >/dev/null
+    read
+    echo closing stderr >&2
+    exec 2>/dev/null
+    read code
+    exit $code
+    """,
+            )
+            target, dom0 = self.execute_qubesrpc("qubes.Service", "domX")
+    
+            target.send_message(qrexec.MSG_DATA_STDIN, b"\n")
+    
+            self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDOUT, b"closing stdout\n")
+            )
+            self.assertEqual(target.recv_message(), (qrexec.MSG_DATA_STDOUT, b""))
+    
+            target.send_message(qrexec.MSG_DATA_STDIN, b"\n")
+    
+>           self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDERR, b"closing stderr\n")
+            )
+E           AssertionError: Tuples differ: (402, b'/tmp/tmpz4_3gzzi/rpc/qubes.Service: 2: re[84 chars]r\n') != (402, b'closing stderr\n')
+E           
+E           First differing element 1:
+E           b'/tmp/tmpz4_3gzzi/rpc/qubes.Service: 2: re[83 chars]rr\n'
+E           b'closing stderr\n'
+E           
+E           + (402, b'closing stderr\n')
+E           - (402,
+E           -  b'/tmp/tmpz4_3gzzi/rpc/qubes.Service: 2: read: arg count\n/tmp/tmpz4_3gzzi/'
+E           -  b'rpc/qubes.Service: 5: read: arg count\nclosing stderr\n')
+
+qrexec/tests/socket/agent.py:1276: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 04:10:46.652 qrexec-agent[146782]: qrexec-agent-data.c:274:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 146784)
+2026-12-08 04:10:46.653 qrexec-agent[146782]: qrexec-agent-data.c:309:handle_new_process_common: pid 146784 exited with 0
+2026-12-08 04:10:46.654 qrexec-agent[146777]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+______________________ TestAgentStreams.test_buffer_stdin ______________________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_buffer_stdin>
+
+    def test_buffer_stdin(self):
+        # Test to trigger WRITE_STDIN_BUFFERED.
+    
+        # Values carefully selected to block stdin pipe but not block vchan.
+        data_size = 256 * 1024
+        data = bytes(
+            itertools.islice(
+                itertools.cycle(b"abcdefghijklmnopqrstuvwxyz"), data_size
+            )
+        )
+        msg_size = 32 * 1024
+    
+        fifo = os.path.join(self.tempdir, "fifo")
+        os.mkfifo(fifo)
+        target, dom0 = self.execute("read <{}; cat".format(fifo))
+    
+        for i in range(0, data_size, msg_size):
+            msg = data[i : i + msg_size]
+            target.send_message(qrexec.MSG_DATA_STDIN, msg)
+        target.send_message(qrexec.MSG_DATA_STDIN, b"")
+    
+        # Signal the process to start reading.
+        with open(fifo, "a") as f:
+            f.write("end\n")
+>           f.flush()
+E           BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1383: BrokenPipeError
+
+During handling of the above exception, another exception occurred:
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_buffer_stdin>
+
+    def test_buffer_stdin(self):
+        # Test to trigger WRITE_STDIN_BUFFERED.
+    
+        # Values carefully selected to block stdin pipe but not block vchan.
+        data_size = 256 * 1024
+        data = bytes(
+            itertools.islice(
+                itertools.cycle(b"abcdefghijklmnopqrstuvwxyz"), data_size
+            )
+        )
+        msg_size = 32 * 1024
+    
+        fifo = os.path.join(self.tempdir, "fifo")
+        os.mkfifo(fifo)
+        target, dom0 = self.execute("read <{}; cat".format(fifo))
+    
+        for i in range(0, data_size, msg_size):
+            msg = data[i : i + msg_size]
+            target.send_message(qrexec.MSG_DATA_STDIN, msg)
+        target.send_message(qrexec.MSG_DATA_STDIN, b"")
+    
+        # Signal the process to start reading.
+>       with open(fifo, "a") as f:
+E       BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1381: BrokenPipeError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 04:10:47.021 qrexec-agent[146823]: qrexec-agent-data.c:274:handle_new_process_common: executed: ubuntu:read </tmp/tmpii2tc_k2/fifo; cat (pid 146825)
+2026-12-08 04:10:47.023 qrexec-agent[146823]: process_io.c:39:handle_vchan_error: Error while vchan send(handle_input stdout), exiting
+2026-12-08 04:10:47.024 qrexec-agent[146820]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+___________________ TestAgentStreams.test_close_stdin_early ____________________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_close_stdin_early>
+
+        def test_close_stdin_early(self):
+            # Make sure that we cover the error on writing stdin into living
+            # process.
+            target, dom0 = self.execute("""
+    read
+    exec </dev/null
+    echo "closed stdin"
+    sleep 1
+    """)
+            target.send_message(qrexec.MSG_DATA_STDIN, b"data 1\n")
+>           self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDOUT, b"closed stdin\n")
+            )
+E           AssertionError: Tuples differ: (402, b'sh: 2: read: arg count\n') != (401, b'closed stdin\n')
+E           
+E           First differing element 0:
+E           402
+E           401
+E           
+E           - (402, b'sh: 2: read: arg count\n')
+E           + (401, b'closed stdin\n')
+
+qrexec/tests/socket/agent.py:1350: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 04:10:47.114 qrexec-agent[146830]: qrexec-agent-data.c:274:handle_new_process_common: executed: ubuntu:
+read
+exec </dev/null
+echo "closed stdin"
+sleep 1
+ (pid 146832)
+2026-12-08 04:10:47.116 qrexec-agent[146830]: process_io.c:253:qrexec_process_io: vchan connection closed early (fds: -1 21 23, status: -1 -1)
+2026-12-08 04:10:48.117 qrexec-agent[146830]: qrexec-agent-data.c:309:handle_new_process_common: pid 146832 exited with 0
+2026-12-08 04:10:48.117 qrexec-agent[146828]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+_______________ TestAgentStreams.test_close_stdout_stderr_early ________________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_close_stdout_stderr_early>
+
+        def test_close_stdout_stderr_early(self):
+            target, dom0 = self.execute("""\
+    read
+    echo closing stdout
+    exec >&-
+    read
+    echo closing stderr >&2
+    exec 2>&-
+    read code
+    exit $code
+    """)
+    
+            target.send_message(qrexec.MSG_DATA_STDIN, b"\n")
+    
+            self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDOUT, b"closing stdout\n")
+            )
+            self.assertEqual(target.recv_message(), (qrexec.MSG_DATA_STDOUT, b""))
+    
+            target.send_message(qrexec.MSG_DATA_STDIN, b"\n")
+    
+>           self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDERR, b"closing stderr\n")
+            )
+E           AssertionError: Tuples differ: (402, b'sh: 1: read: arg count\nsh: 4: read: arg count\nclosing stderr\n') != (402, b'closing stderr\n')
+E           
+E           First differing element 1:
+E           b'sh: 1: read: arg count\nsh: 4: read: arg count\nclosing stderr\n'
+E           b'closing stderr\n'
+E           
+E           - (402, b'sh: 1: read: arg count\nsh: 4: read: arg count\nclosing stderr\n')
+E           + (402, b'closing stderr\n')
+
+qrexec/tests/socket/agent.py:1408: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 04:10:48.203 qrexec-agent[146849]: qrexec-agent-data.c:274:handle_new_process_common: executed: ubuntu:read
+echo closing stdout
+exec >&-
+read
+echo closing stderr >&2
+exec 2>&-
+read code
+exit $code
+ (pid 146851)
+2026-12-08 04:10:48.205 qrexec-agent[146849]: qrexec-agent-data.c:309:handle_new_process_common: pid 146851 exited with 0
+2026-12-08 04:10:48.206 qrexec-agent[146847]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+______________ TestAgentStreams.test_exit_before_closing_streams _______________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_exit_before_closing_streams>
+
+        def test_exit_before_closing_streams(self):
+            fifo = os.path.join(self.tempdir, "fifo")
+            os.mkfifo(fifo)
+            target, dom0 = self.execute("""\
+    # duplicate original stdin to fd 3, because bash will
+    # close original stdin in child process
+    exec 3<&0
+    
+    ( read <&3; echo stdin closed; read <{fifo}; echo child exiting )&
+    echo process waiting
+    read <{fifo}
+    echo process exiting
+    exit 42
+    """.format(fifo=fifo))
+            self.assertEqual(
+                target.recv_message(),
+                (qrexec.MSG_DATA_STDOUT, b"process waiting\n"),
+            )
+            with open(fifo, "a") as f:
+                f.write("1\n")
+>               f.flush()
+E               BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1458: BrokenPipeError
+
+During handling of the above exception, another exception occurred:
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_exit_before_closing_streams>
+
+        def test_exit_before_closing_streams(self):
+            fifo = os.path.join(self.tempdir, "fifo")
+            os.mkfifo(fifo)
+            target, dom0 = self.execute("""\
+    # duplicate original stdin to fd 3, because bash will
+    # close original stdin in child process
+    exec 3<&0
+    
+    ( read <&3; echo stdin closed; read <{fifo}; echo child exiting )&
+    echo process waiting
+    read <{fifo}
+    echo process exiting
+    exit 42
+    """.format(fifo=fifo))
+            self.assertEqual(
+                target.recv_message(),
+                (qrexec.MSG_DATA_STDOUT, b"process waiting\n"),
+            )
+>           with open(fifo, "a") as f:
+E           BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1456: BrokenPipeError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 04:10:48.296 qrexec-agent[146855]: qrexec-agent-data.c:274:handle_new_process_common: executed: ubuntu:# duplicate original stdin to fd 3, because bash will
+# close original stdin in child process
+exec 3<&0
+
+( read <&3; echo stdin closed; read </tmp/tmpo_vk_bgb/fifo; echo child exiting )&
+echo process waiting
+read </tmp/tmpo_vk_bgb/fifo
+echo process exiting
+exit 42
+ (pid 146857)
+2026-12-08 04:10:48.298 qrexec-agent[146855]: remote.c:218:send_exit_code: send_exit_code hdr: Interrupted system call
+2026-12-08 04:10:48.298 qrexec-agent[146855]: process_io.c:39:handle_vchan_error: Error while vchan exit code, exiting
+2026-12-08 04:10:48.299 qrexec-agent[146853]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+=========================== short test summary info ============================
+FAILED qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_service_close_stdout_stderr_early
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_buffer_stdin - Br...
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_close_stdin_early
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_close_stdout_stderr_early
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_exit_before_closing_streams
+============== 5 failed, 383 passed, 42 subtests passed in 40.70s ==============

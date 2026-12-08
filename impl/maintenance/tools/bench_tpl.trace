@@ -1,0 +1,124 @@
++ set -euo pipefail
++ BASE=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance
++ W=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl
++ CAC=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client
++ PY=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/venv/bin/python
++ CPU=5
++ rm -rf /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl
++ mkdir -p /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/SPECS /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/BUILD /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/SOURCES /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/BUILDROOT /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/staging /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/up /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/fix
++ trap 'rm -rf "$W"; git -C "$CAC" worktree remove --force "$W/upstream-tree" 2>/dev/null || true' EXIT
++ git -C /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client worktree add -q --detach /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/upstream-tree origin/main
++ truncate -s 224M /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/staging/root.img
++ tar -cf - -C /usr/lib/x86_64-linux-gnu .
++ head -c 160M
++ dd of=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/staging/root.img bs=1M seek=32 conv=notrunc,sparse status=none
++ true
++ sha256sum /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/staging/root.img
++ cut '-d ' -f1
++ cd /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/staging
++ tar --sparse -cf - root.img
++ split -d -b 64M - root.img.part.
++ rm /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/staging/root.img
++ name=pbtest
++ cat
++ rpmbuild -bb --quiet --define '_topdir /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top' /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/SPECS/t.spec
+++ ls /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm
++ RPM=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm
+++ stat -c %s /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm
+++ rpm -qlp /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm
+++ grep -c part
++ echo 'rpm: 51006879 bytes, parts: 3'
+rpm: 51006879 bytes, parts: 3
+++ rpm2archive -n -
+++ wc -c
++ echo 'archive size (plain tar): 166574080 bytes'
+archive size (plain tar): 166574080 bytes
++ for v in up fix
++ tree=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client
++ '[' up = up ']'
++ tree=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/upstream-tree
++ /usr/bin/time -f 'up extract_rpm(): wall=%e s user=%U s sys=%S s' taskset -c 5 env PYTHONPATH=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/upstream-tree /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/venv/bin/python -c 'import sys, qubesadmin.tools.qvm_template as q; sys.exit(0 if q.extract_rpm('\''pbtest'\'', '\''/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm'\'', '\''/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/up'\'') else 1)'
+up extract_rpm(): wall=6.72 s user=6.43 s sys=0.28 s
++ for v in up fix
++ tree=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client
++ '[' fix = up ']'
++ /usr/bin/time -f 'fix extract_rpm(): wall=%e s user=%U s sys=%S s' taskset -c 5 env PYTHONPATH=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/venv/bin/python -c 'import sys, qubesadmin.tools.qvm_template as q; sys.exit(0 if q.extract_rpm('\''pbtest'\'', '\''/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm'\'', '\''/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/fix'\'') else 1)'
+fix extract_rpm(): wall=0.37 s user=0.24 s sys=0.12 s
++ diff /dev/fd/63 /dev/fd/62
+++ tree_sum /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/up
+++ tree_sum /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/fix
+++ cd /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/up
+++ cd /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/fix
+++ find . -printf '%y %p %s %l\n'
+++ find . -printf '%y %p %s %l\n'
+++ sort
+++ sort
+++ find . -type f -print0
+++ sort -z
+++ find . -type f -print0
+++ sort -z
+++ xargs -0 sha256sum
+++ xargs -0 sha256sum
+++ tree_sum /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/fix
+++ grep -c '^[0-9a-f]\{64\}'
+++ cd /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/fix
+++ find . -printf '%y %p %s %l\n'
+++ sort
+++ find . -type f -print0
+++ sort -z
+++ xargs -0 sha256sum
++ echo 'extracted trees identical: YES (2 files hashed)'
+extracted trees identical: YES (2 files hashed)
++ for v in up fix
++ '[' up = up ']'
++ a=-
++ m=xzSOf
++ s=2ecd0c1214398fef4f79fa1b6fd219cf5af6ffb8e6c98a17de90d97edb537dc8
++ cat /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/time.up
++++ declare -f imp
+++ /usr/bin/time -f 'up import pipeline (rpm2archive - | tar xzSOf | tar xSOf): wall=%e s user=%U s sys=%S s' taskset -c 5 bash -c 'imp () 
+{ 
+    rpm2archive $1 < "$RPM" | tar "$2" - --wildcards '\''*/root.img.part.*'\'' | tar xSOf - | sha256sum | cut -d'\'' '\'' -f1
+}; RPM='\''/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm'\''; imp '\''-'\'' '\''xzSOf'\'''
+up import pipeline (rpm2archive - | tar xzSOf | tar xSOf): wall=6.84 s user=6.39 s sys=0.44 s
++++ cat /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/root.sha256
+++ '[' 2ecd0c1214398fef4f79fa1b6fd219cf5af6ffb8e6c98a17de90d97edb537dc8 = 2ecd0c1214398fef4f79fa1b6fd219cf5af6ffb8e6c98a17de90d97edb537dc8 ']'
+++ echo YES
++ echo 'up root.img sha256 matches original: YES'
+up root.img sha256 matches original: YES
++ for v in up fix
++ '[' fix = up ']'
++ a='-n -'
++ m=xSOf
++ s=2ecd0c1214398fef4f79fa1b6fd219cf5af6ffb8e6c98a17de90d97edb537dc8
++ cat /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/time.fix
++++ declare -f imp
+++ /usr/bin/time -f 'fix import pipeline (rpm2archive -n - | tar xSOf | tar xSOf): wall=%e s user=%U s sys=%S s' taskset -c 5 bash -c 'imp () 
+{ 
+    rpm2archive $1 < "$RPM" | tar "$2" - --wildcards '\''*/root.img.part.*'\'' | tar xSOf - | sha256sum | cut -d'\'' '\'' -f1
+}; RPM='\''/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm'\''; imp '\''-n -'\'' '\''xSOf'\'''
+fix import pipeline (rpm2archive -n - | tar xSOf | tar xSOf): wall=0.51 s user=0.33 s sys=0.17 s
++++ cat /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/root.sha256
+++ '[' 2ecd0c1214398fef4f79fa1b6fd219cf5af6ffb8e6c98a17de90d97edb537dc8 = 2ecd0c1214398fef4f79fa1b6fd219cf5af6ffb8e6c98a17de90d97edb537dc8 ']'
+++ echo YES
++ echo 'fix root.img sha256 matches original: YES'
+fix root.img sha256 matches original: YES
++ cp /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/top/RPMS/noarch/qubes-template-pbtest-4.3.0-1.noarch.rpm /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/bad.rpm
+++ stat -c %s /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/bad.rpm
++ size=51006879
++ printf '\xff'
++ dd of=/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/bad.rpm bs=1 seek=51002783 conv=notrunc status=none
++ set +e
++ rpm2archive -
++ rc_up=0
++ rpm2archive -n -
++ rc_fix=0
++ set -e
+++ head -c 120 /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/err.up
+++ tr '\n' ' '
+++ head -c 120 /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/err.fix
+++ tr '\n' ' '
++ echo 'corrupted payload: rpm2archive - rc=0 (); rpm2archive -n - rc=0 ()'
+corrupted payload: rpm2archive - rc=0 (); rpm2archive -n - rc=0 ()
++ rm -rf /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl
++ git -C /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client worktree remove --force /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/bench/tpl/upstream-tree

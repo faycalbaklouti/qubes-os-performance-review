@@ -1,0 +1,10 @@
+--- crc32.c	2026-12-08 03:29:01.000000000 +0000
++++ /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/testbuild/mut-null-returns-0/qrexec-lib/crc32.c	2026-12-08 03:31:10.660717661 +0000
+@@ -208,6 +208,7 @@
+     uint32_t c;
+ 
+     /** accumulate crc32 for buffer **/
++    if (!buf) return 0;
+     crc32 = inCrc32 ^ 0xFFFFFFFF;
+     byteBuf = (const unsigned char*) buf;
+     /* Four bytes per step ("slicing-by-4"), with byte-wise loads so that the

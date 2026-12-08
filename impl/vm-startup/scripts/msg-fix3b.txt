@@ -1,0 +1,18 @@
+Do not remove app menus of disposables that never had any
+
+A disposable created with auto_cleanup=True never gets menu entries
+(see the previous commit), but qubes.RemoveAppMenusFor was still called
+for it when it was removed, and also when it got the "internal" feature:
+mark_preload() sets it on every preloaded disposable, and disposables
+copy it from an internal disposable template like default-mgmt-dvm.
+
+Remember the disposables created with auto_cleanup=True and skip these
+removals for them. A disposable is forgotten as soon as its auto_cleanup
+property changes, because it may get menu entries then. Disposables that
+already existed when qubesd started (no domain-init event) keep getting
+their menus removed as before. As the set is keyed by name, check also
+that the qube being handled is an auto-cleanup disposable, so that a
+named qube still being removed while a new disposable reuses its name
+keeps its menus removed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

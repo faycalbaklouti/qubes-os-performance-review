@@ -1,0 +1,54 @@
+diff --git a/vmupdate/update_manager.py b/vmupdate/update_manager.py
+index ac632d7..01fa14b 100644
+--- a/vmupdate/update_manager.py
++++ b/vmupdate/update_manager.py
+@@ -202,6 +202,8 @@ class SimpleTerminalBar:
+         self.desc: str = desc
+         self.progress: float | None = 0.0
+         self.total: int | float = total
++        # what was printed last: (status, whole percent)
++        self._last_printed: tuple | None = None
+ 
+     def __str__(self) -> str:
+         info = None
+@@ -227,20 +229,34 @@ class SimpleTerminalBar:
+         if total is not None:
+             self.total = total
+         self.progress = None
+-        assert SimpleTerminalBar.PARENT_MULTI_BAR is not None
+-        SimpleTerminalBar.PARENT_MULTI_BAR.print()
++        self._print_if_changed()
+ 
+     def update(self, progress: float) -> None:
+         if self.progress is None:
+             self.progress = 0.0
+         self.progress += progress
+-        assert SimpleTerminalBar.PARENT_MULTI_BAR is not None
+-        SimpleTerminalBar.PARENT_MULTI_BAR.print()
++        self._print_if_changed()
+ 
+     def set_description(self, desc: str) -> None:
+         self.desc = desc
+-        assert SimpleTerminalBar.PARENT_MULTI_BAR is not None
+-        SimpleTerminalBar.PARENT_MULTI_BAR.print()
++        self._print_if_changed()
++
++    def _print_if_changed(self) -> None:
++        """Print this bar's line if the status or the whole percent changed.
++
++        Printing every bar on every 0.01% step of any qube made the output
++        grow with (number of qubes)^2 and the consumer (the updater GUI) only
++        uses the status and int(percent) of each line anyway.
++        """
++        line = str(self)
++        if not line:
++            return
++        state = (self.desc, None if self.progress is None
++                 else int(self.progress))
++        if state == self._last_printed:
++            return
++        self._last_printed = state
++        print(line, file=sys.stderr, flush=True)
+ 
+     def close(self) -> None:
+         """Implementation of tqdm API"""

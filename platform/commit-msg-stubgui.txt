@@ -1,0 +1,16 @@
+gui-agent-qemu: refresh the emulated display rarely while no viewer is connected
+
+The display listener has a dpy_refresh callback and keeps QEMU's default
+update interval, so QEMU scans the emulated VGA for changes every 30 ms
+(GUI_REFRESH_INTERVAL_DEFAULT) for the whole life of the stubdomain.  For
+HVM qubes with their own GUI agent (sys-net, sys-usb by default) no GUI
+daemon ever connects to the stubdomain, and qubesgui_pv_update() discards
+every update while init_done is 0, so the stubdomain wakes up about 33 times
+per second for nothing.
+
+Use QEMU's idle interval (3 s) until a GUI daemon has connected, switch
+to the default interval when the connection is set up (QEMU re-arms its
+timer immediately when the interval gets shorter) and go back to the idle
+interval when the viewer disconnects.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

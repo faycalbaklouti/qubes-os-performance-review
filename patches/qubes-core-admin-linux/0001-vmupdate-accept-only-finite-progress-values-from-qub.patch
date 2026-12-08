@@ -1,0 +1,240 @@
+From 38be5723a13f6dabeecd15c0a14161a2b41325b3 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:37:36 +0000
+Subject: [PATCH 1/2] vmupdate: accept only finite progress values from qubes
+
+qubes-vm-update reads the update progress of a qube from the agent's
+stderr with float(), which also accepts "nan", "inf", "-Infinity" or
+"1e999". Such values were passed on as progress: added to the progress
+bars, which then stayed at nan, and printed as "<qube> updating inf" by
+--just-print-progress, which makes int(float(...)) in the updater GUI
+raise OverflowError. A line of only spaces made the stderr reader fail
+with IndexError.
+
+Take as progress only a finite number at the end of the line, limited
+to 0-100. Other lines are passed on as text, like any other line that
+is not progress. Progress from a well-behaving agent (0.00-100.00) is
+handled as before.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ vmupdate/qube_connection.py            |  34 +++++--
+ vmupdate/tests/test_qube_connection.py | 133 +++++++++++++++++++++++++
+ 2 files changed, 157 insertions(+), 10 deletions(-)
+
+diff --git a/vmupdate/qube_connection.py b/vmupdate/qube_connection.py
+index 2f7bf8a..049c346 100644
+--- a/vmupdate/qube_connection.py
++++ b/vmupdate/qube_connection.py
+@@ -20,6 +20,7 @@
+ # USA.
+ 
+ import argparse
++import math
+ import os
+ import shutil
+ import signal
+@@ -339,16 +340,12 @@ class QubeConnection:
+             if not line:
+                 continue
+             if not progress_finished:
+-                try:
+-                    progress = float(line)
+-                except ValueError:
+-                    try:
+-                        progress = float(line.split()[-1])
+-                    except ValueError:
+-                        self.status_notifier.put(
+-                            FormatedLine(self.qube.name, "err", line)
+-                        )
+-                        continue
++                progress = self._parse_progress(line)
++                if progress is None:
++                    self.status_notifier.put(
++                        FormatedLine(self.qube.name, "err", line)
++                    )
++                    continue
+ 
+                 if progress == 100.0:
+                     progress_finished = True
+@@ -365,6 +362,23 @@ class QubeConnection:
+ 
+         return b""
+ 
++    @staticmethod
++    def _parse_progress(line: str) -> Optional[float]:
++        """
++        Return the percentage at the end of a line from the qube, limited to
++        0-100, or None if the line does not end with a finite number.
++        """
++        words = line.split()
++        if not words:
++            return None
++        try:
++            progress = float(words[-1])
++        except ValueError:
++            return None
++        if not math.isfinite(progress):
++            return None
++        return min(max(progress, 0.0), 100.0)
++
+     def _collect_stdout(self, proc: subprocess.Popen) -> bytes:
+         if proc.stdout is None:
+             return b""
+diff --git a/vmupdate/tests/test_qube_connection.py b/vmupdate/tests/test_qube_connection.py
+index 1ebf340..8c6db4c 100644
+--- a/vmupdate/tests/test_qube_connection.py
++++ b/vmupdate/tests/test_qube_connection.py
+@@ -19,9 +19,60 @@
+ # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ # USA.
+ import io
++import math
+ from unittest.mock import Mock, patch
+ 
++from vmupdate.agent.source.status import FinalStatus, FormatedLine, StatusInfo
+ from vmupdate.qube_connection import QubeConnection
++from vmupdate.update_manager import (
++    MultipleUpdateMultipleProgressBar,
++    SimpleTerminalBar,
++)
++
++# progress reported on stderr by a misbehaving qube
++UNTRUSTED_PROGRESS = (
++    b"10.5\n"
++    b"nan\n"
++    b"inf\n"
++    b"-Infinity\n"
++    b"1e999\n"
++    b"downloading -inf\n"
++    b"-3\n"
++    b"42\n"
++    b"250\n"
++    b"7\n"
++)
++
++
++class FakeProc:
++    def __init__(self, stderr):
++        self.stdout = io.BytesIO(b"")
++        self.stderr = io.BytesIO(stderr)
++
++    def wait(self):
++        return 0
++
++
++def run_agent_with_progress(qube, stderr, status_notifier):
++    """
++    Run the agent in a fake qube that writes `stderr`, with progress
++    reporting, so that its output goes through the real parsing.
++    """
++    qube.klass = "TemplateVM"
++    qube.run_service.return_value = FakeProc(stderr)
++    qconn = QubeConnection(
++        qube,
++        "/run/qubes-update/",
++        cleanup=False,
++        logger=Mock(),
++        show_progress=True,
++        status_notifier=status_notifier,
++    )
++    return qconn.run_entrypoint(["entrypoint"], agent_args=None)
++
++
++def put_messages(status_notifier):
++    return [call.args[0] for call in status_notifier.put.call_args_list]
+ 
+ 
+ @patch("vmupdate.qube_connection.shutdown_domains")
+@@ -117,6 +168,88 @@ def test_limited_lines_last_line_without_newline():
+     assert lines == [b"a\n", b"b"]
+ 
+ 
++def test_progress_from_qube_is_finite_and_limited():
++    qube = Mock()
++    qube.name = "untrusted"
++    status_notifier = Mock()
++    run_agent_with_progress(qube, UNTRUSTED_PROGRESS, status_notifier)
++    messages = put_messages(status_notifier)
++    progress = [msg.info for msg in messages if isinstance(msg, StatusInfo)]
++    assert progress == [10.5, 0.0, 42.0, 100.0]
++    lines = [msg.message for msg in messages if isinstance(msg, FormatedLine)]
++    assert lines == [
++        "nan",
++        "inf",
++        "-Infinity",
++        "1e999",
++        "downloading -inf",
++        "7",
++    ]
++
++
++def test_text_from_qube_is_not_progress():
++    qube = Mock()
++    qube.name = "untrusted"
++    status_notifier = Mock()
++    run_agent_with_progress(
++        qube,
++        b"garbage\n   \n12 monkeys\n1.2.3\n0x10\n--\n\x1b[31m5\n50\n",
++        status_notifier,
++    )
++    messages = put_messages(status_notifier)
++    progress = [msg.info for msg in messages if isinstance(msg, StatusInfo)]
++    assert progress == [50.0]
++    lines = [msg.message for msg in messages if isinstance(msg, FormatedLine)]
++    assert lines == [
++        "garbage",
++        "   ",
++        "12 monkeys",
++        "1.2.3",
++        "0x10",
++        "--",
++        "[31m5",
++    ]
++
++
++@patch("multiprocessing.Pool")
++@patch("multiprocessing.Manager")
++def test_progress_from_qube_printed_for_gui(
++    mp_manager, mp_pool, test_manager, test_pool, capsys
++):
++    # what qubes-vm-update --just-print-progress prints for the updater GUI
++    mp_manager.return_value = test_manager
++    mp_pool.return_value = test_pool
++    qube = Mock()
++    qube.name = "untrusted"
++    SimpleTerminalBar.reinit_class()
++    progress_bar = MultipleUpdateMultipleProgressBar(
++        dummy=False,
++        output=SimpleTerminalBar,
++        max_concurrency=1,
++        printer=None,
++    )
++    try:
++        progress_bar.add_bar(qube.name)
++        run_agent_with_progress(
++            qube, UNTRUSTED_PROGRESS, progress_bar.status_notifier
++        )
++        progress_bar.status_notifier.put(
++            StatusInfo.done(qube, FinalStatus.SUCCESS)
++        )
++        progress_bar.feeding()
++    finally:
++        progress_bar.close()
++    lines = capsys.readouterr().err.splitlines()
++    assert lines[-1] == "untrusted done success"
++    percents = [
++        float(line.split()[2])
++        for line in lines
++        if line.startswith("untrusted updating ")
++    ]
++    assert percents
++    assert all(math.isfinite(p) and 0 <= p <= 100 for p in percents)
++
++
+ @patch.object(QubeConnection, "MAX_OUTPUT_BYTES", 4)
+ def test_read_limited():
+     assert QubeConnection._read_limited(io.BytesIO(b"abcd")) == b"abcd"
+-- 
+2.43.0
+

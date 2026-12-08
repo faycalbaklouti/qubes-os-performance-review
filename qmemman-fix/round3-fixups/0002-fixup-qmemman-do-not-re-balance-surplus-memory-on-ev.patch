@@ -1,0 +1,89 @@
+From 8ac320845c46147d1e3afc769fd0e1a42ef86026 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 04:30:22 +0000
+Subject: [PATCH 2/2] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+deferred_balance(): call has_unknown_domains() inside the try, and move
+the due time on before it, so a failing hypercall is logged and retried
+after the interval instead of ending the timer thread with an exception
+(round-2 review: Fable 4).
+Test: TC_30 test_005 (fails on the round-2 commit).
+---
+ qubes/tests/qmemman.py  | 16 ++++++++++++++++
+ qubes/tools/qmemmand.py | 31 +++++++++++++++++--------------
+ 2 files changed, 33 insertions(+), 14 deletions(-)
+
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 6971a4c5..c2724da2 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -816,6 +816,22 @@ class TC_30_Qmemmand_deferred_balance(qubes.tests.QubesTestCase):
+         self.timer_class.assert_called_once_with(3.0, qmemmand.deferred_balance)
+         self.timer_class.return_value.start.assert_called_once_with()
+ 
++    def test_005_deferred_balance_survives_failed_domain_list_check(self):
++        qmemmand.force_refresh_domain_list = True
++        self.system_state.has_unknown_domains.side_effect = OSError("xc")
++        self.system_state.deferred_balance_time = self.now
++        qmemmand.deferred_balance()
++        self.assertFalse(qmemmand.GLOBAL_LOCK.locked())
++        self.system_state.do_balance.assert_not_called()
++        # retried after the interval, not at once
++        interval = systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
++        self.assertEqual(
++            self.system_state.deferred_balance_time, self.now + interval
++        )
++        self.timer_class.assert_called_once_with(
++            interval, qmemmand.deferred_balance
++        )
++
+     def test_004_timer_start_failure_is_not_fatal(self):
+         self.timer_class.return_value.start.side_effect = [
+             RuntimeError("can't start new thread"),
+diff --git a/qubes/tools/qmemmand.py b/qubes/tools/qmemmand.py
+index ea9472a0..dca5f248 100644
+--- a/qubes/tools/qmemmand.py
++++ b/qubes/tools/qmemmand.py
+@@ -75,21 +75,24 @@ def deferred_balance():
+         deferred_balance_timer = None
+         due = system_state.deferred_balance_time
+         if due is not None and due <= time.monotonic():
+-            if force_refresh_domain_list and system_state.has_unknown_domains():
+-                # XSWatcher must add the new domain first, try later
+-                system_state.deferred_balance_time = (
+-                    time.monotonic()
+-                    + qubes.qmemman.systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
+-                )
+-            else:
+-                force_refresh_domain_list = False
+-                system_state.deferred_balance_time = None
+-                try:
++            # try later, unless the balance below runs
++            system_state.deferred_balance_time = (
++                time.monotonic()
++                + qubes.qmemman.systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
++            )
++            try:
++                # XSWatcher must add a new domain first
++                if not (
++                    force_refresh_domain_list
++                    and system_state.has_unknown_domains()
++                ):
++                    force_refresh_domain_list = False
++                    system_state.deferred_balance_time = None
+                     system_state.do_balance()
+-                except:  # pylint: disable=bare-except
+-                    logging.getLogger("qmemman.daemon").exception(
+-                        "do_balance() failed"
+-                    )
++            except:  # pylint: disable=bare-except
++                logging.getLogger("qmemman.daemon").exception(
++                    "Deferred balance failed"
++                )
+         try:
+             schedule_deferred_balance()
+         except:  # pylint: disable=bare-except
+-- 
+2.43.0
+

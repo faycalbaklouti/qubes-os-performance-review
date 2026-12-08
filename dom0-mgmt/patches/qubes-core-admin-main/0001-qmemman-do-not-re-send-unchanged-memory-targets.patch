@@ -1,0 +1,40 @@
+From e2defdfc69659af604cf988415f607fbca717ff5 Mon Sep 17 00:00:00 2001
+From: perf-review <perf-review@invalid>
+Date: Tue, 8 Dec 2026 01:00:17 +0000
+Subject: [PATCH 1/3] qmemman: do not re-send unchanged memory targets
+
+When Xen has free memory that no qube can take (every balanced qube is
+already at its maxmem), is_balance_req_significant() returns True on
+every meminfo update because of the abs(xenfree - XEN_FREE_MEM_LEFT)
+term, and do_balance() then rewrites memory/target (and static-max for
+hotplug qubes) of every qube with the value it already has, plus two
+hypercalls per qube. Each target write fires the balloon driver watch in
+the qube.
+
+Skip mem_set() when the computed target equals the last one. The
+wait-for-free-memory loop and the stuck-domain handling are unchanged,
+and the available-memory file is still updated after every balance.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/qmemman/systemstate.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 8aa3f0c..0c34bc4 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -546,6 +546,10 @@ class SystemState:
+ 
+             if dom.paused:
+                 continue
++            if mem == dom.last_target:
++                # Unchanged target: re-sending it would only wake the qube's
++                # balloon driver (and other xenstore watchers) for nothing.
++                continue
+             self.mem_set(domid, mem)
+ 
+         xenfree = self.get_free_xen_mem()
+-- 
+2.43.0
+

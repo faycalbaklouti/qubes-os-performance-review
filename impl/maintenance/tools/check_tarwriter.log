@@ -1,0 +1,4 @@
+random layouts: 400, with at least one all-zero buffer: 277, maps+tar output mismatches: 0
+256 MiB all zero: upstream 0.072 s CPU, patched 0.030 s CPU (2.4x); maps identical: True (1 entries)
+256 MiB, 32 data extents: upstream 0.075 s CPU, patched 0.035 s CPU (2.1x); maps identical: True (62 entries)
+64 MiB random (no zero buffer): upstream 0.015 s CPU, patched 0.015 s CPU (1.0x); maps identical: True (1 entries)

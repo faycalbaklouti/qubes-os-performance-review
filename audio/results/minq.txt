@@ -1,0 +1,27 @@
+# DISCARDED as evidence: client/profiler windows misaligned or lab saturated before start (see minq2.txt, record-io-realhw-extra.txt, A-silence.txt)
+load: 340%
+##### default
+# host=pb-audio-1 interval=36.3s
+       1.46      0.28      1.5      2.6    1016    1017  data-loop.0       /usr/bin/pipewire-pulse
+       1.05     43.80      9.9     17.3     716     731  data-loop.0       /usr/bin/pipewire
+# per-process totals: wakeups/s cpu_ms/s pid cmd
+       4.57      7.44    1016  /usr/bin/pipewire-pulse
+       2.67     43.80     716  /usr/bin/pipewire
+# evtchn irqs/s: 45=1.1 (evtchn:pipewire)
+# host=dom0 interval=15.0s
+       2.73      0.00      7.8     53.9 2431155 2431155  pacat-simple-vc   /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+       2.73      0.00 2431155  /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+# evtchn irqs/s: 262=1.6 (evtchn:qubes-guid); 250=1.6 (evtchn:pacat-simple-vc); 220=0.4 (evtchn:xenconsoled); 194=0.3 (evtchn:xenconsoled); 164=0.2 (evtchn:xenconsoled)
+restarted
+##### minq1024
+# host=pb-audio-1 interval=17.5s
+       0.11      0.00      0.1      0.1    1479    1484  data-loop.0       /usr/bin/pipewire
+# per-process totals: wakeups/s cpu_ms/s pid cmd
+       2.63      1.72    1479  /usr/bin/pipewire
+       1.37      0.57    1481  /usr/bin/pipewire-pulse
+# evtchn irqs/s: 
+# host=dom0 interval=15.0s
+       0.33      0.00      0.4      2.5 2431155 2431155  pacat-simple-vc   /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+       0.33      0.00 2431155  /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+# evtchn irqs/s: 219=0.9 (evtchn:xenstored); 259=0.8 (evtchn:xenconsoled); 189=0.8 (evtchn:xenstored); 194=0.4 (evtchn:xenconsoled); 252=0.1 (evtchn:qubes-guid); 218=0.1 
+load: 660%

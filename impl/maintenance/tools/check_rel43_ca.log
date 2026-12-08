@@ -1,0 +1,14 @@
+code hunk applied to release4.3
+ qubes/tarwriter.py       |  9 +++++
+ qubes/tests/tarwriter.py | 86 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 95 insertions(+)
+qubes.tests.tarwriter/TC_00_TarWriter/test_020_sparse_map_buffer_boundaries ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_021_sparse_map_odd_size ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_022_sparse_map_zero_buffers ... ok
+Ran 14 tests in 0.352s
+OK
+-- without the code hunk (release4.3 tarwriter.py):
+FAIL: qubes.tests.tarwriter/TC_00_TarWriter/test_022_sparse_map_zero_buffers
+AssertionError: 3200 != 800
+Ran 14 tests in 0.335s
+FAILED (failures=1)

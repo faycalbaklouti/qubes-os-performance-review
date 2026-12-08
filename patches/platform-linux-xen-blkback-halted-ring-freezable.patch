@@ -1,0 +1,39 @@
+From 0bf1c4234cbab090d9dd356a43581ce96ee3c4d6 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 04:47:26 +0000
+Subject: [PATCH] xen-blkback: make the halted-ring wait freezable
+
+When a frontend publishes an impossible request producer index,
+__do_block_io_op() logs "Frontend provided bogus ring requests ...
+Halting ring processing" and the ring thread then waits on shutdown_wq
+until the backend is disconnected.  The thread called set_freezable(),
+but that wait is not freezable, so the freezer can neither freeze the
+thread nor make it reach try_to_freeze(): suspend of the backend domain
+fails with "Freezing remaining freezable tasks failed ... (1 tasks
+refusing to freeze)" until the frontend reconnects or goes away.
+
+Wait in a freezable state instead; kthread_stop() still ends the wait.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ drivers/block/xen-blkback/blkback.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/block/xen-blkback/blkback.c b/drivers/block/xen-blkback/blkback.c
+index 2554e05..de9e3f2 100644
+--- a/drivers/block/xen-blkback/blkback.c
++++ b/drivers/block/xen-blkback/blkback.c
+@@ -735,8 +735,8 @@ int xen_blkif_schedule(void *arg)
+ 		if (ret > 0)
+ 			ring->waiting_reqs = 1;
+ 		if (ret == -EACCES)
+-			wait_event_interruptible(ring->shutdown_wq,
+-						 kthread_should_stop());
++			wait_event_freezable(ring->shutdown_wq,
++					     kthread_should_stop());
+ 
+ 		if (do_eoi && !ring->waiting_reqs) {
+ 			xen_irq_lateeoi(ring->irq, eoi_flags);
+-- 
+2.43.0
+

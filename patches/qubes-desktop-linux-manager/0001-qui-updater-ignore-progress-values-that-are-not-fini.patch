@@ -1,0 +1,90 @@
+From 8cbbf07a09d43e3118558aa9e24f25f78c153b55 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:43:40 +0000
+Subject: [PATCH] qui-updater: ignore progress values that are not finite
+ numbers
+
+handle_err_line() converts the progress printed by qubes-vm-update with
+int(float(info)) and catches only ValueError. For "inf" (or "1e999")
+int() raises OverflowError instead, which ends the coroutine that reads
+qubes-vm-update's stderr, so the progress and final statuses after that
+line are not handled. qubes-vm-update printed such a value when a qube
+reported it as its update progress.
+
+Ignore progress values that are not finite and limit the others to
+0-100.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qui/updater/progress_page.py            |  6 ++++-
+ qui/updater/tests/test_progress_page.py | 33 +++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/qui/updater/progress_page.py b/qui/updater/progress_page.py
+index 62e5570..0351ac7 100644
+--- a/qui/updater/progress_page.py
++++ b/qui/updater/progress_page.py
+@@ -23,6 +23,7 @@ import contextlib
+ import errno
+ import gc
+ import io
++import math
+ import re
+ import signal
+ import subprocess
+@@ -271,7 +272,10 @@ class ProgressPage:
+         try:
+             name, status, info = line.split()
+             if status == "updating":
+-                progress = int(float(info))
++                percent = float(info)
++                if not math.isfinite(percent):
++                    return
++                progress = int(min(max(percent, 0.0), 100.0))
+                 GLib.idle_add(rows[name].set_update_progress, progress)
+                 total_progress = sum(
+                     row.get_update_progress() for row in rows.values()
+diff --git a/qui/updater/tests/test_progress_page.py b/qui/updater/tests/test_progress_page.py
+index 37f555e..18bebb4 100644
+--- a/qui/updater/tests/test_progress_page.py
++++ b/qui/updater/tests/test_progress_page.py
+@@ -448,3 +448,36 @@ def test_restart_button_after_failed_update(
+     assert sut.update_details.restart_button.get_visible()
+     sut.update_details.restart_button.clicked()
+     restart_update.assert_called_once_with(failed_row)
++
++
++# run idle callbacks right away
++@patch("gi.repository.GLib.idle_add", lambda func, *args: func(*args))
++def test_handle_err_line_progress_values(
++    real_builder,
++    mock_next_button,
++    mock_cancel_button,
++    mock_label,
++    updateable_vms_list,
++):
++    sut = ProgressPage(
++        real_builder,
++        Mock(),
++        mock_label,
++        mock_next_button,
++        mock_cancel_button,
++        Mock(),
++    )
++    rows = {row.name: row for row in updateable_vms_list}
++    row = updateable_vms_list[0]
++    for info, expected in (
++        ("42.7", 42),
++        ("nan", 42),
++        ("inf", 42),
++        ("-Infinity", 42),
++        ("1e999", 42),
++        ("garbage", 42),
++        ("250", 100),
++        ("-3", 0),
++    ):
++        sut.handle_err_line(f"{row.name} updating {info}\n".encode(), rows)
++        assert row.get_update_progress() == expected
+-- 
+2.43.0
+

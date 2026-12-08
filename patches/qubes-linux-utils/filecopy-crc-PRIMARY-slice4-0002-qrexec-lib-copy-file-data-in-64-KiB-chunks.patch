@@ -1,0 +1,226 @@
+From 44ef4068e61144024b236a8dc2fc1947dd0a7b4d Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:27:28 +0000
+Subject: [PATCH 2/2] qrexec-lib: copy file data in 64 KiB chunks
+
+copy_file() moves the data of every copied file through a 4 KiB
+buffer, so both ends of a file copy make one read() and one write()
+per 4 KiB: 524288 system calls per GiB on each side. Use a 64 KiB
+buffer, which needs 16 times fewer.
+
+copy_file() still reads at most the smaller of the buffer size and the
+number of bytes left, so it never reads past the end of the file data
+(the next file header stays in the stream), and the size and quota
+checks that the unpacker does before calling it do not change. The
+buffer is on the stack; copy_file() does not recurse and its callers
+are single-threaded programs. Progress notifications now come every
+64 KiB instead of 4 KiB; qfile-agent only reports every 15 MB.
+
+On an Intel Core Ultra 7 270K Plus (Fedora 44 qube), with the packer
+and the unpacker of the library in two processes and both ends using
+this commit and the previous one, the CPU time per GiB copied goes
+from about 1.2 to 1.0 seconds on the sending side and from 1.4 to 1.0
+seconds on the receiving side compared with the previous commit alone
+(from about 2.2 and 2.4 seconds without either). A new receiver behind
+an old sender still gets 4 KiB pieces and needs about 1.4 seconds.
+This is not shown to make copies between qubes finish sooner.
+
+Extend filecopy-test: copy_file() must copy a regular file in 64 KiB
+chunks (this pins the new chunk size, so it fails with the 4 KiB
+buffer), stop exactly at the end of the file data, give the same CRC
+as the reference, copy nothing for an empty file, report a premature
+end of the data, and copy data that arrives from a stream in pieces of
+odd sizes.
+
+QubesOS/qubes-issues#5866
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qrexec-lib/copy-file.c     |   2 +-
+ qrexec-lib/filecopy-test.c | 142 ++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 142 insertions(+), 2 deletions(-)
+
+diff --git a/qrexec-lib/copy-file.c b/qrexec-lib/copy-file.c
+index 7231bc3..86550ba 100644
+--- a/qrexec-lib/copy-file.c
++++ b/qrexec-lib/copy-file.c
+@@ -11,7 +11,7 @@ void register_notify_progress(notify_progress_t *func)
+ 
+ int copy_file(int outfd, int infd, long long size, unsigned long *crc32)
+ {
+-    char buf[4096];
++    char buf[65536];
+     long long written = 0;
+     int ret;
+     int count;
+diff --git a/qrexec-lib/filecopy-test.c b/qrexec-lib/filecopy-test.c
+index 4d1dd40..0f58958 100644
+--- a/qrexec-lib/filecopy-test.c
++++ b/qrexec-lib/filecopy-test.c
+@@ -1,9 +1,15 @@
+-/* Tests for Crc32_ComputeBuf() of libqubes-rpc-filecopy */
++/* Tests for Crc32_ComputeBuf() and copy_file() of libqubes-rpc-filecopy */
++#define _GNU_SOURCE
+ #include <limits.h>
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <unistd.h>
+ 
+ #include "libqubes-rpc-filecopy.h"
+ #ifdef NDEBUG
+@@ -204,6 +210,138 @@ static void test_crc_chained(void)
+     free(buf);
+ }
+ 
++static size_t chunk_count;
++static int chunk_sizes[16];
++
++/* copy_file() reports every chunk it has read and written */
++static void record_chunk(int size, int flag)
++{
++    assert(flag == 0);
++    if (chunk_count < sizeof(chunk_sizes) / sizeof(chunk_sizes[0]))
++        chunk_sizes[chunk_count] = size;
++    chunk_count++;
++}
++
++static int memfd_with(const unsigned char *data, size_t len)
++{
++    int fd = memfd_create("filecopy-test", MFD_CLOEXEC);
++
++    assert(fd >= 0);
++    assert(write_all(fd, data, (int)len));
++    assert(lseek(fd, 0, SEEK_SET) == 0);
++    return fd;
++}
++
++static void test_copy_file_regular(void)
++{
++    /* the file data is followed by the next header */
++    const size_t size = 3 * 65536 + 1000, trailer = 100;
++    unsigned char *data = random_buffer(size + trailer);
++    unsigned char *copy = malloc(size + 1);
++    int infd = memfd_with(data, size + trailer);
++    int outfd = memfd_create("filecopy-test", MFD_CLOEXEC);
++    unsigned long crc = 0x12345678;
++    int ret;
++
++    assert(copy && outfd >= 0);
++    chunk_count = 0;
++    register_notify_progress(record_chunk);
++    ret = copy_file(outfd, infd, size, &crc);
++    register_notify_progress(NULL);
++    if (ret != COPY_FILE_OK) {
++        fprintf(stderr, "BUG: copy_file() failed: %s\n",
++                copy_file_status_to_str(ret));
++        abort();
++    }
++    /* stops exactly at the end of the file data */
++    assert(lseek(infd, 0, SEEK_CUR) == (off_t)size);
++    assert(pread(outfd, copy, size + 1, 0) == (ssize_t)size);
++    assert(memcmp(copy, data, size) == 0);
++    expect_crc("copy_file()", crc, reference_crc32(0x12345678, data, size),
++               0x12345678, size);
++    /* up to 64 KiB per read() and write() */
++    if (chunk_count != 4 || chunk_sizes[0] != 65536 || chunk_sizes[1] != 65536 ||
++            chunk_sizes[2] != 65536 || chunk_sizes[3] != 1000) {
++        fprintf(stderr, "BUG: copy_file() copied %zu bytes in %zu chunks, "
++                "the first of %d bytes; expected 4 chunks: 3 of 65536 bytes "
++                "and 1 of 1000 bytes\n",
++                size, chunk_count, chunk_sizes[0]);
++        abort();
++    }
++    close(infd);
++    close(outfd);
++
++    infd = memfd_with(data, size + trailer);
++    outfd = memfd_create("filecopy-test", MFD_CLOEXEC);
++    assert(outfd >= 0);
++    /* empty file: no read() at all and the CRC does not change */
++    crc = 0x12345678;
++    chunk_count = 0;
++    register_notify_progress(record_chunk);
++    assert(copy_file(outfd, infd, 0, &crc) == COPY_FILE_OK);
++    register_notify_progress(NULL);
++    assert(chunk_count == 0 && crc == 0x12345678);
++    assert(lseek(infd, 0, SEEK_CUR) == 0);
++    /* no CRC requested */
++    assert(copy_file(outfd, infd, size, NULL) == COPY_FILE_OK);
++    assert(lseek(infd, 0, SEEK_CUR) == (off_t)size);
++    /* the data ends before the announced size */
++    assert(copy_file(outfd, infd, trailer + 1, NULL) == COPY_FILE_READ_EOF);
++    close(infd);
++    close(outfd);
++    free(copy);
++    free(data);
++}
++
++/* data arriving in pieces of odd sizes, as from qrexec: the copy is exact and
++ * the next header stays in the stream */
++static void test_copy_file_stream(void)
++{
++    const size_t size = 300000, trailer = 77;
++    static const size_t pieces[] = { 1, 7, 4095, 4097, 65535, 65537, 100000, 13 };
++    unsigned char *data = random_buffer(size + trailer);
++    unsigned char *copy = malloc(size + trailer + 1);
++    int outfd = memfd_create("filecopy-test", MFD_CLOEXEC);
++    unsigned long crc = 0;
++    size_t off = 0;
++    int sv[2], status;
++    ssize_t n;
++    pid_t pid;
++
++    assert(copy && outfd >= 0);
++    assert(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, sv) == 0);
++    pid = fork();
++    assert(pid >= 0);
++    if (pid == 0) {
++        close(sv[0]);
++        for (size_t i = 0; off < size + trailer; i++) {
++            size_t len = pieces[i % (sizeof(pieces) / sizeof(pieces[0]))];
++
++            if (len > size + trailer - off)
++                len = size + trailer - off;
++            if (!write_all(sv[1], data + off, (int)len))
++                _exit(1);
++            off += len;
++        }
++        _exit(0);
++    }
++    close(sv[1]);
++    assert(copy_file(outfd, sv[0], size, &crc) == COPY_FILE_OK);
++    assert(pread(outfd, copy, size + 1, 0) == (ssize_t)size);
++    assert(memcmp(copy, data, size) == 0);
++    expect_crc("copy_file() from a stream", crc, reference_crc32(0, data, size),
++               0, size);
++    while ((n = read(sv[0], copy + off, size + trailer + 1 - off)) > 0)
++        off += n;
++    assert(n == 0 && off == trailer && memcmp(copy, data + size, trailer) == 0);
++    assert(waitpid(pid, &status, 0) == pid);
++    assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
++    close(sv[0]);
++    close(outfd);
++    free(copy);
++    free(data);
++}
++
+ int main(void)
+ {
+     test_crc_known_values();
+@@ -212,5 +350,7 @@ int main(void)
+     test_crc_wide_previous_value();
+     test_crc_random_pieces();
+     test_crc_chained();
++    test_copy_file_regular();
++    test_copy_file_stream();
+     return 0;
+ }
+-- 
+2.43.0
+

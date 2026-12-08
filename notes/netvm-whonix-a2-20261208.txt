@@ -1,0 +1,76 @@
+===== expA2.log
++ date -u
+Tue Dec  8 01:33:42 AM UTC 2026
++ qvm-create --class AppVM --template whonix-gateway-18 --label purple --property memory=400 --property maxmem=1500 --property netvm= --property provides_network=True pb-net-1
++ qvm-prefs pb-net-1 qrexec_timeout 300
++ qvm-start pb-net-1
++ date -u
+Tue Dec  8 01:35:03 AM UTC 2026
++ sleep 180
++ qvm-run -p --no-gui -u root pb-net-1 'dpkg-query -W -f='\''${Package} ${Version}\n'\'' sdwdate sdwdate-gui privleap helper-scripts tor-control-panel anon-connection-wizard; ps -eo pid,user,etimes,args | grep -E '\''sdw
+2026-12-08 01:38:13.564 qrexec-client[2505686]: vchan_timeout.c:46:qubes_wait_for_vchan_connection_with_timeout: vchan connection timeout
+2026-12-08 01:38:13.564 qrexec-client[2505686]: qrexec-client.c:408:main: qrexec connection timeout
++ qvm-run -p --no-gui -u root pb-net-1 'python3 - 15 90'
++ qvm-run -p --no-gui -u root pb-net-1 'mkdir -p /root/x && tar xf - -C /root/x'
+2026-12-08 01:38:34.084 qrexec-client[2505721]: vchan_timeout.c:46:qubes_wait_for_vchan_connection_with_timeout: vchan connection timeout
+2026-12-08 01:38:34.085 qrexec-client[2505721]: qrexec-client.c:408:main: qrexec connection timeout
++ qvm-run -p --no-gui -u root pb-net-1 'cd /root/x/debs && dpkg -i --force-depends ./*.deb 2>&1 | grep -i -E "error|warn|depend|Setting up" | head -20; rm -rf /root/x'
+2026-12-08 01:38:44.333 qrexec-client[2505731]: vchan_timeout.c:46:qubes_wait_for_vchan_connection_with_timeout: vchan connection timeout
+2026-12-08 01:38:44.333 qrexec-client[2505731]: qrexec-client.c:408:main: qrexec connection timeout
++ qvm-run -p --no-gui -u root pb-net-1 'systemctl daemon-reload; systemctl restart privleapd; sleep 3; systemctl restart sdwdate-start-anondate-set-file-watcher sdwdate; systemctl is-active privleapd sdwdate sdwdate-star
+2026-12-08 01:38:54.572 qrexec-client[2505739]: vchan_timeout.c:46:qubes_wait_for_vchan_connection_with_timeout: vchan connection timeout
+2026-12-08 01:38:54.572 qrexec-client[2505739]: qrexec-client.c:408:main: qrexec connection timeout
++ qvm-run -p --no-gui -u user pb-net-1 'pkill -f sdwdate-gui-client; pkill -f sdwdate-gui-server; systemctl --user daemon-reload; systemctl --user restart sdwdate-gui.service; sleep 8; pgrep -af sdwdate-gui | cut -c1-120
+2026-12-08 01:39:04.825 qrexec-client[2505777]: vchan_timeout.c:46:qubes_wait_for_vchan_connection_with_timeout: vchan connection timeout
+2026-12-08 01:39:04.825 qrexec-client[2505777]: qrexec-client.c:408:main: qrexec connection timeout
++ date -u
+Tue Dec  8 01:39:04 AM UTC 2026
++ sleep 150
+===== resA2-old.txt
+# host=host window=121s ncpu=2
+# busy 90.26% of all vCPUs (user=2.2% nice=0.0% system=0.6% idle=9.7% iowait=0.0% irq=56.1% softirq=1.1% steal=30.3%)
+# forks/s 3.53
+# disk xvda: writes/s 2.34  KiB/s 148.5
+# disk xvdb: writes/s 0.00  KiB/s 0.0
+# journald write_bytes KiB/s 145.0 ; /run/tor/log growth B/s 10.4 (size 88406)
+# own measurement CPU s: 3.59
+# top long-lived: reaped-children CPU %%1cpu, own CPU %%1cpu, pid, comm
+     3.72   0.21   11925 privleapd
+     2.35   0.00   10258 sdwdate-start-a
+     2.01   0.12    1882 systemd
+     1.05   0.01   10048 sdwdate
+     0.45   1.19       1 systemd
+     0.19   0.02   10305 sdwdate-gui-cli
+     0.04   0.00    1964 canary
+     0.00   2.96   10839 python3
+     0.00   1.25     806 jitterentropy-r
+     0.00   0.63    1224 kworker/0:7-events
+# new processes/min (comm <- parent): total 127.3/min
+      8.9  anondate-get     <- anondate-get     /bin/bash /usr/sbin/anondate-get 
+      8.4  leaprun          <- timeout          /usr/bin/python3 -su /usr/bin/leaprun tor-dormant-check 
+      8.4  shim.py          <- privleapd        /usr/bin/python3 -su /usr/libexec/privleap/shim.py sdwdate debian-tor debian-tor
+      7.9  tor_enabled_che  <- sdwdate-gui-cli  
+      6.9  onion-time-pre-  <- onion-time-pre-  /bin/bash /usr/libexec/helper-scripts/onion-time-pre-script 
+      5.9  timeout          <- onion-time-pre-  timeout --kill-after=5s 10s leaprun tor-dormant-check 
+      5.5  unix_chkpwd      <- shim.py          /usr/sbin/unix_chkpwd sdwdate chkexpiry 
+      5.5  tee              <- anondate-set     tee -a /run/sdwdate/anondate-set-current-message.txt 
+      4.5  timesanitycheck  <- timesanitycheck  /bin/bash /usr/bin/timesanitycheck 
+      4.0  anondate-set     <- anondate-set     /bin/bash /usr/sbin/anondate-set 
+      4.0  msgdispatcher    <- msgdispatcher    /bin/bash /usr/libexec/msgcollector/msgdispatcher 
+      3.0  pam-tmpdir-help  <- shim.py          /usr/libexec/pam-tmpdir/pam-tmpdir-helper 
+      3.0  anondate         <- anondate-get     /bin/bash /usr/sbin/anondate --show-middle-range 
+      2.5  minimum-unixtim  <- anondate-get     /bin/bash /usr/bin/minimum-unixtime-show 
+# journal (system+user) entries/s 3.00 in 138s; by identifier /min:
+   python3=47.0, audit=44.4, privleapd=24.8, sdwdate-start-anondate-set-file-watcher=19.6, sdwdate-gui=18.3, kernel=13.9, systemd=11.3, leapctl=0.9
+# events/min: (sdwdate-gui tor_status call)=9.1, tor-bootstrap-check=2.2, tor-circuit-established-check=2.2, tor-dormant-check=0.9, tor-consensus-valid-after=0.9, tor-consensus-valid-until=0.9, tor-circuit-built-check=0.
+===== expA3.log
++ date -u
+Tue Dec  8 01:50:53 AM UTC 2026
++ qvm-shutdown --wait --timeout 120 pb-net-1
++ qvm-prefs pb-net-1 kernelopts 'swiotlb=2048 xen_scrub_pages=0'
++ qvm-start pb-net-1
+Error: Cannot connect to qrexec agent for 300 seconds, see /var/log/xen/console/guest-pb-net-1.log for details
++ qvm-kill pb-net-1
++ sleep 5
++ qvm-remove -f pb-net-1
++ exit 1

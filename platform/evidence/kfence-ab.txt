@@ -1,0 +1,11 @@
+# KFENCE sampling timer A/B, lab (nested), throwaway PVH qube pb-platform-2,
+# kernel 6.18.64-1.qubes.fc41, 2 vCPUs, idle, no network, kernelopts
+# "swiotlb=2048" (A) vs "swiotlb=2048 kfence.deferrable=1" (B).
+# Script: platform/scripts/kfence-measure.sh (ftrace workqueue_execute_start
+# in the throwaway qube only; /proc/interrupts and /proc/stat deltas).
+# Each line: one 60 s sample, started >= 60 s after boot.
+A boot1 deferrable=N: toggle_allocation_gate/s=9.62 all-work-items/s=23.78 timer-irq/s=80.7 CAL/s=9.9 ctxt/s=73.4
+B boot2 deferrable=Y: toggle_allocation_gate/s=6.55 all-work-items/s=17.65 timer-irq/s=65.7 CAL/s=10.0 ctxt/s=65.4
+B boot2 deferrable=Y: toggle_allocation_gate/s=5.92 all-work-items/s=18.52 timer-irq/s=64.8 CAL/s=10.7 ctxt/s=63.9
+A boot3 deferrable=N: toggle_allocation_gate/s=9.60 all-work-items/s=20.00 timer-irq/s=81.5 CAL/s=10.7 ctxt/s=72.1
+A boot3 deferrable=N: toggle_allocation_gate/s=9.57 all-work-items/s=22.25 timer-irq/s=84.5 CAL/s=12.8 ctxt/s=73.4

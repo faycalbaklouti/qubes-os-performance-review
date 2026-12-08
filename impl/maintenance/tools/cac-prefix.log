@@ -1,0 +1,114 @@
+FFFFFailed to create /tmp/tmpqoxe6n_d//var/lib/qubes/vm-templates/test-vm/template.rpm symlink: Error
+FF+ umask 022
++ cd /tmp/tmporay_kak/BUILD
++ mkdir -p /tmp/tmporay_kak/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmporay_kak/root.img.part.00 /tmp/tmporay_kak/root.img.part.01 /tmp/tmporay_kak/root.img.part.02 /tmp/tmporay_kak/root.img.part.03 /tmp/tmporay_kak/root.img.part.04 /tmp/tmporay_kak/root.img.part.05 /tmp/tmporay_kak/root.img.part.06 /tmp/tmporay_kak/root.img.part.07 /tmp/tmporay_kak/root.img.part.08 /tmp/tmporay_kak/root.img.part.09 /tmp/tmporay_kak/root.img.part.10 /tmp/tmporay_kak/root.img.part.11 /tmp/tmporay_kak/root.img.part.12 /tmp/tmporay_kak/root.img.part.13 /tmp/tmporay_kak/root.img.part.14 /tmp/tmporay_kak/root.img.part.15 /tmp/tmporay_kak/root.img.part.16 /tmp/tmporay_kak/root.img.part.17 /tmp/tmporay_kak/root.img.part.18 /tmp/tmporay_kak/root.img.part.19 /tmp/tmporay_kak/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmporay_kak/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmporay_kak/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 2.2641e-05 s, 22.6 MB/s
++ ln -s /tmp/tmporay_kak/build/i386/test-6.6.6-44.i386.rpm /tmp/tmporay_kak/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmporay_kak/BUILD
++ /bin/rm -rf /tmp/tmporay_kak/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmporay_kak/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+.+ umask 022
++ cd /tmp/tmpdtoec2k7/BUILD
++ mkdir -p /tmp/tmpdtoec2k7/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmpdtoec2k7/root.img.part.00 /tmp/tmpdtoec2k7/root.img.part.01 /tmp/tmpdtoec2k7/root.img.part.02 /tmp/tmpdtoec2k7/root.img.part.03 /tmp/tmpdtoec2k7/root.img.part.04 /tmp/tmpdtoec2k7/root.img.part.05 /tmp/tmpdtoec2k7/root.img.part.06 /tmp/tmpdtoec2k7/root.img.part.07 /tmp/tmpdtoec2k7/root.img.part.08 /tmp/tmpdtoec2k7/root.img.part.09 /tmp/tmpdtoec2k7/root.img.part.10 /tmp/tmpdtoec2k7/root.img.part.11 /tmp/tmpdtoec2k7/root.img.part.12 /tmp/tmpdtoec2k7/root.img.part.13 /tmp/tmpdtoec2k7/root.img.part.14 /tmp/tmpdtoec2k7/root.img.part.15 /tmp/tmpdtoec2k7/root.img.part.16 /tmp/tmpdtoec2k7/root.img.part.17 /tmp/tmpdtoec2k7/root.img.part.18 /tmp/tmpdtoec2k7/root.img.part.19 /tmp/tmpdtoec2k7/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmpdtoec2k7/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmpdtoec2k7/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 2.2872e-05 s, 22.4 MB/s
++ ln -s /tmp/tmpdtoec2k7/build/i386/test-6.6.6-44.i386.rpm /tmp/tmpdtoec2k7/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmpdtoec2k7/BUILD
++ /bin/rm -rf /tmp/tmpdtoec2k7/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmpdtoec2k7/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+F
+======================================================================
+FAIL: test_010_extract_rpm_success (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_010_extract_rpm_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/mock.py", line 1390, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template.py", line 242, in test_010_extract_rpm_success
+    self.assertEqual(mock_popen.mock_calls, [
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[523 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[481 chars]one)]
+
+======================================================================
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template.py", line 315, in test_011_extract_rpm_fail
+    self.assertEqual(mock_popen.mock_calls, [
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[358 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[319 chars]one)]
+
+======================================================================
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template.py", line 315, in test_011_extract_rpm_fail
+    self.assertEqual(mock_popen.mock_calls, [
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[358 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[319 chars]one)]
+
+======================================================================
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template.py", line 315, in test_011_extract_rpm_fail
+    self.assertEqual(mock_popen.mock_calls, [
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[523 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[481 chars]one)]
+
+======================================================================
+FAIL: test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) (failing_call=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template.py", line 315, in test_011_extract_rpm_fail
+    self.assertEqual(mock_popen.mock_calls, [
+AssertionError: [call[14 chars]', '-'], stdin=<_io.BufferedReader name='/tmp/[523 chars]one)] != [call[14 chars]', '-n', '-'], stdin=<ANY>, stdout=-1), call()[481 chars]one)]
+
+======================================================================
+FAIL: test_012_extract_rpm_uncompressed (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_012_extract_rpm_uncompressed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/mock.py", line 1390, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template.py", line 361, in test_012_extract_rpm_uncompressed
+    self.assertIn('-n', rpm2archive_cmd)
+AssertionError: '-n' not found in ['rpm2archive', '-']
+
+======================================================================
+FAIL: test_003_import_root_img_tar_uncompressed (qubesadmin.tests.tools.qvm_template_postprocess.TC_00_qvm_template_postprocess.test_003_import_root_img_tar_uncompressed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-client/qubesadmin/tests/tools/qvm_template_postprocess.py", line 231, in test_003_import_root_img_tar_uncompressed
+    self.assertNotEqual(f_stream.read(2), b'\x1f\x8b',
+AssertionError: b'\x1f\x8b' == b'\x1f\x8b' : rpm2archive output is gzip-compressed
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.196s
+
+FAILED (failures=7)

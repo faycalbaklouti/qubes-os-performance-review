@@ -1,0 +1,20 @@
+distinct files (64 KiB..8 MiB): 3089; 64 KiB chunks: 17108; chunks touching all 64 lines: 8862 (51.8%)
+files whose every chunk touches all 64 lines (nothing but the length visible): 880 (28.5%)
+files identified uniquely by chunk count alone (byte loop / slicing-by-4 observable): 22 (0.7%)
+files identified uniquely by the slicing-by-8 line-set sequence: 1379 (44.6%)
+  .so*       files   543  unique by line-set sequence   332
+  (none)     files   412  unique by line-set sequence   201
+  .json      files   324  unique by line-set sequence   172
+  .html      files   255  unique by line-set sequence   212
+  .pyc       files   240  unique by line-set sequence    32
+  .py        files   183  unique by line-set sequence    35
+  .mo        files   143  unique by line-set sequence   118
+  .js        files   137  unique by line-set sequence    37
+  .dat       files   129  unique by line-set sequence     4
+  .gz        files    92  unique by line-set sequence     2
+  .a         files    76  unique by line-set sequence    41
+  .txt       files    74  unique by line-set sequence    41
+
+real	0m7.805s
+user	0m2.129s
+sys	0m0.744s

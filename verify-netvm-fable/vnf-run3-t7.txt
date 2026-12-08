@@ -1,0 +1,14 @@
+
+=== T7 uplink group 1: a second qube (vif98.0) forges segments with the first qube's address and the exact 5-tuple of its running connection
+   flowtable devices: alt0, lo, upl0, vif99.0
+   flowtable devices: alt0, lo, upl0, vif98.0, vif99.0
+   conntrack flags: [OFFLOAD]  | rate: 484 kB/s
+   48 forged segments from the second qube: router antispoof drop counter packets 0 -> packets 48 | reached the server: packets 0
+   control, same 48 segments sent by the legitimate qube itself: reached the server: packets 48 | flags: [OFFLOAD] 
+
+=== T7 uplink group 0: a second qube (vif98.0) forges segments with the first qube's address and the exact 5-tuple of its running connection
+   flowtable devices: alt0, lo, upl0, vif99.0
+   flowtable devices: alt0, lo, upl0, vif98.0, vif99.0
+   conntrack flags: [ASSURED]  | rate: 444 kB/s
+   48 forged segments from the second qube: router antispoof drop counter packets 0 -> packets 48 | reached the server: packets 0
+   control, same 48 segments sent by the legitimate qube itself: reached the server: packets 12 | flags: [ASSURED] 

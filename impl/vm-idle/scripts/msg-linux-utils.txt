@@ -1,0 +1,22 @@
+meminfo-writer: do not rewrite swapinfo on every sample
+
+prev_used_swap == 0 was used to mean "nothing reported yet", but 0 is
+also the normal value while no swap is in use. In that case the
+condition stays true and "0" is written to memory/swapinfo on every
+sample: 10 xenstore writes per second from every qube with memory
+balancing, and from dom0, each one handled by xenstored in dom0. It
+also reports any swap usage that follows a reported 0, regardless of
+the threshold. Commit dbf2372 ("Assign previously used swap") fixed
+this only for the case where swap is in use.
+
+Use -1 as the "not reported yet" value instead. The first sample is
+still reported, and later changes are reported when they exceed the
+same threshold as before. dom0 reads memory/swapinfo only on demand,
+so nothing relies on it being rewritten.
+
+Add a test that runs the main loop of meminfo-writer against simulated
+/proc/meminfo contents and a fake xenstore, and checks every write it
+makes. Without this change it sees 50 swapinfo writes in 50 polls of a
+qube that uses no swap; with it, 1.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

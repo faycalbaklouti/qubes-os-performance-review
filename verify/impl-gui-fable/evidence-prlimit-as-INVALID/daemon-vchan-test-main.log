@@ -1,0 +1,44 @@
+### main-prefix: 4d8c251 Merge branch 'border-bypass' + test files only 
+### gui-common/txrx-vchan.c sha1 9e3211a15538ae4c626af91d0ea322a64b05f780
+==283600==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283600==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2
+### main-prefix-ubsan-recover: 4d8c251 Merge branch 'border-bypass' + test files only SANITIZE=-fsanitize=address,undefined
+### gui-common/txrx-vchan.c sha1 9e3211a15538ae4c626af91d0ea322a64b05f780
+==283638==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283638==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2
+### prototype: 1c75869 txrx-vchan: request read notifications only when the ring is f + test files only 
+### gui-common/txrx-vchan.c sha1 7e3a9ccd4155de27024abe192036d4e976024794
+txrx-vchan.c: In function ‘write_data’:
+txrx-vchan.c:84:5: error: implicit declaration of function ‘libvchan_set_blocking’ [-Werror=implicit-function-declaration]
+   84 |     libvchan_set_blocking(vchan, false);
+      |     ^~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:17: tests/test-txrx-vchan-socket] Error 1
+### make check exit status: 2
+### prototype-xen-model-ubsan-recover: 1c75869 txrx-vchan: request read notifications only when the ring is f + test files only test_backends=xen SANITIZE=-fsanitize=address,undefined
+### gui-common/txrx-vchan.c sha1 7e3a9ccd4155de27024abe192036d4e976024794
+==283696==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283696==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2
+### main-postfix-commit-only: 40c0723 gui-common: ask for vchan read events only when the ring is fu 
+### gui-common/txrx-vchan.c sha1 7a4b591b9ebb62ca050b82a480adfcd50214de77
+==283735==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283735==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2
+### main-postfix: 4144c36 trayicon: tint only the updated area, using a lookup table 
+### gui-common/txrx-vchan.c sha1 7a4b591b9ebb62ca050b82a480adfcd50214de77
+==283772==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283772==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2

@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/qubes-desktop-linux-common
+plugins: platformdirs-4.14.9
+collecting ... collected 26 items / 20 deselected / 6 selected
+
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_create FAILED [ 16%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_guivm FAILED [ 33%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_not_updated FAILED [ 50%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_dispvm_feature_needs_property PASSED [ 66%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_named_dispvm_updated PASSED [ 83%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_template_for_dispvms_needs_feature PASSED [100%]
+
+=================================== FAILURES ===================================
+_______ TC_00_Appmenus.test_000_appmenus_ext_auto_cleanup_dispvm_create ________
+
+self = <qubesappmenus.tests.TC_00_Appmenus testMethod=test_000_appmenus_ext_auto_cleanup_dispvm_create>
+
+    def test_000_appmenus_ext_auto_cleanup_dispvm_create(self):
+        # qvm-appmenus does not create anything for such disposable, do not
+        # make the new disposable wait for it
+        vm = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True)
+>       self.assertEqual(self.create_on_disk(vm), 0)
+E       AssertionError: 1 != 0
+
+qubesappmenus/tests.py:260: AssertionError
+________ TC_00_Appmenus.test_000_appmenus_ext_auto_cleanup_dispvm_guivm ________
+
+self = <qubesappmenus.tests.TC_00_Appmenus testMethod=test_000_appmenus_ext_auto_cleanup_dispvm_guivm>
+
+    def test_000_appmenus_ext_auto_cleanup_dispvm_guivm(self):
+        vm = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True)
+>       self.assertScheduled(functools.partial(self.set_guivm, vm=vm),
+            updates=0, removals=0)
+
+qubesappmenus/tests.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+qubesappmenus/tests.py:226: in assertScheduled
+    self.assertEqual(update_appmenus.call_count, updates)
+E   AssertionError: 1 != 0
+_____ TC_00_Appmenus.test_000_appmenus_ext_auto_cleanup_dispvm_not_updated _____
+
+self = <qubesappmenus.tests.TC_00_Appmenus testMethod=test_000_appmenus_ext_auto_cleanup_dispvm_not_updated>
+
+    def test_000_appmenus_ext_auto_cleanup_dispvm_not_updated(self):
+        vm = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True)
+        for handler in self.update_handlers():
+>           self.assertUpdateScheduled(functools.partial(handler, vm=vm),
+                False)
+
+qubesappmenus/tests.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+qubesappmenus/tests.py:212: in assertUpdateScheduled
+    collect_done_tasks.assert_not_called()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='123781177931392'>
+
+    def assert_not_called(self):
+        """assert that the mock was never called.
+        """
+        if self.call_count != 0:
+            msg = ("Expected '%s' to not have been called. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to not have been called. Called 1 times.
+E           Calls: [call(<qubesappmenus.tests.TestAppmenusExtVM object at 0x70940d23f560>)].
+
+/usr/lib/python3.12/unittest/mock.py:905: AssertionError
+=========================== short test summary info ============================
+FAILED qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_create
+FAILED qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_guivm
+FAILED qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_not_updated
+================== 3 failed, 3 passed, 20 deselected in 0.18s ==================

@@ -1,0 +1,5 @@
+# AWS host (Ubuntu 24.04, zlib 1.3, Xeon 6975P-C, loaded)
+equivalence: 20000 random chained slices identical (final 1c61abc4), zlib 1.3
+qrexec-lib Crc32_ComputeBuf     512 MiB in 4 KiB chunks:     469 MB/s, 2.290 CPU s per GiB (crc 67b1162b)
+slice-by-8                      512 MiB in 4 KiB chunks:    2108 MB/s, 0.509 CPU s per GiB (crc 67b1162b)
+zlib crc32                      512 MiB in 4 KiB chunks:    3541 MB/s, 0.303 CPU s per GiB (crc 67b1162b)

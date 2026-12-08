@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup
+plugins: platformdirs-4.14.9
+collecting ... collected 5 items
+
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_000_auto_cleanup_dispvm_not_updated FAILED [ 20%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_001_named_dispvm_unchanged PASSED [ 40%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_002_auto_cleanup_dispvm_not_removed PASSED [ 60%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_003_named_dispvm_removed_name_reused FAILED [ 80%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_004_auto_cleanup_enabled_later_removed PASSED [100%]
+
+=================================== FAILURES ===================================
+_________ TC_00_R43Extension.test_000_auto_cleanup_dispvm_not_updated __________
+
+self = <test_r43_extension.TC_00_R43Extension testMethod=test_000_auto_cleanup_dispvm_not_updated>
+
+    def test_000_auto_cleanup_dispvm_not_updated(self):
+        vm = VM(klass='DispVM', auto_cleanup=True)
+        for handler in self.update_handlers():
+>           self.assertEqual(self.scheduled(functools.partial(handler, vm=vm)),
+                (0, 0))
+E           AssertionError: Tuples differ: (1, 0) != (0, 0)
+E           
+E           First differing element 0:
+E           1
+E           0
+E           
+E           - (1, 0)
+E           ?  ^
+E           
+E           + (0, 0)
+E           ?  ^
+
+../tests/dlc-r43/test_r43_extension.py:96: AssertionError
+_________ TC_00_R43Extension.test_003_named_dispvm_removed_name_reused _________
+
+self = <test_r43_extension.TC_00_R43Extension testMethod=test_003_named_dispvm_removed_name_reused>
+
+    def test_003_named_dispvm_removed_name_reused(self):
+        ext = qubesappmenusext.AppmenusExtension()
+        named = VM(klass='DispVM')
+        ext.on_domain_init(named, 'domain-init')
+        new = VM(klass='DispVM', auto_cleanup=True)
+        ext.on_domain_init(new, 'domain-init')
+>       self.assertEqual(self.scheduled(
+            functools.partial(self.removals, vm=named), ext), (1, 2))
+E       AssertionError: Tuples differ: (1, 0) != (1, 2)
+E       
+E       First differing element 1:
+E       0
+E       2
+E       
+E       - (1, 0)
+E       ?     ^
+E       
+E       + (1, 2)
+E       ?     ^
+
+../tests/dlc-r43/test_r43_extension.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_000_auto_cleanup_dispvm_not_updated
+FAILED ../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_003_named_dispvm_removed_name_reused
+========================= 2 failed, 3 passed in 0.04s ==========================

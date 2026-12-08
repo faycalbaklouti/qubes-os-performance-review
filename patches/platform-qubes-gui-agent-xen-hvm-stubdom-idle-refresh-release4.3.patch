@@ -1,0 +1,62 @@
+From dbb072fcfcce78f551638b4d3018295ba8dfe110 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:37:29 +0000
+Subject: [PATCH] gui-agent-qemu: refresh the emulated display rarely while no
+ viewer is connected (release4.3)
+
+The display listener has a dpy_refresh callback and keeps QEMU's default
+update interval, so QEMU scans the emulated VGA for changes every 30 ms
+(GUI_REFRESH_INTERVAL_DEFAULT) for the whole life of the stubdomain.  For
+HVM qubes with their own GUI agent (sys-net, sys-usb by default) no GUI
+daemon ever connects to the stubdomain, and qubesgui_pv_update() discards
+every update while init_done is 0, so the stubdomain wakes up about 33 times
+per second for nothing.
+
+Variant for release4.3 (QEMU 9.0.2, update_displaychangelistener()).
+
+Use QEMU's idle interval (3 s) until a GUI daemon has connected, switch
+to the default interval when the connection is set up (QEMU re-arms its
+timer immediately when the interval gets shorter) and go back to the idle
+interval when the viewer disconnects.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ gui-agent-qemu/qubes-gui.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/gui-agent-qemu/qubes-gui.c b/gui-agent-qemu/qubes-gui.c
+index 2679005..5d79404 100644
+--- a/gui-agent-qemu/qubes-gui.c
++++ b/gui-agent-qemu/qubes-gui.c
+@@ -453,6 +453,8 @@ static void qubesgui_message_handler(void *opaque)
+     if (!libvchan_is_open(qs->vchan)) {
+         qs->init_done = 0;
+         qs->init_state = 0;
++        /* nobody looks at the display until a viewer reconnects */
++        update_displaychangelistener(&qs->dcl, GUI_REFRESH_INTERVAL_IDLE);
+         qemu_set_fd_handler(libvchan_fd_for_select(qs->vchan),
+                             NULL, NULL, NULL);
+         libvchan_close(qs->vchan);
+@@ -587,6 +589,11 @@ static void qubesgui_pv_display_init(DisplayState *ds, DisplayOptions *o)
+     // This also calls qubesgui_pv_switch() which sets the surface if
+     // already available.
+     register_displaychangelistener(&qs->dcl);
++    /*
++     * Until a GUI daemon connects, the emulated display is not shown
++     * anywhere: refresh it rarely instead of every 30 ms.
++     */
++    update_displaychangelistener(&qs->dcl, GUI_REFRESH_INTERVAL_IDLE);
+ 
+     qs->vchan = peer_server_init(qubesgui_domid, 6000);
+     qemu_set_fd_handler(libvchan_fd_for_select(qs->vchan),
+@@ -637,6 +644,7 @@ static void qubesgui_init_connection(QubesGuiState * qs)
+ 
+         qs->init_state++;
+         qs->init_done = 1;
++        update_displaychangelistener(&qs->dcl, GUI_REFRESH_INTERVAL_DEFAULT);
+     }
+ }
+ 
+-- 
+2.43.0
+

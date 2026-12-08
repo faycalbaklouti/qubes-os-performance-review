@@ -1,0 +1,20 @@
+ruleset lines in router ns: 126
+RESULT qubes-default-flowtable gso Mbit/s=38451 sendCPU_s=0.10 (softirq 0.02) recvCPU_s=0.06 steal_s=0.00 total_cpu_s_per_GiB=0.32 | sent 512 MiB in 0.08s = 52025 Mbit/s
+RESULT qubes-default-flowtable gso Mbit/s=39840 sendCPU_s=0.11 (softirq 0.01) recvCPU_s=0.07 steal_s=0.00 total_cpu_s_per_GiB=0.36 | sent 512 MiB in 0.08s = 54235 Mbit/s
+RESULT qubes-default-flowtable gso Mbit/s=38481 sendCPU_s=0.10 (softirq 0.01) recvCPU_s=0.07 steal_s=0.00 total_cpu_s_per_GiB=0.34 | sent 512 MiB in 0.08s = 52688 Mbit/s
+RESULT qubes-default-flowtable nogso Mbit/s=8283 sendCPU_s=0.52 (softirq 0.32) recvCPU_s=0.25 steal_s=0.00 total_cpu_s_per_GiB=1.54 | sent 512 MiB in 0.49s = 8714 Mbit/s
+RESULT qubes-default-flowtable nogso Mbit/s=8284 sendCPU_s=0.52 (softirq 0.33) recvCPU_s=0.26 steal_s=0.00 total_cpu_s_per_GiB=1.56 | sent 512 MiB in 0.49s = 8773 Mbit/s
+RESULT qubes-default-flowtable nogso Mbit/s=8628 sendCPU_s=0.49 (softirq 0.30) recvCPU_s=0.24 steal_s=0.00 total_cpu_s_per_GiB=1.46 | sent 512 MiB in 0.47s = 9127 Mbit/s
+slow-path packets seen by accel chain: packets 18
+RESULT qubes-no-flowtable gso Mbit/s=36047 sendCPU_s=0.12 (softirq 0.04) recvCPU_s=0.07 steal_s=0.00 total_cpu_s_per_GiB=0.38 | sent 512 MiB in 0.09s = 46718 Mbit/s
+RESULT qubes-no-flowtable gso Mbit/s=34321 sendCPU_s=0.13 (softirq 0.02) recvCPU_s=0.08 steal_s=0.00 total_cpu_s_per_GiB=0.42 | sent 512 MiB in 0.10s = 44988 Mbit/s
+RESULT qubes-no-flowtable gso Mbit/s=35483 sendCPU_s=0.12 (softirq 0.03) recvCPU_s=0.09 steal_s=0.00 total_cpu_s_per_GiB=0.42 | sent 512 MiB in 0.09s = 46037 Mbit/s
+RESULT qubes-no-flowtable nogso Mbit/s=4938 sendCPU_s=0.87 (softirq 0.69) recvCPU_s=0.27 steal_s=0.00 total_cpu_s_per_GiB=2.28 | sent 512 MiB in 0.84s = 5096 Mbit/s
+RESULT qubes-no-flowtable nogso Mbit/s=4970 sendCPU_s=0.86 (softirq 0.71) recvCPU_s=0.26 steal_s=0.00 total_cpu_s_per_GiB=2.24 | sent 512 MiB in 0.84s = 5140 Mbit/s
+RESULT qubes-no-flowtable nogso Mbit/s=4932 sendCPU_s=0.86 (softirq 0.69) recvCPU_s=0.25 steal_s=0.00 total_cpu_s_per_GiB=2.22 | sent 512 MiB in 0.84s = 5101 Mbit/s
+RESULT reference-no-netfilter gso Mbit/s=36749 sendCPU_s=0.11 (softirq 0.02) recvCPU_s=0.06 steal_s=0.00 total_cpu_s_per_GiB=0.34 | sent 512 MiB in 0.09s = 49821 Mbit/s
+RESULT reference-no-netfilter gso Mbit/s=38193 sendCPU_s=0.10 (softirq 0.01) recvCPU_s=0.07 steal_s=0.00 total_cpu_s_per_GiB=0.34 | sent 512 MiB in 0.08s = 51989 Mbit/s
+RESULT reference-no-netfilter gso Mbit/s=38731 sendCPU_s=0.11 (softirq 0.02) recvCPU_s=0.07 steal_s=0.00 total_cpu_s_per_GiB=0.36 | sent 512 MiB in 0.08s = 51839 Mbit/s
+RESULT reference-no-netfilter nogso Mbit/s=7929 sendCPU_s=0.55 (softirq 0.35) recvCPU_s=0.25 steal_s=0.00 total_cpu_s_per_GiB=1.60 | sent 512 MiB in 0.51s = 8357 Mbit/s
+RESULT reference-no-netfilter nogso Mbit/s=7654 sendCPU_s=0.54 (softirq 0.35) recvCPU_s=0.28 steal_s=0.00 total_cpu_s_per_GiB=1.64 | sent 512 MiB in 0.53s = 8037 Mbit/s
+RESULT reference-no-netfilter nogso Mbit/s=7588 sendCPU_s=0.57 (softirq 0.36) recvCPU_s=0.28 steal_s=0.00 total_cpu_s_per_GiB=1.70 | sent 512 MiB in 0.54s = 8011 Mbit/s

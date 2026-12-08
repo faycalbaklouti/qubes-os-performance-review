@@ -1,0 +1,374 @@
+# B-patched: qvm-start took 29.665320107 s (lab only)
+## cmdline: pbv_noreload pbv_fork 
+## services: 
+## is-system-running: running
+## failed units: 
+## reload lines:
+## mounts:
+/rw <- /dev/xvdb ext4 rw,nosuid,nodev,relatime,seclabel,discard mountpoint=yes
+/home <- /dev/xvdb[/home] ext4 rw,nosuid,nodev,relatime,seclabel,discard mountpoint=yes
+/usr/local <- /dev/xvdb[/usrlocal] ext4 rw,nosuid,nodev,relatime,seclabel,discard mountpoint=yes
+   Id=home.mount	ActiveState=active	SubState=mounted	ConditionResult=yes	Result=success
+   	Id=usr-local.mount	ActiveState=active	SubState=mounted	ConditionResult=yes
+   Result=success		Id=rw.mount	ActiveState=active	SubState=mounted
+   ConditionResult=no	Result=success		Id=qubes-mount-dirs.service	ActiveState=active
+   SubState=exited	ConditionResult=yes	Result=success		Id=qubes-bind-dirs.service
+   ActiveState=active	SubState=exited	ConditionResult=yes	Result=success	
+   Id=local-fs.target	ActiveState=active	SubState=active	ConditionResult=yes	
+## flags: 
+## generator outputs: /run/systemd/generator: -.mount dev-xvdc1.swap dev-zram0.swap getty.target.wants local-fs.target.requires local-fs.target.wants mnt-removable.mount rw.mount swap.target.requires swap.target.wants systemd-zram-setup@zram0.service.d  /run/systemd/generator.late: efi.automount efi.mount local-fs.target.wants 
+## unit states hash (name load active sub, excluding session/scope/device noise):
+252
+d35d5898b0d60df92c23d6c2b9576aa8  -
+## fork server:
+   pid=810 ppid=1 pcomm=systemd SigIgn: 0000000000011006 cg=0::/user.slice/user-1000.slice/session-3.scope ctx=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nenv=47 envnames_md5=208710fc gio=0 dbus=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus xdgrt=XDG_RUNTIME_DIR=/run/user/1000 sess=XDG_SESSION_ID=3 fds=4
+   listeners on socket: 1  socket ctime: 2026-12-08 02:01:44.533360920 +0000
+   qubes-session: pid=753 SigIgn: 0000000000000004
+## session timeline (guest wall clock):
+   Dec 08 02:01:38.933879 pb-verify-1 systemd[1]: Started qubes-qrexec-agent.service - Qubes remote exec agent.
+   Dec 08 02:01:40.463418 pb-verify-1 systemd[1]: Startup finished in 18.098s (kernel) + 10.454s (userspace) = 28.553s.
+   Dec 08 02:01:40.709722 pb-verify-1 systemd[603]: Startup finished in 906ms.
+   Dec 08 02:01:44.464465 pb-verify-1 systemd[603]: Reached target qubes-graphical-session.target - Qubes graphical session.
+## command started through qrexec as user (inherits from fork server):
+SigIgn: 0000000000000006
+ppid_comm=qrexec-fork-ser gppid_comm=qrexec-fork-ser
+0::/user.slice/user-1000.slice/session-3.scope
+python SIGINT handler: 1
+0
+DBUS=unix:path=/run/user/1000/bus XDG_RUNTIME_DIR=/run/user/1000
+=====UNITS
+-.mount loaded active mounted
+-.slice loaded active active
+ModemManager.service loaded inactive dead
+NetworkManager.service loaded inactive dead
+abrt-journal-core.service loaded active running
+abrt-oops.service loaded active running
+abrt-vmcore.service loaded inactive dead
+abrt-xorg.service loaded active running
+abrtd.service loaded active running
+audit-rules.service loaded inactive dead
+auditd.service loaded active running
+authselect-apply-changes.service loaded active exited
+basic.target loaded active active
+boot.automount not-found inactive dead
+boot.mount not-found inactive dead
+cryptsetup-pre.target loaded inactive dead
+cryptsetup.target loaded active active
+cups.path loaded inactive dead
+cups.service loaded inactive dead
+cups.socket loaded inactive dead
+dbus-broker.service loaded active running
+dbus.socket loaded active running
+dracut-cmdline.service loaded inactive dead
+dracut-initqueue.service loaded inactive dead
+dracut-mount.service loaded inactive dead
+dracut-pre-mount.service loaded inactive dead
+dracut-pre-pivot.service loaded inactive dead
+dracut-pre-trigger.service loaded inactive dead
+dracut-pre-udev.service loaded inactive dead
+dracut-shutdown-onfailure.service loaded inactive dead
+dracut-shutdown.service loaded active exited
+efi.automount loaded active running
+efi.mount loaded active mounted
+emergency.service loaded inactive dead
+emergency.target loaded inactive dead
+factory-reset-now.target loaded inactive dead
+fedora-loadmodules.service not-found inactive dead
+final.target loaded inactive dead
+fips-crypto-policy-overlay.service loaded inactive dead
+first-boot-complete.target loaded inactive dead
+foomaticrip-upgrade.service loaded inactive dead
+fstrim.service loaded inactive dead
+fstrim.timer loaded active waiting
+getty-pre.target loaded inactive dead
+getty.target loaded active active
+getty@tty1.service loaded active running
+grub2-systemd-integration.service loaded inactive dead
+halt.target loaded inactive dead
+home.mount loaded active mounted
+imports.target loaded active active
+initrd-cleanup.service loaded inactive dead
+initrd-fs.target loaded inactive dead
+initrd-parse-etc.service loaded inactive dead
+initrd-root-device.target loaded inactive dead
+initrd-root-fs.target loaded inactive dead
+initrd-switch-root.service loaded inactive dead
+initrd-switch-root.target loaded inactive dead
+initrd-udevadm-cleanup-db.service loaded inactive dead
+initrd-usr-fs.target loaded inactive dead
+initrd.target loaded inactive dead
+integritysetup-pre.target loaded inactive dead
+integritysetup.target loaded active active
+intel_lpmd.service loaded inactive dead
+kdump.service not-found inactive dead
+kexec.target loaded inactive dead
+kmod-static-nodes.service loaded active exited
+ldconfig.service loaded inactive dead
+local-fs-pre.target loaded active active
+local-fs.target loaded active active
+logrotate.service loaded inactive dead
+logrotate.timer loaded active waiting
+modprobe@configfs.service loaded inactive dead
+modprobe@dm_mod.service loaded inactive dead
+modprobe@drm.service loaded inactive dead
+modprobe@efi_pstore.service loaded inactive dead
+modprobe@fuse.service loaded inactive dead
+modprobe@loop.service loaded inactive dead
+multi-user.target loaded active active
+network-pre.target loaded active active
+network.target loaded active active
+nslcd.service not-found inactive dead
+nss-lookup.target loaded active active
+nss-user-lookup.target loaded active active
+paths.target loaded active active
+plymouth-quit-wait.service not-found inactive dead
+plymouth-start.service not-found inactive dead
+polkit.service loaded active running
+poweroff.target loaded inactive dead
+proc-sys-fs-binfmt_misc.automount loaded active waiting
+proc-sys-fs-binfmt_misc.mount loaded inactive dead
+qubes-antispoof.service loaded active exited
+qubes-bind-dirs.service loaded active exited
+qubes-db.service loaded active running
+qubes-early-vm-config.service loaded active exited
+qubes-firewall.service loaded inactive dead
+qubes-gui-agent.service loaded active running
+qubes-iptables.service loaded active exited
+qubes-meminfo-writer.service loaded active running
+qubes-misc-post.service loaded active exited
+qubes-mount-dirs.service loaded active exited
+qubes-network-uplink.service loaded active exited
+qubes-network.service loaded inactive dead
+qubes-qrexec-agent.service loaded active running
+qubes-relabel-root.service loaded inactive dead
+qubes-relabel-rw.service loaded active exited
+qubes-rootfs-resize.service loaded active exited
+qubes-setup-minimal-vm.service loaded inactive dead
+qubes-sync-time.service loaded inactive dead
+qubes-sync-time.timer loaded active waiting
+qubes-sysinit.service loaded active exited
+qubes-update-check.service loaded inactive dead
+qubes-update-check.timer loaded active waiting
+qubes-updates-proxy-forwarder.socket loaded inactive dead
+qubes-updates-proxy.service loaded inactive dead
+raid-check.service loaded inactive dead
+raid-check.timer loaded active waiting
+rc-local.service loaded inactive dead
+reboot.target loaded inactive dead
+remote-cryptsetup.target loaded active active
+remote-fs-pre.target loaded inactive dead
+remote-fs.target loaded active active
+remote-integritysetup.target loaded inactive dead
+remote-veritysetup.target loaded active active
+rescue.service loaded inactive dead
+rescue.target loaded inactive dead
+rpmdb-rebuild.service loaded inactive dead
+rw.mount loaded active mounted
+selinux-autorelabel-mark.service loaded inactive dead
+selinux-autorelabel.service loaded inactive dead
+serial-getty@hvc0.service loaded active running
+shutdown.target loaded inactive dead
+slices.target loaded active active
+sockets.target loaded active active
+soft-reboot.target loaded inactive dead
+sssd-kcm.service loaded inactive dead
+sssd-kcm.socket loaded active listening
+sssd.service loaded inactive dead
+swap.target loaded active active
+sys-fs-fuse-connections.mount loaded active mounted
+sys-kernel-config.mount loaded active mounted
+sys-kernel-debug.mount loaded active mounted
+sys-kernel-tracing.mount loaded active mounted
+sysinit.target loaded active active
+syslog.service not-found inactive dead
+syslog.socket loaded inactive dead
+sysroot.mount not-found inactive dead
+system-cups.slice loaded inactive dead
+system-getty.slice loaded active active
+system-modprobe.slice loaded active active
+system-serial\x2dgetty.slice loaded active active
+system-systemd\x2dfsck.slice loaded active active
+system-systemd\x2dzram\x2dsetup.slice loaded active active
+system.slice loaded active active
+systemd-ask-password-console.path loaded active waiting
+systemd-ask-password-console.service loaded inactive dead
+systemd-ask-password-wall.path loaded active waiting
+systemd-ask-password-wall.service loaded inactive dead
+systemd-ask-password.socket loaded active listening
+systemd-battery-check.service loaded inactive dead
+systemd-binfmt.service loaded inactive dead
+systemd-boot-clear-sysfail.service loaded inactive dead
+systemd-boot-random-seed.service loaded inactive dead
+systemd-bootctl.socket loaded active listening
+systemd-bsod.service loaded inactive dead
+systemd-confext-initrd.service loaded inactive dead
+systemd-confext.service loaded inactive dead
+systemd-coredump.socket loaded active listening
+systemd-creds.socket loaded active listening
+systemd-factory-reset-complete.service loaded inactive dead
+systemd-factory-reset.socket loaded active listening
+systemd-firstboot.service loaded inactive dead
+systemd-fsck-root.service loaded inactive dead
+systemd-halt.service loaded inactive dead
+systemd-hibernate-clear.service loaded inactive dead
+systemd-hibernate-resume.service loaded inactive dead
+systemd-homed-activate.service loaded active exited
+systemd-homed.service loaded active running
+systemd-hostnamed.service loaded active running
+systemd-hostnamed.socket loaded active running
+systemd-hwdb-update.service loaded inactive dead
+systemd-journal-catalog-update.service loaded inactive dead
+systemd-journal-flush.service loaded active exited
+systemd-journald-audit.socket loaded active running
+systemd-journald.service loaded active running
+systemd-journald.socket loaded active running
+systemd-kexec.service loaded inactive dead
+systemd-logind-varlink.socket loaded active running
+systemd-logind.service loaded active running
+systemd-machine-id-commit.service loaded inactive dead
+systemd-modules-load.service loaded active exited
+systemd-mute-console.socket loaded active listening
+systemd-network-generator.service loaded active exited
+systemd-oomd.service loaded active running
+systemd-oomd.socket loaded active running
+systemd-pcrextend.socket loaded inactive dead
+systemd-pcrlock.socket loaded inactive dead
+systemd-pcrmachine.service loaded inactive dead
+systemd-pcrnvdone.service loaded inactive dead
+systemd-pcrphase-initrd.service loaded inactive dead
+systemd-pcrphase-sysinit.service loaded inactive dead
+systemd-pcrphase.service loaded inactive dead
+systemd-pcrproduct.service loaded inactive dead
+systemd-poweroff.service loaded inactive dead
+systemd-pstore.service loaded inactive dead
+systemd-quotacheck-root.service loaded inactive dead
+systemd-quotacheck.service not-found inactive dead
+systemd-random-seed.service loaded active exited
+systemd-reboot.service loaded inactive dead
+systemd-remount-fs.service loaded active exited
+systemd-repart.service loaded inactive dead
+systemd-repart.socket loaded active listening
+systemd-resolved-monitor.socket loaded active running
+systemd-resolved-varlink.socket loaded active running
+systemd-resolved.service loaded active running
+systemd-soft-reboot.service loaded inactive dead
+systemd-sysctl.service loaded active exited
+systemd-sysext-initrd.service loaded inactive dead
+systemd-sysext.service loaded inactive dead
+systemd-sysext.socket loaded active listening
+systemd-sysusers.service loaded inactive dead
+systemd-timesyncd.service loaded inactive dead
+systemd-tmpfiles-clean.service loaded inactive dead
+systemd-tmpfiles-clean.timer loaded active waiting
+systemd-tmpfiles-setup-dev.service loaded active exited
+systemd-tmpfiles-setup.service loaded active exited
+systemd-tpm2-setup-early.service loaded inactive dead
+systemd-tpm2-setup.service loaded inactive dead
+systemd-udevd-control.socket loaded active running
+systemd-udevd-kernel.socket loaded active running
+systemd-udevd-varlink.socket loaded active running
+systemd-udevd.service loaded active running
+systemd-update-done.service loaded inactive dead
+systemd-update-utmp.service loaded active exited
+systemd-user-sessions.service loaded active exited
+systemd-vconsole-setup.service loaded active exited
+systemd-zram-setup@zram0.service loaded active exited
+time-set.target loaded active active
+time-sync.target loaded inactive dead
+timers.target loaded active active
+tmp.mount loaded active mounted
+tpm2.target loaded inactive dead
+umount.target loaded inactive dead
+unbound-anchor.service loaded inactive dead
+unbound-anchor.timer loaded active waiting
+user-0.slice loaded active active
+user-1000.slice loaded active active
+user.slice loaded active active
+usr-lib-modules.mount loaded active mounted
+usr-local.mount loaded active mounted
+veritysetup-pre.target loaded inactive dead
+veritysetup.target loaded active active
+xendriverdomain.service loaded active running
+=====ENV
+DBUS_SESSION_BUS_ADDRESS
+DEBUGINFOD_IMA_CERT_PATH
+DEBUGINFOD_URLS
+DESKTOP_SESSION
+DISPLAY
+EDITOR
+GDK_DEBUG
+GDK_DISABLE
+GIO_USE_NETWORK_MONITOR
+GNOME_DESKTOP_SESSION_ID
+GSK_RENDERER
+HISTCONTROL
+HISTSIZE
+HOME
+HOSTNAME
+LANG
+LIBGL_ALWAYS_SOFTWARE
+LOGNAME
+LS_COLORS
+MAIL
+MOZ_GMP_PATH
+PATH
+PWD
+QT_QPA_PLATFORMTHEME
+QT_X11_NO_MITSHM
+QUBES_ENV_SOURCED
+QUBES_GPG_DOMAIN
+SHELL
+SHLVL
+SSH_AGENT_PID
+SSH_ASKPASS
+SSH_AUTH_SOCK
+UPDTYPE
+USER
+VMTYPE
+WINDOWPATH
+XDG_CURRENT_DESKTOP
+XDG_MENU_PREFIX
+XDG_RUNTIME_DIR
+XDG_SEAT
+XDG_SESSION_CLASS
+XDG_SESSION_DESKTOP
+XDG_SESSION_ID
+XDG_SESSION_TYPE
+XDG_VTNR
+_
+_JAVA_AWT_WM_NONREPARENTING
+=====XSESSION
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+Errors from xkbcomp are not fatal to the X server
+Failed to read /guivm-windows-prefix
+Failed to process 'org.freedesktop.problems.applet.desktop': 'NoneType' object is not subscriptable
+Not starting 'blueman-applet', qvm-service 'blueman' is not enabled
+
+(xfsettingsd:792): xfsettingsd-WARNING **: 02:01:46.147: Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+Not in GuiVM or dom0. Exiting.
+** Message: 02:01:46.242: couldn't access control socket: /run/user/1000/keyring/control: No such file or directory
+discover_other_daemon: 0** Message: 02:01:46.252: couldn't access control socket: /run/user/1000/keyring/control: No such file or directory
+discover_other_daemon: 0SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+Errors from xkbcomp are not fatal to the X server
+discover_other_daemon: 1SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+/run/qubes/gui-agent.status does not exist, not waiting for GUI
+2026-12-08 02:01:46,929 icon-sender: running: ['qrexec-client-vm', 'dom0', 'qubes.WindowIconUpdater']
+Xlib:  extension "DPMS" missing on display ":0".
+xfsettingsd: No window manager registered on screen 0.
+
+(xfsettingsd:792): xfsettingsd-WARNING **: 02:01:51.578: Failed to get the _NET_NUMBER_OF_DESKTOPS property.
+2026-12-08 02:02:06.356 qrexec-fork-server[1013]: qrexec-agent-data.c:274:handle_new_process_common: executed: QUBESRPC qubes.VMShell+ dom0 (pid 1015)
+2026-12-08 02:02:06.457 qrexec-fork-server[1013]: qrexec-agent-data.c:309:handle_new_process_common: pid 1015 exited with 0
+=====PS
+    753     654 Ss   0000000000000004 /usr/bin/bash -- /usr/bin/qubes-session
+    810       1 S    0000000000011006 /usr/bin/qrexec-fork-server
+    899     753 S    0000000000000000 sleep inf

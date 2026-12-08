@@ -1,0 +1,14 @@
+### crcdiff stock (upstream main) vs both (this branch), 2026-12-08T02:38:45Z load=4.73 4.42 4.48
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/both/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 0 mismatches
+stream: 4295045073 bytes (4.00 GiB), old 0x6f87b5d7 new 0x6f87b5d7, equal after every MiB
+CRC only: old 473 MB/s 2.272 CPU-s/GiB | new 2250 MB/s 0.477 CPU-s/GiB | x4.8
+exit status: 0
+### crcdiff stock vs badcrc (negative control, must report mismatches)
+STREAM MISMATCH after 1048576 bytes
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/badcrc/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 296337 mismatches
+stream: 16854993 bytes (0.02 GiB), old 0xb9b986ec new 0x2249f6ae, NOT equal after every MiB
+exit status: 1

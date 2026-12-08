@@ -1,0 +1,101 @@
+From 771b68a74db4c5abacdc9d30d14bb211ab44d306 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:38:19 +0000
+Subject: [PATCH 3/4] Disk space widget: read the usage of each pool once per
+ refresh
+
+PoolWrapper read Pool.size, Pool.usage and Pool.usage_details, and each
+of these properties makes its own admin.pool.UsageDetails call. So on
+every refresh qubesd answered the same question three times per pool.
+
+Take the size and usage from the usage_details reply, which is where
+Pool.size and Pool.usage get them from. Usage is still read from qubesd
+on every refresh, nothing is cached between refreshes. Errors are
+handled as before: an access error leaves the pool without usage data,
+and a storage pool error marks the pool as failed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qui/tests/test_disk_space.py | 41 +++++++++++++++++++++++++++++++++++-
+ qui/tray/disk_space.py       |  8 ++++---
+ 2 files changed, 45 insertions(+), 4 deletions(-)
+
+diff --git a/qui/tests/test_disk_space.py b/qui/tests/test_disk_space.py
+index dc70194..adfd833 100644
+--- a/qui/tests/test_disk_space.py
++++ b/qui/tests/test_disk_space.py
+@@ -6,7 +6,12 @@ import pytest
+ 
+ import qui.tray.disk_space as disk_space_widget
+ from qubesadmin import exc
+-from qubesadmin.tests.mock_app import MockDispatcher, MockQube, MockQubes
++from qubesadmin.tests.mock_app import (
++    MockDispatcher,
++    MockQube,
++    MockQubes,
++    VolumeInfo,
++)
+ 
+ LIST_CALL = ("dom0", "admin.vm.List", None, None)
+ 
+@@ -85,3 +90,37 @@ def test_refresh_survives_qubesd_error(widget_factory, caplog):
+     )
+     assert widget.refresh_icon() is True
+     assert widget.pool_warned
++
++
++def test_refresh_reads_each_pool_once(widget_factory):
++    qapp = MockQubes()
++    qapp._qubes["sys-net"].features["disk-space-not-notify"] = None
++    qapp.update_vm_calls()
++    widget = widget_factory(qapp)
++    pools = sorted(qapp.pools)
++    qapp.actual_calls.clear()
++
++    assert widget.refresh_icon() is True
++
++    # one call per pool; the qube list, power states and properties are cached
++    pool_calls = [
++        call[2] for call in qapp.actual_calls if call[1] == "admin.pool.UsageDetails"
++    ]
++    assert sorted(pool_calls) == pools
++    assert {call[1] for call in qapp.actual_calls} == {
++        "admin.pool.UsageDetails",
++        "admin.vm.volume.Info",
++    }
++    assert not widget.pool_warned
++    assert not widget.vms_warned
++
++    # but disk usage is read again on every refresh
++    qapp.expected_calls[("dom0", "admin.pool.UsageDetails", "vm-pool", None)] = (
++        b"0\x00data_size=100\ndata_usage=97\n"
++    )
++    qapp.expected_calls[("sys-net", "admin.vm.volume.Info", "private", None)] = (
++        VolumeInfo("sys-net", "private", usage_perc=0.95).response_string()
++    )
++    assert widget.refresh_icon() is True
++    assert widget.pool_warned
++    assert [vm.name for vm in widget.vms_warned] == ["sys-net"]
+diff --git a/qui/tray/disk_space.py b/qui/tray/disk_space.py
+index b035935..347b7ea 100644
+--- a/qui/tray/disk_space.py
++++ b/qui/tray/disk_space.py
+@@ -178,10 +178,12 @@ class PoolWrapper:
+     def __init__(self, pool: Pool):
+         self.pool = pool
+         self.has_error = False
+-        self.size = self._get_attribute("size", None)
+-        self.usage = self._get_attribute("usage", None)
+-        self.config = self._get_attribute("config", {})
++        # Pool.size and Pool.usage would each ask qubesd for the usage
++        # details again, take them from the same reply instead
+         self.usage_details = self._get_attribute("usage_details", {})
++        self.size = self.usage_details.get("data_size", None)
++        self.usage = self.usage_details.get("data_usage", None)
++        self.config = self._get_attribute("config", {})
+         self.name = self._get_attribute("name", "ERROR: pool name unknown")
+ 
+         self.metadata_size = self.usage_details.get("metadata_size", None)
+-- 
+2.43.0
+

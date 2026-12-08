@@ -1,0 +1,78 @@
+From 1bbc154ac79b813005d9ab32f5c44e6d16d0d97a Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:28:04 +0000
+Subject: [PATCH 2/5] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+Assign deferred_balance_timer only after Timer.start() succeeded, so one
+failed thread start does not disable deferred balancing for good, and log a
+failure of the re-arm in the timer thread (review: Gemini bug B, Fable
+defect 4a). Test: TC_30 test_004 (fails on be9ed466).
+---
+ qubes/tests/qmemman.py  | 15 +++++++++++++++
+ qubes/tools/qmemmand.py | 16 ++++++++++------
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 17bc0f9b..6c7d631d 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -697,6 +697,21 @@ class TC_30_Qmemmand_deferred_balance(qubes.tests.QubesTestCase):
+         self.timer_class.assert_called_once_with(3.0, qmemmand.deferred_balance)
+         self.timer_class.return_value.start.assert_called_once_with()
+ 
++    def test_004_timer_start_failure_is_not_fatal(self):
++        self.timer_class.return_value.start.side_effect = [
++            RuntimeError("can't start new thread"),
++            None,
++        ]
++        self.system_state.deferred_balance_time = self.now + 3
++        with qmemmand.GLOBAL_LOCK:
++            with self.assertRaises(RuntimeError):
++                qmemmand.schedule_deferred_balance()
++            self.assertIsNone(qmemmand.deferred_balance_timer)
++            # the next call (e.g. after the next meminfo update) retries
++            qmemmand.schedule_deferred_balance()
++        self.assertEqual(self.timer_class.return_value.start.call_count, 2)
++        self.assertIsNotNone(qmemmand.deferred_balance_timer)
++
+     def test_001_deferred_balance(self):
+         self.system_state.deferred_balance_time = self.now
+         qmemmand.deferred_balance()
+diff --git a/qubes/tools/qmemmand.py b/qubes/tools/qmemmand.py
+index 529409b3..ea9472a0 100644
+--- a/qubes/tools/qmemmand.py
++++ b/qubes/tools/qmemmand.py
+@@ -63,11 +63,10 @@ def schedule_deferred_balance():
+     due = system_state.deferred_balance_time
+     if due is None or deferred_balance_timer is not None:
+         return
+-    deferred_balance_timer = threading.Timer(
+-        max(0.0, due - time.monotonic()), deferred_balance
+-    )
+-    deferred_balance_timer.daemon = True
+-    deferred_balance_timer.start()
++    timer = threading.Timer(max(0.0, due - time.monotonic()), deferred_balance)
++    timer.daemon = True
++    timer.start()
++    deferred_balance_timer = timer
+ 
+ 
+ def deferred_balance():
+@@ -91,7 +90,12 @@ def deferred_balance():
+                     logging.getLogger("qmemman.daemon").exception(
+                         "do_balance() failed"
+                     )
+-        schedule_deferred_balance()
++        try:
++            schedule_deferred_balance()
++        except:  # pylint: disable=bare-except
++            logging.getLogger("qmemman.daemon").exception(
++                "Scheduling a deferred balance failed"
++            )
+ 
+ 
+ def unique_per_list(list1, list2):
+-- 
+2.43.0
+

@@ -1,0 +1,36 @@
+[r2final] [r2final] H1 failed start, nothing postponed, 120 s quiet            free  2148 MiB | applied 0 | timer runs  0 | timers pending 0 | flag True
+[r2final] [r2final] H1 ... then one meminfo event + 10 s                       free    87 MiB | applied 1 | timer runs  0 | timers pending 0 | flag False
+[r2final] [r2final] H2 failed start, balance postponed before, 120 s quiet     free    87 MiB | applied 1 | timer runs  1 | timers pending 0 | flag False
+[r2final] [r2final] H3 no-meminfo qube+stubdom started, before @introduceDomain free   135 MiB | applied 0 | timer runs  1 | timers pending 1 | flag True
+[r2final] [r2final] H3 ... after @introduceDomain, 120 s quiet                 free    70 MiB | applied 1 | timer runs  2 | timers pending 0 | flag False
+[r2final] [r2final] H4 persistent unknown Xen domain, 300 s quiet              free   279 MiB | applied 0 | timer runs 60 | timers pending 1 | flag True
+[r2final] [r2final] H4 ... then one meminfo event + 10 s                       free    72 MiB | applied 1 | timer runs 61 | timers pending 0 | flag False
+[r2final] [r2final] H5 failed start while another qube is mid-destroy, +7 s    free   670 MiB | applied 0 | timer runs  1 | timers pending 1 | flag True
+[r2final] [r2final] H5 ... destroy finished (@releaseDomain) + 30 s            free   116 MiB | applied 1 | timer runs  2 | timers pending 0 | flag False
+[r2final] [r2final] H6 deferred_balance() raised OSError('hypercall failed') out of the timer thread; lock held: False, timer global: None, deferred_balance_time set: True
+[r2final] [r2final] H6 ... 60 s quiet after the error went away                free   679 MiB | applied 0 | timer runs  1 | timers pending 0 | flag True
+[r2final] [r2final] H6 ... then one meminfo event + 10 s                       free    75 MiB | applied 1 | timer runs  1 | timers pending 0 | flag False
+[r3final] [r3final] H1 failed start, nothing postponed, 120 s quiet            free  2148 MiB | applied 0 | timer runs  0 | timers pending 0 | flag True
+[r3final] [r3final] H1 ... then one meminfo event + 10 s                       free    87 MiB | applied 1 | timer runs  0 | timers pending 0 | flag False
+[r3final] [r3final] H2 failed start, balance postponed before, 120 s quiet     free    87 MiB | applied 1 | timer runs  1 | timers pending 0 | flag False
+[r3final] [r3final] H3 no-meminfo qube+stubdom started, before @introduceDomain free   135 MiB | applied 0 | timer runs  1 | timers pending 1 | flag True
+[r3final] [r3final] H3 ... after @introduceDomain, 120 s quiet                 free    70 MiB | applied 1 | timer runs  2 | timers pending 0 | flag False
+[r3final] [r3final] H4 persistent unknown Xen domain, 300 s quiet              free   279 MiB | applied 0 | timer runs 60 | timers pending 1 | flag True
+[r3final] [r3final] H4 ... then one meminfo event + 10 s                       free    72 MiB | applied 1 | timer runs 61 | timers pending 0 | flag False
+[r3final] [r3final] H5 failed start while another qube is mid-destroy, +7 s    free   670 MiB | applied 0 | timer runs  1 | timers pending 1 | flag True
+[r3final] [r3final] H5 ... destroy finished (@releaseDomain) + 30 s            free   116 MiB | applied 1 | timer runs  2 | timers pending 0 | flag False
+[r3final] [r3final] H6 timer survived
+[r3final] [r3final] H6 ... 60 s quiet after the error went away                free    75 MiB | applied 1 | timer runs  3 | timers pending 0 | flag False
+[r3final] [r3final] H6 ... then one meminfo event + 10 s                       free    75 MiB | applied 1 | timer runs  3 | timers pending 0 | flag False
+[r3final43] [r3final43] H1 failed start, nothing postponed, 120 s quiet            free  2148 MiB | applied 0 | timer runs  0 | timers pending 0 | flag True
+[r3final43] [r3final43] H1 ... then one meminfo event + 10 s                       free    87 MiB | applied 1 | timer runs  0 | timers pending 0 | flag False
+[r3final43] [r3final43] H2 failed start, balance postponed before, 120 s quiet     free    87 MiB | applied 1 | timer runs  1 | timers pending 0 | flag False
+[r3final43] [r3final43] H3 no-meminfo qube+stubdom started, before @introduceDomain free   135 MiB | applied 0 | timer runs  1 | timers pending 1 | flag True
+[r3final43] [r3final43] H3 ... after @introduceDomain, 120 s quiet                 free    70 MiB | applied 1 | timer runs  2 | timers pending 0 | flag False
+[r3final43] [r3final43] H4 persistent unknown Xen domain, 300 s quiet              free   279 MiB | applied 0 | timer runs 60 | timers pending 1 | flag True
+[r3final43] [r3final43] H4 ... then one meminfo event + 10 s                       free    72 MiB | applied 1 | timer runs 61 | timers pending 0 | flag False
+[r3final43] [r3final43] H5 failed start while another qube is mid-destroy, +7 s    free   670 MiB | applied 0 | timer runs  1 | timers pending 1 | flag True
+[r3final43] [r3final43] H5 ... destroy finished (@releaseDomain) + 30 s            free   116 MiB | applied 1 | timer runs  2 | timers pending 0 | flag False
+[r3final43] [r3final43] H6 timer survived
+[r3final43] [r3final43] H6 ... 60 s quiet after the error went away                free    75 MiB | applied 1 | timer runs  3 | timers pending 0 | flag False
+[r3final43] [r3final43] H6 ... then one meminfo event + 10 s                       free    75 MiB | applied 1 | timer runs  3 | timers pending 0 | flag False

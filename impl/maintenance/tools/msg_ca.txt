@@ -1,0 +1,19 @@
+tarwriter: check a whole zero buffer at once when building the sparse map
+
+Backup writes block devices (LVM volumes) with tarwriter, which first
+scans the whole volume for its sparse map. get_sparse_map() compares
+each 512-byte block with a zero block in Python, 800 slices and
+comparisons per 400 KiB buffer, including the large unused parts of a
+volume.
+
+When a whole buffer is zero, check it with a single comparison. It ends
+an open data block at the start of the buffer, which is what the
+per-block loop does at the first block of such a buffer, and changes
+nothing else. Partial buffers (the end of the file) still go through the
+per-block loop. The sparse map, and so the archive, stay byte-identical;
+new tests pin the map around buffer boundaries and for odd file sizes.
+
+On a 256 MiB empty volume this takes the scan from 0.07 s to 0.03 s of
+CPU time.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

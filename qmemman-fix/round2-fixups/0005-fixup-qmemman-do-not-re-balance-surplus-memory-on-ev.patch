@@ -1,0 +1,119 @@
+From 1c54c0e8c18fbe3014f7a8143ba1d96914b0832d Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:31:36 +0000
+Subject: [PATCH 5/5] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+qmemman-avail-mem: refresh mem_actual before writing it after a balance
+(it was too low by the memory just handed out; review: Fable claim 5),
+write it also when a balance is aborted for a slow donor, do not rewrite
+an unchanged value (review: Gemini 5), and log a failed write instead of
+aborting the balance decision (review: Fable).
+Tests: TC_20 test_012-014 (fail on be9ed466).
+---
+ qubes/qmemman/systemstate.py | 22 ++++++++++++++++++----
+ qubes/tests/qmemman.py       | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+), 4 deletions(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index a8e4d9c4..677b7380 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -70,6 +70,8 @@ class SystemState:
+         self.deferred_balance_time: Optional[float] = None
+         #: used memory of each domain at the last balance
+         self.last_balance_used: dict[str, int] = {}
++        #: last value written to qubes.config.qmemman_avail_mem_file
++        self.last_avail_mem: Optional[int] = None
+ 
+     def init(self) -> None:
+         self.xc = xen.lowlevel.xc.xc()
+@@ -635,21 +637,33 @@ class SystemState:
+                     self.deferred_balance_time = (
+                         time.monotonic() + MIN_SURPLUS_BALANCE_INTERVAL_S
+                     )
++                    self.refresh_mem_actual()
++                    self.update_avail_mem_file(self.get_free_xen_mem())
+                     return
+ 
+             if dom.paused:
+                 continue
+             self.mem_set(domid, mem)
+ 
++        # mem_actual must include the targets just set
++        self.refresh_mem_actual()
+         self.update_avail_mem_file(self.get_free_xen_mem())
+ 
+     def update_avail_mem_file(self, xenfree) -> None:
+         mem_dict = qubes.qmemman.algo.mem_info(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
+         )
++        avail_mem = mem_dict["total_available_mem"]
++        if avail_mem == self.last_avail_mem:
++            return
+         avail_mem_file = qubes.config.qmemman_avail_mem_file
+         avail_mem_file_tmp = Path(avail_mem_file).with_suffix(".tmp")
+-        with open(avail_mem_file_tmp, "w", encoding="ascii") as file:
+-            file.write(str(mem_dict["total_available_mem"]))
+-        os.chmod(avail_mem_file_tmp, 0o644)
+-        os.replace(avail_mem_file_tmp, avail_mem_file)
++        try:
++            with open(avail_mem_file_tmp, "w", encoding="ascii") as file:
++                file.write(str(avail_mem))
++            os.chmod(avail_mem_file_tmp, 0o644)
++            os.replace(avail_mem_file_tmp, avail_mem_file)
++        except OSError:
++            self.log.exception("Failed to write {}".format(avail_mem_file))
++            return
++        self.last_avail_mem = avail_mem
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index ddb4b067..3b83c140 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -553,6 +553,7 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         self.system_state.dom_dict[domid].mem_used = mem_used * MB
+ 
+     def avail_mem(self):
++        self.system_state.refresh_mem_actual()
+         xenfree = self.system_state.get_free_xen_mem()
+         return qubes.qmemman.algo.mem_info(
+             xenfree - systemstate.XEN_FREE_MEM_LEFT, self.system_state.dom_dict
+@@ -693,6 +694,35 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         with open(self.avail_mem_file, encoding="ascii") as file:
+             self.assertEqual(int(file.read()), self.avail_mem())
+ 
++    def test_012_avail_mem_correct_after_applied_balance(self):
++        # domain 3 shuts down, its memory is given to the others
++        del self.xen.mem["3"]
++        self.system_state.del_domain("3")
++        self.system_state.do_balance()
++        self.assertNotEqual(self.xen.target_writes, [])
++        with open(self.avail_mem_file, encoding="ascii") as file:
++            self.assertEqual(int(file.read()), self.avail_mem())
++
++    def test_013_avail_mem_updated_after_aborted_balance(self):
++        self.xen.stuck.add("3")
++        self.set_used("3", 400)
++        self.set_used("1", 900)
++        self.system_state.do_balance()
++        self.assertIsNotNone(self.system_state.deferred_balance_time)
++        with open(self.avail_mem_file, encoding="ascii") as file:
++            self.assertEqual(int(file.read()), self.avail_mem())
++
++    def test_014_avail_mem_not_rewritten_when_unchanged(self):
++        self.set_used("3", 820)
++        with unittest.mock.patch.object(
++            os, "replace", wraps=os.replace
++        ) as replace:
++            self.system_state.do_balance()
++            self.system_state.do_balance()
++        self.assertEqual(replace.call_count, 1)
++        with open(self.avail_mem_file, encoding="ascii") as file:
++            self.assertEqual(int(file.read()), self.avail_mem())
++
+     def test_011_avail_mem_updated_when_balance_postponed(self):
+         self.set_used("1", 500)
+         self.system_state.do_balance()
+-- 
+2.43.0
+

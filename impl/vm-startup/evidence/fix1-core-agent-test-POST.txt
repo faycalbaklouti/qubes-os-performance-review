@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/qubes-core-agent-linux
+collecting ... collected 7 items
+
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_000_syntax PASSED   [ 14%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_010_systemd PASSED  [ 28%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_011_systemd_fully_persistent PASSED [ 42%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_020_systemd_custom_persist PASSED [ 57%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_021_systemd_custom_persist_home PASSED [ 71%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_030_no_systemd PASSED [ 85%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_031_no_systemd_custom_persist PASSED [100%]
+
+============================== 7 passed in 0.06s ===============================

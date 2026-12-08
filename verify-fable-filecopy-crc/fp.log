@@ -1,0 +1,120 @@
+zeros  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32625  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 4.0/64
+  chi-square of line use vs uniform: byte 25 (df 31)  s4 67 (df 60)  s8mixed 58 (df 60)  s8data 15728640 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 100% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 
+  W=256    windows=8192    not-all-lines: byte 80  s4 5488  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 62.9/64  s8mixed 55.8/64  s8data 4.0/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 82  s8mixed 2753  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 62.9/64  s8data 4.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 31  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+ff-bytes  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32615  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 4.0/64
+  chi-square of line use vs uniform: byte 24 (df 31)  s4 71 (df 60)  s8mixed 75 (df 60)  s8data 15728640 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 100% 
+  W=256    windows=8192    not-all-lines: byte 76  s4 5370  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 4.0/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 52  s8mixed 2656  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 4.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 36  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+period4-word  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32620  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 4.0/64
+  chi-square of line use vs uniform: byte 26 (df 31)  s4 75 (df 60)  s8mixed 62 (df 60)  s8data 15728640 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 0% 100% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 
+  W=256    windows=8192    not-all-lines: byte 78  s4 5484  s8mixed 8191  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 4.0/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 71  s8mixed 2662  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 4.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 37  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+int64-small  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32625  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 4.0/64
+  chi-square of line use vs uniform: byte 35 (df 31)  s4 64 (df 60)  s8mixed 71 (df 60)  s8data 15728640 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 100% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 0% 
+  W=256    windows=8192    not-all-lines: byte 81  s4 5340  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 4.0/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 65  s8mixed 2698  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 4.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 24  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 4.0/64
+float64  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32631  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 15.9/64
+  chi-square of line use vs uniform: byte 30 (df 31)  s4 58 (df 60)  s8mixed 55 (df 60)  s8data 6389061 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 
+  W=256    windows=8192    not-all-lines: byte 74  s4 5404  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 31.4/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 73  s8mixed 2749  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 35.3/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 32  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 36.4/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 37.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 37.5/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 40.3/64
+hex-digits  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32639  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 7.9/64
+  chi-square of line use vs uniform: byte 32 (df 31)  s4 61 (df 60)  s8mixed 61 (df 60)  s8data 7868392 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 0% 0% 0% 63% 0% 0% 37% 0% 0% 0% 0% 0% 0% 0% 0% 0% 
+  W=256    windows=8192    not-all-lines: byte 76  s4 5322  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 8.0/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 66  s8mixed 2710  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 8.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 43  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 8.0/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 8.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 8.0/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 8.0/64
+english-text  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32634  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 13.4/64
+  chi-square of line use vs uniform: byte 32 (df 31)  s4 69 (df 60)  s8mixed 60 (df 60)  s8data 3191696 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 2% 0% 20% 3% 10% 5% 40% 19% 0% 0% 0% 0% 0% 0% 0% 0% 
+  W=256    windows=8192    not-all-lines: byte 66  s4 5407  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 19.6/64
+  W=512    windows=4096    not-all-lines: byte 1  s4 63  s8mixed 2702  s8data 4096 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 23.2/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 30  s8data 2048 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 26.2/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1024 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 27.9/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 512 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 28.9/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 32 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 36.4/64
+cyrillic-utf8  2042632 bytes, register at start 0x2144df1c
+  W=64     windows=31916   not-all-lines: byte 31770  s4 31916  s8mixed 31916  s8data 31916 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 12.7/64
+  chi-square of line use vs uniform: byte 23 (df 31)  s4 53 (df 60)  s8mixed 56 (df 60)  s8data 4264361 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 2% 0% 6% 0% 0% 0% 0% 0% 23% 0% 0% 23% 0% 46% 0% 0% 
+  W=256    windows=7979    not-all-lines: byte 58  s4 5277  s8mixed 7979  s8data 7979 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.8/64  s8data 17.1/64
+  W=512    windows=3989    not-all-lines: byte 0  s4 69  s8mixed 2603  s8data 3989 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 18.5/64
+  W=1024   windows=1994    not-all-lines: byte 0  s4 0  s8mixed 37  s8data 1994 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 19.5/64
+  W=2048   windows=997     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 997 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 19.9/64
+  W=4096   windows=498     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 498 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 20.0/64
+  W=65536  windows=31      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 31 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 20.0/64
+source-code   370968 bytes, register at start 0x2144df1c
+  W=64     windows=5796    not-all-lines: byte 5768  s4 5796  s8mixed 5796  s8data 5796 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 14.5/64
+  chi-square of line use vs uniform: byte 24 (df 31)  s4 58 (df 60)  s8mixed 59 (df 60)  s8data 564505 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 3% 0% 34% 5% 4% 5% 31% 18% 0% 0% 0% 0% 0% 0% 0% 0% 
+  W=256    windows=1449    not-all-lines: byte 16  s4 949  s8mixed 1449  s8data 1449 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.8/64  s8data 21.8/64
+  W=512    windows=724     not-all-lines: byte 0  s4 12  s8mixed 467  s8data 724 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 25.0/64
+  W=1024   windows=362     not-all-lines: byte 0  s4 0  s8mixed 7  s8data 362 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 26.9/64
+  W=2048   windows=181     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 181 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 27.6/64
+  W=4096   windows=90      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 90 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 27.9/64
+  W=65536  windows=5       not-all-lines: byte 0  s4 0  s8mixed 0  s8data 5 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 28.6/64
+elf-binary  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32653  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 21.0/64
+  chi-square of line use vs uniform: byte 30 (df 31)  s4 69 (df 60)  s8mixed 84 (df 60)  s8data 875385 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 21% 5% 2% 3% 14% 4% 3% 4% 14% 1% 2% 3% 5% 2% 7% 9% 
+  W=256    windows=8192    not-all-lines: byte 96  s4 5439  s8mixed 8191  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 41.5/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 74  s8mixed 2688  s8data 4092 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 51.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 34  s8data 1979 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 57.4/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 506 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 60.3/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 50 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 61.2/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 1 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 63.2/64
+gzip-data  1526800 bytes, register at start 0x2144df1c
+  W=64     windows=23856   not-all-lines: byte 23744  s4 23856  s8mixed 23856  s8data 23856 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 25.7/64
+  chi-square of line use vs uniform: byte 25 (df 31)  s4 57 (df 60)  s8mixed 57 (df 60)  s8data 283 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 
+  W=256    windows=5964    not-all-lines: byte 54  s4 3906  s8mixed 5964  s8data 5964 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 55.7/64
+  W=512    windows=2982    not-all-lines: byte 0  s4 46  s8mixed 1981  s8data 2010 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 62.9/64
+  W=1024   windows=1491    not-all-lines: byte 0  s4 0  s8mixed 24  s8data 23 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+  W=2048   windows=745     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 0 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+  W=4096   windows=372     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 0 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+  W=65536  windows=23      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 0 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+random  2097152 bytes, register at start 0x2144df1c
+  W=64     windows=32768   not-all-lines: byte 32646  s4 32768  s8mixed 32768  s8data 32768 | mean lines: byte 27.8/32  s4 41.2/64  s8mixed 25.8/64  s8data 25.8/64
+  chi-square of line use vs uniform: byte 38 (df 31)  s4 57 (df 60)  s8mixed 64 (df 60)  s8data 70 (df 60)
+  s8 data-only tables, share of accesses per line (T3 = bytes at offset 4 mod 8): 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 6% 
+  W=256    windows=8192    not-all-lines: byte 82  s4 5361  s8mixed 8192  s8data 8192 | mean lines: byte 32.0/32  s4 63.0/64  s8mixed 55.9/64  s8data 55.9/64
+  W=512    windows=4096    not-all-lines: byte 0  s4 75  s8mixed 2736  s8data 2660 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 63.0/64  s8data 63.0/64
+  W=1024   windows=2048    not-all-lines: byte 0  s4 0  s8mixed 41  s8data 37 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+  W=2048   windows=1024    not-all-lines: byte 0  s4 0  s8mixed 0  s8data 0 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+  W=4096   windows=512     not-all-lines: byte 0  s4 0  s8mixed 0  s8data 0 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64
+  W=65536  windows=32      not-all-lines: byte 0  s4 0  s8mixed 0  s8data 0 | mean lines: byte 32.0/32  s4 64.0/64  s8mixed 64.0/64  s8data 64.0/64

@@ -1,0 +1,20 @@
+== binary: qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64
+== this shell: PPid: 2158878  SigBlk: 0000000000000002  SigIgn: 0000000000000004  
+== A: foreground start (no &)
+returned rc=0 after 3486 us; socket present on return: yes
+daemon pid=2158896 PPid: 1  SigBlk: 0000000000000000  SigIgn: 0000000000011000  
+== B: foreground start while a stale socket file exists (daemon from A killed, file kept)
+stale: 03:33:43.571493337 /home/user/qubes-perf1/broad-review/tmp-vm-startup/fs-test.sock
+returned rc=0 after 4104 us; new socket: 03:33:43.717493351
+daemon pid=2158909 PPid: 1  SigBlk: 0000000000000000  SigIgn: 0000000000011000  
+== C: foreground start while a live fork server already listens on the socket
+returned rc=0 after 4211 us; listeners now: 2 (first pid 2158909 still alive: yes)
+== D: foreground start with an unusable socket path (directory missing)
+2026-12-08 03:33:43.910 qrexec-fork-server[2158933]: unix-server.c:50:get_server_socket: bind: No such file or directory
+returned rc=1 after 4622 us; leftover processes: 0
+== E: prototype 0004: '/usr/bin/qrexec-fork-server &'
+daemon pid=2158942 PPid: 1  SigBlk: 0000000000000000  SigIgn: 0000000000011006  
+== F: '( trap - INT QUIT; exec /usr/bin/qrexec-fork-server ) &'
+daemon pid=2158952 PPid: 1  SigBlk: 0000000000000000  SigIgn: 0000000000011000  
+== G: missing binary guarded by [ -x ]
+guard rc=0 (shell continues)

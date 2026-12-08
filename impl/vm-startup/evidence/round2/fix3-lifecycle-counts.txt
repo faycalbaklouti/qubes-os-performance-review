@@ -1,0 +1,18 @@
+== extension at main (Merge remote-tracking branch 'origin/pr/74')
+disposable, template with menu-items       3 calls: update, update, remove
+disposable, template without menu-items    2 calls: update, remove
+preload, template with menu-items          5 calls: update, update, remove, update, remove
+preload, template without menu-items       4 calls: update, remove, update, remove
+named disposable (auto_cleanup=False)      3 calls: update, update, remove
+== extension at b3fa052 (Do not update app menus of disposables removed on shutdown)
+disposable, template with menu-items       1 calls: remove
+disposable, template without menu-items    1 calls: remove
+preload, template with menu-items          2 calls: remove, remove
+preload, template without menu-items       2 calls: remove, remove
+named disposable (auto_cleanup=False)      3 calls: update, update, remove
+== extension at 0e3479e (Do not remove app menus of disposables that never had any)
+disposable, template with menu-items       0 calls: 
+disposable, template without menu-items    0 calls: 
+preload, template with menu-items          0 calls: 
+preload, template without menu-items       0 calls: 
+named disposable (auto_cleanup=False)      3 calls: update, update, remove

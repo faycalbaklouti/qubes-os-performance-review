@@ -1,0 +1,81 @@
+### desktop-linux-manager: tests of be7b8c3, code of 61f1abe (PRE-FIX)
+E       TypeError: DiskSpace.__init__() takes 1 positional argument but 3 were given
+FAILED qui/tests/test_disk_space.py::test_qube_created_later_is_checked - Typ...
+1 failed, 1 warning in 0.04s
+### desktop-linux-manager: tests of be7b8c3, code of be7b8c3 (POST-FIX)
+PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+1 passed, 4 warnings in 0.06s
+### desktop-linux-manager: tests of 9ee965d, code of be7b8c3 (PRE-FIX)
+E       qubesadmin.exc.QubesDaemonCommunicationError: Failed to connect to qubesd service
+PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+FAILED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error - qub...
+1 failed, 1 passed, 4 warnings in 0.09s
+### desktop-linux-manager: tests of 9ee965d, code of 9ee965d (POST-FIX)
+ERROR    qui-disk-space:disk_space.py:401 Failed to check disk usage
+PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+PASSED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error
+2 passed, 4 warnings in 0.07s
+### desktop-linux-manager: tests of 771b68a, code of 9ee965d (PRE-FIX)
+E       AssertionError: assert ['file', 'fil...-kernel', ...] == ['file', 'lin...m', 'vm-pool']
+E         At index 1 diff: 'file' != 'linux-kernel'
+E         Left contains 8 more items, first extra item: 'linux-kernel'
+E         Use -v to get more diff
+ERROR    qui-disk-space:disk_space.py:401 Failed to check disk usage
+PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+PASSED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error
+FAILED qui/tests/test_disk_space.py::test_refresh_reads_each_pool_once - Asse...
+1 failed, 2 passed, 4 warnings in 0.08s
+### desktop-linux-manager: tests of 771b68a, code of 771b68a (POST-FIX)
+ERROR    qui-disk-space:disk_space.py:403 Failed to check disk usage
+PASSED qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+PASSED qui/tests/test_disk_space.py::test_refresh_survives_qubesd_error
+PASSED qui/tests/test_disk_space.py::test_refresh_reads_each_pool_once
+3 passed, 4 warnings in 0.07s
+### desktop-linux-manager: tests of 4aef464, code of 771b68a (PRE-FIX)
+E       AssertionError: assert not [('personal', 'admin.vm.volume.List', None, None), ('personal', 'admin.vm.volume.Info', 'root', None), ('personal', 'a...one), ('personal', 'admin.vm.volume.Info', 'kernel', None), ('pe
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[graphical-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[graphical-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-disabled-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-disabled-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[no-guivm-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[no-guivm-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-unset-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-unset-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_guivm_change[property-set:guivm]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_guivm_change[property-reset:guivm]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_feature_change
+PASSED qui/tests/test_domains.py::test_change_of_qube_without_row[property-set:debug-kwargs0]
+PASSED qui/tests/test_domains.py::test_change_of_qube_without_row[property-set:guivm-kwargs1]
+### desktop-linux-manager: tests of 4aef464, code of 4aef464 (POST-FIX)
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[graphical-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[graphical-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-disabled-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-disabled-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[no-guivm-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[no-guivm-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-unset-widget-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_start[gui-unset-vm-start]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_guivm_change[property-set:guivm]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_guivm_change[property-reset:guivm]
+PASSED qui/tests/test_domains.py::test_gui_actions_on_feature_change
+PASSED qui/tests/test_domains.py::test_change_of_qube_without_row[property-set:debug-kwargs0]
+PASSED qui/tests/test_domains.py::test_change_of_qube_without_row[property-set:guivm-kwargs1]
+PASSED qui/tests/test_domains.py::test_change_of_qube_without_row[domain-feature-set:gui-kwargs2]
+### core-admin-client: tests of 1e5b4b3, code of 9bd168a (PRE-FIX)
+E           AssertionError: Unexpected call ('vm1', 'admin.vm.CurrentState', None, None)
+PASSED qubesadmin/tests/app.py::TC_00_VMCollection::test_014_refresh_keeps_cached_power_state
+FAILED qubesadmin/tests/app.py::TC_00_VMCollection::test_013_refresh_fills_power_state_cache
+1 failed, 1 passed, 66 deselected in 0.10s
+### core-admin-client: tests of 1e5b4b3, code of 1e5b4b3 (POST-FIX)
+PASSED qubesadmin/tests/app.py::TC_00_VMCollection::test_013_refresh_fills_power_state_cache
+PASSED qubesadmin/tests/app.py::TC_00_VMCollection::test_014_refresh_keeps_cached_power_state
+2 passed, 66 deselected in 0.07s
+### desktop-linux-manager: tests of 4aef464, code of 771b68a
+_____________________ test_storage_read_when_tooltip_shown _____________________
+    def test_storage_read_when_tooltip_shown(widget_factory):
+E       AssertionError: assert not [('personal', 'admin.vm.volume.List', None, None), ('personal', 'admin.vm.volume.Info', 'root', None), ('personal', 'a...one), ('personal', 'admin.vm.volume.Info', '
+FAILED qui/tests/test_domains.py::test_storage_read_when_tooltip_shown - Asse...
+1 failed, 15 passed, 5 warnings in 0.23s
+### desktop-linux-manager: tests of 4aef464, code of 4aef464
+PASSED qui/tests/test_domains.py::test_storage_read_when_tooltip_shown
+16 passed, 5 warnings in 0.22s

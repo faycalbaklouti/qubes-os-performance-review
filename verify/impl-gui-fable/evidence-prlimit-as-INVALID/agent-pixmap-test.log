@@ -1,0 +1,24 @@
+### main-prefix: 2ff799a Merge remote-tracking branch 'origin/pr/276' + test files only
+### dummy_driver.c sha1 d8b1a9ff17705d6c6c4545ec4fdb61c10fa78815
+==277606==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==277606==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:18: check] Aborted (core dumped)
+### make check exit status: 2
+### main-postfix: 2c9f372 dummyqbs: grant-share only window backing pixmaps
+### dummy_driver.c sha1 b81c72a93e5f2d6db2b763e3df8d390dca74a838
+==277639==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==277639==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:18: check] Aborted (core dumped)
+### make check exit status: 2
+### release4.3-prefix: a7528d1 version 4.3.21 + test files only
+### dummy_driver.c sha1 d8b1a9ff17705d6c6c4545ec4fdb61c10fa78815
+==277682==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==277682==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:18: check] Aborted (core dumped)
+### make check exit status: 2
+### release4.3-postfix: aecde15 dummyqbs: grant-share only window backing pixmaps
+### dummy_driver.c sha1 b81c72a93e5f2d6db2b763e3df8d390dca74a838
+==277715==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==277715==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:18: check] Aborted (core dumped)
+### make check exit status: 2

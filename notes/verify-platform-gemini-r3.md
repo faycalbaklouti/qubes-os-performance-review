@@ -1,0 +1,85 @@
+# Adversarial Verification Report — `platform` Round 3 Delta (`gemini-r3`)
+
+Verifier: `gemini/gemini-4-carbon` (`__AREA__ = platform`, `__TAG__ = gemini-r3`, Round 3)
+Date: 2026-12-08
+Scope: Short delta review of `xen-blkback` v3 and the separate halted-ring freezable-wait patch (source-level + `objdump` + log verification only; no live lab runs, no heavy host workloads).
+Prior reviews cross-checked:
+- `/srv/qubes-lab/runs/perf-broad-20261208/notes/verify-platform-gemini-r2.md`
+- `/srv/qubes-lab/runs/perf-broad-20261208/notes/verify-platform-fable-r2.md`
+Artifacts reviewed:
+- `/srv/qubes-lab/runs/perf-broad-20261208/patches/platform-linux-xen-blkback-idle-wakeups-v3.patch` (commit `e0c6a95a5985`, tag `blkback-idle-v3`, diffed against tag `blkback-idle-v2` `fd910e36f559`; format-patch SHA-256 `618d94985f29...`, built `v3/xen-blkback.ko` SHA-256 `5b2f3750edb2...`)
+- `/srv/qubes-lab/runs/perf-broad-20261208/patches/platform-linux-xen-blkback-halted-ring-freezable.patch` (commit `0bf1c4234cba`, tag `blkback-halted-ring-freezable`; format-patch SHA-256 `d6bd50f52f55...`, built `freezable-on-stock/xen-blkback.ko` SHA-256 `dff1676f401f...`)
+- `/srv/qubes-lab/runs/perf-broad-20261208/notes/platform.md` (Round-3 changelog and §1.4, §1.6–§1.9)
+- `/srv/qubes-lab/runs/perf-broad-20261208/platform/evidence/live-v3-two-qube.log` (and `live-v3-rc1-two-qube.log`, `v3-build-checkpatch.txt`, `v3-apply-check.txt`, `wheel-model-output.txt`, `jiffies32-model-output.txt`)
+
+---
+
+## Executive Verdict & RFC Readiness
+
+| Deliverable | Round-3 Verdict | RFC / Upstream Readiness & Conditions |
+|---|---|---|
+| **`xen-blkback` v3 patch** (`platform-linux-xen-blkback-idle-wakeups-v3.patch`, `e0c6a95`) | **CONFIRMED — READY FOR `xen-devel` RFC** (`CONDITIONAL SHIP` for Qubes dom0 production) | Every Round-2 issue from Fable (`fable-r2` items 1–4) and Gemini (`gemini-r2` 32-bit multiply & `READ_ONCE(vbd->size)`), plus the newly caught 32-bit `next_lru` wrap hazard, is **soundly fixed** and verified in source, `v3/blkback.o` disassembly, and `live-v3-two-qube.log`. Ready to send as an RFC once `Signed-off-by:` is added. Before shipping in a production Qubes dom0 kernel, complete the §1.8 test matrix (dom0 as backend with 70–80 rings, real S3 suspend/resume, re-running the Round-2 resize/shrinker/freezer/`ufront.py` hostile-frontend suite on v3, and building/running on `7.3.x` `kernel-latest`). |
+| **Halted-ring freezable-wait patch** (`platform-linux-xen-blkback-halted-ring-freezable.patch`, `0bf1c42`) | **CONFIRMED — READY FOR RFC AFTER 1 LIVE FREEZER REPRO** | Source and `freezable-on-stock/blkback.o` audit against Linux `v6.18.64` `wait.h` / `freezer.c` / `sched/core.c` confirm halt semantics are strictly preserved across freeze/thaw with **zero** way for a malicious frontend to resume I/O. Run Fable's `ufront.py` bogus-`req_prod` + `pm_test=freezer` case once against `freezable-on-stock/xen-blkback.ko` before posting, and place it **before** v3 (Patch 1/2, against stock/mainline with `0` line offset) so stable trees can backport it independently. |
+
+---
+
+## Item-by-Item Verdict Table
+
+| # | Check Requested | Verdict | Key Evidence (`file:line`, `objdump`, & Kernel Core Cross-Check) |
+|---|---|---|---|
+| 1 | Two `smp_mb()` barriers (`blkback.c:605`, `blkback.c:715`): pairing, LKMM correctness, x86 / arm64 | **CONFIRMED** | Exact instance of LKMM `tools/memory-model/litmus-tests/R+fencembonceonces.litmus` (`Result: Never`; weakening either `smp_mb()` allows the lost-kick cycle). Also covers the 3-CPU resize-poll `rfe ; mb ; coe ; mb ; fre` cycle via `smp_mb()` A-cumulativity, and covers `reclaim_memory()` on arm64 where `read_lock(&rings_lock)` is only acquire. Verified `lock addl $0x0,-0x4(%rsp)` at `v3/blkback.o+0x2c69` and `+0x2dfe`. |
+| 2 | `persistent_grant_unused_seconds = 0` (`pgrant_timeout == 0`) handling | **CONFIRMED** *(1 minor optional KCSAN/single-load polish note)* | `purge_persistent_gnt()` (`blkback.c:457`) leaves `pgnt_expires_valid = false` when `pgrant_timeout == 0` (eliminating v2's extra rbtree walk per burst), while `xen_blkif_sleep_time()` still trims excess grants at 100 ms (`:630-631`) before sleeping `MAX_JIFFY_OFFSET` (`:639-640`). Minor non-blocking `objdump` nit: `persistent_gnt_timeout()` (`:187-188`) loads `pgrant_timeout` twice (`+0xf14` plain, `+0xf29` `READ_ONCE`); see §2 below. |
+| 3 | Purge at most every 100 ms + idle sleep targeting `max(pgnt_expires, next_lru)` (no later than stock, no busy loop) | **CONFIRMED** | `xen_blkif_pgnt_expired()` is removed; the sole `purge_persistent_gnt()` call (`blkback.c:748-750`) is gated by `time_after_eq(jiffies, ring->next_lru)`. Every path in `xen_blkif_sleep_time()` returns `[1, LONG_MAX]` (never `0`, never `< 0`). Worst-case unmap delay when an approach wakeup refreshes `next_lru` just before `pgnt_expires` is `<= LRU_INTERVAL` (`100 ms`; wheel model `max 96 ms` vs stock `103 ms`; live v3 `[-6 ms, +37 ms]` vs stock at `22` vs `1536` wakeups). |
+| 4 | `pgrant_timeout_jiffies()` 64-bit multiply + `MAX_JIFFY_OFFSET` clamps + `READ_ONCE(vbd->size)` | **CONFIRMED** | `include/linux/jiffies.h:537` `secs_to_jiffies(_secs)` indeed multiplies in `_secs`'s 32-bit `unsigned int` type before casting; `pgrant_timeout_jiffies()` (`blkback.c:179-183`) casts to `u64` first (`imul $0x3e8,%rax,%rax` at `v3/blkback.o+0xf2f, +0x109d`) and clamps to `MAX_JIFFY_OFFSET`. Capping idle sleep to `MAX_JIFFY_OFFSET` (`0x3ffffffffffffffe` at `+0x31bf`) keeps both `now - next_lru` and `|pgnt_expires - next_lru|` `< 2^30 < LONG_MAX` on 32-bit, preventing 24.8-day purge starvation (`jiffies32-model.py` verified against `sleep_timeout.c:93-107` and `timer.c:571-574`). `READ_ONCE(vbd->size)` added at `blkback.c:700` (`+0x2cfe`). |
+| 5 | Freezable-wait patch (`0bf1c42`) for `-EACCES` halt path (halt preserved across freeze/thaw; no frontend I/O resume) | **CONFIRMED** | Verified against `wait.h:301-391`, `sched/wait.c:289-321`, `freezer.c:107-195`, `sched/core.c:2237-2246, 4008-4037`, and `freezable-on-stock/blkback.o+0x2ef5..0x2f35` (`mov $0x2001,%edx`). Zero locks held at `-EACCES` (`lockdep_depth == 0`); `PF_KTHREAD` has no `allow_signal()` (`__int == 0` always); frontend IRQs and kicks only wake `ring->wq` (never `ring->shutdown_wq`); `__thaw_task()` either leaves the thread sleeping in `TASK_INTERRUPTIBLE \| TASK_FREEZABLE` or wakes it into `___wait_event` where `!kthread_should_stop()` immediately re-sleeps; when `kthread_should_stop()` is true, `while (!kthread_should_stop())` exits without calling `do_block_io_op()`. |
+| 6 | Round-3 changelog, §1.6–§1.9 claims/arithmetic, and `platform/evidence/live-v3-two-qube.log` | **CONFIRMED** | Every figure in the §1.6 table (both `v3` `5b2f3750...` and `v3-rc1` `7232e4ac...` columns) and prose (`-6 ms` to `+37 ms` vs stock, `22` vs `1536` wakeups, `9.859 / 10.037 / 10.068 s` param kick) matches `live-v3-two-qube.log` and `live-v3-rc1-two-qube.log` verbatim. Scope limits (v2 tests not yet re-run on v3; freezer one-liner not yet run live; "No security impact demonstrated") are stated accurately. |
+
+---
+
+## Detailed Technical Notes
+
+### 1. Memory Barriers (`blkback.c:605` & `blkback.c:715`)
+- **Sleeping-ring case (`SB` pattern):** `xen_blkif_ring_kick()` writes `ring->kicked = true` (`:606`) and calls `wake_up(&ring->wq)` (`:607`, which acquires `wq->lock` and `p->pi_lock` + `smp_mb__after_spinlock()` before reading `p->__state`), pairing with `prepare_to_wait_event()`'s `wq->lock` and `set_current_state()` (`smp_store_mb(current->__state, state)`) before `READ_ONCE(ring->kicked)` (`:708`).
+- **Already-awake ring case (`R` pattern):** When kick K2 races with a ring thread clearing `ring->kicked` from K1:
+  - Kicker `P0`: `STORE reason (param / buffer_squeeze_end) -> smp_mb() (:605) -> WRITE_ONCE(ring->kicked, true) (:606)`.
+  - Ring thread `P1`: `WRITE_ONCE(ring->kicked, false) (:714) -> smp_mb() (:715) -> LOAD reason (:700, :625-640, :747-760) -> ... -> READ_ONCE(ring->kicked) (:708)`.
+  - For K2 to be lost, `W_P0(kicked, 1)` must precede `W_P1(kicked, 0)` in coherence order (`co`) *and* `P1`'s subsequent `LOAD reason` must read the pre-K2 value (`fr`). That cycle `po ; mb ; coe ; po ; mb ; fre` is precisely `R+fencembonceonces.litmus` (`Result: Never`).
+  - **Why the writer-side `smp_mb()` at `:605` matters on arm64 (and non-MCA architectures):**
+    1. In `reclaim_memory()` (`xenbus.c:974-983`), only `read_lock(&blkif->rings_lock)` separates `WRITE_ONCE(blkif->buffer_squeeze_end, ...)` from `xen_blkif_ring_kick()`. On arm64, `read_lock()` has *acquire* semantics only and permits prior stores to reorder past stores inside the critical section without `:605`.
+    2. In `xen_vbd_size_poll()` (`xenbus.c:539-545`), CPU A updates `bd_nr_sectors`, CPU B (`xen_vbd_size_poll`) *reads* `vbd_sz(vbd)` and kicks, and CPU C (`xen_blkif_schedule`) clears `kicked` and *reads* `vbd_sz(vbd)`. Because `smp_mb()` (`dmb ish` on arm64) is A-cumulative in LKMM (`rfe ; mb`), `W_A(sz) ->_rfe R_B(sz) ->_mb W_B(kicked,1) ->_co W_C(kicked,0) ->_mb R_C(sz)` forbids `R_C(sz)` seeing the stale size.
+    3. Using `smp_store_release(&ring->kicked, true)` instead of `smp_mb()` at `:605` would *not* suffice under LKMM (`release` propagates over `rfe`, not `coe`). Full `smp_mb()` on both sides is exact.
+  - **Corner paths checked:**
+    - If `wait_event_freezable_timeout()` returns `timeout == 0` (`:711`), `___wait_cond_timeout` already verified `READ_ONCE(ring->kicked) == false`; any kick arriving after that leaves `ring->kicked == true` and is consumed immediately on the next iteration without sleeping.
+    - If `kicked && waiting_reqs` (`:718`), `pgnt_expires_valid` is cleared (`:717`), `pending_free_wq` (`:721`) cannot block with a long timeout (when idle `inflight == 0`, so `pending_free` is full; when all slots are in flight `inflight > 0`, `timeout` was already `100 ms`), and execution falls through to `purge_gnt_list:` (`:746`) after `do_block_io_op()`.
+
+### 2. Timeout-0 (`pgrant_timeout == 0`) Handling
+- Fixes Fable's Round-2 inefficiency cleanly: `purge_persistent_gnt()` (`blkback.c:457`) checks `if (!in_use && !scan_used && pgrant_timeout)` so `pgnt_expires_valid` remains `false`, while `xen_blkif_sleep_time()` (`:630-631, :639-640`) still enforces `max_pgrants` / `overflow_max_grants` cleanup at `100 ms` before entering `MAX_JIFFY_OFFSET` sleep.
+- **Minor optional polish from `v3/blkback.o` disassembly (non-blocking):**
+  In `persistent_gnt_timeout()` (`blkback.c:187-188`):
+  ```c
+  return pgrant_timeout && (jiffies - persistent_gnt->last_used >=
+          pgrant_timeout_jiffies());
+  ```
+  Because `pgrant_timeout` is read plainly first and then via `READ_ONCE(pgrant_timeout)` inside `pgrant_timeout_jiffies()`, GCC emits two separate loads (`v3/blkback.o+0xf14` and `+0xf29`; similarly `+0x1081` and `+0x108b` at `:457-458`). If root writes `0` ("unlimited") concurrently between `+0xf14` (reads non-zero) and `+0xf29` (reads `0`), `jiffies - last_used >= 0` (unsigned `jb` at `+0xf3c`) is true and purges the remaining unused grants in that single tree walk (safe: unused grants only, re-mapped on next I/O; `+0x1081/+0x108b` is masked by `:639` and the parameter kick). Since `HZ >= 1` and `MAX_JIFFY_OFFSET >= 1`, `pgrant_timeout_jiffies() == 0` iff `READ_ONCE(pgrant_timeout) == 0`; snapshotting `unsigned long to = pgrant_timeout_jiffies();` once in both places eliminates the double load and makes KCSAN completely quiet.
+
+### 3. 100 ms Purge Rate Limit & `max(pgnt_expires, next_lru)` Sleep Target
+- **At most one purge per `LRU_INTERVAL` (`100 ms`):** `purge_persistent_gnt()` is called only at `blkback.c:749` under `time_after_eq(jiffies, ring->next_lru)`, immediately followed by `ring->next_lru = jiffies + msecs_to_jiffies(LRU_INTERVAL)`.
+- **No busy loop / no negative timeout:** `xen_blkif_sleep_time()` snapshots `now = jiffies` once (`:622`, `v3/blkback.o+0x2d12` `%r13`), returns `lru` (`>= 1`) when `!time_before(now, target)` (`:652-653`), and otherwise computes `left = target - now` in `[1, (unsigned long)LONG_MAX + 1]` and `left - left / 8` in `[1, LONG_MAX]`.
+- **No-later-than-stock unmap bound:** Even in the adversarial phase where an intermediate `7/8` wakeup lands at `pgnt_expires - eps` (`1 <= eps <= 99` ms at `HZ=1000`), runs a non-expiring scan, and pushes `next_lru` to `pgnt_expires + 100 - eps`, `target` becomes `next_lru <= pgnt_expires + 99` ms and the remaining Level-1/Level-0 sleeps land at `<= pgnt_expires + 100` ms (timer-wheel model `max 96 ms`, vs stock `max 103 ms`).
+
+### 4. `pgrant_timeout_jiffies()`, 32-Bit `MAX_JIFFY_OFFSET` Cap, & `READ_ONCE(vbd->size)`
+- **64-bit product + clamp (`blkback.c:179-183`):** Verified `include/linux/jiffies.h:537` (`#define secs_to_jiffies(_secs) (unsigned long)((_secs) * HZ)`), which indeed overflows 32-bit `unsigned int` when `_secs > UINT_MAX / HZ`. `(u64)READ_ONCE(pgrant_timeout) * HZ` cannot overflow `u64` (`<= 4.30e12` at `HZ=1000`), and clamping to `MAX_JIFFY_OFFSET` (`(LONG_MAX >> 1) - 1`) keeps both `persistent_gnt_timeout()` and `ring->pgnt_expires` mutually consistent on 32-bit and 64-bit.
+- **32-bit `next_lru` wraparound (`blkback.c:640`):** Confirmed the Round-3 item 7 finding. With `MAX_SCHEDULE_TIMEOUT` (`sleep_timeout.c:72`, infinite sleep), a 32-bit ring idle for `(2^31 .. 2^32 - 1)` jiffies (`24.86..49.71` days at `HZ=1000`) wakes on new I/O with `(s32)(jiffies - ring->next_lru) < 0` and skips `purge_persistent_gnt()` for up to `24.85` more days. With `MAX_JIFFY_OFFSET` (`1,073,741,822` jiffies = `12.43` days on 32-bit `HZ=1000`), `calc_wheel_index()` (`timer.c:571-574`) wakes once at `WHEEL_TIMEOUT_MAX` (`12.04` days, remaining `> 0`, looping inside `___wait_event`) and expires `schedule_timeout() == 0` at `~12.43..12.45` days (`<< 24.86` days), jumping to `purge_gnt_list` and refreshing `ring->next_lru`. It also ensures `|ring->pgnt_expires - ring->next_lru| <= MAX_JIFFY_OFFSET < LONG_MAX` for `time_before(target, ring->next_lru)` at `:650`.
+  - *Optional 64-bit note:* As `platform.md` Changelog item 7 accurately states, on 64-bit `MAX_JIFFY_OFFSET` (`0x3ffffffffffffffe`) arms a timer that fires at `WHEEL_TIMEOUT_MAX` (`~12.04` days) and re-sleeps inside `___wait_event` without running `xen_blkif_schedule`'s loop. Under default parameters (`feature_persistent=1, pgrant_timeout=60`) `:640` is reached only after 60 s of idleness (negligible); if `pgrant_timeout=0` or `feature_persistent=0`, every idle sleep calls `add_timer()` + `timer_delete_sync()`. `(BITS_PER_LONG < 64) ? MAX_JIFFY_OFFSET : MAX_SCHEDULE_TIMEOUT` is an optional zero-overhead alternative on 64-bit if upstream asks.
+- **`READ_ONCE(vbd->size)` (`blkback.c:700`):** Present and verified (`v3/blkback.o+0x2cfe`).
+
+### 5. Separate Halted-Ring Freezable-Wait Patch (`0bf1c42`, `blkback.c:738-739`)
+- **Freeze/thaw state machine:**
+  - At `ret == -EACCES` (`__do_block_io_op()`, `blkback.c:1341-1346`), the ring thread holds no locks (`p->lockdep_depth == 0`, so `CONFIG_LOCKDEP`'s `WARN_ON_ONCE(debug_locks && p->lockdep_depth)` in `__set_task_frozen()` at `kernel/freezer.c:135` cannot fire).
+  - `wait_event_freezable(ring->shutdown_wq, kthread_should_stop())` queues on `ring->shutdown_wq` with `TASK_INTERRUPTIBLE | TASK_FREEZABLE` (`0x2001`, verified at `freezable-on-stock/blkback.o+0x2f0e`).
+  - During `freeze_kernel_threads()`, `__set_task_frozen()` transitions `p->__state` to `TASK_FROZEN` and saves `0x2001` in `p->saved_state` (or if `p` is still on-CPU transitioning into the wait, `freeze_task()` wakes `TASK_NORMAL`, `___wait_event` re-checks `kthread_should_stop() == false`, schedules out in `0x2001`, and freezes on the next pass).
+  - During `__thaw_task()` (`kernel/freezer.c:190-195`), `__restore_freezer_state()` restores `p->__state = 0x2001` in place without even waking the thread (or, if `p->saved_state` was cleared to `TASK_RUNNING` by a concurrent wakeup while frozen, wakes `p` after `schedule()` inside `___wait_event`, where `if (kthread_should_stop())` is `false` and the loop immediately re-enters `schedule()` in `0x2001`).
+- **Impossibility of frontend I/O resumption:**
+  - `ring->xenblkd` is a `PF_KTHREAD` that never calls `allow_signal()`, and `freeze_task()` never sends fake signals to `PF_KTHREAD` (`freezer.c:161-164`), so `prepare_to_wait_event()` always returns `__int == 0` (cannot exit via `-ERESTARTSYS`).
+  - Frontend event-channel notifications (`blkif_notify_work`) and backend kicks (`xen_blkif_ring_kick`) wake `ring->wq`, not `ring->shutdown_wq`.
+  - Even on a spurious wakeup on `ring->shutdown_wq`, `___wait_event` cannot exit its `for (;;)` loop until `kthread_should_stop()` returns `true` (`xen_blkif_disconnect()` -> `kthread_stop()`). Once `kthread_should_stop()` is `true` and `wait_event_freezable()` returns, execution completes one tail pass (`:741-761`) and immediately exits `while (!kthread_should_stop())` (`:697`), terminating the kthread without ever calling `do_block_io_op()` again.

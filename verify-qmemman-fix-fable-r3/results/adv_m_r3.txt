@@ -1,0 +1,20 @@
+[base] M3 restart: targets before {'0': 4096, '1': 4908, '2': 4908, '3': 1200, '4': 1200}, read back from xenstore {'0': 4080, '1': 4892, '2': 4892, '3': 1184, '4': 1184}; setmaxmem after the initial meminfo events for []; after a later real change for ['0', '1', '2', '3', '4'] (applied 1)
+[base] K3 Xen free 71 MiB; qube 4 writes a 400-digit meminfo; request_mem(free + 1 GiB) response: []; lock free True
+[r3final] M1 postponed=True; 120 s of failing has_unknown_domains(): calls 24, gaps [5.0] s, timers pending 1, applied 0, lock free True
+[r3final] M1 ... 10 s after it works again: applied 1, timers pending 0, flag False, deferred None
+[r3final] M2 postponed=True; domain_getinfo fails 60 s: timer runs 1, timers pending 0, deferred None, lock free True
+[r3final] M2 ... xc works again, one meminfo event + 10 s: applied 1
+[r3final] M3 restart: targets before {'0': 4096, '1': 4908, '2': 4908, '3': 1200, '4': 1200}, read back from xenstore {'0': 4080, '1': 4892, '2': 4892, '3': 1184, '4': 1184}; setmaxmem after the initial meminfo events for ['0', '1', '2', '3', '4']; after a later real change for ['0', '1', '2', '3', '4'] (applied 2)
+[r3final] K3 Xen free 71 MiB; qube 4 writes a 400-digit meminfo; request_mem(free + 1 GiB) response: []; lock free True
+[r3series] M1 postponed=True; 120 s of failing has_unknown_domains(): calls 24, gaps [5.0] s, timers pending 1, applied 0, lock free True
+[r3series] M1 ... 10 s after it works again: applied 1, timers pending 0, flag False, deferred None
+[r3series] M2 postponed=True; domain_getinfo fails 60 s: timer runs 1, timers pending 0, deferred None, lock free True
+[r3series] M2 ... xc works again, one meminfo event + 10 s: applied 1
+[r3series] M3 restart: targets before {'0': 4096, '1': 4908, '2': 4908, '3': 1200, '4': 1200}, read back from xenstore {'0': 4080, '1': 4892, '2': 4892, '3': 1184, '4': 1184}; setmaxmem after the initial meminfo events for ['0', '1', '2', '3', '4']; after a later real change for ['0', '1', '2', '3', '4'] (applied 2)
+[r3series] K3 Xen free 71 MiB; qube 4 writes a 400-digit meminfo; request_mem(free + 1 GiB) response: [b'OK\n']; lock free True
+[r3series43] M1 postponed=True; 120 s of failing has_unknown_domains(): calls 24, gaps [5.0] s, timers pending 1, applied 0, lock free True
+[r3series43] M1 ... 10 s after it works again: applied 1, timers pending 0, flag False, deferred None
+[r3series43] M2 postponed=True; domain_getinfo fails 60 s: timer runs 1, timers pending 0, deferred None, lock free True
+[r3series43] M2 ... xc works again, one meminfo event + 10 s: applied 1
+[r3series43] M3 restart: targets before {'0': 4096, '1': 4908, '2': 4908, '3': 1200, '4': 1200}, read back from xenstore {'0': 4080, '1': 4892, '2': 4892, '3': 1184, '4': 1184}; setmaxmem after the initial meminfo events for ['0', '1', '2', '3', '4']; after a later real change for ['0', '1', '2', '3', '4'] (applied 2)
+[r3series43] K3 Xen free 71 MiB; qube 4 writes a 400-digit meminfo; request_mem(free + 1 GiB) response: [b'OK\n']; lock free True

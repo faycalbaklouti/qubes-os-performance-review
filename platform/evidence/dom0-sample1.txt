@@ -1,0 +1,128 @@
+# interval=30.0s threads=672 sum_voluntary_switches/s=725.5 ctxt/s=1434.7 forks/s=5.99
+# vol/s  invol/s  cpu%   tid  lastcpu  name
+   16.15   0.00  0.100     3376 cpu6   virtxend
+   15.98   0.00  0.100     3225 cpu7   xenconsoled
+   13.98   0.00  0.000       16 cpu5   rcu_preempt
+   13.85   0.00  0.033     5220 cpu3   6.xvda-0
+   10.55   0.00  0.200  1542263 cpu8   qubesd
+    9.99   0.03  0.067     3584 cpu3   meminfo-writer
+    9.86   0.03  0.033     5221 cpu1   6.xvda-1
+    9.69   0.00  0.033     4603 cpu5   3.xvda-1
+    9.66   0.00  0.000  2428229 cpu3   200.xvda-0
+    9.62   0.00  0.033     4606 cpu9   3.xvdc-0
+    9.62   0.00  0.033     4599 cpu2   1.xvdc-1
+    9.62   0.00  0.033     4246 cpu8   2.xvdb-0
+    9.62   0.00  0.033  2427882 cpu8   199.xvda-1
+    9.62   0.00  0.000     5222 cpu8   6.xvdb-0
+    9.62   0.00  0.000     4893 cpu7   5.xvdd-0
+    9.62   0.00  0.000     4608 cpu2   3.xvdd-0
+    9.62   0.00  0.000     4607 cpu2   3.xvdc-1
+    9.62   0.00  0.000     4605 cpu5   3.xvdb-1
+    9.62   0.00  0.000     4596 cpu8   1.xvdb-0
+    9.62   0.00  0.000     4517 cpu3   4.xvdd-0
+    9.62   0.00  0.000  2428236 cpu9   200.xvdd-1
+    9.62   0.00  0.000  2428234 cpu1   200.xvdc-1
+    9.62   0.00  0.000  2428232 cpu4   200.xvdb-1
+    9.62   0.00  0.000  2428230 cpu9   200.xvda-1
+    9.62   0.00  0.000  2427887 cpu8   199.xvdd-0
+    9.62   0.00  0.000  2427885 cpu9   199.xvdc-0
+    9.62   0.00  0.000  2427884 cpu3   199.xvdb-1
+    9.62   0.00  0.000  2427881 cpu4   199.xvda-0
+    9.59   0.03  0.033     4604 cpu9   3.xvdb-0
+    9.59   0.03  0.000     4602 cpu0   3.xvda-0
+    9.59   0.00  0.100  2427883 cpu2   199.xvdb-0
+    9.59   0.00  0.033     5227 cpu6   6.xvdd-1
+    9.59   0.00  0.033     4890 cpu7   5.xvdb-1
+    9.59   0.00  0.033     4598 cpu4   1.xvdc-0
+    9.59   0.00  0.033     4597 cpu6   1.xvdb-1
+    9.59   0.00  0.033     4595 cpu9   1.xvda-1
+    9.59   0.00  0.033     4594 cpu7   1.xvda-0
+    9.59   0.00  0.033     4516 cpu8   4.xvdc-0
+    9.59   0.00  0.033     4514 cpu3   4.xvda-0
+    9.59   0.00  0.033     4248 cpu2   2.xvdd-0
+    9.59   0.00  0.033     4247 cpu2   2.xvdc-0
+    9.59   0.00  0.033     4245 cpu7   2.xvda-0
+    9.59   0.00  0.033  2428231 cpu1   200.xvdb-0
+    9.59   0.00  0.033  2427888 cpu0   199.xvdd-1
+    9.59   0.00  0.033  2427886 cpu7   199.xvdc-1
+    9.59   0.00  0.000     5226 cpu8   6.xvdd-0
+    9.59   0.00  0.000     5225 cpu9   6.xvdc-1
+    9.59   0.00  0.000     5224 cpu1   6.xvdc-0
+    9.59   0.00  0.000     5223 cpu5   6.xvdb-1
+    9.59   0.00  0.000     4894 cpu8   5.xvdd-1
+    9.59   0.00  0.000     4892 cpu8   5.xvdc-1
+    9.59   0.00  0.000     4891 cpu1   5.xvdc-0
+    9.59   0.00  0.000     4889 cpu2   5.xvdb-0
+    9.59   0.00  0.000     4888 cpu1   5.xvda-1
+    9.59   0.00  0.000     4887 cpu7   5.xvda-0
+    9.59   0.00  0.000     4609 cpu9   3.xvdd-1
+    9.59   0.00  0.000     4601 cpu8   1.xvdd-1
+    9.59   0.00  0.000     4600 cpu9   1.xvdd-0
+    9.59   0.00  0.000     4515 cpu9   4.xvdb-0
+    9.59   0.00  0.000  2428235 cpu6   200.xvdd-0
+    9.59   0.00  0.000  2428233 cpu0   200.xvdc-0
+    9.29   0.17  0.033  2421583 cpu4   kworker/u40:4-kcryptd-252:0-1
+    9.26   0.23  0.033  2421297 cpu4   kworker/u40:2-dm-thin
+    8.62   0.00  0.033     2232 cpu3   dmcrypt_write/252:0
+    4.79   0.07  0.000  2428240 cpu5   kworker/u40:9-events_unbound
+    4.36   0.00  0.000     3111 cpu9   qmemmand
+    3.93   0.03  0.033  2428239 cpu9   kworker/u40:6-kcryptd-252:0-1
+    3.26   0.00  0.033     3195 cpu6   xenstored
+    3.00   0.00  0.599  2421765 cpu0   sshd-session
+    2.83   0.00  0.033  2421595 cpu3   kworker/3:2-mm_percpu_wq
+    2.40   0.00  0.033  2405662 cpu7   kworker/7:1-events
+    2.40   0.00  0.000  2347796 cpu2   kworker/2:1-events
+    2.10   0.00  0.000  2388681 cpu9   kworker/9:1-mm_percpu_wq
+    2.06   0.00  0.033  2427892 cpu5   kworker/5:1-mm_percpu_wq
+    2.00   0.00  0.033  2421602 cpu1   kworker/1:1-events
+    2.00   0.00  0.000       87 cpu0   kcompactd0
+    2.00   0.00  0.000     3371 cpu5   qmemmand
+    1.96   0.00  0.000  2370299 cpu4   kworker/4:0-mm_percpu_wq
+    1.93   0.00  0.033  2414396 cpu8   kworker/8:2-events
+    1.93   0.00  0.000  2398340 cpu6   kworker/6:0-mm_percpu_wq
+    1.86   0.00  0.000  2422881 cpu0   kworker/0:1-events
+    1.66   0.00  0.000     3380 cpu7   rpc-virtxend
+    1.66   0.00  0.000     3378 cpu5   rpc-virtxend
+    1.56   0.00  0.033     3379 cpu4   rpc-virtxend
+    1.56   0.00  0.000     3377 cpu0   rpc-virtxend
+    1.53   0.00  0.000     3381 cpu0   rpc-virtxend
+    1.46   0.00  0.000     3386 cpu2   prio-rpc-virtxe
+    1.46   0.00  0.000     3385 cpu2   prio-rpc-virtxe
+    1.46   0.00  0.000     3384 cpu3   prio-rpc-virtxe
+    1.46   0.00  0.000     3383 cpu8   prio-rpc-virtxe
+# interrupts/s (total, per-cpu) for sources > 1/s
+24         83.5  [83 0 0 0 0 0 0 0 0 0]  xen-percpu -virq timer0
+28         67.2  [67 0 0 0 0 0 0 0 0 0]  xen-percpu -ipi callfuncsingle0
+30         97.3  [0 97 0 0 0 0 0 0 0 0]  xen-percpu -virq timer1
+33         53.9  [0 54 0 0 0 0 0 0 0 0]  xen-percpu -ipi callfuncsingle1
+35        115.5  [0 0 116 0 0 0 0 0 0 0]  xen-percpu -virq timer2
+36          1.1  [0 0 1 0 0 0 0 0 0 0]  xen-percpu -ipi resched2
+38         61.3  [0 0 61 0 0 0 0 0 0 0]  xen-percpu -ipi callfuncsingle2
+40        104.8  [0 0 0 105 0 0 0 0 0 0]  xen-percpu -virq timer3
+41          1.2  [0 0 0 1 0 0 0 0 0 0]  xen-percpu -ipi resched3
+43         45.9  [0 0 0 46 0 0 0 0 0 0]  xen-percpu -ipi callfuncsingle3
+45         87.6  [0 0 0 0 88 0 0 0 0 0]  xen-percpu -virq timer4
+48         53.5  [0 0 0 0 53 0 0 0 0 0]  xen-percpu -ipi callfuncsingle4
+50        109.3  [0 0 0 0 0 109 0 0 0 0]  xen-percpu -virq timer5
+53         50.3  [0 0 0 0 0 50 0 0 0 0]  xen-percpu -ipi callfuncsingle5
+55         73.8  [0 0 0 0 0 0 74 0 0 0]  xen-percpu -virq timer6
+56          1.2  [0 0 0 0 0 0 1 0 0 0]  xen-percpu -ipi resched6
+58         55.5  [0 0 0 0 0 0 56 0 0 0]  xen-percpu -ipi callfuncsingle6
+60        106.8  [0 0 0 0 0 0 0 107 0 0]  xen-percpu -virq timer7
+63         46.6  [0 0 0 0 0 0 0 47 0 0]  xen-percpu -ipi callfuncsingle7
+65        109.6  [0 0 0 0 0 0 0 0 110 0]  xen-percpu -virq timer8
+68         64.3  [0 0 0 0 0 0 0 0 64 0]  xen-percpu -ipi callfuncsingle8
+70        110.4  [0 0 0 0 0 0 0 0 0 110]  xen-percpu -virq timer9
+73         58.3  [0 0 0 0 0 0 0 0 0 58]  xen-percpu -ipi callfuncsingle9
+88          1.8  [0 0 0 0 0 2 0 0 0 0]  xen-pirq -msi-x virtio1-virtqueues
+94          2.2  [0 0 0 0 0 2 0 0 0 0]  xen-pirq -msi-x virtio0-request
+96          4.2  [0 0 0 0 0 0 0 4 0 0]  xen-pirq -msi-x virtio0-request
+161         4.4  [0 0 0 0 4 0 0 0 0 0]  xen-dyn-lateeoi -event blkif-backend
+164        17.1  [0 0 0 0 0 0 0 17 0 0]  xen-dyn-lateeoi -event evtchn:xenconsoled
+RES         8.9  [0 1 1 1 1 1 1 1 1 1]  Rescheduling interrupts
+CAL       556.8  [67 54 61 46 53 50 56 47 64 58]  Function call interrupts
+# softirqs/s (total, per-cpu)
+TIMER       234.3  [19 20 24 28 18 26 14 28 33 26]
+NET_RX        0.7  [0 0 0 0 0 0 1 0 0 0]
+SCHED       328.5  [48 34 35 33 29 33 24 29 32 32]
+RCU          97.9  [10 9 10 9 9 10 10 10 11 10]

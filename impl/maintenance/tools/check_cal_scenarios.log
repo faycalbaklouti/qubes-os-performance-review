@@ -1,0 +1,31 @@
+== 1. upstream main, new tests
+E       assert [10.5, nan, i...nf, -inf, ...] == [10.5, 0.0, 42.0, 100.0]
+E                   ValueError: could not convert string to float: '   '
+E                       IndexError: list index out of range
+E       assert False
+E       AssertionError: assert 14436 <= (6 * (200 + 2))
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited
+FAILED vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui
+FAILED vmupdate/tests/test_vmupdate.py::test_progress_lines_grow_linearly - A...
+4 failed in 0.11s
+== 2. upstream main + reviewer prototype (proposed-vmupdate-progress-lines.diff), new tests
+E       assert [10.5, nan, i...nf, -inf, ...] == [10.5, 0.0, 42.0, 100.0]
+E                   ValueError: could not convert string to float: '   '
+E                       IndexError: list index out of range
+E       ValueError: cannot convert float NaN to integer
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited
+FAILED vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui
+3 failed, 1 passed in 0.07s
+== 3. upstream main + commit B only (no validation in _collect_stderr), new tests
+E       assert [10.5, nan, i...nf, -inf, ...] == [10.5, 0.0, 42.0, 100.0]
+E                   ValueError: could not convert string to float: '   '
+E                       IndexError: list index out of range
+E       assert False
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited
+FAILED vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui
+3 failed, 1 passed in 0.06s
+== 4. both commits (= perf/maintenance), new tests
+4 passed in 0.03s

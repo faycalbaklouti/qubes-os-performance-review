@@ -1,0 +1,308 @@
+
+### 2026-12-08T03:35:33Z create throwaway qubes
+
+### 2026-12-08T03:37:45Z qubes started
+pb-platform-1                              282  1484     2     -b----     123.4
+pb-platform-2                              283   400     2     r-----      53.9
+
+### 2026-12-08T03:37:45Z copy helpers + modules to pb-platform-1
+9790033a139fcaf42fb06f16d66f94a3781e9ec7b90b2df5e3674e87a8a65445  /root/pb/xen-blkback-v2.ko
+
+### 2026-12-08T03:37:47Z backend setup (stock xen-blkback from the qube's modules.img)
+6.18.64-1.qubes.fc41.x86_64
+2
+/dev/loop0
+xen_blkback            69632  0
+stock taint=0 has_poll=0
+/sys/module/xen_blkback/parameters/max_queues:2
+/sys/module/xen_blkback/parameters/persistent_grant_unused_seconds:60
+/sys/module/xen_blkback/parameters/max_persistent_grants:1056
+/sys/module/xen_blkback/parameters/max_buffer_pages:1024
+pb-platform-1:loop0  Block_Storage: hosted by pb-platform-1 /tmp/pbdisk.img  
+
+### 2026-12-08T03:37:57Z A: STOCK: attach, wait 75 s (grants of the initial probe expire), idle 60 s
+xvdi present, 131072 sectors, queues=2
+
+### 2026-12-08T03:37:58Z attached pb-platform-1:loop0 -> pb-platform-2 in 1.4 s
+=== A-stock-idle 2026-12-08T03:39:12Z taint=0
+# threads: 283.xvdi-0=1089 283.xvdi-1=1090
+t=   5.0 48 48
+t=  10.0 48 48
+t=  15.0 48 48
+t=  20.0 48 48
+t=  25.0 48 48
+t=  30.0 48 49
+t=  35.1 48 48
+t=  40.1 48 48
+t=  45.1 48 48
+t=  50.1 48 48
+t=  55.1 49 48
+t=  60.1 48 48
+# per-thread wakeups/s over 60.1s: 283.xvdi-0=9.60 283.xvdi-1=9.60
+# total wakeups/s: 19.21
+# whole-qube over 60s: CAL/s=18 timer-virq/s=126 ctxt/s=113
+
+### 2026-12-08T03:40:14Z A: STOCK: purge timing
+big read cpu0 ok
+big read cpu1 ok
+single 4k read cpu0 ok (5 s later)
+single 4k read cpu1 ok (5 s later)
+# per-thread wakeups/s over 80.0s: 283.xvdi-0=9.61 283.xvdi-1=9.61
+# total wakeups/s: 19.22
+[A-stock] frontend events: 18, first 267.897721, last of burst 1 268.016546, last 273.063974
+[A-stock] purge work at 328.018297 = end of burst 1 + 60.002 s = last event + 54.954 s (kworker/1:3-535)
+[A-stock] purge work at 328.114098 = end of burst 1 + 60.098 s = last event + 55.050 s (kworker/0:3-1170)
+[A-stock] purge work at 333.107292 = end of burst 1 + 65.091 s = last event + 60.043 s (kworker/0:3-1170)
+[A-stock] purge work at 333.115445 = end of burst 1 + 65.099 s = last event + 60.051 s (kworker/1:3-535)
+[A-stock] ring thread wake-ups after the last frontend event: 1536
+283.xvdi-0@+0.506 283.xvdi-1@+0.523 283.xvdi-0@+0.612 283.xvdi-1@+0.627 283.xvdi-0@+0.715 283.xvdi-1@+0.731 283.xvdi-0@+0.819 283.xvdi-1@+0.835 283.xvdi-0@+0.922 283.xvdi-1@+0.939 283.xvdi-0@+1.028 283.xvdi-1@+1.042 283.xvdi-0@+1.132 283.xvdi-1@+1.146 283.xvdi-0@+1.234 283.xvdi-1@+1.250 283.xvdi-0@+1.338 283.xvdi-1@+1.355 283.xvdi-0@+1.442 283.xvdi-1@+1.459 283.xvdi-0@+1.546 283.xvdi-1@+1.563 283.xvdi-0@+1.650 283.xvdi-1@+1.667 283.xvdi-0@+1.754 283.xvdi-1@+1.771 283.xvdi-0@+1.858 283.xvdi-1@+1.875 283.xvdi-0@+1.963 283.xvdi-1@+1.979 283.xvdi-0@+2.066 283.xvdi-1@+2.085 283.xvdi-0@+2.170 283.xvdi-1@+2.186 283.xvdi-0@+2.274 283.xvdi-1@+2.290 283.xvdi-0@+2.378 283.xvdi-1@+2.394 283.xvdi-0@+2.48
+
+
+### 2026-12-08T03:41:41Z detach rc=0 in 0.2 s
+
+### 2026-12-08T03:41:46Z swap to v2 module
+RMMOD_STOCK_OK
+INSMOD_V2_OK
+v2 taint=12288 has_poll=5 has_kick_all=2
+
+### 2026-12-08T03:41:47Z B: V2: attach, wait 75 s, idle 60 s, size-poll runs
+xvdi present, 131072 sectors, queues=2
+
+### 2026-12-08T03:41:48Z attached pb-platform-1:loop0 -> pb-platform-2 in 0.8 s
+=== B-v2-idle 2026-12-08T03:43:02Z taint=12288
+# threads: 283.xvdi-0=1331 283.xvdi-1=1332
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.0 0 0
+t=  20.0 0 0
+t=  25.0 0 0
+t=  30.0 0 0
+t=  35.0 0 0
+t=  40.1 0 0
+t=  45.1 0 0
+t=  50.1 0 0
+t=  55.1 0 0
+t=  60.1 0 0
+# per-thread wakeups/s over 60.1s: 283.xvdi-0=0.00 283.xvdi-1=0.00
+# total wakeups/s: 0.00
+# whole-qube over 60s: CAL/s=10 timer-virq/s=102 ctxt/s=94
+size-poll work runs in 10 s (1 VBD attached): 96
+
+### 2026-12-08T03:44:14Z C: V2: heavy frontend I/O with checksums (6 x 32 MiB O_DIRECT write + read back, then 2 parallel buffered jobs)
+HEAVYIO ok=8 bad=0 written=224MiB read=224MiB elapsed=5.6s
+
+### 2026-12-08T03:44:20Z D1: V2: ring wakeups for 100 s after the heavy I/O (unused grants expire 60 s after last use)
+=== D1-v2-after-heavy-io 2026-12-08T03:44:19Z taint=12288
+# threads: 283.xvdi-0=1331 283.xvdi-1=1332
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.0 0 0
+t=  20.0 0 0
+t=  25.0 0 0
+t=  30.0 0 0
+t=  35.0 0 0
+t=  40.0 0 0
+t=  45.1 0 0
+t=  50.1 0 0
+t=  55.1 0 0
+t=  60.1 12 12
+t=  65.1 0 0
+t=  70.1 0 0
+t=  75.1 0 0
+t=  80.1 0 0
+t=  85.1 0 0
+t=  90.1 0 0
+t=  95.1 0 0
+t= 100.1 0 0
+# per-thread wakeups/s over 100.1s: 283.xvdi-0=0.12 283.xvdi-1=0.12
+# total wakeups/s: 0.24
+# whole-qube over 100s: CAL/s=9 timer-virq/s=101 ctxt/s=93
+
+### 2026-12-08T03:46:00Z D2: V2: purge timing
+big read cpu0 ok
+big read cpu1 ok
+single 4k read cpu0 ok (5 s later)
+single 4k read cpu1 ok (5 s later)
+# per-thread wakeups/s over 80.0s: 283.xvdi-0=0.15 283.xvdi-1=0.15
+# total wakeups/s: 0.30
+[D2-v2] frontend events: 20, first 614.589438, last of burst 1 614.703900, last 619.747312
+[D2-v2] purge work at 674.632242 = end of burst 1 + 59.928 s = last event + 54.885 s (kworker/0:3-1170)
+[D2-v2] purge work at 674.705256 = end of burst 1 + 60.001 s = last event + 54.958 s (kworker/1:1-35)
+[D2-v2] purge work at 674.739350 = end of burst 1 + 60.035 s = last event + 54.992 s (kworker/0:3-1170)
+[D2-v2] purge work at 674.810615 = end of burst 1 + 60.107 s = last event + 55.063 s (kworker/1:1-35)
+[D2-v2] purge work at 679.735888 = end of burst 1 + 65.032 s = last event + 59.989 s (kworker/0:3-1170)
+[D2-v2] purge work at 679.751251 = end of burst 1 + 65.047 s = last event + 60.004 s (kworker/1:1-35)
+[D2-v2] ring thread wake-ups after the last frontend event: 24
+283.xvdi-1@+50.896 283.xvdi-0@+50.896 283.xvdi-0@+54.417 283.xvdi-1@+54.479 283.xvdi-0@+54.831 283.xvdi-0@+54.879 283.xvdi-0@+54.885 283.xvdi-1@+54.903 283.xvdi-1@+54.952 283.xvdi-1@+54.958 283.xvdi-0@+54.991 283.xvdi-1@+55.063 283.xvdi-0@+55.095 283.xvdi-1@+55.167 283.xvdi-0@+59.599 283.xvdi-1@+59.599 283.xvdi-0@+59.945 283.xvdi-1@+59.959 283.xvdi-0@+59.984 283.xvdi-0@+59.988 283.xvdi-1@+59.995 283.xvdi-1@+60.003 283.xvdi-0@+60.094 283.xvdi-1@+60.111 
+
+
+### 2026-12-08T03:47:27Z P: V2: lowering persistent_grant_unused_seconds to 10 while grants are mapped and the rings sleep
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+param written at uptime 704.04
+P: last frontend event 702.065253; kick_all calls: 1
+P: purge work at 711.829749 = last event + 9.764 s
+P: purge work at 711.937984 = last event + 9.873 s
+P: purge work at 712.016269 = last event + 9.951 s
+P: purge work at 712.042005 = last event + 9.977 s
+P: purge work at 712.122269 = last event + 10.057 s
+P: purge work at 712.146130 = last event + 10.081 s
+
+### 2026-12-08T03:47:58Z F: V2: memory-pressure kick (drop_caches runs the xenbus backend shrinker)
+drop_caches #1 at ~6.5s
+drop_caches #2 at ~12.5s
+# per-thread wakeups/s over 20.2s: 283.xvdi-0=0.10 283.xvdi-1=0.10
+# total wakeups/s: 0.20
+reclaim_memory calls: 10  ring kicks: 2
+   kick bash-1643 737.543268:
+   kick bash-1643 737.543273:
+
+### 2026-12-08T03:48:18Z E: V2: online resize while the rings sleep (all rings are kicked)
+# per-thread wakeups/s over 4.0s: 283.xvdi-0=0.00 283.xvdi-1=0.00
+# total wakeups/s: 0.00
+losetup -c at uptime 754.54..754.57; ring kicks: 2 (      2 kworker/0:3-1170 )
+[  755.149870] xen-blkback: VBD Resize: new size 196608
+[  755.154677] xen-blkback: VBD Resize: new size 196608
+frontend xvdi size now: 196608 sectors (expect 196608)
+NEW AREA (80-88 MiB) DATA_OK
+
+### 2026-12-08T03:48:27Z S: V2: reconnect with a pending size change, 10 cycles (rings are published while the size poll kicks)
+unbound resized to 97 MiB with no rings; cycle 1: frontend size  (expect 198656)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+unbound resized to 98 MiB with no rings; cycle 2: frontend size  (expect 200704)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+unbound resized to 99 MiB with no rings; cycle 3: frontend size  (expect 202752)
+   READ FAILED
+dd: failed to open '/dev/xvdi': No such file or directory
+unbound resized to 100 MiB with no rings; cycle 4: frontend size  (expect 204800)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+unbound resized to 101 MiB with no rings; cycle 5: frontend size  (expect 206848)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+unbound resized to 102 MiB with no rings; cycle 6: frontend size  (expect 208896)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+unbound resized to 103 MiB with no rings; cycle 7: frontend size  (expect 210944)
+   READ FAILED
+dd: failed to open '/dev/xvdi': No such file or directory
+unbound resized to 104 MiB with no rings; cycle 8: frontend size  (expect 212992)
+   READ FAILED
+dd: failed to open '/dev/xvdi': No such file or directory
+unbound resized to 105 MiB with no rings; cycle 9: frontend size  (expect 215040)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+unbound resized to 106 MiB with no rings; cycle 10: frontend size  (expect 217088)
+dd: failed to open '/dev/xvdi': No such file or directory
+   READ FAILED
+
+### 2026-12-08T03:50:32Z G1: V2: freezer with idle rings; wait 70 s first so the grants are gone
+# per-thread wakeups/s over 5.0s: 
+# total wakeups/s: 0.00
+FREEZER G1-v2-idle: rc=0 elapsed=5.66s
+[  960.056681] Freezing user space processes completed (elapsed 0.004 seconds)
+[  960.058570] Freezing remaining freezable tasks
+[  960.060650] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  960.061838] PM: suspend debug: Waiting for 5 second(s).
+SMALLIO cpu0 DATA_OK
+dd: error writing '/dev/xvdi': No space left on device
+cmp: EOF on ‘-’ which is empty
+SMALLIO cpu1 DATA_MISMATCH
+
+### 2026-12-08T03:51:54Z G2: V2: freezer while the frontend is doing I/O
+FREEZER G2-v2-busy: rc=0 elapsed=5.95s
+[  976.878536] Freezing user space processes completed (elapsed 0.002 seconds)
+[  976.880494] Freezing remaining freezable tasks
+[  976.882506] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  976.883819] PM: suspend debug: Waiting for 5 second(s).
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+dd: error writing '/dev/xvdi': No space left on device
+G2 frontend: 100 writes, errors=37, slowest write 0.03s
+SMALLIO cpu0 DATA_OK
+dd: error writing '/dev/xvdi': No space left on device
+SMALLIO cpu1 DATA_MISMATCH
+cmp: EOF on ‘-’ which is empty
+
+### 2026-12-08T03:52:30Z R: V2: 3 detach/attach cycles with I/O
+
+### 2026-12-08T03:52:30Z detach rc=0 in 0.2 s
+XVDI MISSING
+
+### 2026-12-08T03:53:36Z attached pb-platform-1:loop0 -> pb-platform-2 in 61.2 s
+SMALLIO cpu0 DATA_OK
+dd: error writing '/dev/xvdi': No space left on device
+cmp: EOF on ‘-’ which is empty
+SMALLIO cpu1 DATA_MISMATCH
+
+### 2026-12-08T03:53:37Z detach rc=0 in 0.3 s
+XVDI MISSING
+
+### 2026-12-08T03:54:43Z attached pb-platform-1:loop0 -> pb-platform-2 in 61.1 s
+SMALLIO cpu0 DATA_OK
+dd: error writing '/dev/xvdi': No space left on device
+cmp: EOF on ‘-’ which is empty
+SMALLIO cpu1 DATA_MISMATCH
+
+### 2026-12-08T03:54:44Z detach rc=0 in 0.2 s
+XVDI MISSING
+
+### 2026-12-08T03:55:50Z attached pb-platform-1:loop0 -> pb-platform-2 in 61.1 s
+SMALLIO cpu0 DATA_OK
+dd: error writing '/dev/xvdi': No space left on device
+cmp: EOF on ‘-’ which is empty
+SMALLIO cpu1 DATA_MISMATCH
+
+### 2026-12-08T03:55:51Z H: teardown, unload v2 module, restore stock
+
+### 2026-12-08T03:55:51Z detach rc=0 in 0.2 s
+size-poll work runs in 5 s with no VBD: 0
+RMMOD_V2_OK
+stock restored, has_poll=0
+--- backend kernel log, problem lines:
+--- end (taint=12288)
+--- frontend kernel log, problem lines:
+--- end
+
+### 2026-12-08T03:56:02Z done
+
+### 2026-12-08T03:56:02Z cleanup: removing pb-platform-1 pb-platform-2
+remaining pb-platform qubes: 0
+
+### 2026-12-08T03:56:19Z cleanup done

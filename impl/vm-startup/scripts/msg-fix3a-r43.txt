@@ -1,0 +1,27 @@
+Do not update app menus of disposables removed on shutdown
+
+qvm-appmenus does not create menu entries or icons for a DispVM with
+auto_cleanup=True: appmenus_create() and appicons_create() return early
+for it, and the menu offers the applications of its disposable template
+instead. Updating its menus only creates an empty
+~/.local/share/qubes-appmenus/<name> directory and runs
+"xdg-desktop-menu forceupdate", but it costs a qubes.UpdateAppMenusFor
+call to the GUI qube (in dom0: runuser, a login shell and a qvm-appmenus
+run that makes several Admin API calls).
+
+Worse, the domain-create-on-disk handler awaits this update, so every
+new disposable (qvm-run --dispvm, "open in disposable", qrexec calls to
+@dispvm) is started only after it has finished. In a nested test setup
+(Xen in KVM, slower than real hardware) the time between "Creating
+directory" and "Starting qube" was 0.96 s, filled by two such runs:
+copying the menu-items feature of the disposable template to the new
+disposable schedules another one in the background.
+
+Skip menu updates of such disposables in all handlers, including the
+appmenus-dispvm feature handlers, which on this branch do not check
+template_for_dispvms (a disposable copies appmenus-dispvm from its
+template). Named disposables (auto_cleanup=False) and other qubes are
+handled as before. Menu removal is not changed: a disposable may still
+have menu entries created while it had auto_cleanup=False.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

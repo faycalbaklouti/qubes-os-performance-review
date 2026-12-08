@@ -1,0 +1,94 @@
+From da8eefab7e8130ac43e93c90603b063155e4cb16 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:45:19 +0000
+Subject: [PATCH 2/2] Do not remove app menus of disposables that never had any
+
+A disposable created with auto_cleanup=True never gets menu entries
+(see the previous commit), but qubes.RemoveAppMenusFor was still called
+for it when it was removed, and also when it got the "internal" feature:
+mark_preload() sets it on every preloaded disposable, and disposables
+copy it from an internal disposable template like default-mgmt-dvm.
+
+Remember the disposables created with auto_cleanup=True and skip these
+removals for them. A disposable is forgotten as soon as its auto_cleanup
+property changes, because it may get menu entries then. Disposables that
+already existed when qubesd started (no domain-init event) keep getting
+their menus removed as before. As the set is keyed by name, check also
+that the qube being handled is an auto-cleanup disposable, so that a
+named qube still being removed while a new disposable reuses its name
+keeps its menus removed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubesappmenusext/__init__.py | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/qubesappmenusext/__init__.py b/qubesappmenusext/__init__.py
+index 797a447..50b6c44 100644
+--- a/qubesappmenusext/__init__.py
++++ b/qubesappmenusext/__init__.py
+@@ -39,6 +39,9 @@ class AppmenusExtension(qubes.ext.Extension):
+         super(AppmenusExtension, self).__init__(*args)
+         self.log = logging.getLogger('appmenus')
+         self.vm_tasks = defaultdict(list)
++        # Names of disposables created with auto_cleanup=True, which did not
++        # change since: they never had menu entries, nothing to remove.
++        self.vms_without_appmenus = set()
+ 
+     async def run_as_user(self, command):
+         """
+@@ -115,6 +118,22 @@ class AppmenusExtension(qubes.ext.Extension):
+                 self.log.error("Failed to remove appmenus for '%s' in '%s': %s",
+                     vm_name, guivm.name, sanitize_stderr_for_log(e.stderr))
+ 
++    def has_no_appmenus(self, vm):
++        return is_auto_cleanup_dispvm(vm) and \
++            vm.name in self.vms_without_appmenus
++
++    @qubes.ext.handler('domain-init')
++    def on_domain_init(self, vm, event, **kwargs):
++        if is_auto_cleanup_dispvm(vm):
++            self.vms_without_appmenus.add(vm.name)
++        else:
++            self.vms_without_appmenus.discard(vm.name)
++
++    @qubes.ext.handler('property-set:auto_cleanup',
++                       'property-reset:auto_cleanup')
++    def on_auto_cleanup_change(self, vm, event, **kwargs):
++        self.vms_without_appmenus.discard(vm.name)
++
+     @qubes.ext.handler('domain-create-on-disk')
+     async def create_on_disk(self, vm, event):
+         if is_auto_cleanup_dispvm(vm):
+@@ -161,6 +180,9 @@ class AppmenusExtension(qubes.ext.Extension):
+         # wait for any pending appmenu operations to complete
+         # before removing appmenus
+         await self.collect_pending_tasks(vm)
++        if self.has_no_appmenus(vm):
++            self.vms_without_appmenus.discard(vm.name)
++            return
+         await self.remove_appmenus(vm.name, vm.guivm)
+ 
+     @qubes.ext.handler('property-set:label')
+@@ -188,7 +210,8 @@ class AppmenusExtension(qubes.ext.Extension):
+         if vm.app.vmm.offline_mode:
+             return
+         self.collect_done_tasks(vm)
+-        if oldvalue and oldvalue != newvalue:
++        if oldvalue and oldvalue != newvalue and \
++                not self.has_no_appmenus(vm):
+             self.vm_tasks[vm.name].append(
+                 asyncio.ensure_future(self.remove_appmenus(vm.name, oldvalue)))
+         if not is_auto_cleanup_dispvm(vm):
+@@ -242,6 +265,8 @@ class AppmenusExtension(qubes.ext.Extension):
+             oldvalue=None):
+         if vm.app.vmm.offline_mode:
+             return
++        if self.has_no_appmenus(vm):
++            return
+         self.collect_done_tasks(vm)
+         if value:
+             self.vm_tasks[vm.name].append(
+-- 
+2.43.0
+

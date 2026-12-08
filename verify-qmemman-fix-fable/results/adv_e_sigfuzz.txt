@@ -1,0 +1,3 @@
+states 150000 regimes {'enough': 138890, 'low': 11110} counts {'both': 51017, 'neither': 39215, 'old_only': 5414, 'new_only': 516, 'urgent': 53838} old_only by regime {'enough': 5390, 'low': 24}
+in old-only cases (old code balances, patch skips): max memory a qube would have gained in total 74 MiB, max transfer 149 MiB, max deficit below pref of a qube that would gain memory 2479 MiB, max xenfree-50MiB 8317 MiB
+worst state (total MiB, n, regime, xenfree-50, transfer, net): (8192, 27, 'enough', 82, 149, 0)

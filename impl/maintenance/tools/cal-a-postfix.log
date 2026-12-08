@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-linux/../venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-linux
+plugins: platformdirs-4.14.9
+collecting ... collected 10 items
+
+vmupdate/tests/test_qube_connection.py::test_wait_for_shutdown_when_vm_started_by_update PASSED [ 10%]
+vmupdate/tests/test_qube_connection.py::test_do_not_wait_for_shutdown_without_assigned_pci PASSED [ 20%]
+vmupdate/tests/test_qube_connection.py::test_do_not_shutdown_if_vm_was_already_running PASSED [ 30%]
+vmupdate/tests/test_qube_connection.py::test_limited_lines_cuts_long_lines_and_line_count PASSED [ 40%]
+vmupdate/tests/test_qube_connection.py::test_limited_lines_byte_count PASSED [ 50%]
+vmupdate/tests/test_qube_connection.py::test_limited_lines_last_line_without_newline PASSED [ 60%]
+vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited PASSED [ 70%]
+vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress PASSED [ 80%]
+vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui PASSED [ 90%]
+vmupdate/tests/test_qube_connection.py::test_read_limited PASSED         [100%]
+
+============================== 10 passed in 0.03s ==============================

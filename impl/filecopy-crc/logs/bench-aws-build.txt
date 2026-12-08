@@ -1,0 +1,7 @@
+### 2026-12-08T02:38:43Z ip-172-31-28-42  Intel(R) Xeon(R) 6975P-C nproc=16 load=4.44 4.36 4.47
+### branch: 67757b0 qrexec-lib: copy file data in 64 KiB chunks 84b9171 qrexec-lib: compute the file copy CRC-32 eight bytes at a time  base caf6beb; gcc 13.3.0
+stock: crc32.c 7f2f49fefd25 copy-file.c 20b322a52bd4 char buf[4096]
+crc: crc32.c daec9def9539 copy-file.c 20b322a52bd4 char buf[4096]
+buf: crc32.c 7f2f49fefd25 copy-file.c e07b7f5ff68d char buf[65536]
+both: crc32.c daec9def9539 copy-file.c e07b7f5ff68d char buf[65536]
+badcrc: crc32.c 6f87cffa44b9 copy-file.c e07b7f5ff68d char buf[65536]

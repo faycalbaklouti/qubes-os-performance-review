@@ -1,0 +1,162 @@
+
+### 2026-12-08T05:29:35Z create throwaway qubes
+
+### 2026-12-08T05:30:38Z qubes started
+pb-platform-1                                7  1484     2     -b----      49.4
+pb-platform-2                                8   400     2     r-----      33.8
+
+### 2026-12-08T05:30:38Z copy helpers + modules to pb-platform-1
+5b2f3750edb2da87bc5e9c012a7e61f89b8a308eb1109df0cdfcc67c5092133c  /root/pb/xen-blkback-v3.ko
+
+### 2026-12-08T05:30:40Z backend setup (stock xen-blkback from the qube's modules.img)
+6.18.64-1.qubes.fc41.x86_64
+2
+/dev/loop0
+xen_blkback            69632  0
+stock taint=0 has_poll=0
+/sys/module/xen_blkback/parameters/max_queues:2
+/sys/module/xen_blkback/parameters/persistent_grant_unused_seconds:60
+/sys/module/xen_blkback/parameters/max_persistent_grants:1056
+/sys/module/xen_blkback/parameters/max_buffer_pages:1024
+pb-platform-1:loop0  Block_Storage: hosted by pb-platform-1 /tmp/pbdisk.img  
+
+### 2026-12-08T05:30:49Z A: STOCK: attach, wait 75 s (grants of the initial probe expire), idle 60 s
+xvdi present, 131072 sectors, queues=2
+
+### 2026-12-08T05:30:50Z attached pb-platform-1:loop0 -> pb-platform-2 in 1.0 s
+=== A-stock-idle 2026-12-08T05:32:05Z taint=0
+# threads: 8.xvdi-0=769 8.xvdi-1=770
+t=   5.0 48 48
+t=  10.0 48 48
+t=  15.0 49 49
+t=  20.0 48 48
+t=  25.0 48 48
+t=  30.0 48 48
+t=  35.0 48 48
+t=  40.0 48 48
+t=  45.1 48 48
+t=  50.1 48 48
+t=  55.1 48 48
+t=  60.1 48 49
+# per-thread wakeups/s over 60.1s: 8.xvdi-0=9.61 8.xvdi-1=9.62
+# total wakeups/s: 19.23
+# whole-qube over 60s: CAL/s=17 timer-virq/s=118 ctxt/s=106
+
+### 2026-12-08T05:33:05Z A: STOCK: purge timing
+big read cpu0 ok
+big read cpu1 ok
+single 4k read cpu0 ok (5 s later)
+single 4k read cpu1 ok (5 s later)
+# per-thread wakeups/s over 80.0s: 8.xvdi-0=9.61 8.xvdi-1=9.61
+# total wakeups/s: 19.22
+[A-stock] frontend events: 18, first 206.122402, last of burst 1 206.231338, last 211.274222
+[A-stock] purge work at 266.186288 = end of burst 1 + 59.955 s = last event + 54.912 s (kworker/1:1-35)
+[A-stock] purge work at 266.303564 = end of burst 1 + 60.072 s = last event + 55.029 s (kworker/1:1-35)
+[A-stock] purge work at 271.279772 = end of burst 1 + 65.048 s = last event + 60.006 s (kworker/0:1-10)
+[A-stock] purge work at 271.295694 = end of burst 1 + 65.064 s = last event + 60.021 s (kworker/1:1-35)
+[A-stock] ring thread wake-ups after the last frontend event: 1536
+8.xvdi-0@+0.510 8.xvdi-1@+0.518 8.xvdi-0@+0.613 8.xvdi-1@+0.621 8.xvdi-0@+0.718 8.xvdi-1@+0.727 8.xvdi-0@+0.822 8.xvdi-1@+0.831 8.xvdi-0@+0.925 8.xvdi-1@+0.933 8.xvdi-0@+1.030 8.xvdi-1@+1.037 8.xvdi-0@+1.134 8.xvdi-1@+1.141 8.xvdi-0@+1.239 8.xvdi-1@+1.245 8.xvdi-0@+1.343 8.xvdi-1@+1.349 8.xvdi-0@+1.446 8.xvdi-1@+1.454 8.xvdi-0@+1.550 8.xvdi-1@+1.558 8.xvdi-0@+1.653 8.xvdi-1@+1.661 8.xvdi-0@+1.759 8.xvdi-1@+1.765 8.xvdi-0@+1.862 8.xvdi-1@+1.869 8.xvdi-0@+1.967 8.xvdi-1@+1.973 8.xvdi-0@+2.070 8.xvdi-1@+2.078 8.xvdi-0@+2.173 8.xvdi-1@+2.182 8.xvdi-0@+2.277 8.xvdi-1@+2.286 8.xvdi-0@+2.381 8.xvdi-1@+2.389 8.xvdi-0@+2.486 8.xvdi-1@+2.494 8.xvdi-0@+2.590 8.xvdi-1@+2.598 8.xvdi-0@+2.693 8.xvdi-1@+2.
+
+
+### 2026-12-08T05:34:32Z detach rc=0 in 0.2 s
+
+### 2026-12-08T05:34:37Z swap to v3 module
+RMMOD_STOCK_OK
+INSMOD_V3_OK
+v3 taint=12288 has_poll=5 has_kick_all=2
+
+### 2026-12-08T05:34:38Z B: V3: attach, wait 75 s, idle 60 s, size-poll runs
+xvdi present, 131072 sectors, queues=2
+
+### 2026-12-08T05:34:39Z attached pb-platform-1:loop0 -> pb-platform-2 in 0.8 s
+=== B-v3-idle 2026-12-08T05:35:54Z taint=12288
+# threads: 8.xvdi-0=989 8.xvdi-1=990
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.0 0 0
+t=  20.0 0 0
+t=  25.0 0 0
+t=  30.0 0 0
+t=  35.0 0 0
+t=  40.0 0 0
+t=  45.0 0 0
+t=  50.0 0 0
+t=  55.0 0 0
+t=  60.1 0 0
+# per-thread wakeups/s over 60.1s: 8.xvdi-0=0.00 8.xvdi-1=0.00
+# total wakeups/s: 0.00
+# whole-qube over 60s: CAL/s=9 timer-virq/s=95 ctxt/s=87
+size-poll work runs in 10 s (1 VBD attached): 96
+
+### 2026-12-08T05:37:05Z C: V3: heavy frontend I/O with checksums (6 x 32 MiB O_DIRECT write + read back, then 2 parallel buffered jobs)
+HEAVYIO ok=8 bad=0 written=224MiB read=224MiB elapsed=5.8s
+
+### 2026-12-08T05:37:11Z D1: V3: ring wakeups for 100 s after the heavy I/O (unused grants expire 60 s after last use)
+=== D1-v3-after-heavy-io 2026-12-08T05:37:12Z taint=12288
+# threads: 8.xvdi-0=989 8.xvdi-1=990
+t=   5.0 0 0
+t=  10.0 0 0
+t=  15.0 0 0
+t=  20.0 0 0
+t=  25.0 0 0
+t=  30.0 0 0
+t=  35.0 0 0
+t=  40.0 0 0
+t=  45.0 0 0
+t=  50.1 0 0
+t=  55.1 1 1
+t=  60.1 10 9
+t=  65.1 0 0
+t=  70.1 0 0
+t=  75.1 0 0
+t=  80.1 0 0
+t=  85.1 0 0
+t=  90.1 0 0
+t=  95.1 0 0
+t= 100.1 0 0
+# per-thread wakeups/s over 100.1s: 8.xvdi-0=0.11 8.xvdi-1=0.10
+# total wakeups/s: 0.21
+# whole-qube over 100s: CAL/s=8 timer-virq/s=95 ctxt/s=85
+
+### 2026-12-08T05:38:52Z D2: V3: purge timing
+big read cpu0 ok
+big read cpu1 ok
+single 4k read cpu0 ok (5 s later)
+single 4k read cpu1 ok (5 s later)
+# per-thread wakeups/s over 80.0s: 8.xvdi-0=0.14 8.xvdi-1=0.14
+# total wakeups/s: 0.27
+[D2-v3] frontend events: 20, first 552.828572, last of burst 1 552.962973, last 558.011216
+[D2-v3] purge work at 612.941738 = end of burst 1 + 59.979 s = last event + 54.931 s (kworker/0:1-10)
+[D2-v3] purge work at 613.028681 = end of burst 1 + 60.066 s = last event + 55.017 s (kworker/1:3-1044)
+[D2-v3] purge work at 618.054489 = end of burst 1 + 65.092 s = last event + 60.043 s (kworker/0:1-10)
+[D2-v3] purge work at 618.060488 = end of burst 1 + 65.098 s = last event + 60.049 s (kworker/1:3-1044)
+[D2-v3] ring thread wake-ups after the last frontend event: 22
+8.xvdi-1@+51.877 8.xvdi-0@+51.878 8.xvdi-0@+54.502 8.xvdi-1@+54.629 8.xvdi-0@+54.829 8.xvdi-1@+54.916 8.xvdi-0@+54.925 8.xvdi-0@+54.930 8.xvdi-1@+55.012 8.xvdi-1@+55.017 8.xvdi-0@+55.039 8.xvdi-1@+55.124 8.xvdi-1@+59.557 8.xvdi-0@+59.558 8.xvdi-0@+59.942 8.xvdi-1@+59.948 8.xvdi-0@+60.038 8.xvdi-0@+60.043 8.xvdi-1@+60.045 8.xvdi-1@+60.049 8.xvdi-0@+60.148 8.xvdi-1@+60.157 
+
+
+### 2026-12-08T05:40:19Z P: V3: lowering persistent_grant_unused_seconds to 10 while grants are mapped and the rings sleep
+SMALLIO cpu0 DATA_OK
+SMALLIO cpu1 DATA_OK
+param written at uptime 642.36
+P: last frontend event 639.953604; kick_all calls: 1
+P: purge work at 649.812693 = last event + 9.859 s
+P: purge work at 649.990620 = last event + 10.037 s
+P: purge work at 650.021493 = last event + 10.068 s
+
+### 2026-12-08T05:40:49Z H: teardown, unload v3 module, restore stock
+
+### 2026-12-08T05:40:49Z detach rc=0 in 0.2 s
+size-poll work runs in 5 s with no VBD: 0
+RMMOD_V3_OK
+stock restored, has_poll=0
+--- backend kernel log, problem lines:
+--- end (taint=12288)
+--- frontend kernel log, problem lines:
+--- end
+
+### 2026-12-08T05:41:00Z done
+
+### 2026-12-08T05:41:00Z cleanup: removing pb-platform-1 pb-platform-2
+remaining pb-platform qubes: 0
+
+### 2026-12-08T05:41:16Z cleanup done

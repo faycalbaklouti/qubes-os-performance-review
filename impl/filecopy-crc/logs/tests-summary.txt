@@ -1,0 +1,17 @@
+# 2026-12-08T02:59:51Z branch f9deb3a f83ee6f on caf6beb
+upstream                 gcc    san   filecopy-test BUG: copy_file() copied 197608 bytes in 49 chunks, the first of 4096 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes exit status: 134 
+upstream-crctest         gcc    san   filecopy-test exit status: 0 
+commit1                  gcc    san   filecopy-test exit status: 0 
+commit1-fulltest         gcc    san   filecopy-test BUG: copy_file() copied 197608 bytes in 49 chunks, the first of 4096 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes exit status: 134 
+final                    gcc    san   filecopy-test exit status: 0 
+final                    clang  san   filecopy-test exit status: 0 
+upstream                 clang  san   filecopy-test BUG: copy_file() copied 197608 bytes in 49 chunks, the first of 4096 bytes; expected 4 chunks: 3 of 65536 bytes and 1 of 1000 bytes exit status: 134 
+final                    gcc    plain check         exit status: 0 
+final                    gcc    san   check         exit status: 0 
+mut-table-entry          gcc    san   filecopy-test BUG: byte value: CRC 0xcd6af425, expected 0xcd6af435 (previous value 0xffffffff, 16 bytes) exit status: 134 
+mut-swapped-tables       gcc    san   filecopy-test BUG: check value: CRC 0x728a3474, expected 0xcbf43926 (previous value 0x0, 9 bytes) exit status: 134 
+mut-no-32bit-guard       gcc    san   filecopy-test BUG: NULL buffer: CRC 0x0, expected 0x100000000 (previous value 0x100000000, 0 bytes) exit status: 134 
+mut-null-returns-0       gcc    san   filecopy-test BUG: NULL buffer: CRC 0x0, expected 0x1 (previous value 0x1, 0 bytes) exit status: 134 
+mut-tail-off-by-one      gcc    san   filecopy-test BUG: check value: CRC 0x9ae0daaf, expected 0xcbf43926 (previous value 0x0, 9 bytes) exit status: 134 
+mut-unbounded-read       gcc    san   filecopy-test filecopy-test: filecopy-test.c:257: test_copy_file_regular: Assertion `lseek(infd, 0, SEEK_CUR) == (off_t)size' failed. exit status: 134 
+m32 compile: OK, ELF 32-bit LSB relocatable, Intel 80386

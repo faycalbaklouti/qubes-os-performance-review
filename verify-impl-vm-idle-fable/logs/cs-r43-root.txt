@@ -1,0 +1,66 @@
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/verify-impl-vm-idle-fable/trees/r43
+plugins: asyncio-1.5.0, platformdirs-4.14.9
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_connecting 2026-12-08 04:36:16.787 qrexec-agent[170168]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170181)
+2026-12-08 04:36:16.797 qrexec-agent[170168]: qrexec-agent-data.c:309:handle_new_process_common: pid 170181 exited with 0
+SIGTERM root/connecting/data: exited=False
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_exec_cmdline_data 2026-12-08 04:36:16.860 qrexec-agent[170194]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170196)
+2026-12-08 04:36:19.087 qrexec-agent[170194]: qrexec-agent-data.c:309:handle_new_process_common: pid 170196 exited with 0
+SIGTERM root/exec_cmdline/data(in ppoll): exited=False
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_exec_cmdline_logger 2026-12-08 04:36:19.150 qrexec-agent[170209]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170211)
+2026-12-08 04:36:19.416 qrexec-agent[170209]: qrexec-agent-data.c:309:handle_new_process_common: pid 170211 exited with 0
+SIGTERM root/exec_cmdline/logger: exited=True
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_exec_cmdline_pam_wrapper 2026-12-08 04:36:19.477 qrexec-agent[170224]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170226)
+2026-12-08 04:36:21.697 qrexec-agent[170224]: qrexec-agent-data.c:309:handle_new_process_common: pid 170226 exited with 0
+SIGTERM root/exec_cmdline/pam-wrapper: exited=False
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_exec_cmdline_service 2026-12-08 04:36:21.759 qrexec-agent[170241]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170243)
+2026-12-08 04:36:21.973 qrexec-agent[170241]: qrexec-agent-data.c:309:handle_new_process_common: pid 170243 exited with 143
+SIGTERM root/exec_cmdline/service: exited=True
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_just_exec_logger 2026-12-08 04:36:22.081 qrexec-agent[170256]: qrexec-agent-data.c:184:handle_just_exec: executed (nowait): /tmp/tmpdyb221hy/rpc/qubes.Service qubes.Service domX (pid 170258)
+SIGTERM root/just_exec/logger: exited=True
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_just_exec_pam_wrapper 2026-12-08 04:36:22.805 qrexec-agent[170271]: qrexec-agent-data.c:184:handle_just_exec: executed (nowait): /tmp/tmpl0cr2fhi/rpc/qubes.Service qubes.Service domX (pid 170273)
+SIGTERM root/just_exec/pam-wrapper: exited=False
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_just_exec_service 2026-12-08 04:36:25.483 qrexec-agent[170286]: qrexec-agent-data.c:184:handle_just_exec: executed (nowait): /tmp/tmp9kw1g3gr/rpc/qubes.Service qubes.Service domX (pid 170288)
+SIGTERM root/just_exec/service: exited=True
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_sigterm_wait_for_session 2026-12-08 04:36:26.655 qrexec-agent[170302]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170304)
+2026-12-08 04:36:26.665 qrexec-agent[170302]: qrexec-agent-data.c:309:handle_new_process_common: pid 170304 exited with 0
+SIGTERM root/wait_for_session/child: exited=True
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_state_connecting 2026-12-08 04:36:27.042 qrexec-agent[170317]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170321)
+2026-12-08 04:36:27.053 qrexec-agent[170317]: qrexec-agent-data.c:309:handle_new_process_common: pid 170321 exited with 0
+STATE root/connecting/data: name=qrexec-agent SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x1000144c0
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_state_exec_cmdline 2026-12-08 04:36:27.113 qrexec-agent[170334]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170336)
+2026-12-08 04:36:27.327 qrexec-agent[170334]: qrexec-agent-data.c:309:handle_new_process_common: pid 170336 exited with 0
+STATE root/exec_cmdline/data(in ppoll): name=qrexec-agent SigBlk=0x0 SigIgn=0x1000 SigCgt=0x1000146c0
+STATE root/exec_cmdline/logger: name=logger SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x0
+STATE root/exec_cmdline/pam-wrapper: name=qrexec-agent SigBlk=0x0 SigIgn=0x0 SigCgt=0x1000046c0
+STATE root/exec_cmdline/service: name=qubes.Service SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_state_just_exec 2026-12-08 04:36:27.387 qrexec-agent[170349]: qrexec-agent-data.c:184:handle_just_exec: executed (nowait): /tmp/tmpoj748kwo/rpc/qubes.Service qubes.Service domX (pid 170351)
+STATE root/just_exec/logger: name=logger SigBlk=0x10000 SigIgn=0x1000 SigCgt=0x0
+STATE root/just_exec/pam-wrapper: name=qrexec-agent SigBlk=0x0 SigIgn=0x0 SigCgt=0x1000046c0
+STATE root/just_exec/service: name=qubes.Service SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+PASSED
+qrexec/tests/socket/test_vmidle_childstate.py::TestChildState::test_state_wait_for_session 2026-12-08 04:36:28.460 qrexec-agent[170365]: qrexec-agent-data.c:274:handle_new_process_common: executed: root:QUBESRPC qubes.Service domX (pid 170367)
+2026-12-08 04:36:28.470 qrexec-agent[170365]: qrexec-agent-data.c:309:handle_new_process_common: pid 170367 exited with 0
+STATE root/wait_for_session/child: name=qubes.WaitForSe SigBlk=0x0 SigIgn=0x1000 SigCgt=0x10002
+PASSED
+
+============================= 13 passed in 14.10s ==============================

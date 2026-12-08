@@ -1,0 +1,76 @@
+diff --git a/qubesadmin/tests/tools/qvm_template.py b/qubesadmin/tests/tools/qvm_template.py
+index 449740a..76971b4 100644
+--- a/qubesadmin/tests/tools/qvm_template.py
++++ b/qubesadmin/tests/tools/qvm_template.py
+@@ -240,13 +240,13 @@ class TC_00_qvm_template(qubesadmin.tests.QubesTestCase):
+         self.assertEqual(ret, True)
+         # pylint: disable=unnecessary-dunder-call
+         self.assertEqual(mock_popen.mock_calls, [
+-            mock.call(['rpm2archive', '-'],
++            mock.call(['rpm2archive', '-n', '-'],
+                 stdin=mock.ANY,
+                 stdout=subprocess.PIPE),
+             mock.call().__enter__(),
+             mock.call([
+                     'tar',
+-                    'xz',
++                    'x',
+                     '-C',
+                     dirpath,
+                     './var/lib/qubes/vm-templates/test-vm/',
+@@ -313,13 +313,13 @@ class TC_00_qvm_template(qubesadmin.tests.QubesTestCase):
+                 self.assertEqual(ret, False)
+                 # pylint: disable=unnecessary-dunder-call
+                 self.assertEqual(mock_popen.mock_calls, [
+-                    mock.call(['rpm2archive', '-'],
++                    mock.call(['rpm2archive', '-n', '-'],
+                         stdin=mock.ANY,
+                         stdout=subprocess.PIPE),
+                     mock.call().__enter__(),
+                     mock.call([
+                             'tar',
+-                            'xz',
++                            'x',
+                             '-C',
+                             dirpath,
+                             './var/lib/qubes/vm-templates/test-vm/',
+diff --git a/qubesadmin/tools/qvm_template.py b/qubesadmin/tools/qvm_template.py
+index a31c91a..c381f7a 100644
+--- a/qubesadmin/tools/qvm_template.py
++++ b/qubesadmin/tools/qvm_template.py
+@@ -841,12 +841,14 @@ def extract_rpm(name: str, path: str, target: str) -> bool:
+     :return: Whether the extraction succeeded
+     """
+     with open(path, 'rb') as pkg_f:
+-        with subprocess.Popen(['rpm2archive', "-"],
++        # -n: plain tar output; by default rpm2archive gzip-compresses the
++        # whole payload, which tar then has to decompress again
++        with subprocess.Popen(['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE) as rpm2archive:
+             # `-D` is GNUism
+             with subprocess.Popen([
+-                'tar', 'xz', '-C', target, f'.{PATH_PREFIX}/{name}/',
++                'tar', 'x', '-C', target, f'.{PATH_PREFIX}/{name}/',
+                 '--exclude=root.img.part.?[!0]',
+                 '--exclude=root.img.part.[!0]0'
+             ], stdin=rpm2archive.stdout, stdout=subprocess.DEVNULL) as tar:
+diff --git a/qubesadmin/tools/qvm_template_postprocess.py b/qubesadmin/tools/qvm_template_postprocess.py
+index de9e503..8dfb1c5 100644
+--- a/qubesadmin/tools/qvm_template_postprocess.py
++++ b/qubesadmin/tools/qvm_template_postprocess.py
+@@ -101,12 +101,12 @@ def import_root_img(vm, source_dir):
+             #    (generated using an RPM spec file with a glob pattern
+             #    POSIX-required to sort matching files + tar preserves order)
+             with subprocess.Popen(
+-                ['rpm2archive', '-'],
++                ['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE
+             ) as rpm2archive:
+                 with subprocess.Popen(
+-                    ['tar', 'xzSOf', '-', '--wildcards', '*/root.img.part.*'],
++                    ['tar', 'xSOf', '-', '--wildcards', '*/root.img.part.*'],
+                     stdin=rpm2archive.stdout,
+                     stdout=subprocess.PIPE
+                 ) as tar_parts:

@@ -1,0 +1,732 @@
+From be9ed4663703a6546f18021cc243da43974af891 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:22:33 +0000
+Subject: [PATCH] qmemman: do not re-balance surplus memory on every meminfo
+ update
+
+do_balance() runs on every meminfo update (a qube's used memory changed
+by 30 MB) and recomputes the targets of all qubes proportionally to
+pref_mem(). A small change in one qube therefore re-targets every qube,
+and with plenty of free memory the transfer is amplified by
+total/sum(pref). On real machines this moves GiBs of memory back and
+forth per minute; the debug log attached to QubesOS/qubes-issues#11121
+shows 4.3 balances/s, 2.2 GiB/s of target changes and qmemmand sleeping
+in the do_balance() wait loop (with GLOBAL_LOCK held) 78% of the time,
+while the balloon drivers in the qubes burn CPU following the targets.
+
+Two things make it worse than intended:
+
+- is_balance_req_significant() adds abs(xenfree - XEN_FREE_MEM_LEFT),
+  but balance() leaves 0.1% of the balanced memory free on purpose (and
+  any memory no qube can take because all are at their maxmem). The
+  fixed 150 MiB threshold thus shrinks with RAM (by ~65 MiB on 64 GiB,
+  to nothing at ~150 GiB), and unassignable free memory makes every
+  update significant. Count the net memory the request takes from (or
+  gives back to) Xen free memory instead.
+
+- Requests that only redistribute surplus memory are applied
+  immediately. Apply them at most once per
+  MIN_SURPLUS_BALANCE_INTERVAL_S (5s): the first one after a quiet
+  period is applied at once, later ones are postponed to the end of the
+  interval (later updates do not move it) and recomputed then from the
+  current state, from a timer in qmemmand. Requests that give memory to
+  a qube below its pref_mem(), requests made when Xen free memory is
+  too low and requests made when there is not enough memory for every
+  qube's pref_mem() are still applied immediately. do_balloon() (VM
+  start) is not changed.
+
+Write qmemman-avail-mem also when a balance is skipped or postponed, so
+it stays current, and when do_balance() stops waiting for a slow donor,
+schedule the rest of the balance instead of waiting for the next
+meminfo update.
+
+Related to QubesOS/qubes-issues#11121
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/qmemman/systemstate.py |  95 ++++++--
+ qubes/tests/qmemman.py       | 413 +++++++++++++++++++++++++++++++++++
+ qubes/tools/qmemmand.py      |  46 +++-
+ 3 files changed, 538 insertions(+), 16 deletions(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 8aa3f0cf..fdd78aa9 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -41,6 +41,9 @@ CHECK_PERIOD_S = 3
+ CHECK_MB_S = 100
+ MIN_TOTAL_MEMORY_TRANSFER = 150 * 1024 * 1024
+ MIN_MEM_CHANGE_WHEN_UNDER_PREF = 15 * 1024 * 1024
++#: minimum time between two balances that only redistribute surplus memory,
++#: see :py:meth:`SystemState.postpone_balance`
++MIN_SURPLUS_BALANCE_INTERVAL_S = 5
+ #: number of loop iterations for CHECK_PERIOD_S seconds
+ CHECK_PERIOD = max(1, int((CHECK_PERIOD_S + 0.0) / BALLOON_DELAY))
+ #: number of free memory bytes expected to get during CHECK_PERIOD_S
+@@ -58,6 +61,10 @@ class SystemState:
+         self.xc: xen.lowlevel.xc.xc = None
+         self.xs: xen.lowlevel.xs.xs = None
+         self.all_phys_mem: int = 0
++        #: time.monotonic() of the last balance that set memory targets
++        self.last_balance_time: Optional[float] = None
++        #: time.monotonic() when a postponed balance is due, or None
++        self.deferred_balance_time: Optional[float] = None
+ 
+     def init(self) -> None:
+         self.xc = xen.lowlevel.xc.xc()
+@@ -396,17 +403,9 @@ class SystemState:
+         )
+         self.do_balance()
+ 
+-    # Is the computed balance request big enough so that we do not trash with
+-    # small adjustments.
+-    def is_balance_req_significant(self, memset_reqs, xenfree) -> bool:
+-        self.log.debug(
+-            "is_balance_req_significant(memset_reqs={}, xenfree={})".format(
+-                memset_reqs, xenfree
+-            )
+-        )
+-
+-        total_mem_transfer = 0
+-
++    # Does the computed balance request give memory to a domain below its
++    # preferred memory, or is Xen free memory too low?
++    def is_balance_req_urgent(self, memset_reqs, xenfree) -> bool:
+         # If xenfree to low, return immediately.
+         if XEN_FREE_MEM_LEFT - xenfree > MIN_MEM_CHANGE_WHEN_UNDER_PREF:
+             self.log.debug("xenfree is too low, returning")
+@@ -415,7 +414,6 @@ class SystemState:
+         for domid, memset in memset_reqs:
+             last_target = self.dom_dict[domid].last_target
+             mem_change = memset - last_target
+-            total_mem_transfer += abs(mem_change)
+             pref = qubes.qmemman.algo.pref_mem(self.dom_dict[domid])
+ 
+             if (
+@@ -426,14 +424,69 @@ class SystemState:
+                     "dom {} is below pref, allowing balance".format(domid)
+                 )
+                 return True
++        return False
++
++    # Is the computed balance request big enough so that we do not trash with
++    # small adjustments.
++    def is_balance_req_significant(self, memset_reqs, xenfree) -> bool:
++        self.log.debug(
++            "is_balance_req_significant(memset_reqs={}, xenfree={})".format(
++                memset_reqs, xenfree
++            )
++        )
++
++        if self.is_balance_req_urgent(memset_reqs, xenfree):
++            return True
++
++        total_mem_transfer = 0
++        # Memory that the request takes from (or gives back to) Xen free
++        # memory. Do not use the distance of xenfree from XEN_FREE_MEM_LEFT:
++        # balance() leaves 0.1% of the balanced memory (and any memory above
++        # all domains' maxmem) free on purpose, so that distance never goes
++        # to zero and would make every small request significant.
++        total_mem_change = 0
++        for domid, memset in memset_reqs:
++            mem_change = memset - self.dom_dict[domid].last_target
++            total_mem_transfer += abs(mem_change)
++            total_mem_change += mem_change
+ 
+         ret = (
+-            total_mem_transfer + abs(xenfree - XEN_FREE_MEM_LEFT)
++            total_mem_transfer + abs(total_mem_change)
+             > MIN_TOTAL_MEMORY_TRANSFER
+         )
+         self.log.debug("is_balance_req_significant return {}".format(ret))
+         return ret
+ 
++    def postpone_balance(self, xenfree) -> bool:
++        """Rate limit balances that only redistribute surplus memory.
++
++        Every meminfo update changes the proportional share of every domain,
++        so without a limit memory is moved back and forth between all domains
++        several times per second. Such a balance is postponed until
++        :py:data:`MIN_SURPLUS_BALANCE_INTERVAL_S` after the previous balance
++        (later updates do not move that time) and recomputed then from the
++        current state, see :py:attr:`deferred_balance_time`. The caller must
++        not postpone requests that give memory to a domain below its preferred
++        memory or that are needed because Xen free memory is too low; requests
++        made when there is not enough memory for every domain's preferred
++        memory are not postponed either.
++        """
++        if self.last_balance_time is None:
++            return False
++        now = time.monotonic()
++        due = self.last_balance_time + MIN_SURPLUS_BALANCE_INTERVAL_S
++        if now >= due:
++            return False
++        mem_dict = qubes.qmemman.algo.mem_info(
++            xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
++        )
++        if mem_dict["total_available_mem"] <= 0:
++            return False
++        if self.deferred_balance_time is None:
++            self.deferred_balance_time = due
++        self.log.debug("balance postponed by {:.1f}s".format(due - now))
++        return True
++
+     def print_stats(self, xenfree, memset_reqs) -> None:
+         for domid, dom in self.dom_dict.items():
+             if dom.mem_used is not None:
+@@ -500,8 +553,14 @@ class SystemState:
+         memset_reqs = qubes.qmemman.algo.balance(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
+         )
+-        if not self.is_balance_req_significant(memset_reqs, xenfree):
++        if not self.is_balance_req_urgent(memset_reqs, xenfree) and (
++            not self.is_balance_req_significant(memset_reqs, xenfree)
++            or self.postpone_balance(xenfree)
++        ):
++            self.update_avail_mem_file(xenfree)
+             return
++        self.last_balance_time = time.monotonic()
++        self.deferred_balance_time = None
+ 
+         self.print_stats(xenfree, memset_reqs)
+ 
+@@ -542,13 +601,19 @@ class SystemState:
+                         + dom.mem_actual
+                         - XEN_FREE_MEM_LEFT,
+                     )
++                    # distribute the rest later, even without meminfo updates
++                    self.deferred_balance_time = (
++                        time.monotonic() + MIN_SURPLUS_BALANCE_INTERVAL_S
++                    )
+                     return
+ 
+             if dom.paused:
+                 continue
+             self.mem_set(domid, mem)
+ 
+-        xenfree = self.get_free_xen_mem()
++        self.update_avail_mem_file(self.get_free_xen_mem())
++
++    def update_avail_mem_file(self, xenfree) -> None:
+         mem_dict = qubes.qmemman.algo.mem_info(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
+         )
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index b520227c..54f061c3 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -16,8 +16,14 @@
+ #
+ # You should have received a copy of the GNU General Public
+ # License along with this library; if not, see <https://www.gnu.org/licenses/>.
++import importlib
++import os
++import sys
++import tempfile
++import types
+ import unittest.mock
+ 
++import qubes.config
+ import qubes.qmemman.domainstate
+ import qubes.qmemman.algo
+ 
+@@ -26,6 +32,40 @@ import qubes.tests
+ MB = 1024 * 1024
+ 
+ 
++def import_qmemman_module(name):
++    """Import a module that needs the Xen python bindings.
++
++    Outside of dom0 the bindings are usually missing; then import the module
++    with empty stub modules, which are not left in sys.modules (other tests
++    check there whether Xen is available).
++    """
++    try:
++        return importlib.import_module(name)
++    except ImportError:
++        pass
++    stubs = {
++        mod: types.ModuleType(mod)
++        for mod in ("xen", "xen.lowlevel", "xen.lowlevel.xc", "xen.lowlevel.xs")
++    }
++    stubs["xen"].lowlevel = stubs["xen.lowlevel"]
++    stubs["xen.lowlevel"].xc = stubs["xen.lowlevel.xc"]
++    stubs["xen.lowlevel"].xs = stubs["xen.lowlevel.xs"]
++    saved = {mod: sys.modules.get(mod) for mod in stubs}
++    sys.modules.update(stubs)
++    try:
++        return importlib.import_module(name)
++    finally:
++        for mod, orig in saved.items():
++            if orig is None:
++                del sys.modules[mod]
++            else:
++                sys.modules[mod] = orig
++
++
++systemstate = import_qmemman_module("qubes.qmemman.systemstate")
++qmemmand = import_qmemman_module("qubes.tools.qmemmand")
++
++
+ def construct_dominfo(
+     domid,
+     mem_used=None,
+@@ -315,3 +355,376 @@ class TC_00_Qmemman_algo(qubes.tests.QubesTestCase):
+                 ("5", 697932185),
+             ],
+         )
++
++
++class FakeXen:
++    """Replacement for xen.lowlevel.xc.xc and xen.lowlevel.xs.xs.
++
++    Domains reach a new memory target immediately.
++    """
++
++    def __init__(self, total_mem):
++        self.total_mem = total_mem
++        self.mem = {}
++        self.mem_max = {}
++        self.target_writes = []
++        # domains that do not give memory back
++        self.stuck = set()
++
++    def add_domain(self, domid, mem, mem_max):
++        self.mem[domid] = mem
++        self.mem_max[domid] = mem_max
++
++    # xen.lowlevel.xc.xc
++    def physinfo(self):
++        return {
++            "total_memory": self.total_mem // 1024,
++            "free_memory": (self.total_mem - sum(self.mem.values())) // 1024,
++        }
++
++    def domain_getinfo(self):
++        return [
++            {"domid": int(domid), "paused": False, "mem_kb": mem // 1024}
++            for domid, mem in self.mem.items()
++        ]
++
++    def domain_setmaxmem(self, domid, maxmem_kb):
++        pass
++
++    def domain_set_target_mem(self, domid, target_kb):
++        domid = str(domid)
++        if domid not in self.stuck or target_kb * 1024 > self.mem[domid]:
++            self.mem[domid] = target_kb * 1024
++
++    # xen.lowlevel.xs.xs
++    def read(self, _transaction, path):
++        domid, key = path.split("/")[3], path.split("/")[-1]
++        if key == "static-max" and domid in self.mem_max:
++            return str(self.mem_max[domid] // 1024).encode()
++        return None
++
++    def write(self, _transaction, path, value):
++        if path.endswith("/memory/target"):
++            self.target_writes.append((path.split("/")[3], int(value)))
++
++
++def converge(dom_dict, xen_free_mem):
++    """Apply balance() requests as if all domains reached their targets.
++
++    Return the new free memory (as passed to balance()).
++    """
++    for _ in range(10):
++        for domid, target in qubes.qmemman.algo.balance(xen_free_mem, dom_dict):
++            dom = dom_dict[domid]
++            xen_free_mem -= target - dom.mem_actual
++            dom.mem_actual = dom.mem_current = dom.last_target = target
++    return xen_free_mem
++
++
++class TC_10_Qmemman_significance(qubes.tests.QubesTestCase):
++    def setUp(self):
++        super().setUp()
++        self.system_state = systemstate.SystemState()
++
++    def is_significant(self, xen_free_mem):
++        reqs = qubes.qmemman.algo.balance(
++            xen_free_mem, self.system_state.dom_dict
++        )
++        return self.system_state.is_balance_req_significant(
++            reqs, xen_free_mem + systemstate.XEN_FREE_MEM_LEFT
++        ), sum(
++            abs(target - self.system_state.dom_dict[domid].last_target)
++            for domid, target in reqs
++        )
++
++    def add_domains(self, count, mem_used, mem_max, mem_actual):
++        for domid in range(count):
++            self.system_state.dom_dict[str(domid)] = construct_dominfo(
++                str(domid),
++                mem_used=mem_used + domid * 20 * MB,
++                mem_max=mem_max,
++                mem_actual=mem_actual,
++                mem_current=mem_actual,
++                last_target=mem_actual,
++            )
++
++    def test_000_rounding_margin_is_not_significant(self):
++        # 128 GiB machine: balance() leaves 0.1% (~130 MiB) of the memory free
++        self.add_domains(16, 5600 * MB, 64 * 1024 * MB, 1024 * MB)
++        xen_free_mem = converge(
++            self.system_state.dom_dict, 128 * 1024 * MB - 16 * 1024 * MB
++        )
++        self.assertGreater(xen_free_mem, 100 * MB)
++        self.system_state.dom_dict["3"].mem_used += 30 * MB
++        significant, transfer = self.is_significant(xen_free_mem)
++        self.assertLess(transfer, systemstate.MIN_TOTAL_MEMORY_TRANSFER)
++        self.assertFalse(significant)
++
++    def test_001_unassignable_free_memory_is_not_significant(self):
++        # every domain is at its maxmem, 2 GiB of Xen memory cannot be assigned
++        self.add_domains(4, 1024 * MB, 4000 * MB, 4000 * MB)
++        xen_free_mem = converge(self.system_state.dom_dict, 2048 * MB)
++        self.system_state.dom_dict["2"].mem_used += 40 * MB
++        significant, transfer = self.is_significant(xen_free_mem)
++        self.assertEqual(transfer, 0)
++        self.assertFalse(significant)
++
++    def test_002_free_memory_to_assign_is_significant(self):
++        self.add_domains(16, 5600 * MB, 64 * 1024 * MB, 1024 * MB)
++        xen_free_mem = converge(
++            self.system_state.dom_dict, 128 * 1024 * MB - 16 * 1024 * MB
++        )
++        significant, _ = self.is_significant(xen_free_mem + 120 * MB)
++        self.assertTrue(significant)
++
++    def test_003_big_transfer_is_significant(self):
++        self.add_domains(16, 5600 * MB, 64 * 1024 * MB, 1024 * MB)
++        xen_free_mem = converge(
++            self.system_state.dom_dict, 128 * 1024 * MB - 16 * 1024 * MB
++        )
++        self.system_state.dom_dict["3"].mem_used += 100 * MB
++        significant, transfer = self.is_significant(xen_free_mem)
++        self.assertGreater(transfer, systemstate.MIN_TOTAL_MEMORY_TRANSFER)
++        self.assertTrue(significant)
++
++
++class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
++    def setUp(self):
++        super().setUp()
++        self.now = 1000.0
++        fake_time = unittest.mock.Mock()
++        fake_time.monotonic.side_effect = lambda: self.now
++        fake_time.sleep.side_effect = self.sleep
++        patch = unittest.mock.patch.object(systemstate, "time", fake_time)
++        patch.start()
++        self.addCleanup(patch.stop)
++        tmpdir = tempfile.TemporaryDirectory()
++        self.addCleanup(tmpdir.cleanup)
++        self.avail_mem_file = os.path.join(tmpdir.name, "qmemman-avail-mem")
++        patch = unittest.mock.patch.object(
++            qubes.config, "qmemman_avail_mem_file", self.avail_mem_file
++        )
++        patch.start()
++        self.addCleanup(patch.stop)
++
++        self.xen = FakeXen(8192 * MB)
++        self.system_state = systemstate.SystemState()
++        self.system_state.xc = self.system_state.xs = self.xen
++        self.system_state.all_phys_mem = 8192 * MB
++        for domid, mem_used, mem_max in (
++            ("0", 1024, 4096),
++            ("1", 400, 4000),
++            ("2", 600, 4000),
++            ("3", 800, 4000),
++        ):
++            self.xen.add_domain(domid, 1024 * MB, mem_max * MB)
++            self.system_state.add_domain(domid)
++            self.system_state.dom_dict[domid].mem_used = mem_used * MB
++        self.system_state.do_balance()
++        self.now += 60
++        self.xen.target_writes.clear()
++
++    def sleep(self, seconds):
++        self.now += seconds
++
++    def request(self):
++        """Return (significant, any domain below pref) for the current state"""
++        self.system_state.refresh_mem_actual()
++        xenfree = self.system_state.get_free_xen_mem()
++        reqs = qubes.qmemman.algo.balance(
++            xenfree - systemstate.XEN_FREE_MEM_LEFT,
++            self.system_state.dom_dict,
++        )
++        below_pref = any(
++            0 < dom.last_target < qubes.qmemman.algo.pref_mem(dom)
++            for dom in self.system_state.dom_dict.values()
++        )
++        return (
++            self.system_state.is_balance_req_significant(reqs, xenfree),
++            below_pref,
++        )
++
++    def set_used(self, domid, mem_used):
++        self.system_state.dom_dict[domid].mem_used = mem_used * MB
++
++    def avail_mem(self):
++        xenfree = self.system_state.get_free_xen_mem()
++        return qubes.qmemman.algo.mem_info(
++            xenfree - systemstate.XEN_FREE_MEM_LEFT, self.system_state.dom_dict
++        )["total_available_mem"]
++
++    def test_000_surplus_balance_rate_limited(self):
++        # first change after a quiet period: balanced at once
++        self.set_used("1", 500)
++        self.assertEqual(self.request(), (True, False))
++        self.system_state.do_balance()
++        self.assertNotEqual(self.xen.target_writes, [])
++        first_balance = self.now
++        self.xen.target_writes.clear()
++
++        # next change 1s later only moves surplus memory: postponed
++        self.now += 1
++        self.set_used("1", 400)
++        self.assertEqual(self.request(), (True, False))
++        self.system_state.do_balance()
++        self.assertEqual(self.xen.target_writes, [])
++        due = first_balance + systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
++        self.assertEqual(self.system_state.deferred_balance_time, due)
++
++        # later changes do not move the deadline
++        self.now += 2
++        self.set_used("2", 700)
++        self.system_state.do_balance()
++        self.assertEqual(self.xen.target_writes, [])
++        self.assertEqual(self.system_state.deferred_balance_time, due)
++
++        # deferred balance, as called by qmemmand's timer
++        self.now = due
++        self.system_state.deferred_balance_time = None
++        self.system_state.do_balance()
++        self.assertNotEqual(self.xen.target_writes, [])
++        self.assertIsNone(self.system_state.deferred_balance_time)
++        self.assertEqual(self.request(), (False, False))
++
++    def test_001_balance_for_domain_below_pref_not_postponed(self):
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.xen.target_writes.clear()
++        self.now += 1
++        # domain 2 now needs more than its current target
++        self.set_used("2", 1400)
++        self.assertEqual(self.request(), (True, True))
++        self.system_state.do_balance()
++        self.assertIn("2", [domid for domid, _ in self.xen.target_writes])
++        self.assertEqual(self.request(), (False, False))
++
++    def test_002_balance_when_low_on_memory_not_postponed(self):
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.xen.target_writes.clear()
++        self.now += 1
++        # sum of pref_mem() above all memory: donors are squeezed to their
++        # pref_mem() before acceptors get anything
++        self.set_used("1", 3000)
++        self.set_used("2", 1500)
++        self.assertLessEqual(self.avail_mem(), 0)
++        self.system_state.do_balance()
++        self.assertNotEqual(self.xen.target_writes, [])
++
++    def test_003_balance_with_low_xen_free_memory_not_postponed(self):
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.xen.target_writes.clear()
++        self.now += 1
++        # memory taken by something else, e.g. a domain being created
++        self.xen.mem["99"] = 300 * MB
++        self.system_state.do_balance()
++        self.assertNotEqual(self.xen.target_writes, [])
++
++    def test_004_aborted_balance_continued_later(self):
++        # domain 3 does not give memory back, so do_balance() stops waiting
++        # for it and must schedule the rest of the balance
++        self.xen.stuck.add("3")
++        self.set_used("3", 400)
++        self.set_used("1", 900)
++        self.system_state.do_balance()
++        due = self.system_state.deferred_balance_time
++        self.assertEqual(
++            due, self.now + systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
++        )
++        self.xen.target_writes.clear()
++        self.now = due
++        self.system_state.deferred_balance_time = None
++        self.system_state.do_balance()
++        self.assertIn("1", [domid for domid, _ in self.xen.target_writes])
++
++    def test_010_avail_mem_updated_without_balance(self):
++        self.set_used("3", 820)
++        self.assertEqual(self.request(), (False, False))
++        self.system_state.do_balance()
++        self.assertEqual(self.xen.target_writes, [])
++        with open(self.avail_mem_file, encoding="ascii") as file:
++            self.assertEqual(int(file.read()), self.avail_mem())
++
++    def test_011_avail_mem_updated_when_balance_postponed(self):
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.xen.target_writes.clear()
++        self.now += 1
++        self.set_used("1", 300)
++        self.system_state.do_balance()
++        self.assertEqual(self.xen.target_writes, [])
++        with open(self.avail_mem_file, encoding="ascii") as file:
++            self.assertEqual(int(file.read()), self.avail_mem())
++
++
++class TC_30_Qmemmand_deferred_balance(qubes.tests.QubesTestCase):
++    def setUp(self):
++        super().setUp()
++        self.now = 1000.0
++        self.system_state = unittest.mock.Mock(deferred_balance_time=None)
++        self.timer_class = unittest.mock.Mock()
++        fake_time = unittest.mock.Mock()
++        fake_time.monotonic.side_effect = lambda: self.now
++        for patch in (
++            unittest.mock.patch.object(
++                qmemmand, "system_state", self.system_state
++            ),
++            unittest.mock.patch.object(
++                qmemmand.threading, "Timer", self.timer_class
++            ),
++            unittest.mock.patch.object(qmemmand, "time", fake_time),
++            unittest.mock.patch.object(
++                qmemmand, "deferred_balance_timer", None
++            ),
++            unittest.mock.patch.object(
++                qmemmand, "force_refresh_domain_list", False
++            ),
++        ):
++            patch.start()
++            self.addCleanup(patch.stop)
++
++    def test_000_timer_started_once(self):
++        self.system_state.deferred_balance_time = self.now + 3
++        with qmemmand.GLOBAL_LOCK:
++            qmemmand.schedule_deferred_balance()
++            qmemmand.schedule_deferred_balance()
++        self.timer_class.assert_called_once_with(3.0, qmemmand.deferred_balance)
++        self.timer_class.return_value.start.assert_called_once_with()
++
++    def test_001_deferred_balance(self):
++        self.system_state.deferred_balance_time = self.now
++        qmemmand.deferred_balance()
++        self.system_state.do_balance.assert_called_once_with()
++        self.assertIsNone(self.system_state.deferred_balance_time)
++        self.timer_class.assert_not_called()
++
++    def test_002_deferred_balance_waits_for_domain_list_refresh(self):
++        qmemmand.force_refresh_domain_list = True
++        self.system_state.deferred_balance_time = self.now
++        qmemmand.deferred_balance()
++        self.system_state.do_balance.assert_not_called()
++        interval = systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
++        self.assertEqual(
++            self.system_state.deferred_balance_time, self.now + interval
++        )
++        self.timer_class.assert_called_once_with(
++            interval, qmemmand.deferred_balance
++        )
++
++    def test_010_meminfo_change_schedules_deferred_balance(self):
++        watcher = qmemmand.XSWatcher.__new__(qmemmand.XSWatcher)
++        watcher.log = unittest.mock.Mock()
++        watcher.handle = unittest.mock.Mock()
++        watcher.handle.read.return_value = b"409600"
++        watcher.watch_token_dict = {"3": None}
++
++        def refresh_meminfo(_domid, _meminfo):
++            self.system_state.deferred_balance_time = self.now + 5
++
++        self.system_state.refresh_meminfo.side_effect = refresh_meminfo
++        watcher.meminfo_changed("3")
++        self.system_state.refresh_meminfo.assert_called_once_with(
++            "3", b"409600"
++        )
++        self.timer_class.assert_called_once_with(5.0, qmemmand.deferred_balance)
+diff --git a/qubes/tools/qmemmand.py b/qubes/tools/qmemmand.py
+index bdb8a80f..c4f43402 100644
+--- a/qubes/tools/qmemmand.py
++++ b/qubes/tools/qmemmand.py
+@@ -27,8 +27,9 @@ import os
+ import socket
+ import sys
+ import threading
++import time
+ from dataclasses import dataclass
+-from typing import Callable, Any
++from typing import Callable, Any, Optional
+ 
+ import xen.lowlevel.xs  # pylint: disable=import-error
+ 
+@@ -49,6 +50,47 @@ system_state = qubes.qmemman.systemstate.SystemState()
+ # process requested memory for a new VM, before releasing the lock. Then
+ # XS_Watcher will check this flag before processing other event.
+ force_refresh_domain_list = False
++#: timer running a balance postponed by system_state.do_balance()
++deferred_balance_timer: Optional[threading.Timer] = None
++
++
++def schedule_deferred_balance():
++    """Start a timer for the balance postponed by do_balance(), if any.
++
++    Must be called with GLOBAL_LOCK held.
++    """
++    global deferred_balance_timer
++    due = system_state.deferred_balance_time
++    if due is None or deferred_balance_timer is not None:
++        return
++    deferred_balance_timer = threading.Timer(
++        max(0.0, due - time.monotonic()), deferred_balance
++    )
++    deferred_balance_timer.daemon = True
++    deferred_balance_timer.start()
++
++
++def deferred_balance():
++    global deferred_balance_timer
++    with GLOBAL_LOCK:
++        deferred_balance_timer = None
++        due = system_state.deferred_balance_time
++        if due is not None and due <= time.monotonic():
++            if force_refresh_domain_list:
++                # XSWatcher must refresh the domain list first, try later
++                system_state.deferred_balance_time = (
++                    time.monotonic()
++                    + qubes.qmemman.systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
++                )
++            else:
++                system_state.deferred_balance_time = None
++                try:
++                    system_state.do_balance()
++                except:  # pylint: disable=bare-except
++                    logging.getLogger("qmemman.daemon").exception(
++                        "do_balance() failed"
++                    )
++        schedule_deferred_balance()
+ 
+ 
+ def unique_per_list(list1, list2):
+@@ -136,6 +178,7 @@ class XSWatcher:
+                     system_state.do_balance()
+                 except:  # pylint: disable=bare-except
+                     self.log.exception("do_balance() failed")
++                schedule_deferred_balance()
+         except:  # pylint: disable=bare-except
+             self.log.exception("Updating domain list failed")
+         finally:
+@@ -164,6 +207,7 @@ class XSWatcher:
+                     return
+ 
+                 system_state.refresh_meminfo(domid, untrusted_meminfo_key)
++                schedule_deferred_balance()
+             except:  # pylint: disable=bare-except
+                 self.log.exception("Updating meminfo for %s failed", domid)
+         self.log.debug("GLOBAL_LOCK released")
+-- 
+2.43.0
+

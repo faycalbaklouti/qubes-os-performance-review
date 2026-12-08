@@ -1,0 +1,40 @@
+# A-baseline: qvm-start took 38.731495816 s (lab only)
+## cmdline: 
+## services: 
+## is-system-running: running
+## failed units: 
+## reload lines:
+[   27.886761] fedora systemd[1]: Reload requested from client PID 413 ('systemctl') (unit qubes-mount-dirs.service)...
+[   28.230838] fedora systemd[1]: Reloading finished in 343 ms.
+## mounts:
+/rw <- /dev/xvdb ext4 rw,nosuid,nodev,relatime,seclabel,discard mountpoint=yes
+/home <- /dev/xvdb[/home] ext4 rw,nosuid,nodev,relatime,seclabel,discard mountpoint=yes
+/usr/local <- /dev/xvdb[/usrlocal] ext4 rw,nosuid,nodev,relatime,seclabel,discard mountpoint=yes
+   Id=home.mount	ActiveState=active	SubState=mounted	ConditionResult=yes	Result=success
+   	Id=usr-local.mount	ActiveState=active	SubState=mounted	ConditionResult=yes
+   Result=success		Id=rw.mount	ActiveState=active	SubState=mounted
+   ConditionResult=no	Result=success		Id=qubes-mount-dirs.service	ActiveState=active
+   SubState=exited	ConditionResult=yes	Result=success		Id=qubes-bind-dirs.service
+   ActiveState=active	SubState=exited	ConditionResult=yes	Result=success	
+   Id=local-fs.target	ActiveState=active	SubState=active	ConditionResult=yes	
+## flags: 
+## generator outputs: /run/systemd/generator: -.mount dev-xvdc1.swap dev-zram0.swap getty.target.wants local-fs.target.requires local-fs.target.wants mnt-removable.mount rw.mount swap.target.requires swap.target.wants systemd-zram-setup@zram0.service.d  /run/systemd/generator.late: efi.automount efi.mount local-fs.target.wants 
+## unit states hash (name load active sub, excluding session/scope/device noise):
+252
+d35d5898b0d60df92c23d6c2b9576aa8  -
+## fork server:
+   pid=934 ppid=1 pcomm=systemd SigIgn: 0000000001011000 cg=0::/user.slice/user-1000.slice/session-3.scope ctx=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nenv=48 envnames_md5=95e6366a gio=1 dbus=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus xdgrt=XDG_RUNTIME_DIR=/run/user/1000 sess=XDG_SESSION_ID=3 fds=4
+   listeners on socket: 1  socket ctime: 2026-12-08 02:00:21.616375250 +0000
+   qubes-session: pid=803 SigIgn: 0000000000000004
+## session timeline (guest wall clock):
+   Dec 08 02:00:07.266945 pb-verify-1 systemd[1]: Started qubes-qrexec-agent.service - Qubes remote exec agent.
+   Dec 08 02:00:13.520492 pb-verify-1 systemd[1]: Startup finished in 19.837s (kernel) + 14.667s (userspace) = 34.505s.
+   Dec 08 02:00:14.141672 pb-verify-1 systemd[663]: Startup finished in 1.437s.
+   Dec 08 02:00:18.664751 pb-verify-1 systemd[663]: Reached target qubes-graphical-session.target - Qubes graphical session.
+## command started through qrexec as user (inherits from fork server):
+SigIgn: 0000000001000000
+ppid_comm=qrexec-fork-ser gppid_comm=qrexec-fork-ser
+0::/user.slice/user-1000.slice/session-3.scope
+python SIGINT handler: <built-in function default_int_handler>
+1
+DBUS=unix:path=/run/user/1000/bus XDG_RUNTIME_DIR=/run/user/1000

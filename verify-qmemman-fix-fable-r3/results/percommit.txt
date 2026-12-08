@@ -1,0 +1,32 @@
+== main
+881b399 qmemman: do not re-balance surplus memory on every meminfo update
+    parent + its tests: TC_10_Qmemman_significance::test_000_rounding_margin_is_not_significant TC_10_Qmemman_significance::test_001_unassignable_free_memory_is_not_significant TC_20_Qmemman_do_balance::test_000_surplus_balance_rate_limited TC_20_Qmemman_do_balance::test_004_aborted_balance_continued_later TC_20_Qmemman_do_balance::test_005_balance_for_fast_growing_domain_not_postponed TC_20_Qmemman_do_balance::test_006_new_domain_balanced_at_first_meminfo TC_20_Qmemman_do_balance::test_007_growth_bypass_not_triggered_by_capped_counter TC_20_Qmemman_do_balance::test_008_growth_counted_up_to_maxmem TC_20_Qmemman_do_balance::test_009_growth_of_domain_at_maxmem_ignored TC_20_Qmemman_do_balance::test_010_avail_mem_updated_without_balance TC_20_Qmemman_do_balance::test_011_avail_mem_updated_when_balance_postponed TC_20_Qmemman_do_balance::test_012_avail_mem_correct_after_applied_balance TC_20_Qmemman_do_balance::test_013_avail_mem_updated_after_aborted_balance TC_20_Qmemman_do_balance::test_014_avail_mem_not_rewritten_when_unchanged TC_30_Qmemmand_deferred_balance::test_000_timer_started_once TC_30_Qmemmand_deferred_balance::test_001_deferred_balance TC_30_Qmemmand_deferred_balance::test_002_deferred_balance_waits_for_domain_list_refresh TC_30_Qmemmand_deferred_balance::test_003_deferred_balance_clears_stale_refresh_flag TC_30_Qmemmand_deferred_balance::test_004_timer_start_failure_is_not_fatal TC_30_Qmemmand_deferred_balance::test_005_deferred_balance_survives_failed_domain_list_check TC_30_Qmemmand_deferred_balance::test_010_meminfo_change_schedules_deferred_balance TC_30_Qmemmand_deferred_balance::test_020_domain_list_refresh_only_after_memory_for_new_domain TC_40_Qmemmand_balance::test_000_freed_memory_assigned_after_set_mem TC_40_Qmemmand_balance::test_001_stale_refresh_flag_after_failed_start TC_40_Qmemmand_balance::test_002_deferred_balance_waits_for_new_domain 25 failed, 12 passed, 1 warning in 1.33s 
+    commit:             37 passed, 1 warning in 1.35s
+68fe5a1 qmemman: do not re-send unchanged memory targets
+    parent + its tests: TC_20_Qmemman_do_balance::test_020_unchanged_target_not_rewritten 1 failed, 38 passed, 1 warning in 1.41s 
+    commit:             39 passed, 1 warning in 1.43s
+30e202a qmemman: read static-max only when hotplug-max is absent
+    parent + its tests: TC_20_Qmemman_do_balance::test_030_static_max_read_only_without_hotplug_max 1 failed, 39 passed, 1 warning in 1.44s 
+    commit:             40 passed, 1 warning in 1.39s
+854b47b qmemmand: do not wake up every 0.5s to check for a shutdown request
+    parent + its tests: TC_50_Qmemmand_request_server::test_000_idle_request_server_does_not_wake_up 1 failed, 40 passed, 1 warning in 1.43s 
+    commit:             41 passed, 1 warning in 3.16s
+e23e43a qmemman: ignore meminfo values too large to be a memory size
+    parent + its tests: TC_00_Qmemman_algo::test_001_meminfo_too_large 1 failed, 41 passed, 1 warning in 3.19s 
+    commit:             42 passed, 1 warning in 3.25s
+== release4.3
+48ed03e qmemman: do not re-balance surplus memory on every meminfo update
+    parent + its tests: TC_10_Qmemman_significance::test_000_rounding_margin_is_not_significant TC_10_Qmemman_significance::test_001_unassignable_free_memory_is_not_significant TC_20_Qmemman_do_balance::test_000_surplus_balance_rate_limited TC_20_Qmemman_do_balance::test_004_aborted_balance_continued_later TC_20_Qmemman_do_balance::test_005_balance_for_fast_growing_domain_not_postponed TC_20_Qmemman_do_balance::test_006_new_domain_balanced_at_first_meminfo TC_20_Qmemman_do_balance::test_007_growth_bypass_not_triggered_by_capped_counter TC_20_Qmemman_do_balance::test_008_growth_counted_up_to_maxmem TC_20_Qmemman_do_balance::test_009_growth_of_domain_at_maxmem_ignored TC_20_Qmemman_do_balance::test_010_avail_mem_updated_without_balance TC_20_Qmemman_do_balance::test_011_avail_mem_updated_when_balance_postponed TC_20_Qmemman_do_balance::test_012_avail_mem_correct_after_applied_balance TC_20_Qmemman_do_balance::test_013_avail_mem_updated_after_aborted_balance TC_20_Qmemman_do_balance::test_014_avail_mem_not_rewritten_when_unchanged TC_30_Qmemmand_deferred_balance::test_000_timer_started_once TC_30_Qmemmand_deferred_balance::test_001_deferred_balance TC_30_Qmemmand_deferred_balance::test_002_deferred_balance_waits_for_domain_list_refresh TC_30_Qmemmand_deferred_balance::test_003_deferred_balance_clears_stale_refresh_flag TC_30_Qmemmand_deferred_balance::test_004_timer_start_failure_is_not_fatal TC_30_Qmemmand_deferred_balance::test_005_deferred_balance_survives_failed_domain_list_check TC_30_Qmemmand_deferred_balance::test_010_meminfo_change_schedules_deferred_balance TC_30_Qmemmand_deferred_balance::test_020_domain_list_refresh_only_after_memory_for_new_domain TC_40_Qmemmand_balance::test_000_freed_memory_assigned_after_set_mem TC_40_Qmemmand_balance::test_001_stale_refresh_flag_after_failed_start TC_40_Qmemmand_balance::test_002_deferred_balance_waits_for_new_domain 25 failed, 12 passed, 1 warning in 1.35s 
+    commit:             37 passed, 1 warning in 1.32s
+8ca08fb qmemman: do not re-send unchanged memory targets
+    parent + its tests: TC_20_Qmemman_do_balance::test_020_unchanged_target_not_rewritten 1 failed, 38 passed, 1 warning in 1.44s 
+    commit:             39 passed, 1 warning in 1.39s
+f8fff6c qmemman: read static-max only when hotplug-max is absent
+    parent + its tests: TC_20_Qmemman_do_balance::test_030_static_max_read_only_without_hotplug_max 1 failed, 39 passed, 1 warning in 1.44s 
+    commit:             40 passed, 1 warning in 1.46s
+892a501 qmemmand: do not wake up every 0.5s to check for a shutdown request
+    parent + its tests: TC_50_Qmemmand_request_server::test_000_idle_request_server_does_not_wake_up 1 failed, 40 passed, 1 warning in 1.52s 
+    commit:             41 passed, 1 warning in 3.17s
+5700c03 qmemman: ignore meminfo values too large to be a memory size
+    parent + its tests: TC_00_Qmemman_algo::test_001_meminfo_too_large 1 failed, 41 passed, 1 warning in 3.20s 
+    commit:             42 passed, 1 warning in 3.18s

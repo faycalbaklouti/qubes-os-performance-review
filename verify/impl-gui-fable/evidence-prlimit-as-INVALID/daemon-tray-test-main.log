@@ -1,0 +1,18 @@
+### main-prefix: 4d8c251 Merge branch 'border-bypass' + test files only
+### gui-daemon/trayicon.c sha1 0a0ed8add5eca77cf1731fce89104f30f8009da0
+==283884==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283884==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:51: check] Aborted (core dumped)
+### make check exit status: 2
+### prototype: 83da6cb trayicon: tint only the updated area, cache the tint per light + test files only
+### gui-daemon/trayicon.c sha1 1397ccce00ecb0fc3be68a7973e698973ae6ab87
+==283910==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283910==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:51: check] Aborted (core dumped)
+### make check exit status: 2
+### main-postfix: 4144c36 trayicon: tint only the updated area, using a lookup table
+### gui-daemon/trayicon.c sha1 1eb3b4ed92eb824cdda06b7d068db4eb2d8cc321
+==283935==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283935==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:51: check] Aborted (core dumped)
+### make check exit status: 2

@@ -1,0 +1,41 @@
+### record-no-mic (lab, pb-audio-1, 2026-12-08 ~01:27-01:28 UTC; lab load ~900% = saturated)
+# qube: python3 /tmp/pacork.py record 60  (libpulse record stream, float32le 48 kHz, default attrs)
+36	qubes-source	PipeWire	s16le 2ch 44100Hz	RUNNING
+128	36	127	PipeWire	float32le 2ch 48000Hz          <- source-output (the recording client)
+journalctl --user -u pipewire, last 20 s of the stream: lines_last_20s=381
+    251 Underrun: asked to read N bytes, but only N available
+    130 out of capture buffers: Broken pipe
+Dec 08 01:28:16.546141 pb-audio-1 pipewire[716]: mod.qubes-audio: Underrun: asked to read 6844 bytes, but only 0 available
+Dec 08 01:28:16.589137 pb-audio-1 pipewire[716]: mod.qubes-audio: Underrun: asked to read 5336 bytes, but only 0 available
+Dec 08 01:28:16.632017 pb-audio-1 pipewire[716]: mod.qubes-audio: out of capture buffers: Broken pipe
+total "Underrun" lines in the qube's user journal after the test: 993
+# dom0 (.xsession-errors, last 60 s): 1 "Recording requested but not allowed"
+# dom0 qubesdb: /audio-input-request/pb-audio-1 = 1; /audio-input/pb-audio-1 and /audio-input-config/pb-audio-1 absent (mic not attached)
+# client log: record: done, written=0 read=12320768   (silence delivered to the app)
+
+### dom0 pacat-simple-vchan /proc/PID/io, 10 s windows, qube client "pacat --latency=4096" (5.8 ms request)
+# (lab, saturated; counts per second; avg write = wchar/syscw)
+run 1 (stock qube config):  syscr=487.1 syscw=2691.3 avg_write=7.7 B avg_read=6.6 B ctxt/s=217 evtchn_irq/s=172
+run 2 (qube with default.clock.min-quantum = 1024 drop-in): syscr=147.8 syscw=916.8 avg_write=7.9 B ctxt/s=61 evtchn_irq/s=38
+run 3 (stock qube config again):                            syscr=432.5 syscw=2368.2 avg_write=7.7 B ctxt/s=194 evtchn_irq/s=156
+idle (corked) pacat: 16 write syscalls / 128 bytes in 10 s (8-byte writes; 8 per 5-s timer tick)
+
+### dom0 wpctl inspect of pacat's stream node (lab dom0, pipewire 1.2.8)
+node.latency = "941/44100"   pulse.attr.tlength = "3072"  pulse.attr.minreq = "1024"  node.rate = "1/44100"
+# lab dom0 DMI: sys_vendor=QEMU, product_name="Standard PC (Q35 + ICH9, 2009)" -> PipeWire VM rules apply in the LAB
+#   (pipewire.conf: default.clock.min-quantum = 1024; pipewire-pulse.conf: pulse.min.quantum = 1024/48000)
+# dom0 also has /usr/share/pipewire/pipewire.conf.d/10_pipewire-high-latency.conf (qubes-core-dom0-linux 4.3.26):
+#   default.clock.min-quantum = 1024   -> applies on real hardware dom0 too
+# qubes (PVH, real hardware disp4869 and lab pb-audio-1): /sys/class/dmi does not exist -> no VM rules
+
+### real hardware (disp4869, Fedora 44 dispVM, pipewire 1.6.12, wireplumber 0.5.19, pipewire-qubes 4.3.21)
+60 s, read-only /proc: pipewire (2 threads) 0.00 wakeups/s, wireplumber (10 threads) 0.00 wakeups/s, 0 CPU ticks
+uptime 703,598 s: pipewire 0.02 s CPU total, wireplumber 0.09 s CPU total
+RSS: pipewire 5.5 MB (+2.7 MB swapped), wireplumber 10.0 MB (+5.3 MB swapped); pipewire-pulse not running (socket-activated)
+wireplumber loads libcamera 0.7.2, spa-bluez5 (+codecs), spa-alsa monitors; journal: "BlueZ system service is not available"
+qubesdb /qubes-audio-domain-xid = 0; 2 evtchn:pipewire interrupts registered (playback + capture vchan)
+
+### lab sys-firewall (fedora-44-xfce dispVM, not "minimal"), read-only
+pipewire RSS 11.5 MB (2.7 MB anon), wireplumber RSS 26.9 MB (5.7 MB anon); CPU 1.1 s / 3.3 s over 23.7 h (nested lab)
+sys-net / sys-usb (minimal-netvm / minimal-usbvm services): no pipewire/wireplumber; dom0 pacat waiting forever
+dom0 pacat per qube: VmRSS ~6.0-6.5 MB, RssAnon ~0.7 MB; idle 0.20 wakeups/s connected, 0.55-0.65 wakeups/s unconnected (extra xenstore threads)

@@ -1,0 +1,82 @@
+diff --git a/agent/qrexec-agent.c b/agent/qrexec-agent.c
+index 3a263c8..3a11ecf 100644
+--- a/agent/qrexec-agent.c
++++ b/agent/qrexec-agent.c
+@@ -861,6 +861,41 @@ static void expire_trigger_clients(void)
+     }
+ }
+ 
++/* Time left until the oldest pending trigger client expires, or NULL when
++ * there is none, so that the main loop does not wake up while idle. */
++static struct timespec *trigger_clients_timeout(struct timespec *timeout)
++{
++    const struct trigger_client *oldest = NULL;
++    struct timespec now;
++
++    for (size_t i = 0; i < MAX_FDS; i++) {
++        const struct trigger_client *client = &trigger_clients[i];
++        if (client->fd != -1 &&
++            (!oldest ||
++             client->accepted_at.tv_sec < oldest->accepted_at.tv_sec ||
++             (client->accepted_at.tv_sec == oldest->accepted_at.tv_sec &&
++              client->accepted_at.tv_nsec < oldest->accepted_at.tv_nsec)))
++            oldest = client;
++    }
++    if (!oldest)
++        return NULL;
++    if (clock_gettime(CLOCK_MONOTONIC, &now) < 0) {
++        PERROR("clock_gettime");
++        *timeout = (struct timespec) { 1, 0 };
++        return timeout;
++    }
++    timeout->tv_sec = oldest->accepted_at.tv_sec - now.tv_sec +
++        TRIGGER_CLIENT_TIMEOUT;
++    timeout->tv_nsec = oldest->accepted_at.tv_nsec - now.tv_nsec;
++    if (timeout->tv_nsec < 0) {
++        timeout->tv_nsec += 1000000000L;
++        timeout->tv_sec--;
++    }
++    if (timeout->tv_sec < 0)
++        *timeout = (struct timespec) { 0, 0 };
++    return timeout;
++}
++
+ /* Return 1 when the whole buffer was read, 0 when more data is needed, and
+  * -1 on EOF or error. */
+ static int read_trigger_client(struct trigger_client *client, void *buf,
+@@ -1051,6 +1086,9 @@ int main(int argc, char **argv)
+ 
+     sigemptyset(&selectmask);
+     sigaddset(&selectmask, SIGCHLD);
++    /* Also SIGTERM, so that it cannot arrive between the check of
++     * terminate_requested and ppoll(), which may wait without a timeout. */
++    sigaddset(&selectmask, SIGTERM);
+     sigprocmask(SIG_BLOCK, &selectmask, NULL);
+     sigemptyset(&selectmask);
+ 
+@@ -1059,7 +1097,7 @@ int main(int argc, char **argv)
+     fds[1] = (struct pollfd) { trigger_fd, POLLIN | POLLHUP, 0 };
+ 
+     while (!terminate_requested) {
+-        struct timespec timeout = { 1, 0 };
++        struct timespec timeout_buf, *timeout;
+         size_t nfds = 1;
+         int ret;
+ 
+@@ -1067,6 +1105,7 @@ int main(int argc, char **argv)
+             reap_children();
+ 
+         expire_trigger_clients();
++        timeout = trigger_clients_timeout(&timeout_buf);
+ 
+         if (libvchan_buffer_space(ctrl_vchan) > (int)sizeof(struct msg_header)) {
+             /* vchan has space, so poll for clients */
+@@ -1082,7 +1121,7 @@ int main(int argc, char **argv)
+             }
+         }
+ 
+-        ret = ppoll_vchan(ctrl_vchan, fds, nfds, &timeout, &selectmask);
++        ret = ppoll_vchan(ctrl_vchan, fds, nfds, timeout, &selectmask);
+         if (ret < 0) {
+             if (errno == EINTR)
+                 continue;

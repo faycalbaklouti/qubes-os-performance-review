@@ -1,0 +1,82 @@
+# Live lab harness results (dom0 of the nested Qubes 4.3.2 lab, 2026-12-08 ~00:50-01:10 lab time)
+# Installed code: qubes-desktop-linux-manager 4.3.26, qubes-desktop-linux-menu 1.2.11,
+# python3-qubesadmin 4.3.36, qubes-manager 4.3.25 (= current release4.3 branch heads).
+# Method: harness.py / qmh.py / ds_ab.py / b2_ab.py / b3_ab.py run as the session user
+# against the live qubesd, tray icons + notifications + subprocess spawning stubbed,
+# QubesLocal.qubesd_call wrapped to count calls. Counts are exact for these code paths;
+# times are nested-lab wall times (the lab was shared and busy) and are indications only.
+# Qube count at the time: 32-33 qubes (incl. dom0), 9-11 running.
+
+== startup (time-to-ready) per widget ==
+# widget=qui-disk-space init_s=0.485 refresh_icon_s=0.367
+## phase init: 89 calls, 0.473s in qubesd_call
+      33 admin.vm.CurrentState / 20 admin.vm.volume.Info / 11 admin.vm.property.Get / 11 admin.vm.volume.List
+       9 admin.pool.UsageDetails / 3 admin.pool.Info / 1 admin.pool.List / 1 admin.vm.List
+## phase refresh_icon_2nd (one 120-s tick): 73 calls, 0.366s in qubesd_call
+      33 admin.vm.CurrentState / 20 admin.vm.volume.Info / 11 admin.vm.property.Get / 9 admin.pool.UsageDetails
+
+# widget=qui-domains init_s=0.986 refresh_all_s=0.507 refresh_tooltips_s=0.000 pause_check_s=0.120
+## phase init: 310 calls, 0.770s in qubesd_call
+     210 admin.vm.volume.Info / 33 admin.vm.property.GetAll / 32 admin.vm.volume.List
+      26 admin.vm.feature.Get / 8 admin.vm.feature.CheckWithTemplate / 1 admin.vm.List
+## phase connection-established (refresh_all): 68 calls, 0.496s in qubesd_call
+      33 admin.vm.CurrentState / 18 admin.vm.feature.Get / 8 admin.vm.property.GetAll
+       8 admin.vm.feature.CheckWithTemplate / 1 admin.vm.List
+## refresh_tooltips (the 120-s timer callback): 0 calls (rows are not "visible" while the menu is closed)
+
+# widget=qui-devices init_s=1.882
+## phase init: 529 calls, 1.856s in qubesd_call
+      99 admin.vm.feature.Get / 33 admin.vm.property.GetAll / 33 admin.vm.device.pci.Assigned
+      33 each: block/usb/mic/webcam .Available, block/usb/mic/webcam .Attached, block/usb/mic .Assigned
+       1 admin.vm.List      (4.3.26 hard-codes DEV_TYPES incl. "webcam"; the lab qubesd rejects
+                             admin.vm.device.webcam.* with a logged "protocol error" WARNING)
+
+# widget=qui-updates init_s=0.153
+## phase init: 136 calls, 0.120s   132 admin.vm.feature.Get / 3 GetAll / 1 List
+
+# widget=qubes-app-menu init_s=1.29-1.46
+## phase init: 363 calls, 0.39-0.73s in qubesd_call
+     197 admin.vm.feature.Get+menu-favorites   (one per .desktop entry, favorites_page._app_info_callback)
+      65 admin.vm.feature.CheckWithTemplate+internal (2 per qube: load_vm_from_name + VMEntry)
+      32 GetAll / 32 feature.Get+servicevm / 32 feature.Get+appmenus-dispvm / 1 List / 4 dom0 menu-* features
+
+# qvm-start-daemon on_connection_established (cache on, as in the real daemon)
+## 93 calls, 0.659s in qubesd_call: 32 GetAll / 32 admin.vm.CurrentState / 28 CheckWithTemplate / 1 List
+
+# Qube Manager data model (qubesmanager 4.3.25, QT offscreen, no window)
+# qubes=33 running(non-dom0)=10 load_s=0.70 event_s=0.011 tick_s=0.107
+## load all rows: 305 calls, 0.686s   168 volume.Info / 70 feature.Get / 33 GetAll / 33 volume.List / 1 List
+## one power event on a running AppVM (update(update_size_on_disk=True)): 8 admin.vm.volume.Info
+## update_running_size tick (every 60 s while focused, 300 s otherwise): 80 admin.vm.volume.Info
+
+== microbenchmark: qui-domains vm-stats handler with the menu hidden (lab) ==
+running_vms=10 ticks=200 cpu_per_tick_ms=0.159 cpu_per_vm_event_us=15.9
+cpu_usage=0 path: cpu_per_vm_event_us=22.7
+unhandled event dispatch: 1.4 us/event (excl. socket read/parse)
+
+== A/B prototypes (live lab) ==
+# ds_ab.py: installed qui-disk-space vs proto/disk_space.py (qui-disk-space.patch)
+qubes: 32 running: 11 | A list size (stale-capable): 32
+same pool totals/warnings: True | problematic qubes A: () B: ()
+## A installed: start (constructor incl. first refresh): 88 calls, 21.716s in qubesd_call (qubesd busy with other sessions at that moment)
+## A installed: one 120-s refresh: 72 calls, 0.321s   CurrentState=32, volume.Info=20, property.Get=11, pool.UsageDetails=9
+## A installed: one 120-s refresh (again): 72 calls, 0.363s
+## B patched: start: 50 calls, 0.229s   volume.Info=20, GetAll=11, volume.List=11, UsageDetails=3, pool.Info=3, pool.List=1, vm.List=1
+## B patched: first refresh after connection-established: 67 calls, 0.451s (CurrentState=32 -> removed by B2)
+## B patched: one 120-s refresh (steady state): 23 calls, 0.030s   volume.Info=20, UsageDetails=3
+
+# b2_ab.py: power state after 'connection-established' (cache cleared), 32 qubes
+A installed : calls={'admin.vm.List': 1, 'admin.vm.CurrentState': 32} time=0.331s mismatches=[]
+B patched   : calls={'admin.vm.List': 1} time=0.078s mismatches=[]   (states compared with a direct CurrentState per qube)
+
+# b3_ab.py: qui-devices init, skip Available/Attached for qubes that are not running
+A installed: 513 calls 1.74s devices=1 attached=0 assigned=0
+B patched: 366 calls 1.33s devices=1 attached=0 assigned=0
+identical device/attachment/assignment state: True | identical attachable-qube list: True
+(lab has almost no devices, so the equality check is weak; see halted_dev.py below)
+
+# halted_dev.py: every Available/Attached call for halted qubes, all classes except pci
+classes=['block', 'mic', 'usb'] halted_qubes=22 calls=132 nonempty=0
+
+== lvs disk I/O (the exact command qubesd runs in qubes/storage/lvm.py init_cache) ==
+5 runs: each = +4 read requests, +1024 sectors (512 KiB) on sda (O_DIRECT, bypasses page cache); ~38 ms wall

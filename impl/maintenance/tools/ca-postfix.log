@@ -1,0 +1,24 @@
+libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock-ro': No such file or directory
+qubes.tests.tarwriter/TC_00_TarWriter/test_000_simple ... /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin/qubes/tests/__init__.py:516: DeprecationWarning: There is no current event loop
+  self.loop = asyncio.get_event_loop()
+ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_001_simple_sparse2 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_002_simple_sparse3 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_003_simple_sparse4 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_004_simple_sparse5 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_005_simple_sparse24 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_006_simple_sparse25 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_007_simple_sparse26 ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_010_override_name ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_011_empty ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_012_gzip ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_013_compress_program_failed
+tarwriter exits with the exit code of a failed compress program. ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_020_sparse_map_buffer_boundaries ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_021_sparse_map_odd_size ... ok
+qubes.tests.tarwriter/TC_00_TarWriter/test_022_sparse_map_zero_buffers ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.515s
+
+OK

@@ -1,0 +1,298 @@
+#!/bin/bash
+
+# Location of files which contains list of protected files
+PROTECTED_FILE_LIST='/etc/qubes/protected-files.d'
+PER_VM_PROTECTED_FILE_LIST='/rw/config/protected-files.d'
+
+qsvc() {
+    # Returns whether a service is enabled.
+    # Usage: qsvc <nameofservice>
+    #
+    # Must only be used after qubes-sysinit has started.
+    # See qsvc_early for more information.
+    local count=100
+    while [ ! -e /var/run/qubes-service-environment ] ; do
+        if [ "$count" = "0" ] ; then
+            echo "qsvc: Warning: qubes-sysinit has not finished executing yet" >&2
+            break
+        fi
+        sleep 0.1
+        count=$(( count - 1 ))
+    done
+    [ -e /var/run/qubes-service/"$1" ]
+}
+
+under_systemd() {
+    local init_command_name
+    read -r init_command_name < /proc/1/comm
+    [ "$init_command_name" = "systemd" ]
+}
+
+systemd_version_changed() {
+    under_systemd || return
+    systemd_pkg_version=$(systemctl --version|head -n 1)
+    if dmesg | grep -q "$systemd_pkg_version running in system mode."; then
+        return 1
+    fi
+    return 0
+}
+
+have_qubesdb() {
+    # Tests whether qubesdb-read exists and can be executed.
+    type qubesdb-read >/dev/null 2>&1
+}
+
+have_qrexec_agent() {
+    # Tests whether qrexec-agent exists and can be executed.
+    PATH=/usr/lib/qubes type qrexec-agent >/dev/null 2>&1
+}
+
+qubes_vm_type() {
+    qubesdb-read /qubes-vm-type
+}
+
+is_netvm() {
+    [ "$(qubes_vm_type)" = "NetVM" ]
+}
+
+is_appvm() {
+    [ "$(qubes_vm_type)" = "AppVM" ]
+}
+
+is_custom_persist_enabled() {
+    [ -f "/var/run/qubes-service/custom-persist" ]
+}
+
+is_proxyvm() {
+    [ "$(qubes_vm_type)" = "ProxyVM" ]
+}
+
+is_templatevm() {
+    [ "$(qubes_vm_type)" = "TemplateVM" ]
+}
+
+is_dispvm() {
+    [ "$(qubesdb-read /type)" = "DispVM" ]
+}
+
+is_fully_persistent() {
+    [ "$(qubesdb-read /qubes-vm-persistence)" = "full" ]
+}
+
+is_rwonly_persistent() {
+    [ "$(qubesdb-read /qubes-vm-persistence)" = "rw-only" ]
+}
+
+has_ephemeral_storage() {
+    # The private volume (xvdb) is read-only, its changes go to xvde, which
+    # dom0 encrypts with an ephemeral key.
+    [ "$(qubesdb-read /qubes-ephemeral-storage 2>/dev/null)" = "1" ]
+}
+
+private_device() {
+    # Device to mount on /rw
+    if has_ephemeral_storage; then
+        echo /dev/mapper/snapshot-private
+    else
+        echo /dev/xvdb
+    fi
+}
+
+setup_private_snapshot() {
+    # Non-persistent snapshot of xvdb with the changes on xvde. Device-mapper
+    # devices named snapshot-* are not exported to dom0.
+    local count=100
+    if [ -e /dev/mapper/snapshot-private ]; then
+        return
+    fi
+    while ! [ -b /dev/xvde ]; do
+        if [ "$count" = "0" ]; then
+            echo "Private device management: /dev/xvde not found" >&2
+            return 1
+        fi
+        sleep 0.1
+        count=$(( count - 1 ))
+    done
+    dmsetup create snapshot-private --table \
+        "0 $(blockdev --getsz /dev/xvdb) snapshot /dev/xvdb /dev/xvde N 16"
+}
+
+is_updateable() {
+    [ "$(qubesdb-read /qubes-vm-updateable)" = "True" ]
+}
+
+is_protected_file() {
+    local ret=1
+    local pfilelist
+    for pfilelist in "$PROTECTED_FILE_LIST" "$PER_VM_PROTECTED_FILE_LIST" ; do
+        if test -d "$pfilelist" ; then
+            # If this succeeds, we return immediately to the caller.
+            # If not, we let the loop continue.
+            grep -Fxrq --exclude='*.rpmsave' --exclude='*~' --exclude='*.rpmnew' --exclude='*.rpmold' -- "${1}" "$pfilelist" 2>/dev/null && return 0 || ret="$?"
+        fi
+    done
+    return "$ret"
+}
+
+umount_retry() {
+    local count=5
+    while mountpoint -q "$1" ; do
+        if umount "$1" ; then break ; fi
+        echo "Something prevents unmounting $1:" >&2
+        fuser -vmM "$1" >&2
+        if [ "$count" = "0" ] ; then
+            return 1
+        fi
+        sleep 5
+        count=$(( count - 1 ))
+    done
+    return 0
+}
+
+get_mac_from_iface() {
+    local iface="$1"
+    local mac=
+    if [ -n "$iface" ] && [ -e "/sys/class/net/$iface" ]; then
+        mac="$(cat "/sys/class/net/$iface/address")"
+    fi
+    echo "$mac"
+}
+
+get_iface_from_mac() {
+    local mac="$1"
+    local iface=
+    if [ -n "$mac" ]; then
+        iface="$(ip -o link | grep -i "$mac" | awk '{print $2}' | cut -d ':' -f1)"
+    fi
+    echo "$iface"
+}
+
+get_qubes_managed_iface() {
+    local mac
+    local qubes_iface
+    mac="$(qubesdb-read /qubes-mac 2> /dev/null)"
+    if [ -z "$mac" ]; then
+        # no qubes-managed network interface
+        return
+    fi
+    # Load the module explicitly here, to avoid waiting for udev doing that
+    [ -e /sys/module/xen_netfront ] || modprobe xen-netfront || :
+    qubes_iface="$(get_iface_from_mac "$mac")"
+    if [ -n "$qubes_iface" ]; then
+        echo "$qubes_iface"
+    elif [ -e /sys/class/net/eth0 ]; then
+        echo eth0
+    fi
+}
+
+# Based on: https://forums.gentoo.org/viewtopic-t-888736-start-0.html
+get_prefix_from_subnet() {
+    local subnet="$1"
+    local x=${subnet##*255.}
+    set -- 0^^^128^192^224^240^248^252^254^ $(( (${#1} - ${#x})*2 )) "${x%%.*}"
+    x=${1%%"$3"*}
+    prefix=$(( $2 + (${#x}/4) ))
+
+    if [ -n "$prefix" ]; then
+        echo "$prefix"
+    else
+        echo "32"
+    fi
+}
+
+initialize_home() {
+    local home_root
+    local mode
+    #local user
+    local uid
+    local gid
+    local homedir
+    local homedirwithouthome
+    local pair
+    local homedir_uid
+    local homedir_gid
+    local waitpid
+    local waitpids
+    local enable_selinux
+
+    home_root="$1"
+    mode="$2"
+
+    case $home_root in
+    (/*)
+        ;;
+    ('')
+        echo "initialize_home() needs a target home root directory, such as /rw/home, as first parameter" >&2
+        return 64
+        ;;
+    (*)
+        echo 'initialize_home target root home directory must be an absolute path' >&2
+        return 64
+        ;;
+    esac
+
+    if [ "$mode" != "unconditionally" ] && [ "$mode" != "ifneeded" ] ; then
+        echo "initialize_home() second parameter must be 'unconditionally' or 'ifneeded'" >&2
+        return 64
+    fi
+
+    if test -d /sys/fs/selinux; then enable_selinux="Z"; else enable_selinux=''; fi
+
+    if ! [ -d "$home_root" ] ; then
+        echo "initialize_home: populating $home_root" >&2
+        mkdir "-${enable_selinux}m0755" -- "$home_root" || return 73
+    fi
+
+    # Chown home if users' UIDs have changed - can be the case on template switch.
+    for pair in $(getent passwd | awk -F : '/\/home/ { print $1":"$3":"$4":"$6 } ') ; do
+        #user=$(echo "$pair" | awk -F : ' { print $1 } ')
+        uid=$(echo "$pair" | awk -F : ' { print $2 } ')
+        gid=$(echo "$pair" | awk -F : ' { print $3 } ')
+        homedir=$(echo "$pair" | awk -F : ' { print $4 } ')
+        homedirwithouthome=${homedir#/home/}
+        if ! test -d "$home_root/$homedirwithouthome" || [ "$mode" = "unconditionally" ] ; then
+            echo "initialize_home: populating $mode $home_root/$homedirwithouthome from /etc/skel" >&2
+            if [ "$mode" = unconditionally ]; then
+                mkdir "-p${enable_selinux}" -- "$home_root/$homedirwithouthome" || return 73
+            else
+                case $homedirwithouthome in
+                (*/*) mkdir "-p${enable_selinux}" -- "$home_root/${homedirwithouthome%/*}";;
+                esac
+                mkdir "${enable_selinux+-Z}" -- "$home_root/$homedirwithouthome" || return 73
+            fi
+            cp "-af$enable_selinux" -T /etc/skel "$home_root/$homedirwithouthome"
+            echo "initialize_home: adjusting permissions $mode on $home_root/$homedirwithouthome" >&2
+            chown -R "$uid" "$home_root/$homedirwithouthome" &
+            waitpids="$!"
+            chgrp -R "$gid" "$home_root/$homedirwithouthome" &
+            waitpids="$waitpids $!"
+            chmod 700 "$home_root/$homedirwithouthome" &
+            waitpids="$waitpids $!"
+            for waitpid in $waitpids ; do wait "$waitpid" ; done ; waitpids=
+        fi
+        waitpids=
+        homedir_uid=$(stat --format=%u "$home_root/$homedirwithouthome")
+        homedir_gid=$(stat --format=%g "$home_root/$homedirwithouthome")
+        if [ "$uid" -ne "$homedir_uid" ]; then
+            echo "initialize_home: adjusting ownership on $home_root/$homedirwithouthome to $uid" >&2
+            find "$home_root/$homedirwithouthome" -uid "$homedir_uid" -print0 | xargs -0 chown "$uid" &
+            waitpids="$waitpids $!"
+        fi
+        if [ "$gid" -ne "$homedir_gid" ]; then
+            echo "initialize_home: adjusting groupship on $home_root/$homedirwithouthome to $gid" >&2
+            find "$home_root/$homedirwithouthome" -gid "$homedir_gid" -print0 | xargs -0 chgrp "$gid" &
+            waitpids="$waitpids $!"
+        fi
+        for waitpid in $waitpids ; do wait "$waitpid" ; done ; waitpids=
+    done
+}
+
+disable_persistent_home() {
+    echo "Disabling persistent /home"
+    touch /var/run/qubes/disable_persistent_home_dir
+}
+
+disable_persistent_usrlocal() {
+    echo "Disabling persistent /usr/local"
+    touch /var/run/qubes/disable_persistent_usrlocal_dir
+}

@@ -1,0 +1,7 @@
+T=     1s cases= 10332: lateness after expiry (jiffies): stock max 103, v3 max 105; wake-ups v3 3-7 (stock up to 10); min purge spacing: stock 104, v3 100
+T=    10s cases= 11480: lateness after expiry (jiffies): stock max 103, v3 max 106; wake-ups v3 4-9 (stock up to 97); min purge spacing: stock 104, v3 100
+T=    60s cases= 11480: lateness after expiry (jiffies): stock max 103, v3 max 105; wake-ups v3 5-10 (stock up to 577); min purge spacing: stock 104, v3 100
+T=   600s cases= 11480: lateness after expiry (jiffies): stock max 103, v3 max 104; wake-ups v3 5-11 (stock up to 5770); min purge spacing: stock 104, v3 100
+T= 86400s cases= 84280: lateness after expiry (jiffies): stock max 0, v3 max 107; wake-ups v3 8-14 (stock up to 0); min purge spacing: stock 1000000000, v3 100
+64-bit MAX_JIFFY_OFFSET sleep: first timer fires after 1056964608 jiffies = 12.23 days; remaining timeout then 4611686017370423294 jiffies (> 0, so the wait goes back to sleep)
+32-bit MAX_JIFFY_OFFSET = 1073741822 jiffies = 12.43 days; timer fires after 1056964608 jiffies, wait ends at 1073741824 (< 2^31 = 2147483648)

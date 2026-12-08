@@ -1,0 +1,13 @@
+### ABI check: upstream main build (stock) vs branch build (both), 2026-12-08T03:03:02Z
+exported symbols identical (27 symbols)
+File: stock/libqubes-rpc-filecopy.so.2
+ 0x0000000000000001 (NEEDED)             Shared library: [libqubes-pure.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libqubes-rpc-filecopy.so.2]
+File: both/libqubes-rpc-filecopy.so.2
+ 0x0000000000000001 (NEEDED)             Shared library: [libqubes-pure.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libqubes-rpc-filecopy.so.2]
+   text	   data	    bss	    dec	    hex	filename
+  17215	    940	  16504	  34659	   8763	stock/libqubes-rpc-filecopy.so.2
+  23543	    940	  16504	  40987	   a01b	both/libqubes-rpc-filecopy.so.2

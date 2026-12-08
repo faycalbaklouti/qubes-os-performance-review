@@ -1,0 +1,246 @@
+diff --git a/qubes/backup.py b/qubes/backup.py
+index 4a5e3f0..de79f3d 100644
+--- a/qubes/backup.py
++++ b/qubes/backup.py
+@@ -21,6 +21,7 @@
+ #
+ 
+ import asyncio
++import contextlib
+ import datetime
+ import fcntl
+ import functools
+@@ -63,6 +64,12 @@ HMAC_MAX_SIZE = 4096
+ 
+ BLKSIZE = 512
+ 
++#: most data qubesd buffers for one scrypt process (enough to keep the
++#: compressor running for a while when scrypt is not reading)
++SCRYPT_STDIN_BUFFER = 16 * 1024 * 1024
++#: encrypted chunks (up to chunk_size each, in tmpdir) waiting to be sent
++SEND_QUEUE_LENGTH = 2
++
+ 
+ class BackupHeader:
+     """Structure describing backup-header file included as the first file in
+@@ -623,6 +630,36 @@ class Backup:
+         self._current_vm_bytes += bytes_done
+         self._send_progress_update()
+ 
++    async def _launch_chunk_scrypt(self, chunkfile):
++        """Start scrypt encrypting (and integrity protecting) one chunk."""
++        scrypt_passphrase = (
++            "{backup_id}!{filename}!".format(
++                backup_id=self.backup_id,
++                filename=os.path.relpath(chunkfile[:-4], self.tmpdir),
++            ).encode()
++            + self.passphrase
++        )
++        scrypt = await launch_scrypt("enc", "-", chunkfile, scrypt_passphrase)
++        transport = getattr(scrypt.stdin, "transport", None)
++        if transport is not None:
++            transport.set_write_buffer_limits(high=SCRYPT_STDIN_BUFFER)
++        return scrypt
++
++    @staticmethod
++    async def _discard_scrypt(scrypt_future, chunkfile):
++        """Stop a scrypt started in advance for a chunk that is not needed,
++        and remove its output - it is never sent."""
++        try:
++            scrypt = await scrypt_future
++        except Exception:  # pylint: disable=broad-except
++            scrypt = None
++        if scrypt is not None and scrypt.returncode is None:
++            with contextlib.suppress(ProcessLookupError):
++                scrypt.kill()
++            await scrypt.wait()
++        with contextlib.suppress(FileNotFoundError):
++            os.unlink(chunkfile)
++
+     async def _split_and_send(self, input_stream, file_basename, output_queue):
+         """Split *input_stream* into parts of max *chunk_size* bytes and send
+         to *output_queue*.
+@@ -638,51 +675,67 @@ class Backup:
+         i = 0
+         run_error = "size_limit"
+         scrypt = None
+-        while run_error == "size_limit":
+-            # Prepare a first chunk
+-            chunkfile = file_basename + ".%03d.enc" % i
+-            i += 1
+-
+-            # Start encrypt, scrypt will also handle integrity
+-            # protection
+-            scrypt_passphrase = (
+-                "{backup_id}!{filename}!".format(
+-                    backup_id=self.backup_id,
+-                    filename=os.path.relpath(chunkfile[:-4], self.tmpdir),
+-                ).encode()
+-                + self.passphrase
+-            )
+-            try:
+-                scrypt = await launch_scrypt(
+-                    "enc", "-", chunkfile, scrypt_passphrase
+-                )
+-
+-                run_error = await handle_streams(
+-                    input_stream,
+-                    scrypt.stdin,
+-                    self.chunk_size,
+-                    self._add_vm_progress,
+-                )
++        next_scrypt = None
++        try:
++            while run_error == "size_limit":
++                # Prepare a first chunk
++                chunkfile = file_basename + ".%03d.enc" % i
++                i += 1
++
++                # Start encrypt, scrypt will also handle integrity
++                # protection
++                if next_scrypt is not None:
++                    scrypt_future, next_scrypt = next_scrypt, None
++                    scrypt = await scrypt_future
++                else:
++                    scrypt = await self._launch_chunk_scrypt(chunkfile)
++
++                def start_next(name=file_basename + ".%03d.enc" % i):
++                    # this chunk's scrypt reads its input, so it is done
++                    # deriving its key: derive the next chunk's key while
++                    # this one is streamed (one key derivation at a time)
++                    nonlocal next_scrypt
++                    next_scrypt = asyncio.ensure_future(
++                        self._launch_chunk_scrypt(name)
++                    )
+ 
+-                self.log.debug("handle_streams returned: {}".format(run_error))
+-            except:
+-                if scrypt is not None:
++                try:
++                    run_error = await handle_streams(
++                        input_stream,
++                        scrypt.stdin,
++                        self.chunk_size,
++                        self._add_vm_progress,
++                        start_next,
++                    )
++                    self.log.debug(
++                        "handle_streams returned: {}".format(run_error)
++                    )
++                except:
+                     scrypt.terminate()
+-                raise
++                    raise
+ 
+-            scrypt.stdin.close()
+-            await scrypt.wait()
+-            self.log.debug("scrypt return code: {}".format(scrypt.returncode))
+-            if scrypt.returncode:
+-                raise qubes.exc.QubesException(
+-                    "Failed to encrypt backup file {}: {}".format(
+-                        os.path.relpath(chunkfile, self.tmpdir),
+-                        (await scrypt.stderr.read()).decode(errors="replace"),
+-                    )
++                scrypt.stdin.close()
++                await scrypt.wait()
++                self.log.debug(
++                    "scrypt return code: {}".format(scrypt.returncode)
+                 )
++                if scrypt.returncode:
++                    raise qubes.exc.QubesException(
++                        "Failed to encrypt backup file {}: {}".format(
++                            os.path.relpath(chunkfile, self.tmpdir),
++                            (await scrypt.stderr.read()).decode(
++                                errors="replace"
++                            ),
++                        )
++                    )
+ 
+-            # Send the chunk to the backup target
+-            await output_queue.put(os.path.relpath(chunkfile, self.tmpdir))
++                # Send the chunk to the backup target
++                await output_queue.put(os.path.relpath(chunkfile, self.tmpdir))
++        finally:
++            if next_scrypt is not None:
++                await self._discard_scrypt(
++                    next_scrypt, file_basename + ".%03d.enc" % i
++                )
+ 
+     async def _wrap_and_send_files(self, files_to_backup, output_queue):
+         for vm_info in files_to_backup:
+@@ -913,7 +966,7 @@ class Backup:
+         header_files = await self._prepare_backup_header()
+ 
+         # Setup worker to send encrypted data chunks to the backup_target
+-        to_send = asyncio.Queue(10)
++        to_send = asyncio.Queue(SEND_QUEUE_LENGTH)
+         send_proc = SendWorker(to_send, self.tmpdir, backup_stdout)
+         send_task = asyncio.ensure_future(send_proc.run())
+ 
+@@ -984,7 +1037,11 @@ class Backup:
+ 
+ 
+ async def handle_streams(
+-    stream_in, stream_out, size_limit=None, progress_callback=None
++    stream_in,
++    stream_out,
++    size_limit=None,
++    progress_callback=None,
++    consumed_callback=None,
+ ):
+     """
+     Copy stream_in to all streams_out and monitor all mentioned processes.
+@@ -996,10 +1053,21 @@ async def handle_streams(
+     :param size_limit: int maximum data amount to process
+     :param progress_callback: callable function to report progress, will be
+         given copied data size (it should accumulate internally)
++    :param consumed_callback: called (once) as soon as the reader is known to
++        have consumed some data
+     :return: "size_limit" or None (no error)
+     """
+     buffer_size = 409600
+     bytes_copied = 0
++    # more than the write buffer limit, the pipe capacity and one buffer
++    # written, and drain() returned: the reader has consumed data
++    transport = getattr(stream_out, "transport", None)
++    high_water = (
++        transport.get_write_buffer_limits()[1]
++        if transport is not None
++        else 0
++    )
++    consumed_threshold = high_water + 1024 * 1024 + buffer_size
+     while True:
+         if size_limit:
+             to_copy = min(buffer_size, size_limit - bytes_copied)
+@@ -1015,7 +1083,15 @@ async def handle_streams(
+         if callable(progress_callback):
+             progress_callback(len(buf))
+         stream_out.write(buf)
++        try:
++            await stream_out.drain()
++        except (ConnectionResetError, BrokenPipeError):
++            # the reader is gone; the caller reports its exit status
++            return None
+         bytes_copied += len(buf)
++        if consumed_callback is not None and bytes_copied > consumed_threshold:
++            consumed_callback()
++            consumed_callback = None
+     return None
+ 
+ 
+diff --git a/qubes/tests/backup.py b/qubes/tests/backup.py
+index cbf8338..0ba16dc 100644
+--- a/qubes/tests/backup.py
++++ b/qubes/tests/backup.py
+@@ -125,6 +125,11 @@ class TC_10_BackupSplitAndSend(qubes.tests.QubesTestCase):
+         """A chunk scrypt failed to write must not be sent."""
+         scrypt = unittest.mock.Mock()
+         scrypt.returncode = 1
++        scrypt.stdin.drain = unittest.mock.AsyncMock()
++        scrypt.stdin.transport.get_write_buffer_limits.return_value = (
++            16384,
++            65536,
++        )
+         scrypt.wait = unittest.mock.AsyncMock(return_value=1)
+         scrypt.stderr.read = unittest.mock.AsyncMock(
+             return_value=b"scrypt: No space left on device\n"

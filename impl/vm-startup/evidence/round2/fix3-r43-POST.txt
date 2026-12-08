@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup
+plugins: platformdirs-4.14.9
+collecting ... collected 5 items
+
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_000_auto_cleanup_dispvm_not_updated PASSED [ 20%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_001_named_dispvm_unchanged PASSED [ 40%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_002_auto_cleanup_dispvm_not_removed PASSED [ 60%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_003_named_dispvm_removed_name_reused PASSED [ 80%]
+../tests/dlc-r43/test_r43_extension.py::TC_00_R43Extension::test_004_auto_cleanup_enabled_later_removed PASSED [100%]
+
+============================== 5 passed in 0.03s ===============================

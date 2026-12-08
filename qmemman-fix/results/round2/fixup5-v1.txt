@@ -1,0 +1,23 @@
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: '1' not found in []
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: '4' not found in []
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: 3748691462 != 5410877165
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: 2073243393 != 4184236513
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: 2 != 1
+/usr/lib/python3.12/unittest/mock.py:955: AssertionError: Expected 'do_balance' to be called once. Called 0 times.
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: <Mock name='mock()' id='133973518951024'> is not None
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: True != False : b'2:0'
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: '1' not found in []
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: '1' not found in []
+/usr/lib/python3.12/unittest/case.py:721: AssertionError: True is not false
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_005_balance_for_fast_growing_domain_not_postponed
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_006_new_domain_balanced_at_first_meminfo
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_012_avail_mem_correct_after_applied_balance
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_013_avail_mem_updated_after_aborted_balance
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_014_avail_mem_not_rewritten_when_unchanged
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_003_deferred_balance_clears_stale_refresh_flag
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_004_timer_start_failure_is_not_fatal
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_020_domain_list_refresh_only_after_memory_for_new_domain
+FAILED qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_000_freed_memory_assigned_after_set_mem
+FAILED qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_001_stale_refresh_flag_after_failed_start
+FAILED qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_002_deferred_balance_waits_for_new_domain
+11 failed, 22 passed, 1 warning in 1.17s

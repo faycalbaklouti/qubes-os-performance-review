@@ -1,0 +1,17 @@
+************* Module test_qube_connection
+vmupdate/tests/test_qube_connection.py:155:17: W0212: Access to a protected member _limited_lines of a client class (protected-access)
+vmupdate/tests/test_qube_connection.py:162:17: W0212: Access to a protected member _limited_lines of a client class (protected-access)
+vmupdate/tests/test_qube_connection.py:167:17: W0212: Access to a protected member _limited_lines of a client class (protected-access)
+vmupdate/tests/test_qube_connection.py:255:11: W0212: Access to a protected member _read_limited of a client class (protected-access)
+vmupdate/tests/test_qube_connection.py:258:8: W0212: Access to a protected member _read_limited of a client class (protected-access)
+************* Module test_vmupdate
+vmupdate/tests/test_vmupdate.py:283:0: C0206: Consider iterating with .items() (consider-using-dict-items)
+vmupdate/tests/test_vmupdate.py:321:4: W0622: Redefining built-in 'all' (redefined-builtin)
+vmupdate/tests/test_vmupdate.py:354:58: W0640: Cell variable selected defined in loop (cell-var-from-loop)
+vmupdate/tests/test_vmupdate.py:374:0: C0206: Consider iterating with .items() (consider-using-dict-items)
+vmupdate/tests/test_vmupdate.py:421:4: W0622: Redefining built-in 'all' (redefined-builtin)
+vmupdate/tests/test_vmupdate.py:507:0: C0206: Consider iterating with .items() (consider-using-dict-items)
+
+-----------------------------------
+Your code has been rated at 9.87/10
+

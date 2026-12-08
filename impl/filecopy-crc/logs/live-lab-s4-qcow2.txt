@@ -1,0 +1,4 @@
+### lab qcow2 allocation (du -k /srv/qubes-lab/vm/qubes-4.3.2.qcow2) around the live slicing-by-4 run
+before qvm-create pb-filecopy-crc-2 (03:35Z): 78299396 KiB
+after qvm-remove (03:40Z): 78675524 KiB
+other sessions started/stopped pb-verify-1, pb-vm-idle-1, pb-platform-1, pb-platform-2 in the same window, so the growth is not attributable to this run alone; this run kept its test data on tmpfs.

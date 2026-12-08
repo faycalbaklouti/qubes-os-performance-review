@@ -1,0 +1,217 @@
+From b3fa0524b363077499bd327a9b9e2c213552cdfe Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:43:10 +0000
+Subject: [PATCH 1/2] Do not update app menus of disposables removed on
+ shutdown
+
+qvm-appmenus does not create menu entries or icons for a DispVM with
+auto_cleanup=True: appmenus_create() and appicons_create() return early
+for it, and the menu offers the applications of its disposable template
+instead. Updating its menus only creates an empty
+~/.local/share/qubes-appmenus/<name> directory and runs
+"xdg-desktop-menu forceupdate", but it costs a qubes.UpdateAppMenusFor
+call to the GUI qube (in dom0: runuser, a login shell and a qvm-appmenus
+run that makes several Admin API calls).
+
+Worse, the domain-create-on-disk handler awaits this update, so every
+new disposable (qvm-run --dispvm, "open in disposable", qrexec calls to
+@dispvm) is started only after it has finished. In a nested test setup
+(Xen in KVM, slower than real hardware) the time between "Creating
+directory" and "Starting qube" was 0.96 s, filled by two such runs:
+copying the menu-items feature of the disposable template to the new
+disposable schedules another one in the background.
+
+Skip menu updates of such disposables in all handlers. Named disposables
+(auto_cleanup=False) and other qubes are handled as before. Menu removal
+is not changed: a disposable may still have menu entries created while
+it had auto_cleanup=False.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubesappmenus/tests.py       | 80 +++++++++++++++++++++++++++++++++++-
+ qubesappmenusext/__init__.py | 21 +++++++++-
+ 2 files changed, 98 insertions(+), 3 deletions(-)
+
+diff --git a/qubesappmenus/tests.py b/qubesappmenus/tests.py
+index 1083f79..d6c4d73 100644
+--- a/qubesappmenus/tests.py
++++ b/qubesappmenus/tests.py
+@@ -22,6 +22,8 @@
+ # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ # USA.
+ 
++import asyncio
++import functools
+ import io
+ import os
+ import shutil
+@@ -130,8 +132,12 @@ class TestAppmenusExtVM(object):
+     app = TestAppmenusExtApp()
+ 
+     def __init__(self, template_for_dispvms=False,
+-            appmenus_dispvm=False):
++            appmenus_dispvm=False, klass='AppVM', auto_cleanup=False):
+         self.name = 'test-ext-vm'
++        self.klass = klass
++        if klass == 'DispVM':
++            self.auto_cleanup = auto_cleanup
++        self.guivm = 'dom0'
+         self.template_for_dispvms = template_for_dispvms
+         self.features = TestFeatures(self)
+         if appmenus_dispvm:
+@@ -207,6 +213,78 @@ class TC_00_Appmenus(unittest.TestCase):
+             update_appmenus.assert_not_called()
+             ensure_future.assert_not_called()
+ 
++    def assertScheduled(self, callback, updates, removals):
++        ext = qubesappmenusext.AppmenusExtension()
++        update_appmenus = unittest.mock.Mock(return_value='update-task')
++        remove_appmenus = unittest.mock.Mock(return_value='remove-task')
++        with unittest.mock.patch.object(ext, 'update_appmenus',
++                update_appmenus), \
++                unittest.mock.patch.object(ext, 'remove_appmenus',
++                    remove_appmenus), \
++                unittest.mock.patch('asyncio.ensure_future'):
++            callback(ext)
++        self.assertEqual(update_appmenus.call_count, updates)
++        self.assertEqual(remove_appmenus.call_count, removals)
++
++    @staticmethod
++    def update_handlers():
++        """Handlers that schedule a menu update and nothing else"""
++        return [
++            lambda ext, vm: ext.label_setter(
++                vm, 'property-set:label', name='label', newvalue='red'),
++            lambda ext, vm: ext.on_feature_set_menu_items(
++                vm, 'domain-feature-set:menu-items', 'menu-items',
++                'org.gnome.Terminal.desktop'),
++            lambda ext, vm: ext.on_feature_del_internal(
++                vm, 'domain-feature-delete:internal', 'internal'),
++        ]
++
++    @staticmethod
++    def set_guivm(ext, vm, oldvalue=None):
++        # handler of property-set:guivm (named provides_network_setter)
++        ext.provides_network_setter(vm, 'property-set:guivm', 'guivm',
++            'sys-gui', oldvalue=oldvalue)
++
++    @staticmethod
++    def create_on_disk(vm):
++        ext = qubesappmenusext.AppmenusExtension()
++        with unittest.mock.patch.object(ext, 'update_appmenus',
++                unittest.mock.AsyncMock()) as update_appmenus:
++            asyncio.run(ext.create_on_disk(vm, 'domain-create-on-disk'))
++        return update_appmenus.await_count
++
++    def test_000_appmenus_ext_auto_cleanup_dispvm_create(self):
++        # qvm-appmenus does not create anything for such disposable, do not
++        # make the new disposable wait for it
++        vm = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True)
++        self.assertEqual(self.create_on_disk(vm), 0)
++
++    def test_000_appmenus_ext_auto_cleanup_dispvm_not_updated(self):
++        vm = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True)
++        for handler in self.update_handlers():
++            self.assertUpdateScheduled(functools.partial(handler, vm=vm),
++                False)
++
++    def test_000_appmenus_ext_auto_cleanup_dispvm_guivm(self):
++        vm = TestAppmenusExtVM(klass='DispVM', auto_cleanup=True)
++        self.assertScheduled(functools.partial(self.set_guivm, vm=vm),
++            updates=0, removals=0)
++        # menus in the previous GUI qube are still removed
++        self.assertScheduled(
++            functools.partial(self.set_guivm, vm=vm, oldvalue='dom0'),
++            updates=0, removals=1)
++
++    def test_000_appmenus_ext_named_dispvm_updated(self):
++        for vm in (TestAppmenusExtVM(klass='DispVM', auto_cleanup=False),
++                   TestAppmenusExtVM(klass='AppVM')):
++            self.assertEqual(self.create_on_disk(vm), 1)
++            for handler in self.update_handlers():
++                self.assertUpdateScheduled(functools.partial(handler, vm=vm),
++                    True)
++            self.assertScheduled(
++                functools.partial(self.set_guivm, vm=vm, oldvalue='dom0'),
++                updates=1, removals=1)
++
+     def test_000_appmenus_ext_template_for_dispvms_needs_feature(self):
+         vm = TestAppmenusExtVM(
+             template_for_dispvms=True,
+diff --git a/qubesappmenusext/__init__.py b/qubesappmenusext/__init__.py
+index 50a521f..f92ab3e 100644
+--- a/qubesappmenusext/__init__.py
++++ b/qubesappmenusext/__init__.py
+@@ -28,6 +28,12 @@ import qubes.ext
+ from qubes.utils import sanitize_stderr_for_log
+ 
+ 
++def is_auto_cleanup_dispvm(vm):
++    """Disposable removed on shutdown. qvm-appmenus does not create menu
++    entries or icons for it, see qubesappmenus.Appmenus.appmenus_create()"""
++    return vm.klass == 'DispVM' and getattr(vm, 'auto_cleanup', False)
++
++
+ class AppmenusExtension(qubes.ext.Extension):
+     def __init__(self, *args):
+         super(AppmenusExtension, self).__init__(*args)
+@@ -111,6 +117,8 @@ class AppmenusExtension(qubes.ext.Extension):
+ 
+     @qubes.ext.handler('domain-create-on-disk')
+     async def create_on_disk(self, vm, event):
++        if is_auto_cleanup_dispvm(vm):
++            return
+         await self.update_appmenus(vm)
+ 
+     @qubes.ext.handler('domain-clone-files')
+@@ -159,6 +167,8 @@ class AppmenusExtension(qubes.ext.Extension):
+     def label_setter(self, vm, event, **kwargs):
+         if vm.app.vmm.offline_mode:
+             return
++        if is_auto_cleanup_dispvm(vm):
++            return
+         self.collect_done_tasks(vm)
+         self.vm_tasks[vm.name].append(
+             asyncio.ensure_future(self.update_appmenus(vm)))
+@@ -167,6 +177,8 @@ class AppmenusExtension(qubes.ext.Extension):
+     def provides_network_setter(self, vm, event, **kwargs):
+         if vm.app.vmm.offline_mode:
+             return
++        if is_auto_cleanup_dispvm(vm):
++            return
+         self.collect_done_tasks(vm)
+         self.vm_tasks[vm.name].append(
+             asyncio.ensure_future(self.update_appmenus(vm)))
+@@ -189,8 +201,9 @@ class AppmenusExtension(qubes.ext.Extension):
+         if oldvalue and oldvalue != newvalue:
+             self.vm_tasks[vm.name].append(
+                 asyncio.ensure_future(self.remove_appmenus(vm.name, oldvalue)))
+-        self.vm_tasks[vm.name].append(
+-            asyncio.ensure_future(self.update_appmenus(vm)))
++        if not is_auto_cleanup_dispvm(vm):
++            self.vm_tasks[vm.name].append(
++                asyncio.ensure_future(self.update_appmenus(vm)))
+ 
+     @qubes.ext.handler('domain-feature-delete:appmenus-dispvm')
+     def on_feature_del_appmenus_dispvm(self, vm, event, feature):
+@@ -218,6 +231,8 @@ class AppmenusExtension(qubes.ext.Extension):
+             value, oldvalue=None):
+         if vm.app.vmm.offline_mode:
+             return
++        if is_auto_cleanup_dispvm(vm):
++            return
+         self.collect_done_tasks(vm)
+         self.vm_tasks[vm.name].append(
+             asyncio.ensure_future(self.update_appmenus(vm)))
+@@ -226,6 +241,8 @@ class AppmenusExtension(qubes.ext.Extension):
+     def on_feature_del_internal(self, vm, event, feature):
+         if vm.app.vmm.offline_mode:
+             return
++        if is_auto_cleanup_dispvm(vm):
++            return
+         self.collect_done_tasks(vm)
+         self.vm_tasks[vm.name].append(
+             asyncio.ensure_future(self.update_appmenus(vm)))
+-- 
+2.43.0
+

@@ -1,0 +1,11 @@
+--- copy-file.c	2026-12-08 03:29:01.000000000 +0000
++++ /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/testbuild/mut-unbounded-read/qrexec-lib/copy-file.c	2026-12-08 03:31:14.679910323 +0000
+@@ -19,7 +19,7 @@
+         if (size - written > (int)sizeof(buf))
+             count = sizeof buf;
+         else
+-            count = size - written;
++            count = sizeof buf;
+         ret = read(infd, buf, count);
+         if (!ret)
+             return COPY_FILE_READ_EOF;

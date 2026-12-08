@@ -1,0 +1,120 @@
+=========== /tmp/prof-dom0.txt
+# host=dom0 interval=30.0s ncpu=10
+# cpu split: user=0.04% nice=0.00% system=0.08% idle=99.05% iowait=0.08% irq=0.12% softirq=0.07% steal=0.57%
+# processes:   cpu%  wakeups/s  writeKiB/s   pid  cmd
+          0.17       10.7         0.0 1542263  /usr/bin/python3 /usr/bin/qubesd
+          0.17       41.0         0.0    3376  /usr/sbin/virtxend --timeout 120
+          0.13        0.0         0.0 2425077  python3 /tmp/vmprofile-perfbroad.py 30 30
+          0.07       16.1         1.9    3225  /usr/sbin/xenconsoled -i --log=all --log-dir=/var/log/xen/console --replace-escape --timestamp=all
+          0.07       15.1         0.0    5221  [6.xvda-1]
+          0.07       13.3         0.0 2422943  [kworker/u40:8-dm-thin]
+          0.07       10.1         0.0    3584  /usr/bin/meminfo-writer 30000 100000
+          0.03        4.9         0.0    3195  /usr/sbin/xenstored --pid-file /var/run/xen/xenstored.pid
+          0.03        9.9         0.0    4598  [1.xvdc-0]
+          0.03        9.7         0.0    4887  [5.xvda-0]
+          0.03        9.7         0.0    4602  [3.xvda-0]
+          0.03        9.6         0.0    4600  [1.xvdd-0]
+          0.03        9.6         0.0    4605  [3.xvdb-1]
+          0.03        9.6         0.0    4891  [5.xvdc-0]
+          0.03        1.0         0.0 2274572  /usr/bin/qubes-guid -N sys-net -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png
+          0.03        1.9         0.0     270  [kworker/4:1H-kblockd]
+          0.03        1.9         0.0 2388681  [kworker/9:1-mm_percpu_wq]
+          0.03        9.7         0.0 2422913  [kworker/u40:5-kcryptd-252:0-1]
+          0.03        3.7         0.0 2421350  [kworker/u40:7-kcryptd-252:0-1]
+          0.03        0.4         0.0 2425072  /usr/bin/python3 /usr/bin/qvm-run -p --no-gui --no-autostart sys-net python3 - 30 22
+          0.03        0.4         0.0 2425076  /usr/bin/python3 /usr/bin/qvm-run -p --no-gui --no-autostart sys-whonix python3 - 30 22
+          0.03        1.6         0.0 2370299  [kworker/4:0-mm_percpu_wq]
+          0.03        0.4         0.0    3398  /usr/sbin/virtnodedevd --timeout 120
+          0.03       17.7         0.0    2232  [dmcrypt_write/252:0]
+          0.03       10.4         0.0    5220  [6.xvda-0]
+          0.03       10.0         0.0    4594  [1.xvda-0]
+          0.03        9.9         0.0    4603  [3.xvda-1]
+          0.03        9.8         0.0    4890  [5.xvdb-1]
+          0.03        9.8         0.0    4604  [3.xvdb-0]
+          0.03        9.7         0.0    5225  [6.xvdc-1]
+# interrupts/s: CAL=455.7 (Function call interrupts); 65=107.9 (xen-percpu -virq timer8); 50=89.3 (xen-percpu -virq timer5); 30=88.5 (xen-percpu -virq timer1); 60=87.0 (xen-percpu -virq timer7); 70=86.3 (xen-percpu -virq timer9); 55=77.4 (xen-percpu -virq timer6); 45=69.2 (xen-percpu -virq timer4); 40=64.3 (xen-percpu -virq timer3); 73=59.9 (xen-percpu -ipi callfuncsingle9); 35=58.2 (xen-percpu -virq timer2); 33=54.6 (xen-percpu -ipi callfuncsingle1)
+# softirqs/s: TIMER=271.5 NET_RX=0.7 SCHED=294.7 RCU=28.9
+# disk: sda: r/s=4.09 w/s=18.18 wKiB/s=726.1; sda3: r/s=4.09 w/s=18.18 wKiB/s=726.1; dm-0: r/s=4.13 w/s=26.90 wKiB/s=726.1; dm-1: r/s=0.00 w/s=0.83 wKiB/s=2.8; dm-2: r/s=0.00 w/s=4.39 wKiB/s=32.5; dm-3: r/s=0.00 w/s=4.33 wKiB/s=32.5; dm-4: r/s=0.00 w/s=4.26 wKiB/s=28.2; dm-7: r/s=0.60 w/s=2.50 wKiB/s=8.7; dm-8: r/s=3.53 w/s=19.17 wKiB/s=682.1; dm-9: r/s=3.53 w/s=19.01 wKiB/s=682.1; dm-54: r/s=0.43 w/s=0.30 wKiB/s=1.1; dm-55: r/s=1.83 w/s=0.00 wKiB/s=0.0; dm-56: r/s=0.00 w/s=0.13 wKiB/s=0.4; dm-57: r/s=0.13 w/s=0.27 wKiB/s=0.9; dm-58: r/s=0.03 w/s=0.17 wKiB/s=0.4; dm-59: r/s=0.73 w/s=0.00 wKiB/s=0.0; dm-60: r/s=0.00 w/s=0.17 wKiB/s=0.5; dm-62: r/s=0.00 w/s=0.13 wKiB/s=0.4; dm-63: r/s=0.03 w/s=17.68 wKiB/s=669.5; dm-64: r/s=0.00 w/s=0.13 wKiB/s=0.4; dm-65: r/s=0.23 w/s=0.00 wKiB/s=0.0
+=========== /tmp/prof-sys-firewall.txt
+# host=sys-firewall interval=30.0s ncpu=2
+# cpu split: user=0.12% nice=0.00% system=0.02% idle=99.16% iowait=0.05% irq=0.57% softirq=0.03% steal=0.05%
+# processes:   cpu%  wakeups/s  writeKiB/s   pid  cmd
+          0.47        9.9         0.0     504  /usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid
+          0.07        5.4         0.0    3225  [kworker/u9:1-events_unbound]
+          0.07        0.3         0.0     489  /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+          0.03        1.0         0.0     664  /usr/bin/qubes-gui -d 0
+          0.03        3.0         0.0    3257  [kworker/u9:0-flush-202:16]
+          0.03        4.3         0.0    3152  [kworker/0:0-events]
+          0.03        1.8         0.0    2795  [kworker/u10:0-events_unbound]
+          0.03        2.0         0.0      42  [kcompactd0]
+          0.03        1.0         0.0     653  /usr/lib/qubes/qrexec-agent
+          0.03        0.8         0.0     337  /usr/lib/systemd/systemd-oomd
+          0.00        1.1         0.0    2968  [kworker/1:4-events_power_efficient]
+          0.00        0.9         0.0      16  [rcu_preempt]
+          0.00        0.7         0.0    3248  [kworker/u10:1-events_unbound]
+# interrupts/s: HYP=79.8 (Hypervisor callback interrupts); 16=52.7 (xen-percpu -virq timer0); 21=19.9 (xen-percpu -virq timer1); CAL=7.5 (Function call interrupts); 24=4.9 (xen-percpu -ipi callfuncsingle1); 19=2.6 (xen-percpu -ipi callfuncsingle0)
+# softirqs/s: TIMER=24.6 SCHED=43.4 RCU=1.2
+# disk: xvda: r/s=0.00 w/s=0.07 wKiB/s=0.5; xvda3: r/s=0.00 w/s=0.07 wKiB/s=0.5; xvdb: r/s=0.00 w/s=0.07 wKiB/s=0.4
+=========== /tmp/prof-sys-net.txt
+# host=ip-10-0-2-15.us-west-2.compute.internal interval=30.0s ncpu=2
+# cpu split: user=0.03% nice=0.00% system=0.05% idle=99.42% iowait=0.07% irq=0.38% softirq=0.02% steal=0.03%
+# processes:   cpu%  wakeups/s  writeKiB/s   pid  cmd
+          0.07        0.8         0.0     390  /usr/lib/systemd/systemd-oomd
+          0.07        0.0         0.0   11243  python3 - 30 22
+          0.03        1.0         0.0     760  /usr/bin/qubes-gui -d 0
+          0.03        2.7         0.0   11147  [kworker/u9:2-flush-202:0]
+          0.03        2.9         0.0   11199  [kworker/u10:1-events_unbound]
+          0.03        2.5         0.0   11206  [kworker/1:2-events]
+          0.03        2.9         0.0   11223  [kworker/u9:4-events_unbound]
+          0.03        3.3         0.0   11190  [kworker/0:0-events]
+          0.03        2.4         0.0   11139  [kworker/u10:3-flush-202:16]
+          0.03        1.0         0.0     751  /usr/lib/qubes/qrexec-agent
+          0.00        2.0         0.0      42  [kcompactd0]
+          0.00        0.7         0.0      16  [rcu_preempt]
+# interrupts/s: HYP=54.4 (Hypervisor callback interrupts); 48=26.4 (xen-percpu -virq timer0); 53=23.9 (xen-percpu -virq timer1); CAL=3.7 (Function call interrupts); 56=2.6 (xen-percpu -ipi callfuncsingle1); 51=1.1 (xen-percpu -ipi callfuncsingle0)
+# softirqs/s: TIMER=23.4 SCHED=28.4 RCU=1.3
+# disk: xvda: r/s=0.00 w/s=0.13 wKiB/s=0.9; xvda3: r/s=0.00 w/s=0.13 wKiB/s=0.9; xvdb: r/s=0.00 w/s=0.07 wKiB/s=0.4
+=========== /tmp/prof-sys-usb.txt
+# host=sys-usb interval=30.0s ncpu=2
+# cpu split: user=0.03% nice=0.00% system=0.03% idle=99.50% iowait=0.07% irq=0.32% softirq=0.02% steal=0.03%
+# processes:   cpu%  wakeups/s  writeKiB/s   pid  cmd
+          0.10        6.9         0.0    1276  [kworker/u9:3-events_unbound]
+          0.07        3.7         0.0    1240  [kworker/u10:1-events_unbound]
+          0.07        0.0         0.0    1291  python3 - 30 22
+          0.07        1.0         0.0     688  /usr/bin/qubes-gui -d 0
+          0.03        1.9         0.0    1286  [kworker/1:2-events]
+          0.03        2.7         0.0    1238  [kworker/0:2-events]
+          0.03        1.0         0.0     676  /usr/lib/qubes/qrexec-agent
+          0.03        0.8         0.0     379  /usr/lib/systemd/systemd-oomd
+# interrupts/s: HYP=42.6 (Hypervisor callback interrupts); 48=23.0 (xen-percpu -virq timer0); 53=17.6 (xen-percpu -virq timer1); CAL=2.0 (Function call interrupts); 56=1.2 (xen-percpu -ipi callfuncsingle1); 51=0.8 (xen-percpu -ipi callfuncsingle0)
+# softirqs/s: TIMER=18.2 SCHED=22.3
+# disk: xvda: r/s=0.00 w/s=0.07 wKiB/s=0.5; xvda3: r/s=0.00 w/s=0.07 wKiB/s=0.5; xvdb: r/s=0.00 w/s=0.07 wKiB/s=0.4
+=========== /tmp/prof-sys-whonix.txt
+# host=host interval=30.0s ncpu=2
+# cpu split: user=11.84% nice=0.00% system=2.59% idle=79.56% iowait=0.18% irq=5.15% softirq=0.35% steal=0.32%
+# processes:   cpu%  wakeups/s  writeKiB/s   pid  cmd
+          0.63       35.1         0.0     225  /usr/lib/systemd/systemd-journald
+          0.40        9.9         0.0    1076  /usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid
+          0.23       15.2         0.0    1794  /usr/bin/tor --defaults-torrc /usr/share/tor/tor-service-defaults-torrc -f /etc/tor/torrc --RunAsDae
+          0.20        3.2         0.0     962  /usr/bin/python3 -su /usr/bin/privleapd
+          0.17       83.4         0.0      16  [rcu_preempt]
+          0.17        0.5         0.0     700  /usr/sbin/jitterentropy-rngd
+          0.13        0.9         0.0 1728559  [kworker/1:0H-kblockd]
+          0.10        6.4         0.0 1413479  /usr/bin/python3 -su /usr/bin/sdwdate-gui-client
+          0.07        2.0         0.0 1413478  /usr/bin/python3 -su /usr/bin/sdwdate-gui-server
+          0.07        8.2         0.0 2766502  [kworker/1:0-events]
+          0.07        0.2         0.0 1413378  /bin/bash /usr/libexec/msgcollector/msgdispatcher
+          0.07        2.0         0.0    1729  /usr/bin/python3 -IBu /usr/lib/onion-grater --listen-interface eth1 --listen-port 9051
+          0.03        8.6         0.0 1405850  [kworker/0:2-events]
+          0.03        1.0         0.0    1753  /usr/bin/qubes-gui -d 0
+          0.03        0.8         0.0 1351711  [kworker/0:0H-kblockd]
+          0.03        2.9         0.0 2776859  [kworker/u10:2-flush-202:0]
+          0.03        2.7         0.0 2737607  [kworker/u10:0-events_unbound]
+          0.03        2.3         0.0 2739953  [kworker/u9:0-flush-202:0]
+          0.03        3.8         0.0 2670163  [kworker/u9:3-events_unbound]
+          0.03        2.7         0.0      37  [kauditd]
+          0.03        0.9         0.0     172  [jbd2/xvda3-8]
+          0.03       26.2         0.0      65  [khvcd]
+# interrupts/s: HYP=769.4 (Hypervisor callback interrupts); 21=325.3 (xen-percpu -virq timer1); 16=307.8 (xen-percpu -virq timer0); CAL=128.0 (Function call interrupts); 24=70.4 (xen-percpu -ipi callfuncsingle1); 19=57.7 (xen-percpu -ipi callfuncsingle0); RES=16.3 (Rescheduling interrupts); 27=10.1 (xen-dyn-lateeoi -event hvc_console); 22=8.2 (xen-percpu -ipi resched1); 17=8.1 (xen-percpu -ipi resched0); 29=5.7 (xen-dyn-lateeoi -event blkif); TLB=5.5 (TLB shootdowns)
+# softirqs/s: TIMER=107.5 BLOCK=5.8 SCHED=197.4 RCU=129.2
+# disk: xvda: r/s=0.00 w/s=11.26 wKiB/s=670.1; xvda3: r/s=0.00 w/s=11.26 wKiB/s=670.1; xvdb: r/s=0.00 w/s=0.07 wKiB/s=0.4

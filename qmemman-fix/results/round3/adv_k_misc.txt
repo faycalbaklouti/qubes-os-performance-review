@@ -1,0 +1,12 @@
+[base] K1 applied balances 4; domain_setmaxmem calls for the new qube 7: 1 (others: 3)
+[base] K2 after qube 9 wrote a 400-digit meminfo: do_balance() raises OverflowError: int too large to convert to float | target writes after qube 1 then grew 600 -> 3000 MiB: 0 | request_mem(12 GiB) response: [] | lock free: True
+[base] K2 after qube 9 wrote a normal value again: target writes 4
+[r2series] K1 applied balances 3; domain_setmaxmem calls for the new qube 7: 0 (others: 2)
+[r2series] K2 after qube 9 wrote a 400-digit meminfo: do_balance() raises OverflowError: int too large to convert to float | target writes after qube 1 then grew 600 -> 3000 MiB: 0 | request_mem(12 GiB) response: [] | lock free: True
+[r2series] K2 after qube 9 wrote a normal value again: target writes 2
+[r3series] K1 applied balances 3; domain_setmaxmem calls for the new qube 7: 1 (others: 2)
+[r3series] K2 after qube 9 wrote a 400-digit meminfo: no exception | target writes after qube 1 then grew 600 -> 3000 MiB: 2 | request_mem(12 GiB) response: [b'FAIL\n'] | lock free: True
+[r3series] K2 after qube 9 wrote a normal value again: target writes 2
+[r3series43] K1 applied balances 3; domain_setmaxmem calls for the new qube 7: 1 (others: 2)
+[r3series43] K2 after qube 9 wrote a 400-digit meminfo: no exception | target writes after qube 1 then grew 600 -> 3000 MiB: 2 | request_mem(12 GiB) response: [b'FAIL\n'] | lock free: True
+[r3series43] K2 after qube 9 wrote a normal value again: target writes 2

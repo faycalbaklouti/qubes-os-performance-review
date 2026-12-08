@@ -1,0 +1,98 @@
+--- disk_space.py.orig	2026-12-08 01:04:39.536891966 +0000
++++ disk_space.py	2026-12-08 01:05:03.738527970 +0000
+@@ -5,6 +5,7 @@
+     get_fullscreen_window_hack,
+ )  # isort:skip
+ 
++import asyncio
+ import sys
+ import subprocess
+ from typing import List
+@@ -14,10 +15,22 @@
+ gi.require_version("Gtk", "3.0")  # isort:skip
+ from gi.repository import Gtk, GObject, Gio, GLib  # isort:skip
+ from qubesadmin import Qubes
++import qubesadmin.events
+ from qubesadmin.utils import size_to_human
+ from qubesadmin import exc
+ from qubesadmin.storage import Pool
+ 
++import qui.utils
++
++try:
++    from gi.events import GLibEventLoopPolicy
++
++    asyncio.set_event_loop_policy(GLibEventLoopPolicy())
++except ImportError:
++    import gbulb
++
++    gbulb.install()
++
+ import gettext
+ 
+ t = gettext.translation("desktop-linux-manager", fallback=True)
+@@ -161,10 +174,12 @@
+     def __init__(self, pool: Pool):
+         self.pool = pool
+         self.has_error = False
+-        self.size = self._get_attribute("size", None)
+-        self.usage = self._get_attribute("usage", None)
+-        self.config = self._get_attribute("config", {})
++        # Pool.size and Pool.usage each make their own admin.pool.UsageDetails
++        # call; take both from a single reply instead
+         self.usage_details = self._get_attribute("usage_details", {})
++        self.size = self.usage_details.get("data_size", None)
++        self.usage = self.usage_details.get("data_usage", None)
++        self.config = self._get_attribute("config", {})
+         self.name = self._get_attribute("name", "ERROR: pool name unknown")
+ 
+         self.metadata_size = self.usage_details.get("metadata_size", None)
+@@ -350,14 +365,15 @@
+ 
+ 
+ class DiskSpace(Gtk.Application):
+-    def __init__(self, **properties):
++    def __init__(self, qubes_app, dispatcher, **properties):
+         super().__init__(**properties)
+ 
+         self.fullscreen_window_hack = get_fullscreen_window_hack()
+         self.pool_warned = False
+         self.vms_warned = set()
+ 
+-        self.qubes_app = Qubes()
++        self.qubes_app = qubes_app
++        self.dispatcher = dispatcher
+ 
+         self.set_application_id("org.qubes.qui.tray.DiskSpace")
+         self.register()
+@@ -374,8 +390,6 @@
+ 
+         GObject.timeout_add_seconds(120, self.refresh_icon)
+ 
+-        Gtk.main()
+-
+     def refresh_icon(self):
+         pool_data = PoolUsageData(self.qubes_app)
+         vm_data = VMUsageData(self.qubes_app)
+@@ -527,8 +541,19 @@
+ 
+ 
+ def main():
+-    app = DiskSpace()
+-    app.run()
++    qubes_app = Qubes()
++    # The dispatcher keeps the qube list, power states and properties cached
++    # and up to date, as in the other widgets, so a refresh does not query
++    # every qube again and sees qubes created after the widget started.
++    dispatcher = qubesadmin.events.EventsDispatcher(qubes_app)
++    DiskSpace(qubes_app, dispatcher)
++
++    loop = asyncio.get_event_loop()
++    return qui.utils.run_asyncio_and_show_errors(
++        loop,
++        [asyncio.ensure_future(dispatcher.listen_for_events())],
++        _("Qubes Disk Space Monitor"),
++    )
+ 
+ 
+ if __name__ == "__main__":

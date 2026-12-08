@@ -1,0 +1,108 @@
+From 643e4c92e7d51f9fb35a3351ee87628ac45fc211 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 04:30:22 +0000
+Subject: [PATCH 1/2] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+Growth bypass: count the growth of a domain only up to its maxmem, and
+ignore domains that already hold their maxmem. A qube writing ever
+larger numbers to memory/meminfo kept "some qube grew by more than
+300 MiB" true and so switched the rate limit off for every qube
+(round-2 review: Fable correction 1, Gemini 3).
+Tests: TC_20 test_007-009 (fail on the round-2 commit).
+---
+ qubes/qmemman/systemstate.py | 17 +++++++++----
+ qubes/tests/qmemman.py       | 47 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+), 5 deletions(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 677b7380..5c799262 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -496,13 +496,20 @@ class SystemState:
+         if now >= due:
+             return False
+         for domid, dom in self.dom_dict.items():
+-            if dom.mem_used is None:
++            if dom.mem_used is None or dom.mem_max is None:
+                 continue
+             used = self.last_balance_used.get(domid)
+-            # A new domain should get its share at once. A growing domain's
+-            # target is not raised until it is below its preferred memory,
+-            # by then a fast growing domain could run out of it.
+-            if used is None or dom.mem_used - used > MAX_GROWTH_WITHOUT_BALANCE:
++            # A new domain should get its share at once.
++            if used is None:
++                return False
++            # A growing domain's target is not raised until it is below its
++            # preferred memory, by then a fast growing domain could run out
++            # of it. Count the growth only up to maxmem (the reported value
++            # is not trusted) and only while the domain can get more memory.
++            if dom.last_target < dom.mem_max and (
++                min(dom.mem_used, dom.mem_max) - min(used, dom.mem_max)
++                > MAX_GROWTH_WITHOUT_BALANCE
++            ):
+                 return False
+         mem_dict = qubes.qmemman.algo.mem_info(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 3b83c140..6971a4c5 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -669,6 +669,53 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         self.system_state.do_balance()
+         self.assertEqual(self.xen.target_writes, [])
+ 
++    def test_007_growth_bypass_not_triggered_by_capped_counter(self):
++        # domain 3 is limited to 1200 MiB and already got it
++        self.xen.mem_max["3"] = 1200 * MB
++        self.system_state.do_balance()
++        self.now += 60
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.xen.target_writes.clear()
++        self.now += 1
++        # domain 1 shrinks back: a surplus-only request, rate limited ...
++        self.set_used("1", 400)
++        self.assertEqual(self.request(), (True, False))
++        # ... also while domain 3 reports ever larger numbers
++        for step in range(1, 6):
++            self.set_used("3", 800 + 301 * step)
++            self.system_state.do_balance()
++            self.now += 0.5
++        self.assertEqual(self.xen.target_writes, [])
++        self.assertIsNotNone(self.system_state.deferred_balance_time)
++
++    def postpone(self):
++        self.system_state.refresh_mem_actual()
++        return self.system_state.postpone_balance(
++            self.system_state.get_free_xen_mem()
++        )
++
++    def test_008_growth_counted_up_to_maxmem(self):
++        self.system_state.last_balance_time = self.now - 1
++        dom3 = self.system_state.dom_dict["3"]
++        self.assertLess(dom3.last_target, 4000 * MB)
++        # domain 3 reported more than its maxmem already at the last balance
++        self.system_state.last_balance_used["3"] = 5000 * MB
++        dom3.mem_used = 5301 * MB
++        self.assertTrue(self.postpone())
++        # real growth below maxmem still counts
++        self.system_state.last_balance_used["3"] = 800 * MB
++        dom3.mem_used = 1101 * MB
++        self.assertFalse(self.postpone())
++
++    def test_009_growth_of_domain_at_maxmem_ignored(self):
++        self.system_state.last_balance_time = self.now - 1
++        dom3 = self.system_state.dom_dict["3"]
++        dom3.last_target = 4000 * MB
++        self.system_state.last_balance_used["3"] = 800 * MB
++        dom3.mem_used = 1101 * MB
++        self.assertTrue(self.postpone())
++
+     def test_004_aborted_balance_continued_later(self):
+         # domain 3 does not give memory back, so do_balance() stops waiting
+         # for it and must schedule the rest of the balance
+-- 
+2.43.0
+

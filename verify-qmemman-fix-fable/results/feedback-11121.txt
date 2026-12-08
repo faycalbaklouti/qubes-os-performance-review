@@ -1,0 +1,6 @@
+dom 9249: 94 meminfo changes with a target change in between: corr(d target, d used) = +0.35, slope +0.130 MiB used per MiB target, same sign 66/94; median |d target| 155 MiB, median |d used| 73 MiB; target changes total 331
+dom 9245: 92 meminfo changes with a target change in between: corr(d target, d used) = -0.01, slope -0.004 MiB used per MiB target, same sign 52/92; median |d target| 150 MiB, median |d used| 75 MiB; target changes total 353
+dom 9255: 89 meminfo changes with a target change in between: corr(d target, d used) = +0.34, slope +0.132 MiB used per MiB target, same sign 61/89; median |d target| 152 MiB, median |d used| 79 MiB; target changes total 351
+dom 9256: 83 meminfo changes with a target change in between: corr(d target, d used) = +0.33, slope +0.117 MiB used per MiB target, same sign 52/83; median |d target| 147 MiB, median |d used| 66 MiB; target changes total 351
+dom 7837: 11 meminfo changes with a target change in between: corr(d target, d used) = +0.15, slope +0.071 MiB used per MiB target, same sign 6/11; median |d target| 85 MiB, median |d used| 41 MiB; target changes total 75
+dom 9248 meminfo events 8 mem-sets 353 (target changes: 29)

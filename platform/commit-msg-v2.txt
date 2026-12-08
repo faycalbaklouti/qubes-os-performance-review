@@ -1,0 +1,53 @@
+xen-blkback: don't wake up idle ring threads every 100 ms
+
+Every blkback ring thread waits for requests with a 100 ms timeout
+(LRU_INTERVAL) so that it can purge persistent grants, trim its free page
+pool and notice a resize of the backing device.  An idle ring therefore
+wakes up about 10 times per second even when there is nothing to do.
+A dom0 serving a desktop with many guests has one such thread per ring:
+guests x disks x queues (a 4 vCPU guest with 4 disks alone has 16), i.e.
+hundreds of timer wakeups and remote-wakeup IPIs per second.
+
+Only do the periodic housekeeping while it can have an effect:
+
+ - While requests are in flight, purge work is pending, the free page
+   pool is above max_buffer_pages, a memory-pressure squeeze is active,
+   the grant tree is above max_persistent_grants or overflowed, or
+   log_stats is set, keep the LRU_INTERVAL timeout, as before.
+ - Otherwise, if unused persistent grants remain, sleep until the oldest
+   one expires, as computed by purge_persistent_gnt() while it already
+   walks the tree.  Timer wheel timeouts expire up to 1/8 late, so sleep
+   at most 7/8 of the remaining time and look again, and purge as soon as
+   the expiry is reached: unused grants are unmapped no later than with
+   the periodic scan, at the cost of a few wakeups per expiry.
+ - Otherwise sleep without a timeout.
+
+Things that used to be noticed by the periodic wakeup now wake the
+threads explicitly:
+
+ - reclaim_memory() (memory pressure) kicks rings whose free page pool is
+   not empty, so the squeeze is applied promptly even on idle rings
+   (before, an idle ring saw the 10 ms squeeze window only by chance).
+ - Writing max_buffer_pages, max_persistent_grants,
+   persistent_grant_unused_seconds or log_stats kicks all rings, so that
+   e.g. lowering the grant timeout still takes effect at once.
+ - Online resize of the backing device is detected by one delayed work
+   that polls the size of all VBDs every 100 ms and kicks all rings of a
+   VBD whose size changed; the resize itself is still done by the ring
+   threads.  The interval is kept because toolstacks rely on the backend
+   noticing a resize without guest I/O: Qubes OS extends the LV and then
+   runs a guest service that reads the disk through the page cache and
+   grows the filesystem.  This leaves 10 wakeups per second for the whole
+   backend instead of 10 per ring.
+
+The size poll and reclaim_memory() look at the rings of any VBD under
+rings_lock, so xen_blkif_alloc_rings() now initialises the rings before
+publishing them; before, the array was published first and its wait
+queues initialised afterwards.  vbd->size and buffer_squeeze_end are now
+accessed with READ_ONCE()/WRITE_ONCE() where they are shared, and the
+sleep time is computed from a single read of jiffies.
+
+As the thread may now sleep indefinitely, wait in a freezable state so
+that it can still be frozen for system suspend.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

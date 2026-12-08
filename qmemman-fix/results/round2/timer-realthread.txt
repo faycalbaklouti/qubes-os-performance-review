@@ -1,0 +1,22 @@
+== main
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+REAL-THREAD CHECK PASS
+== r43
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [(0.1, True)] flag after False
+3: calls while lock held 0 after release [(0.5, True)]
+4: start failed: True timer after failure: None calls after retry [(0.1, True)]
+REAL-THREAD CHECK PASS
+== v1
+RuntimeError: can't start new thread
+1: calls [(0.3, True, True)] pending timer None
+2: calls while the new domain is unknown 0 after it is added [(0.6, True)]
+2b: stale flag: calls [] flag after True
+3: calls while lock held 0 after release []
+4: start failed: False timer after failure: <Timer(Thread-6, stopped daemon 137365452830400)> calls after retry []
+REAL-THREAD CHECK FAIL

@@ -1,0 +1,8 @@
+mic list before: dom0:mic  Microphone: default microphone  ;
+start rc=0 in 51 s; state=Running
+attach rc=0
+running: key=1 Attached=b"dom0+mic:dom0:mic::m000000 device_id='dom0:mic::m000000' port_id='mic' devclass='mic' backend_domain='dom0' mode='manual' frontend_domain='pb-verify-1'\n"
+shutdown rc=0 in 130 s
+after shutdown: state=Halted key=1 Attached=b"dom0+mic:dom0:mic::m000000 device_id='dom0:mic::m000000' port_id='mic' devclass='mic' backend_domain='dom0' mode='manual' frontend_domain='pb-verify-1'\n"
+remove rc=0
+cleanup: qvm-check: pb-verify-1: non-existent! key=Failed to read /audio-input-config/pb-verify-1

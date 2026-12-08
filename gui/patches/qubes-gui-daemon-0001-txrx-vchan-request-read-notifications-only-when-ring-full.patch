@@ -1,0 +1,50 @@
+From a08bdf0e15ee99f6dc899a02a041ae42ec7ad107 Mon Sep 17 00:00:00 2001
+From: perf-review <perf-review@invalid>
+Date: Tue, 8 Dec 2026 01:35:36 +0000
+Subject: [PATCH 1/2] txrx-vchan: request read notifications only when the ring
+ is full
+
+write_data() called libvchan_buffer_space(), which always asks the peer
+to signal after it consumes data, on every message and on every main
+loop iteration (write_data(vchan, NULL, 0)). The GUI agent then sends an
+event for every message it reads and the GUI daemon wakes up for nothing.
+
+Flush the double buffer with a non-blocking libvchan_write() instead;
+libxenvchan asks for the notification only when the queued data does
+not fit into the ring. Message contents and validation are unchanged.
+---
+ gui-common/txrx-vchan.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/gui-common/txrx-vchan.c b/gui-common/txrx-vchan.c
+index 9e3211a..7e3a9cc 100644
+--- a/gui-common/txrx-vchan.c
++++ b/gui-common/txrx-vchan.c
+@@ -74,12 +74,18 @@ int write_data(libvchan_t *vchan, char *buf, int size)
+     if (!double_buffered)
+         return write_data_exact(vchan, buf, size); // this may block
+     double_buffer_append(buf, size);
+-    count = libvchan_buffer_space(vchan);
+-    if (count > double_buffer_datacount())
+-        count = double_buffer_datacount();
+-        // below, we write only as much data as possible without
+-        // blocking; remainder of data stays in the double buffer
+-    write_data_exact(vchan, double_buffer_data(), count);
++    if (double_buffer_datacount() == 0)
++        return size;
++    /* Write only as much data as fits without blocking; the remainder stays
++     * in the double buffer.  Unlike libvchan_buffer_space(), which always
++     * asks the peer to signal us after it consumes data (so the agent sends
++     * an event for every message it reads), a non-blocking write asks for
++     * that signal only when the ring is too full for the queued data. */
++    libvchan_set_blocking(vchan, false);
++    count = libvchan_write(vchan, double_buffer_data(), double_buffer_datacount());
++    libvchan_set_blocking(vchan, true);
++    if (count < 0)
++        handle_vchan_error(vchan, "write data");
+     double_buffer_substract(count);
+     return size;
+ }
+-- 
+2.43.0
+

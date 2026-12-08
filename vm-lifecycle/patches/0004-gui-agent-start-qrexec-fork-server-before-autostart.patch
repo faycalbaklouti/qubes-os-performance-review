@@ -1,0 +1,23 @@
+diff -ru ga/appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop gb/appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop
+--- a/appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop	2026-12-08 01:05:21.102508820 +0000
++++ b/appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop	2026-12-08 01:05:21.114818782 +0000
+@@ -4,3 +4,5 @@
+ Exec=/usr/bin/qrexec-fork-server
+ Terminal=false
+ Type=Application
++# started directly by qubes-session
++NotShowIn=QUBES;
+diff -ru ga/appvm-scripts/usrbin/qubes-session gb/appvm-scripts/usrbin/qubes-session
+--- a/appvm-scripts/usrbin/qubes-session	2026-12-08 01:05:21.101573468 +0000
++++ b/appvm-scripts/usrbin/qubes-session	2026-12-08 01:05:21.114761102 +0000
+@@ -60,6 +60,10 @@
+     systemctl --user start qubes-graphical-session.target
+ fi
+ 
++# qubes.WaitForSession (and so the first GUI app) waits for the fork server
++# socket, start it before the generic autostart processing below
++/usr/bin/qrexec-fork-server &
++
+ # process /etc/xdg/autostart and friends (according to Desktop Application
+ # Autostart Specification)
+ /usr/bin/qubes-session-autostart QUBES X-QUBES "X-$VMTYPE" "X-$UPDTYPE"

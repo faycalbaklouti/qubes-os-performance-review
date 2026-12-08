@@ -1,0 +1,12 @@
+### r43-prefix: 0542143 version 4.3.20 + test files only
+### gui-daemon/trayicon.c sha1 0a0ed8add5eca77cf1731fce89104f30f8009da0
+==283966==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283966==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:51: check] Aborted (core dumped)
+### make check exit status: 2
+### r43-postfix: 21d4a59 trayicon: tint only the updated area, using a lookup table
+### gui-daemon/trayicon.c sha1 1eb3b4ed92eb824cdda06b7d068db4eb2d8cc321
+==283991==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283991==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+make: *** [Makefile:51: check] Aborted (core dumped)
+### make check exit status: 2

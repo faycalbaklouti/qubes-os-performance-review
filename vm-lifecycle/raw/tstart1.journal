@@ -1,0 +1,119 @@
+1796691026.889351 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Starting qube pb-start-1
+1796691030.283398 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Starting qube pb-platform-1
+1796691032.987430 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Setting Qubes DB info for the qube
+1796691032.987430 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Starting Qubes DB
+1796691033.036416 dom0 runuser[2453892]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691033.068912 dom0 runuser[2453892]: pam_unix(runuser:session): session closed for user user
+1796691033.148108 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Activating qube
+1796691033.187929 dom0 runuser[2453904]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691036.883034 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Setting Qubes DB info for the qube
+1796691036.883034 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Starting Qubes DB
+1796691036.933444 dom0 runuser[2454340]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691036.976734 dom0 runuser[2454340]: pam_unix(runuser:session): session closed for user user
+1796691037.022778 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Activating qube
+1796691037.089015 dom0 runuser[2454345]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691037.201221 dom0 qubesd[1542263]: INFO: vm.pb-desk-1: Starting qube pb-desk-1
+1796691037.221114 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Creating directory: /var/lib/qubes/appvms/pb-net-1
+1796691038.328507 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-net-1' in 'dom0'
+1796691038.378789 dom0 runuser[2454591]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691039.900649 dom0 qubesd[1542263]: INFO: vm.pb-desk-1: Setting Qubes DB info for the qube
+1796691039.900649 dom0 qubesd[1542263]: INFO: vm.pb-desk-1: Starting Qubes DB
+1796691039.924393 dom0 runuser[2454759]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691039.937352 dom0 runuser[2454759]: pam_unix(runuser:session): session closed for user user
+1796691040.008601 dom0 qubesd[1542263]: INFO: vm.pb-desk-1: Activating qube
+1796691040.047306 dom0 runuser[2454782]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691040.415908 dom0 runuser[2454591]: pam_unix(runuser:session): session closed for user user
+1796691040.976927 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-net-1' in 'dom0'
+1796691041.029880 dom0 runuser[2454876]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691042.118495 dom0 qubes.UpdateAppMenusFor+pb-net-1-dom0[2454915]: Removing appmenu '/home/user/.local/share/qubes-appmenus/pb-net-1/apps/org.qubes-os.vm._pb_dnet_d1.qubes-start.desktop'
+1796691043.393118 dom0 runuser[2454876]: pam_unix(runuser:session): session closed for user user
+1796691053.182925 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-net-1' in 'dom0'
+1796691053.216866 dom0 runuser[2455610]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691054.799037 dom0 runuser[2455610]: pam_unix(runuser:session): session closed for user user
+1796691157.232865 dom0 runuser[2454345]: pam_unix(runuser:session): session closed for user user
+1796691157.277968 dom0 qubesd[1542263]: ERROR: vm.pb-platform-1: Start failed: Cannot connect to qrexec agent for 120 seconds, see /var/log/xen/console/guest-pb-platform-1.log for details
+1796691160.062356 dom0 runuser[2454782]: pam_unix(runuser:session): session closed for user user
+1796691160.100014 dom0 qubesd[1542263]: ERROR: vm.pb-desk-1: Start failed: Cannot connect to qrexec agent for 120 seconds, see /var/log/xen/console/guest-pb-desk-1.log for details
+1796691212.298357 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Starting qube pb-platform-1
+1796691214.462501 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Setting Qubes DB info for the qube
+1796691214.462501 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Starting Qubes DB
+1796691214.507954 dom0 runuser[2459372]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691214.549703 dom0 runuser[2459372]: pam_unix(runuser:session): session closed for user user
+1796691214.586134 dom0 qubesd[1542263]: INFO: vm.pb-platform-1: Activating qube
+1796691214.651655 dom0 runuser[2459380]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691263.147952 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'anon-whonix') with payload of 0 bytes
+1796691263.157724 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'debian-13-xfce') with payload of 0 bytes
+1796691263.166010 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'default-dvm') with payload of 0 bytes
+1796691263.173967 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'default-mgmt-dvm') with payload of 0 bytes
+1796691263.181236 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'dom0') with payload of 0 bytes
+1796691263.189686 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'fedora-44-xfce') with payload of 0 bytes
+1796691263.199674 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-audio-1') with payload of 0 bytes
+1796691263.207587 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-desk-1') with payload of 0 bytes
+1796691263.217337 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-gui-1') with payload of 0 bytes
+1796691263.224391 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-idle-1') with payload of 0 bytes
+1796691263.232714 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-idle-2') with payload of 0 bytes
+1796691263.241370 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-maint-1') with payload of 0 bytes
+1796691263.272836 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-net-1') with payload of 0 bytes
+1796691263.284336 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-platform-1') with payload of 0 bytes
+1796691263.294498 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-platform-2') with payload of 0 bytes
+1796691263.304983 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-qrx-1') with payload of 0 bytes
+1796691263.316006 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-qrx-2') with payload of 0 bytes
+1796691263.322708 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-start-1') with payload of 0 bytes
+1796691263.337534 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'pb-start-2') with payload of 0 bytes
+1796691263.345243 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'personal') with payload of 0 bytes
+1796691263.353546 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'qdb-test') with payload of 0 bytes
+1796691263.363650 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'qrx-dst') with payload of 0 bytes
+1796691263.370989 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'qrx-src') with payload of 0 bytes
+1796691263.378012 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'sys-firewall') with payload of 0 bytes
+1796691263.385881 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'sys-net') with payload of 0 bytes
+1796691263.394696 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'sys-usb') with payload of 0 bytes
+1796691263.407193 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'sys-whonix') with payload of 0 bytes
+1796691263.414323 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'untrusted') with payload of 0 bytes
+1796691263.421182 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'vault') with payload of 0 bytes
+1796691263.429936 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'whonix-gateway-18') with payload of 0 bytes
+1796691263.440883 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'whonix-workstation-18') with payload of 0 bytes
+1796691263.450059 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'whonix-workstation-18-dvm') with payload of 0 bytes
+1796691263.459503 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Available'+b'' (b'dom0' → b'work') with payload of 0 bytes
+1796691263.473792 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'anon-whonix') with payload of 0 bytes
+1796691263.486954 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'debian-13-xfce') with payload of 0 bytes
+1796691263.500603 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'default-dvm') with payload of 0 bytes
+1796691263.511673 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'default-mgmt-dvm') with payload of 0 bytes
+1796691263.577004 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'dom0') with payload of 0 bytes
+1796691263.590286 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'fedora-44-xfce') with payload of 0 bytes
+1796691263.650288 dom0 qubesd[1542263]: WARNING: socket.send() raised exception.
+1796691263.650288 dom0 qubesd[1542263]: WARNING: socket.send() raised exception.
+1796691263.650397 dom0 qubesd[1542263]: WARNING: socket.send() raised exception.
+1796691263.650579 dom0 qubesd[1542263]: WARNING: socket.send() raised exception.
+1796691263.650637 dom0 qubesd[1542263]: WARNING: socket.send() raised exception.
+1796691263.650637 dom0 qubesd[1542263]: WARNING: socket.send() raised exception.
+1796691263.656813 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-audio-1') with payload of 0 bytes
+1796691263.670392 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-desk-1') with payload of 0 bytes
+1796691263.740705 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-gui-1') with payload of 0 bytes
+1796691263.811332 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-idle-1') with payload of 0 bytes
+1796691263.826529 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-idle-2') with payload of 0 bytes
+1796691263.838049 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-maint-1') with payload of 0 bytes
+1796691263.851536 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-net-1') with payload of 0 bytes
+1796691263.917651 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-platform-1') with payload of 0 bytes
+1796691263.929212 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-platform-2') with payload of 0 bytes
+1796691263.987379 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-qrx-1') with payload of 0 bytes
+1796691264.001899 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-qrx-2') with payload of 0 bytes
+1796691264.073193 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-start-1') with payload of 0 bytes
+1796691264.086475 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-start-2') with payload of 0 bytes
+1796691264.100746 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'personal') with payload of 0 bytes
+1796691264.115579 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'qdb-test') with payload of 0 bytes
+1796691264.129863 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'qrx-dst') with payload of 0 bytes
+1796691264.141207 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'qrx-src') with payload of 0 bytes
+1796691264.201136 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'sys-firewall') with payload of 0 bytes
+1796691264.270473 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'sys-net') with payload of 0 bytes
+1796691264.339477 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'sys-usb') with payload of 0 bytes
+1796691264.400081 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'sys-whonix') with payload of 0 bytes
+1796691264.410921 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'untrusted') with payload of 0 bytes
+1796691264.426226 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'vault') with payload of 0 bytes
+1796691264.437926 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'whonix-gateway-18') with payload of 0 bytes
+1796691264.451579 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'whonix-workstation-18') with payload of 0 bytes
+1796691264.464834 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'whonix-workstation-18-dvm') with payload of 0 bytes
+1796691264.479925 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'work') with payload of 0 bytes
+1796691334.819726 dom0 runuser[2459380]: pam_unix(runuser:session): session closed for user user
+1796691334.839670 dom0 qubesd[1542263]: ERROR: vm.pb-platform-1: Start failed: Cannot connect to qrexec agent for 120 seconds, see /var/log/xen/console/guest-pb-platform-1.log for details
+1796691353.659159 dom0 runuser[2453904]: pam_unix(runuser:session): session closed for user user
+1796691353.759538 dom0 qubesd[1542263]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'pb-start-1') with payload of 0 bytes

@@ -1,0 +1,30 @@
+=== tlength request 4096 bytes
+	Buffer Latency: 0 usec
+	Sink Latency: 0 usec
+		node.latency = "256/44100"
+		pulse.attr.maxlength = "4194304"
+		pulse.attr.tlength = "3072"
+		pulse.attr.prebuf = "2052"
+		pulse.attr.minreq = "1024"
+# host=pb-audio-1 interval=10.0s
+     329.79    258.84    385.2    390.8     716     731  data-loop.0       /usr/bin/pipewire
+=== tlength request 8192 bytes
+	Buffer Latency: 0 usec
+	Sink Latency: 0 usec
+		node.latency = "512/44100"
+		pulse.attr.maxlength = "4194304"
+		pulse.attr.tlength = "6144"
+		pulse.attr.prebuf = "4100"
+		pulse.attr.minreq = "2048"
+# host=pb-audio-1 interval=10.0s
+     180.50    167.82    213.7    217.5     716     731  data-loop.0       /usr/bin/pipewire
+=== tlength request 16384 bytes
+	Buffer Latency: 0 usec
+	Sink Latency: 0 usec
+		node.latency = "1166/44100"
+		pulse.attr.maxlength = "4194304"
+		pulse.attr.tlength = "11720"
+		pulse.attr.prebuf = "8196"
+		pulse.attr.minreq = "3528"
+# host=pb-audio-1 interval=10.0s
+     121.59     93.92    134.4    134.4     716     731  data-loop.0       /usr/bin/pipewire

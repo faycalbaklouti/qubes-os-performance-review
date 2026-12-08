@@ -1,0 +1,26 @@
+# elapsed=30.0s
+# pid       cpu_ms  cpu%   wakeups/s  active_secs  max_ms_in_1s  name
+ 1542263     728.9  2.429    109.91       19        179.7  /usr/bin/python3 /usr/bin/qubesd
+     spikes(sec,ms,sw): [(0, 20.9, 105), (1, 93.9, 266), (2, 91.7, 234), (3, 86.6, 160), (25, 12.8, 71), (26, 5.3, 27), (27, 55.4, 322), (28, 179.7, 1142), (29, 176.7, 960)]
+ 2274304      34.6  0.115      1.50        3         19.6  /usr/bin/python3 /usr/bin/qubes-app-menu --background
+     spikes(sec,ms,sw): [(1, 5.2, 16), (2, 19.6, 18), (3, 9.8, 11)]
+    3111      19.5  0.065     12.43       30          5.0  /usr/bin/python3 /usr/bin/qmemmand
+    3667      18.5  0.062      3.37       11          3.7  /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -nov
+ 2274383      17.3  0.058      1.43       12          5.2  /usr/bin/python3 /usr/bin/qui-domains
+     spikes(sec,ms,sw): [(1, 5.2, 18)]
+ 2274367       6.0  0.020      0.60        6          2.2  /usr/bin/python3 /usr/bin/qui-clipboard
+ 2274328       6.0  0.020      0.63        3          2.7  /usr/bin/python3 /usr/bin/qui-updates
+ 2274226       5.3  0.018      2.33        9          0.9  xfwm4
+ 2274359       5.3  0.018      0.43        3          2.3  /usr/bin/python3 /usr/bin/qui-devices
+ 2274365       2.0  0.007      0.40        3          0.8  /usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch
+ 2274228       1.2  0.004      0.27        1          1.2  xfce4-panel
+    3110       0.5  0.002      0.27        4          0.3  /usr/bin/qubesdb-daemon 0 dom0
+ 2274299       0.0  0.000      0.00        0          0.0  /usr/bin/python3 /usr/bin/qrexec-policy-agent
+ 2274306       0.0  0.000      0.00        0          0.0  /usr/bin/bash /usr/bin/widget-wrapper qui-updates
+ 2274317       0.0  0.000      0.00        0          0.0  /usr/bin/python3 /usr/bin/qubes-device-agent
+ 2274344       0.0  0.000      0.00        0          0.0  /usr/bin/bash /usr/bin/widget-wrapper qui-devices
+ 2274360       0.0  0.000      0.00        0          0.0  /usr/bin/bash /usr/bin/widget-wrapper qui-clipboard
+ 2274361       0.0  0.000      0.00        0          0.0  /usr/bin/python3 /usr/lib/qubes/icon-receiver
+ 2274371       0.0  0.000      0.00        0          0.0  /usr/bin/bash /usr/bin/widget-wrapper qui-disk-space
+ 2274376       0.0  0.000      0.00        0          0.0  /usr/bin/bash /usr/bin/widget-wrapper qui-domains
+ 2274380       0.0  0.000      0.00        0          0.0  /usr/bin/python3 /usr/bin/qui-disk-space

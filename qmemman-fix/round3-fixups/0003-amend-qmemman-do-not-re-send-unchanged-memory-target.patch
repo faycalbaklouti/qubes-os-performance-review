@@ -1,0 +1,97 @@
+From 00f991c5a0a46950cc428331f029382018a7e2f7 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 04:40:36 +0000
+Subject: [PATCH] amend! qmemman: do not re-send unchanged memory targets
+
+qmemman: do not re-send unchanged memory targets
+
+do_balance() calls mem_set() for every domain in the request, also when
+the computed target equals the one the domain already has. Since the
+previous commit a balance is no longer applied just because Xen has
+memory nobody can take, but an applied balance still rewrites the
+unchanged targets of qubes that are at their maxmem or not affected (59
+of the 135 target writes left in a replay of the log attached to
+QubesOS/qubes-issues#11121, 5 of 6 in a balance seen in a test system).
+Each such write costs two hypercalls and one or two xenstore writes and
+wakes the qube's balloon driver for nothing.
+
+Skip mem_set() when the target is unchanged, but only after qmemman has
+called it once for the domain: a new domain's last_target is the
+memory/target libxl wrote, and the first mem_set() also sets the
+domain's memory limit in Xen. The wait for free memory and the
+stuck-domain handling are not changed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/qmemman/domainstate.py |  2 ++
+ qubes/qmemman/systemstate.py |  5 ++++-
+ qubes/tests/qmemman.py       | 15 +++++++++++++++
+ 3 files changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/qubes/qmemman/domainstate.py b/qubes/qmemman/domainstate.py
+index e138c895..d49cb4fb 100644
+--- a/qubes/qmemman/domainstate.py
++++ b/qubes/qmemman/domainstate.py
+@@ -35,6 +35,8 @@ class DomainState:  # pylint: disable=too-few-public-methods
+         self.domid: str = domid
+         # Last memset target.
+         self.last_target: int = 0
++        # mem_set() was called at least once.
++        self.memset_called: bool = False
+         # Use memory hotplug for mem-set.
+         self.use_hotplug: bool = False
+         # No reaction to memset.
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 2f3eeee1..c0f33079 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -204,6 +204,7 @@ class SystemState:
+         dom = self.dom_dict[domid]
+         assert not dom.paused
+         dom.last_target = val
++        dom.memset_called = True
+         # Can happen in the middle of domain shutdown apparently xc.lowlevel
+         # throws exceptions too.
+         try:
+@@ -650,9 +651,11 @@ class SystemState:
+ 
+             if dom.paused:
+                 continue
+-            if mem == dom.last_target:
++            if mem == dom.last_target and dom.memset_called:
+                 # Unchanged target: re-sending it would only wake the qube's
+                 # balloon driver (and other xenstore watchers) for nothing.
++                # But call mem_set() once for every domain, it also sets the
++                # domain's memory limit in Xen.
+                 continue
+             self.mem_set(domid, mem)
+ 
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 786c8fac..e444adbb 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -747,6 +747,21 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         self.assertIn("1", written)
+         self.assertNotIn("3", written)
+ 
++    def test_021_first_target_of_new_domain_always_set(self):
++        # a new domain with memory = maxmem = 1000 MiB: its first target
++        # equals the memory/target libxl wrote
++        self.assertTrue(self.system_state.do_balloon(1050 * MB))
++        self.xen.add_domain("4", 1000 * MB, 1000 * MB)
++        self.system_state.add_domain("4")
++        self.system_state.dom_dict["4"].last_target = 1000 * MB
++        self.xen.target_writes.clear()
++        with unittest.mock.patch.object(
++            self.xen, "domain_setmaxmem"
++        ) as setmaxmem:
++            self.system_state.refresh_meminfo("4", str(700 * 1024).encode())
++        self.assertIn(("4", 1000 * 1024 - 16 * 1024), self.xen.target_writes)
++        setmaxmem.assert_any_call(4, 1000 * 1024 + 1024)
++
+     def test_010_avail_mem_updated_without_balance(self):
+         self.set_used("3", 820)
+         self.assertEqual(self.request(), (False, False))
+-- 
+2.43.0
+

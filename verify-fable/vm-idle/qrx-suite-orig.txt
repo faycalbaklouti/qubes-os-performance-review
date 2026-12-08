@@ -1,0 +1,286 @@
+..................................................F....FFFF............. [ 92%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_________ TestAgentExecQubesRpc.test_service_close_stdout_stderr_early _________
+
+self = <qrexec.tests.socket.agent.TestAgentExecQubesRpc testMethod=test_service_close_stdout_stderr_early>
+
+        def test_service_close_stdout_stderr_early(self):
+            self.make_executable_service(
+                "rpc",
+                "qubes.Service",
+                """\
+    #!/bin/sh
+    read
+    echo closing stdout
+    exec >/dev/null
+    read
+    echo closing stderr >&2
+    exec 2>/dev/null
+    read code
+    exit $code
+    """,
+            )
+            target, dom0 = self.execute_qubesrpc("qubes.Service", "domX")
+    
+            target.send_message(qrexec.MSG_DATA_STDIN, b"\n")
+    
+>           self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDOUT, b"closing stdout\n")
+            )
+E           AssertionError: Tuples differ: (402, b'/tmp/tmpkdxw5q93/rpc/qubes.Service: 2: read: arg count\n') != (401, b'closing stdout\n')
+E           
+E           First differing element 0:
+E           402
+E           401
+E           
+E           - (402, b'/tmp/tmpkdxw5q93/rpc/qubes.Service: 2: read: arg count\n')
+E           + (401, b'closing stdout\n')
+
+qrexec/tests/socket/agent.py:1269: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 02:33:38.439 qrexec-agent[4158594]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 4158596)
+2026-12-08 02:33:38.441 qrexec-agent[4158594]: qrexec-agent-data.c:314:handle_new_process_common: pid 4158596 exited with 0
+2026-12-08 02:33:38.442 qrexec-agent[4158592]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+______________________ TestAgentStreams.test_buffer_stdin ______________________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_buffer_stdin>
+
+    def test_buffer_stdin(self):
+        # Test to trigger WRITE_STDIN_BUFFERED.
+    
+        # Values carefully selected to block stdin pipe but not block vchan.
+        data_size = 256 * 1024
+        data = bytes(
+            itertools.islice(
+                itertools.cycle(b"abcdefghijklmnopqrstuvwxyz"), data_size
+            )
+        )
+        msg_size = 32 * 1024
+    
+        fifo = os.path.join(self.tempdir, "fifo")
+        os.mkfifo(fifo)
+        target, dom0 = self.execute("read <{}; cat".format(fifo))
+    
+        for i in range(0, data_size, msg_size):
+            msg = data[i : i + msg_size]
+            target.send_message(qrexec.MSG_DATA_STDIN, msg)
+        target.send_message(qrexec.MSG_DATA_STDIN, b"")
+    
+        # Signal the process to start reading.
+        with open(fifo, "a") as f:
+            f.write("end\n")
+>           f.flush()
+E           BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1383: BrokenPipeError
+
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/verify-fable/vm-idle/qb/orig/qrexec/tests/socket/agent.py", line 1383, in test_buffer_stdin
+    f.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_buffer_stdin>
+
+    def test_buffer_stdin(self):
+        # Test to trigger WRITE_STDIN_BUFFERED.
+    
+        # Values carefully selected to block stdin pipe but not block vchan.
+        data_size = 256 * 1024
+        data = bytes(
+            itertools.islice(
+                itertools.cycle(b"abcdefghijklmnopqrstuvwxyz"), data_size
+            )
+        )
+        msg_size = 32 * 1024
+    
+        fifo = os.path.join(self.tempdir, "fifo")
+        os.mkfifo(fifo)
+        target, dom0 = self.execute("read <{}; cat".format(fifo))
+    
+        for i in range(0, data_size, msg_size):
+            msg = data[i : i + msg_size]
+            target.send_message(qrexec.MSG_DATA_STDIN, msg)
+        target.send_message(qrexec.MSG_DATA_STDIN, b"")
+    
+        # Signal the process to start reading.
+>       with open(fifo, "a") as f:
+E       BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1381: BrokenPipeError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 02:33:38.797 qrexec-agent[4158639]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:read </tmp/tmph33kuhy0/fifo; cat (pid 4158641)
+2026-12-08 02:33:38.800 qrexec-agent[4158639]: process_io.c:39:handle_vchan_error: Error while vchan send(handle_input stdout), exiting
+2026-12-08 02:33:38.801 qrexec-agent[4158629]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+___________________ TestAgentStreams.test_close_stdin_early ____________________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_close_stdin_early>
+
+        def test_close_stdin_early(self):
+            # Make sure that we cover the error on writing stdin into living
+            # process.
+            target, dom0 = self.execute("""
+    read
+    exec </dev/null
+    echo "closed stdin"
+    sleep 1
+    """)
+            target.send_message(qrexec.MSG_DATA_STDIN, b"data 1\n")
+>           self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDOUT, b"closed stdin\n")
+            )
+E           AssertionError: Tuples differ: (402, b'sh: 2: read: arg count\n') != (401, b'closed stdin\n')
+E           
+E           First differing element 0:
+E           402
+E           401
+E           
+E           - (402, b'sh: 2: read: arg count\n')
+E           + (401, b'closed stdin\n')
+
+qrexec/tests/socket/agent.py:1350: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 02:33:38.886 qrexec-agent[4158650]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:
+read
+exec </dev/null
+echo "closed stdin"
+sleep 1
+ (pid 4158652)
+2026-12-08 02:33:38.888 qrexec-agent[4158650]: process_io.c:253:qrexec_process_io: vchan connection closed early (fds: -1 21 23, status: -1 -1)
+2026-12-08 02:33:39.889 qrexec-agent[4158650]: qrexec-agent-data.c:314:handle_new_process_common: pid 4158652 exited with 0
+2026-12-08 02:33:39.893 qrexec-agent[4158648]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+_______________ TestAgentStreams.test_close_stdout_stderr_early ________________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_close_stdout_stderr_early>
+
+        def test_close_stdout_stderr_early(self):
+            target, dom0 = self.execute("""\
+    read
+    echo closing stdout
+    exec >&-
+    read
+    echo closing stderr >&2
+    exec 2>&-
+    read code
+    exit $code
+    """)
+    
+            target.send_message(qrexec.MSG_DATA_STDIN, b"\n")
+    
+>           self.assertEqual(
+                target.recv_message(), (qrexec.MSG_DATA_STDOUT, b"closing stdout\n")
+            )
+E           AssertionError: Tuples differ: (402, b'sh: 1: read: arg count\n') != (401, b'closing stdout\n')
+E           
+E           First differing element 0:
+E           402
+E           401
+E           
+E           - (402, b'sh: 1: read: arg count\n')
+E           + (401, b'closing stdout\n')
+
+qrexec/tests/socket/agent.py:1401: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 02:33:39.968 qrexec-agent[4158721]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:read
+echo closing stdout
+exec >&-
+read
+echo closing stderr >&2
+exec 2>&-
+read code
+exit $code
+ (pid 4158723)
+2026-12-08 02:33:39.970 qrexec-agent[4158721]: qrexec-agent-data.c:314:handle_new_process_common: pid 4158723 exited with 0
+2026-12-08 02:33:39.970 qrexec-agent[4158718]: qrexec-agent.c:367:handle_vchan_error: Error while vchan send (MSG_CONNECTION_TERMINATED), exiting
+______________ TestAgentStreams.test_exit_before_closing_streams _______________
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_exit_before_closing_streams>
+
+        def test_exit_before_closing_streams(self):
+            fifo = os.path.join(self.tempdir, "fifo")
+            os.mkfifo(fifo)
+            target, dom0 = self.execute("""\
+    # duplicate original stdin to fd 3, because bash will
+    # close original stdin in child process
+    exec 3<&0
+    
+    ( read <&3; echo stdin closed; read <{fifo}; echo child exiting )&
+    echo process waiting
+    read <{fifo}
+    echo process exiting
+    exit 42
+    """.format(fifo=fifo))
+            self.assertEqual(
+                target.recv_message(),
+                (qrexec.MSG_DATA_STDOUT, b"process waiting\n"),
+            )
+            with open(fifo, "a") as f:
+                f.write("1\n")
+>               f.flush()
+E               BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1458: BrokenPipeError
+
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/verify-fable/vm-idle/qb/orig/qrexec/tests/socket/agent.py", line 1458, in test_exit_before_closing_streams
+    f.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+self = <qrexec.tests.socket.agent.TestAgentStreams testMethod=test_exit_before_closing_streams>
+
+        def test_exit_before_closing_streams(self):
+            fifo = os.path.join(self.tempdir, "fifo")
+            os.mkfifo(fifo)
+            target, dom0 = self.execute("""\
+    # duplicate original stdin to fd 3, because bash will
+    # close original stdin in child process
+    exec 3<&0
+    
+    ( read <&3; echo stdin closed; read <{fifo}; echo child exiting )&
+    echo process waiting
+    read <{fifo}
+    echo process exiting
+    exit 42
+    """.format(fifo=fifo))
+            self.assertEqual(
+                target.recv_message(),
+                (qrexec.MSG_DATA_STDOUT, b"process waiting\n"),
+            )
+>           with open(fifo, "a") as f:
+E           BrokenPipeError: [Errno 32] Broken pipe
+
+qrexec/tests/socket/agent.py:1456: BrokenPipeError
+----------------------------- Captured stderr call -----------------------------
+2026-12-08 02:33:40.051 qrexec-agent[4158731]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:# duplicate original stdin to fd 3, because bash will
+# close original stdin in child process
+exec 3<&0
+
+( read <&3; echo stdin closed; read </tmp/tmplztk0gnk/fifo; echo child exiting )&
+echo process waiting
+read </tmp/tmplztk0gnk/fifo
+echo process exiting
+exit 42
+ (pid 4158733)
+2026-12-08 02:33:40.054 qrexec-agent[4158731]: remote.c:218:send_exit_code: send_exit_code hdr: Interrupted system call
+2026-12-08 02:33:40.054 qrexec-agent[4158731]: process_io.c:39:handle_vchan_error: Error while vchan exit code, exiting
+=========================== short test summary info ============================
+FAILED qrexec/tests/socket/agent.py::TestAgentExecQubesRpc::test_service_close_stdout_stderr_early
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_buffer_stdin - Br...
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_close_stdin_early
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_close_stdout_stderr_early
+FAILED qrexec/tests/socket/agent.py::TestAgentStreams::test_exit_before_closing_streams
+5 failed, 73 passed in 12.30s

@@ -1,0 +1,75 @@
+
+=== T1 uplink group 1 (fast path, as proposed for sys-net / sys-firewall today): qubes-firewall rule change then conntrack -D (firewall.py order)
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [OFFLOAD]  | rate before: 480 kB/s | slow-path counter packets 3
+   after per-qube chain replaced by 'drop' (no conntrack -D yet): 480 kB/s
+   conntrack -D exit=0
+   after conntrack -D: 15 kB/s   then: 0 kB/s
+
+=== T1 uplink group 0 (slow path, sys-net today): qubes-firewall rule change then conntrack -D (firewall.py order)
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [ASSURED]  | rate before: 480 kB/s | slow-path counter packets 3823
+   after per-qube chain replaced by 'drop' (no conntrack -D yet): 480 kB/s
+   conntrack -D exit=0
+   after conntrack -D: 15 kB/s   then: 0 kB/s
+
+=== T6 uplink group 1: user adds a drop rule to 'custom-forward' while the connection is running
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [OFFLOAD]  | rate before: 480 kB/s
+   after 'custom-forward ip daddr 203.0.113.9 drop': 483 kB/s  then: 481 kB/s
+   		ip daddr 203.0.113.9 counter packets 0 bytes 0 drop
+
+=== T6 uplink group 0: user adds a drop rule to 'custom-forward' while the connection is running
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [ASSURED]  | rate before: 480 kB/s
+   after 'custom-forward ip daddr 203.0.113.9 drop': 14 kB/s  then: 0 kB/s
+   		ip daddr 203.0.113.9 counter packets 15 bytes 15780 drop
+
+=== T5 uplink group 1: route to the destination moves to another interface (alt0, group 0) while the connection is running
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [OFFLOAD]  | before: upl0 tx +954 alt0 tx +0 in 2 s
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/verify-netvm-fable/vnf-tcp.py", line 22, in <module>
+    s.send(b); time.sleep(0.002)
+    ^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+   after 'ip route replace': upl0 tx +1 alt0 tx +1 in 2 s | flags:  | rate 0 kB/s
+
+=== T5 uplink group 0: route to the destination moves to another interface (alt0, group 0) while the connection is running
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [ASSURED]  | before: upl0 tx +957 alt0 tx +0 in 2 s
+Traceback (most recent call last):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/verify-netvm-fable/vnf-tcp.py", line 22, in <module>
+    s.send(b); time.sleep(0.002)
+    ^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+   after 'ip route replace': upl0 tx +2 alt0 tx +1 in 2 s | flags:  | rate 0 kB/s
+
+=== T5b uplink group 1: policy-routing change (ip rule + table, as WireGuard/NM do)
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [OFFLOAD]  | before: upl0 tx +960 alt0 tx +0 in 2 s
+   after 'ip rule add': upl0 tx +2 alt0 tx +2 in 2 s | flags: 
+
+=== T3 stale device list: flowtable created BEFORE the uplink exists, uplink then put in group 1
+   flowtable devices: alt0, lo, vif99.0
+   conntrack flags: [OFFLOAD]  | rate: 484 kB/s | slow-path counter over 2 s: counter packets 957 -> counter packets 1918
+   		devices = { alt0, lo, vif99.0 }
+   after rule->drop + conntrack -D: 15 kB/s  then: 0 kB/s
+
+=== T4 uplink device removed and re-created with the same name after the flowtable was built
+   flowtable devices: alt0, lo, upl0, vif99.0
+   after delete: 		devices = { alt0, lo, upl0, vif99.0 }
+   after re-create: 		devices = { alt0, lo, upl0, vif99.0 }
+   conntrack flags: [OFFLOAD]  | rate: 482 kB/s | slow-path counter over 2 s: counter packets 6 -> counter packets 6
+
+=== TD uplink group 1: forged TCP segment (right addresses/ports, absurd sequence number) sent from the uplink side
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [OFFLOAD]  | 20 forged segments sent to 192.168.77.1:40111
+   router 'ct state invalid drop' counter: packets 0 -> packets 0 | forged segments that reached the client qube: packets 0
+   connection still alive: 456 kB/s
+
+=== TD uplink group 0: forged TCP segment (right addresses/ports, absurd sequence number) sent from the uplink side
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [ASSURED]  | 20 forged segments sent to 192.168.77.1:40111
+   router 'ct state invalid drop' counter: packets 0 -> packets 0 | forged segments that reached the client qube: packets 0
+   connection still alive: 456 kB/s

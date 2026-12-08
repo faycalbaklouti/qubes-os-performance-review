@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-linux/../venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-linux
+plugins: platformdirs-4.14.9
+collecting ... collected 49 items
+
+vmupdate/tests/test_args.py::test_argparse_options_invalid_choice PASSED [  2%]
+vmupdate/tests/test_args.py::test_argparse_options_valid_choice PASSED   [  4%]
+vmupdate/tests/test_check_reboot_required.py::test_reboot_required PASSED [  6%]
+vmupdate/tests/test_check_reboot_required.py::test_no_reboot_required PASSED [  8%]
+vmupdate/tests/test_dsa_6607.py::test_already_fixed PASSED               [ 10%]
+vmupdate/tests/test_dsa_6607.py::test_update_fetch_error_once PASSED     [ 12%]
+vmupdate/tests/test_dsa_6607.py::test_install_fetch_error_once PASSED    [ 14%]
+vmupdate/tests/test_dsa_6607.py::test_never_fixed PASSED                 [ 16%]
+vmupdate/tests/test_post_update_hook.py::test_missing_hook_is_not_an_error PASSED [ 18%]
+vmupdate/tests/test_post_update_hook.py::test_hook_output_is_captured PASSED [ 20%]
+vmupdate/tests/test_post_update_hook.py::test_failing_hook_maps_to_post_update_error PASSED [ 22%]
+vmupdate/tests/test_post_update_hook.py::test_changing_hook_is_not_an_error PASSED [ 24%]
+vmupdate/tests/test_post_update_hook.py::test_hook_result_merges_into_upgrade_code[100-0-100] PASSED [ 26%]
+vmupdate/tests/test_post_update_hook.py::test_hook_result_merges_into_upgrade_code[100-10-0] PASSED [ 28%]
+vmupdate/tests/test_post_update_hook.py::test_hook_result_merges_into_upgrade_code[0-10-0] PASSED [ 30%]
+vmupdate/tests/test_post_update_hook.py::test_hook_result_merges_into_upgrade_code[100-27-27] PASSED [ 32%]
+vmupdate/tests/test_post_update_hook.py::test_print_streams_forwards_output PASSED [ 34%]
+vmupdate/tests/test_qube_connection.py::test_wait_for_shutdown_when_vm_started_by_update PASSED [ 36%]
+vmupdate/tests/test_qube_connection.py::test_do_not_wait_for_shutdown_without_assigned_pci PASSED [ 38%]
+vmupdate/tests/test_qube_connection.py::test_do_not_shutdown_if_vm_was_already_running PASSED [ 40%]
+vmupdate/tests/test_qube_connection.py::test_limited_lines_cuts_long_lines_and_line_count PASSED [ 42%]
+vmupdate/tests/test_qube_connection.py::test_limited_lines_byte_count PASSED [ 44%]
+vmupdate/tests/test_qube_connection.py::test_limited_lines_last_line_without_newline PASSED [ 46%]
+vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited PASSED [ 48%]
+vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress PASSED [ 51%]
+vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui PASSED [ 53%]
+vmupdate/tests/test_qube_connection.py::test_read_limited PASSED         [ 55%]
+vmupdate/tests/test_vmupdate.py::test_no_options_do_nothing PASSED       [ 57%]
+vmupdate/tests/test_vmupdate.py::test_preselection PASSED                [ 59%]
+vmupdate/tests/test_vmupdate.py::test_selection PASSED                   [ 61%]
+vmupdate/tests/test_vmupdate.py::test_restarting PASSED                  [ 63%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[no updates: 2x OK] PASSED [ 65%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[no updates: tmpl OK] PASSED [ 67%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[no updates: app OK] PASSED [ 69%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[error: tmpl] PASSED   [ 71%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[error: app] PASSED    [ 73%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[unhandled retcode] PASSED [ 75%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[vm inside error] PASSED [ 77%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[vm inside error 2] PASSED [ 79%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[vm general inside error] PASSED [ 81%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[cancelled] PASSED     [ 83%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[cancelled with error] PASSED [ 85%]
+vmupdate/tests/test_vmupdate.py::test_return_codes[communication error] PASSED [ 87%]
+vmupdate/tests/test_vmupdate.py::test_error PASSED                       [ 89%]
+vmupdate/tests/test_vmupdate.py::test_error_apply[template shutdown-11] PASSED [ 91%]
+vmupdate/tests/test_vmupdate.py::test_error_apply[app shutdown-12] PASSED [ 93%]
+vmupdate/tests/test_vmupdate.py::test_error_apply[app start-13] PASSED   [ 95%]
+vmupdate/tests/test_vmupdate.py::test_error_usage_wrong_param PASSED     [ 97%]
+vmupdate/tests/test_vmupdate.py::test_progress_lines_grow_linearly PASSED [100%]
+
+=============================== warnings summary ===============================
+vmupdate/tests/conftest.py:40
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-linux/vmupdate/tests/conftest.py:40: PytestCollectionWarning: cannot collect test class 'TestVM' because it has a __init__ constructor (from: vmupdate/tests/test_vmupdate.py)
+    class TestVM:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 49 passed, 1 warning in 0.32s =========================
+sys:1: RuntimeWarning: coroutine 'wait_for_domain_shutdown' was never awaited
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

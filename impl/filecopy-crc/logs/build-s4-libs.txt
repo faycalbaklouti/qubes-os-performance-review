@@ -1,0 +1,6 @@
+### 2026-12-08T03:24:48Z primary perf/filecopy-crc = 2e7f5df qrexec-lib: copy file data in 64 KiB chunks ad3d059 qrexec-lib: compute the file copy CRC-32 four bytes at a time 
+s4both: crc32.c f20b37416487 copy-file.c e07b7f5ff68d char buf[65536] lib f264e40d9e1cad78
+s4crc: crc32.c f20b37416487 copy-file.c 20b322a52bd4 char buf[4096] lib fd90dee336805a13
+s4badcrc: crc32.c ab120782ef81 copy-file.c e07b7f5ff68d char buf[65536] lib a324a3168abdc3d2
+section .text: reviewed build (981cd5c/411fdc3) fc646b7dc0861334, primary build fc646b7dc0861334: identical
+section .rodata: reviewed build (981cd5c/411fdc3) cf4abde37fa74ced, primary build cf4abde37fa74ced: identical

@@ -1,0 +1,23 @@
+== versions: qubes-core-agent-4.3.48-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.x86_64 qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64 systemd-259.10-1.fc44.x86_64 
+== kernel: 6.18.64-1.qubes.fc41.x86_64  guest_type: PVH
+== files: mount-dirs body f9cd8360081bebab qubes-session body ff6a4e686beb4a9b desktop 8a815a54dcdd9a00
+== systemd-analyze: Startup finished in 17.435s (kernel) + 11.279s (userspace) = 28.715s 
+qubes-qrexec-agent.service +98ms
+== reload lines (count 1):
+Dec 08 03:05:33.214987 fedora systemd[1]: Reload requested from client PID 384 ('systemctl') (unit qubes-mount-dirs.service)...
+Dec 08 03:05:33.572722 fedora systemd[1]: Reloading finished in 357 ms.
+== state: running  failed: 0  units: 361  md5(unit,active,sub): f813c9db
+== mounts: /home <- /dev/xvdb[/home]  /usr/local <- /dev/xvdb[/usrlocal]
+== session timeline:
+Dec 08 03:05:42.716253 pb-startup-1 systemd[629]: Reached target graphical-session.target - Current graphical user session.
+Dec 08 03:05:42.717975 pb-startup-1 systemd[629]: Reached target qubes-graphical-session.target - Qubes graphical session.
+fork server socket ctime: 2026-12-08 03:05:44.070895489 +0000
+Dec 08 03:05:36.793921 pb-startup-1 qrexec-agent[603]: 2026-12-08 03:05:36.790 qrexec-agent[603]: qrexec-agent-data.c:274:handle_new_process_common: executed: user:QUBESRPC qubes.WaitForSession+ dom0 (pid 610)
+== fork server processes (cmdline /usr/bin/qrexec-fork-server):
+  pid 933 ppid 1 SigIgn: 0000000001011000 start Tue Dec  8 03:05:43 2026
+== autostart / session errors:
+Failed to process 'org.freedesktop.problems.applet.desktop': 'NoneType' object is not subscriptable
+Errors from xkbcomp are not fatal to the X server
+(xfsettingsd:844): xfsettingsd-WARNING **: 03:05:44.549: Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+2026-12-08 03:05:45.004 qrexec-fork-server[966]: qrexec-agent-data.c:274:handle_new_process_common: executed: QUBESRPC qubes.VMShell+ dom0 (pid 968)
+2026-12-08 03:05:45.359 qrexec-fork-server[966]: qrexec-agent-data.c:309:handle_new_process_common: pid 968 exited with 0

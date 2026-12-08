@@ -1,0 +1,36 @@
+From d0f2c5f9341ddc752ea7fc129e277e0b02869568 Mon Sep 17 00:00:00 2001
+From: perf-review <perf-review@invalid>
+Date: Tue, 8 Dec 2026 01:00:17 +0000
+Subject: [PATCH 3/4] qmemman: read static-max only when hotplug-max is absent
+
+refresh_mem_actual() runs on every meminfo update and read both keys for
+every domain, although static-max is ignored when hotplug-max is set.
+Skip that xenstore round trip for qubes using memory hotplug.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/qmemman/systemstate.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 02f006d..cbe9be9 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -139,7 +139,13 @@ class SystemState:
+             hotplug_max = self.xs.read(
+                 "", self.get_xs_path(domid, "hotplug-max")
+             )
+-            static_max = self.xs.read("", self.get_xs_path(domid, "static-max"))
++            # static-max only matters without hotplug-max; skip the extra
++            # xenstore round trip otherwise
++            static_max = (
++                None
++                if hotplug_max
++                else self.xs.read("", self.get_xs_path(domid, "static-max"))
++            )
+             if hotplug_max:
+                 dom.mem_max = int(hotplug_max) * 1024
+                 dom.use_hotplug = True
+-- 
+2.43.0
+

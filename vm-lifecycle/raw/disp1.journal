@@ -1,0 +1,10 @@
+1796691978.793971 dom0 qubesd[1542263]: INFO: vm.disp8320: Creating directory: /var/lib/qubes/appvms/disp8320
+1796691978.793971 dom0 qubesd[1542263]: INFO: Updating appmenus for 'disp8320' in 'dom0'
+1796691978.800515 dom0 qubesd[1542263]: INFO: Updating appmenus for 'disp8320' in 'dom0'
+1796691978.836295 dom0 runuser[2473702]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691978.874148 dom0 runuser[2473706]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796691979.670553 dom0 runuser[2473706]: pam_unix(runuser:session): session closed for user user
+1796691979.677677 dom0 runuser[2473702]: pam_unix(runuser:session): session closed for user user
+1796691979.755236 dom0 qubesd[1542263]: INFO: vm.disp8320: Starting qube disp8320
+1796692001.891888 dom0 virtxend[3376]: internal error: libxenlight failed to create new domain 'disp8320'
+1796692001.892921 dom0 qubesd[1542263]: ERROR: vm.disp8320: Start failed: internal error: libxenlight failed to create new domain 'disp8320'

@@ -1,0 +1,27 @@
+--- trees/fix/agent/qrexec-agent.c	2026-12-08 04:21:45.425791985 +0000
++++ trees/fix2/agent/qrexec-agent.c	2026-12-08 04:34:31.176364293 +0000
+@@ -772,6 +772,15 @@
+     terminate_requested = 1;
+ }
+ 
++/* SIGTERM is blocked outside of ppoll(), and ppoll() delivers a signal only
++ * when no file descriptor is ready. Check for it explicitly, so that a busy
++ * main loop cannot postpone termination. */
++static bool sigterm_pending(void)
++{
++    sigset_t pending;
++    return sigpending(&pending) == 0 && sigismember(&pending, SIGTERM) == 1;
++}
++
+ static int find_connection(int pid)
+ {
+     int i;
+@@ -1097,7 +1106,7 @@
+     fds[0] = (struct pollfd) { libvchan_fd_for_select(ctrl_vchan), POLLIN | POLLHUP, 0 };
+     fds[1] = (struct pollfd) { trigger_fd, POLLIN | POLLHUP, 0 };
+ 
+-    while (!terminate_requested) {
++    while (!terminate_requested && !sigterm_pending()) {
+         struct timespec timeout_buf, *timeout;
+         size_t nfds = 1;
+         int ret;

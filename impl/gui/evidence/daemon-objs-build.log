@@ -1,0 +1,15 @@
+### origin/main (4d8c251) BACKEND_VMM=<unset>: exit 0, defines: 
+### origin/main (4d8c251) BACKEND_VMM=xen: exit 0, defines: 
+### origin/main (4d8c251) BACKEND_VMM=socket: exit 0, defines: 
+### proto/vchan (1c75869) BACKEND_VMM=<unset>: exit 0, defines: 
+### proto/vchan (1c75869) BACKEND_VMM=xen: exit 0, defines: 
+### proto/vchan (1c75869) BACKEND_VMM=socket: exit 2, defines: 
+gcc -MD -MP -MF ../gui-common/txrx-vchan.o.dep -c -o ../gui-common/txrx-vchan.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/srv/qubes-lab/runs/qubes-perf1/qubes-core-vchan-socket/vchan -I/usr/include/libpng16 -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/x86_64-linux-gnu -I/usr/include/webp -I/usr/include/libmount -I/usr/include/blkid -pthread  -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -I/srv/qubes-lab/runs/perf-broad-20261208/impl/gui/../../src/qubes-gui-common/include ../gui-common/txrx-vchan.c
+../gui-common/txrx-vchan.c:84:5: error: implicit declaration of function ‘libvchan_set_blocking’ [-Werror=implicit-function-declaration]
+cc1: all warnings being treated as errors
+### perf/gui (4144c36) BACKEND_VMM=<unset>: exit 0, defines: -DBACKEND_VMM_xen 
+### perf/gui (4144c36) BACKEND_VMM=xen: exit 0, defines: -DBACKEND_VMM_xen 
+### perf/gui (4144c36) BACKEND_VMM=socket: exit 0, defines: -DBACKEND_VMM_socket 
+### perf/gui-release4.3 (21d4a59) BACKEND_VMM=<unset>: exit 0, defines: -DBACKEND_VMM_xen 
+### perf/gui-release4.3 (21d4a59) BACKEND_VMM=xen: exit 0, defines: -DBACKEND_VMM_xen 
+### perf/gui-release4.3 (21d4a59) BACKEND_VMM=socket: exit 0, defines: -DBACKEND_VMM_socket 

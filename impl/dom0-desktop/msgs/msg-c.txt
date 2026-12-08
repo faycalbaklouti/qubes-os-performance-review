@@ -1,0 +1,13 @@
+Disk space widget: read the usage of each pool once per refresh
+
+PoolWrapper read Pool.size, Pool.usage and Pool.usage_details, and each
+of these properties makes its own admin.pool.UsageDetails call. So on
+every refresh qubesd answered the same question three times per pool.
+
+Take the size and usage from the usage_details reply, which is where
+Pool.size and Pool.usage get them from. Usage is still read from qubesd
+on every refresh, nothing is cached between refreshes. Errors are
+handled as before: an access error leaves the pool without usage data,
+and a storage pool error marks the pool as failed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

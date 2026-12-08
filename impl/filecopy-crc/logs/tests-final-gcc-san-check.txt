@@ -1,0 +1,13 @@
+### state=final cc=gcc flags=san target=check 2026-12-08T03:00:30Z host=ip-172-31-28-42 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+daec9def9539f7b929787e17d38ddd1dac8a6a9160ce7c8785a87a7f46dd2e59  crc32.c
+e07b7f5ff68d60e90951d7ccdfae5ec1d55f1ec80e0684ff64f0670d6f4ce4b2  copy-file.c
+6f9c535659b8adec35b7d48d6f6bd7be09b7c8eac56bf86a79087c8d0112114a  filecopy-test.c
+03bbaf8a6a5d1914e92ef197f53e626505a7e64c8f40c8ec39f695cc2cc23807  Makefile
+CFLAGS=-Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer LDFLAGS=-fsanitize=address,undefined (the Makefile adds -g -O2 -Wall -Wextra -Werror ...)
+LD_LIBRARY_PATH=. ./validator-test
+LD_LIBRARY_PATH=. ./filecopy-test
+
+real	0m30.489s
+user	0m30.347s
+sys	0m0.141s
+exit status: 0

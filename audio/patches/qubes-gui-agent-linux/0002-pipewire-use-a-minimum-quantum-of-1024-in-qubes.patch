@@ -1,0 +1,45 @@
+From 8e57b6b3e19c3aa086d213de602c61552932d109 Mon Sep 17 00:00:00 2001
+From: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:00:57 +0000
+Subject: [PATCH 2/2] pipewire: use a minimum quantum of 1024 in qubes
+
+PipeWire raises the minimum quantum to 1024 when it detects a VM, but it
+detects VMs only through DMI, which Xen PVH qubes do not have.  dom0 sets
+the same value explicitly (10_pipewire-high-latency.conf).  Without it, a
+client asking for ~5 ms latency (WebRTC, games) makes the graph run at 256
+frames: the qube writes to the vchan ~172 times per second and the audio
+daemon in dom0 (or sys-audio) wakes up for every write, although the vchan
+target fill (8 KiB, ~46 ms) dominates the end-to-end latency anyway.
+
+In a test qube with such a client, dom0 pacat-simple-vchan went from 194 to
+61 context switches/s, 156 to 38 event-channel interrupts/s and 2368 to 917
+write syscalls/s.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ pipewire/30_qubes.conf | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pipewire/30_qubes.conf b/pipewire/30_qubes.conf
+index 3f8ce19..b290298 100644
+--- a/pipewire/30_qubes.conf
++++ b/pipewire/30_qubes.conf
+@@ -1,7 +1,12 @@
+ context.properties = {
+-   # Uncomment this if the default quantum is too small and you are
+-   # experiencing a bunch of overruns or underruns.
+-   #default.clock.min-quantum = 512
++   # PipeWire uses this minimum quantum when it detects a VM, but it detects
++   # VMs only via DMI, which Xen PVH qubes do not have (dom0 sets the same
++   # value in 10_pipewire-high-latency.conf).  Without it, a low-latency
++   # client makes the graph run at 256 frames, waking this qube and the
++   # audio daemon in dom0/sys-audio ~190 times per second, while the vchan
++   # buffering (target-buffer-fill below, ~46 ms) dominates the latency.
++   # Lower it if you need lower latency and can afford the CPU cost.
++   default.clock.min-quantum = 1024
+ 
+    # Set the allowed audio rates to work around problems with Firefox
+    default.clock.allowed-rates = [ 44100 48000 ]
+-- 
+2.43.0
+

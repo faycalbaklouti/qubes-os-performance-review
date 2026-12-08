@@ -1,0 +1,14 @@
+### r43-prefix-ubsan-recover: 0542143 version 4.3.20 + test files only SANITIZE=-fsanitize=address,undefined
+### gui-common/txrx-vchan.c sha1 9e3211a15538ae4c626af91d0ea322a64b05f780
+==283816==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283816==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2
+### r43-postfix: 21d4a59 trayicon: tint only the updated area, using a lookup table 
+### gui-common/txrx-vchan.c sha1 7a4b591b9ebb62ca050b82a480adfcd50214de77
+==283853==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 2008fff7000 (errno: 12)
+==283853==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v
+Aborted (core dumped)
+make: *** [Makefile:13: check] Error 134
+### make check exit status: 2

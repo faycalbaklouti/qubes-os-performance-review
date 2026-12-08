@@ -1,0 +1,6 @@
+# lab dom0 (nested), 2026-12-08 ~00:37 UTC, python3 policy-timing.py 200
+GetSystemInfo reply: 9745 bytes, 28 domains
+qubesd internal.GetSystemInfo                 n=200 median 0.89 ms p10 0.38 p90 1.67  (9745)
+policy eval qubes.GetDate pb-qrx-1->dom0      n=200 median 1.10 ms p10 0.84 p90 1.83  (result=deny)
+policy eval qubes.Filecopy pb-qrx-1->pb-qrx-2 n=200 median 0.92 ms p10 0.79 p90 1.10  (result=allow)
+# note: just_evaluate=yes; nothing executed. "allow" for Filecopy is the evaluation of an "ask" rule with assume_yes_for_ask=yes.

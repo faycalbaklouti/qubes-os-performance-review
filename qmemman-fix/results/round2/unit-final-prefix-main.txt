@@ -1,0 +1,75 @@
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_000_meminfo PASSED      [  3%]
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_010_pref_mem_dom0 PASSED [  6%]
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_011_pref_mem_domU PASSED [  9%]
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_020_needed_mem PASSED   [ 12%]
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_100_balloon PASSED      [ 15%]
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_200_balance_when_enough_mem PASSED [ 18%]
+qubes/tests/qmemman.py::TC_00_Qmemman_algo::test_250_balance_when_low_on_mem PASSED [ 21%]
+qubes/tests/qmemman.py::TC_10_Qmemman_significance::test_000_rounding_margin_is_not_significant FAILED [ 24%]
+qubes/tests/qmemman.py::TC_10_Qmemman_significance::test_001_unassignable_free_memory_is_not_significant FAILED [ 27%]
+qubes/tests/qmemman.py::TC_10_Qmemman_significance::test_002_free_memory_to_assign_is_significant PASSED [ 30%]
+qubes/tests/qmemman.py::TC_10_Qmemman_significance::test_003_big_transfer_is_significant PASSED [ 33%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_000_surplus_balance_rate_limited FAILED [ 36%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_001_balance_for_domain_below_pref_not_postponed PASSED [ 39%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_002_balance_when_low_on_memory_not_postponed PASSED [ 42%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_003_balance_with_low_xen_free_memory_not_postponed PASSED [ 45%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_004_aborted_balance_continued_later FAILED [ 48%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_005_balance_for_fast_growing_domain_not_postponed FAILED [ 51%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_006_new_domain_balanced_at_first_meminfo FAILED [ 54%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_010_avail_mem_updated_without_balance FAILED [ 57%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_011_avail_mem_updated_when_balance_postponed FAILED [ 60%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_012_avail_mem_correct_after_applied_balance FAILED [ 63%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_013_avail_mem_updated_after_aborted_balance FAILED [ 66%]
+qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_014_avail_mem_not_rewritten_when_unchanged FAILED [ 69%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_000_timer_started_once FAILED [ 72%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_001_deferred_balance FAILED [ 75%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_002_deferred_balance_waits_for_domain_list_refresh FAILED [ 78%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_003_deferred_balance_clears_stale_refresh_flag FAILED [ 81%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_004_timer_start_failure_is_not_fatal FAILED [ 84%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_010_meminfo_change_schedules_deferred_balance FAILED [ 87%]
+qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_020_domain_list_refresh_only_after_memory_for_new_domain FAILED [ 90%]
+qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_000_freed_memory_assigned_after_set_mem FAILED [ 93%]
+qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_001_stale_refresh_flag_after_failed_start FAILED [ 96%]
+qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_002_deferred_balance_waits_for_new_domain FAILED [100%]
+/usr/lib/python3.12/unittest/case.py:721: AssertionError: True is not false
+/usr/lib/python3.12/unittest/case.py:721: AssertionError: True is not false
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: Lists differ: [('1', 1060626), ('0', 3465673), ('2', 1599131), ('3', 2137636)] != []
+/dev/shm/qmmt2/pre/qubes/tests/qmemman.py:679: AttributeError: 'SystemState' object has no attribute 'deferred_balance_time'
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: Lists differ: [('0', 3111726), ('2', 1434916), ('3', 1918683), ('1', 1797741)] != []
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: Lists differ: [('0', 2989507), ('1', 1145779), ('2', 1378212), ('3', 1843078), ('4', 890103)] != []
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: 2073243393 != 4292978855
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: Lists differ: [('1', 818359), ('0', 3582004), ('2', 1653103), ('3', 2209599)] != []
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: 3748691462 != 5410877165
+/dev/shm/qmmt2/pre/qubes/tests/qmemman.py:711: AttributeError: 'SystemState' object has no attribute 'deferred_balance_time'
+/usr/lib/python3.12/unittest/case.py:878: AssertionError: 0 != 1
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+/usr/lib/python3.12/unittest/mock.py:1431: AttributeError: <module 'qubes.tools.qmemmand' from '/dev/shm/qmmt2/pre/qubes/tools/qmemmand.py'> does not have the attribute 'time'
+FAILED qubes/tests/qmemman.py::TC_10_Qmemman_significance::test_000_rounding_margin_is_not_significant
+FAILED qubes/tests/qmemman.py::TC_10_Qmemman_significance::test_001_unassignable_free_memory_is_not_significant
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_000_surplus_balance_rate_limited
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_004_aborted_balance_continued_later
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_005_balance_for_fast_growing_domain_not_postponed
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_006_new_domain_balanced_at_first_meminfo
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_010_avail_mem_updated_without_balance
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_011_avail_mem_updated_when_balance_postponed
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_012_avail_mem_correct_after_applied_balance
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_013_avail_mem_updated_after_aborted_balance
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_014_avail_mem_not_rewritten_when_unchanged
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_000_timer_started_once
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_001_deferred_balance
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_002_deferred_balance_waits_for_domain_list_refresh
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_003_deferred_balance_clears_stale_refresh_flag
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_004_timer_start_failure_is_not_fatal
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_010_meminfo_change_schedules_deferred_balance
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_020_domain_list_refresh_only_after_memory_for_new_domain
+FAILED qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_000_freed_memory_assigned_after_set_mem
+FAILED qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_001_stale_refresh_flag_after_failed_start
+FAILED qubes/tests/qmemman.py::TC_40_Qmemmand_balance::test_002_deferred_balance_waits_for_new_domain

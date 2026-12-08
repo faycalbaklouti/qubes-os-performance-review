@@ -1,0 +1,11 @@
+### state=final cc=clang flags=san target=filecopy-test 2026-12-08T03:30:00Z host=ip-172-31-28-42 Ubuntu clang version 18.1.3 (1ubuntu1)
+f20b374164873e3f4082447cdb1c2c282fb3292d870ab62bff6bc61021d6431b  crc32.c
+e07b7f5ff68d60e90951d7ccdfae5ec1d55f1ec80e0684ff64f0670d6f4ce4b2  copy-file.c
+6f9c535659b8adec35b7d48d6f6bd7be09b7c8eac56bf86a79087c8d0112114a  filecopy-test.c
+03bbaf8a6a5d1914e92ef197f53e626505a7e64c8f40c8ec39f695cc2cc23807  Makefile
+CFLAGS=-Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wno-unused-command-line-argument LDFLAGS=-fsanitize=address,undefined -shared-libsan (the Makefile adds -g -O2 -Wall -Wextra -Werror ...)
+
+real	0m0.857s
+user	0m0.848s
+sys	0m0.009s
+exit status: 0

@@ -1,0 +1,57 @@
+test_010_extract_rpm_success (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_010_extract_rpm_success) ... ok
+test_011_extract_rpm_fail (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_011_extract_rpm_fail) ... Failed to create /tmp/tmpkkngzsnz//var/lib/qubes/vm-templates/test-vm/template.rpm symlink: Error
+ok
+test_012_extract_rpm_uncompressed (qubesadmin.tests.tools.qvm_template.TC_00_qvm_template.test_012_extract_rpm_uncompressed) ... ok
+test_001_import_root_img_tar (qubesadmin.tests.tools.qvm_template_postprocess.TC_00_qvm_template_postprocess.test_001_import_root_img_tar) ... + umask 022
++ cd /tmp/tmp_zg1f3gh/BUILD
++ mkdir -p /tmp/tmp_zg1f3gh/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmp_zg1f3gh/root.img.part.00 /tmp/tmp_zg1f3gh/root.img.part.01 /tmp/tmp_zg1f3gh/root.img.part.02 /tmp/tmp_zg1f3gh/root.img.part.03 /tmp/tmp_zg1f3gh/root.img.part.04 /tmp/tmp_zg1f3gh/root.img.part.05 /tmp/tmp_zg1f3gh/root.img.part.06 /tmp/tmp_zg1f3gh/root.img.part.07 /tmp/tmp_zg1f3gh/root.img.part.08 /tmp/tmp_zg1f3gh/root.img.part.09 /tmp/tmp_zg1f3gh/root.img.part.10 /tmp/tmp_zg1f3gh/root.img.part.11 /tmp/tmp_zg1f3gh/root.img.part.12 /tmp/tmp_zg1f3gh/root.img.part.13 /tmp/tmp_zg1f3gh/root.img.part.14 /tmp/tmp_zg1f3gh/root.img.part.15 /tmp/tmp_zg1f3gh/root.img.part.16 /tmp/tmp_zg1f3gh/root.img.part.17 /tmp/tmp_zg1f3gh/root.img.part.18 /tmp/tmp_zg1f3gh/root.img.part.19 /tmp/tmp_zg1f3gh/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmp_zg1f3gh/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmp_zg1f3gh/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 2.2121e-05 s, 23.1 MB/s
++ ln -s /tmp/tmp_zg1f3gh/build/i386/test-6.6.6-44.i386.rpm /tmp/tmp_zg1f3gh/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmp_zg1f3gh/BUILD
++ /bin/rm -rf /tmp/tmp_zg1f3gh/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmp_zg1f3gh/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+ok
+test_003_import_root_img_tar_uncompressed (qubesadmin.tests.tools.qvm_template_postprocess.TC_00_qvm_template_postprocess.test_003_import_root_img_tar_uncompressed) ... + umask 022
++ cd /tmp/tmp7xp5qekt/BUILD
++ mkdir -p /tmp/tmp7xp5qekt/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmp7xp5qekt/root.img.part.00 /tmp/tmp7xp5qekt/root.img.part.01 /tmp/tmp7xp5qekt/root.img.part.02 /tmp/tmp7xp5qekt/root.img.part.03 /tmp/tmp7xp5qekt/root.img.part.04 /tmp/tmp7xp5qekt/root.img.part.05 /tmp/tmp7xp5qekt/root.img.part.06 /tmp/tmp7xp5qekt/root.img.part.07 /tmp/tmp7xp5qekt/root.img.part.08 /tmp/tmp7xp5qekt/root.img.part.09 /tmp/tmp7xp5qekt/root.img.part.10 /tmp/tmp7xp5qekt/root.img.part.11 /tmp/tmp7xp5qekt/root.img.part.12 /tmp/tmp7xp5qekt/root.img.part.13 /tmp/tmp7xp5qekt/root.img.part.14 /tmp/tmp7xp5qekt/root.img.part.15 /tmp/tmp7xp5qekt/root.img.part.16 /tmp/tmp7xp5qekt/root.img.part.17 /tmp/tmp7xp5qekt/root.img.part.18 /tmp/tmp7xp5qekt/root.img.part.19 /tmp/tmp7xp5qekt/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmp7xp5qekt/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmp7xp5qekt/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 2.9337e-05 s, 17.5 MB/s
++ ln -s /tmp/tmp7xp5qekt/build/i386/test-6.6.6-44.i386.rpm /tmp/tmp7xp5qekt/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmp7xp5qekt/BUILD
++ /bin/rm -rf /tmp/tmp7xp5qekt/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmp7xp5qekt/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.165s
+
+OK

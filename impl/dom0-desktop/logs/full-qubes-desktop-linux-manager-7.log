@@ -1,0 +1,133 @@
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+..........................................................s............. [ 50%]
+........................................................................ [ 66%]
+........................................................................ [ 83%]
+.......................................................................  [100%]
+=============================== warnings summary ===============================
+../qubes-core-admin-client/qubesadmin/tests/__init__.py:57
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-core-admin-client/qubesadmin/tests/__init__.py:57: PytestCollectionWarning: cannot collect test class 'TestVMCollection' because it has a __init__ constructor (from: qubes_config/tests/test_global_config.py)
+    class TestVMCollection(dict):
+
+qubes_config/tests/test_basics_handler.py::test_memory_handler
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py:360: Warning: ../../../gobject/gsignal.c:1645: signal "child-removed" already exists in the 'GtkFlowBox' class ancestry
+    GObject.signal_new(
+
+qubes_config/tests/test_basics_handler.py: 1 warning
+qubes_config/tests/test_conflict_handler.py: 4 warnings
+qubes_config/tests/test_device_attachments.py: 34 warnings
+qubes_config/tests/test_device_blocks.py: 11 warnings
+qubes_config/tests/test_disposables.py: 9 warnings
+qubes_config/tests/test_global_config.py: 8 warnings
+qubes_config/tests/test_policy_exceptions_handler.py: 11 warnings
+qubes_config/tests/test_policy_handler.py: 26 warnings
+qubes_config/tests/test_thisdevice.py: 4 warnings
+qubes_config/tests/test_update_handler.py: 37 warnings
+qubes_config/tests/test_usb_devices.py: 28 warnings
+qubes_config/tests/test_vm_flowbox.py: 8 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py:343: Warning: ../../../gobject/gsignal.c:1645: signal "rules-changed" already exists in the 'GtkListBox' class ancestry
+    GObject.signal_new(
+
+qubes_config/tests/test_device_attachments.py::test_auto_attach_edit_dialog
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_utils.py:335: DeprecationWarning: Gdk.Screen.get_width is deprecated
+    if window.get_allocated_width() > window.get_screen().get_width():
+
+qubes_config/tests/test_device_attachments.py::test_auto_attach_edit_dialog
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_utils.py:340: DeprecationWarning: Gdk.Screen.get_height is deprecated
+    if window.get_allocated_height() > window.get_screen().get_height() * 0.9:
+
+qubes_config/tests/test_disposables.py: 36 warnings
+qubes_config/tests/test_global_config.py: 32 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/disposables.py:190: PyGTKDeprecationWarning: Initializer is relying on deprecated non-standard defaults. Please update to explicitly use: mode=<enum GTK_SIZE_GROUP_VERTICAL of type Gtk.SizeGroupMode> See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    grp = Gtk.SizeGroup()
+
+qubes_config/tests/test_disposables.py::test_preload_handler
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_utils.py:297: DeprecationWarning: Gtk.StyleContext.get_background_color is deprecated
+    background_color: Gdk.RGBA = style_context.get_background_color(
+
+qubes_config/tests/test_global_config.py::test_global_config_init
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_widgets.py:808: DeprecationWarning: Gtk.Viewport.get_vadjustment is deprecated
+    adjustment = child.get_vadjustment()
+
+qubes_config/tests/test_gtk_utils.py::test_show_dialog_with_icon_async_without_running_loop
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_utils.py:177: DeprecationWarning: There is no current event loop
+    loop = asyncio.get_event_loop()
+
+qubes_config/tests/test_new_qube/test_application_selector.py: 5 warnings
+qubes_config/tests/test_new_qube/test_network_selector.py: 2 warnings
+qubes_config/tests/test_new_qube/test_new_qube.py: 7 warnings
+qubes_config/tests/test_new_qube/test_template_handlers.py: 5 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/new_qube/new_qube_app.py:250: Warning: ../../../gobject/gsignal.c:1645: signal "template-changed" already exists in the 'GtkWindow' class ancestry
+    GObject.signal_new(
+
+qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+  /usr/lib/python3/dist-packages/_pytest/monkeypatch.py:246: PyGIDeprecationWarning: GObject.timeout_add_seconds is deprecated; use GLib.timeout_add_seconds instead
+    oldval = getattr(target, name, notset)
+
+qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/tray/disk_space.py:462: DeprecationWarning: Gtk.StatusIcon.set_from_icon_name is deprecated
+    self.icon.set_from_icon_name("qui-disk-space")
+
+qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/tray/disk_space.py:463: DeprecationWarning: Gtk.StatusIcon.set_tooltip_markup is deprecated
+    self.icon.set_tooltip_markup(
+
+qui/tests/test_disk_space.py::test_qube_created_later_is_checked
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/tests/test_disk_space.py:68: DeprecationWarning: Gtk.StatusIcon.get_tooltip_markup is deprecated
+    assert "new-qube" in widget.icon.get_tooltip_markup()
+
+qui/tests/test_domains.py::test_gui_actions_on_start[graphical-widget-start]
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/tests/test_domains.py:50: DeprecationWarning: Gtk.StatusIcon.set_visible is deprecated
+    widget.widget_icon.set_visible(False)
+
+qui/tests/test_domains.py::test_gui_actions_on_start[graphical-widget-start]
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/decorators.py:34: DeprecationWarning: Gtk.Widget.set_margin_left is deprecated
+    widget.set_margin_left(self.margin_left)
+
+qui/tests/test_domains.py::test_gui_actions_on_start[graphical-widget-start]
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/decorators.py:35: DeprecationWarning: Gtk.Widget.set_margin_right is deprecated
+    widget.set_margin_right(self.margin_right)
+
+qui/tests/test_updates.py::test_no_reboot_required
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/tests/test_updates.py:85: DeprecationWarning: Gtk.StatusIcon.get_visible is deprecated
+    assert not widget.widget_icon.get_visible()
+
+qui/tests/test_updates.py::test_reboot_required_on_start
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/tests/test_updates.py:93: DeprecationWarning: Gtk.StatusIcon.get_tooltip_text is deprecated
+    assert "restart required" in widget.widget_icon.get_tooltip_text()
+
+qui/updater/tests/test_intro_page.py::test_qapp_impl
+  /usr/lib/python3/dist-packages/_pytest/python.py:198: PytestReturnNotNoneWarning: Expected None, but qui/updater/tests/test_intro_page.py::test_qapp_impl returned <qubesadmin.tests.mock_app.MockQubesComplete object at 0x7c6ade800f20>, which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?
+    warnings.warn(
+
+qui/updater/tests/test_updater.py: 21 warnings
+qui/updater/tests/test_updater_settings.py: 12 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/updater/updater_settings.py:102: PyGTKDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "value, lower, upper, step_increment, page_increment, page_size" or use a class specific constructor. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    adj = Gtk.Adjustment(
+
+qui/updater/tests/test_updater.py: 21 warnings
+qui/updater/tests/test_updater_settings.py: 12 warnings
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qui/updater/updater_settings.py:167: PyGTKDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "value, lower, upper, step_increment, page_increment, page_size" or use a class specific constructor. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+    adj = Gtk.Adjustment(
+
+qui/updater/tests/test_updater.py::test_exit_cancels_event_listener
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-core-admin-client/qubesadmin/tests/mock_app.py:109: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    return f"default={self.default} type={self.type} {self.value}"
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_window_close_interrupts_running_update
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-core-admin-client/qubesadmin/tests/mock_app.py:694: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    continue
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+qui/updater/tests/test_updater.py::test_cancel_twice_schedules_single_notice
+qui/updater/tests/test_updater.py::test_retcode[all]
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-core-admin-client/qubesadmin/tests/mock_app.py:932: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    + str(feature).encode()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+430 passed, 1 skipped, 355 warnings in 33.18s

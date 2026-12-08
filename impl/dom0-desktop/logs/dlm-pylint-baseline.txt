@@ -1,0 +1,191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[7;33m************* Module qui.decorators[0m
+[7;33m************* Module qui.tray.disk_space[0m
+[7;33m************* Module qui.tray.domains[0m
+      \-decorators (qui.tray.domains)
+      \-events (qui.tray.domains)
+      \-exc (qui.decorators,qui.tray.disk_space,qui.tray.domains)
+      \-repository (qui.decorators,qui.tray.disk_space,qui.tray.domains)
+      \-storage (qui.tray.disk_space)
+      \-tests 
+      \-tray 
+      \-utils (qui.decorators,qui.tray.disk_space)
+      \-utils (qui.tray.domains)
+      | \-domains (test_domains)
+      | \-mock_app (test_domains)
+    gbulb (qui.tray.domains)
+    gi (qui.decorators,qui.tray.disk_space,qui.tray.domains)
+    pytest (test_domains)
+    qubesadmin (qui.tray.disk_space,qui.tray.domains)
+    qui 
+% errors / warnings by module
++---------+-------+-----------+-----------+------------+---------+
++---------+-------+-----------+-----------+------------+---------+
++---------+-------+-----------+-----------+------------+---------+
++---------+-------+-----------+-----------+------------+---------+
++---------+-------+-----------+-----------+------------+---------+
++----------+-------+------+---------+-----------+
++----------+-------+------+---------+-----------+
++----------+-------+------+---------+-----------+
++----------+-------+------+---------+-----------+
++----------+-------+------+---------+-----------+
++-----------+-------+---------+-----------+
++-----------+-------+---------+-----------+
++-----------+-------+---------+-----------+
++-----------+-------+---------+-----------+
++-----------+-------+---------+-----------+
++-----------------+------------+
++-----------------+------------+
++-----------------+------------+
++--------------------+------+--------+---------+-----------+
++--------------------+------+--------+---------+-----------+
++--------------------+------+--------+---------+-----------+
++--------------------+------+--------+---------+-----------+
++-------------------------+------+---------+-----------+
++-------------------------+------+---------+-----------+
++-------------------------+------+---------+-----------+
++=========+=======+===========+===========+============+=========+
++==========+=======+======+=========+===========+
++===========+=======+=========+===========+
++=================+============+
++====================+======+========+=========+===========+
++=========================+======+=========+===========+
+--------
+-----------
+-----------
+------------------
+--------------------
+---------------------
+-----------------------------
+1451 statements analysed.
+2487 lines have been analyzed
+::
+======
+Duplication
+External dependencies
+Messages
+Messages by category
+Raw metrics
+Report
+Statistics by type
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+pylint: Command line or configuration file:1: UserWarning: 'EnvironmentError' is not a proper value for the 'overgeneral-exceptions' option. Use fully qualified name (maybe 'builtins.EnvironmentError' ?) instead. This will cease to be checked at runtime when the configuration upgrader is released.
+pylint: Command line or configuration file:1: UserWarning: 'Exception' is not a proper value for the 'overgeneral-exceptions' option. Use fully qualified name (maybe 'builtins.Exception' ?) instead. This will cease to be checked at runtime when the configuration upgrader is released.
+qui/decorators.py: E1101: [1;31mClass 'IconLookupFlags' has no 'FORCE_SIZE' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mClass 'IconLookupFlags' has no 'FORCE_SIZE' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mClass 'IconTheme' has no 'get_default' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mClass 'IconTheme' has no 'get_default' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'VMCPU' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'VMMem' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'VMName' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'VMName' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'VMName' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: E1101: [1;31mInstance of 'VMName' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/decorators.py: W0221: [35mNumber of parameters was 2 in 'Box.update_state' and is now 3 in overriding 'VMCPU.update_state' method[0m ([35marguments-differ[0m)
+qui/decorators.py: W0221: [35mNumber of parameters was 2 in 'Box.update_state' and is now 3 in overriding 'VMMem.update_state' method[0m ([35marguments-differ[0m)
+qui/decorators.py: W0221: [35mVariadics removed in overriding 'VMCPU.update_state' method[0m ([35marguments-differ[0m)
+qui/decorators.py: W0221: [35mVariadics removed in overriding 'VMMem.update_state' method[0m ([35marguments-differ[0m)
+qui/tray/disk_space.py: E1101: [1;31mClass 'IconLookupFlags' has no 'FORCE_SIZE' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mClass 'IconTheme' has no 'get_default' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Label' has no 'set_margin_left' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Label' has no 'set_margin_left' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Label' has no 'set_margin_left' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'Label' has no 'set_margin_left' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'LevelBar' has no 'set_margin_left' member[0m ([1;31mno-member[0m)
+qui/tray/disk_space.py: E1101: [1;31mInstance of 'LevelBar' has no 'set_margin_right' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mClass 'IconLookupFlags' has no 'FORCE_SIZE' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mClass 'IconSize' has no 'MENU' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mClass 'IconTheme' has no 'get_default' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'get_children' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Box' has no 'pack_start' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Spinner' has no 'set_no_show_all' member[0m ([1;31mno-member[0m)
+qui/tray/domains.py: E1101: [1;31mInstance of 'Spinner' has no 'set_no_show_all' member[0m ([1;31mno-member[0m)
+|                         |now   |previous |difference |
+|arguments-differ |4           |
+|class    |35     |NC         |NC         |51.43       |0.00     |
+|code      |1816   |73.02 |NC       |NC         |
+|comment   |94     |3.78  |NC       |NC         |
+|convention |0      |NC       |NC         |
+|docstring |142    |5.71  |NC       |NC         |
+|empty     |435    |17.49 |NC       |NC         |
+|error      |57     |NC       |NC         |
+|function |19     |NC         |NC         |42.11       |15.79    |
+|message id       |occurrences |
+|method   |123    |NC         |NC         |52.03       |0.00     |
+|module              |error |warning |refactor |convention |
+|module   |4      |NC         |NC         |75.00       |0.00     |
+|nb duplicated lines      |0     |NC       |NC         |
+|no-member        |57          |
+|percent duplicated lines |0.000 |NC       |NC         |
+|qui.decorators      |28.07 |100.00  |0.00     |0.00       |
+|qui.tray.disk_space |35.09 |0.00    |0.00     |0.00       |
+|qui.tray.domains    |36.84 |0.00    |0.00     |0.00       |
+|refactor   |0      |NC       |NC         |
+|type       |number |previous |difference |
+|type      |number |%     |previous |difference |
+|type     |number |old number |difference |%documented |%badname |
+|warning    |4      |NC       |NC         |

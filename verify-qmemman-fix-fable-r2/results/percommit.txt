@@ -1,0 +1,30 @@
+[main] commit 1 qmemman: do not re-balance surplus memory on every meminfo u
+    parent+tests: 21 failed, 12 passed, 1 warning in 1.74s
+    commit      : 33 passed, 1 warning in 1.12s
+[main] commit 2 qmemman: do not re-send unchanged memory targets
+    parent+tests: 1 failed, 33 passed, 1 warning in 1.19s
+    failing on parent: test_020_unchanged_target_not_rewritten 
+    commit      : 34 passed, 1 warning in 1.19s
+[main] commit 3 qmemman: read static-max only when hotplug-max is absent
+    parent+tests: 1 failed, 34 passed, 1 warning in 1.23s
+    failing on parent: test_030_static_max_read_only_without_hotplug_max 
+    commit      : 35 passed, 1 warning in 1.19s
+[main] commit 4 qmemmand: do not wake up every 0.5s to check for a shutdown 
+    parent+tests: 1 failed, 35 passed, 1 warning in 1.26s
+    failing on parent: test_000_idle_request_server_does_not_wake_up 
+    commit      : 36 passed, 1 warning in 2.90s
+[release4.3] commit 1 qmemman: do not re-balance surplus memory on every meminfo u
+    parent+tests: 21 failed, 12 passed, 1 warning in 1.70s
+    commit      : 33 passed, 1 warning in 1.14s
+[release4.3] commit 2 qmemman: do not re-send unchanged memory targets
+    parent+tests: 1 failed, 33 passed, 1 warning in 1.20s
+    failing on parent: test_020_unchanged_target_not_rewritten 
+    commit      : 34 passed, 1 warning in 1.15s
+[release4.3] commit 3 qmemman: read static-max only when hotplug-max is absent
+    parent+tests: 1 failed, 34 passed, 1 warning in 1.18s
+    failing on parent: test_030_static_max_read_only_without_hotplug_max 
+    commit      : 35 passed, 1 warning in 1.21s
+[release4.3] commit 4 qmemmand: do not wake up every 0.5s to check for a shutdown 
+    parent+tests: 1 failed, 35 passed, 1 warning in 1.19s
+    failing on parent: test_000_idle_request_server_does_not_wake_up 
+    commit      : 36 passed, 1 warning in 2.89s

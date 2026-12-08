@@ -1,0 +1,6 @@
+# 2026-12-08 01:16:55  128 MiB per transfer, 2 rounds, strace=False
+sys      ok 2/2  MB/s median    140 (min    140 max    141)  CPU s/GiB: sender 4.87  receiver 5.18
+stock    ok 2/2  MB/s median     36 (min     36 max    128)  CPU s/GiB: sender 6.24  receiver 5.94
+buf64    ok 2/2  MB/s median    134 (min    134 max    146)  CPU s/GiB: sender 4.79  receiver 4.97
+crcz     ok 2/2  MB/s median    218 (min    218 max    219)  CPU s/GiB: sender 1.60  receiver 2.04
+both     ok 2/2  MB/s median    254 (min    254 max    316)  CPU s/GiB: sender 1.08  receiver 1.50

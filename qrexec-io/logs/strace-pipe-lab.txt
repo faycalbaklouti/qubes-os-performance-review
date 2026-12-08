@@ -1,0 +1,15 @@
+# 2026-12-08 01:16:34  64 MiB per transfer, 1 rounds, strace=True
+stock    ok 1/1  MB/s median     14 (min     14 max     14)  CPU s/GiB: sender 15.63  receiver 34.35
+both     ok 1/1  MB/s median     37 (min     37 max     37)  CPU s/GiB: sender 5.39  receiver 9.13
+== /tmp/qrx-strace-agent-both.txt
+2140 total 1036 read 1027 write 19 mmap 13 openat 7 fcntl 6 mprotect 
+100.00    0.070221          32      2140        15 total
+== /tmp/qrx-strace-agent-stock.txt
+32851 total 16395 read 16387 write 16 mmap 11 openat 7 fcntl 5 mprotect 
+100.00    0.129365           3     32851        14 total
+== /tmp/qrx-strace-unpacker-both.txt
+2502 total 1107 read 1092 write 62 openat 52 close 34 mmap 29 fstat 
+100.00    0.338411         135      2502        17 total
+== /tmp/qrx-strace-unpacker-stock.txt
+33083 total 16401 read 16387 write 60 openat 51 close 31 mmap 28 fstat 
+100.00    1.118384          33     33083        16 total

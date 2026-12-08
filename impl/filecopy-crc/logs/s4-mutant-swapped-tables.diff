@@ -1,0 +1,13 @@
+--- crc32.c	2026-12-08 03:29:01.000000000 +0000
++++ /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/testbuild/mut-swapped-tables/qrexec-lib/crc32.c	2026-12-08 03:31:03.495720887 +0000
+@@ -224,8 +224,8 @@
+         c = (uint32_t)crc32;
+         for (; bufLen >= 4; bufLen -= 4, byteBuf += 4) {
+             c = crcTable[3][(c ^ byteBuf[0]) & 0xFF] ^
+-                crcTable[2][((c >> 8) ^ byteBuf[1]) & 0xFF] ^
+-                crcTable[1][((c >> 16) ^ byteBuf[2]) & 0xFF] ^
++                crcTable[1][((c >> 8) ^ byteBuf[1]) & 0xFF] ^
++                crcTable[2][((c >> 16) ^ byteBuf[2]) & 0xFF] ^
+                 crcTable[0][(c >> 24) ^ byteBuf[3]];
+         }
+         crc32 = c;

@@ -1,0 +1,12 @@
+
+=== TD uplink group 1: forged TCP segment (right addresses/ports, absurd sequence number) sent from the uplink side
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [OFFLOAD]  | 48 forged segments (8 sequence numbers spread over the 32-bit space x 2 ack numbers x 3) sent to 192.168.77.1:40111
+   router 'ct state invalid drop' counter: packets 0 -> packets 0 | forged segments that reached the client qube: packets 48
+   connection still alive: 486 kB/s | conntrack flags after: [OFFLOAD] 
+
+=== TD uplink group 0: forged TCP segment (right addresses/ports, absurd sequence number) sent from the uplink side
+   flowtable devices: alt0, lo, upl0, vif99.0
+   conntrack flags: [ASSURED]  | 48 forged segments (8 sequence numbers spread over the 32-bit space x 2 ack numbers x 3) sent to 192.168.77.1:40111
+   router 'ct state invalid drop' counter: packets 0 -> packets 0 | forged segments that reached the client qube: packets 12
+   connection still alive: 480 kB/s | conntrack flags after: [ASSURED] 

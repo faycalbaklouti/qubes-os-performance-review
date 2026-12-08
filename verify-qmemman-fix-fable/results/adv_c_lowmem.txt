@@ -1,0 +1,18 @@
+seed 1 dur 8s: events {'meminfo': 315, 'domlist': 14, 'balloon_ok': 12, 'balloon_fail': 4, 'started': 9, 'removed': 7}; do_balance calls by thread {'MainThread': 2, 'watcher': 329, 'Thread': 3}; applied 93; timers started 15 ran 15 max alive 2; min Xen free 63 MiB
+   hung threads: []; exceptions: 0; after quiescence (0.50s): timer None deferred None pending(urgent,significant,MiB) (False, False, 8); qubes >16 MiB below pref: []; total_available 2604 MiB; lock free: True
+seed 5 dur 8s: events {'meminfo': 288, 'domlist': 14, 'balloon_ok': 10, 'balloon_fail': 7, 'started': 8, 'removed': 7}; do_balance calls by thread {'MainThread': 2, 'watcher': 302, 'Thread': 2}; applied 119; timers started 13 ran 13 max alive 2; min Xen free 62 MiB
+   hung threads: []; exceptions: 0; after quiescence (0.00s): timer None deferred None pending(urgent,significant,MiB) (True, True, 206); qubes >16 MiB below pref: [('3', 540), ('4', 1164), ('5', 62), ('6', 321), ('8', 277), ('106', 193)]; total_available -2331 MiB; lock free: True
+    dom 0 used 2007 pref 2960 last_target 2960 cur 2960 max 4096  
+    dom 1 used 1202 pref 1563 last_target 1563 cur 1563 max 4000  
+    dom 106 used 362 pref 471 last_target 277 cur 277 max 4000  
+    dom 2 used 146 pref 200 last_target 207 cur 207 max 4000  
+    dom 3 used 2717 pref 3532 last_target 2992 cur 2992 max 4000  
+    dom 4 used 2489 pref 3236 last_target 2071 cur 2071 max 4000  
+    dom 5 used 213 pref 277 last_target 214 cur 214 max 4000  
+    dom 6 used 514 pref 668 last_target 346 cur 346 max 4000  
+    dom 7 used 2929 pref 3808 last_target 3808 cur 3808 max 4000  
+    dom 8 used 1495 pref 1943 last_target 1666 cur 1666 max 4000  
+    extra do_balance #0 applied=1 deferred=None pending=(False, True, 92)
+    extra do_balance #1 applied=1 deferred=None pending=(True, True, 93)
+    extra do_balance #2 applied=1 deferred=None pending=(False, False, 33)
+    extra do_balance #3 applied=0 deferred=None pending=(False, False, 33)

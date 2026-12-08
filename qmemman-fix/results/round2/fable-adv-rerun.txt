@@ -1,0 +1,16 @@
+== adv_a_timerfail (final tree)
+libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock-ro': No such file or directory
+postponed, deferred_balance_time set: True writes 0
+schedule_deferred_balance raised: can not start new thread
+deferred_balance_timer after failed start: None
+1 s later, after another schedule call: writes 4 timer obj still False pending (urgent, significant, MiB): (False, False, 0)
+next do_balance() from an event: writes 4 pending: (False, False, 0)
+== adv_b_flagpoll (final tree)
+libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock-ro': No such file or directory
+5.0 s (= 10 intervals) without meminfo events: timer threads run: 1 target writes: 4 pending: (False, False, 0) threads alive: 1
+after one meminfo event: writes 4 pending: (False, False, 0) timer: None deferred: None timers run total: 1
+== adv_f_avail (final tree)
+libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock-ro': No such file or directory
+after initial balance: file 9547 MiB, recomputed from refreshed state 9547 MiB
+after the applied balance that re-spreads a stopped qube: file 10458 MiB, true 10458 MiB, error +0 MiB
+after the next (skipped) decision: file 10458 MiB, true 10458 MiB

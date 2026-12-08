@@ -1,0 +1,20 @@
+### r43-prefix: 0542143 version 4.3.20 + test files only
+### gui-daemon/trayicon.c sha1 0a0ed8add5eca77cf1731fce89104f30f8009da0
+  2000 updates: 3539072 pixels uploaded beyond the updated areas
+FAIL: only the updated area is uploaded and tinted: 3539072 pixels uploaded beyond the updated areas
+FAIL: only the updated area is uploaded and tinted: 2000 temporary pixmaps larger than the updated area
+ok: tint follows changed parameters
+  301989888 pixels (2^24 colours x 9 labels x 2), 0 wrong
+ok: all colours tinted as by the per-pixel conversion
+2 check(s) failed
+make: *** [Makefile:51: check] Error 1
+### make check exit status: 2
+### r43-postfix: 21d4a59 trayicon: tint only the updated area, using a lookup table
+### gui-daemon/trayicon.c sha1 1eb3b4ed92eb824cdda06b7d068db4eb2d8cc321
+  2000 updates: 0 pixels uploaded beyond the updated areas
+ok: only the updated area is uploaded and tinted
+ok: tint follows changed parameters
+  301989888 pixels (2^24 colours x 9 labels x 2), 0 wrong
+ok: all colours tinted as by the per-pixel conversion
+all tests passed
+### make check exit status: 0

@@ -1,0 +1,635 @@
+From 21d4a590908c21ca03dc5e3319844b8fc74cdb5a Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 05:56:23 +0000
+Subject: [PATCH 2/2] trayicon: tint only the updated area, using a lookup
+ table
+
+For every update of a tray icon, tint_tray_and_update() creates a pixmap
+of the whole icon and uploads the whole icon into it, even if only a
+part of it changed.  Then it converts each pixel of the updated area to
+HLS and back, in double precision.
+
+Create the pixmap with the size of the updated area and upload only that
+area.  do_shm_update() has already clamped the area to the shared image
+and calls this only for a non-empty area, so the request stays inside
+the image.  As before, the pixels are copied once from the shared memory
+into a private pixmap, which is then read back and tinted.
+
+The tinted colour depends only on the lightness of a pixel, which
+rgb_to_hls() computes from its smallest and largest channel.  Keep a
+table with the result for every (smallest, largest) pair, computed with
+the same functions, so the tinted pixels are bit for bit the same.  The
+table (256 KiB) is computed when a qubes-guid process first tints a tray
+icon, and again whenever tint_h or tint_s differ from the values it was
+computed for, so a change of the label colour (for example a
+configuration reload) cannot use a stale table.  If the table cannot be
+allocated, the pixels are converted one by one as before.
+
+Evidence: source reading, and a microbenchmark of a copy of the tint
+functions (about 25 ns -> 1-2 ns per pixel, or 55 -> 2.5 us for a 48x48
+update).  Not measured live; this only matters for animated tray icons.
+
+The new unit test (make -C gui-daemon check) runs trayicon.c against a
+model of the X server that checks the bounds of the requests.  All 2^24
+colours, for the 8 label colours and one light colour, with and without
+reduced saturation, give the same pixels as the per-pixel conversion.
+Random partial updates upload exactly the updated area (before: the
+whole icon), and a change of tint_h and tint_s is followed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ .gitignore                       |   1 +
+ gui-daemon/Makefile              |  10 +-
+ gui-daemon/tests/test-trayicon.c | 443 +++++++++++++++++++++++++++++++
+ gui-daemon/trayicon.c            |  70 +++--
+ 4 files changed, 507 insertions(+), 17 deletions(-)
+ create mode 100644 gui-daemon/tests/test-trayicon.c
+
+diff --git a/.gitignore b/.gitignore
+index 0e1cb05..2de3228 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -4,3 +4,4 @@ tags
+ pkgs/
+ gui-daemon/qubes-guid
+ gui-common/tests/test-txrx-vchan-*
++gui-daemon/tests/test-trayicon
+diff --git a/gui-daemon/Makefile b/gui-daemon/Makefile
+index 75687fb..2e60e5f 100644
+--- a/gui-daemon/Makefile
++++ b/gui-daemon/Makefile
+@@ -45,8 +45,16 @@ qubes-guid: $(objs)
+ qubes-guid.1: qubes-guid
+ 	LC_ALL=C help2man --version-string=`cat ../version` --no-info --name="Qubes GUI daemon" ./qubes-guid  > qubes-guid.1
+ 
++SANITIZE ?= -fsanitize=address,undefined -fno-sanitize-recover=all
++
++check: tests/test-trayicon
++	./tests/test-trayicon
++
++tests/test-trayicon: tests/test-trayicon.c trayicon.c trayicon.h xside.h Makefile
++	$(CC) -o $@ $(extra_cflags) $(SANITIZE) $(CFLAGS) $< -lm $(LDFLAGS)
++
+ clean:
+-	rm -f qubes-guid ./*.o ./*~
++	rm -f qubes-guid ./*.o ./*~ tests/test-trayicon
+ 
+ %.o: %.c Makefile
+ 	$(CC) -MD -MP -MF $@.dep -c -o $@ $(extra_cflags) $(CFLAGS) $<
+diff --git a/gui-daemon/tests/test-trayicon.c b/gui-daemon/tests/test-trayicon.c
+new file mode 100644
+index 0000000..9fbc872
+--- /dev/null
++++ b/gui-daemon/tests/test-trayicon.c
+@@ -0,0 +1,443 @@
++/*
++ * Unit test of the tray icon tinting (TRAY_TINT mode) in trayicon.c.
++ *
++ * trayicon.c is built into the test, which plays the X server: the qube's
++ * shared image, pixmaps and the dom0 tray window are arrays here, and the X
++ * requests check their bounds like the X server does.  The tinted pixels are
++ * compared with the per-pixel conversion through rgb_to_hls() and
++ * hls_to_rgb().
++ */
++#include "../trayicon.c"
++
++#define WINDOW_ID 0x100
++#define PIXMAP_ID 0x200
++#define SHMSEG_ID 0x300
++#define SENTINEL 0xdeadbeefu
++
++static const char *test_name;
++static int failures;
++
++/* the qube's image (shared memory) and the dom0 tray window */
++static uint32_t *seg, *win;
++static int img_w, img_h;
++/* the one temporary pixmap of an update */
++static uint32_t *pixmap_data;
++static unsigned int pixmap_w, pixmap_h;
++static long uploaded_pixels, pixmaps_created, images_got;
++
++static void fatal(const char *msg)
++{
++    printf("FAIL: %s: X request error: %s\n", test_name, msg);
++    _exit(1);
++}
++
++/* the X server */
++
++Pixmap XCreatePixmap(Display *dpy, Drawable d, unsigned int width,
++                     unsigned int height, unsigned int depth)
++{
++    (void)dpy;
++    if (d != WINDOW_ID || width == 0 || height == 0 || depth != 24)
++        fatal("bad XCreatePixmap");
++    if (pixmap_data)
++        fatal("pixmap leaked");
++    pixmap_data = malloc((size_t)width * height * 4);
++    if (!pixmap_data)
++        abort();
++    /* contents of a new pixmap are undefined */
++    for (size_t i = 0; i < (size_t)width * height; i++)
++        pixmap_data[i] = 0x00abcdef;
++    pixmap_w = width;
++    pixmap_h = height;
++    pixmaps_created++;
++    return PIXMAP_ID;
++}
++
++int XFreePixmap(Display *dpy, Pixmap pixmap)
++{
++    (void)dpy;
++    if (pixmap != PIXMAP_ID || !pixmap_data)
++        fatal("bad XFreePixmap");
++    free(pixmap_data);
++    pixmap_data = NULL;
++    return 1;
++}
++
++xcb_void_cookie_t xcb_shm_put_image(xcb_connection_t *c,
++                                    xcb_drawable_t drawable,
++                                    xcb_gcontext_t gc,
++                                    uint16_t total_width,
++                                    uint16_t total_height,
++                                    uint16_t src_x, uint16_t src_y,
++                                    uint16_t src_width, uint16_t src_height,
++                                    int16_t dst_x, int16_t dst_y,
++                                    uint8_t depth, uint8_t format,
++                                    uint8_t send_event, xcb_shm_seg_t shmseg,
++                                    uint32_t offset)
++{
++    xcb_void_cookie_t cookie = { 1 };
++
++    (void)c;
++    (void)gc;
++    if (drawable != PIXMAP_ID || !pixmap_data || shmseg != SHMSEG_ID ||
++        depth != 24 || format != XCB_IMAGE_FORMAT_Z_PIXMAP ||
++        send_event || offset)
++        fatal("bad ShmPutImage");
++    if (total_width != img_w || total_height != img_h ||
++        src_x + src_width > total_width || src_y + src_height > total_height)
++        fatal("ShmPutImage outside of the shared image");
++    for (int y = 0; y < src_height; y++)
++        for (int x = 0; x < src_width; x++) {
++            int px = dst_x + x, py = dst_y + y;
++
++            /* the X server clips to the destination */
++            if (px >= 0 && py >= 0 && px < (int)pixmap_w && py < (int)pixmap_h)
++                pixmap_data[py * pixmap_w + px] =
++                    seg[(src_y + y) * img_w + src_x + x];
++        }
++    uploaded_pixels += (long)src_width * src_height;
++    return cookie;
++}
++
++static unsigned long image_get_pixel(XImage *image, int x, int y)
++{
++    /* a depth 24 pixel */
++    return ((uint32_t *)image->data)[y * image->width + x] & 0xffffff;
++}
++
++static int image_put_pixel(XImage *image, int x, int y, unsigned long pixel)
++{
++    ((uint32_t *)image->data)[y * image->width + x] = (uint32_t)pixel;
++    return 1;
++}
++
++static int image_destroy(XImage *image)
++{
++    free(image->data);
++    free(image);
++    return 1;
++}
++
++XImage *XGetImage(Display *dpy, Drawable d, int x, int y, unsigned int width,
++                  unsigned int height, unsigned long plane_mask, int format)
++{
++    XImage *image;
++    uint32_t *data;
++
++    (void)dpy;
++    if (d != PIXMAP_ID || !pixmap_data || format != ZPixmap ||
++        (plane_mask & 0xffffff) != 0xffffff)
++        fatal("bad XGetImage");
++    if (x < 0 || y < 0 || width == 0 || height == 0 ||
++        x + width > pixmap_w || y + height > pixmap_h)
++        fatal("XGetImage outside of the pixmap");
++    image = calloc(1, sizeof(*image));
++    data = malloc((size_t)width * height * 4);
++    if (!image || !data)
++        abort();
++    for (unsigned int j = 0; j < height; j++)
++        for (unsigned int i = 0; i < width; i++)
++            data[j * width + i] = pixmap_data[(y + j) * pixmap_w + x + i];
++    image->width = width;
++    image->height = height;
++    image->format = ZPixmap;
++    image->data = (char *)data;
++    image->depth = 24;
++    image->bits_per_pixel = 32;
++    image->bytes_per_line = width * 4;
++    image->f.get_pixel = image_get_pixel;
++    image->f.put_pixel = image_put_pixel;
++    image->f.destroy_image = image_destroy;
++    images_got++;
++    return image;
++}
++
++int XPutImage(Display *dpy, Drawable d, GC gc, XImage *image, int src_x,
++              int src_y, int dest_x, int dest_y, unsigned int width,
++              unsigned int height)
++{
++    uint32_t *data = (uint32_t *)image->data;
++
++    (void)dpy;
++    (void)gc;
++    if (d != WINDOW_ID)
++        fatal("bad XPutImage");
++    if (src_x < 0 || src_y < 0 ||
++        src_x + width > (unsigned int)image->width ||
++        src_y + height > (unsigned int)image->height ||
++        dest_x < 0 || dest_y < 0 ||
++        dest_x + width > (unsigned int)img_w ||
++        dest_y + height > (unsigned int)img_h)
++        fatal("XPutImage outside of the image or the window");
++    for (unsigned int j = 0; j < height; j++)
++        for (unsigned int i = 0; i < width; i++)
++            win[(dest_y + j) * img_w + dest_x + i] =
++                data[(src_y + j) * image->width + src_x + i];
++    return 1;
++}
++
++/* only used by the TRAY_BACKGROUND mode */
++
++GC XCreateGC(Display *dpy, Drawable d, unsigned long mask, XGCValues *values)
++{
++    (void)dpy;
++    (void)d;
++    (void)mask;
++    (void)values;
++    fatal("unexpected XCreateGC");
++    return NULL;
++}
++
++int XSetClipMask(Display *dpy, GC gc, Pixmap pixmap)
++{
++    (void)dpy;
++    (void)gc;
++    (void)pixmap;
++    fatal("unexpected XSetClipMask");
++    return 0;
++}
++
++int XFillRectangle(Display *dpy, Drawable d, GC gc, int x, int y,
++                   unsigned int width, unsigned int height)
++{
++    (void)dpy;
++    (void)d;
++    (void)gc;
++    (void)x;
++    (void)y;
++    (void)width;
++    (void)height;
++    fatal("unexpected XFillRectangle");
++    return 0;
++}
++
++Pixmap XCreateBitmapFromData(Display *dpy, Drawable d, _Xconst char *data,
++                             unsigned int width, unsigned int height)
++{
++    (void)dpy;
++    (void)d;
++    (void)data;
++    (void)width;
++    (void)height;
++    fatal("unexpected XCreateBitmapFromData");
++    return 0;
++}
++
++/* helpers */
++
++static Ghandles g;
++static struct windowdata vm_window;
++
++static uint64_t rng_state = 1;
++
++static uint32_t rnd(void)
++{
++    rng_state ^= rng_state << 13;
++    rng_state ^= rng_state >> 7;
++    rng_state ^= rng_state << 17;
++    return (uint32_t)(rng_state >> 32);
++}
++
++static void set_image_size(int width, int height)
++{
++    free(seg);
++    free(win);
++    img_w = width;
++    img_h = height;
++    seg = malloc((size_t)width * height * 4);
++    win = malloc((size_t)width * height * 4);
++    if (!seg || !win)
++        abort();
++    for (int i = 0; i < width * height; i++)
++        win[i] = SENTINEL;
++    vm_window.image_width = width;
++    vm_window.image_height = height;
++}
++
++static void set_tint(uint32_t label, bool reduce_saturation, bool whitehack)
++{
++    g.label_color_rgb = label;
++    g.trayicon_tint_reduce_saturation = reduce_saturation;
++    g.trayicon_tint_whitehack = whitehack;
++    init_tray_tint(&g);
++}
++
++/* the colour the stock code computes for a pixel */
++static uint32_t reference_tint(uint32_t pixel)
++{
++    double h_ignore, l, s_ignore;
++
++    if (g.trayicon_tint_whitehack && pixel == 0xffffff)
++        return 0xfefefe;
++    rgb_to_hls(pixel, &h_ignore, &l, &s_ignore);
++    return hls_to_rgb(g.tint_h, l, g.tint_s);
++}
++
++/* Tint (x, y, w, h) and return the number of wrong window pixels */
++static long update(int x, int y, int w, int h)
++{
++    uint32_t *before = malloc((size_t)img_w * img_h * 4);
++    long wrong = 0;
++
++    if (!before)
++        abort();
++    memcpy(before, win, (size_t)img_w * img_h * 4);
++    tint_tray_and_update(&g, &vm_window, x, y, w, h);
++    if (pixmap_data)
++        fatal("pixmap leaked");
++    for (int py = 0; py < img_h; py++)
++        for (int px = 0; px < img_w; px++) {
++            int i = py * img_w + px;
++            bool damaged = px >= x && px < x + w && py >= y && py < y + h;
++            uint32_t want = damaged ? reference_tint(seg[i]) : before[i];
++
++            if (win[i] != want)
++                wrong++;
++        }
++    free(before);
++    return wrong;
++}
++
++#define CHECK(cond, ...)                                                \
++    do {                                                                \
++        if (!(cond)) {                                                  \
++            printf("FAIL: %s: ", test_name);                            \
++            printf(__VA_ARGS__);                                        \
++            printf("\n");                                               \
++            failures++;                                                 \
++        }                                                               \
++    } while (0)
++
++/* tests */
++
++static const uint32_t labels[] = {
++    /* the Qubes labels: red, orange, yellow, green, gray, blue, purple, black */
++    0xcc0000, 0xf57900, 0xedd400, 0x73d216, 0x555555, 0x3465a4, 0x75507b,
++    0x000000,
++    /* a light colour */
++    0xffb0c0,
++};
++
++/*
++ * Every 24-bit colour, for every label, with and without reduced saturation,
++ * gets the same colour as with the per-pixel conversion.
++ */
++static void test_all_colours(void)
++{
++    int failures_before = failures;
++    long wrong = 0, pixels = 0;
++
++    test_name = "all colours tinted as by the per-pixel conversion";
++    set_image_size(256, 256);
++    for (size_t label = 0; label < sizeof(labels) / sizeof(labels[0]); label++)
++        for (int reduce = 0; reduce < 2; reduce++) {
++            set_tint(labels[label], reduce, false);
++            for (uint32_t red = 0; red < 256; red++) {
++                for (uint32_t i = 0; i < 256 * 256; i++)
++                    seg[i] = red << 16 | i;
++                wrong += update(0, 0, 256, 256);
++                pixels += 256 * 256;
++            }
++        }
++    printf("  %ld pixels (2^24 colours x %zu labels x 2), %ld wrong\n",
++           pixels, sizeof(labels) / sizeof(labels[0]), wrong);
++    CHECK(wrong == 0, "%ld wrong pixels", wrong);
++    /* white is kept almost white with the white hack */
++    set_tint(labels[0], false, true);
++    for (uint32_t i = 0; i < 256 * 256; i++)
++        seg[i] = i % 2 ? 0xffffff : rnd() & 0xffffff;
++    wrong = update(0, 0, 256, 256);
++    CHECK(wrong == 0, "%ld wrong pixels with the white hack", wrong);
++    if (failures == failures_before)
++        printf("ok: %s\n", test_name);
++}
++
++/*
++ * Only the updated part of the icon is uploaded, and only that part of the
++ * window changes.
++ */
++static void test_partial_updates(void)
++{
++    int failures_before = failures;
++    long wrong = 0, extra_upload = 0, extra_pixmap = 0;
++    const int updates = 2000;
++
++    test_name = "only the updated area is uploaded and tinted";
++    set_image_size(48, 40);
++    set_tint(labels[5], false, false);
++    for (int n = 0; n < updates; n++) {
++        int x = rnd() % img_w, y = rnd() % img_h;
++        int w = rnd() % (img_w - x) + 1, h = rnd() % (img_h - y) + 1;
++
++        for (int i = 0; i < img_w * img_h; i++)
++            seg[i] = rnd() & 0xffffff;
++        uploaded_pixels = pixmaps_created = images_got = 0;
++        wrong += update(x, y, w, h);
++        extra_upload += uploaded_pixels - (long)w * h;
++        if (pixmap_w * pixmap_h != (unsigned int)(w * h))
++            extra_pixmap++;
++        CHECK(pixmaps_created == 1 && images_got == 1,
++              "%ld pixmaps and %ld images for one update", pixmaps_created,
++              images_got);
++    }
++    printf("  %d updates: %ld pixels uploaded beyond the updated areas\n",
++           updates, extra_upload);
++    CHECK(wrong == 0, "%ld wrong window pixels", wrong);
++    CHECK(extra_upload == 0,
++          "%ld pixels uploaded beyond the updated areas", extra_upload);
++    CHECK(extra_pixmap == 0,
++          "%ld temporary pixmaps larger than the updated area", extra_pixmap);
++    if (failures == failures_before)
++        printf("ok: %s\n", test_name);
++}
++
++/*
++ * The tint parameters change (new label, or a configuration reload): the
++ * result follows them, whatever code changed them.
++ */
++static void test_tint_change(void)
++{
++    int failures_before = failures;
++    long wrong;
++
++    test_name = "tint follows changed parameters";
++    set_image_size(256, 256);
++    for (int i = 0; i < 256 * 256; i++)
++        seg[i] = rnd() & 0xffffff;
++    set_tint(labels[0], false, false);
++    wrong = update(0, 0, 256, 256);
++    CHECK(wrong == 0, "%ld wrong pixels with the first label", wrong);
++    set_tint(labels[3], true, false);
++    wrong = update(0, 0, 256, 256);
++    CHECK(wrong == 0, "%ld wrong pixels after init_tray_tint()", wrong);
++    g.tint_h = 0.75;
++    g.tint_s = 0.3;
++    wrong = update(0, 0, 256, 256);
++    CHECK(wrong == 0, "%ld wrong pixels after tint_h and tint_s changed",
++          wrong);
++    if (failures == failures_before)
++        printf("ok: %s\n", test_name);
++}
++
++int main(void)
++{
++    setvbuf(stdout, NULL, _IONBF, 0);
++    g.display = (Display *)&g;
++    g.cb_connection = (xcb_connection_t *)&g;
++    vm_window.local_winid = WINDOW_ID;
++    vm_window.remote_winid = 0x1234;
++    vm_window.shmseg = SHMSEG_ID;
++
++    test_partial_updates();
++    test_tint_change();
++    test_all_colours();
++
++    free(seg);
++    free(win);
++    if (failures) {
++        printf("%d check(s) failed\n", failures);
++        return 1;
++    }
++    printf("all tests passed\n");
++    return 0;
++}
+diff --git a/gui-daemon/trayicon.c b/gui-daemon/trayicon.c
+index 0a0ed8a..1eb3b4e 100644
+--- a/gui-daemon/trayicon.c
++++ b/gui-daemon/trayicon.c
+@@ -221,6 +221,53 @@ static uint32_t hls_to_rgb(double h, double l, double s) {
+         (uint32_t)v(m1, m2, h-1.0/3.0) <<  0;
+ }
+ 
++/*
++ * The tinted colour of a pixel depends only on its lightness, which
++ * rgb_to_hls() computes from the smallest and the largest of its channels.
++ * Cache the colour for each (smallest, largest) pair, computed with the same
++ * functions, so the result is identical to converting each pixel.
++ */
++static uint32_t (*tint_table)[256];
++static double tint_table_h, tint_table_s;
++
++/* (Re)compute the table for the current tint parameters, if needed */
++static void update_tint_table(Ghandles *g) {
++    double h_ignore, l, s_ignore;
++    uint32_t mn, mx;
++
++    if (tint_table && tint_table_h == g->tint_h && tint_table_s == g->tint_s)
++        return;
++    if (!tint_table) {
++        tint_table = calloc(256, sizeof(*tint_table));
++        if (!tint_table)
++            return; /* tint_pixel() converts each pixel then */
++    }
++    for (mn = 0; mn < 256; mn++) {
++        for (mx = mn; mx < 256; mx++) {
++            rgb_to_hls(mx << 16 | mn << 8 | mn, &h_ignore, &l, &s_ignore);
++            tint_table[mn][mx] = hls_to_rgb(g->tint_h, l, g->tint_s);
++        }
++    }
++    tint_table_h = g->tint_h;
++    tint_table_s = g->tint_s;
++}
++
++static uint32_t tint_pixel(Ghandles *g, uint32_t pixel) {
++    uint32_t r = (pixel >> 16) & 0xff, gr = (pixel >> 8) & 0xff, b = pixel & 0xff;
++    uint32_t mn = r < gr ? r : gr, mx = r < gr ? gr : r;
++    double h_ignore, l, s_ignore;
++
++    if (tint_table) {
++        if (b < mn)
++            mn = b;
++        if (b > mx)
++            mx = b;
++        return tint_table[mn][mx];
++    }
++    rgb_to_hls(pixel, &h_ignore, &l, &s_ignore);
++    return hls_to_rgb(g->tint_h, l, g->tint_s);
++}
++
+ void init_tray_tint(Ghandles *g) {
+     double l_ignore;
+     rgb_to_hls(g->label_color_rgb, &g->tint_h, &l_ignore, &g->tint_s);
+@@ -233,39 +280,30 @@ void tint_tray_and_update(Ghandles *g, struct windowdata *vm_window,
+         int x, int y, int w, int h) {
+     int yp, xp;
+     uint32_t pixel;
+-    double h_ignore, l, s_ignore;
+ 
+     if (vm_window->shmseg == QUBES_NO_SHM_SEGMENT) {
+         /* TODO: implement screen_window handling */
+         return;
+     }
+-    /* Create local pixmap, put vmside image to it
++    /* Create local pixmap, put the updated part of vmside image to it
+      * then get local image of the copy.
+      * This is needed because XGetPixel does not seem to work
+      * with XShmImage data.
+      */
+     Pixmap pixmap =
+-        XCreatePixmap(g->display, vm_window->local_winid,
+-                vm_window->image_width,
+-                vm_window->image_height,
+-                24);
+-    put_shm_image(g, pixmap, vm_window,
+-        0, 0,
+-        vm_window->image_width,
+-        vm_window->image_height,
+-        0, 0);
+-    XImage *image = XGetImage(g->display, pixmap, x, y, w, h,
++        XCreatePixmap(g->display, vm_window->local_winid, w, h, 24);
++    put_shm_image(g, pixmap, vm_window, x, y, w, h, 0, 0);
++    XImage *image = XGetImage(g->display, pixmap, 0, 0, w, h,
+             0xFFFFFFFF, ZPixmap);
++    update_tint_table(g);
+     /* tint image */
+     for (yp = 0; yp < h; yp++) {
+         for (xp = 0; xp < w; xp++) {
+             pixel = XGetPixel(image, xp, yp);
+             if (g->trayicon_tint_whitehack && pixel == 0xffffff)
+                 pixel = 0xfefefe;
+-            else {
+-                rgb_to_hls(pixel, &h_ignore, &l, &s_ignore);
+-                pixel = hls_to_rgb(g->tint_h, l, g->tint_s);
+-            }
++            else
++                pixel = tint_pixel(g, pixel);
+             if (!XPutPixel(image, xp, yp, pixel)) {
+                 fprintf(stderr, "Failed to update pixel %d,%d of tray window 0x%lx(remote 0x%lx)\n",
+                         xp, yp, vm_window->local_winid, vm_window->remote_winid);
+-- 
+2.43.0
+

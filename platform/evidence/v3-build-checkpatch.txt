@@ -1,0 +1,48 @@
+# Round 3 compile check of the blkback patches (console output, copied verbatim
+# where quoted). Build host: AWS lab host, podman image cac7442963b3 (Fedora 41),
+# --network=none.
+#
+# kernel-devel: https://yum.qubes-os.org/r4.3/current/dom0/fc41/rpm/kernel-devel-6.18.64-1.qubes.fc41.x86_64.rpm
+#   sha256 eb62e770e56511c48fcf5ad7535c60ccb8e5c441e99bb56768def61d51e1a1d7 (sha256sum -c: OK);
+#   extracted to platform/build/tmp-kdevel for the build and deleted afterwards.
+# Command per tree: make -C $K M=/b/<tree> W=1 PYTHON3=/bin/true KCFLAGS=-Werror modules
+#   (output in platform/build/<tree>/build-W1.log)
+
+gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+
+## first batch (v3-rc1 = tag blkback-idle-v3-rc1, commit a1e019b)
+orig make-exit=0 warnings=0
+v3 make-exit=0 warnings=0                      <- v3-rc1; tree since moved to platform/build/v3-rc1
+freezable-on-stock make-exit=0 warnings=0      <- stock v6.18.64 + platform-linux-xen-blkback-halted-ring-freezable.patch
+7232e4ac1f5ce49145cdef71f6a3de0898c8997b1b3861b876686b07ad52024f  platform/build/v3-rc1/xen-blkback.ko
+dff1676f401fb88240cd9b01bad788121e50a8d5d77cb8fbae0f3fbbbea56e7e  platform/build/freezable-on-stock/xen-blkback.ko
+
+## second batch (final v3 = tag blkback-idle-v3, commit e0c6a95)
+v3 make-exit=0 warnings=0
+5b2f3750edb2da87bc5e9c012a7e61f89b8a308eb1109df0cdfcc67c5092133c  platform/build/v3/xen-blkback.ko
+modinfo -F vermagic: 6.18.64-1.qubes.fc41.x86_64 SMP preempt mod_unload
+The re-exported freezer patch (now on top of the final v3) applied to stock
+v6.18.64 gives a blkback.c identical (cmp) to platform/build/freezable-on-stock/blkback.c,
+so that build was not repeated.
+
+## checkpatch.pl --no-tree --strict --show-types (scripts/checkpatch.pl of the same kernel-devel tree)
+== checkpatch platform-linux-xen-blkback-idle-wakeups-v3.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Co-authored-by:
+#74: 
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+CHECK:OPEN_ENDED_LINE: Lines should not end with a '('
+#330: FILE: drivers/block/xen-blkback/blkback.c:706:
++		timeout = wait_event_freezable_timeout(
+ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)
+total: 1 errors, 1 warnings, 1 checks, 462 lines checked
+
+== checkpatch platform-linux-xen-blkback-halted-ring-freezable.patch
+WARNING:BAD_SIGN_OFF: Non-standard signature: Co-authored-by:
+#17: 
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)
+total: 1 errors, 1 warnings, 0 checks, 10 lines checked
+
+# The CHECK line replaces the stock line "timeout = wait_event_interruptible_timeout("
+# (same layout). The Signed-off-by is missing on purpose: it must come from the
+# person who submits the patch.

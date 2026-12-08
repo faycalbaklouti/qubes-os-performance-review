@@ -1,0 +1,3 @@
+libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock-ro': No such file or directory
+seed 32 dur 15s: events {'meminfo': 613, 'domlist': 29, 'balloon_ok': 24, 'balloon_fail': 7, 'started': 15, 'removed': 12}; do_balance calls by thread {'MainThread': 2, 'watcher': 641, 'Thread': 3}; applied 216; timers started 29 ran 29 max alive 2; min Xen free 61 MiB
+   hung threads: []; exceptions: 0; after quiescence (0.20s): timer None deferred None pending(urgent,significant,MiB) (False, False, 5); qubes >16 MiB below pref: []; total_available 3262 MiB; lock free: True

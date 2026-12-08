@@ -1,0 +1,6 @@
+### ABI check: upstream main build (stock) vs primary build (s4both), 2026-12-08T03:32:54Z
+exported symbols identical (27 symbols)
+stock: NEEDED [libqubes-pure.so.0] [libc.so.6]  .text 6571 .rodata 2765
+s4both: NEEDED [libqubes-pure.so.0] [libc.so.6]  .text 6699 .rodata 4813
+both: NEEDED [libqubes-pure.so.0] [libc.so.6]  .text 6747 .rodata 8909
+(both = rejected slicing-by-8 build, for comparison)

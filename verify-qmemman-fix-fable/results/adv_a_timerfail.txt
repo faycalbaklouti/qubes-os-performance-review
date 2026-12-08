@@ -1,0 +1,5 @@
+postponed, deferred_balance_time set: True writes 0
+schedule_deferred_balance raised: can not start new thread
+deferred_balance_timer after failed start: <FailingTimer(Thread-1, initial daemon)>
+1 s later, after another schedule call: writes 0 timer obj still True pending (urgent, significant, MiB): (False, True, 420)
+next do_balance() from an event: writes 4 pending: (False, False, 0)

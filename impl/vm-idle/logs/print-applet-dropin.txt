@@ -1,0 +1,52 @@
+ed0ef83d9bc5ac16f78e71e71e7f40fe853d5ec2386a6560f6bdb721ca6fc9a4  /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/print-applet/system-config-printer_1.5.18-4_all.deb
+== /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/print-applet/etc/xdg/autostart/print-applet.desktop (from the Debian package)
+[Desktop Entry]
+Name=Print Queue Applet
+Comment=System tray icon for managing print jobs
+Exec=system-config-printer-applet
+Terminal=false
+Type=Application
+Icon=printer
+NotShowIn=KDE;GNOME;Cinnamon;LXDE;Unity;
+StartupNotify=false
+X-GNOME-Autostart-Delay=30
+X-Ubuntu-Gettext-Domain=system-config-printer
+X-Desktop-File-Install-Version=0.28
+Categories=System;Monitor;GTK;
+== desktop-file-validate on the Debian file
+exit status: 0
+
+===== upstream: 573c5c0 Merge remote-tracking branch 'origin/pr/683'
+FAIL: /etc/qubes/autostart/print-applet.desktop.d/30_qubes.conf not installed
+FAIL: drop-in with the cups service condition missing
+FAIL: Debian qubes-core-agent.install entry covering it: None
+PASS: RPM %files globs: ['/etc/qubes/autostart/*.desktop.d/30_qubes.conf']
+drop-ins found: []
+merged AutostartCondition: []
+merged Exec: system-config-printer-applet
+RESULT cups service off: applet started = True
+RESULT cups service on : applet started = True
+== desktop-file-validate on the entry as qubes-session-autostart sees it
+exit status: 0
+
+===== fixed: 5319c39 Start the printer applet only if the cups service is enabled
+installed: /etc/qubes/autostart/print-applet.desktop.d/30_qubes.conf
+[Desktop Entry]
+AutostartCondition=if-exists /run/qubes-service/cups
+PASS: drop-in has the cups service condition
+PASS: Debian qubes-core-agent.install entry covering it: etc/qubes/autostart/*
+PASS: RPM %files globs: ['/etc/qubes/autostart/*.desktop.d/30_qubes.conf']
+drop-ins found: ['/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/print-applet/fixed-root/etc/qubes/autostart/print-applet.desktop.d/30_qubes.conf']
+merged AutostartCondition: ['if-exists /run/qubes-service/cups']
+merged Exec: system-config-printer-applet
+RESULT cups service off: applet started = False
+RESULT cups service on : applet started = True
+== desktop-file-validate on the entry as qubes-session-autostart sees it
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/print-applet/fixed-merged.desktop: error: value "if-exists /run/qubes-service/cups" for key "AutostartCondition" in group "Desktop Entry" contains a path "/run/qubes-service/cups" that is absolute, while it should be relative (to $XDG_CONFIG_HOME)
+exit status: 1
+
+===== desktop-file-validate and the absolute path in AutostartCondition
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/cal-upstream/autostart-dropins/org.gnome.Evolution-alarm-notify.desktop:AutostartCondition=if-exists /run/qubes-service/evolution-data-server
+/srv/qubes-lab/runs/perf-broad-20261208/impl/vm-idle/scratch/print-applet/evolution-style.desktop: error: value "if-exists /run/qubes-service/evolution-data-server" for key "AutostartCondition" in group "Desktop Entry" contains a path "/run/qubes-service/evolution-data-server" that is absolute, while it should be relative (to $XDG_CONFIG_HOME)
+exit status: 1
+exit status: 0

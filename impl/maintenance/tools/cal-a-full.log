@@ -1,0 +1,10 @@
+................................................                         [100%]
+=============================== warnings summary ===============================
+vmupdate/tests/conftest.py:40
+  /srv/qubes-lab/runs/perf-broad-20261208/impl/maintenance/qubes-core-admin-linux/vmupdate/tests/conftest.py:40: PytestCollectionWarning: cannot collect test class 'TestVM' because it has a __init__ constructor (from: vmupdate/tests/test_vmupdate.py)
+    class TestVM:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+48 passed, 1 warning in 0.30s
+sys:1: RuntimeWarning: coroutine 'wait_for_domain_shutdown' was never awaited
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

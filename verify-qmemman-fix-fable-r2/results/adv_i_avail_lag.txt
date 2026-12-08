@@ -1,0 +1,16 @@
+[base] lag=False shutdown re-spread: applied 1 | file  9118 MiB | truth right after 13040, half ballooned 13040, settled 13040 MiB | file error -3922 MiB
+[base] lag=False growth transfer  : applied 1 | file  9118 MiB | truth right after 10362, settled 10362 MiB | file error -1244 MiB
+[base] lag=True  shutdown re-spread: applied 1 | file  8980 MiB | truth right after 13008, half ballooned 13024, settled 13040 MiB | file error -4060 MiB
+[base] lag=True  growth transfer  : applied 1 | file  8980 MiB | truth right after 10362, settled 10334 MiB | file error -1354 MiB
+[v1] lag=False shutdown re-spread: applied 1 | file  9117 MiB | truth right after 13040, half ballooned 13040, settled 13040 MiB | file error -3923 MiB
+[v1] lag=False growth transfer  : applied 1 | file  9117 MiB | truth right after 10362, settled 10362 MiB | file error -1245 MiB
+[v1] lag=True  shutdown re-spread: applied 1 | file  8965 MiB | truth right after 13008, half ballooned 13024, settled 13040 MiB | file error -4075 MiB
+[v1] lag=True  growth transfer  : applied 1 | file  8965 MiB | truth right after 10362, settled 10334 MiB | file error -1369 MiB
+[final] lag=False shutdown re-spread: applied 1 | file 13040 MiB | truth right after 13040, half ballooned 13040, settled 13040 MiB | file error +0 MiB
+[final] lag=False growth transfer  : applied 1 | file 10362 MiB | truth right after 10362, settled 10362 MiB | file error +0 MiB
+[final] lag=True  shutdown re-spread: applied 1 | file 13008 MiB | truth right after 13008, half ballooned 13024, settled 13040 MiB | file error -32 MiB
+[final] lag=True  growth transfer  : applied 1 | file 10362 MiB | truth right after 10362, settled 10334 MiB | file error +28 MiB
+[series] lag=False shutdown re-spread: applied 1 | file 13040 MiB | truth right after 13040, half ballooned 13040, settled 13040 MiB | file error +0 MiB
+[series] lag=False growth transfer  : applied 1 | file 10362 MiB | truth right after 10362, settled 10362 MiB | file error +0 MiB
+[series] lag=True  shutdown re-spread: applied 1 | file 13008 MiB | truth right after 13008, half ballooned 13024, settled 13040 MiB | file error -32 MiB
+[series] lag=True  growth transfer  : applied 1 | file 10362 MiB | truth right after 10362, settled 10334 MiB | file error +28 MiB

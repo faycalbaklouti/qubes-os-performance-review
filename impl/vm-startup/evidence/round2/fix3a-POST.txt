@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/venv/bin/python
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/qubes-desktop-linux-common
+plugins: platformdirs-4.14.9
+collecting ... collected 26 items / 20 deselected / 6 selected
+
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_create PASSED [ 16%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_guivm PASSED [ 33%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_auto_cleanup_dispvm_not_updated PASSED [ 50%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_dispvm_feature_needs_property PASSED [ 66%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_named_dispvm_updated PASSED [ 83%]
+qubesappmenus/tests.py::TC_00_Appmenus::test_000_appmenus_ext_template_for_dispvms_needs_feature PASSED [100%]
+
+======================= 6 passed, 20 deselected in 0.13s =======================

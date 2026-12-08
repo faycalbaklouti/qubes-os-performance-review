@@ -1,0 +1,19 @@
+agent: do not pass main loop signal setup to child processes
+
+The data handling process forked by handle_new_process() inherits the
+SIGTERM handler of the qrexec-agent main loop. That handler only sets a
+flag which this process never checks, so SIGTERM is silently ignored
+there, unlike in the same process started by qrexec-fork-server. Reset
+SIGTERM to the default action and unblock it in that process, so that
+neither it nor the processes it starts depend on how the main loop
+handles SIGTERM.
+
+logger, started by open_logger(), inherits the signal mask of its
+caller, which in qrexec-agent includes SIGCHLD, blocked for the main
+loop. Clear the mask before exec, as do_exec() already does for the
+service itself.
+
+Also make terminate_requested volatile sig_atomic_t, as it is set from
+a signal handler.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

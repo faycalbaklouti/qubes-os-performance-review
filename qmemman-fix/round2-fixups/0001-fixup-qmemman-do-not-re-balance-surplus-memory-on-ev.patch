@@ -1,0 +1,355 @@
+From ec127c1b797c90844ec92bcaf8d527d4a8b6e3e6 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:26:54 +0000
+Subject: [PATCH 1/5] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+Do not let a stale force_refresh_domain_list block the deferred balance
+(review: Gemini bug A, Fable defect 4b):
+- XSWatcher.domain_list_changed() clears the flag after refreshing the list
+- QMemmanReqHandler sets it only after do_balloon() freed memory for a new
+  domain (not after set_mem() or a failed request)
+- deferred_balance() balances when Xen runs no domain unknown to qmemman
+  (has_unknown_domains(), dying domains ignored) and clears the flag
+Tests: TC_30 test_003/test_020, TC_40 test_000-002 (fail on be9ed466).
+---
+ qubes/qmemman/systemstate.py |   8 ++
+ qubes/tests/qmemman.py       | 221 ++++++++++++++++++++++++++++++++++-
+ qubes/tools/qmemmand.py      |  15 ++-
+ 3 files changed, 239 insertions(+), 5 deletions(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index fdd78aa9..96233f19 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -93,6 +93,14 @@ class SystemState:
+         self.log.debug("del_domain(domid={!r})".format(domid))
+         self.dom_dict.pop(domid)
+ 
++    def has_unknown_domains(self) -> bool:
++        """Does Xen run a domain that was not added with add_domain()?"""
++        return any(
++            str(domain["domid"]) not in self.dom_dict
++            for domain in self.xc.domain_getinfo()
++            if not domain["dying"]
++        )
++
+     def get_free_xen_mem(self) -> int:
+         xen_free = int(
+             self.xc.physinfo()["free_memory"] * 1024 * MEM_OVERHEAD_FACTOR
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 54f061c3..17bc0f9b 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -384,7 +384,12 @@ class FakeXen:
+ 
+     def domain_getinfo(self):
+         return [
+-            {"domid": int(domid), "paused": False, "mem_kb": mem // 1024}
++            {
++                "domid": int(domid),
++                "paused": False,
++                "dying": False,
++                "mem_kb": mem // 1024,
++            }
+             for domid, mem in self.mem.items()
+         ]
+ 
+@@ -701,6 +706,7 @@ class TC_30_Qmemmand_deferred_balance(qubes.tests.QubesTestCase):
+ 
+     def test_002_deferred_balance_waits_for_domain_list_refresh(self):
+         qmemmand.force_refresh_domain_list = True
++        self.system_state.has_unknown_domains.return_value = True
+         self.system_state.deferred_balance_time = self.now
+         qmemmand.deferred_balance()
+         self.system_state.do_balance.assert_not_called()
+@@ -712,6 +718,15 @@ class TC_30_Qmemmand_deferred_balance(qubes.tests.QubesTestCase):
+             interval, qmemmand.deferred_balance
+         )
+ 
++    def test_003_deferred_balance_clears_stale_refresh_flag(self):
++        # no domain unknown to XSWatcher: nothing to wait for
++        qmemmand.force_refresh_domain_list = True
++        self.system_state.has_unknown_domains.return_value = False
++        self.system_state.deferred_balance_time = self.now
++        qmemmand.deferred_balance()
++        self.system_state.do_balance.assert_called_once_with()
++        self.assertFalse(qmemmand.force_refresh_domain_list)
++
+     def test_010_meminfo_change_schedules_deferred_balance(self):
+         watcher = qmemmand.XSWatcher.__new__(qmemmand.XSWatcher)
+         watcher.log = unittest.mock.Mock()
+@@ -728,3 +743,207 @@ class TC_30_Qmemmand_deferred_balance(qubes.tests.QubesTestCase):
+             "3", b"409600"
+         )
+         self.timer_class.assert_called_once_with(5.0, qmemmand.deferred_balance)
++
++    def test_020_domain_list_refresh_only_after_memory_for_new_domain(self):
++        for request, result, refresh in (
++            (b"2:0", True, False),  # set_mem() for a preloaded disposable
++            (b"104857600", False, False),  # request_mem() failed
++            (b"104857600", True, True),  # memory to start a new domain
++        ):
++            qmemmand.force_refresh_domain_list = False
++            self.system_state.do_balloon.return_value = result
++            self.system_state.do_balloon_dom.return_value = result
++            handler = qmemmand.QMemmanReqHandler.__new__(
++                qmemmand.QMemmanReqHandler
++            )
++            handler.request = FakeRequest(request)
++            handler.handle()
++            self.assertEqual(
++                qmemmand.force_refresh_domain_list, refresh, request
++            )
++
++
++class FakeWatchHandle:
++    """xen.lowlevel.xs.xs replacement for XSWatcher"""
++
++    def __init__(self, xen):
++        self.xen = xen
++        self.meminfo = {}
++
++    def ls(self, _transaction, path):
++        assert path == "/local/domain"
++        return list(self.xen.mem)
++
++    def read(self, _transaction, path):
++        domid, key = path.split("/")[3], path.split("/")[-1]
++        if domid not in self.xen.mem:
++            return None
++        if key == "domid":
++            return domid.encode()
++        if key == "meminfo":
++            return self.meminfo.get(domid)
++        return None
++
++    def watch(self, path, token):
++        pass
++
++    def unwatch(self, path, token):
++        pass
++
++
++class FakeRequest:
++    """qmemman.sock connection: the client sends requests, then disconnects"""
++
++    def __init__(self, *requests):
++        self.requests = list(requests)
++        self.responses = []
++
++    def recv(self, _size):
++        return self.requests.pop(0) if self.requests else b""
++
++    def send(self, data):
++        self.responses.append(data)
++
++
++class TC_40_Qmemmand_balance(qubes.tests.QubesTestCase):
++    """qmemmand with a real SystemState, fake Xen, fake clock, manual timer"""
++
++    def setUp(self):
++        super().setUp()
++        self.now = 1000.0
++        self.timers = []
++        test = self
++
++        class Timer:
++            def __init__(self, interval, function):
++                self.due = test.now + interval
++                self.function = function
++                self.daemon = False
++
++            def start(self):
++                test.timers.append(self)
++
++        fake_time = unittest.mock.Mock()
++        fake_time.monotonic.side_effect = lambda: self.now
++        fake_time.sleep.side_effect = self.sleep
++        tmpdir = tempfile.TemporaryDirectory()
++        self.addCleanup(tmpdir.cleanup)
++        self.xen = FakeXen(16384 * MB)
++        self.system_state = systemstate.SystemState()
++        self.system_state.xc = self.system_state.xs = self.xen
++        self.system_state.all_phys_mem = 16384 * MB
++        for patch in (
++            unittest.mock.patch.object(systemstate, "time", fake_time),
++            unittest.mock.patch.object(qmemmand, "time", fake_time),
++            unittest.mock.patch.object(qmemmand.threading, "Timer", Timer),
++            unittest.mock.patch.object(
++                qmemmand, "system_state", self.system_state
++            ),
++            unittest.mock.patch.object(
++                qmemmand, "deferred_balance_timer", None
++            ),
++            unittest.mock.patch.object(
++                qmemmand, "force_refresh_domain_list", False
++            ),
++            unittest.mock.patch.object(
++                qubes.config,
++                "qmemman_avail_mem_file",
++                os.path.join(tmpdir.name, "qmemman-avail-mem"),
++            ),
++        ):
++            patch.start()
++            self.addCleanup(patch.stop)
++        self.watcher = qmemmand.XSWatcher.__new__(qmemmand.XSWatcher)
++        self.watcher.log = unittest.mock.Mock()
++        self.watcher.handle = FakeWatchHandle(self.xen)
++        self.watcher.watch_token_dict = {}
++        for domid, mem_max in (("0", 4096), ("1", 16000), ("2", 16000)):
++            self.xen.add_domain(domid, 1024 * MB, mem_max * MB)
++        self.watcher.domain_list_changed()
++        for domid, mem_used in (("0", 1024), ("1", 600), ("2", 600)):
++            self.meminfo(domid, mem_used)
++        self.run_timers(self.now + 60)
++        self.xen.target_writes.clear()
++
++    def sleep(self, seconds):
++        self.now += seconds
++
++    def meminfo(self, domid, mem_used):
++        self.watcher.handle.meminfo[domid] = str(mem_used * 1024).encode()
++        self.watcher.meminfo_changed(domid)
++
++    def request(self, *requests):
++        handler = qmemmand.QMemmanReqHandler.__new__(qmemmand.QMemmanReqHandler)
++        handler.request = FakeRequest(*requests)
++        handler.handle()
++        return handler.request.responses
++
++    def run_timers(self, until):
++        while self.timers and min(t.due for t in self.timers) <= until:
++            timer = min(self.timers, key=lambda t: t.due)
++            self.timers.remove(timer)
++            self.now = max(self.now, timer.due)
++            timer.function()
++        self.now = max(self.now, until)
++
++    def xen_free(self):
++        return self.xen.physinfo()["free_memory"] * 1024
++
++    def test_000_freed_memory_assigned_after_set_mem(self):
++        # a surplus balance starts a rate limit interval
++        self.meminfo("1", 900)
++        self.assertNotEqual(self.xen.target_writes, [])
++        self.now += 1
++        # a preloaded disposable is set to its preferred memory before
++        # qubesd pauses it, and later it is killed
++        self.assertEqual(self.request(b"2:0"), [b"OK\n"])
++        self.now += 1
++        del self.xen.mem["2"]
++        self.watcher.domain_list_changed()
++        self.assertGreater(self.xen_free(), 1024 * MB)
++        self.xen.target_writes.clear()
++        self.run_timers(self.now + 30)
++        # its memory is given to the other qubes after the interval, and
++        # no timer keeps running
++        self.assertIn("1", [domid for domid, _ in self.xen.target_writes])
++        self.assertLess(self.xen_free(), 200 * MB)
++        self.assertEqual(self.timers, [])
++
++    def test_001_stale_refresh_flag_after_failed_start(self):
++        self.meminfo("1", 900)
++        self.now += 1
++        self.meminfo("1", 600)
++        self.assertEqual(self.xen.target_writes[-1][0], "1")
++        self.xen.target_writes.clear()
++        due = self.system_state.deferred_balance_time
++        self.assertIsNotNone(due)
++        # qubesd gets memory for a new qube, but fails to create it
++        self.assertEqual(self.request(str(500 * MB).encode()), [b"OK\n"])
++        self.assertTrue(qmemmand.force_refresh_domain_list)
++        self.xen.target_writes.clear()
++        self.run_timers(due + 30)
++        self.assertIn("1", [domid for domid, _ in self.xen.target_writes])
++        self.assertLess(self.xen_free(), 200 * MB)
++        self.assertFalse(qmemmand.force_refresh_domain_list)
++        self.assertEqual(self.timers, [])
++
++    def test_002_deferred_balance_waits_for_new_domain(self):
++        self.meminfo("1", 900)
++        self.now += 1
++        self.meminfo("1", 600)
++        due = self.system_state.deferred_balance_time
++        self.assertEqual(self.request(str(500 * MB).encode()), [b"OK\n"])
++        # the new qube exists, but XSWatcher did not handle
++        # @introduceDomain yet: do not balance without it (#1389)
++        self.xen.add_domain("5", 500 * MB, 4000 * MB)
++        self.xen.target_writes.clear()
++        self.run_timers(due)
++        self.assertEqual(self.xen.target_writes, [])
++        self.assertTrue(qmemmand.force_refresh_domain_list)
++        self.assertNotEqual(self.timers, [])
++        # once it is known, the postponed balance runs
++        self.watcher.domain_list_changed()
++        self.assertFalse(qmemmand.force_refresh_domain_list)
++        self.run_timers(self.now + 30)
++        self.assertIn("1", [domid for domid, _ in self.xen.target_writes])
++        self.assertEqual(self.timers, [])
+diff --git a/qubes/tools/qmemmand.py b/qubes/tools/qmemmand.py
+index c4f43402..529409b3 100644
+--- a/qubes/tools/qmemmand.py
++++ b/qubes/tools/qmemmand.py
+@@ -71,18 +71,19 @@ def schedule_deferred_balance():
+ 
+ 
+ def deferred_balance():
+-    global deferred_balance_timer
++    global deferred_balance_timer, force_refresh_domain_list
+     with GLOBAL_LOCK:
+         deferred_balance_timer = None
+         due = system_state.deferred_balance_time
+         if due is not None and due <= time.monotonic():
+-            if force_refresh_domain_list:
+-                # XSWatcher must refresh the domain list first, try later
++            if force_refresh_domain_list and system_state.has_unknown_domains():
++                # XSWatcher must add the new domain first, try later
+                 system_state.deferred_balance_time = (
+                     time.monotonic()
+                     + qubes.qmemman.systemstate.MIN_SURPLUS_BALANCE_INTERVAL_S
+                 )
+             else:
++                force_refresh_domain_list = False
+                 system_state.deferred_balance_time = None
+                 try:
+                     system_state.do_balance()
+@@ -172,6 +173,8 @@ class XSWatcher:
+                 )
+                 self.watch_token_dict.pop(domid)
+                 system_state.del_domain(domid)
++            global force_refresh_domain_list
++            force_refresh_domain_list = False
+ 
+             if not refresh_only:
+                 try:
+@@ -233,6 +236,9 @@ class QMemmanReqHandler(socketserver.BaseRequestHandler):
+         self.log = logging.getLogger("qmemman.daemon.reqhandler")
+ 
+         got_lock = False
++        # memory was freed for a new domain, which the client may have
++        # created by now
++        got_memory = False
+         try:
+             # self.request is the TCP socket connected to the client
+             while True:
+@@ -241,7 +247,7 @@ class QMemmanReqHandler(socketserver.BaseRequestHandler):
+                 self.log.debug("data=%r", self.data)
+                 if len(self.data) == 0:
+                     self.log.info("client disconnected, resuming membalance")
+-                    if got_lock:
++                    if got_memory:
+                         global force_refresh_domain_list
+                         force_refresh_domain_list = True
+                     return
+@@ -264,6 +270,7 @@ class QMemmanReqHandler(socketserver.BaseRequestHandler):
+                     memory = int(data_args[0])
+                     if system_state.do_balloon(memory):
+                         resp = "OK"
++                        got_memory = True
+                 elif ":" in data_args[0]:
+                     resp = "FAIL"
+                     dom_memset = {
+-- 
+2.43.0
+

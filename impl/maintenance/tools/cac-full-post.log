@@ -1,0 +1,98 @@
+......Failed to create /tmp/tmpew9b_2bd//var/lib/qubes/vm-templates/test-vm/template.rpm symlink: Error
+.....................................[Qrexec] 
+............................................Downloading 'qubes-template-fedora-31-1:2-3'...
+Downloading 'qubes-template-fedora-32-0:1-2'...
+..Downloading 'qubes-template-fedora-31-1:2-3'...
+.Downloading 'qubes-template-fedora-31-1:2-3'...
+.......Downloading 'qubes-template-fedora-31-1:2-3'...
+Warning: --nogpgcheck is ignored for downloaded templates
+...Installing template 'test-vm'...
+..Installing template 'test-vm'...
+..Property 'default_template' of 'vm2' set to 'dummy-1'.
+Property 'netvm' of 'vm3' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Global property 'updatevm' set to ''.
+.Property 'default_template' of 'vm2' set to 'dummy-1'.
+Property 'netvm' of 'vm3' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Global property 'updatevm' set to ''.
+..Property 'default_template' of 'vm2' set to 'dummy-1'.
+...........ss.......+ umask 022
++ cd /tmp/tmpxiqgezw9/BUILD
++ mkdir -p /tmp/tmpxiqgezw9/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmpxiqgezw9/root.img.part.00 /tmp/tmpxiqgezw9/root.img.part.01 /tmp/tmpxiqgezw9/root.img.part.02 /tmp/tmpxiqgezw9/root.img.part.03 /tmp/tmpxiqgezw9/root.img.part.04 /tmp/tmpxiqgezw9/root.img.part.05 /tmp/tmpxiqgezw9/root.img.part.06 /tmp/tmpxiqgezw9/root.img.part.07 /tmp/tmpxiqgezw9/root.img.part.08 /tmp/tmpxiqgezw9/root.img.part.09 /tmp/tmpxiqgezw9/root.img.part.10 /tmp/tmpxiqgezw9/root.img.part.11 /tmp/tmpxiqgezw9/root.img.part.12 /tmp/tmpxiqgezw9/root.img.part.13 /tmp/tmpxiqgezw9/root.img.part.14 /tmp/tmpxiqgezw9/root.img.part.15 /tmp/tmpxiqgezw9/root.img.part.16 /tmp/tmpxiqgezw9/root.img.part.17 /tmp/tmpxiqgezw9/root.img.part.18 /tmp/tmpxiqgezw9/root.img.part.19 /tmp/tmpxiqgezw9/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmpxiqgezw9/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmpxiqgezw9/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 2.6012e-05 s, 19.7 MB/s
++ ln -s /tmp/tmpxiqgezw9/build/i386/test-6.6.6-44.i386.rpm /tmp/tmpxiqgezw9/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmpxiqgezw9/BUILD
++ /bin/rm -rf /tmp/tmpxiqgezw9/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmpxiqgezw9/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+..test-vm: root.img already in place, do not re-import
+.+ umask 022
++ cd /tmp/tmp0wcqkbbq/BUILD
++ mkdir -p /tmp/tmp0wcqkbbq/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmp0wcqkbbq/root.img.part.00 /tmp/tmp0wcqkbbq/root.img.part.01 /tmp/tmp0wcqkbbq/root.img.part.02 /tmp/tmp0wcqkbbq/root.img.part.03 /tmp/tmp0wcqkbbq/root.img.part.04 /tmp/tmp0wcqkbbq/root.img.part.05 /tmp/tmp0wcqkbbq/root.img.part.06 /tmp/tmp0wcqkbbq/root.img.part.07 /tmp/tmp0wcqkbbq/root.img.part.08 /tmp/tmp0wcqkbbq/root.img.part.09 /tmp/tmp0wcqkbbq/root.img.part.10 /tmp/tmp0wcqkbbq/root.img.part.11 /tmp/tmp0wcqkbbq/root.img.part.12 /tmp/tmp0wcqkbbq/root.img.part.13 /tmp/tmp0wcqkbbq/root.img.part.14 /tmp/tmp0wcqkbbq/root.img.part.15 /tmp/tmp0wcqkbbq/root.img.part.16 /tmp/tmp0wcqkbbq/root.img.part.17 /tmp/tmp0wcqkbbq/root.img.part.18 /tmp/tmp0wcqkbbq/root.img.part.19 /tmp/tmp0wcqkbbq/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmp0wcqkbbq/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmp0wcqkbbq/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 1.8944e-05 s, 27.0 MB/s
++ ln -s /tmp/tmp0wcqkbbq/build/i386/test-6.6.6-44.i386.rpm /tmp/tmp0wcqkbbq/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmp0wcqkbbq/BUILD
++ /bin/rm -rf /tmp/tmp0wcqkbbq/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmp0wcqkbbq/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+....test-vm: Default user not found, not importing appmenus: 
+.test-vm: Importing data
+/usr/lib/python3.12/asyncio/base_events.py:726: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.test-vm: Importing data
+test-vm: Clearing private volume
+.test-vm: Importing data
+test-vm: Clearing private volume
+.test-vm: Importing data
+test-vm: Clearing private volume
+..qvm-template-postprocess: ERROR! Qube "test-vm2" uses this template
+qvm-template-postprocess: WARNING! Do not use dnf to uninstall templates!
+qvm-template-postprocess: Info: Use qvm-template(1) or Qubes Template Manager GUI to uninstall templates
+
+.usage: python -m unittest [--verbose] [--quiet] [--help] [--version]
+                          [--really] [--skip-start] [--keep-source]
+                          [--no-installed-by-rpm] [--allow-pv] [--pool POOL]
+                          {post-install,pre-remove} name dir
+python -m unittest: error: Do not call this tool directly.
+..test-vm: ignoring boolean config flags that are not '1'
+test-vm: ignoring invalid value for 'net.fake-ip'
+test-vm: ignoring invalid value for virt-mode
+test-vm: Currently only supports setting kernel to (none)
+.test-vm: --allow-pv not set, ignoring request to change virt-mode
+.
+----------------------------------------------------------------------
+Ran 145 tests in 0.373s
+
+OK (skipped=2)

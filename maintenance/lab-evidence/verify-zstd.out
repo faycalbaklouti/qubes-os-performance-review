@@ -1,0 +1,13 @@
+app: Checking backup content...
+app: The above VM archive(s) will be verified.
+app: Existing VMs will NOT be removed or altered.
+qubesadmin.backup: -> Verifying pb-maint-1...
+qubesadmin.backup: Extracting data: 499.9 MiB to restore
+The following VMs are included in the backup:
+
+------------+-------+----------------+-------+-------+
+       name |  type |       template | netvm | label |
+------------+-------+----------------+-------+-------+
+ pb-maint-1 | AppVM | fedora-44-xfce |     - |   red |
+
+qubesadmin.backup: -> Done.

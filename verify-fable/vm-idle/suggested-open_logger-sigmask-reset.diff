@@ -1,0 +1,23 @@
+--- a/libqrexec/open_logger.c	2026-12-08 00:07:18.052979992 +0000
++++ b/libqrexec/open_logger.c	2026-12-08 02:33:53.513834942 +0000
+@@ -1,3 +1,4 @@
++#include <signal.h>
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <stdio.h>
+@@ -26,10 +27,14 @@
+     case -1:
+         LOG(ERROR, "Cannot fork logger process");
+         return -1;
+-    case 0:
++    case 0: {
++        sigset_t empty;
++        sigemptyset(&empty);
++        sigprocmask(SIG_SETMASK, &empty, NULL);
+         fix_fds(pipes[0], 1, 2);
+         execvp("logger", buf);
+         _exit(QREXEC_EXIT_REQUEST_REFUSED);
++    }
+     default:
+         free(buf[2]);
+         close(pipes[0]);

@@ -1,0 +1,27 @@
+mount-dirs: do not reload systemd configuration
+
+The daemon-reload was added in 91d312a ("custom-persist: disable /home
+and /usr/local mounts") because disable_persistent_home() and
+disable_persistent_usrlocal() wrote runtime drop-ins for home.mount and
+usr-local.mount, which systemd only picks up after a reload. Since
+0a8274b ("custom-persist: prevent mount units from starting instead of
+bind mounting") they only create flag files, checked with
+ConditionPathExists= in home.mount and usr-local.mount. Conditions are
+evaluated when a unit starts, and both units are ordered after
+qubes-mount-dirs.service, so nothing needs the reload anymore. Nothing
+else that runs before this point writes unit files or drop-ins.
+
+The reload is not free: PID 1 re-runs all generators and reloads all
+units while qubes-mount-dirs.service is on the critical path to
+local-fs.target (and so to qrexec-agent). On a Fedora 44 based
+disposable on real hardware the journal shows "Reloading finished in
+111 ms" for it (one boot measured).
+
+Keep the explicit "exit 0", so the exit status stays 0 in all cases, as
+before (vm-init.d/qubes-core-early checks it).
+
+Add a test that runs mount-dirs.sh with stubbed commands, checks that it
+does not call systemctl anymore and that custom-persist still creates
+the flag files.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

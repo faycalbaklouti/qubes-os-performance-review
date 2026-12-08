@@ -1,0 +1,22 @@
+== origin/main (73933dd1)
+black: 5 files would be left unchanged.
+pylint: Your code has been rated at 10.00/10 
+mypy (CI flags, qubes/qmemman + qmemmand): Found 1 error in 1 file (checked 6 source files)
+== perf/qmemman-series (22a56d1c)
+black: 5 files would be left unchanged.
+pylint: Your code has been rated at 10.00/10 
+mypy (CI flags, qubes/qmemman + qmemmand): Found 1 error in 1 file (checked 6 source files)
+== perf/qmemman-series-r4.3 (1c033251)
+black: 5 files would be left unchanged.
+pylint: Your code has been rated at 10.00/10 
+mypy (CI flags, qubes/qmemman + qmemmand): Found 1 error in 1 file (checked 6 source files)
+== perf/qmemman-churn (755bee58)
+black: 5 files would be left unchanged.
+pylint: Your code has been rated at 10.00/10 
+mypy (CI flags, qubes/qmemman + qmemmand): Found 1 error in 1 file (checked 6 source files)
+== perf/qmemman-churn-r4.3 (1b1112e9)
+black: 5 files would be left unchanged.
+pylint: Your code has been rated at 10.00/10 
+mypy (CI flags, qubes/qmemman + qmemmand): Found 1 error in 1 file (checked 6 source files)
+origin/main: qubes/vm/dispvm.py:773: error: "Iterator[Future[Any]]" has no attribute "__aiter__" (not async iterable)  [attr-defined]
+perf/qmemman-series: qubes/vm/dispvm.py:773: error: "Iterator[Future[Any]]" has no attribute "__aiter__" (not async iterable)  [attr-defined]

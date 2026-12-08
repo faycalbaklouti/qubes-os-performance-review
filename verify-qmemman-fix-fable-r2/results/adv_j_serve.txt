@@ -1,0 +1,9 @@
+[final]
+serve_forever   idle wakeups in 5 s: 10 | responses ['OK', 'FAIL', 'OK', [b''], [], 'INVALID_ARG', 'OK', 'OK'] | lock free afterwards: True | thread alive: True | flag True
+serve_requests: not in this tree
+[series]
+serve_forever   idle wakeups in 5 s: 10 | responses ['OK', 'FAIL', 'OK', [b''], [], 'INVALID_ARG', 'OK', 'OK'] | lock free afterwards: True | thread alive: True | flag True
+serve_requests  idle wakeups in 5 s:  0 | responses ['OK', 'FAIL', 'OK', [b''], [], 'INVALID_ARG', 'OK', 'OK'] | lock free afterwards: True | thread alive: True | flag True
+[series43]
+serve_forever   idle wakeups in 5 s: 10 | responses ['OK', 'FAIL', 'OK', [b''], [], 'INVALID_ARG', 'OK', 'OK'] | lock free afterwards: True | thread alive: True | flag True
+serve_requests  idle wakeups in 5 s:  0 | responses ['OK', 'FAIL', 'OK', [b''], [], 'INVALID_ARG', 'OK', 'OK'] | lock free afterwards: True | thread alive: True | flag True

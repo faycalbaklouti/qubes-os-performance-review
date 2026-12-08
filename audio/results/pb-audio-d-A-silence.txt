@@ -1,0 +1,14 @@
+# host=dom0 interval=40.0s
+#  wakeups/s  cpu_ms/s  rsysc/s  wsysc/s     pid     tid  thread            cmd
+      93.72      2.50     93.7     46.9 2274070 2274081  data-loop.0       /usr/bin/pipewire
+      72.18      2.50     46.9      0.0 2274072 2274072  pipewire-pulse    /usr/bin/pipewire-pulse
+      46.87      3.25     46.9     93.7 2274072 2274085  data-loop.0       /usr/bin/pipewire-pulse
+      37.25      4.00    101.2    730.2 2431155 2431155  pacat-simple-vc   /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+       0.02      0.50     47.0      0.0 2482121 2482121  python3           python3 /tmp/pb-audio-threadprof.py 40 pacat-simple-vchan .*202|^pipew
+# per-process totals: wakeups/s cpu_ms/s pid cmd
+     119.05      5.75 2274072  /usr/bin/pipewire-pulse
+      93.72      2.50 2274070  /usr/bin/pipewire
+      37.25      4.00 2431155  /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+       0.02      0.50 2482121  python3 /tmp/pb-audio-threadprof.py 40 pacat-simple-vchan .*202|^pipew
+       0.00      0.00 2274071  /usr/bin/wireplumber
+# evtchn irqs/s: 196=32.9 (evtchn:qrexec-client); 250=11.9 (evtchn:pacat-simple-vc); 104=9.4 (evtchn:xenstored); 164=9.0 (evtchn:xenconsoled); 222=3.8 (evtchn:xenstored); 223=3.4 (evtchn:xenconsoled); 220=3.3 (evtchn:xenconsoled); 105=0.7 (evtchn:xenconsoled); 266=0.6 (evtchn:qrexec-daemon); 261=0.6 (evtchn:xenstored); 263=0.6 (evtchn:xenstored); 219=0.5 (evtchn:xenstored); 173=0.5 (evtchn:xenstored); 163=0.5 (evtchn:xenstored); 151=0.5 (evtchn:xenstored); 153=0.1 (evtchn:qubesdb-daemon)

@@ -1,0 +1,8 @@
+# gcc -O2 -Wall -Wextra -Werror tint_eq.c -lm && ./tint_eq
+exhaustive check: 671088640 pixels (all 2^24 RGB x 10 labels x reduce_saturation x whitehack): 0 mismatches
+per-pixel: current 23.9 ns, LUT 1.1 ns; 48x48 icon: current 55.0 us, LUT 2.5 us; one-time LUT build 0.59 ms (sink 0)
+# gcc -O2 -march=x86-64-v3 ... && ./tint_eq_v3
+exhaustive check: 671088640 pixels (all 2^24 RGB x 10 labels x reduce_saturation x whitehack): 0 mismatches
+per-pixel: current 17.5 ns, LUT 1.1 ns; 48x48 icon: current 40.3 us, LUT 2.6 us; one-time LUT build 0.20 ms (sink 0)
+# variant with a 511-entry (min+max)-indexed table (rejected)
+sum-indexed 511-entry LUT mismatches: 27636848

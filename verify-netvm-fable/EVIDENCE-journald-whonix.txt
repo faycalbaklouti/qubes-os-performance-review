@@ -1,0 +1,77 @@
+Verifier raw observations, 2026-12-08 02:04-02:31 UTC. Read-only. Scripts are in this directory.
+Scope of each block is stated; none of this was measured with current Kicksecure/Whonix stable packages.
+
+[1] lab sys-whonix (nested lab, kernel 6.18.64-1.qubes.fc41, template packages from 2026-07) - state
+Tor: /run/tor/log has only "Bootstrapped 0% / 5% / 10% (conn_done)" from Dec 05 15:49; log size 12963033 bytes
+sdwdate status: {"icon": "busy", "message": "Preparation not done yet. ..."}
+packages: sdwdate 3:28.5-1, sdwdate-gui 1:14.8-1, privleap 3:5.9-1, helper-scripts 3:52.6-1, tor-control-panel 1:8.3-1,
+          anon-connection-wizard 1:11.4-1, tor 0.4.9.11, systemd 257.13
+Kicksecure "trixie" (Release Sat, 28 Nov 2026): sdwdate 3:29.6-1, sdwdate-gui 1:15.7-1, privleap 3:7.1-1,
+          helper-scripts 3:55.4-1, tor-control-panel 1:8.8-1, anon-connection-wizard 1:11.5-1
+journald config (systemd-analyze cat-config): only ForwardToWall=no and ForwardToSyslog=yes; rsyslog inactive
+root fs: /dev/mapper/dmroot ext4 rw,noatime,discard ; vm.dirty_expire_centisecs=3000 dirty_writeback_centisecs=500
+old sdwdate.py loop: preparation_sleep_seconds starts 0, +1 per run, capped 10, reset to 1 on changed output (lines 190-268)
+
+[2] lab sys-whonix - journal, last 120 s (02:08)
+entries 1688 per_s 14.07 avg_fields 28.2 distinct field=value 2446
+audit 467, python3(PAM) 432, sdwdate-gui 258, privleapd 217, sdwdate-start-anondate-set-file-watcher 157, kernel 110, systemd 36
+privleap actions (2 of the 3 log lines per action counted): tor-circuit-established-check 36, tor-bootstrap-check 36,
+  tor-dormant-check 18, tor-consensus-valid-after 18, tor-consensus-valid-until 18, tor-circuit-built-check 18
+  => 72 actions / 120 s = 0.60 actions/s = 9 loop iterations x 8 actions, one iteration every 13.3 s
+
+[3] lab sys-whonix - 60 s sample (sample60.py)
+journal mappings 54 present pages 71829 in compound(large) folios 59388
+dt=60.0s journald write_bytes KiB/s=768.3 wchar KiB/s=1.06 syscw/s=9.3
+xvda3 writes/s=5.95 KiB/s=386.2
+{'nr_dirtied': 11536, 'nr_written': 5749, 'pgpgout': 23172} journal lines(60s)~ 812 KiB per line=56.8
+
+[4] lab sys-whonix - folios of the journal files mapped by journald (fol.py)
+folio size (4k pages): count of folios mapped by journald
+     1 pages (    4 KiB):   9891 folios,   174 dirty/under writeback now
+     2 pages (    8 KiB):    107 folios,     2 dirty/under writeback now
+     4 pages (   16 KiB):   1677 folios,   100 dirty/under writeback now
+     8 pages (   32 KiB):     93 folios,     5 dirty/under writeback now
+    16 pages (   64 KiB):    445 folios,    64 dirty/under writeback now
+    32 pages (  128 KiB):    698 folios,   179 dirty/under writeback now
+total folios 12911 = 47013 pages; dirty now: 524 folios = 7370 pages = 29480 KiB; avg dirty folio = 56.3 KiB
+
+[5] lab sys-whonix - counters since boot (uptime 211066 s = 2.443 days)
+last __SEQNUM 2410959                      -> 11.42 journal entries/s on average
+journald write_bytes: 65812217856          -> 304.5 KiB/s, 26.7 KiB per entry
+xvda3 lifetime: writes=2357030 KiB_written=64940424 -> 307.7 KiB/s = 25.4 GiB/day (61.9 GiB in total)
+nr_dirtied 16098101  nr_written 16116183   (x 4 KiB = 64.4e6 / 64.5e6 KiB: journald accounts for ~99 % of all writes)
+read_ahead_kb 128
+
+[6] lab sys-whonix - CPU, 45 s of /proc/stat
+user=14.2% nice=0.0% system=3.2% idle=75.2% iowait=0.1% irq=6.5% softirq=0.5% steal=0.4% | forks/s=16.6
+
+[7] REAL HARDWARE (this Qubes 4.3 disposable, Fedora 44, kernel 7.3.4-1.qubes.fc41, ext4, persistent journal 8 MiB) - jtest.py
+journal pages mapped by journald: 2548; in large folios: 192 (mapped head pages 39); 4k folios: 2356
+idle baseline: 30s journal lines=0 | journald write_bytes +0 KiB
+A 600 lines @10/s, one process: journal lines=602 | journald write_bytes +3312 KiB = 5.5 KiB/line | xvda written +3652 KiB (all processes)
+B 600 lines @10/s, new process per line: journal lines=600 | journald write_bytes +6664 KiB = 11.1 KiB/line | xvda written +7024 KiB (all processes)
+
+[8] REAL HARDWARE (same disposable) - foliotest.py: 16 MiB file on ext4, one byte written through mmap every 128 KiB
+kernel 7.3.4-1.qubes.fc41.x86_64 fs ext4 read_ahead_kb 128
+A page cache filled by sequential read (readahead): 128 one-byte mmap writes -> 16084 KiB accounted as written = 125.7 KiB per touched page
+B page cache filled by single-page faults (MADV_RANDOM):   128 one-byte mmap writes -> 512 KiB accounted as written = 4.0 KiB per touched page
+
+[9] lab sys-net / sys-firewall / sys-whonix interfaces (02:20)
+sys-net      eth0 group default drv=vif tx=on sg=on tso=off gso=off gro=off ; vif5.0 group 2
+             flowtable devices = { "eth0", "lo", "vif5.0" } ; accel chain counter packets 6104 bytes 5278350
+sys-firewall eth0 group 1 ; vif6.0 group 2 ; flowtable devices = { "eth0", "lo", "vif242.0", "vif6.0" } ; counter packets 0 bytes 0
+             (the table, and so the counter, is re-created every time a vif comes online)
+sys-whonix   eth0: scatter-gather: off, tcp-segmentation-offload: off, generic-segmentation-offload: off [requested on],
+             generic-receive-offload: on   (not the lab script's pattern; qubes-whonix network-proxy-setup:59 runs "ethtool -K eth0 sg off")
+this disposable (real hardware) eth0, ETHTOOL ioctls: rxcsum 1, txcsum 1, sg 1, tso 1, gso 1, gro 1 ; group 1 ; 4 vCPUs, 2 tx queues
+
+[10] lab dom0 after the reviewer's "pkill -P 1 -x sleep" (02:25)
+sleep processes: all have a live parent (one other-session monitor loop "bash -c while pgrep -f qrx-bench-dom0 ...; sleep 30", five "sleep 0.5")
+unit files that start /usr/bin/sleep: none (grep only matched systemd-sleep/suspend units) ; systemctl --failed: empty
+journal 00:30-02:10 for "status=15/TERM|code=killed|Killing process|sleep": no matches
+
+[11] model of sdwdate's retry loop (sdwdate.py:190-271 in 29.6) with 2.5 s per onion-time-pre-script run
+stable    output constant                                     :  4.85 iterations/min, 0.48 privleap actions/s
+stable    output toggles (expired consensus -> anondate_use)  :  7.40 iterations/min, 0.74 privleap actions/s
+proposal3 output constant                                     :  1.02 iterations/min, 0.10 privleap actions/s
+proposal3 output toggles (expired consensus -> anondate_use)  :  4.98 iterations/min, 0.50 privleap actions/s

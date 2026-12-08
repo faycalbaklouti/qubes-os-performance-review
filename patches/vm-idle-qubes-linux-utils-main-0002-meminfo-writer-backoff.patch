@@ -1,0 +1,126 @@
+From 89d5ffb00aba087816aae57b38162c1bd53a4569 Mon Sep 17 00:00:00 2001
+From: lab <lab@localhost>
+Date: Tue, 8 Dec 2026 00:42:28 +0000
+Subject: [PATCH 2/2] meminfo-writer: back off sampling while memory usage is
+ stable
+
+meminfo-writer samples /proc/meminfo every 100 ms in every qube with
+memory balancing and in dom0, i.e. 10 wakeups/s per running qube even
+when nothing changes. Most of the cost of a sample is the wakeup itself
+(about 50 us of CPU per sample measured on real hardware, versus about
+4 us for the reads and parsing with warm caches).
+
+While the used-memory value is stable (change of at most threshold/8
+between samples, no report sent, no balloon size change) and the qube is
+not in the existing "nearly full" range, double the sampling interval
+up to 10 x delay (1 s with the default arguments), and never beyond the
+time a 1 GiB/s allocation burst would need to use up the free part of
+the current allocation. Any change switches back to the base interval
+immediately. The values written to xenstore, the thresholds and the
+xenstore keys are unchanged.
+---
+ meminfo-writer.c | 58 +++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 55 insertions(+), 3 deletions(-)
+
+diff --git a/meminfo-writer.c b/meminfo-writer.c
+index 968e4d4..805e972 100644
+--- a/meminfo-writer.c
++++ b/meminfo-writer.c
+@@ -18,6 +18,18 @@ int used_swap_change_threshold;
+ int delay;
+ int usr1_received;
+ 
++/* While used memory is stable and the qube is not close to its current
++ * allocation, sampling backs off from `delay` up to IDLE_DELAY_FACTOR * delay,
++ * but never beyond the time a BURST_KB_PER_S allocation burst would need to
++ * use up the free part of the allocation. Any report to qmemman, any change
++ * above the quiet threshold, any balloon size change, and the "nearly full"
++ * condition return to `delay`. */
++#define IDLE_DELAY_FACTOR 10
++#define BURST_KB_PER_S (1024LL * 1024)
++long long sample_used_mem;
++long long sample_used_swap;
++long long sample_mem_total;
++
+ typedef struct {
+     char *mem;
+     char *swap;
+@@ -78,6 +90,9 @@ UsedMem *parse(const char *meminfo_buf, const char* dom_current_buf)
+ 
+ 	used_mem = MemTotal - Buffers - Cached - MemFree + SwapTotal - SwapFree;
+ 	used_swap = SwapTotal - SwapFree;
++	sample_used_mem = used_mem;
++	sample_used_swap = used_swap;
++	sample_mem_total = MemTotal;
+ 
+ 	if (used_mem >= 0) {
+ 		used_mem_diff = used_mem - prev_used_mem;
+@@ -145,8 +160,9 @@ static inline void pread0_string(int fd, char* buf, size_t buf_size)
+ 	buf[n] = 0;
+ }
+ 
+-static void update(struct xs_handle *xs, int meminfo_fd, int dom_current_fd)
++static int update(struct xs_handle *xs, int meminfo_fd, int dom_current_fd)
+ {
++	int reported;
+ 	char dom_current_buf[32];
+ 	char dom_current_buf2[32];
+ 	char meminfo_buf[4096];
+@@ -170,7 +186,43 @@ static void update(struct xs_handle *xs, int meminfo_fd, int dom_current_fd)
+ 
+ 	UsedMem *meminfo_data = parse(meminfo_buf, dom_current_buf);
+ 	send_to_qmemman(xs, meminfo_data);
++	reported = meminfo_data->mem != NULL || meminfo_data->swap != NULL;
+ 	free(meminfo_data);
++	return reported;
++}
++
++static long long llabs_diff(long long a, long long b)
++{
++	return a > b ? a - b : b - a;
++}
++
++static useconds_t next_delay(int reported)
++{
++	static long long last_mem = -1, last_swap = -1, last_total = -1;
++	static long long cur_delay;
++	long long max_delay = (long long)delay * IDLE_DELAY_FACTOR;
++	long long quiet = used_mem_change_threshold / 8;
++	long long headroom_us = (sample_mem_total - sample_used_mem) * 1000000 / BURST_KB_PER_S;
++	int stable = !reported
++		&& llabs_diff(sample_used_mem, last_mem) <= quiet
++		&& llabs_diff(sample_used_swap, last_swap) <= quiet
++		&& sample_mem_total == last_total
++		&& !(sample_used_mem / 10 > (sample_mem_total + 12) / 13);
++
++	last_mem = sample_used_mem;
++	last_swap = sample_used_swap;
++	last_total = sample_mem_total;
++	if (max_delay > 60000000)
++		max_delay = delay > 60000000 ? delay : 60000000;
++	if (!stable || cur_delay < delay)
++		cur_delay = delay;
++	else if (cur_delay * 2 < max_delay)
++		cur_delay *= 2;
++	else
++		cur_delay = max_delay;
++	if (cur_delay > headroom_us)
++		cur_delay = headroom_us > delay ? headroom_us : delay;
++	return (useconds_t)cur_delay;
+ }
+ 
+ int main(int argc, char **argv)
+@@ -256,8 +308,8 @@ int main(int argc, char **argv)
+ 	}
+ 
+ 	for (;;) {
+-		update(xs, meminfo_fd, dom_current_fd);
+-		usleep(delay);
++		int reported = update(xs, meminfo_fd, dom_current_fd);
++		usleep(next_delay(reported));
+ 	}
+ }
+ 
+-- 
+2.43.0
+

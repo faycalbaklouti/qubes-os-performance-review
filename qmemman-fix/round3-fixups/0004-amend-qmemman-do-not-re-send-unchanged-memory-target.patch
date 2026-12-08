@@ -1,0 +1,27 @@
+From 51681300f90134cacee316caabf25b1625664d2c Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 04:52:28 +0000
+Subject: [PATCH] amend! qmemman: do not re-send unchanged memory targets
+
+qmemman: do not re-send unchanged memory targets
+
+do_balance() calls mem_set() for every domain in the request, also when
+the computed target equals the one the domain already has. Since the
+previous commit a balance is no longer applied just because Xen has
+memory nobody can take, but an applied balance still rewrites the
+unchanged targets of qubes that are at their maxmem or not affected (55
+of the 135 target writes left in a replay of the log attached to
+QubesOS/qubes-issues#11121, 5 of 6 in a balance seen in a test system).
+Each such write costs two hypercalls and one or two xenstore writes and
+wakes the qube's balloon driver for nothing.
+
+Skip mem_set() when the target is unchanged, but only after qmemman has
+called it once for the domain: a new domain's last_target is the
+memory/target libxl wrote, and the first mem_set() also sets the
+domain's memory limit in Xen. The wait for free memory and the
+stuck-domain handling are not changed.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+-- 
+2.43.0
+

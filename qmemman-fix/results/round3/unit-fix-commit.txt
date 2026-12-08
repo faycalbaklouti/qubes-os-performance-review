@@ -1,0 +1,22 @@
+main: upstream code (73933dd1) + round-3 tests: 25 failed, 12 passed, 1 warning in 1.30s
+r4.3: upstream code (16d5a733) + round-3 tests: 25 failed, 12 passed, 1 warning in 1.37s
+main: v1 code (be9ed466) + round-3 tests: 13 failed, 24 passed, 1 warning in 1.39s
+r4.3: v1 code (fd25de8a) + round-3 tests: 13 failed, 24 passed, 1 warning in 1.36s
+main: r2 code (485de597) + round-3 tests: 4 failed, 33 passed, 1 warning in 1.29s
+r4.3: r2 code (a80f6abb) + round-3 tests: 4 failed, 33 passed, 1 warning in 1.33s
+final 755bee58: 37 passed, 1 warning in 1.33s
+final 1b1112e9: 37 passed, 1 warning in 1.35s
+TC_20_Qmemman_do_balance::test_005_balance_for_fast_growing_domain_not_postponed
+TC_20_Qmemman_do_balance::test_006_new_domain_balanced_at_first_meminfo
+TC_20_Qmemman_do_balance::test_008_growth_counted_up_to_maxmem
+TC_20_Qmemman_do_balance::test_009_growth_of_domain_at_maxmem_ignored
+TC_20_Qmemman_do_balance::test_012_avail_mem_correct_after_applied_balance
+TC_20_Qmemman_do_balance::test_013_avail_mem_updated_after_aborted_balance
+TC_20_Qmemman_do_balance::test_014_avail_mem_not_rewritten_when_unchanged
+TC_30_Qmemmand_deferred_balance::test_003_deferred_balance_clears_stale_refresh_flag
+TC_30_Qmemmand_deferred_balance::test_004_timer_start_failure_is_not_fatal
+TC_30_Qmemmand_deferred_balance::test_020_domain_list_refresh_only_after_memory_for_new_domain
+TC_40_Qmemmand_balance::test_000_freed_memory_assigned_after_set_mem
+TC_40_Qmemmand_balance::test_001_stale_refresh_flag_after_failed_start
+TC_40_Qmemmand_balance::test_002_deferred_balance_waits_for_new_domain
+13 failed, 24 passed, 1 warning in 1.36s

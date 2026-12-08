@@ -1,0 +1,19 @@
+# DISCARDED as evidence: client/profiler windows misaligned or lab saturated before start (see minq2.txt, record-io-realhw-extra.txt, A-silence.txt)
+dom0:mic  Microphone: default microphone  
+##### R-record mode=record secs=40 T=1796692931 lab_load_before=905% lab_load_after=916% (xentop sum excl. sys-whonix, 1000%=saturated)
+### qube R-record mode=record start=2026-12-08T01:22:23Z
+35	qubes-sink	PipeWire	s16le 2ch 44100Hz	SUSPENDED
+36	qubes-source	PipeWire	s16le 2ch 44100Hz	SUSPENDED
+### dom0 R-record
+# host=dom0 interval=40.0s
+#  wakeups/s  cpu_ms/s  rsysc/s  wsysc/s     pid     tid  thread            cmd
+       0.20      0.00      0.2      1.6 2431155 2431155  pacat-simple-vc   /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+# per-process totals: wakeups/s cpu_ms/s pid cmd
+       0.20      0.00 2431155  /usr/bin/pacat-simple-vchan -l 202 pb-audio-1
+       0.00      0.00 2274070  /usr/bin/pipewire
+       0.00      0.00 2274071  /usr/bin/wireplumber
+       0.00      0.00 2274072  /usr/bin/pipewire-pulse
+dom0 pacat log lines in dom0 profile window:
+### qube R-record mode=record start=2026-12-08T01:22:23Z
+35	qubes-sink	PipeWire	s16le 2ch 44100Hz	SUSPENDED
+36	qubes-source	PipeWire	s16le 2ch 44100Hz	SUSPENDED

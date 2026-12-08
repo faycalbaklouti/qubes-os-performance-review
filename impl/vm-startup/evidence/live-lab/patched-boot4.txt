@@ -1,0 +1,21 @@
+== versions: qubes-core-agent-4.3.48-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.x86_64 qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64 systemd-259.10-1.fc44.x86_64 
+== kernel: 6.18.64-1.qubes.fc41.x86_64  guest_type: PVH
+== files: mount-dirs body 2cacfc75a8e629c6 qubes-session body e12855f233765cfa desktop ba54109a3733a129
+== systemd-analyze: Startup finished in 17.856s (kernel) + 11.116s (userspace) = 28.973s 
+qubes-qrexec-agent.service +145ms
+== reload lines (count 0):
+== state: running  failed: 0  units: 356  md5(unit,active,sub): a60388cc
+== mounts: /home <- /dev/xvdb[/home]  /usr/local <- /dev/xvdb[/usrlocal]
+== session timeline:
+Dec 08 03:06:51.695306 pb-startup-1 systemd[599]: Reached target graphical-session.target - Current graphical user session.
+Dec 08 03:06:51.696914 pb-startup-1 systemd[599]: Reached target qubes-graphical-session.target - Qubes graphical session.
+fork server socket ctime: 2026-12-08 03:06:51.729379021 +0000
+Dec 08 03:06:46.802065 pb-startup-1 qrexec-agent[573]: 2026-12-08 03:06:46.801 qrexec-agent[573]: qrexec-agent-data.c:274:handle_new_process_common: executed: user:QUBESRPC qubes.WaitForSession+ dom0 (pid 580)
+== fork server processes (cmdline /usr/bin/qrexec-fork-server):
+  pid 822 ppid 1 SigIgn: 0000000000011000 start Tue Dec  8 03:06:50 2026
+== autostart / session errors:
+2026-12-08 03:06:52.639 qrexec-fork-server[843]: qrexec-agent-data.c:274:handle_new_process_common: executed: QUBESRPC qubes.VMShell+ dom0 (pid 845)
+2026-12-08 03:06:53.050 qrexec-fork-server[843]: qrexec-agent-data.c:309:handle_new_process_common: pid 845 exited with 0
+(xfsettingsd:805): xfsettingsd-WARNING **: 03:06:53.174: Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+Failed to process 'org.freedesktop.problems.applet.desktop': 'NoneType' object is not subscriptable
+Errors from xkbcomp are not fatal to the X server

@@ -1,0 +1,216 @@
+From 56a39813c8a4468bf083292f01e5290130ee3364 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:32:26 +0000
+Subject: [PATCH] mount-dirs: do not reload systemd configuration
+
+The daemon-reload was added in 91d312a ("custom-persist: disable /home
+and /usr/local mounts") because disable_persistent_home() and
+disable_persistent_usrlocal() wrote runtime drop-ins for home.mount and
+usr-local.mount, which systemd only picks up after a reload. Since
+0a8274b ("custom-persist: prevent mount units from starting instead of
+bind mounting") they only create flag files, checked with
+ConditionPathExists= in home.mount and usr-local.mount. Conditions are
+evaluated when a unit starts, and both units are ordered after
+qubes-mount-dirs.service, so nothing needs the reload anymore. Nothing
+else that runs before this point writes unit files or drop-ins.
+
+The reload is not free: PID 1 re-runs all generators and reloads all
+units while qubes-mount-dirs.service is on the critical path to
+local-fs.target (and so to qrexec-agent). On a Fedora 44 based
+disposable on real hardware the journal shows "Reloading finished in
+111 ms" for it (one boot measured).
+
+Keep the explicit "exit 0", so the exit status stays 0 in all cases, as
+before (vm-init.d/qubes-core-early checks it).
+
+Add a test that runs mount-dirs.sh with stubbed commands, checks that it
+does not call systemctl anymore and that custom-persist still creates
+the flag files.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubesagent/test_mount_dirs.py | 161 ++++++++++++++++++++++++++++++++++
+ vm-systemd/mount-dirs.sh      |   2 +-
+ 2 files changed, 162 insertions(+), 1 deletion(-)
+ create mode 100644 qubesagent/test_mount_dirs.py
+
+diff --git a/qubesagent/test_mount_dirs.py b/qubesagent/test_mount_dirs.py
+new file mode 100644
+index 0000000..83a5d99
+--- /dev/null
++++ b/qubesagent/test_mount_dirs.py
+@@ -0,0 +1,161 @@
++import os
++import shutil
++import subprocess
++import tempfile
++import unittest
++
++TOPDIR = os.path.join(os.path.dirname(__file__), '..')
++MOUNT_DIRS = os.path.join(TOPDIR, 'vm-systemd', 'mount-dirs.sh')
++FUNCTIONS = os.path.join(TOPDIR, 'init', 'functions')
++
++# Every external command used by mount-dirs.sh is replaced by a stub that
++# logs its name and arguments.
++STUB = '''#!/bin/sh
++echo "${0##*/}${1+ $*}" >> "$TEST_LOG"
++'''
++
++QUBESDB_READ_STUB = STUB + '''
++case "$1" in
++    /qubes-vm-persistence) echo "$TEST_PERSISTENCE";;
++    *) exit 1;;
++esac
++'''
++
++QUBESDB_MULTIREAD_STUB = STUB + '''
++printf '%s' "$TEST_PERSIST"
++'''
++
++FUNCTIONS_OVERRIDES = '''
++under_systemd() {
++    [ "$TEST_INIT" = systemd ]
++}
++
++initialize_home() {
++    echo "initialize_home $*" >> "$TEST_LOG"
++}
++'''
++
++
++class TC_00_MountDirs(unittest.TestCase):
++    def setUp(self):
++        self.tmpdir = tempfile.mkdtemp()
++        self.addCleanup(shutil.rmtree, self.tmpdir)
++        self.bindir = os.path.join(self.tmpdir, 'bin')
++        self.initdir = os.path.join(self.tmpdir, 'init')
++        self.rundir = os.path.join(self.tmpdir, 'run')
++        self.log = os.path.join(self.tmpdir, 'log')
++        for path in (self.bindir, self.initdir,
++                     os.path.join(self.rundir, 'qubes'),
++                     os.path.join(self.rundir, 'qubes-service'),
++                     os.path.join(self.tmpdir, 'dev')):
++            os.makedirs(path)
++        with open(os.path.join(self.tmpdir, 'dev', 'xvdb'), 'w'):
++            pass
++
++        stubs = {
++            os.path.join(self.bindir, 'mount'): STUB,
++            os.path.join(self.bindir, 'systemctl'): STUB,
++            os.path.join(self.bindir, 'qubesdb-read'): QUBESDB_READ_STUB,
++            os.path.join(self.bindir, 'qubesdb-multiread'):
++                QUBESDB_MULTIREAD_STUB,
++            os.path.join(self.initdir, 'setup-rwdev.sh'): STUB,
++            os.path.join(self.initdir, 'setup-rw.sh'): STUB,
++        }
++        for path, content in stubs.items():
++            with open(path, 'w') as f:
++                f.write(content)
++            os.chmod(path, 0o755)
++
++        with open(FUNCTIONS) as f:
++            functions = f.read()
++        functions = functions.replace('/var/run/', self.rundir + '/')
++        with open(os.path.join(self.initdir, 'functions'), 'w') as f:
++            f.write(functions + FUNCTIONS_OVERRIDES)
++
++        with open(MOUNT_DIRS) as f:
++            script = f.read()
++        script = script.replace('/usr/lib/qubes/init/', self.initdir + '/')
++        script = script.replace('/dev/xvdb', self.tmpdir + '/dev/xvdb')
++        self.script = os.path.join(self.tmpdir, 'mount-dirs.sh')
++        with open(self.script, 'w') as f:
++            f.write(script)
++
++    def run_mount_dirs(self, init='systemd', persistence='rw-only',
++                       custom_persist=None):
++        env = os.environ.copy()
++        env['PATH'] = self.bindir + ':' + env['PATH']
++        env['TEST_LOG'] = self.log
++        env['TEST_INIT'] = init
++        env['TEST_PERSISTENCE'] = persistence
++        env['TEST_PERSIST'] = ''
++        if custom_persist is not None:
++            with open(os.path.join(self.rundir, 'qubes-service',
++                                   'custom-persist'), 'w'):
++                pass
++            env['TEST_PERSIST'] = ''.join(
++                '/persist/{} = {}\n'.format(i, path)
++                for i, path in enumerate(custom_persist))
++        proc = subprocess.run(['bash', self.script], env=env,
++                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++        self.assertEqual(proc.returncode, 0, proc.stderr.decode())
++        with open(self.log) as f:
++            return f.read().splitlines()
++
++    def flag_exists(self, name):
++        return os.path.exists(os.path.join(self.rundir, 'qubes', name))
++
++    def assertNoSystemctl(self, calls):
++        self.assertEqual([c for c in calls if c.split()[0] == 'systemctl'],
++                         [])
++
++    def test_000_syntax(self):
++        subprocess.run(['bash', '-n', MOUNT_DIRS], check=True)
++
++    def test_010_systemd(self):
++        calls = self.run_mount_dirs()
++        self.assertNoSystemctl(calls)
++        self.assertIn('setup-rwdev.sh', calls)
++        self.assertIn('mount /rw', calls)
++        self.assertIn('setup-rw.sh', calls)
++        self.assertIn('initialize_home /rw/home ifneeded', calls)
++        # /home and /usr/local are mounted by home.mount and usr-local.mount
++        self.assertEqual([c for c in calls if 'bind' in c], [])
++        self.assertFalse(self.flag_exists('disable_persistent_home_dir'))
++        self.assertFalse(self.flag_exists('disable_persistent_usrlocal_dir'))
++
++    def test_011_systemd_fully_persistent(self):
++        calls = self.run_mount_dirs(persistence='full')
++        self.assertNoSystemctl(calls)
++        self.assertIn('initialize_home /rw/home ifneeded', calls)
++        self.assertFalse(self.flag_exists('disable_persistent_home_dir'))
++        self.assertFalse(self.flag_exists('disable_persistent_usrlocal_dir'))
++
++    def test_020_systemd_custom_persist(self):
++        calls = self.run_mount_dirs(custom_persist=[])
++        self.assertNoSystemctl(calls)
++        self.assertIn('initialize_home /home unconditionally', calls)
++        self.assertTrue(self.flag_exists('disable_persistent_home_dir'))
++        self.assertTrue(self.flag_exists('disable_persistent_usrlocal_dir'))
++
++    def test_021_systemd_custom_persist_home(self):
++        calls = self.run_mount_dirs(custom_persist=['/home'])
++        self.assertNoSystemctl(calls)
++        self.assertIn('initialize_home /rw/home ifneeded', calls)
++        self.assertFalse(self.flag_exists('disable_persistent_home_dir'))
++        self.assertTrue(self.flag_exists('disable_persistent_usrlocal_dir'))
++
++    def test_030_no_systemd(self):
++        calls = self.run_mount_dirs(init='init')
++        self.assertNoSystemctl(calls)
++        self.assertIn('mount -o noauto,bind,defaults,nosuid,nodev '
++                      '/rw/home /home', calls)
++        self.assertIn('mount -o noauto,bind,defaults /rw/usrlocal /usr/local',
++                      calls)
++
++    def test_031_no_systemd_custom_persist(self):
++        calls = self.run_mount_dirs(init='init', custom_persist=[])
++        self.assertNoSystemctl(calls)
++        self.assertIn('initialize_home /home unconditionally', calls)
++        self.assertEqual([c for c in calls if 'bind' in c], [])
++        self.assertFalse(self.flag_exists('disable_persistent_home_dir'))
++        self.assertFalse(self.flag_exists('disable_persistent_usrlocal_dir'))
+diff --git a/vm-systemd/mount-dirs.sh b/vm-systemd/mount-dirs.sh
+index 8a7cd50..62c5892 100755
+--- a/vm-systemd/mount-dirs.sh
++++ b/vm-systemd/mount-dirs.sh
+@@ -47,4 +47,4 @@ else
+   under_systemd && disable_persistent_usrlocal
+ fi
+ 
+-under_systemd && systemctl daemon-reload || exit 0
++exit 0
+-- 
+2.43.0
+

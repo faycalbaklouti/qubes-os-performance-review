@@ -1,0 +1,20 @@
+== versions: qubes-core-agent-4.3.48-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.x86_64 qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64 systemd-259.10-1.fc44.x86_64 
+== kernel: 6.18.64-1.qubes.fc41.x86_64  guest_type: PVH
+== files: mount-dirs body f9cd8360081bebab qubes-session body ff6a4e686beb4a9b desktop 8a815a54dcdd9a00
+== systemd-analyze: Startup finished in 17.105s (kernel) + 10.506s (userspace) = 27.612s 
+qubes-qrexec-agent.service +141ms
+== reload lines (count 1):
+Dec 08 03:00:25.991081 fedora systemd[1]: Reload requested from client PID 386 ('systemctl') (unit qubes-mount-dirs.service)...
+Dec 08 03:00:26.344774 fedora systemd[1]: Reloading finished in 353 ms.
+== state: running  failed: 0  units: 361  md5(unit,active,sub): fc438013
+== mounts: /home <- /dev/xvdb[/home]  /usr/local <- /dev/xvdb[/usrlocal]
+== session timeline:
+Dec 08 03:00:35.030386 pb-startup-1 systemd[631]: Reached target graphical-session.target - Current graphical user session.
+Dec 08 03:00:35.035513 pb-startup-1 systemd[631]: Reached target qubes-graphical-session.target - Qubes graphical session.
+fork server socket ctime: 
+== fork server processes (cmdline /usr/bin/qrexec-fork-server):
+== autostart / session errors:
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+Errors from xkbcomp are not fatal to the X server
+Failed to read /guivm-windows-prefix
+Failed to process 'org.freedesktop.problems.applet.desktop': 'NoneType' object is not subscriptable

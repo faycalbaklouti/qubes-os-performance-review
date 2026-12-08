@@ -1,0 +1,59 @@
+......................................................................Fatal Python error: Aborted
+
+Thread 0x00007b58e727e6c0 (most recent call first):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_widgets.py", line 440 in _apply_model
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_widgets.py", line 282 in __init__
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/rule_list_widgets.py", line 116 in __init__
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/rule_list_widgets.py", line 398 in get_source_widget
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/rule_list_widgets.py", line 360 in __init__
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/policy_handler.py", line 230 in populate_rule_lists
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/policy_handler.py", line 412 in reset
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py", line 221 in reset
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py", line 579 in perform_save
+  File "/usr/lib/python3.12/threading.py", line 1010 in run
+  File "/usr/lib/python3.12/threading.py", line 1073 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1030 in _bootstrap
+
+Current thread 0x00007b5910be5080 (most recent call first):
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/widgets/gtk_utils.py", line 212 in show_dialog
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py", line 597 in save_page
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py", line 639 in verify_changes
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/global_config/global_config.py", line 648 in _page_switched
+  File "/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-desktop-linux-manager/qubes_config/tests/test_global_config.py", line 140 in test_global_config_init
+  File "/usr/lib/python3.12/unittest/mock.py", line 1390 in patched
+  File "/usr/lib/python3/dist-packages/_pytest/python.py", line 194 in pytest_pyfunc_call
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 102 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 119 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 501 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/python.py", line 1792 in runtest
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 169 in pytest_runtest_call
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 102 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 119 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 501 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 262 in <lambda>
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 341 in from_call
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 261 in call_runtest_hook
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 222 in call_and_report
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 133 in runtestprotocol
+  File "/usr/lib/python3/dist-packages/_pytest/runner.py", line 114 in pytest_runtest_protocol
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 102 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 119 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 501 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/main.py", line 350 in pytest_runtestloop
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 102 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 119 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 501 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/main.py", line 325 in _main
+  File "/usr/lib/python3/dist-packages/_pytest/main.py", line 271 in wrap_session
+  File "/usr/lib/python3/dist-packages/_pytest/main.py", line 318 in pytest_cmdline_main
+  File "/usr/lib/python3/dist-packages/pluggy/_callers.py", line 102 in _multicall
+  File "/usr/lib/python3/dist-packages/pluggy/_manager.py", line 119 in _hookexec
+  File "/usr/lib/python3/dist-packages/pluggy/_hooks.py", line 501 in __call__
+  File "/usr/lib/python3/dist-packages/_pytest/config/__init__.py", line 169 in main
+  File "/usr/lib/python3/dist-packages/_pytest/config/__init__.py", line 192 in console_main
+  File "/usr/lib/python3/dist-packages/pytest/__main__.py", line 5 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: gi._gi, cairo._cairo, gi._gi_cairo, yaml._yaml (total: 4)
+Aborted (core dumped)

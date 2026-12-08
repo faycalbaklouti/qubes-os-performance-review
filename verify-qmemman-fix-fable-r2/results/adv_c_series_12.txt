@@ -1,0 +1,17 @@
+libvirt: XML-RPC error : Failed to connect socket to '/var/run/libvirt/libvirt-sock-ro': No such file or directory
+seed 12 dur 12s: events {'meminfo': 462, 'domlist': 24, 'balloon_ok': 16, 'balloon_fail': 12, 'started': 13, 'removed': 12}; do_balance calls by thread {'MainThread': 2, 'watcher': 485, 'Thread': 2}; applied 208; timers started 22 ran 22 max alive 2; min Xen free 58 MiB
+   hung threads: []; exceptions: 0; after quiescence (0.00s): timer None deferred None pending(urgent,significant,MiB) (True, True, 276); qubes >16 MiB below pref: [('0', 29), ('5', 659)]; total_available -266 MiB; lock free: True
+    dom 0 used 1309 pref 2052 last_target 2022 cur 2022 max 4096  
+    dom 1 used 1204 pref 1565 last_target 1565 cur 1565 max 4000  
+    dom 112 used None pref None last_target 0 cur 302 max 4000  
+    dom 2 used 342 pref 445 last_target 440 cur 440 max 4000  
+    dom 3 used 2442 pref 3174 last_target 3174 cur 3174 max 4000  
+    dom 4 used 1336 pref 1737 last_target 1744 cur 1744 max 4000  
+    dom 5 used 1404 pref 1825 last_target 1166 cur 1166 max 4000  
+    dom 6 used 146 pref 200 last_target 204 cur 204 max 4000  
+    dom 7 used 2813 pref 3657 last_target 3657 cur 3657 max 4000  
+    dom 8 used 1259 pref 1637 last_target 1764 cur 1764 max 4000  
+    extra do_balance #0 applied=1 deferred=None pending=(True, True, 262)
+    extra do_balance #1 applied=1 deferred=None pending=(True, True, 191)
+    extra do_balance #2 applied=1 deferred=None pending=(True, True, 213)
+    extra do_balance #3 applied=1 deferred=None pending=(False, True, 137)

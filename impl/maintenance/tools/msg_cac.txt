@@ -1,0 +1,23 @@
+qvm-template: don't gzip the template payload only to unpack it again
+
+rpm2archive writes a gzip-compressed tar unless it is given -n, and both
+template pipelines decompressed it right away with tar's z flag:
+extract_rpm() when installing the package, and import_root_img() when
+importing root.img into the template. Both read the whole payload,
+several GB for current templates, so every install, reinstall, upgrade
+and downgrade compressed it and decompressed it twice, and the
+single-threaded gzip compression was the slowest step of both pipelines.
+
+Ask rpm2archive for a plain tar and drop the z flag. tar gets the same
+archive members as before and applies the same member filters. The
+package is still verified (signature and digests, with rpmkeys) before
+it is extracted, and rpm2archive reads the payload the same way with and
+without -n.
+
+With a 167 MB test archive, on one core, this took extract_rpm() from
+6.7 s to 0.4 s and the import pipeline from 6.8 s to 0.5 s, with the same
+extracted files and the same root.img.
+
+rpm2archive has -n since rpm 4.17, require that version.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

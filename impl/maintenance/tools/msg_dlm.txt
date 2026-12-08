@@ -1,0 +1,13 @@
+qui-updater: ignore progress values that are not finite numbers
+
+handle_err_line() converts the progress printed by qubes-vm-update with
+int(float(info)) and catches only ValueError. For "inf" (or "1e999")
+int() raises OverflowError instead, which ends the coroutine that reads
+qubes-vm-update's stderr, so the progress and final statuses after that
+line are not handled. qubes-vm-update printed such a value when a qube
+reported it as its update progress.
+
+Ignore progress values that are not finite and limit the others to
+0-100.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

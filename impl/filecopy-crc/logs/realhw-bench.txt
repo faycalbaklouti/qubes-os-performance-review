@@ -1,0 +1,81 @@
+### 2026-12-08T02:41:33Z disp4869  Intel(R) Core(TM) Ultra 7 270K Plus nproc=4 load=1.63 1.66 1.45
+### qubes-utils-libs-4.3.19-1.fc44.x86_64 glibc-2.43-9.fc44.x86_64 glibc-2.43-9.fc44.i686  kernel 7.3.4-1.qubes.fc41.x86_64
+### installed = /usr/lib64/libqubes-rpc-filecopy.so.2 (Fedora build of 4.3.19); stock/crc/buf/both/badcrc = AWS-built (gcc 13, upstream Makefile flags) from upstream main and the branch
+## crcdiff installed vs both (this branch), 256 MiB stream
+/usr/lib64/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /usr/lib64/libqubes-rpc-filecopy.so.2
+/home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 0 mismatches
+stream: 268513233 bytes (0.25 GiB), old 0x9c194844 new 0x9c194844, equal after every MiB
+CRC only: old 646 MB/s 1.663 CPU-s/GiB | new 2882 MB/s 0.373 CPU-s/GiB | x4.5
+exit status: 0
+## crcdiff installed vs badcrc (negative control, must report mismatches)
+STREAM MISMATCH after 1048576 bytes
+/usr/lib64/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /usr/lib64/libqubes-rpc-filecopy.so.2
+/home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/badcrc/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/badcrc/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 296337 mismatches
+stream: 4272081 bytes (0.00 GiB), old 0xc9b29c88 new 0x891954b8, NOT equal after every MiB
+CRC only: old 662 MB/s 1.623 CPU-s/GiB | new 3099 MB/s 0.347 CPU-s/GiB | x4.7
+exit status: 1
+## fcpair, 128 MiB random file on /home (ext4), packer and unpacker in separate processes
+# sender=installed receiver=installed (rep 1)
+round 0: ok, 234 MB/s, CPU s/GiB sender 2.126 receiver 2.348 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 320 MB/s, CPU s/GiB sender 2.126 receiver 2.357 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 305 MB/s, CPU s/GiB sender 2.156 receiver 2.395 (sender exit 0, receiver exit 0, copy identical)
+# sender=stock receiver=stock (rep 1)
+round 0: ok, 308 MB/s, CPU s/GiB sender 2.136 receiver 2.414 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 241 MB/s, CPU s/GiB sender 2.146 receiver 2.316 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 298 MB/s, CPU s/GiB sender 2.156 receiver 2.396 (sender exit 0, receiver exit 0, copy identical)
+# sender=both receiver=both (rep 1)
+round 0: ok, 715 MB/s, CPU s/GiB sender 0.663 receiver 0.673 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 612 MB/s, CPU s/GiB sender 0.637 receiver 0.665 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 112 MB/s, CPU s/GiB sender 0.721 receiver 0.690 (sender exit 0, receiver exit 0, copy identical)
+# sender=installed receiver=installed (rep 2)
+round 0: ok, 322 MB/s, CPU s/GiB sender 2.146 receiver 2.408 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 270 MB/s, CPU s/GiB sender 2.126 receiver 2.437 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 316 MB/s, CPU s/GiB sender 2.128 receiver 2.421 (sender exit 0, receiver exit 0, copy identical)
+# sender=stock receiver=stock (rep 2)
+round 0: ok, 282 MB/s, CPU s/GiB sender 2.109 receiver 2.360 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 233 MB/s, CPU s/GiB sender 2.167 receiver 2.448 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 280 MB/s, CPU s/GiB sender 2.176 receiver 2.521 (sender exit 0, receiver exit 0, copy identical)
+# sender=both receiver=both (rep 2)
+round 0: ok, 260 MB/s, CPU s/GiB sender 0.678 receiver 0.699 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 742 MB/s, CPU s/GiB sender 0.654 receiver 0.658 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 598 MB/s, CPU s/GiB sender 0.678 receiver 0.672 (sender exit 0, receiver exit 0, copy identical)
+# sender=buf receiver=buf
+round 0: ok, 374 MB/s, CPU s/GiB sender 1.937 receiver 1.958 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 380 MB/s, CPU s/GiB sender 1.937 receiver 1.937 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 341 MB/s, CPU s/GiB sender 1.961 receiver 1.956 (sender exit 0, receiver exit 0, copy identical)
+# sender=crc receiver=crc
+round 0: ok, 481 MB/s, CPU s/GiB sender 0.833 receiver 1.054 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 505 MB/s, CPU s/GiB sender 0.851 receiver 1.036 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 480 MB/s, CPU s/GiB sender 0.881 receiver 1.061 (sender exit 0, receiver exit 0, copy identical)
+## interoperability with the installed library
+# sender=installed receiver=both
+  sender uses /lib64/libqubes-rpc-filecopy.so.2
+  receiver uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+round 0: ok, 277 MB/s, CPU s/GiB sender 2.268 receiver 1.164 (sender exit 0, receiver exit 0, copy identical)
+  sender uses /lib64/libqubes-rpc-filecopy.so.2
+  receiver uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+round 1: ok, 274 MB/s, CPU s/GiB sender 2.334 receiver 1.212 (sender exit 0, receiver exit 0, copy identical)
+  receiver uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+  sender uses /lib64/libqubes-rpc-filecopy.so.2
+round 2: ok, 260 MB/s, CPU s/GiB sender 2.282 receiver 1.155 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+# sender=both receiver=installed
+  sender uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+  receiver uses /lib64/libqubes-rpc-filecopy.so.2
+round 0: ok, 235 MB/s, CPU s/GiB sender 0.772 receiver 2.304 (sender exit 0, receiver exit 0, copy identical)
+  receiver uses /lib64/libqubes-rpc-filecopy.so.2
+  sender uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+round 1: ok, 277 MB/s, CPU s/GiB sender 0.782 receiver 2.331 (sender exit 0, receiver exit 0, copy identical)
+  sender uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/both/libqubes-rpc-filecopy.so.2
+  receiver uses /lib64/libqubes-rpc-filecopy.so.2
+round 2: ok, 308 MB/s, CPU s/GiB sender 0.721 receiver 2.271 (sender exit 0, receiver exit 0, copy identical)
+exit status: 0
+# negative control: sender=installed receiver=badcrc, must fail
+  receiver uses /home/user/qubes-perf1/broad-review/tmp-filecopy-crc/bin/libs/badcrc/libqubes-rpc-filecopy.so.2
+  sender uses /lib64/libqubes-rpc-filecopy.so.2
+File transfer failed: checksum mismatchround 0: FAILED, 291 MB/s, CPU s/GiB sender 2.334 receiver 1.216 (sender exit 1, receiver exit 0, copy identical)
+
+exit status: 1
+### CPU time used by this script and its children: 22.5 s

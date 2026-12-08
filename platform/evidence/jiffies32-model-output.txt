@@ -1,0 +1,4 @@
+stock  idle 0-120 days: first purge after the I/O resumes at most 0.100 s later (worst at idle 120.00 days); cases later than LRU_INTERVAL: 0 of 966
+v3-rc1 idle 0-120 days: first purge after the I/O resumes at most 2145767.400 s later (worst at idle 24.88 days); cases later than LRU_INTERVAL: 398 of 966
+v3     idle 0-120 days: first purge after the I/O resumes at most 0.100 s later (worst at idle 0.00 days); cases later than LRU_INTERVAL: 0 of 966
+v3 idle wake-up interval on 32-bit, HZ=1000: MAX_JIFFY_OFFSET = 1073741822 jiffies = 12.43 days

@@ -1,0 +1,36 @@
+x86/xen: Use the Xen provided TSC frequency for cpu_khz as well
+
+Xen guests replace x86_platform.calibrate_tsc with xen_tsc_khz(), but
+keep the native calibrate_cpu. In a Xen guest native_calibrate_cpu_early()
+usually gets nothing from CPUID leaf 0x16 (not exposed, the guest reports
+CPUID level 13 here) or from the MSRs, and falls back to
+quick_pit_calibrate(). PVH guests and unprivileged PV guests (such as a
+Linux device model stubdomain) have no PIT: port 0x42 reads as 0xff, so
+the first pit_expect_msb() call runs all its 50000 iterations of two
+inb() each, every one trapping into Xen, before the calibration fails
+("Fast TSC calibration failed") and determine_cpu_tsc_frequencies() sets
+cpu_khz to tsc_khz anyway.
+
+On a PVH guest (Xen 4.19, Intel Core Ultra 7 270K Plus, Linux 7.3.4)
+this takes 67 ms of every boot:
+
+  [    0.000004] HVMOP_pagetable_dying not supported
+  [    0.067232] tsc: Fast TSC calibration failed
+
+Set calibrate_cpu together with calibrate_tsc in xen_init_time_common(),
+which is used by PV (dom0 and domU), PVH and HVM guests, as KVM,
+Hyper-V, VMware, ACRN and Jailhouse already do. For PVH and PV domU
+guests the resulting cpu_khz is the same as before. For HVM guests
+(emulated PIT) and PV dom0 (CPUID or the real PIT) cpu_khz becomes
+exactly tsc_khz instead of a measured value within 10% of it.
+
+If an HVM/PVH guest boots on a vCPU >= MAX_VIRT_CPUS (possible only
+after kexec), xen_hvm_init_time_ops() is delayed until after the early
+calibration, which then ran with the native hooks. When it did not find
+the frequency (always for PVH, for HVM when the quick PIT calibration
+fails), tsc_init() calibrates again with
+determine_cpu_tsc_frequencies(false), which expects the native hook
+(WARN_ON(x86_platform.calibrate_cpu != native_calibrate_cpu)). So do not
+install the hook on the delayed call; that case behaves as before.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

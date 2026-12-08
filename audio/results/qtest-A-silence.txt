@@ -1,0 +1,28 @@
+### qube A-silence mode=silence start=2026-12-08T01:17:23Z
+35	qubes-sink	PipeWire	s16le 2ch 44100Hz	RUNNING
+36	qubes-source	PipeWire	s16le 2ch 44100Hz	SUSPENDED
+# host=pb-audio-1 interval=45.4s
+#  wakeups/s  cpu_ms/s  rsysc/s  wsysc/s     pid     tid  thread            cmd
+      40.02      3.96     13.9      0.0    1016    1016  pipewire-pulse    /usr/bin/pipewire-pulse
+      14.06     15.19     14.1     27.5    1016    1017  data-loop.0       /usr/bin/pipewire-pulse
+      36.96      5.94     41.7     69.4    1265    1265  python3           python3 /tmp/pacork.py silence 60
+       0.09      3.74     13.0      0.0    1271    1271  python3           python3 /tmp/threadprof.py 40 pipewire|wireplumber|pacork|journald
+       8.23     25.53      0.0      0.0     222     222  systemd-journal   /usr/lib/systemd/systemd-journald
+      14.00      2.86     13.9      0.0     716     716  pipewire          /usr/bin/pipewire
+      36.98     73.74     43.7     46.7     716     731  data-loop.0       /usr/bin/pipewire
+# per-process totals: wakeups/s cpu_ms/s pid cmd
+      54.08     19.15    1016  /usr/bin/pipewire-pulse
+      50.98     76.60     716  /usr/bin/pipewire
+      36.96      5.94    1265  python3 /tmp/pacork.py silence 60
+       8.23     25.53     222  /usr/lib/systemd/systemd-journald
+       0.09      3.74    1271  python3 /tmp/threadprof.py 40 pipewire|wireplumber|pacork|journald
+       0.00      0.00    1263  timeout 70 python3 /tmp/pacork.py silence 60
+       0.00      0.00     718  /usr/bin/wireplumber
+# evtchn irqs/s: 45=14.6 (evtchn:pipewire)
+	Latency: 0 usec, configured 0 usec
+	Sample Specification: float32le 2ch 48000Hz
+	Buffer Latency: 0 usec
+	Sink Latency: 0 usec
+pipewire journal lines in profile window: 95
+     95 Overrun: asked to write N bytes, but can only write N
+### qube A-silence end=2026-12-08T01:18:25Z

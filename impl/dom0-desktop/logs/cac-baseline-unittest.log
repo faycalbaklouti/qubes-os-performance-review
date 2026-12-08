@@ -1,0 +1,436 @@
+...........................Failed to set memory property: something happened
+.Failed to set memory property: something happened
+.Failed to set feat2 feature: something happened
+.Failed to add tag1 tag: something happened
+.Failed to set firewall: something happened
+......Failed to clone qube notes: It was For Your Eyes Only!
+...............................ssssssssssssssssssss..........2026-12-08 02:25:26,625 [MainProcess dispvm.finalize_tags:261] qubesadmin.backup.dispvm: Restored domain restored2 was not tagged with restored-from-backup-* tag
+...2026-12-08 02:25:26,626 [MainProcess dispvm.run:294] app: Starting restore process in a DisposableVM...
+2026-12-08 02:25:26,626 [MainProcess dispvm.run:301] app: Checking for existence of qubes-core-admin-client
+2026-12-08 02:25:26,626 [MainProcess dispvm.run:314] app: When operation completes, close its window manually.
+.2026-12-08 02:25:26,627 [MainProcess dispvm.run:294] app: Starting restore process in a DisposableVM...
+2026-12-08 02:25:26,627 [MainProcess dispvm.run:301] app: Checking for existence of qubes-core-admin-client
+2026-12-08 02:25:26,627 [MainProcess dispvm.run:314] app: When operation completes, close its window manually.
+.2026-12-08 02:25:26,628 [MainProcess dispvm.run:294] app: Starting restore process in a DisposableVM...
+2026-12-08 02:25:26,628 [MainProcess dispvm.run:301] app: Checking for existence of qubes-core-admin-client
+2026-12-08 02:25:26,628 [MainProcess dispvm.run:314] app: When operation completes, close its window manually.
+.2026-12-08 02:25:26,629 [MainProcess dispvm.run:294] app: Starting restore process in a DisposableVM...
+2026-12-08 02:25:26,630 [MainProcess dispvm.run:301] app: Checking for existence of qubes-core-admin-client
+.2026-12-08 02:25:26,631 [MainProcess restore._restore_vm_data:1476] qubesadmin.backup: Working in temporary dir: /tmp/tmp0wc8xf9k/tmpnkk9wq9f
+2026-12-08 02:25:26,631 [MainProcess restore._restore_vm_data:1477] qubesadmin.backup: Extracting data: 300.0 MiB to restore
+.2026-12-08 02:25:26,631 [MainProcess restore._restore_vm_data:1476] qubesadmin.backup: Working in temporary dir: /tmp/tmpenz_qg5l/tmp5bn2716r
+2026-12-08 02:25:26,631 [MainProcess restore._restore_vm_data:1477] qubesadmin.backup: Extracting data: 300.0 MiB to restore
+.....2026-12-08 02:25:26,648 [MainProcess restore.restore_do:2067] qubesadmin.backup: -> Done.
+2026-12-08 02:25:26,648 [MainProcess restore.restore_do:2069] qubesadmin.backup: -> Please install updates for all the restored templates.
+............................................2026-12-08 02:25:26,655 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,697 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,698 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,699 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,699 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+...........................................x.....x................................................................................................................2026-12-08 02:25:26,720 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,720 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:26,721 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,722 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:26,723 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+./usr/lib/python3.12/asyncio/base_events.py:726: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-08 02:25:26,725 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,726 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:26,726 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.usage: python -m unittest [--verbose] [--quiet] [--help] [--version] [--yes]
+                          [--profile PROFILE] [--exclude EXCLUDE_LIST]
+                          [--dest-vm APPVM] [--encrypt]
+                          [--passphrase-file PASSPHRASE_FILE] [--compress]
+                          [--no-compress] [--compress-filter COMPRESSION]
+                          [--save-profile SAVE_PROFILE]
+                          [backup_location] [vms ...]
+python -m unittest: error: --compression option could not be used together with --profile
+.2026-12-08 02:25:26,729 [MainProcess qvm_backup_restore.main:287] app: Checking backup content...
+.2026-12-08 02:25:26,730 [MainProcess qvm_backup_restore.main:287] app: Checking backup content...
+2026-12-08 02:25:26,730 [MainProcess qvm_backup_restore.handle_broken:164] app: The above VMs will be copied and added to your system.
+2026-12-08 02:25:26,730 [MainProcess qvm_backup_restore.handle_broken:165] app: Existing VMs will NOT be removed.
+.2026-12-08 02:25:26,732 [MainProcess qvm_backup_restore.main:287] app: Checking backup content...
+..2026-12-08 02:25:26,733 [MainProcess qvm_backup_restore.main:287] app: Checking backup content...
+.....2026-12-08 02:25:26,735 [MainProcess qvm_check.print_msg:91] qvm-check: some-vm: exists
+.2026-12-08 02:25:26,736 [MainProcess qvm_check.print_msg:91] qvm-check: other-vm: exists
+2026-12-08 02:25:26,736 [MainProcess qvm_check.print_msg:91] qvm-check: some-vm: exists
+..............usage: python -m unittest [--verbose] [--quiet] [--help] [--version] [--all]
+                          [--exclude EXCLUDE] [--running] [--paused]
+                          [--template] [--networked]
+                          [VMNAME ...]
+python -m unittest: error: one of the arguments --all VMNAME is required
+...............usage: python -m unittest [--verbose] [--quiet] [--help] [--version]
+                          [--class CLS] [--standalone] [--disp]
+                          [--property NAME=VALUE]
+                          [--pool VOLUME_NAME=POOL_NAME] [-P POOL_NAME]
+                          [--template VALUE] [--label VALUE] [--help-classes]
+                          [--root-copy-from FILENAME | --root-move-from FILENAME]
+                          [VMNAME]
+python -m unittest: error: argument --root-move-from/-R: not allowed with argument --root-copy-from/-r
+.usage: python -m unittest [--verbose] [--quiet] [--help] [--version]
+                          [--class CLS] [--standalone] [--disp]
+                          [--property NAME=VALUE]
+                          [--pool VOLUME_NAME=POOL_NAME] [-P POOL_NAME]
+                          [--template VALUE] [--label VALUE] [--help-classes]
+                          [--root-copy-from FILENAME | --root-move-from FILENAME]
+                          [VMNAME]
+python -m unittest: error: File pointed by --root-copy-from/--root-move-from does not exist
+..2026-12-08 02:25:26,744 [MainProcess app.clone_vm:686] new-vm: Cloning root volume
+....................................................................2026-12-08 02:25:26,887 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,888 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,889 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,889 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,890 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+...please wait... ..............................
+.please wait... ..........
+.please wait... ..........
+.please wait... .........
+.Filtering based on labels... ...
+please wait... .........
+.Filtering results to qubes based on their templates... ...
+please wait... .........
+.Filtering results to qubes based on their netvm... ...
+please wait... ................
+.please wait... .........
+please wait... .........
+please wait... .........
+please wait... .........
+please wait... .........
+.please wait... .........
+please wait... ..
+please wait... .........
+.please wait... .........
+please wait... .........
+please wait... ..
+.please wait... ................
+.please wait... ........
+.please wait... .........
+..please wait... ................
+..please wait... ....
+..please wait... .................................................................
+.please wait... .........
+.please wait... .........
+.please wait... ..
+.please wait... ................
+.please wait... ..
+....please wait... .......................
+.please wait... ................
+........2026-12-08 02:25:26,961 [MainProcess qvm_notes.main:170] root: Unable to get qube notes: You do not have read access to notes!
+2026-12-08 02:25:26,962 [MainProcess qvm_notes.main:161] root: Failed to edit qube notes: You do not have read access to notes!
+2026-12-08 02:25:26,962 [MainProcess qvm_notes.main:193] root: Unable to append qube notes: You do not have read access to notes!
+.2026-12-08 02:25:26,963 [MainProcess qvm_notes.main:193] root: Unable to append qube notes: You do not have read access to notes!
+2026-12-08 02:25:26,963 [MainProcess qvm_notes.main:176] root: Unable to set qube notes: You do not have read access to notes!
+2026-12-08 02:25:26,963 [MainProcess qvm_notes.main:184] root: Unable to import notes file: You do not have read access to notes!
+2026-12-08 02:25:26,964 [MainProcess qvm_notes.main:200] root: Unable to delete qube notes: You do not have read access to notes!
+.2026-12-08 02:25:26,964 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+...2026-12-08 02:25:26,965 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Failed to pause: some-vm: Domain is powered off: some-vm
+.2026-12-08 02:25:26,966 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:26,967 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.........python -m unittest: error: Setting option prop is not supported for pool pool-lvm
+
+.......usage: python -m unittest [--verbose] [--quiet] [--help] [--version]
+                          [-o options]
+                          [-l | -i POOLNAME | -a NAME DRIVER | -r NAME | -s POOLNAME | --help-drivers]
+python -m unittest: error: setting pool option pool-lvm is not supported
+.............VM some-vm cannot be removed. It is in use as:
+ - global property default_template
+ - netvm for some-vm
+python -m unittest: error: An error occurred
+.VM some-dvm cannot be removed. It is in use as:
+ - global property default_dispvm
+python -m unittest: error: An error occurred
+VM some-dvm cannot be removed. It is in use as:
+ - default_dispvm for some-vm
+python -m unittest: error: An error occurred
+VM some-dvm cannot be removed. It is in use as:
+ - default_dispvm for some-disp
+python -m unittest: error: An error occurred
+VM some-dvm cannot be removed. It is in use as:
+ - template for some-disp2
+python -m unittest: error: An error occurred
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+Running 'command' on test-vm2
+..Namespace(verbose=1, quiet=0, force_root=False, verify_only=False, skip_broken=False, ignore_missing=False, skip_conflicting=False, rename_conflicting=False, exclude=['vm1', 'vm2'], dom0_home=True, ignore_username_mismatch=False, ignore_size_limit=False, compression=None, appvm=None, pool=None, pass_file=None, auto_close=False, location_is_service=False, paranoid_mode=False, backup_location='/backup/location', vms=[], app=<qubesadmin.app.QubesRemote object at 0x71c89c759d90>)
+Namespace(verbose=1, quiet=0, force_root=False, verify_only=False, skip_broken=False, ignore_missing=False, skip_conflicting=False, rename_conflicting=False, exclude=[], dom0_home=True, ignore_username_mismatch=False, ignore_size_limit=False, compression=None, appvm=None, pool=None, pass_file='/tmp/some/file', auto_close=False, location_is_service=False, paranoid_mode=False, backup_location='/backup/location', vms=[], app=<qubesadmin.app.QubesRemote object at 0x71c89c75a4b0>)
+Namespace(verbose=1, quiet=0, force_root=False, verify_only=False, skip_broken=False, ignore_missing=False, skip_conflicting=False, rename_conflicting=False, exclude=[], dom0_home=True, ignore_username_mismatch=False, ignore_size_limit=False, compression=None, appvm=None, pool=None, pass_file=None, auto_close=True, location_is_service=False, paranoid_mode=False, backup_location='/backup/location', vms=[], app=<qubesadmin.app.QubesRemote object at 0x71c89c75b530>)
+backup summary
+backup summary
+
+
+backup summary
+
+
+backup summary
+
+
+
+
+
+
+Assigned. To attach you can now restart domain or run: 
+	qvm-testclass attach test-vm2 test-vm1:dev1
+Assigned. To attach you can now restart domain or run: 
+	qvm-testclass attach test-vm2 test-vm1:dev1
+Assigned. To attach you can now restart domain or run: 
+	qvm-testclass attach test-vm2 test-vm1:dev1
+Assigned. To attach you can now restart domain or run: 
+	qvm-testclass attach test-vm2 test-vm1:dev1
+Assigned. To attach you can now restart domain or run: 
+	qvm-testclass attach test-vm2 test-vm1:dev1
+For Your Eyes Only
+
+You are about to delete existing qube notes
+[0;31m[0m.[0;31m[0m....Running 'command' on test-vm
+.Running 'service.name' on test-vm
+.Running 'test.service' on @dispvm
+.Running 'test.service' on @dispvm:test-vm
+.Running 'test.service' on @dispvm
+.Running 'test.service' on @dispvm:test-vm
+.Running 'command' on test-vm
+.Qube 'test-vm3' not started
+.Running 'test.command' on @dispvm
+.Running 'test.command' on @dispvm
+.Running 'test.command' on @dispvm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on @dispvm:test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.Running 'arg' on @dispvm:test-vm
+.Running '--' on @dispvm:test-vm
+.Running '--' on @dispvm:test-vm
+.Running 'command' on @dispvm
+.Running 'command' on @dispvm
+.Running 'command' on @dispvm:test-vm
+.Running 'shell command' on test-vm
+.Running 'shell command' on test-vm
+.Running 'command' on test-vm
+.Running 'command' on test-vm
+.....susage: python -m unittest [--verbose] [--quiet] [--help] [--version] [--unset]
+                          [--list] [--enable] [--disable]
+                          VMNAME [SERVICE] [VALUE]
+python -m unittest: error: unrecognized arguments: service1
+......python -m unittest: error: Invalid literal for boolean value: 'invalid-value'
+.2026-12-08 02:25:27,018 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,019 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,019 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,019 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,020 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,021 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,022 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,022 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,022 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,023 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,023 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that were in use for 2 time(s)
+Error: Retrying shutdown of qubes that were in use: some-vm, other-vm
+Error: Retrying shutdown of qubes that were in use: other-vm
+.2026-12-08 02:25:27,024 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,024 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that were in use for 3 time(s)
+Error: Retrying shutdown of qubes that were in use: some-vm, other-vm, another-vm
+Error: Failed to shut down: some-vm: Denied as qube is in use
+Error: Failed to shut down: other-vm: Denied as qube is in use
+Error: Failed to shut down: another-vm: Denied as qube is in use
+.2026-12-08 02:25:27,026 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,026 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that were in use for 3 time(s)
+Error: Retrying shutdown of qubes that were in use: some-vm, other-vm, another-vm
+/usr/lib/python3.12/asyncio/base_events.py:726: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Error: Retrying shutdown of qubes that were in use: 
+.2026-12-08 02:25:27,028 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,028 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that were in use for 1 time(s)
+Error: Retrying shutdown of qubes that were in use: other-vm
+.2026-12-08 02:25:27,029 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,029 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,030 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Failed to shut down: some-vm: Shutdown refused
+.2026-12-08 02:25:27,031 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,031 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+/srv/qubes-lab/runs/perf-broad-20261208/impl/dom0-desktop/qubes-core-admin-client/qubesadmin/tools/qvm_shutdown.py:97: FutureWarning: Call to deprecated --timeout option, use --wait instead
+  warn(
+Error: Retrying shutdown of qubes that timed out: some-vm
+Error: Killing timed out qubes: some-vm
+Error: Failed to shut down: some-vm: Kill failed
+.2026-12-08 02:25:27,032 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,033 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that timed out: other-vm, some-vm
+Error: Killing timed out qubes: other-vm, some-vm
+.2026-12-08 02:25:27,034 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,035 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,035 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that timed out: some-vm
+Error: Killing timed out qubes: some-vm
+Error: Failed to shut down: some-vm: Kill failed
+.2026-12-08 02:25:27,036 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,037 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Retrying shutdown of qubes that were in use for 2 time(s)
+Error: Retrying shutdown of qubes that were in use: sys-net, sys-firewall
+Error: Retrying shutdown of qubes that were in use: sys-net
+.2026-12-08 02:25:27,039 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,039 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,040 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,040 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Starting qube failed: some-vm: Domain is already running
+.2026-12-08 02:25:27,041 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,042 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,043 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,044 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,045 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,046 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,047 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,048 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Starting qube failed: some-vm: An error occurred
+.2026-12-08 02:25:27,049 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Starting qube failed: some-vm: An error occurred
+.2026-12-08 02:25:27,050 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,051 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,051 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+...../usr/lib/python3.12/asyncio/base_events.py:726: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.2026-12-08 02:25:27,091 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,091 [MainProcess qvm_start_daemon.start_gui_for_vm:756] test-vm: Starting GUI
+2026-12-08 02:25:27,091 [MainProcess qvm_start_daemon.send_monitor_layout:581] test-vm: Sending monitor layout
+.2026-12-08 02:25:27,092 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,092 [MainProcess qvm_start_daemon.start_gui_for_vm:756] test-vm: Starting GUI
+2026-12-08 02:25:27,092 [MainProcess qvm_start_daemon.send_monitor_layout:581] test-vm: Sending monitor layout
+.2026-12-08 02:25:27,093 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,093 [MainProcess qvm_start_daemon.start_gui_for_vm:756] test-vm: Starting GUI
+2026-12-08 02:25:27,094 [MainProcess qvm_start_daemon.send_monitor_layout:581] test-vm: Sending monitor layout
+.2026-12-08 02:25:27,094 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,094 [MainProcess qvm_start_daemon.start_gui_for_stubdomain:796] test-vm: Starting GUI (stubdomain)
+.2026-12-08 02:25:27,095 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,095 [MainProcess qvm_start_daemon.start_gui_for_stubdomain:796] test-vm: Starting GUI (stubdomain)
+.2026-12-08 02:25:27,095 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,096 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,096 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.ss.....2026-12-08 02:25:27,098 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,099 [MainProcess qvm_start_daemon.send_monitor_layout:581] test-vm: Sending monitor layout
+.2026-12-08 02:25:27,099 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,100 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,100 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,100 [MainProcess qvm_start_daemon.send_monitor_layout:581] test-vm: Sending monitor layout
+.2026-12-08 02:25:27,101 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+..2026-12-08 02:25:27,185 - qvm-start-daemon - ERROR - test-vm: Ignoring invalid feature:
+gui-default-override-redirect=ask
+2026-12-08 02:25:27,185 [MainProcess qvm_start_daemon.retrieve_gui_daemon_options:236] qvm-start-daemon: test-vm: Ignoring invalid feature:
+gui-default-override-redirect=ask
+GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+.2026-12-08 02:25:27,191 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,192 [MainProcess base_events.default_exception_handler:1821] asyncio: Task was destroyed but it is pending!
+task: <Task pending name='Task-237' coro=<AsyncMockMixin._execute_mock_call() running at /usr/lib/python3.12/unittest/mock.py:2250>>
+/usr/lib/python3.12/asyncio/base_events.py:712: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+  self._ready.clear()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-08 02:25:27,192 [MainProcess base_events.default_exception_handler:1821] asyncio: Task was destroyed but it is pending!
+task: <Task pending name='Task-238' coro=<AsyncMockMixin._execute_mock_call() running at /usr/lib/python3.12/unittest/mock.py:2250>>
+2026-12-08 02:25:27,192 [MainProcess base_events.default_exception_handler:1821] asyncio: Task was destroyed but it is pending!
+task: <Task pending name='Task-239' coro=<AsyncMockMixin._execute_mock_call() running at /usr/lib/python3.12/unittest/mock.py:2250>>
+2026-12-08 02:25:27,192 [MainProcess base_events.default_exception_handler:1821] asyncio: Task was destroyed but it is pending!
+task: <Task pending name='Task-240' coro=<AsyncMockMixin._execute_mock_call() running at /usr/lib/python3.12/unittest/mock.py:2250>>
+...................Failed to create /tmp/tmp12vrewlo//var/lib/qubes/vm-templates/test-vm/template.rpm symlink: Error
+....................................[Qrexec] 
+............................................Downloading 'qubes-template-fedora-31-1:2-3'...
+Downloading 'qubes-template-fedora-32-0:1-2'...
+..Downloading 'qubes-template-fedora-31-1:2-3'...
+.Downloading 'qubes-template-fedora-31-1:2-3'...
+.......Downloading 'qubes-template-fedora-31-1:2-3'...
+Warning: --nogpgcheck is ignored for downloaded templates
+...Installing template 'test-vm'...
+..Installing template 'test-vm'...
+..Property 'default_template' of 'vm2' set to 'dummy-1'.
+Property 'netvm' of 'vm3' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Global property 'updatevm' set to ''.
+.Property 'default_template' of 'vm2' set to 'dummy-1'.
+Property 'netvm' of 'vm3' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Property 'netvm' of 'vm4' set to 'dummy-1'.
+Global property 'updatevm' set to ''.
+..Property 'default_template' of 'vm2' set to 'dummy-1'.
+...........ss.......+ umask 022
++ cd /tmp/tmpjuyvyw7p/BUILD
++ mkdir -p /tmp/tmpjuyvyw7p/BUILDROOT/test-6.6.6-44.i386
++ mv /tmp/tmpjuyvyw7p/root.img.part.00 /tmp/tmpjuyvyw7p/root.img.part.01 /tmp/tmpjuyvyw7p/root.img.part.02 /tmp/tmpjuyvyw7p/root.img.part.03 /tmp/tmpjuyvyw7p/root.img.part.04 /tmp/tmpjuyvyw7p/root.img.part.05 /tmp/tmpjuyvyw7p/root.img.part.06 /tmp/tmpjuyvyw7p/root.img.part.07 /tmp/tmpjuyvyw7p/root.img.part.08 /tmp/tmpjuyvyw7p/root.img.part.09 /tmp/tmpjuyvyw7p/root.img.part.10 /tmp/tmpjuyvyw7p/root.img.part.11 /tmp/tmpjuyvyw7p/root.img.part.12 /tmp/tmpjuyvyw7p/root.img.part.13 /tmp/tmpjuyvyw7p/root.img.part.14 /tmp/tmpjuyvyw7p/root.img.part.15 /tmp/tmpjuyvyw7p/root.img.part.16 /tmp/tmpjuyvyw7p/root.img.part.17 /tmp/tmpjuyvyw7p/root.img.part.18 /tmp/tmpjuyvyw7p/root.img.part.19 /tmp/tmpjuyvyw7p/BUILDROOT/test-6.6.6-44.i386
++ dd if=/tmp/tmpjuyvyw7p/BUILDROOT/test-6.6.6-44.i386/root.img.part.00 count=1 of=/tmp/tmpjuyvyw7p/root.img.part.00
+1+0 records in
+1+0 records out
+512 bytes copied, 2.3852e-05 s, 21.5 MB/s
++ ln -s /tmp/tmpjuyvyw7p/build/i386/test-6.6.6-44.i386.rpm /tmp/tmpjuyvyw7p/template.rpm
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmpjuyvyw7p/BUILD
++ /bin/rm -rf /tmp/tmpjuyvyw7p/BUILDROOT/test-6.6.6-44.i386
++ RPM_EC=0
++ jobs -p
++ exit 0
++ umask 022
++ cd /tmp/tmpjuyvyw7p/BUILD
++ RPM_EC=0
++ jobs -p
++ exit 0
+..2026-12-08 02:25:27,434 [MainProcess qvm_template_postprocess.import_root_img:143] test-vm: root.img already in place, do not re-import
+....2026-12-08 02:25:27,437 [MainProcess qvm_template_postprocess.import_appmenus:169] test-vm: Default user not found, not importing appmenus: 
+.2026-12-08 02:25:27,438 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,438 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+/usr/lib/python3.12/asyncio/base_events.py:726: ResourceWarning: unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-12-08 02:25:27,438 [MainProcess qvm_template_postprocess.post_install:293] test-vm: Importing data
+.2026-12-08 02:25:27,440 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,440 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,440 [MainProcess qvm_template_postprocess.post_install:293] test-vm: Importing data
+2026-12-08 02:25:27,440 [MainProcess qvm_template_postprocess.post_install:302] test-vm: Clearing private volume
+.2026-12-08 02:25:27,441 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,441 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,441 [MainProcess qvm_template_postprocess.post_install:293] test-vm: Importing data
+2026-12-08 02:25:27,441 [MainProcess qvm_template_postprocess.post_install:302] test-vm: Clearing private volume
+.2026-12-08 02:25:27,442 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,442 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+2026-12-08 02:25:27,443 [MainProcess qvm_template_postprocess.post_install:293] test-vm: Importing data
+2026-12-08 02:25:27,443 [MainProcess qvm_template_postprocess.post_install:302] test-vm: Clearing private volume
+..2026-12-08 02:25:27,544 [MainProcess qvm_template_postprocess.pre_remove:399] qvm-template-postprocess: ERROR! Qube "test-vm2" uses this template
+2026-12-08 02:25:27,544 [MainProcess qvm_template_postprocess.pre_remove:402] qvm-template-postprocess: WARNING! Do not use dnf to uninstall templates!
+2026-12-08 02:25:27,544 [MainProcess qvm_template_postprocess.pre_remove:404] qvm-template-postprocess: Info: Use qvm-template(1) or Qubes Template Manager GUI to uninstall templates
+
+.usage: python -m unittest [--verbose] [--quiet] [--help] [--version]
+                          [--really] [--skip-start] [--keep-source]
+                          [--no-installed-by-rpm] [--allow-pv] [--pool POOL]
+                          {post-install,pre-remove} name dir
+python -m unittest: error: Do not call this tool directly.
+..2026-12-08 02:25:27,545 [MainProcess qvm_template_postprocess.import_template_config:357] test-vm: ignoring boolean config flags that are not '1'
+2026-12-08 02:25:27,547 [MainProcess qvm_template_postprocess.import_template_config:367] test-vm: ignoring invalid value for 'net.fake-ip'
+2026-12-08 02:25:27,548 [MainProcess qvm_template_postprocess.import_template_config:378] test-vm: ignoring invalid value for virt-mode
+2026-12-08 02:25:27,549 [MainProcess qvm_template_postprocess.import_template_config:384] test-vm: Currently only supports setting kernel to (none)
+.2026-12-08 02:25:27,550 [MainProcess qvm_template_postprocess.import_template_config:373] test-vm: --allow-pv not set, ignoring request to change virt-mode
+.2026-12-08 02:25:27,551 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+...2026-12-08 02:25:27,553 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+Error: Failed to unpause/resume: some-vm: Domain is powered off: some-vm
+.2026-12-08 02:25:27,554 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,555 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.2026-12-08 02:25:27,556 [MainProcess selector_events.__init__:64] asyncio: Using selector: EpollSelector
+.................Error: Invalid property: invalid
+.................................................................................
+----------------------------------------------------------------------
+Ran 892 tests in 1.108s
+
+OK (skipped=25, expected failures=2)
+[call(<qubesadmin.vm.QubesVM object at 0x71c89be79580>, monitor_layout='1024 768 0 0\n'),
+ call(<qubesadmin.vm.QubesVM object at 0x71c89c7db920>, monitor_layout='1024 768 0 0\n')]

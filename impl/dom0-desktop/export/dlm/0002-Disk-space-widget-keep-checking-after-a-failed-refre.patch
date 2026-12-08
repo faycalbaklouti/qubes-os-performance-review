@@ -1,0 +1,110 @@
+From 9ee965d2b239bde6a03e78544b79dd701bf517e6 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:36:23 +0000
+Subject: [PATCH 2/4] Disk space widget: keep checking after a failed refresh
+
+GLib removes a timeout for good when its Python callback raises. So any
+exception in the 120 s refresh, for example
+QubesDaemonCommunicationError while qubesd restarts during a dom0
+update, silently ended all later disk space checks and warnings until
+the widget was restarted.
+
+Log the exception and keep the timer, so the next refresh checks again.
+The same applies to the first check when the widget starts: if qubesd
+does not answer, the widget logs it and retries on the next tick
+instead of exiting.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qui/tests/test_disk_space.py | 24 ++++++++++++++++++++++++
+ qui/tray/disk_space.py       | 14 ++++++++++++--
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/qui/tests/test_disk_space.py b/qui/tests/test_disk_space.py
+index d3af815..dc70194 100644
+--- a/qui/tests/test_disk_space.py
++++ b/qui/tests/test_disk_space.py
+@@ -5,6 +5,7 @@
+ import pytest
+ 
+ import qui.tray.disk_space as disk_space_widget
++from qubesadmin import exc
+ from qubesadmin.tests.mock_app import MockDispatcher, MockQube, MockQubes
+ 
+ LIST_CALL = ("dom0", "admin.vm.List", None, None)
+@@ -61,3 +62,26 @@ def test_qube_created_later_is_checked(widget_factory):
+     assert [vm.name for vm in widget.vms_warned] == ["new-qube"]
+     assert "new-qube" in widget.icon.get_tooltip_markup()
+     assert len(widget.notifications) == 1
++
++
++def test_refresh_survives_qubesd_error(widget_factory, caplog):
++    qapp = MockQubes()
++    widget = widget_factory(qapp)
++
++    def qubesd_down(*_args, **_kwargs):
++        raise exc.QubesDaemonCommunicationError("Failed to connect to qubesd service")
++
++    qapp.qubesd_call = qubesd_down
++    # GLib removes the timer if the callback raises or does not return True
++    assert widget.refresh_icon() is True
++    assert [record.exc_info[0] for record in caplog.records if record.exc_info] == [
++        exc.QubesDaemonCommunicationError
++    ]
++
++    # qubesd is back and the pool is almost full
++    del qapp.qubesd_call
++    qapp.expected_calls[("dom0", "admin.pool.UsageDetails", "vm-pool", None)] = (
++        b"0\x00data_size=100\ndata_usage=97\n"
++    )
++    assert widget.refresh_icon() is True
++    assert widget.pool_warned
+diff --git a/qui/tray/disk_space.py b/qui/tray/disk_space.py
+index 4f5cb16..b035935 100644
+--- a/qui/tray/disk_space.py
++++ b/qui/tray/disk_space.py
+@@ -6,6 +6,7 @@ from .gtk3_xwayland_menu_dismisser import (
+ )  # isort:skip
+ 
+ import asyncio
++import logging
+ import sys
+ import subprocess
+ from typing import List
+@@ -37,6 +38,8 @@ import gettext
+ t = gettext.translation("desktop-linux-manager", fallback=True)
+ _ = t.gettext
+ 
++logger = logging.getLogger("qui-disk-space")
++
+ # TODO: add configurable warning levels
+ WARN_LEVEL = 0.9
+ URGENT_WARN_LEVEL = 0.95
+@@ -390,6 +393,15 @@ class DiskSpace(Gtk.Application):
+         GObject.timeout_add_seconds(120, self.refresh_icon)
+ 
+     def refresh_icon(self):
++        try:
++            self.check_disk_usage()
++        except Exception:  # pylint: disable=broad-except
++            # an exception would make GLib remove the timer for good; log it
++            # and try again on the next tick, e.g. after qubesd restarted
++            logger.exception("Failed to check disk usage")
++        return True  # needed for Gtk to correctly loop the function
++
++    def check_disk_usage(self):
+         pool_data = PoolUsageData(self.qubes_app)
+         vm_data = VMUsageData(self.qubes_app)
+         pool_warning = pool_data.get_warning()
+@@ -431,8 +443,6 @@ class DiskSpace(Gtk.Application):
+         else:
+             self.vms_warned = set()
+ 
+-        return True  # needed for Gtk to correctly loop the function
+-
+     def set_icon_state(self, pool_warning=None, vm_warning=None):
+         if pool_warning or vm_warning:
+             self.icon.set_from_icon_name("qui-disk-space-warn")
+-- 
+2.43.0
+

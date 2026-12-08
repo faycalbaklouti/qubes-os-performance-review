@@ -1,0 +1,103 @@
+Maintenance area (perf-broad-20261208) - raw measurements
+=========================================================
+All synthetic data was deleted after each run. Scripts are in this directory.
+AWS host = Intel Xeon 6975P-C (16 vCPU), Python 3.12, scrypt 1.3.2, gzip/zstd from Ubuntu 24.04.
+Lab = nested Qubes OS 4.3.2 (dom0: qubes-core-dom0 4.3.53, qubes-core-dom0-linux 4.3.26,
+qubes-core-admin-client 4.3.36, rpm 4.20.1, scrypt 1.3.3, zstd 1.5.7; MemTotal 3.97 GB, 10 vCPU).
+Real hardware = this disposable qube (disp4869, Fedora 44, user's Qubes 4.3 machine).
+
+1. Template install: rpm2archive | tar z (qvm_template.py:844-852, qvm_template_postprocess.py:103-115)
+-----------------------------------------------------------------------------------------------------
+lab dom0 (rpm 4.20.1), tiny template-like RPM piped in:
+  rpm2archive -  | file -   -> "gzip compressed data"        (default output is gzip)
+  rpm2archive -n - | file - -> "POSIX tar archive"
+Real template header (HTTP range request, first 1 MiB of
+  qubes-template-fedora-44-xfce-4.3.0-202609140233.noarch.rpm, 2,121,051,293 bytes):
+  PAYLOADCOMPRESSOR=zstd FLAGS=19 LONGARCHIVESIZE=5,903,711,104  (root.img.part.00..05: 5 x 1 GiB + 535 MB)
+AWS, template-like RPM built with the same layout (mk_tpl_rpm.sh; root.img = 2 GiB ext4 image
+with 1.08 GB of /usr/lib/x86_64-linux-gnu, sparse tar split in 512M parts, zstd payload, archive 1,096,151,972 B):
+  A extract_rpm  (rpm2archive -    | tar xz ...)          wall=34.04 user=39.99 sys=1.35
+  B extract_rpm  (rpm2archive -n - | tar x  ...)          wall= 1.49 user= 1.09 sys=0.82
+  A import_root  (rpm2archive -    | tar xzSOf | tar xSOf) wall=36.47 user=43.48 sys=3.80
+  B import_root  (rpm2archive -n - | tar xSOf  | tar xSOf) wall= 2.31 user= 2.63 sys=2.96
+  sha256 of the reconstructed root.img identical for A, B and the original image (d965700d...).
+Upstream unit tests (qubesadmin.tests.tools.qvm_template + _postprocess, venv, editable install):
+  unpatched: Ran 143 OK (skipped=2); patched code + old expectations: 5 failures (command lines);
+  patched code + updated expectations: Ran 143 OK (skipped=2).  Diff: proposed-qvm-template-rpm2archive-n.diff
+
+2. Backup throughput (qubes/backup.py) and scrypt key derivation
+-----------------------------------------------------------------
+scrypt enc -v, default limits:
+  AWS : N=2097152 r=8 p=1, 2.1 GB, "approximately 4.1 seconds (limit: 5.0 seconds)", wall 4.17 s/call
+  lab dom0: N=262144 r=8 p=6 (or 7), 268 MB ("508 MB available"), approx 4.5 s (limit 5.0 s); wall 3.31-3.74 s/call
+  AWS with -M 512MiB (dom0-like): N=524288 r=8 p=4, 536 MB, approx 4.7 s
+Lab live backup of throwaway qube pb-maint-1 (private volume 2 GiB, 300 MiB random + 200 MiB of /usr/lib64 tar),
+target = dom0 directory, sampled every 0.5 s:
+  qvm-backup (default gzip): wall 44.7 s, file 382,515,200 B; members: header, header.hmac,
+     qubes.xml.000.enc, private.img.000..003.enc (104857728 x3 + 67868272); max 1 scrypt at a time;
+     scrypt running in 70/74 samples
+  qvm-backup --compress-filter zstd: wall 25.6 s, file 371,558,400 B; scrypt running in 40/43 samples
+  qvm-backup-restore --verify-only: gzip backup 20.5 s, zstd backup 21.8 s (6 scrypt dec, sequential)
+AWS compression alone (python -m qubes.tarwriter --use-compress-program=X IMG | wc -c):
+  libs (1.07 GB tar of 2 GiB image w/ ELF libs): gzip 45.48 s -> 362,009,398 B; zstd 5.88 s -> 342,497,053 B; zstdmt 2.21 s
+  rand (512 MiB urandom): gzip 12.77 s; zstd 0.69 s; zstdmt 0.67 s
+AWS, REAL upstream code (Backup._split_and_send + SendWorker, scrypt via pty, -M 512MiB), bench_real_split.py:
+  stream                          upstream                         patched (bounded buffer+prestart+Queue(2))
+  600M urandom | gzip             27.1 s, maxRSS 238 MiB           27.3 s, maxRSS 76 MiB
+  600M urandom | zstd             25.5 s, maxRSS 239 MiB           23.8 s, maxRSS 74 MiB
+  1100M libs tar | gzip           38.5 s, maxRSS 115 MiB           40.2 s, maxRSS 73 MiB
+  1100M libs tar | zstd           13.7 s, maxRSS 237 MiB           14.9 s, maxRSS 74 MiB
+  (sum of scrypt RSS max 0.50-0.51 GiB in both = one key derivation at a time; single runs; scrypt's
+   per-call calibration varies p by +-1, i.e. +-25% per chunk, so +-10% totals are noise)
+Replica (bench_pipeline.py, -M 512MiB): two key derivations in flight ("prespawn-drain16"):
+  600M urandom|zstd 13.8-16.2 s vs upstream 25.1-26.4 s, sum scrypt RSS 1.01 GiB (2 KDFs);
+  per-chunk params upstream {p=3:1, p=4:6}, prespawn-bounded {p=3:2,p=4:5}, 2-in-flight {p=3:3,p=4:3,p=5:1}
+RETRACTED interim result: an earlier replica run (AWS-native scrypt params) showed "prestart = 1.5x faster";
+  re-measured with dom0-like params and per-process RSS sampling, one-KDF-at-a-time prestart gives
+  0-10% (within noise); the earlier gain came from overlapping key derivations / calibration variance.
+Restore decrypt stage, 6 chunks of 100 MiB (AWS-native params N=2^21):
+  sequential (as restore.py today) 24.0 s; 2 in parallel 14.4 s; 3 in parallel 10.2 s
+Patched _split_and_send functional check (check_split.py, fake scrypt "sleep 0.3; cat > out", chunk 3 MiB,
+  sizes 0,1,chunk-1,chunk,chunk+1,3chunk,3chunk+5): chunk names and contents identical to upstream, no stray files.
+Upstream tests qubes.tests.backup + qubes.tests.tarwriter: 18 OK after adding drain/transport to the TC_10 scrypt mock
+  (without it: TypeError in the mock).  Diff: proposed-backup-bounded-buffer.diff
+prestart + bounded output decrypts with the same passphrase scheme; restored image sha256 identical to input.
+
+3. Backup memory in dom0 (live lab)
+-----------------------------------
+qubesd VmRSS baseline 59.8 MB -> peak 190.7 MB (gzip run), 193.4 MB (zstd run), 248.3 MB (slow target);
+  88.4 MB after the runs.
+Slow target (FIFO drained at ~0.9 MB/s; qubesd tmpdir = /tmp, tmpfs, PrivateTmp=no):
+  all 363 MB of encrypted chunks (max_tmpdir_kB=362884) sat in dom0 /tmp for ~6 min; backup wall 405 s.
+
+4. Updater progress lines (vmupdate SimpleTerminalBar + qui/updater handle_err_line), bench_progress.py / bench_gui.py
+---------------------------------------------------------------------------------------------------------------
+10000 progress ticks per qube (agent rounds to 0.01 %), upstream MultipleUpdateMultipleProgressBar:
+  qubes=1: 20,003 lines;  qubes=4: 320,048 lines;  qubes=8: 1,280,192 lines (27.9 MB), 2,558,268 GLib.idle_add
+  feeding CPU (qubes-vm-update): 3.63-3.73 s (8 qubes)
+GTK3 TreeView replay under Xvfb with copied handle_err_line (8 qubes):
+  upstream 1,280,192 lines -> 30.43 s GUI CPU
+  only changed bar         80,016 lines ->  2.51 s
+  proposed patch (changed bar, only when status or whole percent changes, same line format):
+                              816 lines ->  0.03 s ; feeding CPU 1.66 s
+vmupdate tests: 45 passed before and after.  Diff: proposed-vmupdate-progress-lines.diff
+
+5. Update check in qubes (real hardware, this disposable)
+--------------------------------------------------------
+qubesdb: /qubes-vm-persistence=none, /qubes-vm-type=AppVM, no /qubes-service/qubes-update-check entry,
+  but /run/qubes-service/qubes-update-check exists (agent default for AppVM type).
+systemctl show qubes-update-check.service (last run Mon 2026-12-07 22:01:05 -> 22:01:11 CET):
+  CPUUsageNSec=3231071000, MemoryPeak=294219776, ExecMainStatus=0; timer: OnBootSec=5min, OnUnitActiveSec=2d
+
+6. Backup sparse scan (qubes/tarwriter.py get_sparse_map), bench_sparse.py
+-------------------------------------------------------------------------
+  zero 1 GiB: upstream 0.46 s, fast path 0.15 s;  20 GiB sparse: 9.12 s vs 4.46 s
+  fs.img (ext4 w/ python libs, 15023 extents): 0.47 vs 0.25 s; random: 0.47 vs 0.45 s/GiB
+  maps identical on all images; upstream qubes.tests.tarwriter 12/12 OK with patch.
+  Diff: proposed-tarwriter-fastzero.diff
+
+7. Misc (lab dom0)
+------------------
+  qvm-check/qvm-prefs/qvm-features one call: wall 0.19-0.20 s, CPU 0.08-0.09 s
+  dom0 rpmdb (/usr/lib/sysimage/rpm): 91 MB (tarred to the UpdateVM on every qubes-dom0-update run)
+  zstd in dom0 is a hard dependency: rpm -q --whatrequires zstd -> qubes-core-admin-client

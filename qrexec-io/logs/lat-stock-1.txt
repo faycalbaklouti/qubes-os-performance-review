@@ -1,0 +1,8 @@
+0.51 0.33 0.29 1/771 2450556
+# 2026-12-08 00:49:27 stock, lab under heavy load from other sessions N=15 per variant, interleaved; ms
+socket service (user)                median    39.9  p10    31.0  p90    52.1  fails 1
+exec service, user, fork-server      median    43.3  p10    32.5  p90  4954.2  fails 0
+exec service, user, PAM (nogui:)     median   324.4  p10   292.6  p90   344.6  fails 1
+exec service, root, PAM              median   314.5  p10   280.3  p90   345.6  fails 1
+plain command 'true', user           median    45.9  p10    37.3  p90    54.6  fails 0
+qvm-run -p --no-gui VM true          median   174.3  p10   157.7  p90   208.5  fails 0

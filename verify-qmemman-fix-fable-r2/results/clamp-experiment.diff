@@ -1,0 +1,12 @@
+@@ -502,7 +502,10 @@
+             # A new domain should get its share at once. A growing domain's
+             # target is not raised until it is below its preferred memory,
+             # by then a fast growing domain could run out of it.
+-            if used is None or dom.mem_used - used > MAX_GROWTH_WITHOUT_BALANCE:
++            if used is None or (
++                min(dom.mem_used, dom.mem_max) - min(used, dom.mem_max)
++                > MAX_GROWTH_WITHOUT_BALANCE
++            ):
+                 return False
+         mem_dict = qubes.qmemman.algo.mem_info(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict

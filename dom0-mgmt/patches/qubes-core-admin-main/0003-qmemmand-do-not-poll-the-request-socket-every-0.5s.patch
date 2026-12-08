@@ -1,0 +1,33 @@
+From f285c363c5e37ba48c3e5ae714c4419f935a1d2d Mon Sep 17 00:00:00 2001
+From: perf-review <perf-review@invalid>
+Date: Tue, 8 Dec 2026 01:00:17 +0000
+Subject: [PATCH 3/3] qmemmand: do not poll the request socket every 0.5s
+
+socketserver.serve_forever() wakes up every poll_interval (0.5 s by
+default) only to check for a shutdown() request, which qmemmand never
+makes. Block until a request arrives instead; this removes 2 wakeups/s
+of an otherwise idle dom0 daemon.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/tools/qmemmand.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/qubes/tools/qmemmand.py b/qubes/tools/qmemmand.py
+index bdb8a80..95a32f8 100644
+--- a/qubes/tools/qmemmand.py
++++ b/qubes/tools/qmemmand.py
+@@ -330,5 +330,9 @@ def main():
+         sock.sendall(b"READY=1")
+         sock.close()
+ 
+-    threading.Thread(target=server.serve_forever).start()
++    # qmemmand never calls server.shutdown(), so there is no need to wake
++    # up every 0.5 s (the default poll_interval) to check for it.
++    threading.Thread(
++        target=server.serve_forever, kwargs={"poll_interval": None}
++    ).start()
+     XSWatcher().watch_loop()
+-- 
+2.43.0
+

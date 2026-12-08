@@ -1,0 +1,101 @@
+From 66054db92d2e26be43b7bca42c4145bff7067fe9 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:30:23 +0000
+Subject: [PATCH 4/5] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+Do not postpone the balance after a domain reported its used memory for
+the first time since the last balance: a new qube (memory 400, maxmem
+4000) whose first report is below its initial memory is not urgent, and
+waited up to 5 s for its share (review: Gemini 3). The baseline of
+last_balance_used is reused, so a qube alternating invalid and valid
+meminfo gets at most one such balance per applied balance.
+Test: TC_20 test_006 (fails on be9ed466).
+---
+ qubes/qmemman/systemstate.py | 19 ++++++++++---------
+ qubes/tests/qmemman.py       | 24 ++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 9 deletions(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 949433f4..a8e4d9c4 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -97,6 +97,7 @@ class SystemState:
+     def del_domain(self, domid) -> None:
+         self.log.debug("del_domain(domid={!r})".format(domid))
+         self.dom_dict.pop(domid)
++        self.last_balance_used.pop(domid, None)
+ 
+     def has_unknown_domains(self) -> bool:
+         """Does Xen run a domain that was not added with add_domain()?"""
+@@ -482,8 +483,9 @@ class SystemState:
+         not postpone requests that give memory to a domain below its preferred
+         memory or that are needed because Xen free memory is too low; requests
+         made when there is not enough memory for every domain's preferred
+-        memory, or after a domain's used memory grew by more than
+-        :py:data:`MAX_GROWTH_WITHOUT_BALANCE`, are not postponed either.
++        memory, after a domain's used memory grew by more than
++        :py:data:`MAX_GROWTH_WITHOUT_BALANCE`, or after a domain reported its
++        used memory for the first time, are not postponed either.
+         """
+         if self.last_balance_time is None:
+             return False
+@@ -492,14 +494,13 @@ class SystemState:
+         if now >= due:
+             return False
+         for domid, dom in self.dom_dict.items():
++            if dom.mem_used is None:
++                continue
+             used = self.last_balance_used.get(domid)
+-            if (
+-                used is not None
+-                and dom.mem_used is not None
+-                and dom.mem_used - used > MAX_GROWTH_WITHOUT_BALANCE
+-            ):
+-                # its target is not raised until it is below its preferred
+-                # memory, by then a fast growing domain could run out of it
++            # A new domain should get its share at once. A growing domain's
++            # target is not raised until it is below its preferred memory,
++            # by then a fast growing domain could run out of it.
++            if used is None or dom.mem_used - used > MAX_GROWTH_WITHOUT_BALANCE:
+                 return False
+         mem_dict = qubes.qmemman.algo.mem_info(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 1e519a41..ddb4b067 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -644,6 +644,30 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         self.system_state.do_balance()
+         self.assertIn("1", [domid for domid, _ in self.xen.target_writes])
+ 
++    def test_006_new_domain_balanced_at_first_meminfo(self):
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.now += 1
++        # qubesd gets memory for a new qube, libxl creates it with 400 MiB
++        # and memory/target 16 MiB lower
++        self.assertTrue(self.system_state.do_balloon(450 * MB))
++        self.xen.add_domain("4", 400 * MB, 4000 * MB)
++        self.system_state.add_domain("4")
++        self.system_state.dom_dict["4"].last_target = 384 * MB
++        self.xen.target_writes.clear()
++        self.now += 2
++        # its first report: needs less than it has (not urgent), but it
++        # should get its share without waiting for the deferred balance
++        self.system_state.refresh_meminfo("4", str(240 * 1024).encode())
++        self.assertIn("4", [domid for domid, _ in self.xen.target_writes])
++        self.xen.target_writes.clear()
++        # later reports are rate limited as usual
++        self.now += 1
++        self.set_used("4", 390)
++        self.assertEqual(self.request(), (True, False))
++        self.system_state.do_balance()
++        self.assertEqual(self.xen.target_writes, [])
++
+     def test_004_aborted_balance_continued_later(self):
+         # domain 3 does not give memory back, so do_balance() stops waiting
+         # for it and must schedule the rest of the balance
+-- 
+2.43.0
+

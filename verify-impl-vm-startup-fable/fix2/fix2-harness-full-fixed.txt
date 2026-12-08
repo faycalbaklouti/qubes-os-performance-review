@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208
+collecting ... collected 8 items
+
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_000_syntax PASSED [ 12%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_010_single_fork_server_started_by_session PASSED [ 25%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_011_socket_ready_before_autostart PASSED [ 37%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_020_sigint_sigquit_not_ignored PASSED [ 50%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_030_guivm_session_unchanged PASSED [ 62%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_031_xfce4_session_still_starts_entry PASSED [ 75%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_040_without_fork_server_binary PASSED [ 87%]
+../impl/vm-startup/tests/qubes-session-harness/test_qubes_session_forkserver.py::TC_00_QubesSession::test_050_desktop_file_valid PASSED [100%]
+
+============================== 8 passed in 1.03s ===============================

@@ -1,0 +1,19 @@
+Start the printer applet only if the cups service is enabled
+
+system-config-printer ships an XDG autostart entry for its tray applet
+(print-applet.desktop). Debian templates have it installed, since
+qubes-core-agent recommends system-config-printer, so the applet, a
+Python process using about 18 MB of memory, runs in every qube with a
+GUI session. That includes qubes where the cups service is off, as it
+is by default, and where it has no local CUPS to talk to: cups.service
+does not start without /run/qubes-service/cups.
+
+init/control-printer-icon.sh was meant to hide the applet in that case,
+but it runs only as ExecStartPost of cups.service, so never when the
+service is off.
+
+Gate the autostart entry on the same /run/qubes-service flag as
+cups.service, like the evolution-alarm-notify entry. With the cups
+service enabled, the applet starts as before.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

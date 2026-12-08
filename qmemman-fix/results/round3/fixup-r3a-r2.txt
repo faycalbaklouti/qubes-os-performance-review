@@ -1,0 +1,9 @@
+/usr/lib/python3.12/unittest/case.py:715: AssertionError: Lists differ: [('1', 1406191), ('0', 3719204), ('2', 1924089), ('3', 1212416)] != []
+/usr/lib/python3.12/unittest/case.py:727: AssertionError: False is not true
+/usr/lib/python3.12/unittest/case.py:727: AssertionError: False is not true
+/usr/lib/python3.12/unittest/mock.py:1193: OSError: xc
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_007_growth_bypass_not_triggered_by_capped_counter
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_008_growth_counted_up_to_maxmem
+FAILED qubes/tests/qmemman.py::TC_20_Qmemman_do_balance::test_009_growth_of_domain_at_maxmem_ignored
+FAILED qubes/tests/qmemman.py::TC_30_Qmemmand_deferred_balance::test_005_deferred_balance_survives_failed_domain_list_check
+4 failed, 33 passed, 1 warning in 1.36s

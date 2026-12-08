@@ -1,0 +1,11 @@
+--- crc32.c	2026-12-08 03:29:01.000000000 +0000
++++ /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/testbuild/mut-tail-off-by-one/qrexec-lib/crc32.c	2026-12-08 03:31:12.701507706 +0000
+@@ -230,7 +230,7 @@
+         }
+         crc32 = c;
+     }
+-    for (; bufLen > 0; bufLen--, byteBuf++) {
++    for (; bufLen > 1; bufLen--, byteBuf++) {
+         crc32 = (crc32 >> 8) ^ crcTable[0][ (crc32 ^ *byteBuf) & 0xFF ];
+     }
+     return( crc32 ^ 0xFFFFFFFF );

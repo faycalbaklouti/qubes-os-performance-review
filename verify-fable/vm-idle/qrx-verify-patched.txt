@@ -1,0 +1,35 @@
+FFRESULT idle ctxsw in 6 s: 0
+.RESULT sigterm latency ms: max 3.5 mean 2.3
+.RESULT sigterm w/ pending trigger ms: 1.1
+.2026-12-08 02:32:41.652 qrexec-agent[4156631]: qrexec-agent.c:858:expire_trigger_clients: Timed out waiting for trigger request
+RESULT incomplete trigger closed after 5.005 s
+.2026-12-08 02:32:46.713 qrexec-agent[4156808]: qrexec-agent.c:858:expire_trigger_clients: Timed out waiting for trigger request
+2026-12-08 02:32:49.214 qrexec-agent[4156808]: qrexec-agent.c:858:expire_trigger_clients: Timed out waiting for trigger request
+RESULT staggered triggers closed after 5.002 s and 5.003 s
+RESULT ctxsw in 3 s after triggers expired: 0
+.
+=================================== FAILURES ===================================
+____________________ TestVerify.test_child_reaped_when_idle ____________________
+
+self = <qrexec.tests.socket.test_verify_fable.TestVerify testMethod=test_child_reaped_when_idle>
+
+    def test_child_reaped_when_idle(self):
+        self.make_executable_service("rpc", "qubes.Service", "#!/bin/sh\nexit 3\n")
+>       target, dom0 = self.execute_qubesrpc("qubes.Service", "domX")
+E       AttributeError: 'TestVerify' object has no attribute 'execute_qubesrpc'
+
+qrexec/tests/socket/test_verify_fable.py:89: AttributeError
+________________________ TestVerify.test_child_sigmask _________________________
+
+self = <qrexec.tests.socket.test_verify_fable.TestVerify testMethod=test_child_sigmask>
+
+    def test_child_sigmask(self):
+        self.make_executable_service("rpc", "qubes.Service", "#!/bin/sh\nsleep 3\n")
+>       target, dom0 = self.execute_qubesrpc("qubes.Service", "domX")
+E       AttributeError: 'TestVerify' object has no attribute 'execute_qubesrpc'
+
+qrexec/tests/socket/test_verify_fable.py:28: AttributeError
+=========================== short test summary info ============================
+FAILED qrexec/tests/socket/test_verify_fable.py::TestVerify::test_child_reaped_when_idle
+FAILED qrexec/tests/socket/test_verify_fable.py::TestVerify::test_child_sigmask
+2 failed, 5 passed in 42.23s

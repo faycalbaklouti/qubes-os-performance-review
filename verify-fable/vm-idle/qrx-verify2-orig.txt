@@ -1,0 +1,12 @@
+2026-12-08 02:33:08.225 qrexec-agent[4157335]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 4157337)
+2026-12-08 02:33:08.227 qrexec-agent[4157335]: qrexec-agent-data.c:314:handle_new_process_common: pid 4157337 exited with 3
+RESULT CONNECTION_TERMINATED after 0.6 ms
+.2026-12-08 02:33:08.288 qrexec-agent[4157341]: qrexec-agent-data.c:278:handle_new_process_common: executed: ubuntu:QUBESRPC qubes.Service domX (pid 4157343)
+2026-12-08 02:33:11.291 qrexec-agent[4157341]: qrexec-agent-data.c:314:handle_new_process_common: pid 4157343 exited with 0
+RESULT child qrexec-agent   SigBlk=0x0 TERM_blocked=False CHLD_blocked=False
+RESULT child qubes.Service  SigBlk=0x0 TERM_blocked=False CHLD_blocked=False
+RESULT child logger         SigBlk=0x10000 TERM_blocked=False CHLD_blocked=True
+RESULT child sleep          SigBlk=0x0 TERM_blocked=False CHLD_blocked=False
+RESULT agent SigBlk=0x0
+.
+2 passed, 5 deselected in 3.26s

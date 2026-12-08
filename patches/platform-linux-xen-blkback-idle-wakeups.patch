@@ -1,0 +1,323 @@
+From 8592349b8e5cf063237bd827e2d10d28a5f544b7 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:35:01 +0000
+Subject: [PATCH] xen-blkback: don't wake up idle ring threads every 100 ms
+
+Every blkback ring thread waits for requests with a 100 ms timeout
+(LRU_INTERVAL) so that it can purge persistent grants, trim its free page
+pool and notice a resize of the backing device.  An idle ring therefore
+wakes up about 10 times per second even when there is nothing to do.
+A dom0 serving a desktop with many guests has one such thread per
+ring: guests x disks x queues (a 4 vCPU guest with 4 disks alone has 16),
+i.e. hundreds of timer wakeups and remote-wakeup IPIs per second.
+
+Only do the periodic housekeeping while it can have an effect:
+
+ - While requests are in flight, purge work is pending, the free page
+   pool is above max_buffer_pages, a memory-pressure squeeze is active,
+   the grant tree overflowed or log_stats is set, keep the LRU_INTERVAL
+   timeout, as before.
+ - Otherwise, if unused persistent grants remain, sleep until the oldest
+   one expires (computed by purge_persistent_gnt() while it already walks
+   the tree), so persistent_grant_unused_seconds keeps its meaning.
+ - Otherwise sleep without a timeout.
+
+Things that used to be noticed by the periodic wake-up now wake the
+thread explicitly:
+
+ - reclaim_memory() (memory pressure) kicks rings whose free page pool is
+   not empty, so the squeeze is applied promptly even on idle rings
+   (before, an idle ring only saw the 10 ms squeeze window by chance).
+ - Online resize of the backing device is detected by one delayed work
+   that polls the size of all VBDs every 100 ms and kicks ring 0 of a VBD
+   whose size changed; the resize itself is still done by the ring
+   thread, so the latency of resize detection is unchanged.
+
+As the thread may now sleep indefinitely, wait in a freezable state so
+that it can still be frozen for system suspend.
+
+Runtime changes of persistent_grant_unused_seconds, max_persistent_grants,
+max_buffer_pages and log_stats take effect at the next wake-up of a ring
+instead of within 100 ms.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ drivers/block/xen-blkback/blkback.c | 73 ++++++++++++++++++++++++++---
+ drivers/block/xen-blkback/common.h  |  8 ++++
+ drivers/block/xen-blkback/xenbus.c  | 67 +++++++++++++++++++++++++-
+ 3 files changed, 141 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/block/xen-blkback/blkback.c b/drivers/block/xen-blkback/blkback.c
+index a7c2b04..92ac12c 100644
+--- a/drivers/block/xen-blkback/blkback.c
++++ b/drivers/block/xen-blkback/blkback.c
+@@ -334,9 +334,12 @@ static void purge_persistent_gnt(struct xen_blkif_ring *ring)
+ 	struct persistent_gnt *persistent_gnt;
+ 	struct rb_node *n;
+ 	unsigned int num_clean, total;
+-	bool scan_used = false;
++	bool scan_used = false, in_use = false;
++	unsigned long oldest = jiffies;
+ 	struct rb_root *root;
+ 
++	ring->pgnt_expires_valid = false;
++
+ 	if (work_busy(&ring->persistent_purge_work)) {
+ 		pr_alert_ratelimited("Scheduled work from previous purge is still busy, cannot purge list\n");
+ 		goto out;
+@@ -372,10 +375,15 @@ purge_list:
+ 		BUG_ON(persistent_gnt->handle ==
+ 			BLKBACK_INVALID_HANDLE);
+ 
+-		if (persistent_gnt->active)
++		if (persistent_gnt->active) {
++			in_use = true;
+ 			continue;
+-		if (!scan_used && !persistent_gnt_timeout(persistent_gnt))
++		}
++		if (!scan_used && !persistent_gnt_timeout(persistent_gnt)) {
++			if (time_before(persistent_gnt->last_used, oldest))
++				oldest = persistent_gnt->last_used;
+ 			continue;
++		}
+ 		if (scan_used && total >= num_clean)
+ 			continue;
+ 
+@@ -395,6 +403,12 @@ purge_list:
+ 		goto purge_list;
+ 	}
+ 
++	/* All remaining grants are unused and none has expired yet. */
++	if (!in_use && !scan_used) {
++		ring->pgnt_expires = oldest + HZ * pgrant_timeout;
++		ring->pgnt_expires_valid = true;
++	}
++
+ 	if (total) {
+ 		ring->persistent_gnt_c -= total;
+ 		ring->blkif->vbd.overflow_max_grants = 0;
+@@ -532,6 +546,46 @@ irqreturn_t xen_blkif_be_int(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++/*
++ * Make the ring thread run its housekeeping (resize check, persistent grant
++ * purge, free page pool shrinking) once, even if it is idle.
++ */
++void xen_blkif_ring_kick(struct xen_blkif_ring *ring)
++{
++	WRITE_ONCE(ring->kicked, true);
++	wake_up(&ring->wq);
++}
++
++/*
++ * How long the ring thread may wait for a request.  While requests are in
++ * flight or there is still something to purge or shrink, do the housekeeping
++ * every LRU_INTERVAL.  Otherwise sleep until the oldest unused persistent
++ * grant expires, or with no timeout at all: the frontend, reclaim_memory()
++ * and the size poll in xenbus.c wake the thread when there is work.
++ */
++static unsigned long xen_blkif_sleep_time(struct xen_blkif_ring *ring)
++{
++	struct xen_blkif *blkif = ring->blkif;
++	unsigned long lru = msecs_to_jiffies(LRU_INTERVAL);
++
++	/* Pairs with atomic_dec_and_test() in the I/O completion path. */
++	if (atomic_read_acquire(&ring->inflight) ||
++	    work_busy(&ring->persistent_purge_work) ||
++	    READ_ONCE(ring->free_pages.num_pages) > max_buffer_pages ||
++	    time_before(jiffies, blkif->buffer_squeeze_end) ||
++	    blkif->vbd.overflow_max_grants || log_stats)
++		return lru;
++
++	if (!ring->persistent_gnt_c || !pgrant_timeout)
++		return MAX_SCHEDULE_TIMEOUT;
++
++	if (ring->pgnt_expires_valid &&
++	    time_before(jiffies, ring->pgnt_expires))
++		return ring->pgnt_expires - jiffies;
++
++	return lru;
++}
++
+ /*
+  * SCHEDULER FUNCTIONS
+  */
+@@ -568,14 +622,21 @@ int xen_blkif_schedule(void *arg)
+ 		if (unlikely(vbd->size != vbd_sz(vbd)))
+ 			xen_vbd_resize(blkif);
+ 
+-		timeout = msecs_to_jiffies(LRU_INTERVAL);
++		timeout = xen_blkif_sleep_time(ring);
+ 
+-		timeout = wait_event_interruptible_timeout(
++		/* Freezable: the timeout may be MAX_SCHEDULE_TIMEOUT. */
++		timeout = wait_event_freezable_timeout(
+ 			ring->wq,
+-			ring->waiting_reqs || kthread_should_stop(),
++			ring->waiting_reqs || READ_ONCE(ring->kicked) ||
++			kthread_should_stop(),
+ 			timeout);
+ 		if (timeout == 0)
+ 			goto purge_gnt_list;
++		if (READ_ONCE(ring->kicked)) {
++			WRITE_ONCE(ring->kicked, false);
++			if (!ring->waiting_reqs)
++				goto purge_gnt_list;
++		}
+ 		timeout = wait_event_interruptible_timeout(
+ 			ring->pending_free_wq,
+ 			!list_empty(&ring->pending_free) ||
+diff --git a/drivers/block/xen-blkback/common.h b/drivers/block/xen-blkback/common.h
+index f5890b3..eb7b0fe 100644
+--- a/drivers/block/xen-blkback/common.h
++++ b/drivers/block/xen-blkback/common.h
+@@ -224,6 +224,8 @@ struct xen_vbd {
+ 	struct file		*bdev_file;
+ 	/* Cached size parameter. */
+ 	sector_t		size;
++	/* Entry in the list of VBDs whose size is polled. */
++	struct list_head	size_poll_node;
+ 	unsigned int		flush_support:1;
+ 	unsigned int		discard_secure:1;
+ 	/* Connect-time cached feature_persistent parameter value */
+@@ -263,6 +265,8 @@ struct xen_blkif_ring {
+ 	/* One thread per blkif ring. */
+ 	struct task_struct	*xenblkd;
+ 	unsigned int		waiting_reqs;
++	/* Set by xen_blkif_ring_kick() to make an idle thread loop once. */
++	bool			kicked;
+ 
+ 	/* List of all 'pending_req' available */
+ 	struct list_head	pending_free;
+@@ -275,6 +279,9 @@ struct xen_blkif_ring {
+ 	unsigned int		persistent_gnt_c;
+ 	atomic_t		persistent_gnt_in_use;
+ 	unsigned long           next_lru;
++	/* When the oldest unused persistent grant expires, if valid. */
++	unsigned long		pgnt_expires;
++	bool			pgnt_expires_valid;
+ 
+ 	/* Statistics. */
+ 	unsigned long		st_print;
+@@ -386,6 +393,7 @@ void xen_blkif_xenbus_fini(void);
+ 
+ irqreturn_t xen_blkif_be_int(int irq, void *dev_id);
+ int xen_blkif_schedule(void *arg);
++void xen_blkif_ring_kick(struct xen_blkif_ring *ring);
+ void xen_blkbk_free_caches(struct xen_blkif_ring *ring);
+ 
+ int xen_blkbk_flush_diskcache(struct xenbus_transaction xbt,
+diff --git a/drivers/block/xen-blkback/xenbus.c b/drivers/block/xen-blkback/xenbus.c
+index 628611f..9a718c1 100644
+--- a/drivers/block/xen-blkback/xenbus.c
++++ b/drivers/block/xen-blkback/xenbus.c
+@@ -184,6 +184,7 @@ static struct xen_blkif *xen_blkif_alloc(domid_t domid)
+ 	atomic_set(&blkif->refcnt, 1);
+ 	init_completion(&blkif->drain_complete);
+ 	rwlock_init(&blkif->rings_lock);
++	INIT_LIST_HEAD(&blkif->vbd.size_poll_node);
+ 
+ 	/*
+ 	 * Because freeing back to the cache may be deferred, it is not
+@@ -488,8 +489,56 @@ static void xenvbd_sysfs_delif(struct xenbus_device *dev)
+ 	device_remove_file(&dev->dev, &dev_attr_physical_device);
+ }
+ 
++/*
++ * Online resize of the backing device is detected by polling its size.  Do
++ * that for all VBDs from one delayed work instead of waking every ring
++ * thread periodically, so that idle ring threads can sleep.
++ */
++#define XEN_VBD_SIZE_POLL_MS 100
++static LIST_HEAD(xen_vbd_size_poll_list);
++static DEFINE_MUTEX(xen_vbd_size_poll_lock);
++static void xen_vbd_size_poll(struct work_struct *work);
++static DECLARE_DELAYED_WORK(xen_vbd_size_poll_work, xen_vbd_size_poll);
++
++static void xen_vbd_size_poll(struct work_struct *work)
++{
++	struct xen_vbd *vbd;
++
++	mutex_lock(&xen_vbd_size_poll_lock);
++	list_for_each_entry(vbd, &xen_vbd_size_poll_list, size_poll_node) {
++		struct xen_blkif *blkif = container_of(vbd, struct xen_blkif,
++						       vbd);
++
++		if (READ_ONCE(vbd->size) == vbd_sz(vbd))
++			continue;
++		/* The ring thread does the resize, see xen_blkif_schedule(). */
++		read_lock(&blkif->rings_lock);
++		if (blkif->nr_rings)
++			xen_blkif_ring_kick(&blkif->rings[0]);
++		read_unlock(&blkif->rings_lock);
++	}
++	if (!list_empty(&xen_vbd_size_poll_list))
++		queue_delayed_work(system_power_efficient_wq,
++				   &xen_vbd_size_poll_work,
++				   msecs_to_jiffies(XEN_VBD_SIZE_POLL_MS));
++	mutex_unlock(&xen_vbd_size_poll_lock);
++}
++
++static void xen_vbd_size_poll_add(struct xen_vbd *vbd)
++{
++	mutex_lock(&xen_vbd_size_poll_lock);
++	list_add(&vbd->size_poll_node, &xen_vbd_size_poll_list);
++	queue_delayed_work(system_power_efficient_wq, &xen_vbd_size_poll_work,
++			   msecs_to_jiffies(XEN_VBD_SIZE_POLL_MS));
++	mutex_unlock(&xen_vbd_size_poll_lock);
++}
++
+ static void xen_vbd_free(struct xen_vbd *vbd)
+ {
++	mutex_lock(&xen_vbd_size_poll_lock);
++	list_del_init(&vbd->size_poll_node);
++	mutex_unlock(&xen_vbd_size_poll_lock);
++
+ 	if (vbd->bdev_file)
+ 		fput(vbd->bdev_file);
+ 	vbd->bdev_file = NULL;
+@@ -537,6 +586,8 @@ static int xen_vbd_create(struct xen_blkif *blkif, blkif_vdev_t handle,
+ 	if (bdev_max_secure_erase_sectors(file_bdev(bdev_file)))
+ 		vbd->discard_secure = true;
+ 
++	xen_vbd_size_poll_add(vbd);
++
+ 	pr_debug("Successful creation of handle=%04x (dom=%u)\n",
+ 		handle, blkif->domid);
+ 	return 0;
+@@ -886,11 +937,24 @@ MODULE_PARM_DESC(buffer_squeeze_duration_ms,
+ static void reclaim_memory(struct xenbus_device *dev)
+ {
+ 	struct backend_info *be = dev_get_drvdata(&dev->dev);
++	struct xen_blkif *blkif;
++	unsigned int i;
+ 
+ 	if (!be)
+ 		return;
+-	be->blkif->buffer_squeeze_end = jiffies +
++	blkif = be->blkif;
++	blkif->buffer_squeeze_end = jiffies +
+ 		msecs_to_jiffies(buffer_squeeze_duration_ms);
++
++	/* Idle ring threads do not wake up by themselves to see the above. */
++	read_lock(&blkif->rings_lock);
++	for (i = 0; i < blkif->nr_rings; i++) {
++		struct xen_blkif_ring *ring = &blkif->rings[i];
++
++		if (READ_ONCE(ring->free_pages.num_pages))
++			xen_blkif_ring_kick(ring);
++	}
++	read_unlock(&blkif->rings_lock);
+ }
+ 
+ /* ** Connection ** */
+@@ -1193,4 +1257,5 @@ int xen_blkif_xenbus_init(void)
+ void xen_blkif_xenbus_fini(void)
+ {
+ 	xenbus_unregister_driver(&xen_blkbk_driver);
++	cancel_delayed_work_sync(&xen_vbd_size_poll_work);
+ }
+-- 
+2.43.0
+

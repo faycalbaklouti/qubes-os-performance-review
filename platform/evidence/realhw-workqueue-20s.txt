@@ -1,0 +1,21 @@
+# real-hardware qube disp4869 (kernel 7.3.4-1.qubes.fc41, 4 vCPU), ftrace workqueue_execute_start, 20 s window 705918.96-705938.95; flush_to_ldisc and delayed_vfree_work are this review session's own terminal activity
+   2381 flush_to_ldisc
+    192 toggle_allocation_gate
+    140 psi_avgs_work
+     80 vmstat_update
+     46 delayed_vfree_work
+     42 wq_barrier_func
+     24 wb_workfn
+     20 vmstat_shepherd
+     13 blk_mq_run_work_fn
+     10 flush_memcg_stats_dwork
+      8 wb_update_bandwidth_workfn
+      8 neigh_managed_work
+      6 ext4_end_io_rsv_work
+      4 neigh_periodic_work
+      4 blk_mq_timeout_work
+      3 blk_mq_requeue_work
+      2 netstamp_clear
+      2 blkfront_delay_work
+      1 gc_worker
+      1 ext4_discard_work

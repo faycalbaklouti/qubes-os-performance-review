@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+rootdir: /srv/qubes-lab/runs/perf-broad-20261208/impl/vm-startup/wt-cal-pre
+collecting ... collected 7 items
+
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_000_syntax PASSED   [ 14%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_010_systemd FAILED  [ 28%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_011_systemd_fully_persistent FAILED [ 42%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_020_systemd_custom_persist FAILED [ 57%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_021_systemd_custom_persist_home FAILED [ 71%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_030_no_systemd PASSED [ 85%]
+qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_031_no_systemd_custom_persist PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________ TC_00_MountDirs.test_010_systemd _______________________
+
+self = <qubesagent.test_mount_dirs.TC_00_MountDirs testMethod=test_010_systemd>
+
+    def test_010_systemd(self):
+        calls = self.run_mount_dirs()
+>       self.assertNoSystemctl(calls)
+
+qubesagent/test_mount_dirs.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+qubesagent/test_mount_dirs.py:108: in assertNoSystemctl
+    self.assertEqual([c for c in calls if c.split()[0] == 'systemctl'],
+E   AssertionError: Lists differ: ['systemctl daemon-reload'] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   'systemctl daemon-reload'
+E   
+E   - ['systemctl daemon-reload']
+E   + []
+______________ TC_00_MountDirs.test_011_systemd_fully_persistent _______________
+
+self = <qubesagent.test_mount_dirs.TC_00_MountDirs testMethod=test_011_systemd_fully_persistent>
+
+    def test_011_systemd_fully_persistent(self):
+        calls = self.run_mount_dirs(persistence='full')
+>       self.assertNoSystemctl(calls)
+
+qubesagent/test_mount_dirs.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+qubesagent/test_mount_dirs.py:108: in assertNoSystemctl
+    self.assertEqual([c for c in calls if c.split()[0] == 'systemctl'],
+E   AssertionError: Lists differ: ['systemctl daemon-reload'] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   'systemctl daemon-reload'
+E   
+E   - ['systemctl daemon-reload']
+E   + []
+_______________ TC_00_MountDirs.test_020_systemd_custom_persist ________________
+
+self = <qubesagent.test_mount_dirs.TC_00_MountDirs testMethod=test_020_systemd_custom_persist>
+
+    def test_020_systemd_custom_persist(self):
+        calls = self.run_mount_dirs(custom_persist=[])
+>       self.assertNoSystemctl(calls)
+
+qubesagent/test_mount_dirs.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+qubesagent/test_mount_dirs.py:108: in assertNoSystemctl
+    self.assertEqual([c for c in calls if c.split()[0] == 'systemctl'],
+E   AssertionError: Lists differ: ['systemctl daemon-reload'] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   'systemctl daemon-reload'
+E   
+E   - ['systemctl daemon-reload']
+E   + []
+_____________ TC_00_MountDirs.test_021_systemd_custom_persist_home _____________
+
+self = <qubesagent.test_mount_dirs.TC_00_MountDirs testMethod=test_021_systemd_custom_persist_home>
+
+    def test_021_systemd_custom_persist_home(self):
+        calls = self.run_mount_dirs(custom_persist=['/home'])
+>       self.assertNoSystemctl(calls)
+
+qubesagent/test_mount_dirs.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+qubesagent/test_mount_dirs.py:108: in assertNoSystemctl
+    self.assertEqual([c for c in calls if c.split()[0] == 'systemctl'],
+E   AssertionError: Lists differ: ['systemctl daemon-reload'] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   'systemctl daemon-reload'
+E   
+E   - ['systemctl daemon-reload']
+E   + []
+=========================== short test summary info ============================
+FAILED qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_010_systemd - Ass...
+FAILED qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_011_systemd_fully_persistent
+FAILED qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_020_systemd_custom_persist
+FAILED qubesagent/test_mount_dirs.py::TC_00_MountDirs::test_021_systemd_custom_persist_home
+========================= 4 failed, 3 passed in 0.08s ==========================

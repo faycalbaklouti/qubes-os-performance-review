@@ -1,0 +1,130 @@
+# vm-idle raw evidence (2026-12-08). Small excerpts, verbatim where marked.
+
+## A. Real hardware: disp4869 (Fedora 44 disposable, qubes-utils 4.3.19, kernel 7.3.4-1.qubes.fc41)
+uptime ~195-196 h. Read-only /proc observations.
+
+meminfo-writer pid 541, cmdline: /usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid
+/proc/541/schedstat: 364411173677 148160051902 7292662     (ns on CPU, ns waiting, timeslices)
+/proc/541/sched: nr_switches 7292806, nr_voluntary_switches 7260892
+=> 364.41 s CPU / 7,292,662 runs = 49.97 us of CPU per wakeup; 10.37 wakeups/s lifetime; 0.052 % of one CPU
+
+Lifetime averages (ctxt switches / process age, sum_exec_runtime / age), processes older than 1 h, top Qubes/system rows:
+ wake/s   cpu%    rssKiB  age_h  cmd
+  10.37  0.0518    1620  195.4  /usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid
+   1.03  0.0039    2416  195.4  /usr/lib/qubes/qrexec-agent
+   0.80  0.0041    5324  195.4  /usr/lib/systemd/systemd-oomd
+   0.72  0.0021    6876  195.4  /usr/libexec/at-spi2-registryd --use-gnome-session
+   0.25  0.0018    6884  195.4  /usr/lib/polkit-1/polkitd
+   0.23  0.0038   14304  195.4  /usr/bin/python3 /usr/lib/qubes/icon-sender
+   0.19  0.0016   13748  195.4  xfsettingsd --replace
+   0.10  0.0005    3176  195.4  /usr/bin/qubesdb-daemon 0
+   0.10  0.0004    2532  195.4  /usr/bin/qrexec-fork-server
+   0.01  0.0001   15256  195.4  /usr/lib/systemd/systemd-journald
+(qubes-gui 38.6/s and Xorg 51/s reflect the user's active terminal session, not idle behaviour.)
+
+Warm-cache cost of one meminfo-writer tick body (static bench, exact upstream parse(), 20000 iterations, 2 runs):
+ pread(/proc/meminfo, 1671 bytes): 1.56 / 1.60 us
+ pread(current_kb):                0.27 / 0.13 us
+ upstream parse() incl. malloc:    1.33 / 1.49 us
+ full update() minus xenstore:     3.83 / 3.53 us
+=> ~93 % of the ~50 us per wakeup is the wakeup itself (cold caches/TLB after the vCPU idled), not the work.
+
+Same bench on the AWS host (KVM guest, Ubuntu): pread 4.17 us, parse 2.45 us, full 6.98 us.
+Same bench inside lab qube pb-idle-1: 1098-1544 us per pread, 1686-2149 us per parse -> INVALID (lab CPU-starved by other sessions; pure user-space code ran ~700x slower). Not used.
+
+qubes-update-check.service on real hardware (journal, verbatim):
+2026-11-29T21:59:07+01:00 disp4869 systemd[1]: qubes-update-check.service: Consumed 854ms CPU time over 2.598s wall clock time, 291.6M memory peak.
+2026-12-01T21:59:42+01:00 disp4869 systemd[1]: qubes-update-check.service: Consumed 4.385s CPU time over 7.609s wall clock time, 488.6M memory peak.
+2026-12-03T22:00:08+01:00 disp4869 systemd[1]: qubes-update-check.service: Consumed 1.431s CPU time over 3.016s wall clock time, 259.2M memory peak.
+2026-12-05T22:00:43+01:00 disp4869 systemd[1]: qubes-update-check.service: Consumed 3.287s CPU time over 7.303s wall clock time, 438.1M memory peak.
+2026-12-07T22:01:11+01:00 disp4869 systemd[1]: qubes-update-check.service: Consumed 3.231s CPU time over 5.807s wall clock time, 280.5M memory peak.
+Fedora "updates" repo metadata files in /var/cache/libdnf5: primary.xml.zst 7,278,402 B, updateinfo.xml.zst 2,639,979 B, comps 297,756 B.
+/qubes-vm-type = AppVM in this disposable; /run/qubes-service: evolution-data-server meminfo-writer qubes-update-check software-rendering tracker
+
+Timers that ran shortly after boot (journal): logrotate +31 min, fstrim +41 min (Persistent= catch-up with random delay).
+
+Anonymous memory incl. swapped-out pages (smaps_rollup Anonymous+Swap) after 196 h:
+ 30624 kB icon-sender (7356 resident + 23268 swapped)   <- 16.5 MB in a freshly booted lab qube
+ 11472 kB xfsettingsd
+  5584 kB wireplumber
+  8656 kB abrtd + abrt-dump-journal-{oops,core,xorg} (4 processes)
+  1408 kB systemd-homed
+
+/usr/bin/meminfo-writer of qubes-utils-4.3.19-1.fc44 contains "memory/meminfo" and no "swapinfo" string (not affected by the main-branch swapinfo issue).
+
+## B. Lab throwaway qubes (Qubes 4.3.2 nested, kernel 6.18.64-1.qubes.fc41, kernelopts set to the upstream default "swiotlb=2048", no netvm)
+pb-idle-1 = fedora-44-xfce, pb-idle-2 = debian-13-xfce, memory 400 / maxmem 1500. 60 s idle profile ~2-3 min after boot (excerpt):
+
+# host=pb-idle-1 interval=60.0s ncpu=2
+  0.58 cpu%   9.8 wakeups/s  /usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid
+  0.07        1.5            [xenbus]
+  0.07        1.0            /usr/bin/qubes-gui -d 0
+  0.05        1.0            /usr/bin/tail -n +1 -F /home/user/.xsession-errors   <- LAB ARTIFACT (qubes-ci-xsession-errors.service, not package-owned)
+  0.05        1.0            /usr/lib/qubes/qrexec-agent
+  0.03        0.9            /usr/lib/systemd/systemd-oomd
+  0.03        2.0            [kcompactd0]
+# host=pb-idle-2 interval=60.0s ncpu=2
+  0.57 cpu%   9.9 wakeups/s  /usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid
+  0.08        1.0            /usr/lib/qubes/qrexec-agent
+  0.05        1.0            /usr/bin/qubes-gui -d 0
+  0.05        1.0            /usr/bin/tail -n +1 -F /home/user/.xsession-errors   <- LAB ARTIFACT
+  0.03        0.5            /usr/sbin/haveged --Foreground --verbose=1
+  0.03        2.0            [kcompactd0]
+
+systemctl list-timers right after boot (LAST column = ran at this boot):
+ pb-idle-1 (Fedora): unbound-anchor LAST 00:19:53 (boot), raid-check LAST 00:19:53 (boot), qubes-sync-time (boot);
+                     logrotate / fstrim LAST = template stamp (2026-12-03), NEXT within 18 / 42 min.
+ pb-idle-2 (Debian): anacron LAST boot+3 min, dpkg-db-backup LAST boot, e2scrub_all LAST boot+40 s;
+                     logrotate / fstrim / man-db NEXT within 13 min / 37 min / 1h42.
+
+Running system services, pb-idle-1: abrt-journal-core abrt-oops abrt-xorg abrtd auditd dbus-broker getty@tty1 polkit
+ qubes-db qubes-gui-agent qubes-meminfo-writer qubes-qrexec-agent serial-getty@hvc0 systemd-homed systemd-journald
+ systemd-logind systemd-oomd systemd-resolved systemd-udevd user@1000 xendriverdomain (+ lab-only qubes-ci-xsession-errors)
+Running system services, pb-idle-2: dbus getty@tty1 haveged polkit qubes-db qubes-gui-agent qubes-meminfo-writer
+ qubes-qrexec-agent serial-getty@hvc0 systemd-journald systemd-logind systemd-udevd user@0 user@1000 wpa_supplicant xendriverdomain
+User services: at-spi-dbus-bus, at-spi Registry, dbus, dconf, gvfs-daemon, pipewire, wireplumber, xfconfd,
+ qubes-notification-agent (+ Debian: filter-chain, gnome-keyring-daemon, pipewire-pulse)
+
+Per-process memory (smaps_rollup, kB) a few minutes after boot:
+ pb-idle-1: used(meminfo-writer formula)=313456 current_kb=1519228 AnonPages=111132
+   PSS / RSS / Anon: xfsettingsd 38859/58736/11480; Xorg 27018/44376/13092; icon-sender 20934/26720/16480;
+   wireplumber 15892/26852/5624; abrt-dump-journal-oops 4081/13940/2128; -xorg 3674/13480/2080; abrtd 3581/13556/2196;
+   -core 3527/13252/2072; systemd-homed 2133/7776/1408; at-spi2-registryd 1617/8208/704; xl devd 1232/2864/412
+ pb-idle-2: used=331632 current_kb=1519228 AnonPages=118688
+   xfsettingsd 42971/72436/14648; Xorg 38274/60932/16848; system-config-printer applet.py 27031/39432/18084;
+   icon-sender 18932/26380/15880; polkit-mate-authentication-agent-1 8727/20276/4312; haveged 3312/5004/3152;
+   wpa_supplicant 3083/6868/1000; xiccd 1585/7368/732; pipewire -c filter-chain.conf 1021/5048/568
+
+Live A/B in pb-idle-1 (system service stopped in this throwaway only; both binaries built identically on the
+AWS host against libxenstore; 60 s each; lab was heavily loaded so each 100 ms sleep stretched to ~200 ms):
+mw-r43-v4.3.19: pid=1455 interval_ms=64571 wakeups=321 wakeups_per_s=4.97 cpu_us_per_s=15945.9 meminfo_watch_events=1 (1 = initial watch fire only)
+mw-r43-adaptive: pid=1478 interval_ms=86662 wakeups=84 wakeups_per_s=0.97 cpu_us_per_s=6636.6 meminfo_watch_events=1 (1 = initial watch fire only)
+
+xenstore writes system-wide in 20 s (dom0 xenstore-watch /, while other sessions were booting qubes):
+ 42 memory/target, 36 memory/static-max, 6 memory/meminfo (all domains) -> meminfo writes are already rare.
+
+Lab deviations seen and excluded: qubes-ci-xsession-errors.service (tail -F, 1 wakeup/s, /etc/systemd/system, not package-owned);
+default kernelopts with systemd.journald.forward_to_console=1 ... sysctl.vm.mem_profiling=1 (overridden to swiotlb=2048 for pb-idle-*);
+lab saturation (all domains 70-100 % CPU in xentop from ~00:30 on; "hrtimer: interrupt took 28132468 ns" in pb-idle-1 console).
+
+## C. Live tests after the lab recovered (02:05-02:20 UTC), throwaway pb-idle-3 (fedora-44-xfce, no netvm, swiotlb=2048)
+Pause/unpause vs qubes-update-check.timer (OnBootSec=5min), verbatim:
+start_begin_utc=2026-12-08T02:05:08
+start_done_utc=2026-12-08T02:05:39
+vm_uptime=29.34 vm_utc=2026-12-08T02:05:40
+Tue 2026-12-08 02:10:11 UTC 4min 30s -         - qubes-update-check.timer qubes-update-check.service
+paused_utc=2026-12-08T02:05:41
+unpause_utc=2026-12-08T02:12:52.940
+unpaused_done_utc=2026-12-08T02:12:53.066
+vm_uptime=507.12 vm_utc=2026-12-08T02:13:38
+2026-12-08T02:12:53.198812+00:00 pb-idle-3 systemd[1]: Starting qubes-update-check.service - Qubes check for VM updates and notify dom0...
+2026-12-08T02:13:04.394915+00:00 pb-idle-3 systemd[1]: Finished qubes-update-check.service - Qubes check for VM updates and notify dom0.
+2026-12-08T02:13:04.395517+00:00 pb-idle-3 systemd[1]: qubes-update-check.service: Consumed 0 CPU time over 11.195s wall clock time, 185.1M memory peak.
+
+main-branch swapinfo writes (dom0 created /local/domain/<id>/memory/swapinfo "" with perms n<id>, like core-admin main create_xs_entries), verbatim:
+key perms: swapinfo = ""  . . . . . . . . . . . . . . . . . . . . . . .  (n248)
+baseline (no writer running): swapinfo writes in 30 s = 0 (0.0/s), xenstored context switches = 22 (0.7/s)
+mw-upstream-main (already running): swapinfo writes in 30 s = 291 (9.7/s), xenstored context switches = 372 (12.4/s)
+mw-swapfix: swapinfo writes in 30 s = 0 (0.0/s), xenstored context switches = 42 (1.4/s)
+mw-swapfix-adaptive: swapinfo writes in 30 s = 0 (0.0/s), xenstored context switches = 94 (3.1/s)
+(xenstored context switches are system-wide and include other sessions' activity; swapinfo write counts are exact.)

@@ -1,0 +1,10 @@
+--- a/vm-systemd/mount-dirs.sh	2026-12-08 00:50:34.387861652 +0000
++++ b/vm-systemd/mount-dirs.sh	2026-12-08 00:50:34.404766943 +0000
+@@ -47,4 +47,6 @@
+   under_systemd && disable_persistent_usrlocal
+ fi
+ 
+-under_systemd && systemctl daemon-reload || exit 0
++# No daemon-reload: home.mount and usr-local.mount use ConditionPathExists=
++# on the flag files created above, which systemd evaluates when they start.
++exit 0

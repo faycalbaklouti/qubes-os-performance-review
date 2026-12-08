@@ -1,0 +1,201 @@
+===== variant r43-v4.3.19
+idle: polls=1200 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 0)
+  FAIL idle: <= 2 samples/s while stable (got 10.00)
+  -> idle: 1 failed assertion(s)
+idle-large: polls=1200 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 0)
+  FAIL idle: <= 2 samples/s while stable (got 10.00)
+  -> idle-large: 1 failed assertion(s)
+nearfull: polls=1200 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   nearfull: still >= 9 samples/s (got 10.00)
+  -> nearfull: 0 failed assertion(s)
+drift: polls=1200 meminfo_writes=5 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   drift: 3..5 reports for +120 MB (got 4)
+  -> drift: 0 failed assertion(s)
+balloon: polls=1200 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   balloon: no extra meminfo report
+  -> balloon: 0 failed assertion(s)
+burst: polls=1200 meminfo_writes=12 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=50.0
+  ok   burst: reported within 1.1 s
+  -> burst: 0 failed assertion(s)
+burst-tight: polls=1200 meminfo_writes=12 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=50.0
+  ok   burst: reported within 1.1 s
+  -> burst-tight: 0 failed assertion(s)
+burst detection latency over 20 phases (r43-v4.3.19): mean 75 ms, max 100 ms
+burst-tight detection latency over 20 phases (r43-v4.3.19): mean 75 ms, max 100 ms
+===== variant r43-adaptive
+idle: polls=179 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 0)
+  ok   idle: <= 2 samples/s while stable (got 1.46)
+  -> idle: 0 failed assertion(s)
+idle-large: polls=124 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=1.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 0)
+  ok   idle: <= 2 samples/s while stable (got 1.00)
+  -> idle-large: 0 failed assertion(s)
+nearfull: polls=1200 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   nearfull: still >= 9 samples/s (got 10.00)
+  -> nearfull: 0 failed assertion(s)
+drift: polls=207 meminfo_writes=5 swapinfo_writes=0 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   drift: 3..5 reports for +120 MB (got 4)
+  -> drift: 0 failed assertion(s)
+balloon: polls=300 meminfo_writes=1 swapinfo_writes=0 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   balloon: no extra meminfo report
+  -> balloon: 0 failed assertion(s)
+burst: polls=946 meminfo_writes=11 swapinfo_writes=0 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=145.8
+  ok   burst: reported within 1.1 s
+  -> burst: 0 failed assertion(s)
+burst-tight: polls=989 meminfo_writes=11 swapinfo_writes=0 idle_polls_per_s=2.90
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=88.3
+  ok   burst: reported within 1.1 s
+  -> burst-tight: 0 failed assertion(s)
+burst detection latency over 20 phases (r43-adaptive): mean 346 ms, max 680 ms
+burst-tight detection latency over 20 phases (r43-adaptive): mean 191 ms, max 330 ms
+===== variant upstream-main
+idle: polls=1200 meminfo_writes=1 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  FAIL idle: swapinfo reports <= 1 (got 1200)
+  FAIL idle: <= 2 samples/s while stable (got 10.00)
+  -> idle: 2 failed assertion(s)
+idle-large: polls=1200 meminfo_writes=1 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  FAIL idle: swapinfo reports <= 1 (got 1200)
+  FAIL idle: <= 2 samples/s while stable (got 10.00)
+  -> idle-large: 2 failed assertion(s)
+nearfull: polls=1200 meminfo_writes=1 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   nearfull: still >= 9 samples/s (got 10.00)
+  -> nearfull: 0 failed assertion(s)
+drift: polls=1200 meminfo_writes=5 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   drift: 3..5 reports for +120 MB (got 4)
+  -> drift: 0 failed assertion(s)
+balloon: polls=1200 meminfo_writes=1 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   balloon: no extra meminfo report
+  -> balloon: 0 failed assertion(s)
+burst: polls=1200 meminfo_writes=12 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=50.0
+  ok   burst: reported within 1.1 s
+  -> burst: 0 failed assertion(s)
+burst-tight: polls=1200 meminfo_writes=12 swapinfo_writes=1200 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=50.0
+  ok   burst: reported within 1.1 s
+  -> burst-tight: 0 failed assertion(s)
+swap: polls=1200 meminfo_writes=1 swapinfo_writes=801 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  FAIL swap: 3 swapinfo reports (0, 50 MB, 0) (got 801)
+  ok   swap: last swapinfo is 0
+  -> swap: 1 failed assertion(s)
+burst detection latency over 20 phases (upstream-main): mean 75 ms, max 100 ms
+burst-tight detection latency over 20 phases (upstream-main): mean 75 ms, max 100 ms
+===== variant swapfix
+idle: polls=1200 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 1)
+  FAIL idle: <= 2 samples/s while stable (got 10.00)
+  -> idle: 1 failed assertion(s)
+idle-large: polls=1200 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 1)
+  FAIL idle: <= 2 samples/s while stable (got 10.00)
+  -> idle-large: 1 failed assertion(s)
+nearfull: polls=1200 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   nearfull: still >= 9 samples/s (got 10.00)
+  -> nearfull: 0 failed assertion(s)
+drift: polls=1200 meminfo_writes=5 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   drift: 3..5 reports for +120 MB (got 4)
+  -> drift: 0 failed assertion(s)
+balloon: polls=1200 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   balloon: no extra meminfo report
+  -> balloon: 0 failed assertion(s)
+burst: polls=1200 meminfo_writes=12 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=50.0
+  ok   burst: reported within 1.1 s
+  -> burst: 0 failed assertion(s)
+burst-tight: polls=1200 meminfo_writes=12 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=50.0
+  ok   burst: reported within 1.1 s
+  -> burst-tight: 0 failed assertion(s)
+swap: polls=1200 meminfo_writes=1 swapinfo_writes=3 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   swap: 3 swapinfo reports (0, 50 MB, 0) (got 3)
+  ok   swap: last swapinfo is 0
+  -> swap: 0 failed assertion(s)
+burst detection latency over 20 phases (swapfix): mean 75 ms, max 100 ms
+burst-tight detection latency over 20 phases (swapfix): mean 75 ms, max 100 ms
+===== variant swapfix-adaptive
+idle: polls=179 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 1)
+  ok   idle: <= 2 samples/s while stable (got 1.46)
+  -> idle: 0 failed assertion(s)
+idle-large: polls=124 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=1.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   idle: exactly one meminfo report
+  ok   idle: swapinfo reports <= 1 (got 1)
+  ok   idle: <= 2 samples/s while stable (got 1.00)
+  -> idle-large: 0 failed assertion(s)
+nearfull: polls=1200 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=10.00
+  ok   last reported meminfo within threshold of actual usage
+  ok   nearfull: still >= 9 samples/s (got 10.00)
+  -> nearfull: 0 failed assertion(s)
+drift: polls=207 meminfo_writes=5 swapinfo_writes=1 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   drift: 3..5 reports for +120 MB (got 4)
+  -> drift: 0 failed assertion(s)
+balloon: polls=300 meminfo_writes=1 swapinfo_writes=1 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   balloon: no extra meminfo report
+  -> balloon: 0 failed assertion(s)
+burst: polls=946 meminfo_writes=11 swapinfo_writes=1 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=145.8
+  ok   burst: reported within 1.1 s
+  -> burst: 0 failed assertion(s)
+burst-tight: polls=989 meminfo_writes=11 swapinfo_writes=1 idle_polls_per_s=2.90
+  ok   last reported meminfo within threshold of actual usage
+burst_latency_ms=88.3
+  ok   burst: reported within 1.1 s
+  -> burst-tight: 0 failed assertion(s)
+swap: polls=183 meminfo_writes=1 swapinfo_writes=3 idle_polls_per_s=1.50
+  ok   last reported meminfo within threshold of actual usage
+  ok   swap: 3 swapinfo reports (0, 50 MB, 0) (got 3)
+  ok   swap: last swapinfo is 0
+  -> swap: 0 failed assertion(s)
+burst detection latency over 20 phases (swapfix-adaptive): mean 346 ms, max 680 ms
+burst-tight detection latency over 20 phases (swapfix-adaptive): mean 191 ms, max 330 ms
+TOTAL failed assertions across variants: 9

@@ -1,0 +1,40 @@
+[v1] adv_a_timerfail.py: deferred_balance_timer after failed start: <FailingTimer(Thread-1, initial daemon)>
+[v1] adv_a_timerfail.py: 1 s later, after another schedule call: writes 0 timer obj still True pending (urgent, significant, MiB): (False, True, 420)
+[v1] adv_a_timerfail.py: next do_balance() from an event: writes 4 pending: (False, False, 0)
+[v1] adv_b_flagpoll.py: 5.0 s (= 10 intervals) without meminfo events: timer threads run: 11 target writes: 0 pending: (False, True, 420) threads alive: 2
+[v1] adv_b_flagpoll.py: after one meminfo event: writes 4 pending: (False, False, 0) timer: None deferred: None timers run total: 11
+[v1] adv_f_avail.py: after initial balance: file 6765 MiB, recomputed from refreshed state 9547 MiB
+[v1] adv_f_avail.py: after the applied balance that re-spreads a stopped qube: file 9376 MiB, true 10458 MiB, error -1082 MiB
+[v1] adv_f_avail.py: after the next (skipped) decision: file 10458 MiB, true 10458 MiB
+[r3final] adv_a_timerfail.py: deferred_balance_timer after failed start: None
+[r3final] adv_a_timerfail.py: 1 s later, after another schedule call: writes 4 timer obj still False pending (urgent, significant, MiB): (False, False, 0)
+[r3final] adv_a_timerfail.py: next do_balance() from an event: writes 4 pending: (False, False, 0)
+[r3final] adv_b_flagpoll.py: 5.0 s (= 10 intervals) without meminfo events: timer threads run: 1 target writes: 4 pending: (False, False, 0) threads alive: 1
+[r3final] adv_b_flagpoll.py: after one meminfo event: writes 4 pending: (False, False, 0) timer: None deferred: None timers run total: 1
+[r3final] adv_f_avail.py: after initial balance: file 9547 MiB, recomputed from refreshed state 9547 MiB
+[r3final] adv_f_avail.py: after the applied balance that re-spreads a stopped qube: file 10458 MiB, true 10458 MiB, error +0 MiB
+[r3final] adv_f_avail.py: after the next (skipped) decision: file 10458 MiB, true 10458 MiB
+[r3series] adv_a_timerfail.py: deferred_balance_timer after failed start: None
+[r3series] adv_a_timerfail.py: 1 s later, after another schedule call: writes 4 timer obj still False pending (urgent, significant, MiB): (False, False, 0)
+[r3series] adv_a_timerfail.py: next do_balance() from an event: writes 4 pending: (False, False, 0)
+[r3series] adv_b_flagpoll.py: 5.0 s (= 10 intervals) without meminfo events: timer threads run: 1 target writes: 4 pending: (False, False, 0) threads alive: 1
+[r3series] adv_b_flagpoll.py: after one meminfo event: writes 4 pending: (False, False, 0) timer: None deferred: None timers run total: 1
+[r3series] adv_f_avail.py: after initial balance: file 9547 MiB, recomputed from refreshed state 9547 MiB
+[r3series] adv_f_avail.py: after the applied balance that re-spreads a stopped qube: file 10458 MiB, true 10458 MiB, error +0 MiB
+[r3series] adv_f_avail.py: after the next (skipped) decision: file 10458 MiB, true 10458 MiB
+[r3final43] adv_a_timerfail.py: deferred_balance_timer after failed start: None
+[r3final43] adv_a_timerfail.py: 1 s later, after another schedule call: writes 4 timer obj still False pending (urgent, significant, MiB): (False, False, 0)
+[r3final43] adv_a_timerfail.py: next do_balance() from an event: writes 4 pending: (False, False, 0)
+[r3final43] adv_b_flagpoll.py: 5.0 s (= 10 intervals) without meminfo events: timer threads run: 1 target writes: 4 pending: (False, False, 0) threads alive: 1
+[r3final43] adv_b_flagpoll.py: after one meminfo event: writes 4 pending: (False, False, 0) timer: None deferred: None timers run total: 1
+[r3final43] adv_f_avail.py: after initial balance: file 9547 MiB, recomputed from refreshed state 9547 MiB
+[r3final43] adv_f_avail.py: after the applied balance that re-spreads a stopped qube: file 10458 MiB, true 10458 MiB, error +0 MiB
+[r3final43] adv_f_avail.py: after the next (skipped) decision: file 10458 MiB, true 10458 MiB
+[r3series43] adv_a_timerfail.py: deferred_balance_timer after failed start: None
+[r3series43] adv_a_timerfail.py: 1 s later, after another schedule call: writes 4 timer obj still False pending (urgent, significant, MiB): (False, False, 0)
+[r3series43] adv_a_timerfail.py: next do_balance() from an event: writes 4 pending: (False, False, 0)
+[r3series43] adv_b_flagpoll.py: 5.0 s (= 10 intervals) without meminfo events: timer threads run: 1 target writes: 4 pending: (False, False, 0) threads alive: 1
+[r3series43] adv_b_flagpoll.py: after one meminfo event: writes 4 pending: (False, False, 0) timer: None deferred: None timers run total: 1
+[r3series43] adv_f_avail.py: after initial balance: file 9547 MiB, recomputed from refreshed state 9547 MiB
+[r3series43] adv_f_avail.py: after the applied balance that re-spreads a stopped qube: file 10458 MiB, true 10458 MiB, error +0 MiB
+[r3series43] adv_f_avail.py: after the next (skipped) decision: file 10458 MiB, true 10458 MiB

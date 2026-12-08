@@ -1,0 +1,41 @@
+qmemman: do not re-balance surplus memory on every meminfo update
+
+do_balance() runs on every meminfo update (a qube's used memory changed
+by 30 MB) and recomputes the targets of all qubes proportionally to
+pref_mem(). A small change in one qube therefore re-targets every qube,
+and with plenty of free memory the transfer is amplified by
+total/sum(pref). On real machines this moves GiBs of memory back and
+forth per minute; the debug log attached to QubesOS/qubes-issues#11121
+shows 4.3 balances/s, 2.2 GiB/s of target changes and qmemmand sleeping
+in the do_balance() wait loop (with GLOBAL_LOCK held) 78% of the time,
+while the balloon drivers in the qubes burn CPU following the targets.
+
+Two things make it worse than intended:
+
+- is_balance_req_significant() adds abs(xenfree - XEN_FREE_MEM_LEFT),
+  but balance() leaves 0.1% of the balanced memory free on purpose (and
+  any memory no qube can take because all are at their maxmem). The
+  fixed 150 MiB threshold thus shrinks with RAM (by ~65 MiB on 64 GiB,
+  to nothing at ~150 GiB), and unassignable free memory makes every
+  update significant. Count the net memory the request takes from (or
+  gives back to) Xen free memory instead.
+
+- Requests that only redistribute surplus memory are applied
+  immediately. Apply them at most once per
+  MIN_SURPLUS_BALANCE_INTERVAL_S (5s): the first one after a quiet
+  period is applied at once, later ones are postponed to the end of the
+  interval (later updates do not move it) and recomputed then from the
+  current state, from a timer in qmemmand. Requests that give memory to
+  a qube below its pref_mem(), requests made when Xen free memory is
+  too low and requests made when there is not enough memory for every
+  qube's pref_mem() are still applied immediately. do_balloon() (VM
+  start) is not changed.
+
+Write qmemman-avail-mem also when a balance is skipped or postponed, so
+it stays current, and when do_balance() stops waiting for a slow donor,
+schedule the rest of the balance instead of waiting for the next
+meminfo update.
+
+Related to QubesOS/qubes-issues#11121
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

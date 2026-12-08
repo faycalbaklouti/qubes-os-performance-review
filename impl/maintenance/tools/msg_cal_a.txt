@@ -1,0 +1,16 @@
+vmupdate: accept only finite progress values from qubes
+
+qubes-vm-update reads the update progress of a qube from the agent's
+stderr with float(), which also accepts "nan", "inf", "-Infinity" or
+"1e999". Such values were passed on as progress: added to the progress
+bars, which then stayed at nan, and printed as "<qube> updating inf" by
+--just-print-progress, which makes int(float(...)) in the updater GUI
+raise OverflowError. A line of only spaces made the stderr reader fail
+with IndexError.
+
+Take as progress only a finite number at the end of the line, limited
+to 0-100. Other lines are passed on as text, like any other line that
+is not progress. Progress from a well-behaving agent (0.00-100.00) is
+handled as before.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

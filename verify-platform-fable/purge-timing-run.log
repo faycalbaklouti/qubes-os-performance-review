@@ -1,0 +1,51 @@
+
+### 2026-12-08T03:01:28Z create throwaway qubes
+9fd66a4e9390d45fb84c7624f1bce68b404188af72d6a268963709d96c6f289b  /root/pb/xen-blkback-patched.ko
+
+### 2026-12-08T03:02:43Z [stock] load module, create loop device
+module: taint=0 has_poll=0
+/dev/loop0
+
+### 2026-12-08T03:02:53Z [stock] attached; wait 75 s so that grants from the initial probing are gone
+big read cpu0 ok
+big read cpu1 ok
+single 4k read cpu0 ok (5 s later)
+single 4k read cpu1 ok (5 s later)
+# per-thread wakeups/s over 80.0s: 266.xvdi-0=9.59 266.xvdi-1=9.61
+# total wakeups/s: 19.20
+[stock] request completions (xen_blkbk_unmap_prepare): 258; frontend event times (x count): 155.5(x5) 155.6(x11) 160.7(x2) 
+[stock] frontend events: 18, first 155.518032 last 160.679027
+[stock] purge work at 215.658694 = last event + 54.980 s (kworker/1:1-35)
+[stock] purge work at 215.672640 = last event + 54.994 s (kworker/1:1-35)
+[stock] purge work at 220.769145 = last event + 60.090 s (kworker/1:1-35)
+[stock] purge work at 220.770579 = last event + 60.092 s (kworker/0:0-9)
+[stock] ring thread wake-ups after the last frontend event: 1533
+266.xvdi-0@+0.507 266.xvdi-1@+0.522 266.xvdi-0@+0.612 266.xvdi-1@+0.626 266.xvdi-0@+0.715 266.xvdi-1@+0.732 266.xvdi-0@+0.819 266.xvdi-1@+0.835 266.xvdi-0@+0.923 266.xvdi-1@+0.938 266.xvdi-0@+1.030 266.xvdi-1@+1.042 266.xvdi-0@+1.138 266.xvdi-1@+1.146 266.xvdi-0@+1.242 266.xvdi-1@+1.250 266.xvdi-0@+1.346 266.xvdi-1@+1.354 266.xvdi-0@+1.450 266.xvdi-1@+1.458 266.xvdi-0@+1.554 266.xvdi-1@+1.562 266.xvdi-0@+1.658 266.xvdi-1@+1.666 266.xvdi-0@+1.763 266.xvdi-1@+1.770 266.xvdi-0@+1.866 266.xvdi-1@+1.875 266.xvdi-0@+1.971 266.xvdi-1@+1.978 266.xvdi-0@+2.075 266.xvdi-1@+2.082 266.xvdi-0@+2.180 266.xv
+
+
+### 2026-12-08T03:05:41Z [patched] load module, create loop device
+module: taint=12288 has_poll=5
+/dev/loop0
+
+### 2026-12-08T03:05:50Z [patched] attached; wait 75 s so that grants from the initial probing are gone
+big read cpu0 ok
+big read cpu1 ok
+single 4k read cpu0 ok (5 s later)
+single 4k read cpu1 ok (5 s later)
+# per-thread wakeups/s over 80.0s: 266.xvdi-0=0.05 266.xvdi-1=0.05
+# total wakeups/s: 0.10
+[patched] request completions (xen_blkbk_unmap_prepare): 258; frontend event times (x count): 332.8(x6) 332.9(x10) 338.0(x2) 
+[patched] frontend events: 18, first 332.807123 last 337.985237
+[patched] purge work at 395.026416 = last event + 57.041 s (kworker/0:0-9)
+[patched] purge work at 395.037045 = last event + 57.052 s (kworker/1:2-230)
+[patched] purge work at 398.032842 = last event + 60.048 s (kworker/0:0-9)
+[patched] purge work at 398.034946 = last event + 60.050 s (kworker/1:2-230)
+[patched] ring thread wake-ups after the last frontend event: 8
+266.xvdi-0@+57.041 266.xvdi-1@+57.047 266.xvdi-0@+57.154 266.xvdi-1@+57.160 266.xvdi-0@+60.047 266.xvdi-1@+60.050 266.xvdi-1@+60.153 266.xvdi-0@+60.153 
+
+stock restored; problems in kernel log: 5
+
+### 2026-12-08T03:08:38Z purge-timing done
+
+### 2026-12-08T03:08:38Z cleanup
+remaining pb-verify-pf qubes: 0

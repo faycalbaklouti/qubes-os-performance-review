@@ -1,0 +1,23 @@
+glib   hz=0: vchan-events/s=0 write-cb/s=172 stream-writes/s=172 bytes/s=176896 | main-thread read()/s=518 write()/s=4141
+native hz=0: vchan-events/s=0 write-cb/s=130 stream-writes/s=130 bytes/s=132992 | main-thread read()/s=389 write()/s=648
+glib   hz=47: vchan-events/s=47 write-cb/s=130 stream-writes/s=130 bytes/s=132992 | main-thread read()/s=483 write()/s=3486
+native hz=47: vchan-events/s=47 write-cb/s=130 stream-writes/s=130 bytes/s=132992 | main-thread read()/s=481 write()/s=648
+glib   hz=172: vchan-events/s=170 write-cb/s=130 stream-writes/s=130 bytes/s=132992 | main-thread read()/s=728 write()/s=4468
+native hz=172: vchan-events/s=169 write-cb/s=130 stream-writes/s=130 bytes/s=132992 | main-thread read()/s=725 write()/s=648
+== strace -c (main thread only, hz=47, 5 s)
+-- glib
+14508 write
+2558 poll
+1050 recvmsg
+2088 read
+1048 sendto
+1 sendmsg
+21253 total
+-- native
+1274 ppoll
+2641 write
+2075 read
+1050 recvmsg
+1049 sendto
+1 sendmsg
+8090 total

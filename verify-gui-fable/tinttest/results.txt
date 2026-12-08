@@ -1,0 +1,15 @@
+# source-bound test: real stock / patched gui-daemon/trayicon.c linked against mockx.c (mock X server with real bounds checks)
+== stock, partial updates
+calls=134400 window_hash=0da5294313f5adf5 put_pixels=30898641 uploaded_pixels=142676412 xerrors=0 pixmap_leaks=0 live_pixmap=0
+== patched, partial updates
+calls=134400 window_hash=0da5294313f5adf5 put_pixels=30898641 uploaded_pixels=30898641 xerrors=0 pixmap_leaks=0 live_pixmap=0
+== stock, all 2^24 colours x 14 labels x reduce_saturation x whitehack + partial updates
+calls=6776 window_hash=8b1c96dd84d6f764 put_pixels=940990322 uploaded_pixels=946316546 xerrors=0 pixmap_leaks=0 live_pixmap=0
+== patched, same
+calls=6776 window_hash=8b1c96dd84d6f764 put_pixels=940990322 uploaded_pixels=940990322 xerrors=0 pixmap_leaks=0 live_pixmap=0
+== mutant 1 (LUT index off by one for max>200): must differ
+calls=134400 window_hash=df44943fea33dcf9 put_pixels=30898641 uploaded_pixels=30898641 xerrors=0 pixmap_leaks=0 live_pixmap=0
+== mutant 2 (uploads from 0,0 instead of x,y): must differ
+calls=134400 window_hash=7261583f37b1eba5 put_pixels=30898641 uploaded_pixels=30898641 xerrors=0 pixmap_leaks=0 live_pixmap=0
+== reporter tint_eq.c re-run (gcc -O2)
+exhaustive check: 671088640 pixels (all 2^24 RGB x 10 labels x reduce_saturation x whitehack): 0 mismatches

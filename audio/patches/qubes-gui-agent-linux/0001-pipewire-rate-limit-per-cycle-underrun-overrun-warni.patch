@@ -1,0 +1,117 @@
+From 7a935db9d772a9947bc13bf51e78df53c67cdc54 Mon Sep 17 00:00:00 2001
+From: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:00:57 +0000
+Subject: [PATCH 1/2] pipewire: rate-limit per-cycle underrun/overrun warnings
+
+capture_stream_process() logged "Underrun: asked to read N bytes, but only
+0 available" on every graph cycle while an application records and no
+microphone is attached to the qube, which is the default state.  Browsers
+and call applications keep such a stream open for the whole call, so the
+journal gets one warning per cycle (23-190 per second depending on the
+quantum; 19/s measured in a test qube).  The same applies to the playback
+"Overrun" and "out of capture buffers" warnings while dom0 or PipeWire
+stalls.
+
+Log the first occurrence and then at most one message every 10 seconds per
+stream and kind, including the number of suppressed messages.  Audio
+handling is unchanged.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ pipewire/qubes-pw-module.c | 52 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 49 insertions(+), 3 deletions(-)
+
+diff --git a/pipewire/qubes-pw-module.c b/pipewire/qubes-pw-module.c
+index 78c8bb8..cdf2d74 100644
+--- a/pipewire/qubes-pw-module.c
++++ b/pipewire/qubes-pw-module.c
+@@ -226,6 +226,33 @@ struct rate_match {
+     struct spa_io_rate_match *rate_match;
+ };
+ 
++/** Rate limit for warnings that would otherwise be logged on every graph
++ * cycle, e.g. "Underrun" while an application records but no microphone
++ * is attached to the qube (the default). */
++struct log_limit {
++    /** Time of the last message that was logged, 0 if none yet. */
++    uint64_t last;
++    /** Number of messages suppressed since then. */
++    uint32_t suppressed;
++};
++
++#define QUBES_LOG_LIMIT_INTERVAL_NS (10 * SPA_NSEC_PER_SEC)
++
++/** Returns true if a message may be logged at time @now, and stores the
++ * number of messages suppressed since the previous one in @suppressed. */
++static bool log_limit_check(struct log_limit *l, uint64_t now, uint32_t *suppressed)
++{
++    if (l->last != 0 && now - l->last < QUBES_LOG_LIMIT_INTERVAL_NS) {
++        if (l->suppressed < UINT32_MAX)
++            l->suppressed++;
++        return false;
++    }
++    *suppressed = l->suppressed;
++    l->suppressed = 0;
++    l->last = now;
++    return true;
++}
++
+ struct qubes_stream {
+     // Stream properties.  Immutable after init.
+     struct pw_properties *stream_props;
+@@ -260,6 +287,8 @@ struct qubes_stream {
+     uint64_t next_time;
+     struct spa_source timer;
+     struct rate_match rm;
++    // Rate limits for per-cycle warnings.  Accessed on realtime thread only.
++    struct log_limit xrun_log, nobuf_log;
+ };
+ 
+ static inline bool
+@@ -1194,7 +1223,14 @@ static void capture_stream_process(void *d)
+     uint32_t bytes_ready = 0, size;
+ 
+     if ((b = pw_stream_dequeue_buffer(stream->stream)) == NULL) {
+-        pw_log_warn("out of capture buffers: %m");
++        int err = errno;
++        uint32_t suppressed;
++
++        if (log_limit_check(&stream->nobuf_log, get_time_ns(stream->impl), &suppressed)) {
++            errno = err;
++            pw_log_warn("out of capture buffers: %m (%" PRIu32 " similar messages suppressed)",
++                        suppressed);
++        }
+         return;
+     }
+ 
+@@ -1233,7 +1269,12 @@ static void capture_stream_process(void *d)
+     buf->datas[0].chunk->size = size;
+ 
+     if (size > bytes_ready) {
+-        pw_log_warn("Underrun: asked to read %" PRIu32 " bytes, but only %d available", size, (int)bytes_ready);
++        uint32_t suppressed;
++
++        if (log_limit_check(&stream->xrun_log, get_time_ns(stream->impl), &suppressed))
++            pw_log_warn("Underrun: asked to read %" PRIu32 " bytes, but only %d available"
++                        " (%" PRIu32 " similar messages suppressed)",
++                        size, (int)bytes_ready, suppressed);
+         memset(dst + bytes_ready, 0, size - bytes_ready);
+         size = bytes_ready;
+     }
+@@ -1300,7 +1341,12 @@ static void playback_stream_process(void *d)
+     update_rate(&stream->rm, (uint32_t)ready, pw_stream_is_driving(stream->stream), stream->direction);
+ 
+     if (size > (uint32_t)ready) {
+-        pw_log_warn("Overrun: asked to write %" PRIu32 " bytes, but can only write %d", size, ready);
++        uint32_t suppressed;
++
++        if (log_limit_check(&stream->xrun_log, get_time_ns(impl), &suppressed))
++            pw_log_warn("Overrun: asked to write %" PRIu32 " bytes, but can only write %d"
++                        " (%" PRIu32 " similar messages suppressed)",
++                        size, ready, suppressed);
+         process_control_commands(impl);
+         size = (uint32_t)ready;
+     }
+-- 
+2.43.0
+

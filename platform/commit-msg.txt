@@ -1,0 +1,40 @@
+xen-blkback: don't wake up idle ring threads every 100 ms
+
+Every blkback ring thread waits for requests with a 100 ms timeout
+(LRU_INTERVAL) so that it can purge persistent grants, trim its free page
+pool and notice a resize of the backing device.  An idle ring therefore
+wakes up about 10 times per second even when there is nothing to do.
+A dom0 serving a desktop with many guests has one such thread per
+ring: guests x disks x queues (a 4 vCPU guest with 4 disks alone has 16),
+i.e. hundreds of timer wakeups and remote-wakeup IPIs per second.
+
+Only do the periodic housekeeping while it can have an effect:
+
+ - While requests are in flight, purge work is pending, the free page
+   pool is above max_buffer_pages, a memory-pressure squeeze is active,
+   the grant tree overflowed or log_stats is set, keep the LRU_INTERVAL
+   timeout, as before.
+ - Otherwise, if unused persistent grants remain, sleep until the oldest
+   one expires (computed by purge_persistent_gnt() while it already walks
+   the tree), so persistent_grant_unused_seconds keeps its meaning.
+ - Otherwise sleep without a timeout.
+
+Things that used to be noticed by the periodic wake-up now wake the
+thread explicitly:
+
+ - reclaim_memory() (memory pressure) kicks rings whose free page pool is
+   not empty, so the squeeze is applied promptly even on idle rings
+   (before, an idle ring only saw the 10 ms squeeze window by chance).
+ - Online resize of the backing device is detected by one delayed work
+   that polls the size of all VBDs every 100 ms and kicks ring 0 of a VBD
+   whose size changed; the resize itself is still done by the ring
+   thread, so the latency of resize detection is unchanged.
+
+As the thread may now sleep indefinitely, wait in a freezable state so
+that it can still be frozen for system suspend.
+
+Runtime changes of persistent_grant_unused_seconds, max_persistent_grants,
+max_buffer_pages and log_stats take effect at the next wake-up of a ring
+instead of within 100 ms.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

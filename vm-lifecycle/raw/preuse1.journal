@@ -1,0 +1,154 @@
+1796692716.425031 dom0 qubesd[1542263]: INFO: vm.disp1980: Requesting preloaded qube
+1796692716.426714 dom0 qubesd[1542263]: INFO: vm.pb-start-2: Removing qube(s) from preloaded list because qube was requested: 'disp1980'
+1796692716.438221 dom0 qubesd[1542263]: INFO: vm.disp1980: Unpaused preloaded qube will be marked as used
+1796692716.438221 dom0 qubesd[1542263]: INFO: vm.disp1980: Using preloaded qube
+1796692716.535565 dom0 qubesd[1542263]: INFO: Updating appmenus for 'disp1980' in 'dom0'
+1796692716.539892 dom0 qubesd[1542263]: INFO: vm.pb-start-2: Received preload event 'used' for dispvm 'disp1980' with a delay of 3.0 second(s)
+1796692716.579986 dom0 runuser[2483376]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692717.253047 dom0 runuser[2483376]: pam_unix(runuser:session): session closed for user user
+1796692719.541263 dom0 qubesd[1542263]: INFO: vm.pb-start-2: Preloading '1' qube(s)
+1796692719.547119 dom0 qubesd[1542263]: INFO: vm.disp2200: Marking preloaded qube
+1796692719.551752 dom0 qubesd[1542263]: INFO: vm.disp2200: Creating directory: /var/lib/qubes/appvms/disp2200
+1796692719.551752 dom0 qubesd[1542263]: INFO: Updating appmenus for 'disp2200' in 'dom0'
+1796692719.554816 dom0 qubesd[1542263]: INFO: Removing appmenus for 'disp2200' in 'dom0'
+1796692719.559665 dom0 qubesd[1542263]: INFO: Updating appmenus for 'disp2200' in 'dom0'
+1796692719.592448 dom0 runuser[2483464]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692719.608167 dom0 runuser[2483465]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692719.628856 dom0 runuser[2483466]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692720.177804 dom0 runuser[2483465]: pam_unix(runuser:session): session closed for user user
+1796692720.514598 dom0 runuser[2483466]: pam_unix(runuser:session): session closed for user user
+1796692720.529067 dom0 runuser[2483464]: pam_unix(runuser:session): session closed for user user
+1796692720.642164 dom0 qubesd[1542263]: INFO: vm.disp2200: Starting qube disp2200
+1796692722.797263 dom0 qubesd[1542263]: INFO: vm.disp2200: Setting Qubes DB info for the qube
+1796692722.797263 dom0 qubesd[1542263]: INFO: vm.disp2200: Starting Qubes DB
+1796692722.819451 dom0 runuser[2483819]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692722.833826 dom0 runuser[2483819]: pam_unix(runuser:session): session closed for user user
+1796692722.855872 dom0 qubesd[1542263]: INFO: vm.disp2200: Activating qube
+1796692722.885755 dom0 runuser[2483838]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692800.664979 dom0 runuser[2482951]: pam_unix(runuser:session): session closed for user user
+1796692800.677542 dom0 qubesd[1542263]: ERROR: vm.pb-net-1: Start failed: Cannot connect to qrexec agent for 120 seconds, see /var/log/xen/console/guest-pb-net-1.log for details
+1796692831.050802 dom0 qubesd[1542263]: INFO: Removing appmenus for 'pb-start-1' in 'dom0'
+1796692831.079339 dom0 runuser[2485642]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692831.769231 dom0 runuser[2482557]: pam_unix(runuser:session): session closed for user user
+1796692831.803346 dom0 qubesd[1542263]: ERROR: vm.pb-platform-2: Start failed: Cannot connect to qrexec agent for 900 seconds, see /var/log/xen/console/guest-pb-platform-2.log for details
+1796692835.242161 dom0 runuser[2485642]: pam_unix(runuser:session): session closed for user user
+1796692835.297635 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Removing volume root: qubes_dom0/vm-pb-start-1-root
+1796692835.297635 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Removing volume private: qubes_dom0/vm-pb-start-1-private
+1796692835.297635 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Removing volume volatile: qubes_dom0/vm-pb-start-1-volatile
+1796692835.297635 dom0 qubesd[1542263]: INFO: vm.pb-start-1: Removing volume kernel: 6.18.64-1.fc41
+1796692836.349733 dom0 qubesd[1542263]: INFO: vm.pb-start-2: Removing excess qube(s) from preloaded list because local feature was deleted: 'disp2200'
+1796692836.549075 dom0 runuser[2483838]: pam_unix(runuser:session): session closed for user user
+1796692836.603585 dom0 qubesd[1542263]: ERROR: vm.disp2200: Start failed: Cannot connect to qrexec agent for 600 seconds, see /var/log/xen/console/guest-disp2200.log for details
+1796692836.635364 dom0 qubesd[1542263]: ERROR: Task exception was never retrieved
+1796692836.635364 dom0 qubesd[1542263]: future: <Task finished name='Task-474725' coro=<Emitter.fire_event_async() done, defined at /usr/lib/python3.13/site-packages/qubes/events.py:212> exception=QubesVMError('Cannot connect to qrexec agent for 600 seconds, see /var/log/xen/console/guest-disp2200.log for details')>
+1796692836.635364 dom0 qubesd[1542263]: Traceback (most recent call last):
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/qubesvm.py", line 2177, in start_qrexec_daemon
+1796692836.635364 dom0 qubesd[1542263]:     await self.start_daemon(
+1796692836.635364 dom0 qubesd[1542263]:     ...<4 lines>...
+1796692836.635364 dom0 qubesd[1542263]:     )
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/qubesvm.py", line 2134, in start_daemon
+1796692836.635364 dom0 qubesd[1542263]:     raise subprocess.CalledProcessError(
+1796692836.635364 dom0 qubesd[1542263]:         p.returncode, command, output=stdout, stderr=stderr
+1796692836.635364 dom0 qubesd[1542263]:     )
+1796692836.635364 dom0 qubesd[1542263]: subprocess.CalledProcessError: Command '['runuser', '-u', 'user', '--', '/usr/sbin/qrexec-daemon', '-q', '-u', 'bf139abe-3f2b-4ac4-8fa0-bf1c032e6d2a', '--', '230', 'disp2200', 'user']' returned non-zero exit status 3.
+1796692836.635364 dom0 qubesd[1542263]: During handling of the above exception, another exception occurred:
+1796692836.635364 dom0 qubesd[1542263]: Traceback (most recent call last):
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/events.py", line 244, in fire_event_async
+1796692836.635364 dom0 qubesd[1542263]:     effect = task.result()
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py", line 534, in on_domain_preload_dispvm_used
+1796692836.635364 dom0 qubesd[1542263]:     await asyncio.gather(
+1796692836.635364 dom0 qubesd[1542263]:     ...<4 lines>...
+1796692836.635364 dom0 qubesd[1542263]:     )
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/dispvm.py", line 789, in from_appvm
+1796692836.635364 dom0 qubesd[1542263]:     dispvm = await cls.gen_disposable(appvm, preload=preload, **kwargs)
+1796692836.635364 dom0 qubesd[1542263]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/dispvm.py", line 836, in gen_disposable
+1796692836.635364 dom0 qubesd[1542263]:     await dispvm.start()
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/dispvm.py", line 997, in start
+1796692836.635364 dom0 qubesd[1542263]:     await super().start(**kwargs)
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/qubesvm.py", line 1562, in start
+1796692836.635364 dom0 qubesd[1542263]:     await self.start_qrexec_daemon()
+1796692836.635364 dom0 qubesd[1542263]:   File "/usr/lib/python3.13/site-packages/qubes/vm/qubesvm.py", line 2185, in start_qrexec_daemon
+1796692836.635364 dom0 qubesd[1542263]:     raise qubes.exc.QubesVMError(
+1796692836.635364 dom0 qubesd[1542263]:     ...<5 lines>...
+1796692836.635364 dom0 qubesd[1542263]:     )
+1796692836.635814 dom0 qubesd[1542263]: qubes.exc.QubesVMError: Cannot connect to qrexec agent for 600 seconds, see /var/log/xen/console/guest-disp2200.log for details
+1796692837.894583 dom0 qubesd[1542263]: INFO: Removing appmenus for 'disp2200' in 'dom0'
+1796692837.932971 dom0 runuser[2487003]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692838.331403 dom0 runuser[2487003]: pam_unix(runuser:session): session closed for user user
+1796692838.386952 dom0 qubesd[1542263]: INFO: vm.disp2200: Removing volume root: qubes_dom0/vm-disp2200-root
+1796692838.386952 dom0 qubesd[1542263]: INFO: vm.disp2200: Removing volume private: qubes_dom0/vm-disp2200-private
+1796692838.386952 dom0 qubesd[1542263]: INFO: vm.disp2200: Removing volume volatile: qubes_dom0/vm-disp2200-volatile
+1796692838.386952 dom0 qubesd[1542263]: INFO: vm.disp2200: Removing volume kernel: 6.18.64-1.fc41
+1796692844.028074 dom0 qubesd[1542263]: INFO: Removing appmenus for 'pb-platform-2' in 'dom0'
+1796692844.051998 dom0 runuser[2487218]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692844.595855 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Starting qube pb-net-1
+1796692846.647823 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Setting Qubes DB info for the qube
+1796692846.647823 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Starting Qubes DB
+1796692846.688012 dom0 runuser[2487874]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692846.726514 dom0 runuser[2487874]: pam_unix(runuser:session): session closed for user user
+1796692846.795514 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Activating qube
+1796692846.822075 dom0 runuser[2487893]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692848.124311 dom0 runuser[2487218]: pam_unix(runuser:session): session closed for user user
+1796692848.183071 dom0 qubesd[1542263]: INFO: vm.pb-platform-2: Removing volume root: qubes_dom0/vm-pb-platform-2-root
+1796692848.183071 dom0 qubesd[1542263]: INFO: vm.pb-platform-2: Removing volume private: qubes_dom0/vm-pb-platform-2-private
+1796692848.183071 dom0 qubesd[1542263]: INFO: vm.pb-platform-2: Removing volume volatile: qubes_dom0/vm-pb-platform-2-volatile
+1796692848.183071 dom0 qubesd[1542263]: INFO: vm.pb-platform-2: Removing volume kernel: 6.18.64-1.fc41
+1796692958.124821 dom0 runuser[2487893]: pam_unix(runuser:session): session closed for user user
+1796692958.168464 dom0 qubesd[1542263]: ERROR: vm.pb-net-1: Start failed: Cannot connect to qrexec agent for 300 seconds, see /var/log/xen/console/guest-pb-net-1.log for details
+1796692966.488624 dom0 qubesd[1542263]: INFO: Removing appmenus for 'pb-net-1' in 'dom0'
+1796692966.530563 dom0 runuser[2490286]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692970.103788 dom0 runuser[2490286]: pam_unix(runuser:session): session closed for user user
+1796692970.159762 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Removing volume root: qubes_dom0/vm-pb-net-1-root
+1796692970.159762 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Removing volume private: qubes_dom0/vm-pb-net-1-private
+1796692970.159762 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Removing volume volatile: qubes_dom0/vm-pb-net-1-volatile
+1796692970.159762 dom0 qubesd[1542263]: INFO: vm.pb-net-1: Removing volume kernel: 6.18.64-1.fc41
+1796692983.421450 dom0 qubesd[1542263]: INFO: vm.pb-net-2: Creating directory: /var/lib/qubes/appvms/pb-net-2
+1796692983.777697 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-net-2' in 'dom0'
+1796692983.810073 dom0 runuser[2491658]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692984.354568 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-net-2' in 'dom0'
+1796692984.388605 dom0 runuser[2491740]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692984.985997 dom0 runuser[2491658]: pam_unix(runuser:session): session closed for user user
+1796692985.520827 dom0 runuser[2491740]: pam_unix(runuser:session): session closed for user user
+1796692985.944321 dom0 qubesd[1542263]: INFO: vm.pb-net-2: Starting qube pb-net-2
+1796692988.056126 dom0 qubesd[1542263]: INFO: vm.pb-net-2: Setting Qubes DB info for the qube
+1796692988.056126 dom0 qubesd[1542263]: INFO: vm.pb-net-2: Starting Qubes DB
+1796692988.089822 dom0 runuser[2492196]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796692988.137964 dom0 runuser[2492196]: pam_unix(runuser:session): session closed for user user
+1796692988.175771 dom0 qubesd[1542263]: INFO: vm.pb-net-2: Activating qube
+1796692988.238614 dom0 runuser[2492200]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693050.474272 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Creating directory: /var/lib/qubes/appvms/pb-verify-1
+1796693050.878142 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-verify-1' in 'dom0'
+1796693050.922271 dom0 runuser[2492953]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693051.584045 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-verify-1' in 'dom0'
+1796693051.605937 dom0 runuser[2493018]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693052.186318 dom0 runuser[2492953]: pam_unix(runuser:session): session closed for user user
+1796693052.676459 dom0 runuser[2493018]: pam_unix(runuser:session): session closed for user user
+1796693055.179762 dom0 qubesd[1542263]: INFO: Removing appmenus for 'pb-verify-1' in 'dom0'
+1796693055.232904 dom0 runuser[2493269]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693058.519451 dom0 runuser[2493269]: pam_unix(runuser:session): session closed for user user
+1796693058.579758 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Removing volume root: qubes_dom0/vm-pb-verify-1-root
+1796693058.579758 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Removing volume private: qubes_dom0/vm-pb-verify-1-private
+1796693058.579758 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Removing volume volatile: qubes_dom0/vm-pb-verify-1-volatile
+1796693058.579758 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Removing volume kernel: 6.18.64-1.fc41
+1796693096.074043 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Creating directory: /var/lib/qubes/appvms/pb-verify-1
+1796693096.471345 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-verify-1' in 'dom0'
+1796693096.511279 dom0 runuser[2494631]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693097.157920 dom0 qubesd[1542263]: INFO: Updating appmenus for 'pb-verify-1' in 'dom0'
+1796693097.181779 dom0 runuser[2494698]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693097.722910 dom0 runuser[2494631]: pam_unix(runuser:session): session closed for user user
+1796693098.237636 dom0 runuser[2494698]: pam_unix(runuser:session): session closed for user user
+1796693098.381581 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Starting qube pb-verify-1
+1796693100.479102 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Setting Qubes DB info for the qube
+1796693100.479102 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Starting Qubes DB
+1796693100.525198 dom0 runuser[2495157]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693100.565940 dom0 runuser[2495157]: pam_unix(runuser:session): session closed for user user
+1796693100.615239 dom0 qubesd[1542263]: INFO: vm.pb-verify-1: Activating qube
+1796693100.653006 dom0 runuser[2495161]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693116.840904 dom0 qubesd[1542263]: INFO: Removing appmenus for 'disp1980' in 'dom0'
+1796693116.870964 dom0 runuser[2495547]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+1796693117.265217 dom0 runuser[2495547]: pam_unix(runuser:session): session closed for user user
+1796693117.322040 dom0 qubesd[1542263]: INFO: vm.disp1980: Removing volume root: qubes_dom0/vm-disp1980-root
+1796693117.322040 dom0 qubesd[1542263]: INFO: vm.disp1980: Removing volume private: qubes_dom0/vm-disp1980-private
+1796693117.322040 dom0 qubesd[1542263]: INFO: vm.disp1980: Removing volume volatile: qubes_dom0/vm-disp1980-volatile
+1796693117.322040 dom0 qubesd[1542263]: INFO: vm.disp1980: Removing volume kernel: 6.18.64-1.fc41

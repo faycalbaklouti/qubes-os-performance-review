@@ -1,0 +1,13 @@
+### state=mut-unbounded-read cc=gcc flags=san target=filecopy-test 2026-12-08T03:31:14Z host=ip-172-31-28-42 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+f20b374164873e3f4082447cdb1c2c282fb3292d870ab62bff6bc61021d6431b  crc32.c
+f9c225ebf35d787d481f7e16aca5fa1d13a74cdd9b90d8ecedda301dd71eecd3  copy-file.c
+6f9c535659b8adec35b7d48d6f6bd7be09b7c8eac56bf86a79087c8d0112114a  filecopy-test.c
+03bbaf8a6a5d1914e92ef197f53e626505a7e64c8f40c8ec39f695cc2cc23807  Makefile
+CFLAGS=-Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer LDFLAGS=-fsanitize=address,undefined (the Makefile adds -g -O2 -Wall -Wextra -Werror ...)
+filecopy-test: filecopy-test.c:257: test_copy_file_regular: Assertion `lseek(infd, 0, SEEK_CUR) == (off_t)size' failed.
+run-tests-s4.sh: line 56: 71330 Aborted                 (core dumped) LD_LIBRARY_PATH=.${rtdir:+:$rtdir} ./filecopy-test
+
+real	0m2.207s
+user	0m1.105s
+sys	0m0.007s
+exit status: 134

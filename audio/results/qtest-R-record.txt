@@ -1,0 +1,17 @@
+### qube R-record mode=record start=2026-12-08T01:22:23Z
+35	qubes-sink	PipeWire	s16le 2ch 44100Hz	SUSPENDED
+36	qubes-source	PipeWire	s16le 2ch 44100Hz	SUSPENDED
+# host=pb-audio-1 interval=44.0s
+#  wakeups/s  cpu_ms/s  rsysc/s  wsysc/s     pid     tid  thread            cmd
+       0.36     10.45     12.9      0.0    1315    1315  python3           python3 /tmp/threadprof.py 40 pipewire|wireplumber|pacork|journald
+       0.14      2.73      0.0      0.0     222     222  systemd-journal   /usr/lib/systemd/systemd-journald
+# per-process totals: wakeups/s cpu_ms/s pid cmd
+       0.36     10.45    1315  python3 /tmp/threadprof.py 40 pipewire|wireplumber|pacork|journald
+       0.14      2.73     222  /usr/lib/systemd/systemd-journald
+       0.00      0.00    1016  /usr/bin/pipewire-pulse
+       0.00      0.00     716  /usr/bin/pipewire
+       0.00      0.00     718  /usr/bin/wireplumber
+# evtchn irqs/s: 41=0.1 (evtchn:qrexec-agent)
+	Latency: 0 usec, configured 0 usec
+pipewire journal lines in profile window: 0
+### qube R-record end=2026-12-08T01:27:11Z

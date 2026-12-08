@@ -1,0 +1,23 @@
+# model test of write_data() (mock of libxenvchan write side; NOT a live test). t.c + real gui-common/txrx-vchan.c + double-buffer.c
+# gcc -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize=nonnull-attribute (stock write_data(NULL,0) passes NULL to memcpy with size 0)
+== guid-stock, light load: one 28-byte message, agent reads it at once
+seed=1 msgs=100000 bytes=2800000 identical_stream=yes lost_wakeup_states=0 notify_armed=100001 evtchn_from_agent=100000 vchan_writes=200000 partial_writes=0
+== guid-stock, congested: random sizes up to 12 KiB, 4 KiB ring, slow reader
+seed=1 msgs=150241 bytes=51597568 identical_stream=yes lost_wakeup_states=0 notify_armed=94456 evtchn_from_agent=94455 vchan_writes=187968 partial_writes=0
+seed=2 msgs=150085 bytes=52600555 identical_stream=yes lost_wakeup_states=0 notify_armed=95198 evtchn_from_agent=95197 vchan_writes=184322 partial_writes=0
+seed=3 msgs=149731 bytes=53258362 identical_stream=yes lost_wakeup_states=0 notify_armed=95609 evtchn_from_agent=95608 vchan_writes=183339 partial_writes=0
+seed=7 msgs=150049 bytes=52589484 identical_stream=yes lost_wakeup_states=0 notify_armed=94998 evtchn_from_agent=94997 vchan_writes=185494 partial_writes=0
+== guid, light load: one 28-byte message, agent reads it at once
+seed=1 msgs=100000 bytes=2800000 identical_stream=yes lost_wakeup_states=0 notify_armed=0 evtchn_from_agent=0 vchan_writes=200000 partial_writes=0
+== guid, congested: random sizes up to 12 KiB, 4 KiB ring, slow reader
+seed=1 msgs=150241 bytes=51597568 identical_stream=yes lost_wakeup_states=0 notify_armed=59263 evtchn_from_agent=59263 vchan_writes=384424 partial_writes=255712
+seed=2 msgs=150085 bytes=52600555 identical_stream=yes lost_wakeup_states=0 notify_armed=61715 evtchn_from_agent=61715 vchan_writes=387680 partial_writes=265061
+seed=3 msgs=149731 bytes=53258362 identical_stream=yes lost_wakeup_states=0 notify_armed=61937 evtchn_from_agent=61937 vchan_writes=387162 partial_writes=265750
+seed=7 msgs=150049 bytes=52589484 identical_stream=yes lost_wakeup_states=0 notify_armed=60656 evtchn_from_agent=60656 vchan_writes=385901 partial_writes=261053
+== guid-stock
+-> write_data() returned; poll() path would call vchan_at_eof (restart_guid)
+exit status 0
+== guid
+EOF
+-> process EXITED inside write_data() (vchan_at_eof/restart_guid not reached)
+exit status 0

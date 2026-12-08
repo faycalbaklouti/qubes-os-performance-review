@@ -1,0 +1,681 @@
+2026-12-08 02:34:27,018 qmemman.daemon[2561719]: MIN_PREFMEM=200000000 DOM0_MEM_BOOST=350000000 CACHE_FACTOR=1.3
+2026-12-08 02:34:27,027 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=0, total_available_mem=6450758141)
+2026-12-08 02:34:27,031 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=0, total_available_mem=6450758141)
+2026-12-08 02:34:27,034 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=2373743488, total_available_mem=8355204733)
+2026-12-08 02:34:27,041 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=2846404684, total_available_mem=12060127665)
+2026-12-08 02:34:27,041 qmemman.daemon.algo[2561719]: mem_left=8123821924 acceptors_count=1
+2026-12-08 02:34:27,047 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=3823398988, total_available_mem=15260717489)
+2026-12-08 02:34:27,047 qmemman.daemon.algo[2561719]: mem_left=8218878869 acceptors_count=1
+2026-12-08 02:34:27,050 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=4139319372, total_available_mem=16500941233)
+2026-12-08 02:34:27,050 qmemman.daemon.algo[2561719]: mem_left=8202968872 acceptors_count=1
+2026-12-08 02:34:27,053 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6450758141, total_mem_pref=4481565567, total_available_mem=17714839166)
+2026-12-08 02:34:27,053 qmemman.daemon.algo[2561719]: mem_left=8210273095 acceptors_count=2
+2026-12-08 02:34:27,053 qmemman.systemstate[2561719]: stat: dom '0' act=4278190080 pref=2373743488 last_target=4278190080
+2026-12-08 02:34:27,053 qmemman.systemstate[2561719]: stat: dom '5' act=4177584128 pref=472661196 last_target=4177526784
+2026-12-08 02:34:27,053 qmemman.systemstate[2561719]: stat: dom '6' act=4177584128 pref=976994304 last_target=4177526784
+2026-12-08 02:34:27,053 qmemman.systemstate[2561719]: stat: dom '218' act=1556144128 pref=315920384 last_target=1556086784
+2026-12-08 02:34:27,053 qmemman.systemstate[2561719]: stat: dom '255' act=1556144128 pref=342246195 last_target=1556086784
+2026-12-08 02:34:27,053 qmemman.systemstate[2561719]: stat: xenfree=6503186941 memset_reqs=[('0', 4294967296), ('5', 4194304000), ('6', 4194304000), ('218', 1572864000), ('255', 1572864000)]
+2026-12-08 02:34:27,054 qmemman.systemstate[2561719]: mem-set domain 0 to 4294967296
+2026-12-08 02:34:27,054 qmemman.systemstate[2561719]: mem-set domain 5 to 4194304000
+2026-12-08 02:34:27,055 qmemman.systemstate[2561719]: mem-set domain 6 to 4194304000
+2026-12-08 02:34:27,056 qmemman.systemstate[2561719]: mem-set domain 218 to 1572864000
+2026-12-08 02:34:27,057 qmemman.systemstate[2561719]: mem-set domain 255 to 1572864000
+2026-12-08 02:34:27,061 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4901734885, total_available_mem=19375101976)
+2026-12-08 02:34:27,061 qmemman.daemon.algo[2561719]: mem_left=8209827164 acceptors_count=3
+2026-12-08 02:34:40,060 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4983103154, total_available_mem=19293733707)
+2026-12-08 02:34:40,060 qmemman.daemon.algo[2561719]: mem_left=8255278304 acceptors_count=2
+2026-12-08 02:34:41,381 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905361074, total_available_mem=19371475787)
+2026-12-08 02:34:41,381 qmemman.daemon.algo[2561719]: mem_left=8196319984 acceptors_count=3
+2026-12-08 02:34:43,113 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4970797541, total_available_mem=19306039320)
+2026-12-08 02:34:43,113 qmemman.daemon.algo[2561719]: mem_left=8245777039 acceptors_count=2
+2026-12-08 02:34:44,030 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905275877, total_available_mem=19371560984)
+2026-12-08 02:34:44,030 qmemman.daemon.algo[2561719]: mem_left=8196637106 acceptors_count=3
+2026-12-08 02:34:45,254 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4945259800, total_available_mem=19331577061)
+2026-12-08 02:34:45,254 qmemman.daemon.algo[2561719]: mem_left=8225908246 acceptors_count=2
+2026-12-08 02:34:45,355 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5037735602, total_available_mem=19239101259)
+2026-12-08 02:34:45,356 qmemman.daemon.algo[2561719]: mem_left=8296899988 acceptors_count=2
+2026-12-08 02:34:46,574 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905243928, total_available_mem=19371592933)
+2026-12-08 02:34:46,574 qmemman.daemon.algo[2561719]: mem_left=8196756029 acceptors_count=3
+2026-12-08 02:34:47,697 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4995392792, total_available_mem=19281444069)
+2026-12-08 02:34:47,697 qmemman.daemon.algo[2561719]: mem_left=8264720518 acceptors_count=2
+2026-12-08 02:34:48,308 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905286527, total_available_mem=19371550334)
+2026-12-08 02:34:48,309 qmemman.daemon.algo[2561719]: mem_left=8196597463 acceptors_count=3
+2026-12-08 02:34:48,923 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5026846386, total_available_mem=19249990475)
+2026-12-08 02:34:48,923 qmemman.daemon.algo[2561719]: mem_left=8288676239 acceptors_count=2
+2026-12-08 02:34:50,045 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905547442, total_available_mem=19371289419)
+2026-12-08 02:34:50,045 qmemman.daemon.algo[2561719]: mem_left=8195626323 acceptors_count=3
+2026-12-08 02:34:51,787 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4959913650, total_available_mem=19316923211)
+2026-12-08 02:34:51,787 qmemman.daemon.algo[2561719]: mem_left=8237334205 acceptors_count=2
+2026-12-08 02:34:53,324 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905350424, total_available_mem=19371486437)
+2026-12-08 02:34:53,324 qmemman.daemon.algo[2561719]: mem_left=8196359626 acceptors_count=3
+2026-12-08 02:34:54,243 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4999519512, total_available_mem=19277317349)
+2026-12-08 02:34:54,243 qmemman.daemon.algo[2561719]: mem_left=8267880695 acceptors_count=2
+2026-12-08 02:34:55,669 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905323800, total_available_mem=19371513061)
+2026-12-08 02:34:55,669 qmemman.daemon.algo[2561719]: mem_left=8196458725 acceptors_count=3
+2026-12-08 02:34:56,287 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4965201176, total_available_mem=19311635685)
+2026-12-08 02:34:56,287 qmemman.daemon.algo[2561719]: mem_left=8241440459 acceptors_count=2
+2026-12-08 02:34:56,390 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5014551423, total_available_mem=19262285438)
+2026-12-08 02:34:56,390 qmemman.daemon.algo[2561719]: mem_left=8279347912 acceptors_count=2
+2026-12-08 02:34:56,897 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905446271, total_available_mem=19371390590)
+2026-12-08 02:34:56,897 qmemman.daemon.algo[2561719]: mem_left=8196002874 acceptors_count=3
+2026-12-08 02:34:57,513 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5054141311, total_available_mem=19222695550)
+2026-12-08 02:34:57,513 qmemman.daemon.algo[2561719]: mem_left=8309222989 acceptors_count=2
+2026-12-08 02:34:58,021 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905297176, total_available_mem=19371539685)
+2026-12-08 02:34:58,021 qmemman.daemon.algo[2561719]: mem_left=8196557826 acceptors_count=3
+2026-12-08 02:34:59,858 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4969061656, total_available_mem=19307775205)
+2026-12-08 02:34:59,858 qmemman.daemon.algo[2561719]: mem_left=8244432960 acceptors_count=2
+2026-12-08 02:35:01,901 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905371723, total_available_mem=19371465138)
+2026-12-08 02:35:01,901 qmemman.daemon.algo[2561719]: mem_left=8196280348 acceptors_count=3
+2026-12-08 02:35:03,536 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5051430987, total_available_mem=19225405874)
+2026-12-08 02:35:03,536 qmemman.daemon.algo[2561719]: mem_left=8307192672 acceptors_count=2
+2026-12-08 02:35:04,354 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4939823179, total_available_mem=19337013682)
+2026-12-08 02:35:04,354 qmemman.daemon.algo[2561719]: mem_left=8221651940 acceptors_count=2
+2026-12-08 02:35:05,582 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5045967743, total_available_mem=19230869118)
+2026-12-08 02:35:05,582 qmemman.daemon.algo[2561719]: mem_left=8303093503 acceptors_count=2
+2026-12-08 02:35:07,007 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4905393023, total_available_mem=19371443838)
+2026-12-08 02:35:07,007 qmemman.daemon.algo[2561719]: mem_left=8196201066 acceptors_count=3
+2026-12-08 02:35:08,028 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4994913560, total_available_mem=19281923301)
+2026-12-08 02:35:08,028 qmemman.daemon.algo[2561719]: mem_left=8264353191 acceptors_count=2
+2026-12-08 02:35:09,662 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902043723, total_available_mem=19374793138)
+2026-12-08 02:35:09,662 qmemman.daemon.algo[2561719]: mem_left=8208675995 acceptors_count=3
+2026-12-08 02:35:11,695 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4959397144, total_available_mem=19317439717)
+2026-12-08 02:35:11,695 qmemman.daemon.algo[2561719]: mem_left=8236932621 acceptors_count=2
+2026-12-08 02:35:12,821 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902182168, total_available_mem=19374654693)
+2026-12-08 02:35:12,821 qmemman.daemon.algo[2561719]: mem_left=8208160001 acceptors_count=3
+2026-12-08 02:35:14,660 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4973055256, total_available_mem=19303781605)
+2026-12-08 02:35:14,660 qmemman.daemon.algo[2561719]: mem_left=8247523762 acceptors_count=2
+2026-12-08 02:35:15,480 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902096971, total_available_mem=19374739890)
+2026-12-08 02:35:15,480 qmemman.daemon.algo[2561719]: mem_left=8208477532 acceptors_count=3
+2026-12-08 02:35:17,529 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5007203199, total_available_mem=19269633662)
+2026-12-08 02:35:17,529 qmemman.daemon.algo[2561719]: mem_left=8273750861 acceptors_count=2
+2026-12-08 02:35:18,240 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902080997, total_available_mem=19374755864)
+2026-12-08 02:35:18,240 qmemman.daemon.algo[2561719]: mem_left=8208537070 acceptors_count=3
+2026-12-08 02:35:19,256 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5044066789, total_available_mem=19232770072)
+2026-12-08 02:35:19,256 qmemman.daemon.algo[2561719]: mem_left=8301665100 acceptors_count=2
+2026-12-08 02:35:21,196 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902166194, total_available_mem=19374670667)
+2026-12-08 02:35:21,196 qmemman.daemon.algo[2561719]: mem_left=8208219535 acceptors_count=3
+2026-12-08 02:35:22,325 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4949956274, total_available_mem=19326880587)
+2026-12-08 02:35:22,325 qmemman.daemon.algo[2561719]: mem_left=8229577565 acceptors_count=2
+2026-12-08 02:35:23,347 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902112946, total_available_mem=19374723915)
+2026-12-08 02:35:23,347 qmemman.daemon.algo[2561719]: mem_left=8208417993 acceptors_count=3
+2026-12-08 02:35:24,770 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5042708965, total_available_mem=19234127896)
+2026-12-08 02:35:24,771 qmemman.daemon.algo[2561719]: mem_left=8300644154 acceptors_count=2
+2026-12-08 02:35:26,604 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902027749, total_available_mem=19374809112)
+2026-12-08 02:35:26,605 qmemman.daemon.algo[2561719]: mem_left=8208735533 acceptors_count=3
+2026-12-08 02:35:27,832 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4954237413, total_available_mem=19322599448)
+2026-12-08 02:35:27,832 qmemman.daemon.algo[2561719]: mem_left=8232916326 acceptors_count=2
+2026-12-08 02:35:27,937 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5059098699, total_available_mem=19217738162)
+2026-12-08 02:35:27,937 qmemman.daemon.algo[2561719]: mem_left=8312930962 acceptors_count=2
+2026-12-08 02:35:29,669 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5011441739, total_available_mem=19265395122)
+2026-12-08 02:35:29,670 qmemman.daemon.algo[2561719]: mem_left=8276981307 acceptors_count=2
+2026-12-08 02:35:29,771 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902176843, total_available_mem=19374660018)
+2026-12-08 02:35:29,771 qmemman.daemon.algo[2561719]: mem_left=8208179846 acceptors_count=3
+2026-12-08 02:35:31,000 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5026319231, total_available_mem=19250517630)
+2026-12-08 02:35:31,000 qmemman.daemon.algo[2561719]: mem_left=8288277217 acceptors_count=2
+2026-12-08 02:35:32,124 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902091647, total_available_mem=19374745214)
+2026-12-08 02:35:32,124 qmemman.daemon.algo[2561719]: mem_left=8208497376 acceptors_count=3
+2026-12-08 02:35:32,944 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5052266981, total_available_mem=19224569880)
+2026-12-08 02:35:32,944 qmemman.daemon.algo[2561719]: mem_left=8307819152 acceptors_count=2
+2026-12-08 02:35:34,777 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4920691173, total_available_mem=19356145688)
+2026-12-08 02:35:34,778 qmemman.daemon.algo[2561719]: mem_left=8206598796 acceptors_count=2
+2026-12-08 02:35:36,504 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5020855986, total_available_mem=19255980875)
+2026-12-08 02:35:36,505 qmemman.daemon.algo[2561719]: mem_left=8284136961 acceptors_count=2
+2026-12-08 02:35:37,222 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902059698, total_available_mem=19374777163)
+2026-12-08 02:35:37,222 qmemman.daemon.algo[2561719]: mem_left=8208616454 acceptors_count=3
+2026-12-08 02:35:38,755 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4974397106, total_available_mem=19302439755)
+2026-12-08 02:35:38,755 qmemman.daemon.algo[2561719]: mem_left=8248561157 acceptors_count=2
+2026-12-08 02:35:40,385 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902176843, total_available_mem=19374660018)
+2026-12-08 02:35:40,386 qmemman.daemon.algo[2561719]: mem_left=8208179846 acceptors_count=3
+2026-12-08 02:35:41,712 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5024940107, total_available_mem=19251896754)
+2026-12-08 02:35:41,712 qmemman.daemon.algo[2561719]: mem_left=8287232913 acceptors_count=2
+2026-12-08 02:35:42,843 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902054373, total_available_mem=19374782488)
+2026-12-08 02:35:42,843 qmemman.daemon.algo[2561719]: mem_left=8208636301 acceptors_count=3
+2026-12-08 02:35:44,471 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5038608869, total_available_mem=19238227992)
+2026-12-08 02:35:44,471 qmemman.daemon.algo[2561719]: mem_left=8297557956 acceptors_count=2
+2026-12-08 02:35:45,088 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902027749, total_available_mem=19374809112)
+2026-12-08 02:35:45,088 qmemman.daemon.algo[2561719]: mem_left=8208735533 acceptors_count=3
+2026-12-08 02:35:46,616 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4989365119, total_available_mem=19287471742)
+2026-12-08 02:35:46,617 qmemman.daemon.algo[2561719]: mem_left=8260095229 acceptors_count=2
+2026-12-08 02:35:46,721 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5063193471, total_available_mem=19213643390)
+2026-12-08 02:35:46,721 qmemman.daemon.algo[2561719]: mem_left=8315988249 acceptors_count=2
+2026-12-08 02:35:48,057 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4943784831, total_available_mem=19333052030)
+2026-12-08 02:35:48,057 qmemman.daemon.algo[2561719]: mem_left=8224754423 acceptors_count=2
+2026-12-08 02:35:48,159 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902118271, total_available_mem=19374718590)
+2026-12-08 02:35:48,160 qmemman.daemon.algo[2561719]: mem_left=8208398146 acceptors_count=3
+2026-12-08 02:35:49,177 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4956447205, total_available_mem=19320389656)
+2026-12-08 02:35:49,177 qmemman.daemon.algo[2561719]: mem_left=8234637435 acceptors_count=2
+2026-12-08 02:35:49,997 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902091647, total_available_mem=19374745214)
+2026-12-08 02:35:49,997 qmemman.daemon.algo[2561719]: mem_left=8208497376 acceptors_count=3
+2026-12-08 02:35:50,911 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4958028671, total_available_mem=19318808190)
+2026-12-08 02:35:50,911 qmemman.daemon.algo[2561719]: mem_left=8235868227 acceptors_count=2
+2026-12-08 02:35:52,539 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902171519, total_available_mem=19374665342)
+2026-12-08 02:35:52,539 qmemman.daemon.algo[2561719]: mem_left=8208199688 acceptors_count=3
+2026-12-08 02:35:53,873 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5052266981, total_available_mem=19224569880)
+2026-12-08 02:35:53,873 qmemman.daemon.algo[2561719]: mem_left=8307819152 acceptors_count=2
+2026-12-08 02:35:54,795 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902075672, total_available_mem=19374761189)
+2026-12-08 02:35:54,795 qmemman.daemon.algo[2561719]: mem_left=8208556916 acceptors_count=3
+2026-12-08 02:35:56,122 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5056367077, total_available_mem=19220469784)
+2026-12-08 02:35:56,122 qmemman.daemon.algo[2561719]: mem_left=8310888692 acceptors_count=2
+2026-12-08 02:35:57,140 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902107621, total_available_mem=19374729240)
+2026-12-08 02:35:57,140 qmemman.daemon.algo[2561719]: mem_left=8208437839 acceptors_count=3
+2026-12-08 02:35:59,068 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5052266981, total_available_mem=19224569880)
+2026-12-08 02:35:59,068 qmemman.daemon.algo[2561719]: mem_left=8307819152 acceptors_count=2
+2026-12-08 02:36:00,499 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4955781605, total_available_mem=19321055256)
+2026-12-08 02:36:00,499 qmemman.daemon.algo[2561719]: mem_left=8234119189 acceptors_count=2
+2026-12-08 02:36:00,601 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4906149144, total_available_mem=19370687717)
+2026-12-08 02:36:00,601 qmemman.daemon.algo[2561719]: mem_left=8195078533 acceptors_count=2
+2026-12-08 02:36:02,226 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5023773976, total_available_mem=19253062885)
+2026-12-08 02:36:02,226 qmemman.daemon.algo[2561719]: mem_left=8286349446 acceptors_count=2
+2026-12-08 02:36:03,856 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902293989, total_available_mem=19374542872)
+2026-12-08 02:36:03,856 qmemman.daemon.algo[2561719]: mem_left=8207743255 acceptors_count=3
+2026-12-08 02:36:05,697 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5045632280, total_available_mem=19231204581)
+2026-12-08 02:36:05,697 qmemman.daemon.algo[2561719]: mem_left=8302841509 acceptors_count=2
+2026-12-08 02:36:07,441 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902315288, total_available_mem=19374521573)
+2026-12-08 02:36:07,441 qmemman.daemon.algo[2561719]: mem_left=8207663879 acceptors_count=3
+2026-12-08 02:36:08,764 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5053832472, total_available_mem=19223004389)
+2026-12-08 02:36:08,764 qmemman.daemon.algo[2561719]: mem_left=8308991745 acceptors_count=2
+2026-12-08 02:36:09,582 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902262040, total_available_mem=19374574821)
+2026-12-08 02:36:09,582 qmemman.daemon.algo[2561719]: mem_left=8207862324 acceptors_count=3
+2026-12-08 02:36:11,519 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4954232088, total_available_mem=19322604773)
+2026-12-08 02:36:11,519 qmemman.daemon.algo[2561719]: mem_left=8232912177 acceptors_count=2
+2026-12-08 02:36:11,623 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5040174360, total_available_mem=19236662501)
+2026-12-08 02:36:11,623 qmemman.daemon.algo[2561719]: mem_left=8298736914 acceptors_count=2
+2026-12-08 02:36:13,460 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902278015, total_available_mem=19374558846)
+2026-12-08 02:36:13,460 qmemman.daemon.algo[2561719]: mem_left=8207802788 acceptors_count=3
+2026-12-08 02:36:14,782 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4990989183, total_available_mem=19285847678)
+2026-12-08 02:36:14,782 qmemman.daemon.algo[2561719]: mem_left=8261342540 acceptors_count=2
+2026-12-08 02:36:16,725 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902246066, total_available_mem=19374590795)
+2026-12-08 02:36:16,725 qmemman.daemon.algo[2561719]: mem_left=8207921857 acceptors_count=3
+2026-12-08 02:36:17,854 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4966543026, total_available_mem=19310293835)
+2026-12-08 02:36:17,855 qmemman.daemon.algo[2561719]: mem_left=8242481139 acceptors_count=2
+2026-12-08 02:36:17,957 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5018300082, total_available_mem=19258536779)
+2026-12-08 02:36:17,957 qmemman.daemon.algo[2561719]: mem_left=8282196906 acceptors_count=2
+2026-12-08 02:36:19,087 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902240741, total_available_mem=19374596120)
+2026-12-08 02:36:19,087 qmemman.daemon.algo[2561719]: mem_left=8207941702 acceptors_count=3
+2026-12-08 02:36:19,597 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5051095525, total_available_mem=19225741336)
+2026-12-08 02:36:19,597 qmemman.daemon.algo[2561719]: mem_left=8306941225 acceptors_count=2
+2026-12-08 02:36:21,027 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5005334194, total_available_mem=19271502667)
+2026-12-08 02:36:21,027 qmemman.daemon.algo[2561719]: mem_left=8272324641 acceptors_count=2
+2026-12-08 02:36:21,129 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902267365, total_available_mem=19374569496)
+2026-12-08 02:36:21,129 qmemman.daemon.algo[2561719]: mem_left=8207842479 acceptors_count=3
+2026-12-08 02:36:22,559 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5036074264, total_available_mem=19240762597)
+2026-12-08 02:36:22,559 qmemman.daemon.algo[2561719]: mem_left=8295647612 acceptors_count=2
+2026-12-08 02:36:23,982 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902341912, total_available_mem=19374494949)
+2026-12-08 02:36:23,982 qmemman.daemon.algo[2561719]: mem_left=8207564658 acceptors_count=3
+2026-12-08 02:36:25,713 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4986905061, total_available_mem=19289931800)
+2026-12-08 02:36:25,714 qmemman.daemon.algo[2561719]: mem_left=8258204308 acceptors_count=2
+2026-12-08 02:36:27,041 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902325938, total_available_mem=19374510923)
+2026-12-08 02:36:27,042 qmemman.daemon.algo[2561719]: mem_left=8207624190 acceptors_count=3
+2026-12-08 02:36:27,856 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4971867826, total_available_mem=19304969035)
+2026-12-08 02:36:27,856 qmemman.daemon.algo[2561719]: mem_left=8246605282 acceptors_count=2
+2026-12-08 02:36:29,592 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902368536, total_available_mem=19374468325)
+2026-12-08 02:36:29,592 qmemman.daemon.algo[2561719]: mem_left=8207465438 acceptors_count=3
+2026-12-08 02:36:31,333 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5000563173, total_available_mem=19276273688)
+2026-12-08 02:36:31,333 qmemman.daemon.algo[2561719]: mem_left=8268679087 acceptors_count=2
+2026-12-08 02:36:31,944 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902219442, total_available_mem=19374617419)
+2026-12-08 02:36:31,944 qmemman.daemon.algo[2561719]: mem_left=8208021082 acceptors_count=3
+2026-12-08 02:36:33,883 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4969152178, total_available_mem=19307684683)
+2026-12-08 02:36:33,883 qmemman.daemon.algo[2561719]: mem_left=8244503074 acceptors_count=2
+2026-12-08 02:36:34,498 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902352562, total_available_mem=19374484299)
+2026-12-08 02:36:34,498 qmemman.daemon.algo[2561719]: mem_left=8207524969 acceptors_count=3
+2026-12-08 02:36:35,011 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4958225688, total_available_mem=19318611173)
+2026-12-08 02:36:35,011 qmemman.daemon.algo[2561719]: mem_left=8236021502 acceptors_count=2
+2026-12-08 02:36:36,642 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902395160, total_available_mem=19374441701)
+2026-12-08 02:36:36,643 qmemman.daemon.algo[2561719]: mem_left=8207366220 acceptors_count=3
+2026-12-08 02:36:37,664 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5003273496, total_available_mem=19273563365)
+2026-12-08 02:36:37,664 qmemman.daemon.algo[2561719]: mem_left=8270750908 acceptors_count=2
+2026-12-08 02:36:38,276 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4960004171, total_available_mem=19316832690)
+2026-12-08 02:36:38,277 qmemman.daemon.algo[2561719]: mem_left=8237404577 acceptors_count=2
+2026-12-08 02:36:38,379 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902288664, total_available_mem=19374548197)
+2026-12-08 02:36:38,379 qmemman.daemon.algo[2561719]: mem_left=8207763101 acceptors_count=3
+2026-12-08 02:36:39,805 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5016931608, total_available_mem=19259905253)
+2026-12-08 02:36:39,805 qmemman.daemon.algo[2561719]: mem_left=8281157354 acceptors_count=2
+2026-12-08 02:36:40,723 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4931809355, total_available_mem=19345027506)
+2026-12-08 02:36:40,723 qmemman.daemon.algo[2561719]: mem_left=8215360844 acceptors_count=2
+2026-12-08 02:36:41,541 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5000563173, total_available_mem=19276273688)
+2026-12-08 02:36:41,541 qmemman.daemon.algo[2561719]: mem_left=8268679087 acceptors_count=2
+2026-12-08 02:36:42,871 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902373861, total_available_mem=19374463000)
+2026-12-08 02:36:42,872 qmemman.daemon.algo[2561719]: mem_left=8207445594 acceptors_count=3
+2026-12-08 02:36:43,695 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5003294795, total_available_mem=19273542066)
+2026-12-08 02:36:43,695 qmemman.daemon.algo[2561719]: mem_left=8270767180 acceptors_count=2
+2026-12-08 02:36:45,125 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4926617675, total_available_mem=19350219186)
+2026-12-08 02:36:45,125 qmemman.daemon.algo[2561719]: mem_left=8211274291 acceptors_count=2
+2026-12-08 02:36:46,143 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5012858136, total_available_mem=19263978725)
+2026-12-08 02:36:46,143 qmemman.daemon.algo[2561719]: mem_left=8278059612 acceptors_count=2
+2026-12-08 02:36:47,373 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4956548376, total_available_mem=19320288485)
+2026-12-08 02:36:47,374 qmemman.daemon.algo[2561719]: mem_left=8234716196 acceptors_count=2
+2026-12-08 02:36:47,478 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902235416, total_available_mem=19374601445)
+2026-12-08 02:36:47,478 qmemman.daemon.algo[2561719]: mem_left=8207961549 acceptors_count=3
+2026-12-08 02:36:48,086 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4985126578, total_available_mem=19291710283)
+2026-12-08 02:36:48,086 qmemman.daemon.algo[2561719]: mem_left=8256836116 acceptors_count=2
+2026-12-08 02:36:49,207 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4911777458, total_available_mem=19365059403)
+2026-12-08 02:36:49,207 qmemman.daemon.algo[2561719]: mem_left=8199545400 acceptors_count=2
+2026-12-08 02:36:50,434 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4989636683, total_available_mem=19287200178)
+2026-12-08 02:36:50,434 qmemman.daemon.algo[2561719]: mem_left=8260303852 acceptors_count=2
+2026-12-08 02:36:51,352 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902389835, total_available_mem=19374447026)
+2026-12-08 02:36:51,352 qmemman.daemon.algo[2561719]: mem_left=8207386065 acceptors_count=3
+2026-12-08 02:36:52,272 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5045637605, total_available_mem=19231199256)
+2026-12-08 02:36:52,272 qmemman.daemon.algo[2561719]: mem_left=8302845510 acceptors_count=2
+2026-12-08 02:36:54,209 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4972900837, total_available_mem=19303936024)
+2026-12-08 02:36:54,209 qmemman.daemon.algo[2561719]: mem_left=8247404343 acceptors_count=2
+2026-12-08 02:36:54,313 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902240741, total_available_mem=19374596120)
+2026-12-08 02:36:54,313 qmemman.daemon.algo[2561719]: mem_left=8207941702 acceptors_count=3
+2026-12-08 02:36:56,262 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5031974168, total_available_mem=19244862693)
+2026-12-08 02:36:56,263 qmemman.daemon.algo[2561719]: mem_left=8292553274 acceptors_count=2
+2026-12-08 02:36:58,027 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902347237, total_available_mem=19374489624)
+2026-12-08 02:36:58,028 qmemman.daemon.algo[2561719]: mem_left=8207544813 acceptors_count=3
+2026-12-08 02:36:58,538 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4949285349, total_available_mem=19327551512)
+2026-12-08 02:36:58,539 qmemman.daemon.algo[2561719]: mem_left=8229053802 acceptors_count=2
+2026-12-08 02:36:59,657 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902320613, total_available_mem=19374516248)
+2026-12-08 02:36:59,657 qmemman.daemon.algo[2561719]: mem_left=8207644035 acceptors_count=3
+2026-12-08 02:37:00,266 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4984162789, total_available_mem=19292674072)
+2026-12-08 02:37:00,266 qmemman.daemon.algo[2561719]: mem_left=8256094264 acceptors_count=2
+2026-12-08 02:37:01,488 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902224767, total_available_mem=19374612094)
+2026-12-08 02:37:01,488 qmemman.daemon.algo[2561719]: mem_left=8208001237 acceptors_count=3
+2026-12-08 02:37:02,711 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4961409919, total_available_mem=19315426942)
+2026-12-08 02:37:02,711 qmemman.daemon.algo[2561719]: mem_left=8238497085 acceptors_count=2
+2026-12-08 02:37:02,814 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5030605695, total_available_mem=19246231166)
+2026-12-08 02:37:02,815 qmemman.daemon.algo[2561719]: mem_left=8291519367 acceptors_count=2
+2026-12-08 02:37:04,145 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902272690, total_available_mem=19374564171)
+2026-12-08 02:37:04,146 qmemman.daemon.algo[2561719]: mem_left=8207822634 acceptors_count=3
+2026-12-08 02:37:04,966 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5000914610, total_available_mem=19275922251)
+2026-12-08 02:37:04,967 qmemman.daemon.algo[2561719]: mem_left=8268947858 acceptors_count=2
+2026-12-08 02:37:05,070 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5066116786, total_available_mem=19210720075)
+2026-12-08 02:37:05,070 qmemman.daemon.algo[2561719]: mem_left=8318167866 acceptors_count=2
+2026-12-08 02:37:06,805 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902384511, total_available_mem=19374452350)
+2026-12-08 02:37:06,805 qmemman.daemon.algo[2561719]: mem_left=8207405905 acceptors_count=3
+2026-12-08 02:37:08,039 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4962442930, total_available_mem=19314393931)
+2026-12-08 02:37:08,040 qmemman.daemon.algo[2561719]: mem_left=8239299517 acceptors_count=2
+2026-12-08 02:37:09,368 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902448408, total_available_mem=19374388453)
+2026-12-08 02:37:09,368 qmemman.daemon.algo[2561719]: mem_left=8207167785 acceptors_count=3
+2026-12-08 02:37:09,979 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5056697215, total_available_mem=19220139646)
+2026-12-08 02:37:09,979 qmemman.daemon.algo[2561719]: mem_left=8311135633 acceptors_count=2
+2026-12-08 02:37:11,724 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902491007, total_available_mem=19374345854)
+2026-12-08 02:37:11,725 qmemman.daemon.algo[2561719]: mem_left=8207009039 acceptors_count=3
+2026-12-08 02:37:13,251 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4994652645, total_available_mem=19282184216)
+2026-12-08 02:37:13,251 qmemman.daemon.algo[2561719]: mem_left=8264153173 acceptors_count=2
+2026-12-08 02:37:13,965 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902363211, total_available_mem=19374473650)
+2026-12-08 02:37:13,965 qmemman.daemon.algo[2561719]: mem_left=8207485283 acceptors_count=3
+2026-12-08 02:37:14,890 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4993869899, total_available_mem=19282966962)
+2026-12-08 02:37:14,890 qmemman.daemon.algo[2561719]: mem_left=8263552991 acceptors_count=2
+2026-12-08 02:37:16,729 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902416459, total_available_mem=19374420402)
+2026-12-08 02:37:16,729 qmemman.daemon.algo[2561719]: mem_left=8207286846 acceptors_count=3
+2026-12-08 02:37:17,754 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4969285298, total_available_mem=19307551563)
+2026-12-08 02:37:17,754 qmemman.daemon.algo[2561719]: mem_left=8244606177 acceptors_count=2
+2026-12-08 02:37:18,770 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4902379186, total_available_mem=19374457675)
+2026-12-08 02:37:18,770 qmemman.daemon.algo[2561719]: mem_left=8207425749 acceptors_count=3
+2026-12-08 02:37:20,620 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4961468491, total_available_mem=19315368370)
+2026-12-08 02:37:20,620 qmemman.daemon.algo[2561719]: mem_left=8238542592 acceptors_count=2
+2026-12-08 02:37:20,773 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5003246871, total_available_mem=19273589990)
+2026-12-08 02:37:20,774 qmemman.daemon.algo[2561719]: mem_left=8270730566 acceptors_count=2
+2026-12-08 02:37:21,180 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4946803991, total_available_mem=19330032870)
+2026-12-08 02:37:21,180 qmemman.daemon.algo[2561719]: mem_left=8227115479 acceptors_count=2
+2026-12-08 02:37:21,484 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4987325719, total_available_mem=19289511142)
+2026-12-08 02:37:21,484 qmemman.daemon.algo[2561719]: mem_left=8258527779 acceptors_count=2
+2026-12-08 02:37:21,586 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4946031895, total_available_mem=19330804966)
+2026-12-08 02:37:21,586 qmemman.daemon.algo[2561719]: mem_left=8226511956 acceptors_count=2
+2026-12-08 02:37:21,852 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886782846, total_available_mem=19390054015)
+2026-12-08 02:37:21,852 qmemman.daemon.algo[2561719]: mem_left=8189123588 acceptors_count=3
+2026-12-08 02:37:22,774 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4942789092, total_available_mem=19334047769)
+2026-12-08 02:37:22,774 qmemman.daemon.algo[2561719]: mem_left=8223975100 acceptors_count=2
+2026-12-08 02:37:24,106 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886905316, total_available_mem=19389931545)
+2026-12-08 02:37:24,106 qmemman.daemon.algo[2561719]: mem_left=8188666196 acceptors_count=3
+2026-12-08 02:37:25,833 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4927347172, total_available_mem=19349489689)
+2026-12-08 02:37:25,833 qmemman.daemon.algo[2561719]: mem_left=8211849023 acceptors_count=2
+2026-12-08 02:37:25,935 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5043853796, total_available_mem=19232983065)
+2026-12-08 02:37:25,936 qmemman.daemon.algo[2561719]: mem_left=8301504989 acceptors_count=2
+2026-12-08 02:37:27,670 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886857393, total_available_mem=19389979468)
+2026-12-08 02:37:27,670 qmemman.daemon.algo[2561719]: mem_left=8188845173 acceptors_count=3
+2026-12-08 02:37:29,700 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5039759025, total_available_mem=19237077836)
+2026-12-08 02:37:29,700 qmemman.daemon.algo[2561719]: mem_left=8298424201 acceptors_count=2
+2026-12-08 02:37:30,925 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886846743, total_available_mem=19389990118)
+2026-12-08 02:37:30,925 qmemman.daemon.algo[2561719]: mem_left=8188884948 acceptors_count=3
+2026-12-08 02:37:32,673 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5003619607, total_available_mem=19273217254)
+2026-12-08 02:37:32,673 qmemman.daemon.algo[2561719]: mem_left=8271015319 acceptors_count=2
+2026-12-08 02:37:32,777 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5049306391, total_available_mem=19227530470)
+2026-12-08 02:37:32,777 qmemman.daemon.algo[2561719]: mem_left=8305599604 acceptors_count=2
+2026-12-08 02:37:34,007 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886804145, total_available_mem=19390032716)
+2026-12-08 02:37:34,007 qmemman.daemon.algo[2561719]: mem_left=8189044040 acceptors_count=3
+2026-12-08 02:37:35,134 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5001500337, total_available_mem=19275336524)
+2026-12-08 02:37:35,134 qmemman.daemon.algo[2561719]: mem_left=8269395726 acceptors_count=2
+2026-12-08 02:37:35,848 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886937265, total_available_mem=19389899596)
+2026-12-08 02:37:35,848 qmemman.daemon.algo[2561719]: mem_left=8188546880 acceptors_count=3
+2026-12-08 02:37:37,171 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4970813515, total_available_mem=19306023346)
+2026-12-08 02:37:37,171 qmemman.daemon.algo[2561719]: mem_left=8245789402 acceptors_count=2
+2026-12-08 02:37:37,274 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5016542897, total_available_mem=19260293964)
+2026-12-08 02:37:37,274 qmemman.daemon.algo[2561719]: mem_left=8280861969 acceptors_count=2
+2026-12-08 02:37:38,602 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886857393, total_available_mem=19389979468)
+2026-12-08 02:37:38,602 qmemman.daemon.algo[2561719]: mem_left=8188845173 acceptors_count=3
+2026-12-08 02:37:39,931 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5008348030, total_available_mem=19268488831)
+2026-12-08 02:37:39,931 qmemman.daemon.algo[2561719]: mem_left=8274623944 acceptors_count=2
+2026-12-08 02:37:40,846 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4925094782, total_available_mem=19351742079)
+2026-12-08 02:37:40,847 qmemman.daemon.algo[2561719]: mem_left=8210073935 acceptors_count=2
+2026-12-08 02:37:42,168 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4997421540, total_available_mem=19279415321)
+2026-12-08 02:37:42,169 qmemman.daemon.algo[2561719]: mem_left=8266274753 acceptors_count=2
+2026-12-08 02:37:43,601 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886852068, total_available_mem=19389984793)
+2026-12-08 02:37:43,601 qmemman.daemon.algo[2561719]: mem_left=8188865061 acceptors_count=3
+2026-12-08 02:37:44,727 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4941484516, total_available_mem=19335352345)
+2026-12-08 02:37:44,727 qmemman.daemon.algo[2561719]: mem_left=8222953586 acceptors_count=2
+2026-12-08 02:37:44,828 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4990589822, total_available_mem=19286247039)
+2026-12-08 02:37:44,828 qmemman.daemon.algo[2561719]: mem_left=8261035900 acceptors_count=2
+2026-12-08 02:37:45,342 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886942590, total_available_mem=19389894271)
+2026-12-08 02:37:45,342 qmemman.daemon.algo[2561719]: mem_left=8188526992 acceptors_count=3
+2026-12-08 02:37:46,162 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4997405566, total_available_mem=19279431295)
+2026-12-08 02:37:46,162 qmemman.daemon.algo[2561719]: mem_left=8266262520 acceptors_count=2
+2026-12-08 02:37:47,899 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886931940, total_available_mem=19389904921)
+2026-12-08 02:37:47,899 qmemman.daemon.algo[2561719]: mem_left=8188566766 acceptors_count=3
+2026-12-08 02:37:49,330 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4964620772, total_available_mem=19312216089)
+2026-12-08 02:37:49,330 qmemman.daemon.algo[2561719]: mem_left=8240990149 acceptors_count=2
+2026-12-08 02:37:50,353 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886889342, total_available_mem=19389947519)
+2026-12-08 02:37:50,353 qmemman.daemon.algo[2561719]: mem_left=8188725854 acceptors_count=3
+2026-12-08 02:37:51,171 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4957810353, total_available_mem=19319026508)
+2026-12-08 02:37:51,171 qmemman.daemon.algo[2561719]: mem_left=8235698366 acceptors_count=2
+2026-12-08 02:37:53,008 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886798820, total_available_mem=19390038041)
+2026-12-08 02:37:53,008 qmemman.daemon.algo[2561719]: mem_left=8189063928 acceptors_count=3
+2026-12-08 02:37:54,838 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4940020196, total_available_mem=19336816665)
+2026-12-08 02:37:54,838 qmemman.daemon.algo[2561719]: mem_left=8221806348 acceptors_count=2
+2026-12-08 02:37:54,941 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5001495012, total_available_mem=19275341849)
+2026-12-08 02:37:54,941 qmemman.daemon.algo[2561719]: mem_left=8269391655 acceptors_count=2
+2026-12-08 02:37:56,777 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886926615, total_available_mem=19389910246)
+2026-12-08 02:37:56,777 qmemman.daemon.algo[2561719]: mem_left=8188586652 acceptors_count=3
+2026-12-08 02:37:58,614 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5034295780, total_available_mem=19242541081)
+2026-12-08 02:37:58,614 qmemman.daemon.algo[2561719]: mem_left=8294306011 acceptors_count=2
+2026-12-08 02:37:59,836 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4886905316, total_available_mem=19389931545)
+2026-12-08 02:37:59,836 qmemman.daemon.algo[2561719]: mem_left=8188666196 acceptors_count=3
+2026-12-08 02:38:01,876 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4933960574, total_available_mem=19342876287)
+2026-12-08 02:38:01,876 qmemman.daemon.algo[2561719]: mem_left=8245905060 acceptors_count=3
+2026-12-08 02:38:01,882 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5029625931, total_available_mem=19247210930)
+2026-12-08 02:38:01,882 qmemman.daemon.algo[2561719]: mem_left=8290778790 acceptors_count=2
+2026-12-08 02:38:02,081 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4986910385, total_available_mem=19289926476)
+2026-12-08 02:38:02,081 qmemman.daemon.algo[2561719]: mem_left=8258208404 acceptors_count=2
+2026-12-08 02:38:02,494 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4891410097, total_available_mem=19385426764)
+2026-12-08 02:38:02,494 qmemman.daemon.algo[2561719]: mem_left=8193375117 acceptors_count=3
+2026-12-08 02:38:03,109 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4969152177, total_available_mem=19307684684)
+2026-12-08 02:38:03,109 qmemman.daemon.algo[2561719]: mem_left=8244503072 acceptors_count=2
+2026-12-08 02:38:03,822 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4891367499, total_available_mem=19385469362)
+2026-12-08 02:38:03,822 qmemman.daemon.algo[2561719]: mem_left=8193534101 acceptors_count=3
+2026-12-08 02:38:05,755 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4982820939, total_available_mem=19294015922)
+2026-12-08 02:38:05,755 qmemman.daemon.algo[2561719]: mem_left=8255060931 acceptors_count=2
+2026-12-08 02:38:06,675 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4891261003, total_available_mem=19385575858)
+2026-12-08 02:38:06,675 qmemman.daemon.algo[2561719]: mem_left=8193931575 acceptors_count=3
+2026-12-08 02:38:07,698 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5014583371, total_available_mem=19262253490)
+2026-12-08 02:38:07,698 qmemman.daemon.algo[2561719]: mem_left=8279372211 acceptors_count=2
+2026-12-08 02:38:09,095 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5056761111, total_available_mem=19220075750)
+2026-12-08 02:38:09,095 qmemman.daemon.algo[2561719]: mem_left=8311183424 acceptors_count=2
+2026-12-08 02:38:09,544 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4933417443, total_available_mem=19343419418)
+2026-12-08 02:38:09,544 qmemman.daemon.algo[2561719]: mem_left=8245276792 acceptors_count=3
+2026-12-08 02:38:10,663 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5046691914, total_available_mem=19230144947)
+2026-12-08 02:38:10,663 qmemman.daemon.algo[2561719]: mem_left=8303637372 acceptors_count=2
+2026-12-08 02:38:11,276 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5001085002, total_available_mem=19275751859)
+2026-12-08 02:38:11,276 qmemman.daemon.algo[2561719]: mem_left=8269078157 acceptors_count=2
+2026-12-08 02:38:11,380 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4933326922, total_available_mem=19343509939)
+2026-12-08 02:38:11,380 qmemman.daemon.algo[2561719]: mem_left=8245612713 acceptors_count=3
+2026-12-08 02:38:12,198 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5076883530, total_available_mem=19199953331)
+2026-12-08 02:38:12,199 qmemman.daemon.algo[2561719]: mem_left=8326173877 acceptors_count=2
+2026-12-08 02:38:12,604 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5131601175, total_available_mem=19145235686)
+2026-12-08 02:38:12,605 qmemman.daemon.algo[2561719]: mem_left=8366341998 acceptors_count=2
+2026-12-08 02:38:13,938 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=4988103140, total_available_mem=19288733721)
+2026-12-08 02:38:13,938 qmemman.daemon.algo[2561719]: mem_left=8310610120 acceptors_count=3
+2026-12-08 02:38:15,577 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367101437, total_mem_pref=5127357309, total_available_mem=19149479552)
+2026-12-08 02:38:15,577 qmemman.daemon.algo[2561719]: mem_left=8363257253 acceptors_count=2
+2026-12-08 02:38:16,290 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4988140413, total_available_mem=19288692384)
+2026-12-08 02:38:16,290 qmemman.daemon.algo[2561719]: mem_left=8310469757 acceptors_count=3
+2026-12-08 02:38:17,719 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5060424573, total_available_mem=19216408224)
+2026-12-08 02:38:17,719 qmemman.daemon.algo[2561719]: mem_left=8313918016 acceptors_count=2
+2026-12-08 02:38:18,638 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4988092490, total_available_mem=19288740307)
+2026-12-08 02:38:18,638 qmemman.daemon.algo[2561719]: mem_left=8310646272 acceptors_count=3
+2026-12-08 02:38:19,866 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5108219978, total_available_mem=19168612819)
+2026-12-08 02:38:19,866 qmemman.daemon.algo[2561719]: mem_left=8349279765 acceptors_count=2
+2026-12-08 02:38:21,604 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5048305328, total_available_mem=19228527469)
+2026-12-08 02:38:21,605 qmemman.daemon.algo[2561719]: mem_left=8304845094 acceptors_count=2
+2026-12-08 02:38:21,708 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4988055216, total_available_mem=19288777581)
+2026-12-08 02:38:21,708 qmemman.daemon.algo[2561719]: mem_left=8310783565 acceptors_count=3
+2026-12-08 02:38:23,349 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5064529994, total_available_mem=19212302803)
+2026-12-08 02:38:23,349 qmemman.daemon.algo[2561719]: mem_left=8316981641 acceptors_count=2
+2026-12-08 02:38:24,372 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4988145738, total_available_mem=19288687059)
+2026-12-08 02:38:24,373 qmemman.daemon.algo[2561719]: mem_left=8310450144 acceptors_count=3
+2026-12-08 02:38:25,808 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5044146660, total_available_mem=19232686137)
+2026-12-08 02:38:25,808 qmemman.daemon.algo[2561719]: mem_left=8301721712 acceptors_count=2
+2026-12-08 02:38:25,911 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5108235952, total_available_mem=19168596845)
+2026-12-08 02:38:25,911 qmemman.daemon.algo[2561719]: mem_left=8349291473 acceptors_count=2
+2026-12-08 02:38:26,524 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4988087165, total_available_mem=19288745632)
+2026-12-08 02:38:26,524 qmemman.daemon.algo[2561719]: mem_left=8310665886 acceptors_count=3
+2026-12-08 02:38:27,855 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5141015421, total_available_mem=19135817376)
+2026-12-08 02:38:27,855 qmemman.daemon.algo[2561719]: mem_left=8373163330 acceptors_count=2
+2026-12-08 02:38:28,241 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5204327293, total_available_mem=19072505504)
+2026-12-08 02:38:28,241 qmemman.daemon.algo[2561719]: mem_left=8418419291 acceptors_count=2
+2026-12-08 02:38:28,565 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5051399037, total_available_mem=19225433760)
+2026-12-08 02:38:28,565 qmemman.daemon.algo[2561719]: mem_left=8384359981 acceptors_count=3
+2026-12-08 02:38:29,482 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5156526564, total_available_mem=19120306233)
+2026-12-08 02:38:29,482 qmemman.daemon.algo[2561719]: mem_left=8384353631 acceptors_count=2
+2026-12-08 02:38:30,045 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5114939876, total_available_mem=19161892921)
+2026-12-08 02:38:30,045 qmemman.daemon.algo[2561719]: mem_left=8354198537 acceptors_count=2
+2026-12-08 02:38:30,905 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5009801700, total_available_mem=19267031097)
+2026-12-08 02:38:30,905 qmemman.daemon.algo[2561719]: mem_left=8336202706 acceptors_count=3
+2026-12-08 02:38:31,650 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5049817572, total_available_mem=19227015225)
+2026-12-08 02:38:31,651 qmemman.daemon.algo[2561719]: mem_left=8382592825 acceptors_count=3
+2026-12-08 02:38:32,735 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5123763069, total_available_mem=19153069728)
+2026-12-08 02:38:32,735 qmemman.daemon.algo[2561719]: mem_left=8360637269 acceptors_count=2
+2026-12-08 02:38:32,840 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5183613821, total_available_mem=19093218976)
+2026-12-08 02:38:32,840 qmemman.daemon.algo[2561719]: mem_left=8403734769 acceptors_count=2
+2026-12-08 02:38:34,675 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5049876144, total_available_mem=19226956653)
+2026-12-08 02:38:34,675 qmemman.daemon.algo[2561719]: mem_left=8382378890 acceptors_count=3
+2026-12-08 02:38:35,396 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5111244464, total_available_mem=19165588333)
+2026-12-08 02:38:35,396 qmemman.daemon.algo[2561719]: mem_left=8351495204 acceptors_count=2
+2026-12-08 02:38:37,133 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5049801597, total_available_mem=19227031200)
+2026-12-08 02:38:37,133 qmemman.daemon.algo[2561719]: mem_left=8382651174 acceptors_count=3
+2026-12-08 02:38:37,646 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5105786544, total_available_mem=19171046253)
+2026-12-08 02:38:37,646 qmemman.daemon.algo[2561719]: mem_left=8347495369 acceptors_count=2
+2026-12-08 02:38:38,363 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5049881469, total_available_mem=19226951328)
+2026-12-08 02:38:38,363 qmemman.daemon.algo[2561719]: mem_left=8382359441 acceptors_count=3
+2026-12-08 02:38:38,979 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5109386109, total_available_mem=19167446688)
+2026-12-08 02:38:38,979 qmemman.daemon.algo[2561719]: mem_left=8350134268 acceptors_count=2
+2026-12-08 02:38:39,792 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5049886794, total_available_mem=19226946003)
+2026-12-08 02:38:39,792 qmemman.daemon.algo[2561719]: mem_left=8382339991 acceptors_count=3
+2026-12-08 02:38:40,967 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5006734615, total_available_mem=19270098182)
+2026-12-08 02:38:40,968 qmemman.daemon.algo[2561719]: mem_left=8332281150 acceptors_count=3
+2026-12-08 02:38:41,523 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5162724631, total_available_mem=19114108166)
+2026-12-08 02:38:41,523 qmemman.daemon.algo[2561719]: mem_left=8388806339 acceptors_count=2
+2026-12-08 02:38:42,746 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5006702666, total_available_mem=19270130131)
+2026-12-08 02:38:42,746 qmemman.daemon.algo[2561719]: mem_left=8332398529 acceptors_count=3
+2026-12-08 02:38:43,462 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5089929290, total_available_mem=19186903507)
+2026-12-08 02:38:43,462 qmemman.daemon.algo[2561719]: mem_left=8335825721 acceptors_count=2
+2026-12-08 02:38:44,274 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5026170135, total_available_mem=19250662662)
+2026-12-08 02:38:44,274 qmemman.daemon.algo[2561719]: mem_left=8288160923 acceptors_count=2
+2026-12-08 02:38:44,374 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5101947364, total_available_mem=19174885433)
+2026-12-08 02:38:44,375 qmemman.daemon.algo[2561719]: mem_left=8344676700 acceptors_count=2
+2026-12-08 02:38:44,475 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=5013449188, total_available_mem=19263383609)
+2026-12-08 02:38:44,475 qmemman.daemon.algo[2561719]: mem_left=8278505978 acceptors_count=2
+2026-12-08 02:38:45,007 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4930190615, total_available_mem=19346642182)
+2026-12-08 02:38:45,007 qmemman.daemon.algo[2561719]: mem_left=8241644543 acceptors_count=3
+2026-12-08 02:38:45,649 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4882629501, total_available_mem=19394203296)
+2026-12-08 02:38:45,649 qmemman.daemon.algo[2561719]: mem_left=8292829122 acceptors_count=4
+2026-12-08 02:38:45,718 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4954982884, total_available_mem=19321849913)
+2026-12-08 02:38:45,718 qmemman.daemon.algo[2561719]: mem_left=8363998243 acceptors_count=3
+2026-12-08 02:38:46,944 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4882725348, total_available_mem=19394107449)
+2026-12-08 02:38:46,945 qmemman.daemon.algo[2561719]: mem_left=8292499693 acceptors_count=4
+2026-12-08 02:38:47,765 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4588040267, total_available_mem=18115928530)
+2026-12-08 02:38:47,765 qmemman.daemon.algo[2561719]: mem_left=8213272510 acceptors_count=3
+2026-12-08 02:38:47,790 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6367097373, total_mem_pref=4536267236, total_available_mem=18167701561)
+2026-12-08 02:38:47,790 qmemman.daemon.algo[2561719]: mem_left=8158678984 acceptors_count=1
+2026-12-08 02:38:47,885 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942143231, total_mem_pref=4536267236, total_available_mem=19742747419)
+2026-12-08 02:38:47,885 qmemman.daemon.algo[2561719]: mem_left=9568200329 acceptors_count=1
+2026-12-08 02:38:48,791 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4590713316, total_available_mem=19688663058)
+2026-12-08 02:38:48,791 qmemman.daemon.algo[2561719]: mem_left=9598497764 acceptors_count=1
+2026-12-08 02:38:48,998 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4707858916, total_available_mem=19571517458)
+2026-12-08 02:38:48,999 qmemman.daemon.algo[2561719]: mem_left=9660638349 acceptors_count=1
+2026-12-08 02:38:49,997 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4750680958, total_available_mem=19528695416)
+2026-12-08 02:38:49,997 qmemman.daemon.algo[2561719]: mem_left=9682588678 acceptors_count=1
+2026-12-08 02:38:50,965 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4633583281, total_available_mem=19645793093)
+2026-12-08 02:38:50,966 qmemman.daemon.algo[2561719]: mem_left=9621602923 acceptors_count=1
+2026-12-08 02:38:51,701 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4678130558, total_available_mem=19601245816)
+2026-12-08 02:38:51,701 qmemman.daemon.algo[2561719]: mem_left=9645163440 acceptors_count=1
+2026-12-08 02:38:51,985 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4776378443, total_available_mem=19502997931)
+2026-12-08 02:38:51,985 qmemman.daemon.algo[2561719]: mem_left=9695572094 acceptors_count=1
+2026-12-08 02:38:53,522 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4678056011, total_available_mem=19601320363)
+2026-12-08 02:38:53,522 qmemman.daemon.algo[2561719]: mem_left=9645124388 acceptors_count=1
+2026-12-08 02:38:54,540 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4768183576, total_available_mem=19511192798)
+2026-12-08 02:38:54,540 qmemman.daemon.algo[2561719]: mem_left=9691446912 acceptors_count=1
+2026-12-08 02:38:56,071 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4678061336, total_available_mem=19601315038)
+2026-12-08 02:38:56,071 qmemman.daemon.algo[2561719]: mem_left=9645127177 acceptors_count=1
+2026-12-08 02:38:56,611 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4630872958, total_available_mem=19648503416)
+2026-12-08 02:38:56,611 qmemman.daemon.algo[2561719]: mem_left=9620154838 acceptors_count=1
+2026-12-08 02:38:56,679 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4686852580, total_available_mem=19592523794)
+2026-12-08 02:38:56,680 qmemman.daemon.algo[2561719]: mem_left=9649723982 acceptors_count=1
+2026-12-08 02:38:58,302 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4630995428, total_available_mem=19648380946)
+2026-12-08 02:38:58,302 qmemman.daemon.algo[2561719]: mem_left=9620220307 acceptors_count=1
+2026-12-08 02:38:58,615 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4589211722, total_available_mem=19690164652)
+2026-12-08 02:38:58,615 qmemman.daemon.algo[2561719]: mem_left=9597680642 acceptors_count=1
+2026-12-08 02:39:00,235 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4719781143, total_available_mem=19559595231)
+2026-12-08 02:39:00,236 qmemman.daemon.algo[2561719]: mem_left=9666789622 acceptors_count=1
+2026-12-08 02:39:01,254 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4638929380, total_available_mem=19640446994)
+2026-12-08 02:39:01,254 qmemman.daemon.algo[2561719]: mem_left=9624454304 acceptors_count=1
+2026-12-08 02:39:01,357 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4589185098, total_available_mem=19690191276)
+2026-12-08 02:39:01,357 qmemman.daemon.algo[2561719]: mem_left=9597666149 acceptors_count=1
+2026-12-08 02:39:01,621 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4546991383, total_available_mem=19732384991)
+2026-12-08 02:39:01,621 qmemman.daemon.algo[2561719]: mem_left=9574484675 acceptors_count=1
+2026-12-08 02:39:02,376 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4591426839, total_available_mem=19687949535)
+2026-12-08 02:39:02,377 qmemman.daemon.algo[2561719]: mem_left=9598885855 acceptors_count=1
+2026-12-08 02:39:02,478 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4671165719, total_available_mem=19608210655)
+2026-12-08 02:39:02,478 qmemman.daemon.algo[2561719]: mem_left=9641509458 acceptors_count=1
+2026-12-08 02:39:03,096 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4546911511, total_available_mem=19732464863)
+2026-12-08 02:39:03,096 qmemman.daemon.algo[2561719]: mem_left=9574440386 acceptors_count=1
+2026-12-08 02:39:04,930 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4612033815, total_available_mem=19667342559)
+2026-12-08 02:39:04,930 qmemman.daemon.algo[2561719]: mem_left=9610042331 acceptors_count=1
+2026-12-08 02:39:05,033 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4705297687, total_available_mem=19574078687)
+2026-12-08 02:39:05,033 qmemman.daemon.algo[2561719]: mem_left=9659312814 acceptors_count=1
+2026-12-08 02:39:05,630 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4656469271, total_available_mem=19622907103)
+2026-12-08 02:39:05,630 qmemman.daemon.algo[2561719]: mem_left=9633763354 acceptors_count=1
+2026-12-08 02:39:06,976 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4498413233, total_available_mem=19780963141)
+2026-12-08 02:39:06,976 qmemman.daemon.algo[2561719]: mem_left=9547257007 acceptors_count=1
+2026-12-08 02:39:07,685 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4589185098, total_available_mem=19690191276)
+2026-12-08 02:39:07,685 qmemman.daemon.algo[2561719]: mem_left=9597666149 acceptors_count=1
+2026-12-08 02:39:09,424 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4498051146, total_available_mem=19781325228)
+2026-12-08 02:39:09,425 qmemman.daemon.algo[2561719]: mem_left=9547051852 acceptors_count=1
+2026-12-08 02:39:11,157 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4646815409, total_available_mem=19632560965)
+2026-12-08 02:39:11,157 qmemman.daemon.algo[2561719]: mem_left=9628648398 acceptors_count=1
+2026-12-08 02:39:12,846 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4606155236, total_available_mem=19673221138)
+2026-12-08 02:39:12,846 qmemman.daemon.algo[2561719]: mem_left=9606869886 acceptors_count=1
+2026-12-08 02:39:12,990 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457422922, total_available_mem=19821953452)
+2026-12-08 02:39:12,990 qmemman.daemon.algo[2561719]: mem_left=9523820603 acceptors_count=1
+2026-12-08 02:39:14,215 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4573391741, total_available_mem=19705984633)
+2026-12-08 02:39:14,216 qmemman.daemon.algo[2561719]: mem_left=9589039276 acceptors_count=1
+2026-12-08 02:39:15,132 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457417597, total_available_mem=19821958777)
+2026-12-08 02:39:15,132 qmemman.daemon.algo[2561719]: mem_left=9523817531 acceptors_count=1
+2026-12-08 02:39:16,464 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4565196874, total_available_mem=19714179500)
+2026-12-08 02:39:16,464 qmemman.daemon.algo[2561719]: mem_left=9584539436 acceptors_count=1
+2026-12-08 02:39:17,283 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457529418, total_available_mem=19821846956)
+2026-12-08 02:39:17,283 qmemman.daemon.algo[2561719]: mem_left=9523882051 acceptors_count=1
+2026-12-08 02:39:18,405 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4559733629, total_available_mem=19719642745)
+2026-12-08 02:39:18,405 qmemman.daemon.algo[2561719]: mem_left=9581530559 acceptors_count=1
+2026-12-08 02:39:19,018 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457390973, total_available_mem=19821985401)
+2026-12-08 02:39:19,019 qmemman.daemon.algo[2561719]: mem_left=9523802167 acceptors_count=1
+2026-12-08 02:39:20,760 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4526938186, total_available_mem=19752438188)
+2026-12-08 02:39:20,760 qmemman.daemon.algo[2561719]: mem_left=9563315840 acceptors_count=1
+2026-12-08 02:39:22,196 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457401623, total_available_mem=19821974751)
+2026-12-08 02:39:22,196 qmemman.daemon.algo[2561719]: mem_left=9523808313 acceptors_count=1
+2026-12-08 02:39:23,724 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4551517463, total_available_mem=19727858911)
+2026-12-08 02:39:23,724 qmemman.daemon.algo[2561719]: mem_left=9576991909 acceptors_count=1
+2026-12-08 02:39:24,853 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457374999, total_available_mem=19822001375)
+2026-12-08 02:39:24,853 qmemman.daemon.algo[2561719]: mem_left=9523792950 acceptors_count=1
+2026-12-08 02:39:25,874 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4567917847, total_available_mem=19711458527)
+2026-12-08 02:39:25,875 qmemman.daemon.algo[2561719]: mem_left=9586035326 acceptors_count=1
+2026-12-08 02:39:26,690 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457364349, total_available_mem=19822012025)
+2026-12-08 02:39:26,690 qmemman.daemon.algo[2561719]: mem_left=9523786805 acceptors_count=1
+2026-12-08 02:39:28,325 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4523551613, total_available_mem=19755824761)
+2026-12-08 02:39:28,325 qmemman.daemon.algo[2561719]: mem_left=9561419880 acceptors_count=1
+2026-12-08 02:39:28,427 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4612981629, total_available_mem=19666394745)
+2026-12-08 02:39:28,427 qmemman.daemon.algo[2561719]: mem_left=9610553075 acceptors_count=1
+2026-12-08 02:39:30,261 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457460196, total_available_mem=19821916178)
+2026-12-08 02:39:30,261 qmemman.daemon.algo[2561719]: mem_left=9523842110 acceptors_count=1
+2026-12-08 02:39:31,283 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4569291645, total_available_mem=19710084729)
+2026-12-08 02:39:31,283 qmemman.daemon.algo[2561719]: mem_left=9586789911 acceptors_count=1
+2026-12-08 02:39:31,904 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4465644413, total_available_mem=19813731961)
+2026-12-08 02:39:31,904 qmemman.daemon.algo[2561719]: mem_left=9528555772 acceptors_count=1
+2026-12-08 02:39:33,438 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4615729226, total_available_mem=19663647148)
+2026-12-08 02:39:33,438 qmemman.daemon.algo[2561719]: mem_left=9612032469 acceptors_count=1
+2026-12-08 02:39:34,053 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457635914, total_available_mem=19821740460)
+2026-12-08 02:39:34,053 qmemman.daemon.algo[2561719]: mem_left=9523943496 acceptors_count=1
+2026-12-08 02:39:34,968 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4554270384, total_available_mem=19725105990)
+2026-12-08 02:39:34,968 qmemman.daemon.algo[2561719]: mem_left=9578514462 acceptors_count=1
+2026-12-08 02:39:36,090 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457359024, total_available_mem=19822017350)
+2026-12-08 02:39:36,090 qmemman.daemon.algo[2561719]: mem_left=9523783732 acceptors_count=1
+2026-12-08 02:39:37,011 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4524222538, total_available_mem=19755153836)
+2026-12-08 02:39:37,012 qmemman.daemon.algo[2561719]: mem_left=9561795720 acceptors_count=1
+2026-12-08 02:39:38,645 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457316426, total_available_mem=19822059948)
+2026-12-08 02:39:38,645 qmemman.daemon.algo[2561719]: mem_left=9523759152 acceptors_count=1
+2026-12-08 02:39:39,154 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4503748682, total_available_mem=19775627692)
+2026-12-08 02:39:39,154 qmemman.daemon.algo[2561719]: mem_left=9550276197 acceptors_count=1
+2026-12-08 02:39:40,168 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4457406948, total_available_mem=19821969426)
+2026-12-08 02:39:40,169 qmemman.daemon.algo[2561719]: mem_left=9523811385 acceptors_count=1
+2026-12-08 02:39:44,015 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4499355723, total_available_mem=19780020651)
+2026-12-08 02:39:44,015 qmemman.daemon.algo[2561719]: mem_left=9547790859 acceptors_count=1
+2026-12-08 02:39:44,623 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4540814616, total_available_mem=19738561758)
+2026-12-08 02:39:44,623 qmemman.daemon.algo[2561719]: mem_left=9571054974 acceptors_count=1
+2026-12-08 02:39:45,028 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7942504950, total_mem_pref=4586985956, total_available_mem=19692390418)
+2026-12-08 02:39:45,028 qmemman.daemon.algo[2561719]: mem_left=9596468461 acceptors_count=1
+2026-12-08 02:39:46,035 qmemman.systemstate[2561719]: do_balloon(mem_size=439058432)
+2026-12-08 02:39:46,038 qmemman.systemstate[2561719]: xenfree=7994933750
+2026-12-08 02:39:47,686 qmemman.daemon.reqhandler[2561719]: client disconnected, resuming membalance
+2026-12-08 02:39:47,691 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511770808, total_mem_pref=4634626942, total_available_mem=19214015290)
+2026-12-08 02:39:47,691 qmemman.daemon.algo[2561719]: mem_left=9235741054 acceptors_count=1
+2026-12-08 02:39:47,695 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511770808, total_mem_pref=4621639755, total_available_mem=19227002477)
+2026-12-08 02:39:47,696 qmemman.daemon.algo[2561719]: mem_left=9228913214 acceptors_count=1
+2026-12-08 02:39:47,699 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511770808, total_mem_pref=4621639755, total_available_mem=19227002477)
+2026-12-08 02:39:47,699 qmemman.daemon.algo[2561719]: mem_left=9228913214 acceptors_count=1
+2026-12-08 02:39:47,705 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511770808, total_mem_pref=4621639755, total_available_mem=19227002477)
+2026-12-08 02:39:47,705 qmemman.daemon.algo[2561719]: mem_left=9228913214 acceptors_count=1
+2026-12-08 02:39:47,725 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511770808, total_mem_pref=4621639755, total_available_mem=19227002477)
+2026-12-08 02:39:47,725 qmemman.daemon.algo[2561719]: mem_left=9228913214 acceptors_count=1
+2026-12-08 02:39:47,728 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511770808, total_mem_pref=4621639755, total_available_mem=19227002477)
+2026-12-08 02:39:47,728 qmemman.daemon.algo[2561719]: mem_left=9228913214 acceptors_count=1
+2026-12-08 02:39:51,559 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511774872, total_mem_pref=4580739966, total_available_mem=19267906330)
+2026-12-08 02:39:51,559 qmemman.daemon.algo[2561719]: mem_left=9207161389 acceptors_count=1
+2026-12-08 02:39:56,570 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511774872, total_mem_pref=4540740068, total_available_mem=19307906228)
+2026-12-08 02:39:56,570 qmemman.daemon.algo[2561719]: mem_left=9185505511 acceptors_count=1
+2026-12-08 02:40:01,582 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511774872, total_mem_pref=4497241777, total_available_mem=19351404519)
+2026-12-08 02:40:01,583 qmemman.daemon.algo[2561719]: mem_left=9161518370 acceptors_count=1
+2026-12-08 02:40:15,828 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511730165, total_mem_pref=4454819096, total_available_mem=19393782493)
+2026-12-08 02:40:15,828 qmemman.daemon.algo[2561719]: mem_left=9137633245 acceptors_count=1
+2026-12-08 02:40:17,388 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7511730165, total_mem_pref=4750744856, total_available_mem=19517344477)
+2026-12-08 02:40:17,388 qmemman.daemon.algo[2561719]: mem_left=8162310098 acceptors_count=2
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: dom '0' act=4294967296 pref=2279547776 last_target=4294967296
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: dom '5' act=4194304000 pref=472661196 last_target=4194304000
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: dom '6' act=4194304000 pref=965897420 last_target=4194304000
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: dom '218' act=1572864000 pref=315920384 last_target=1572864000
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: dom '257' act=2080432128 pref=420792320 last_target=2080374784
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: dom '258' act=419487744 pref=295925760 last_target=419430400
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: stat: xenfree=7564158965 memset_reqs=[('0', 4294967296), ('5', 4194304000), ('6', 4194304000), ('218', 1572864000), ('257', 2097152000), ('258', 1572864000)]
+2026-12-08 02:40:17,388 qmemman.systemstate[2561719]: mem-set domain 0 to 4294967296
+2026-12-08 02:40:17,389 qmemman.systemstate[2561719]: mem-set domain 5 to 4194304000
+2026-12-08 02:40:17,390 qmemman.systemstate[2561719]: mem-set domain 6 to 4194304000
+2026-12-08 02:40:17,390 qmemman.systemstate[2561719]: mem-set domain 218 to 1572864000
+2026-12-08 02:40:17,391 qmemman.systemstate[2561719]: mem-set domain 257 to 2097152000
+2026-12-08 02:40:17,392 qmemman.systemstate[2561719]: mem-set domain 258 to 1572864000
+2026-12-08 02:40:17,912 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6341629973, total_mem_pref=4791378404, total_available_mem=19476706865)
+2026-12-08 02:40:17,912 qmemman.daemon.algo[2561719]: mem_left=8120055234 acceptors_count=1
+2026-12-08 02:40:20,555 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6342617265, total_mem_pref=4831740388, total_available_mem=19437332173)
+2026-12-08 02:40:20,556 qmemman.daemon.algo[2561719]: mem_left=8140923393 acceptors_count=1
+2026-12-08 02:40:22,879 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6344014923, total_mem_pref=4874738148, total_available_mem=19395732071)
+2026-12-08 02:40:22,879 qmemman.daemon.algo[2561719]: mem_left=8168824194 acceptors_count=3
+2026-12-08 02:40:23,484 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6344469974, total_mem_pref=4832437937, total_available_mem=19438487333)
+2026-12-08 02:40:23,484 qmemman.daemon.algo[2561719]: mem_left=8142935570 acceptors_count=1
+2026-12-08 02:40:24,894 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6345331321, total_mem_pref=4881761560, total_available_mem=19390025057)
+2026-12-08 02:40:24,894 qmemman.daemon.algo[2561719]: mem_left=8178467639 acceptors_count=3
+2026-12-08 02:40:43,125 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6350418144, total_mem_pref=4793582872, total_available_mem=19483290568)
+2026-12-08 02:40:43,125 qmemman.daemon.algo[2561719]: mem_left=8129068795 acceptors_count=1
+2026-12-08 02:40:44,044 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6350418144, total_mem_pref=4752358270, total_available_mem=19524515170)
+2026-12-08 02:40:44,044 qmemman.daemon.algo[2561719]: mem_left=8162764097 acceptors_count=2
+2026-12-08 02:40:46,405 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=6350418144, total_mem_pref=4454819096, total_available_mem=18249190344)
+2026-12-08 02:40:46,405 qmemman.daemon.algo[2561719]: mem_left=8115506730 acceptors_count=1
+2026-12-08 02:40:46,570 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7925459938, total_mem_pref=4454819096, total_available_mem=19824232138)
+2026-12-08 02:40:46,570 qmemman.daemon.algo[2561719]: mem_left=9522026933 acceptors_count=1
+2026-12-08 02:40:46,624 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7925785078, total_mem_pref=4500915889, total_available_mem=19778460485)
+2026-12-08 02:40:46,625 qmemman.daemon.algo[2561719]: mem_left=9548674085 acceptors_count=1
+2026-12-08 02:40:47,528 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7925785078, total_mem_pref=4554696369, total_available_mem=19724680005)
+2026-12-08 02:40:47,528 qmemman.daemon.algo[2561719]: mem_left=9578749895 acceptors_count=1
+2026-12-08 02:40:48,542 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7925785078, total_mem_pref=4600633419, total_available_mem=19678742955)
+2026-12-08 02:40:48,542 qmemman.daemon.algo[2561719]: mem_left=9603882587 acceptors_count=1
+2026-12-08 02:40:51,148 qmemman.daemon.algo[2561719]: balance_when_enough_mem(xen_free_mem=7925785078, total_mem_pref=4649387288, total_available_mem=19629989086)
+2026-12-08 02:40:51,148 qmemman.daemon.algo[2561719]: mem_left=9630013145 acceptors_count=1

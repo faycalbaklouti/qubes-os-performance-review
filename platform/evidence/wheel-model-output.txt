@@ -1,0 +1,3 @@
+timeout   10s: unmap time after expiry (ms): stock max 103 mean 51.2; v1 max 512 mean 257.4; v2 max 1 mean 0.6; v3 max 96 mean 41.4; wake-ups per expiry v2 4-5 mean 4.02, v3 4-5 mean 4.27
+timeout   60s: unmap time after expiry (ms): stock max 103 mean 51.3; v1 max 4096 mean 2043.4; v2 max 1 mean 0.9; v3 max 96 mean 50.9; wake-ups per expiry v2 4-5 mean 4.97, v3 4-5 mean 4.99
+timeout  600s: unmap time after expiry (ms): stock max 103 mean 51.6; v1 max 32768 mean 16432.0; v2 max 1 mean 0.9; v3 max 96 mean 53.0; wake-ups per expiry v2 5-7 mean 5.96, v3 5-7 mean 6.00

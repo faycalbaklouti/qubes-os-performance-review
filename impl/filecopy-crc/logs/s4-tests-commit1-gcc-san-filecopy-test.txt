@@ -1,0 +1,11 @@
+### state=commit1 cc=gcc flags=san target=filecopy-test 2026-12-08T03:29:53Z host=ip-172-31-28-42 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+f20b374164873e3f4082447cdb1c2c282fb3292d870ab62bff6bc61021d6431b  crc32.c
+20b322a52bd49bf27589b64a9c859759b1156154c775fabf1a2ede97c18b1c4b  copy-file.c
+207f413df22d867faba953d89e2818d9199e9ab05a2a38cb90a6d548378121a5  filecopy-test.c
+03bbaf8a6a5d1914e92ef197f53e626505a7e64c8f40c8ec39f695cc2cc23807  Makefile
+CFLAGS=-Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer LDFLAGS=-fsanitize=address,undefined (the Makefile adds -g -O2 -Wall -Wextra -Werror ...)
+
+real	0m1.111s
+user	0m1.101s
+sys	0m0.009s
+exit status: 0

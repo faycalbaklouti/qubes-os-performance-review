@@ -1,0 +1,14 @@
+Skip PIT based CPU frequency calibration in Xen guests
+
+PVH qubes have no PIT, but on every boot the kernel tries to calibrate
+cpu_khz with it: about 100000 I/O port reads, each trapping into Xen,
+before it gives up and uses the TSC frequency from Xen anyway. This is
+67 ms of every PVH qube start on an Intel Core Ultra 7 270K Plus. The
+patch sets the CPU frequency calibration hook to the Xen one for all Xen
+guest types, so in HVM qubes and in dom0 cpu_khz now equals tsc_khz
+instead of a PIT or CPUID based value. See the patch description for
+details.
+
+Not built or boot tested yet, only checked that it applies to 7.3.7.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

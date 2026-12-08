@@ -1,0 +1,8 @@
+# real hardware (disp4869), /usr/bin/qrexec-fork-server 4.3.15, private socket path, 2026-12-08
+plain call:
+  rc=0 after 9 ms
+captured with $(...), 3 s limit:
+  rc=124 after 3003 ms (124 = still waiting when the limit hit)
+piped into cat, 3 s limit:
+  rc=124 after 3002 ms
+no test daemon left

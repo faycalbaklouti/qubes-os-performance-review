@@ -1,0 +1,7 @@
+tinyproxy-updates.conf tinyproxy.conf updates-blacklist 
+direct: 268435456 bytes in 0.244941 s
+via tinyproxy: 268435456 bytes in 0.876523 s
+tinyproxy CPU for 256 MiB: user 40 ms sys 330 ms (clock ticks x10)
+via tinyproxy (straced): 268435456 bytes in 507.241265 s
+393276 total 131083 sendto 131072 read 131072 poll 26 recvfrom 4 setsockopt 
+100.00   15.402481          39    393276           total

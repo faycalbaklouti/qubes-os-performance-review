@@ -1,0 +1,27 @@
+# Lab A/B of the dummyqbs driver (nested Qubes OS 4.3.2 lab, throwaway qube pb-gui-1, fedora-44-xfce,
+# Xorg 21.1.26-1.fc44). LAB ONLY: nested virtualisation, host CPU heavily contended; compare the two
+# builds with each other, not with real hardware.
+#
+# Builds (from qubes-gui-agent-linux 2ff799a, Fedora 44 xorg-x11-server-devel 21.1.26 headers, gcc -O2 -Wall):
+#   stock   = upstream source              sha256 5d4374bde85e3472c87739b719c02422978494c8ebb54ef0c88b9bcf3669088c
+#   patched = + 0001 (backing pixmaps only) sha256 ef7a433f850e22889035c5195cca3587561f76363818b027632c4fbadbae1b51
+#
+# Run A (ab2.sh, second private Xorg :1 without agent/input devices, composite redirect client, xfce4-terminal
+# 160x50 printing continuously = "as fast as it can", so the work differs between runs):
+stock: dt=40.1s Xorg usr=3.7% sys=2.6% wakeups/s=10 minflt/s=0 | terminal usr+sys=1.7% | 47 new gntalloc mappings seen, index advance 10.5 MB/s | live gntalloc mappings=74 pages=1951
+patched: dt=40.0s Xorg usr=8.0% sys=0.5% wakeups/s=55 minflt/s=0 | terminal usr+sys=4.1% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1862
+#
+# Run B (ab3.sh, same setup, fixed work: full-screen redraw 4x/s; order patched, stock, patched, stock):
+patched: dt=40.0s Xorg usr=2.5% sys=0.1% wakeups/s=18 minflt/s=0 | terminal usr+sys=1.0% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1862
+stock: dt=40.0s Xorg usr=2.8% sys=1.6% wakeups/s=25 minflt/s=0 | terminal usr+sys=1.0% | 155 new gntalloc mappings seen, index advance 54.8 MB/s | live gntalloc mappings=71 pages=1948
+patched: dt=40.0s Xorg usr=2.3% sys=0.1% wakeups/s=16 minflt/s=0 | terminal usr+sys=0.9% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1862
+stock: dt=40.0s Xorg usr=2.7% sys=1.6% wakeups/s=25 minflt/s=0 | terminal usr+sys=0.9% | 142 new gntalloc mappings seen, index advance 54.9 MB/s | live gntalloc mappings=71 pages=1948
+#
+# Run C (ab4.sh, end to end: patched driver bind-mounted over the installed one, qubes-gui-agent restarted,
+# xfce4-terminal on :0 shown in dom0 through qubes-guid):
+bind-mounted patched driver: ef7a433f850e22889035c5195cca3587561f76363818b027632c4fbadbae1b51  -
+patched-e2e: dt=30.0s Xorg usr=1.8% sys=0.1% wakeups/s=17 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+dump-error lines: 0     ("can't dump window without grant table allocation" in Xorg.0.log)
+# dom0 side (e2echeck.py, python-xlib GetImage of the dom0 window of the qube terminal):
+dom0 window 0x4c00192 1217x949: distinct colours in top-left 600x400 = 422, hash=f111326b
+dom0 window 0x4c00192 1217x949: distinct colours in top-left 600x400 = 422, hash=f111326b

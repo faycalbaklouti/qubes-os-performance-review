@@ -1,0 +1,8 @@
+perf/qmemman-series 485de597 qmemman: do not re-balance surplus memory on every meminfo up | parent+tests: 21 failed, 12 passed, 1 warning in 1.38s | commit: 33 passed, 1 warning in 1.40s
+perf/qmemman-series cf89d5a7 qmemman: do not re-send unchanged memory targets | parent+tests: 1 failed, 33 passed, 1 warning in 1.59s | commit: 34 passed, 1 warning in 1.42s
+perf/qmemman-series f886baf9 qmemman: read static-max only when hotplug-max is absent | parent+tests: 1 failed, 34 passed, 1 warning in 1.30s | commit: 35 passed, 1 warning in 1.33s
+perf/qmemman-series b1808ca3 qmemmand: do not wake up every 0.5s to check for a shutdown r | parent+tests: 1 failed, 35 passed, 1 warning in 1.37s | commit: 36 passed, 1 warning in 3.09s
+perf/qmemman-series-r4.3 a80f6abb qmemman: do not re-balance surplus memory on every meminfo up | parent+tests: 21 failed, 12 passed, 1 warning in 1.22s | commit: 33 passed, 1 warning in 1.25s
+perf/qmemman-series-r4.3 ed250000 qmemman: do not re-send unchanged memory targets | parent+tests: 1 failed, 33 passed, 1 warning in 1.30s | commit: 34 passed, 1 warning in 1.35s
+perf/qmemman-series-r4.3 56e62f80 qmemman: read static-max only when hotplug-max is absent | parent+tests: 1 failed, 34 passed, 1 warning in 1.40s | commit: 35 passed, 1 warning in 1.35s
+perf/qmemman-series-r4.3 48c2a383 qmemmand: do not wake up every 0.5s to check for a shutdown r | parent+tests: 1 failed, 35 passed, 1 warning in 1.41s | commit: 36 passed, 1 warning in 3.03s

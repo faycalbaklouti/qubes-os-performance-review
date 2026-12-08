@@ -1,0 +1,36 @@
+# Lab (nested Qubes OS 4.3.2) re-run of the gui fix-1 A/B, throwaway qube pb-gui-1 (fedora-44-xfce, label red, 400/1500 MB, no netvm), Tue Dec  8 06:31:14 AM UTC 2026
+# qube packages: qubes-gui-agent-4.3.21-1.fc44 xorg-x11-server-Xorg-21.1.26-1.fc44 xen-libs-4.21.2-6.fc44 (rpm -q at 06:07 UTC); dom0: qubes-gui-daemon-4.3.18-1.fc41 xen-4.19.6-6.fc41; not updated to latest/security-testing (lab rules: no installs)
+# drivers: stock = verify-gui-fable/live/dummyqbs_drv.stock.so (2ff799a), patched = verify-gui-fable/live/dummyqbs_drv.patched.so (2ff799a + reviewer prototype, preprocessed source token-identical to commit 9954dbc); both built against Fedora 44 xorg-x11-server-devel 21.1.26 headers
+## ab.sh patched stock patched stock (private Xorg :1, composite redirect, xfce4-terminal 120x40 full redraw 4x/s, 40 s each; wakeups/s = context switches of all Xorg threads)
+variant patched: driver sha256 683642579a7438e6, Xorg.1 log: 1 driver load line(s), 10 (EE) line(s)
+patched: dt=40.0s Xorg usr=1.4% sys=0.1% wakeups/s=13 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+variant stock: driver sha256 baa8202c58260974, Xorg.1 log: 1 driver load line(s), 10 (EE) line(s)
+stock: dt=40.0s Xorg usr=1.6% sys=0.9% wakeups/s=17 minflt/s=0 | terminal usr+sys=0.8% | 77 new gntalloc mappings seen, index advance 31.5 MB/s | live gntalloc mappings=71 pages=1214
+variant patched: driver sha256 683642579a7438e6, Xorg.1 log: 1 driver load line(s), 10 (EE) line(s)
+patched: dt=40.0s Xorg usr=1.3% sys=0.1% wakeups/s=13 minflt/s=0 | terminal usr+sys=0.9% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+variant stock: driver sha256 baa8202c58260974, Xorg.1 log: 1 driver load line(s), 10 (EE) line(s)
+stock: dt=40.0s Xorg usr=1.6% sys=0.8% wakeups/s=17 minflt/s=0 | terminal usr+sys=0.8% | 100 new gntalloc mappings seen, index advance 31.1 MB/s | live gntalloc mappings=71 pages=1214
+## (EE) lines in Xorg.1 logs (same 10 in every run: no input devices, no /dev/dri)
+      1 	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+      1 (EE) DUMMYQBS(0): Open render /dev/dri/renderD128 fail
+      2 (EE) Failed to load module "kbd" (module does not exist, 0)
+      2 (EE) Failed to load module "mouse" (module does not exist, 0)
+      1 (EE) No input driver matching `kbd'
+      1 (EE) No input driver matching `mouse'
+      1 (EE) PreInit returned 2 for "<default keyboard>"
+      1 (EE) PreInit returned 2 for "<default pointer>"
+## wincheck.sh patched stock (wins.py window kinds on private Xorg :1 with composite redirect; GetImage of each redirected window)
+== patched: driver sha256 683642579a7438e6; wins.py: normal mapped 0x400001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0x400005;argb32 resized 300x220;override-redirect mapped 0x400006;override-redirect resized 240x140;shaped mapped 0x400007;NO tray selection owner;READY;
+granted mappings: 4, by size (pages:count) [(33, 1), (38, 1), (65, 1), (173, 1)]
+pbv-normal     520x340  depth 24 map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+pbv-argb32     300x220  depth 32 map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+pbv-override   240x140  depth 24 map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+pbv-shaped     240x160  depth 24 map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=000000 (110,110)=9933cc
+Xorg.1 log: 0 dump/allocation errors
+== stock: driver sha256 baa8202c58260974; wins.py: normal mapped 0x400001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0x400005;argb32 resized 300x220;override-redirect mapped 0x400006;override-redirect resized 240x140;shaped mapped 0x400007;NO tray selection owner;READY;
+granted mappings: 5, by size (pages:count) [(1, 1), (33, 1), (38, 1), (65, 1), (173, 1)]
+pbv-normal     520x340  depth 24 map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+pbv-argb32     300x220  depth 32 map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+pbv-override   240x140  depth 24 map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+pbv-shaped     240x160  depth 24 map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=000000 (110,110)=9933cc
+Xorg.1 log: 0 dump/allocation errors

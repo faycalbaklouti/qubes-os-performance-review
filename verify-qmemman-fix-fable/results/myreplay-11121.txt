@@ -1,0 +1,10 @@
+base  N=None 1G/s     rebal  337 memsets  2696 noop 1274 gross  183373 MiB lock-sleep  66.6s busy  82% wait 112/354 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 0 availerr 256/528
+base  N=None inst     rebal  356 memsets  2848 noop 1341 gross  187196 MiB lock-sleep  29.5s busy  37% wait  21/ 94 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 0 availerr 165/393
+fixA  N=None 1G/s     rebal  336 memsets  2688 noop 1271 gross  183035 MiB lock-sleep  66.4s busy  82% wait 111/352 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 0 availerr 246/528
+fixA  N=None inst     rebal  350 memsets  2800 noop 1320 gross  186548 MiB lock-sleep  28.8s busy  36% wait  20/ 93 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 0 availerr 168/393
+full  N=5    1G/s     rebal   17 memsets   135 noop   59 gross   29646 MiB lock-sleep   9.8s busy  13% wait  36/335 ms stuck 6 minhead  +133 below15 0.0 press 0.0 timer 16 availerr 29/695
+full  N=5    inst     rebal   17 memsets   136 noop   63 gross   26699 MiB lock-sleep   1.7s busy   4% wait   1/  0 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 16 availerr 0/33
+full  N=3    1G/s     rebal   28 memsets   218 noop  100 gross   26476 MiB lock-sleep   9.2s busy  13% wait  21/188 ms stuck 5 minhead  +133 below15 0.0 press 0.0 timer 27 availerr 16/439
+full  N=3    inst     rebal   28 memsets   224 noop  107 gross   24964 MiB lock-sleep   2.7s busy   5% wait   2/  0 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 26 availerr 69/1346
+full  N=10   1G/s     rebal    9 memsets    70 noop   33 gross    7666 MiB lock-sleep   2.4s busy   4% wait   5/  0 ms stuck 1 minhead  +133 below15 0.0 press 0.0 timer 8 availerr 0/3
+full  N=10   inst     rebal    9 memsets    72 noop   34 gross    8781 MiB lock-sleep   0.8s busy   2% wait   1/  0 ms stuck 0 minhead  +133 below15 0.0 press 0.0 timer 8 availerr 0/0

@@ -1,0 +1,46 @@
+--- device_widget.py.orig	2026-12-08 01:07:47.057340949 +0000
++++ device_widget.py	2026-12-08 01:07:47.072507733 +0000
+@@ -98,6 +98,15 @@
+         self.show_all()
+ 
+ 
++def _may_have_devices(vm) -> bool:
++    """A qube that is not running exposes no devices and has none attached;
++    later changes arrive as device-*/domain-start events."""
++    try:
++        return vm.is_running()
++    except qubesadmin.exc.QubesException:
++        return True  # unknown state: query as before
++
++
+ class DevicesTray(Gtk.Application):
+     """Tray application for handling devices."""
+ 
+@@ -374,6 +383,8 @@
+ 
+         # list all devices
+         for domain in self.qapp.domains:
++            if not _may_have_devices(domain):
++                continue
+             for devclass in self.dev_types:
+                 try:
+                     for device in domain.devices[devclass]:
+@@ -392,9 +403,17 @@
+ 
+         # list existing device attachments and assignments
+         for domain in self.qapp.domains:
++            running = _may_have_devices(domain)
+             for devclass in self.dev_types:
+                 try:
+-                    for device in domain.devices[devclass].get_attached_devices():
++                    # only assignments outlive the qube; a halted qube has
++                    # nothing attached (vm_start() lists it once it starts)
++                    attached = (
++                        domain.devices[devclass].get_attached_devices()
++                        if running
++                        else ()
++                    )
++                    for device in attached:
+                         dev = backend.Device.id_from_device(device)
+                         if dev in self.devices:
+                             # occassionally ghost UnknownDevices appear when a

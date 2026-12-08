@@ -1,0 +1,31 @@
+# real hardware (disp4869, Qubes 4.3, Fedora 44 disposable), read-only journal excerpts, 2026-12-08
+## PAM sessions opened by qrexec-agent since boot (8 days):
+      7 root
+      1 user
+## services that went through the agent's own (PAM) path:
+      2 root:QUBESRPC qubes.ResizeDisk
+      1 user:QUBESRPC qubes.SetMonitorLayout
+      3 user:QUBESRPC qubes.VMRootExec
+      2 user:QUBESRPC qubes.VMRootShell
+## timeline of one root call (qubes.VMRootExec+free):
+Dec 01 19:51:19.375238 disp4869 systemd[1]: Stopping user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+Dec 01 19:51:19.390076 disp4869 systemd[1]: run-user-0.mount: Deactivated successfully.
+Dec 01 19:51:19.390682 disp4869 systemd[1]: user-runtime-dir@0.service: Deactivated successfully.
+Dec 01 19:51:19.390863 disp4869 systemd[1]: Stopped user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+Dec 01 19:51:19.392018 disp4869 systemd[1]: Removed slice user-0.slice - User Slice of UID 0.
+Dec 01 19:51:20.240467 disp4869 qrexec-agent[432166]: 2026-12-01 19:51:20.240 qrexec-agent[432166]: qrexec-agent-data.c:274:handle_new_process_common: executed: user:QUBE
+Dec 01 19:51:20.249968 disp4869 systemd[1]: Created slice user-0.slice - User Slice of UID 0.
+Dec 01 19:51:20.250774 disp4869 systemd[1]: Starting user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+Dec 01 19:51:20.251849 disp4869 systemd-logind[552]: New session '6' of user 'root' with class 'background-light' and type 'unspecified'.
+Dec 01 19:51:20.264929 disp4869 systemd[1]: Finished user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+Dec 01 19:51:20.272364 disp4869 systemd[1]: Started session-6.scope - Session 6 of User root.
+Dec 01 19:51:20.273190 disp4869 qrexec-agent[432168]: pam_unix(qrexec:session): session opened for user root(uid=0) by root(uid=0)
+Dec 01 19:51:20.316607 disp4869 qrexec-agent[432168]: pam_unix(qrexec:session): session closed for user root
+Dec 01 19:51:20.318057 disp4869 systemd[1]: session-6.scope: Deactivated successfully.
+Dec 01 19:51:20.318156 disp4869 qrexec-agent[432166]: 2026-12-01 19:51:20.317 qrexec-agent[432166]: qrexec-agent-data.c:309:handle_new_process_common: pid 432168 exited w
+Dec 01 19:51:20.319610 disp4869 systemd-logind[552]: Session 6 logged out. Waiting for processes to exit.
+Dec 01 19:51:20.320873 disp4869 systemd-logind[552]: Removed session 6.
+## agent-side qubes.WaitForSession (runs as root) systemctl --user errors:
+Nov 29 21:53:30.711691 disp4869 systemctl[1009]: Failed to connect to user scope bus via local transport: $DBUS_SESSION_BUS_ADDRESS and $XDG_RUNTIME_DIR not defined (consider using --machine=<user>@.h
+Dec 01 19:47:39.583969 disp4869 systemctl[431730]: Failed to connect to user scope bus via local transport: $DBUS_SESSION_BUS_ADDRESS and $XDG_RUNTIME_DIR not defined (consider using --machine=<user>@
+Dec 06 20:04:59.422880 disp4869 systemctl[1763035]: Failed to connect to user scope bus via local transport: $DBUS_SESSION_BUS_ADDRESS and $XDG_RUNTIME_DIR not defined (consider using --machine=<user>

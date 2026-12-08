@@ -1,0 +1,18 @@
+### 2026-12-08T03:37:10Z dom0: qubes-utils-libs-4.3.19-1.fc41.x86_64 qubes-core-dom0-linux-4.3.26-1.fc41.x86_64 qubes-core-qrexec-4.3.15-1.fc41.x86_64 
+### pb-filecopy-crc-2: qubes-utils-libs-4.3.19-1.fc44.x86_64 qubes-core-agent-4.3.48-1.fc44.x86_64 Enforcing
+QubesIncoming on tmpfs
+qube source sha256 70438034aff87787
+f264e40d9e1cad78 /opt/pb-fcrc/s4both/libqubes-rpc-filecopy.so.2
+a324a3168abdc3d2 /opt/pb-fcrc/s4badcrc/libqubes-rpc-filecopy.so.2
+e9ed46ba02597baa /usr/lib64/libqubes-rpc-filecopy.so.2
+dom0 source sha256 dd8c6ce07c572708
+## A: dom0 stock sender (qvm-copy-to-vm) -> qube receiver (setuid qfile-unpacker)
+receiver=stock    qvm-copy-to-vm exit 0, lib e9ed46ba02597baa, received dd8c6ce07c572708, 0.9 s; sender stderr: 
+receiver=s4both   qvm-copy-to-vm exit 0, lib f264e40d9e1cad78, received dd8c6ce07c572708, 1.0 s; sender stderr: 
+receiver=s4badcrc qvm-copy-to-vm exit 1, lib a324a3168abdc3d2, received dd8c6ce07c572708, 0.7 s; sender stderr: File transfer failed: checksum mismatch 
+receiver=s4both   qvm-copy-to-vm exit 0, lib f264e40d9e1cad78, received dd8c6ce07c572708, 0.5 s; sender stderr: 
+## B: qube sender (qfile-agent) -> dom0 stock receiver (qfile-dom0-unpacker)
+sender=stock    qfile-agent (via qvm-run) exit 0, dom0 qfile-dom0-unpacker exit 0, received 70438034aff87787, 0.6 s; sender stderr: 
+sender=s4both   qfile-agent (via qvm-run) exit 0, dom0 qfile-dom0-unpacker exit 0, received 70438034aff87787, 0.4 s; sender stderr: 
+sender=s4badcrc qfile-agent (via qvm-run) exit 1, dom0 qfile-dom0-unpacker exit 0, received 70438034aff87787, 0.7 s; sender stderr: qfile-agent: Fatal error: File transfer failed: checksum mismatch (error type: Success) 
+sender=s4both   qfile-agent (via qvm-run) exit 0, dom0 qfile-dom0-unpacker exit 0, received 70438034aff87787, 0.9 s; sender stderr: 

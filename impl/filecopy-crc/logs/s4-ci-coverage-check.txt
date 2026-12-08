@@ -1,0 +1,12 @@
+### CI-like run (.gitlab-ci.yml): CFLAGS="--coverage -DCOVERAGE" LDFLAGS=--coverage make -C qrexec-lib check NO_REBUILD_TABLE=1, perf/filecopy-crc 44ef406, 2026-12-08T03:32:22Z
+LD_LIBRARY_PATH=. ./validator-test
+LD_LIBRARY_PATH=. ./filecopy-test
+
+real	0m32.367s
+user	0m31.971s
+sys	0m0.159s
+exit status: 0
+File 'crc32.c'
+Lines executed:100.00% of 18
+File 'copy-file.c'
+Lines executed:76.92% of 26

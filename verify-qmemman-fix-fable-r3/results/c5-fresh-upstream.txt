@@ -1,0 +1,6 @@
+[fresh upstream main 73933dd] /dev/shm/fable-r3/upx-main/qubes/qmemman/algo.py:56: OverflowError: int too large to convert to float 1 failed, 41 deselected, 1 warning in 0.27s 
+[fresh upstream release4.3 16d5a73] /dev/shm/fable-r3/upx-release4.3/qubes/qmemman/algo.py:56: OverflowError: int too large to convert to float 1 failed, 41 deselected, 1 warning in 0.26s 
+python 3.12.3 int_max_str_digits 4300
+306 digits: OverflowError
+307 digits: OverflowError
+400 digits: OverflowError

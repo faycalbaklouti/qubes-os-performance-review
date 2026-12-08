@@ -1,0 +1,31 @@
+RESULT A idle state: ppoll nfds=2 timeout=set
+RESULT A one pending client: ppoll nfds=3 timeout=set
+RESULT A complete request forwarded after 0.4 ms (type ok=True)
+RESULT A client a(silent) closed after 5.004 s
+RESULT A client b(4 bytes at +1s) closed after 5.505 s
+RESULT A client c(silent) closed after 5.006 s
+RESULT A agent ctx switches during the whole run: 11, cpu 0.000 s
+RESULT A after all expired: ppoll nfds=2 timeout=set
+RESULT A ctx switches in 3 s after expiry: 3
+RESULT B idle: n=20 hung(>4s)=0 max=3.3 ms median=1.1 ms over100ms=0
+RESULT B right after handshake: n=120 hung(>4s)=0 max=3.3 ms median=1.1 ms over100ms=0
+RESULT B right after trigger connect: n=120 hung(>4s)=0 max=3.3 ms median=1.1 ms over100ms=0
+RESULT B right after vchan message: n=120 hung(>4s)=0 max=3.3 ms median=1.1 ms over100ms=0
+RESULT C flood: agent cpu 97% of one core
+RESULT C SIGTERM under flood (6 flooders): exit after 3.2 ms
+RESULT D 120 sequential services: lost(>6s)=0 max=0.8 ms median=0.57 ms over100ms=0
+RESULT E full, 2 pending clients: ppoll nfds=1 timeout=set
+RESULT E request forwarded while full: no
+RESULT E client x(before full) closed after 5.306 s
+RESULT E client y(wakes the loop into full state) closed after 5.006 s
+RESULT E full, nothing pending: ppoll nfds=1 timeout=set
+RESULT E ctx switches in 3 s while full and idle: 3
+RESULT E after space + vchan event: queued request forwarded after 1.1 ms (type ok=True)
+RESULT E full again: ppoll nfds=1 timeout=set
+RESULT E SIGTERM while full: exit after 3.3 ms
+RESULT F agent children: 0
+RESULT F fork-server: SigBlk=0x0 SigIgn=0x11000 SigCgt=0x4c0
+RESULT F fork-server child logger: SigBlk=0x0 SigIgn=0x1000 SigCgt=0x0
+RESULT F fork-server child qrexec-fork-server: SigBlk=0x0 SigIgn=0x1000 SigCgt=0x1000106c0
+RESULT F fork-server child qubes.Service: SigBlk=0x0 SigIgn=0x0 SigCgt=0x10002
+6 passed in 47.06s

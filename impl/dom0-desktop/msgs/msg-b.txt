@@ -1,0 +1,14 @@
+Disk space widget: keep checking after a failed refresh
+
+GLib removes a timeout for good when its Python callback raises. So any
+exception in the 120 s refresh, for example
+QubesDaemonCommunicationError while qubesd restarts during a dom0
+update, silently ended all later disk space checks and warnings until
+the widget was restarted.
+
+Log the exception and keep the timer, so the next refresh checks again.
+The same applies to the first check when the widget starts: if qubesd
+does not answer, the widget logs it and retries on the next tick
+instead of exiting.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>

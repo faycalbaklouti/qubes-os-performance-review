@@ -1,0 +1,4 @@
+with Linux-like retry backoff    base  8 seeds: memory<demand 1.1 qs (max 39 MiB) per-seed [0.9, 0.2, 0, 0, 0, 0, 0, 0]
+with Linux-like retry backoff    final 8 seeds: memory<demand 1.7 qs (max 15 MiB) per-seed [1.1, 0, 0, 0, 0.6, 0, 0, 0]
+retry every 10 ms (no backoff)   base  8 seeds: memory<demand 1.1 qs (max 39 MiB) per-seed [0.9, 0.2, 0, 0, 0, 0, 0, 0]
+retry every 10 ms (no backoff)   final 8 seeds: memory<demand 1.7 qs (max 15 MiB) per-seed [1.1, 0, 0, 0, 0.6, 0, 0, 0]

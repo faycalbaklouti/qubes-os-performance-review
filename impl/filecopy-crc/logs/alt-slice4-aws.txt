@@ -1,0 +1,38 @@
+### perf/filecopy-crc-slice4 411fdc3 qrexec-lib: copy file data in 64 KiB chunks 981cd5c qrexec-lib: compute the file copy CRC-32 four bytes at a time  2026-12-08T02:56:36Z
+## make check (validator-test + filecopy-test), gcc, ASan+UBSan
+LD_LIBRARY_PATH=. ./validator-test
+LD_LIBRARY_PATH=. ./filecopy-test
+
+real	0m30.370s
+user	0m30.225s
+sys	0m0.145s
+exit status: 0
+## crcdiff stock vs s4 (>4 GiB stream)
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/stock/libqubes-rpc-filecopy.so.2
+/srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/s4/libqubes-rpc-filecopy.so.2: Crc32_ComputeBuf from /srv/qubes-lab/runs/perf-broad-20261208/impl/filecopy-crc/bench/libs/s4/libqubes-rpc-filecopy.so.2
+differential: 296337 cases, 0 mismatches
+stream: 4295045073 bytes (4.00 GiB), old 0x6f87b5d7 new 0x6f87b5d7, equal after every MiB
+CRC only: old 475 MB/s 2.260 CPU-s/GiB | new 1167 MB/s 0.920 CPU-s/GiB | x2.5
+exit status: 0
+## fcpair 1 GiB, interleaved: stock, s4 (slice-by-4 + 64 KiB), both (slice-by-8 + 64 KiB); load 4.70 6.20 5.58
+# sender=stock receiver=stock (rep 1)
+round 0: ok, 373 MB/s, CPU s/GiB sender 2.791 receiver 2.869 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 375 MB/s, CPU s/GiB sender 2.787 receiver 2.864 (sender exit 0, receiver exit 0, copy identical)
+# sender=s4 receiver=s4 (rep 1)
+round 0: ok, 839 MB/s, CPU s/GiB sender 1.249 receiver 1.272 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 818 MB/s, CPU s/GiB sender 1.273 receiver 1.300 (sender exit 0, receiver exit 0, copy identical)
+# sender=both receiver=both (rep 1)
+round 0: ok, 1166 MB/s, CPU s/GiB sender 0.889 receiver 0.906 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 1215 MB/s, CPU s/GiB sender 0.834 receiver 0.865 (sender exit 0, receiver exit 0, copy identical)
+# sender=stock receiver=stock (rep 2)
+round 0: ok, 372 MB/s, CPU s/GiB sender 2.781 receiver 2.871 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 371 MB/s, CPU s/GiB sender 2.807 receiver 2.879 (sender exit 0, receiver exit 0, copy identical)
+# sender=s4 receiver=s4 (rep 2)
+round 0: ok, 816 MB/s, CPU s/GiB sender 1.267 receiver 1.308 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 824 MB/s, CPU s/GiB sender 1.257 receiver 1.296 (sender exit 0, receiver exit 0, copy identical)
+# sender=both receiver=both (rep 2)
+round 0: ok, 1190 MB/s, CPU s/GiB sender 0.830 receiver 0.879 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 1179 MB/s, CPU s/GiB sender 0.852 receiver 0.889 (sender exit 0, receiver exit 0, copy identical)
+# interop sender=stock receiver=s4, sender=s4 receiver=stock
+round 0: ok, 362 MB/s, CPU s/GiB sender 2.956 receiver 1.995 (sender exit 0, receiver exit 0, copy identical)
+round 0: ok, 373 MB/s, CPU s/GiB sender 1.299 receiver 2.849 (sender exit 0, receiver exit 0, copy identical)

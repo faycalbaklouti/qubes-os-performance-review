@@ -1,0 +1,33 @@
+# Live test logs (lab, nested). pb-platform-1: PVH throwaway qube, stock xen-blkback 6.18.64 from its modules.img; pb-platform-2: HVM throwaway qube, patched xen-blkback (sha256 9fd66a4e...). Both: the qube is backend and frontend of a 32 MiB tmpfs-backed loop device (qvm-block attach VM VM:loop0), because only one throwaway qube was allowed at a time. In this self-attach setup the frontend's partition-scan read never completes (xenwatch stuck in blkfront_connect -> disk_scan_partitions, see sysrq-w lines), with the stock and the patched module alike, so only idle and resize behaviour of the backend could be exercised.
+[2026-12-08 01:30:46] [ 2033.580790] xen-blkback: backend/vbd/223/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[2026-12-08 01:30:46] [ 2033.688673] blkfront: xvdi: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-08 01:57:21] pb-platform-1 login: [2026-12-08 01:57:43] [  422.969416] PBJOB: start 6.18.64-1.qubes.fc41.x86_64 srcversion=
+[2026-12-08 01:57:48] [  427.295125] PBJOB: loop ready /dev/loop0 (attach it now)
+[2026-12-08 01:58:08] [  448.056263] xen-blkback: backend/vbd/241/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[2026-12-08 01:58:14] [  453.457505] blkfront: xvdi: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-08 01:58:24] [  463.860544] PBJOB: stock rings: 241.xvdi-0=885 241.xvdi-1=888 
+[2026-12-08 02:00:19] [  575.160949] PBJOB: A-stock: 4k O_DIRECT read FAILED rc=137
+[2026-12-08 02:01:30] [  645.617087] PBJOB: A-stock-idle: t=  10.0 96 96 t=  20.0 96 96 t=  30.0 96 95 t=  40.1 96 96 t=  50.1 96 96 t=  60.1 96 96 # per-thread wakeups/s over 60.1s: 241.xvdi-0=9.59 241.xvdi-1=9.57 # total wakeups/s: 19.16 | whole qube: CAL/s=22 timer-irq/s=0
+[2026-12-08 02:01:30] [  645.640486] PBJOB: unbinding vbd-241-51840
+== pb-platform-2 (HVM, patched xen-blkback, self-attach of a tmpfs loop device), console lines
+[2026-12-08 02:08:28] pb-platform-2 login: [   39.208129] PBJOB: start 6.18.64-1.qubes.fc41.x86_64
+[2026-12-08 02:09:01] [   69.486489] PBJOB: Q0-no-vbd-baseline: t=  10.0  t=  20.0  t=  30.0  # per-thread wakeups/s over 30.0s:  # total wakeups/s: 0.00 | whole qube: CAL/s=54 timer-irq/s=251
+[2026-12-08 02:09:01] [   69.568601] PBJOB: patched module loaded srcversion= taint=12288
+[2026-12-08 02:09:01] [   69.632722] PBJOB: loop ready /dev/loop0 (attach it now)
+[2026-12-08 02:11:40] [  228.219280] xen-blkback: backend/vbd/251/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[2026-12-08 02:11:40] [  228.343462] blkfront: xvdi: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-08 02:11:42] [  229.990236] PBJOB: patched rings: 251.xvdi-0=1411 251.xvdi-1=1412 
+[2026-12-08 02:13:42] [  350.165952] PBJOB: P1-after-connect: t=  10.0 0 0 t=  20.0 0 0 t=  30.0 0 0 t=  40.0 0 0 t=  50.0 0 0 t=  60.0 0 0 t=  70.0 0 0 t=  80.1 0 0 t=  90.1 0 0 t= 100.1 0 0 t= 110.1 0 0 t= 120.1 0 0 # per-thread wakeups/s over 120.1s: 251.xvdi-0=0.00 251.xvdi-1=0.00 # total wakeups/s: 0.00 | whole qube: CAL/s=26 timer-irq/s=119
+[2026-12-08 02:14:42] [  410.295228] PBJOB: P2-idle: t=  10.0 0 0 t=  20.0 0 0 t=  30.0 0 0 t=  40.0 0 0 t=  50.0 0 0 t=  60.0 0 0 # per-thread wakeups/s over 60.0s: 251.xvdi-0=0.00 251.xvdi-1=0.00 # total wakeups/s: 0.00 | whole qube: CAL/s=7 timer-irq/s=79
+[2026-12-08 02:14:42] [  410.318301] PBJOB: P3-resize: losetup -c at uptime 408.15 while the ring sleeps
+[2026-12-08 02:14:42] [  410.328032] xen-blkback: VBD Resize: Domid: 251, Device: (7, 0)
+[2026-12-08 02:14:42] [  410.329940] xen-blkback: VBD Resize: new size 98304
+[2026-12-08 02:15:12] [  440.463146] PBJOB: P4-reclaim-kicks: t=   2.0 0 0 t=   4.0 0 0 t=   6.0 0 0 t=   8.0 0 0 t=  10.0 0 0 t=  12.0 0 0 t=  14.0 0 0 t=  16.0 0 0 t=  18.0 0 0 t=  20.1 0 0 # per-thread wakeups/s over 20.1s: 251.xvdi-0=0.00 251.xvdi-1=0.00 # total wakeups/s: 0.00 | whole qube: CAL/s=8 timer-irq/s=86
+== pb-platform-1 sysrq-w excerpt (stock module, self-attach): blocked tasks
+[2026-12-08 02:00:19] [  575.163169] task:xenwatch        state:D stack:0     pid:64    tgid:64    ppid:2      task_flags:0x208040 flags:0x00080000
+[2026-12-08 02:00:20] [  575.186147]  read_part_sector+0x31/0xe0
+[2026-12-08 02:00:20] [  575.207301]  bdev_open+0x206/0x3b0
+[2026-12-08 02:00:20] [  575.208903]  disk_scan_partitions+0x67/0xe0
+[2026-12-08 02:00:20] [  575.219459]  blkfront_connect+0x364/0x3c0 [xen_blkfront]
+[2026-12-08 02:00:20] [  575.230412] task:dd              state:D stack:0     pid:1081  tgid:1081  ppid:1      task_flags:0x400000 flags:0x00080003
+[2026-12-08 02:00:20] [  575.237860]  bdev_open+0x2aa/0x3b0

@@ -1,0 +1,112 @@
+From be67010e81254354088e465ef1f6b4634884272d Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:29:19 +0000
+Subject: [PATCH 3/5] fixup! qmemman: do not re-balance surplus memory on every
+ meminfo update
+
+Do not postpone a balance when some domain's used memory grew by more
+than MAX_GROWTH_WITHOUT_BALANCE (300 MiB) since the last balance. With
+the rate limit a growing domain's target is not raised until it is below
+its preferred memory; a domain growing ~1 GiB/s then ran short of memory
+for 0.5-1.8 s in the model, which never happens today (review: Fable
+claim 3, threshold validated by Fable on the #11121 replay and growth
+cases). Test: TC_20 test_005 (fails on be9ed466).
+---
+ qubes/qmemman/systemstate.py | 23 ++++++++++++++++++++++-
+ qubes/tests/qmemman.py       | 18 ++++++++++++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index 96233f19..949433f4 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -44,6 +44,9 @@ MIN_MEM_CHANGE_WHEN_UNDER_PREF = 15 * 1024 * 1024
+ #: minimum time between two balances that only redistribute surplus memory,
+ #: see :py:meth:`SystemState.postpone_balance`
+ MIN_SURPLUS_BALANCE_INTERVAL_S = 5
++#: do not postpone a balance when the used memory of some domain grew by more
++#: than this since the last balance
++MAX_GROWTH_WITHOUT_BALANCE = 300 * 1024 * 1024
+ #: number of loop iterations for CHECK_PERIOD_S seconds
+ CHECK_PERIOD = max(1, int((CHECK_PERIOD_S + 0.0) / BALLOON_DELAY))
+ #: number of free memory bytes expected to get during CHECK_PERIOD_S
+@@ -65,6 +68,8 @@ class SystemState:
+         self.last_balance_time: Optional[float] = None
+         #: time.monotonic() when a postponed balance is due, or None
+         self.deferred_balance_time: Optional[float] = None
++        #: used memory of each domain at the last balance
++        self.last_balance_used: dict[str, int] = {}
+ 
+     def init(self) -> None:
+         self.xc = xen.lowlevel.xc.xc()
+@@ -477,7 +482,8 @@ class SystemState:
+         not postpone requests that give memory to a domain below its preferred
+         memory or that are needed because Xen free memory is too low; requests
+         made when there is not enough memory for every domain's preferred
+-        memory are not postponed either.
++        memory, or after a domain's used memory grew by more than
++        :py:data:`MAX_GROWTH_WITHOUT_BALANCE`, are not postponed either.
+         """
+         if self.last_balance_time is None:
+             return False
+@@ -485,6 +491,16 @@ class SystemState:
+         due = self.last_balance_time + MIN_SURPLUS_BALANCE_INTERVAL_S
+         if now >= due:
+             return False
++        for domid, dom in self.dom_dict.items():
++            used = self.last_balance_used.get(domid)
++            if (
++                used is not None
++                and dom.mem_used is not None
++                and dom.mem_used - used > MAX_GROWTH_WITHOUT_BALANCE
++            ):
++                # its target is not raised until it is below its preferred
++                # memory, by then a fast growing domain could run out of it
++                return False
+         mem_dict = qubes.qmemman.algo.mem_info(
+             xenfree - XEN_FREE_MEM_LEFT, self.dom_dict
+         )
+@@ -569,6 +585,11 @@ class SystemState:
+             return
+         self.last_balance_time = time.monotonic()
+         self.deferred_balance_time = None
++        self.last_balance_used = {
++            domid: dom.mem_used
++            for domid, dom in self.dom_dict.items()
++            if dom.mem_used is not None
++        }
+ 
+         self.print_stats(xenfree, memset_reqs)
+ 
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index 6c7d631d..1e519a41 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -626,6 +626,24 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         self.system_state.do_balance()
+         self.assertNotEqual(self.xen.target_writes, [])
+ 
++    def test_005_balance_for_fast_growing_domain_not_postponed(self):
++        self.set_used("1", 500)
++        self.system_state.do_balance()
++        self.xen.target_writes.clear()
++        self.now += 1
++        # domain 1 grows, still below its target: rate limited ...
++        self.set_used("1", 750)
++        self.assertEqual(self.request(), (True, False))
++        self.system_state.do_balance()
++        self.assertEqual(self.xen.target_writes, [])
++        # ... until it grew by more than MAX_GROWTH_WITHOUT_BALANCE since the
++        # last balance: give it more memory before it runs out
++        self.now += 0.5
++        self.set_used("1", 850)
++        self.assertEqual(self.request(), (True, False))
++        self.system_state.do_balance()
++        self.assertIn("1", [domid for domid, _ in self.xen.target_writes])
++
+     def test_004_aborted_balance_continued_later(self):
+         # domain 3 does not give memory back, so do_balance() stops waiting
+         # for it and must schedule the rest of the balance
+-- 
+2.43.0
+

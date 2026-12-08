@@ -1,0 +1,102 @@
+From 0efc6f6b79d0e40c75860f893ad0d1eda963b051 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:46:01 +0000
+Subject: [PATCH] x86/xen: Use the Xen provided TSC frequency for cpu_khz as
+ well
+
+Xen guests replace x86_platform.calibrate_tsc with xen_tsc_khz(), but
+keep the native calibrate_cpu. In a Xen guest native_calibrate_cpu_early()
+usually gets nothing from CPUID leaf 0x16 (not exposed, the guest reports
+CPUID level 13 here) or from the MSRs, and falls back to
+quick_pit_calibrate(). PVH guests and unprivileged PV guests (such as a
+Linux device model stubdomain) have no PIT: port 0x42 reads as 0xff, so
+the first pit_expect_msb() call runs all its 50000 iterations of two
+inb() each, every one trapping into Xen, before the calibration fails
+("Fast TSC calibration failed") and determine_cpu_tsc_frequencies() sets
+cpu_khz to tsc_khz anyway.
+
+On a PVH guest (Xen 4.19, Intel Core Ultra 7 270K Plus, Linux 7.3.4)
+this takes 67 ms of every boot:
+
+  [    0.000004] HVMOP_pagetable_dying not supported
+  [    0.067232] tsc: Fast TSC calibration failed
+
+Set calibrate_cpu together with calibrate_tsc in xen_init_time_common(),
+which is used by PV (dom0 and domU), PVH and HVM guests, as KVM,
+Hyper-V, VMware, ACRN and Jailhouse already do. For PVH and PV domU
+guests the resulting cpu_khz is the same as before. For HVM guests
+(emulated PIT) and PV dom0 (CPUID or the real PIT) cpu_khz becomes
+exactly tsc_khz instead of a measured value within 10% of it.
+
+If an HVM/PVH guest boots on a vCPU >= MAX_VIRT_CPUS (possible only
+after kexec), xen_hvm_init_time_ops() is delayed until after the early
+calibration, which then ran with the native hooks. When it did not find
+the frequency (always for PVH, for HVM when the quick PIT calibration
+fails), tsc_init() calibrates again with
+determine_cpu_tsc_frequencies(false), which expects the native hook
+(WARN_ON(x86_platform.calibrate_cpu != native_calibrate_cpu)). So do not
+install the hook on the delayed call; that case behaves as before.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ arch/x86/xen/time.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/arch/x86/xen/time.c b/arch/x86/xen/time.c
+index 96521b1..ae185b6 100644
+--- a/arch/x86/xen/time.c
++++ b/arch/x86/xen/time.c
+@@ -560,19 +560,27 @@ static void __init xen_time_init(void)
+ 		pvclock_gtod_register_notifier(&xen_pvclock_gtod_notifier);
+ }
+ 
+-static void __init xen_init_time_common(void)
++static void __init xen_init_time_common(bool early)
+ {
+ 	xen_sched_clock_offset = xen_clocksource_read();
+ 	static_call_update(pv_steal_clock, xen_steal_clock);
+ 	paravirt_set_sched_clock(xen_sched_clock);
+ 
+ 	x86_platform.calibrate_tsc = xen_tsc_khz;
++	/*
++	 * Native CPU frequency calibration falls back to the PIT, which PVH
++	 * and PV domU guests do not have: each of its ~100000 port reads traps
++	 * into Xen before it gives up. Replace it only before the early TSC
++	 * calibration, the late one in tsc_init() expects the native hook.
++	 */
++	if (early)
++		x86_platform.calibrate_cpu = xen_tsc_khz;
+ 	x86_platform.get_wallclock = xen_get_wallclock;
+ }
+ 
+ void __init xen_init_time_ops(void)
+ {
+-	xen_init_time_common();
++	xen_init_time_common(true);
+ 
+ 	x86_init.timers.timer_init = xen_time_init;
+ 	x86_init.timers.setup_percpu_clockev = x86_init_noop;
+@@ -599,6 +607,7 @@ static void xen_hvm_setup_cpu_clockevents(void)
+ void __init xen_hvm_init_time_ops(void)
+ {
+ 	static bool hvm_time_initialized;
++	static bool hvm_time_delayed;
+ 
+ 	if (hvm_time_initialized)
+ 		return;
+@@ -628,10 +637,11 @@ void __init xen_hvm_init_time_ops(void)
+ 	if (!__this_cpu_read(xen_vcpu)) {
+ 		pr_info("Delay xen_init_time_common() as kernel is running on vcpu=%d\n",
+ 			xen_vcpu_nr(0));
++		hvm_time_delayed = true;
+ 		return;
+ 	}
+ 
+-	xen_init_time_common();
++	xen_init_time_common(!hvm_time_delayed);
+ 
+ 	x86_init.timers.setup_percpu_clockev = xen_time_init;
+ 	x86_cpuinit.setup_percpu_clockev = xen_hvm_setup_cpu_clockevents;
+-- 
+2.43.0
+

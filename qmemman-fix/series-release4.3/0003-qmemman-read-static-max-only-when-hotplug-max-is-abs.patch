@@ -1,0 +1,71 @@
+From 88dcc04ce8dd52f99b2927d092444583f13986a5 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 03:35:38 +0000
+Subject: [PATCH 3/5] qmemman: read static-max only when hotplug-max is absent
+
+refresh_mem_actual() runs for every balance decision and reads both keys
+for every domain, although static-max is ignored when hotplug-max is
+set. Skip that xenstore round trip for qubes using memory hotplug.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/qmemman/systemstate.py |  8 +++++++-
+ qubes/tests/qmemman.py       | 23 +++++++++++++++++++++++
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/qubes/qmemman/systemstate.py b/qubes/qmemman/systemstate.py
+index d404de74..708ccf8d 100644
+--- a/qubes/qmemman/systemstate.py
++++ b/qubes/qmemman/systemstate.py
+@@ -162,7 +162,13 @@ class SystemState:
+             hotplug_max = self.xs.read(
+                 "", self.get_xs_path(domid, "hotplug-max")
+             )
+-            static_max = self.xs.read("", self.get_xs_path(domid, "static-max"))
++            # static-max only matters without hotplug-max; skip the extra
++            # xenstore round trip otherwise
++            static_max = (
++                None
++                if hotplug_max
++                else self.xs.read("", self.get_xs_path(domid, "static-max"))
++            )
+             if hotplug_max:
+                 dom.mem_max = int(hotplug_max) * 1024
+                 dom.use_hotplug = True
+diff --git a/qubes/tests/qmemman.py b/qubes/tests/qmemman.py
+index e444adbb..d8ec72c0 100644
+--- a/qubes/tests/qmemman.py
++++ b/qubes/tests/qmemman.py
+@@ -762,6 +762,29 @@ class TC_20_Qmemman_do_balance(qubes.tests.QubesTestCase):
+         self.assertIn(("4", 1000 * 1024 - 16 * 1024), self.xen.target_writes)
+         setmaxmem.assert_any_call(4, 1000 * 1024 + 1024)
+ 
++    def test_030_static_max_read_only_without_hotplug_max(self):
++        reads = []
++        read = self.xen.read
++
++        def read_hotplug(transaction, path):
++            reads.append(path)
++            if path == "/local/domain/1/memory/hotplug-max":
++                return str(4000 * 1024).encode()
++            return read(transaction, path)
++
++        with unittest.mock.patch.object(self.xen, "read", read_hotplug):
++            self.system_state.refresh_mem_actual()
++        dom1, dom2 = (
++            self.system_state.dom_dict["1"],
++            self.system_state.dom_dict["2"],
++        )
++        self.assertTrue(dom1.use_hotplug)
++        self.assertEqual(dom1.mem_max, 4000 * MB)
++        self.assertFalse(dom2.use_hotplug)
++        self.assertEqual(dom2.mem_max, 4000 * MB)
++        self.assertNotIn("/local/domain/1/memory/static-max", reads)
++        self.assertIn("/local/domain/2/memory/static-max", reads)
++
+     def test_010_avail_mem_updated_without_balance(self):
+         self.set_used("3", 820)
+         self.assertEqual(self.request(), (False, False))
+-- 
+2.43.0
+

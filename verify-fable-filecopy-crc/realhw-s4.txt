@@ -1,0 +1,36 @@
+### 2026-12-08T03:19:21Z disp4869  Intel(R) Core(TM) Ultra 7 270K Plus nproc=4 load=1.83 1.39 1.13
+### libs: AWS-built by the implementer (bench/libs), .text/.rodata identical to the verifier's own builds of main / perf/filecopy-crc / perf/filecopy-crc-slice4
+## crcdiff stock vs s4, 64 MiB stream
+differential: 296337 cases, 0 mismatches
+stream: 67186641 bytes (0.06 GiB), old 0x424715be new 0x424715be, equal after every MiB
+CRC only: old 669 MB/s 1.606 CPU-s/GiB | new 1732 MB/s 0.620 CPU-s/GiB | x2.6
+## crcdiff stock vs both, 64 MiB stream
+differential: 296337 cases, 0 mismatches
+stream: 67186641 bytes (0.06 GiB), old 0x424715be new 0x424715be, equal after every MiB
+CRC only: old 685 MB/s 1.568 CPU-s/GiB | new 3069 MB/s 0.350 CPU-s/GiB | x4.5
+## fcpair, 128 MiB random file on /home (ext4), interleaved
+# sender=stock receiver=stock (rep 1)
+round 0: ok, 171 MB/s, CPU s/GiB sender 2.132 receiver 2.336 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 255 MB/s, CPU s/GiB sender 2.121 receiver 2.357 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 242 MB/s, CPU s/GiB sender 2.118 receiver 2.355 (sender exit 0, receiver exit 0, copy identical)
+# sender=s4 receiver=s4 (rep 1)
+round 0: ok, 501 MB/s, CPU s/GiB sender 0.964 receiver 0.960 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 375 MB/s, CPU s/GiB sender 0.972 receiver 0.987 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 466 MB/s, CPU s/GiB sender 0.973 receiver 0.967 (sender exit 0, receiver exit 0, copy identical)
+# sender=both receiver=both (rep 1)
+round 0: ok, 255 MB/s, CPU s/GiB sender 0.700 receiver 0.691 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 323 MB/s, CPU s/GiB sender 0.727 receiver 0.752 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 631 MB/s, CPU s/GiB sender 0.699 receiver 0.721 (sender exit 0, receiver exit 0, copy identical)
+# sender=stock receiver=stock (rep 2)
+round 0: ok, 237 MB/s, CPU s/GiB sender 2.152 receiver 2.420 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 314 MB/s, CPU s/GiB sender 2.149 receiver 2.371 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 306 MB/s, CPU s/GiB sender 2.155 receiver 2.390 (sender exit 0, receiver exit 0, copy identical)
+# sender=s4 receiver=s4 (rep 2)
+round 0: ok, 413 MB/s, CPU s/GiB sender 0.988 receiver 0.992 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 456 MB/s, CPU s/GiB sender 0.984 receiver 1.016 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 346 MB/s, CPU s/GiB sender 0.979 receiver 0.985 (sender exit 0, receiver exit 0, copy identical)
+# sender=both receiver=both (rep 2)
+round 0: ok, 632 MB/s, CPU s/GiB sender 0.685 receiver 0.678 (sender exit 0, receiver exit 0, copy identical)
+round 1: ok, 596 MB/s, CPU s/GiB sender 0.669 receiver 0.680 (sender exit 0, receiver exit 0, copy identical)
+round 2: ok, 748 MB/s, CPU s/GiB sender 0.699 receiver 0.690 (sender exit 0, receiver exit 0, copy identical)
+### CPU time used: 14.3 s; load=1.79 1.41 1.14

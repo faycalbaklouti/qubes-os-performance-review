@@ -1,0 +1,142 @@
+......FFF.                                                               [100%]
+=================================== FAILURES ===================================
+________________ test_progress_from_qube_is_finite_and_limited _________________
+
+    def test_progress_from_qube_is_finite_and_limited():
+        qube = Mock()
+        qube.name = "untrusted"
+        status_notifier = Mock()
+        run_agent_with_progress(qube, UNTRUSTED_PROGRESS, status_notifier)
+        messages = put_messages(status_notifier)
+        progress = [msg.info for msg in messages if isinstance(msg, StatusInfo)]
+>       assert progress == [10.5, 0.0, 42.0, 100.0]
+E       assert [10.5, nan, i...nf, -inf, ...] == [10.5, 0.0, 42.0, 100.0]
+E         At index 1 diff: nan != 0.0
+E         Left contains 6 more items, first extra item: inf
+E         Use -v to get more diff
+
+vmupdate/tests/test_qube_connection.py:178: AssertionError
+_____________________ test_text_from_qube_is_not_progress ______________________
+
+self = <vmupdate.qube_connection.QubeConnection object at 0x7fdcdf79d9a0>
+proc = <test_qube_connection.FakeProc object at 0x7fdcdf79fe30>
+
+    def _collect_stderr(self, proc: subprocess.Popen) -> bytes:
+        progress_finished = False
+        if proc.stderr is None:
+            return b""
+        for untrusted_line in self._limited_lines(proc.stderr):
+            line = ProcessResult.sanitize_output(untrusted_line, single=True)
+            if not line:
+                continue
+            if not progress_finished:
+                try:
+>                   progress = float(line)
+E                   ValueError: could not convert string to float: '   '
+
+vmupdate/qube_connection.py:343: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_text_from_qube_is_not_progress():
+        qube = Mock()
+        qube.name = "untrusted"
+        status_notifier = Mock()
+>       run_agent_with_progress(
+            qube,
+            b"garbage\n   \n12 monkeys\n1.2.3\n0x10\n--\n\x1b[31m5\n50\n",
+            status_notifier,
+        )
+
+vmupdate/tests/test_qube_connection.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+vmupdate/tests/test_qube_connection.py:71: in run_agent_with_progress
+    return qconn.run_entrypoint(["entrypoint"], agent_args=None)
+vmupdate/qube_connection.py:221: in run_entrypoint
+    result = self._run_shell_command_in_qube(
+vmupdate/qube_connection.py:250: in _run_shell_command_in_qube
+    return self._run_command_and_actively_report_progress(target, command)
+vmupdate/qube_connection.py:323: in _run_command_and_actively_report_progress
+    future_out.result(), future_err.result()
+/usr/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+/usr/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/usr/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <vmupdate.qube_connection.QubeConnection object at 0x7fdcdf79d9a0>
+proc = <test_qube_connection.FakeProc object at 0x7fdcdf79fe30>
+
+    def _collect_stderr(self, proc: subprocess.Popen) -> bytes:
+        progress_finished = False
+        if proc.stderr is None:
+            return b""
+        for untrusted_line in self._limited_lines(proc.stderr):
+            line = ProcessResult.sanitize_output(untrusted_line, single=True)
+            if not line:
+                continue
+            if not progress_finished:
+                try:
+                    progress = float(line)
+                except ValueError:
+                    try:
+>                       progress = float(line.split()[-1])
+E                       IndexError: list index out of range
+
+vmupdate/qube_connection.py:346: IndexError
+___________________ test_progress_from_qube_printed_for_gui ____________________
+
+mp_manager = <MagicMock name='Manager' id='140586618837024'>
+mp_pool = <MagicMock name='Pool' id='140586618844992'>
+test_manager = <conftest.MPManager object at 0x7fdcdf79ea80>
+test_pool = <MPPool name='Pool()' id='140586618839664'>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fdcdf79e990>
+
+    @patch("multiprocessing.Pool")
+    @patch("multiprocessing.Manager")
+    def test_progress_from_qube_printed_for_gui(
+        mp_manager, mp_pool, test_manager, test_pool, capsys
+    ):
+        # what qubes-vm-update --just-print-progress prints for the updater GUI
+        mp_manager.return_value = test_manager
+        mp_pool.return_value = test_pool
+        qube = Mock()
+        qube.name = "untrusted"
+        SimpleTerminalBar.reinit_class()
+        progress_bar = MultipleUpdateMultipleProgressBar(
+            dummy=False,
+            output=SimpleTerminalBar,
+            max_concurrency=1,
+            printer=None,
+        )
+        try:
+            progress_bar.add_bar(qube.name)
+            run_agent_with_progress(
+                qube, UNTRUSTED_PROGRESS, progress_bar.status_notifier
+            )
+            progress_bar.status_notifier.put(
+                StatusInfo.done(qube, FinalStatus.SUCCESS)
+            )
+            progress_bar.feeding()
+        finally:
+            progress_bar.close()
+        lines = capsys.readouterr().err.splitlines()
+        assert lines[-1] == "untrusted done success"
+        percents = [
+            float(line.split()[2])
+            for line in lines
+            if line.startswith("untrusted updating ")
+        ]
+        assert percents
+>       assert all(math.isfinite(p) and 0 <= p <= 100 for p in percents)
+E       assert False
+E        +  where False = all(<generator object test_progress_from_qube_printed_for_gui.<locals>.<genexpr> at 0x7fdcded40c70>)
+
+vmupdate/tests/test_qube_connection.py:250: AssertionError
+=========================== short test summary info ============================
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_is_finite_and_limited
+FAILED vmupdate/tests/test_qube_connection.py::test_text_from_qube_is_not_progress
+FAILED vmupdate/tests/test_qube_connection.py::test_progress_from_qube_printed_for_gui
+3 failed, 7 passed in 0.06s

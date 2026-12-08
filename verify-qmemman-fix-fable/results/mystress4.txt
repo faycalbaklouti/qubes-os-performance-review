@@ -1,0 +1,15 @@
+#11121 replay base   rebal  337 memsets  2696 gross  179.1 GiB lock-busy  82% stuck 0
+#11121 replay full   rebal   17 memsets   135 gross   29.0 GiB lock-busy  13% stuck 6
+#11121 replay growth rebal   38 memsets   297 gross   64.3 GiB lock-busy  26% stuck 18
+16G 6q +2GiB/2s (1 GiB/s)    base   6 seeds: rebal  1698 | grower min-headroom   +693 MiB | below-pref>15MiB  0.00 qs | memory<demand  0.00 qs (max    0 MiB) [0, 0, 0, 0, 0, 0]
+16G 6q +2GiB/2s (1 GiB/s)    full   6 seeds: rebal    89 | grower min-headroom   -132 MiB | below-pref>15MiB  3.00 qs | memory<demand  2.40 qs (max   70 MiB) [0.5, 0, 0.8, 0, 0.6, 0.5]
+16G 6q +2GiB/2s (1 GiB/s)    growth 6 seeds: rebal   133 | grower min-headroom   +871 MiB | below-pref>15MiB  0.00 qs | memory<demand  0.00 qs (max    0 MiB) [0, 0, 0, 0, 0, 0]
+16G 6q +3GiB/3s (1 GiB/s)    base   6 seeds: rebal  1711 | grower min-headroom   +693 MiB | below-pref>15MiB  0.00 qs | memory<demand  0.00 qs (max    0 MiB) [0, 0, 0, 0, 0, 0]
+16G 6q +3GiB/3s (1 GiB/s)    full   6 seeds: rebal    93 | grower min-headroom   -132 MiB | below-pref>15MiB  5.50 qs | memory<demand  6.90 qs (max   94 MiB) [1.5, 0, 1.8, 0.5, 1.6, 1.5]
+16G 6q +3GiB/3s (1 GiB/s)    growth 6 seeds: rebal   161 | grower min-headroom   +871 MiB | below-pref>15MiB  0.00 qs | memory<demand  0.00 qs (max    0 MiB) [0, 0, 0, 0, 0, 0]
+16G 6q +3GiB/1.5s (2 GiB/s)  base   6 seeds: rebal  1629 | grower min-headroom     +7 MiB | below-pref>15MiB  0.00 qs | memory<demand  6.80 qs (max  695 MiB) [1.1, 0.9, 1.1, 1.1, 1.1, 1.5]
+16G 6q +3GiB/1.5s (2 GiB/s)  full   6 seeds: rebal    94 | grower min-headroom   -261 MiB | below-pref>15MiB  5.00 qs | memory<demand 10.40 qs (max 1188 MiB) [1.7, 1.3, 2.0, 1.7, 1.9, 1.8]
+16G 6q +3GiB/1.5s (2 GiB/s)  growth 6 seeds: rebal   115 | grower min-headroom   +319 MiB | below-pref>15MiB  0.00 qs | memory<demand  4.80 qs (max  680 MiB) [0.6, 0.2, 1.3, 0.8, 1.2, 0.7]
+16G 10q +2GiB/1s             base   6 seeds: rebal  2835 | grower min-headroom  -1095 MiB | below-pref>15MiB 11.10 qs | memory<demand 10.20 qs (max 1245 MiB) [1.3, 2.1, 1.7, 1.6, 1.7, 1.8]
+16G 10q +2GiB/1s             full   6 seeds: rebal   185 | grower min-headroom   -347 MiB | below-pref>15MiB 18.20 qs | memory<demand  8.00 qs (max  771 MiB) [1.4, 1.3, 1.3, 1.2, 1.4, 1.4]
+16G 10q +2GiB/1s             growth 6 seeds: rebal   202 | grower min-headroom   -347 MiB | below-pref>15MiB 16.20 qs | memory<demand  6.80 qs (max  675 MiB) [1.3, 0.9, 1.3, 0.8, 1.3, 1.2]

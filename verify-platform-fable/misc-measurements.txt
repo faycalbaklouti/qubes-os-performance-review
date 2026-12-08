@@ -1,0 +1,35 @@
+# Verifier (fable) read-only measurements, 2026-12-08 ~02:45-03:12 UTC
+
+## dom0 (lab, nested), ipi-attr.sh, 5 s, private ftrace instance (sched_waking + ipi_send_cpu), lab idle, 48 rings
+CAL interrupts received in 5 s: 2455; rings: 48; lost events: 0
+sched_waking events: 3649 (ring threads: 2354); ipi_send_cpu events: 2520 (not wake-ups: 203)
+  1522  blkback ring thread
+   234  rcu_preempt
+   165  kworker/u
+   153  qmemmand
+    78  xenstored
+    57  dmcrypt_write
+    50  qubes.WaitForSe
+    13  sleep
+     6  xenwatch
+     6  kcompactd
+     4  meminfo-writer
+     3  xenbus
+(wake-up IPI = ipi_send_cpu with callsite ttwu_queue_wakelist; attributed to the task named in the
+ preceding sched_waking event on the same CPU.)
+
+## dom0 ring threads (02:50 UTC, 64 rings incl. 16 of the verifier pair): by frontend domid
+8 x dom1; 4 x dom2 (sys-usb-dm); 8 x dom3; 4 x dom4 (sys-net-dm); 8 x dom5; 8 x dom6; 8 x dom218; 8+8 verifier pair
+all ring threads: 7841 voluntary context switches in 10 s (two qubes were booting, so above 64*96)
+
+## dom0 misc
+kfence: sample_interval=100 deferrable=N; stats: enabled 1, total allocations 1581297, total bugs 0; uptime 212680 s
+/sys/kernel/mm/transparent_hugepage: absent (PV dom0); vm.compaction_proactiveness=20; kcompactd0 wakeups in 10 s: 20
+vmstat: compact_stall 922 compact_fail 491 compact_success 431 compact_daemon_wake 568 compact_daemon_migrate_scanned 2244999 thp_fault_alloc 0
+xentrace -e 0x21000: "Failure to get trace buffer pointer from Xen ... (38 = Function not implemented)" -> Xen built without trace buffers; stubdomain wake-ups cannot be counted this way
+stubdomain CPU time (libxc cpu_time, 30 s): sys-usb-dm 71.0 ms, sys-net-dm 81.5 ms (0.24-0.27 % of one nested CPU)
+sys-usb stubdom dm-argv: ... -display none ... -device VGA,vgamem_mb=16 ... -display qubes-gui,domid=0,log-level=0 ...
+qubes-guid processes: one per qube (-N name), none for the stubdomain ids 2 and 4
+
+## real hardware (this disposable qube disp4869, kernel 7.3.4-1.qubes.fc41, 4 vCPU)
+kfence deferrable=N; ftrace workqueue_execute_start filtered on toggle_allocation_gate, 10 s: 96 runs (9.6/s); 1297 work items in total (verifier session active)

@@ -1,0 +1,212 @@
+
+### 2026-12-08T04:32:10Z create throwaway qubes
+
+### 2026-12-08T04:33:16Z qubes started
+pb-verify-pf1                              289  1484     2     -b----      59.9
+pb-verify-pf2                              290   400     2     r-----      35.4
+
+### 2026-12-08T04:33:16Z copy helpers + module to pb-verify-pf1, frontend tool to pb-verify-pf2
+9790033a139fcaf42fb06f16d66f94a3781e9ec7b90b2df5e3674e87a8a65445  /root/pb/xen-blkback-v2.ko
+/dev/xen: evtchn gntalloc gntdev hypercall privcmd xenbus  /root/pb: ufront.py 
+### 2026-12-08T04:33:18Z backend setup (stock xen-blkback from the qube's modules.img)
+6.18.64-1.qubes.fc41.x86_64
+2
+/dev/loop0
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+stock srcversion  taint=0
+/sys/module/xen_blkback/parameters/max_queues:2
+/sys/module/xen_blkback/parameters/persistent_grant_unused_seconds:10
+/sys/module/xen_blkback/parameters/max_persistent_grants:1056
+/sys/module/xen_blkback/parameters/max_buffer_pages:1024
+frontend: xen bus autoprobe 0 (blkfront will not bind; the userspace frontend drives the device)
+
+### 2026-12-08T04:33:28Z STOCK: attach pb-verify-pf1:loop0 -> pb-verify-pf2
+
+### 2026-12-08T04:33:31Z S1-stock: 40 grants used 8 ms apart, then idle (unused timeout 10 s): how often is the unmap work run?
+[uf   0.003 up=44.61] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.055 up=44.66] stagger: 40 single-page reads, one new grant each, 8 ms apart
+[uf   0.547 up=45.15] stagger: requests ok=40/40; now idle for 14s
+[uf  14.572 up=59.18] stagger: disconnect True
+[S1-stock] frontend events seen by the backend: 41 (first 76.489381, last 76.997959)
+[S1-stock] unmap work at 86.567016 = first event + 10.078 s = last event + 9.569 s (kworker/1:1-35)
+[S1-stock] unmap work at 86.669008 = first event + 10.180 s = last event + 9.671 s (kworker/1:1-35)
+[S1-stock] unmap work at 86.773876 = first event + 10.284 s = last event + 9.776 s (kworker/1:1-35)
+[S1-stock] unmap work at 86.877067 = first event + 10.388 s = last event + 9.879 s (kworker/1:1-35)
+[S1-stock] unmap work at 86.982041 = first event + 10.493 s = last event + 9.984 s (kworker/1:1-35)
+[S1-stock] unmap work at 87.085967 = first event + 10.597 s = last event + 10.088 s (kworker/1:1-35)
+[S1-stock] unmap work runs: 6  ring kicks: 0  kick_all: 0  reclaim_memory: 0
+[S1-stock] ring-thread wake-ups per second, summed over rings: 0 17 10 10 9 10 9 10 10 10 9 10 9 10 10 0 0 0 
+[S1-stock] total ring-thread wake-ups in 18s: 143
+[S1-stock] persistent grants still mapped at +14s (pgstat-on 89.06):
+    [   89.571253] xen-blkback: (290.xvdi-0): oo   0  |  rd   40  |  wr    0  |  f    0  |  ds    0 | pg:    0/1056
+
+### 2026-12-08T04:33:50Z S2-stock: frontend sends a bogus ring index (req_prod +1000), ring thread parks; then freezer on the backend
+[   94.271642] xen-blkback: Frontend provided bogus ring requests (1002 - 2 = 1000). Halting ring processing on dev=700000
+ring threads: 290.xvdi-0(S) 
+bash: line 3: echo: write error: Device or resource busy
+FREEZER S2-stock: rc=1 elapsed=20.18s
+[  101.505591] PM: suspend entry (s2idle)
+[  101.618215] Freezing user space processes
+[  101.622323] Freezing user space processes completed (elapsed 0.003 seconds)
+[  101.624036] Freezing remaining freezable tasks
+[  121.629029] Freezing remaining freezable tasks failed after 20.004 seconds (1 tasks refusing to freeze, wq_busy=0):
+[  121.630945] task:290.xvdi-0      state:S stack:0     pid:1150  tgid:1150  ppid:2      task_flags:0x200040 flags:0x00080000
+[  121.634437]  xen_blkif_schedule+0x3a5/0x5c0 [xen_blkback]
+[  121.636423]  ? __pfx_xen_blkif_schedule+0x10/0x10 [xen_blkback]
+[  121.637254]  kthread+0xfc/0x240
+[  121.637648]  ? __pfx_kthread+0x10/0x10
+[  121.638726]  ? __pfx_kthread+0x10/0x10
+[  121.661759] PM: suspend exit
+[uf   0.010 up=62.66] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.093 up=62.74] bogus: connected with 1 ring, verify before: True
+[uf   0.094 up=62.74] bogus: wrote req_prod = +1000 (ring has 32 slots) and notified; holding 45s
+[uf  46.099 up=108.75] bogus: responses after the bogus index: 0 (0 = ring processing halted)
+[uf  46.135 up=108.79] bogus: disconnect: True
+[uf  46.245 up=108.90] bogus: reconnect with 2 rings + verified I/O: True
+[uf  46.285 up=108.94] bogus: final disconnect: True
+--- backend kernel log, problem lines so far (after-stock):
+[   14.645189] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+--- end (taint=0)
+detach rc=0 in 0.2 s
+
+### 2026-12-08T04:34:42Z swap to the v2 module
+RMMOD_STOCK_OK
+INSMOD_V2_OK
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+v2 srcversion  taint=12288 kick_all symbol: 1
+
+### 2026-12-08T04:34:43Z V1: v2 with the normal Linux frontend: attach, verified I/O, 30 s idle
+xvdi present, 131072 sectors, queues=2
+LINUX-FRONTEND I/O: 2 x 16 MiB written and read back, ok=2 bad=0
+# threads: 290.xvdi-0=1323 290.xvdi-1=1324
+# per-thread wakeups/s over 30.0s: 290.xvdi-0=0.00 290.xvdi-1=0.00
+# total wakeups/s: 0.00
+blkfront unbound from vbd-51840 (autoprobe 0); from here on the userspace frontend reconnects to the same backend device
+
+### 2026-12-08T04:35:31Z V2: 100 reconnect cycles with 1, 2, 1, 2, (4: refused) rings + verified I/O, while the backend is hammered with parameter writes (kick_all), drop_caches (reclaim_memory) and online resizes (size poll)
+[uf   0.004 up=164.42] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.564 up=164.98] cycle 4: 4 rings refused as expected, backend state 5
+[uf  14.448 up=178.86] CYCLE RESULT: 100 cycles, good=100 bad=0, slowest connect 0.179s
+100 cycles took 14.8 s (stress runs for 45 s)
+parameter writes: 2580298
+drop_caches: 384
+resizes: 134
+'VBD Resize' lines logged during the stress: 58; backing file now 198 MiB (sparse, tmpfs)
+--- backend kernel log, problem lines so far (after-V2):
+[   14.645189] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[  146.491648] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+--- end (taint=12288)
+
+### 2026-12-08T04:36:16Z V3: reconnect with 2 rings, verified I/O, 25 s idle with grants mapped (timeout 10 s), I/O again
+[uf   0.011 up=210.07] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.011 up=210.07] CYCLE RESULT: 0 cycles, good=0 bad=0, slowest connect 0.000s
+[uf   0.161 up=210.22] final connect with 2 rings: True; holding idle 25s with grants mapped
+[uf  25.169 up=235.22] after hold verify: True
+[uf  25.206 up=235.26] disconnect: True
+[V3-v2-idle] frontend events seen by the backend: 10 (first 241.999683, last 267.079861)
+[V3-v2-idle] unmap work at 252.064175 = first event + 10.064 s = last event + -15.016 s (kworker/1:3-531)
+[V3-v2-idle] unmap work at 252.071293 = first event + 10.072 s = last event + -15.009 s (kworker/0:2-231)
+[V3-v2-idle] unmap work at 252.166700 = first event + 10.167 s = last event + -14.913 s (kworker/1:3-531)
+[V3-v2-idle] unmap work at 252.173185 = first event + 10.174 s = last event + -14.907 s (kworker/0:2-231)
+[V3-v2-idle] unmap work runs: 4  ring kicks: 6  kick_all: 2  reclaim_memory: 0
+[V3-v2-idle] ring-thread wake-ups per second, summed over rings: 0 2 0 0 0 0 0 0 0 2 8 1 0 2 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+[V3-v2-idle] total ring-thread wake-ups in 31s: 23
+[V3-v2-idle] persistent grants still mapped at +14s (pgstat-on 254.32):
+    [  254.797463] xen-blkback: (290.xvdi-0): oo   0  |  rd    1  |  wr    1  |  f    0  |  ds    0 | pg:    0/1056
+    [  254.797660] xen-blkback: (290.xvdi-1): oo   0  |  rd    1  |  wr    1  |  f    0  |  ds    0 | pg:    0/1056
+
+### 2026-12-08T04:36:48Z V4-v2: 40 grants used 8 ms apart, then idle (unused timeout 10 s): how often is the unmap work run?
+[uf   0.005 up=242.22] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.088 up=242.30] stagger: 40 single-page reads, one new grant each, 8 ms apart
+[uf   0.577 up=242.79] stagger: requests ok=40/40; now idle for 14s
+[uf  14.605 up=256.82] stagger: disconnect True
+[V4-v2] frontend events seen by the backend: 41 (first 274.128265, last 274.638696)
+[V4-v2] unmap work at 284.167887 = first event + 10.040 s = last event + 9.529 s (kworker/0:2-231)
+[V4-v2] unmap work at 284.177015 = first event + 10.049 s = last event + 9.538 s (kworker/0:2-231)
+[V4-v2] unmap work at 284.285023 = first event + 10.157 s = last event + 9.646 s (kworker/0:2-231)
+[V4-v2] unmap work at 284.389839 = first event + 10.262 s = last event + 9.751 s (kworker/0:2-231)
+[V4-v2] unmap work at 284.493837 = first event + 10.366 s = last event + 9.855 s (kworker/0:2-231)
+[V4-v2] unmap work at 284.598214 = first event + 10.470 s = last event + 9.960 s (kworker/0:2-231)
+[V4-v2] unmap work at 284.701712 = first event + 10.573 s = last event + 10.063 s (kworker/0:2-231)
+[V4-v2] unmap work runs: 7  ring kicks: 2  kick_all: 2  reclaim_memory: 0
+[V4-v2] ring-thread wake-ups per second, summed over rings: 0 12 0 0 0 0 0 0 0 1 7 3 0 2 3 0 0 0 
+[V4-v2] total ring-thread wake-ups in 18s: 28
+[V4-v2] persistent grants still mapped at +14s (pgstat-on 286.66):
+    [  287.142525] xen-blkback: (290.xvdi-0): oo   0  |  rd   40  |  wr    0  |  f    0  |  ds    0 | pg:    0/1056
+
+### 2026-12-08T04:37:08Z V5: frontend stops responding mid-I/O (32 writes in flight, never reads a response, then dies without closing)
+[uf   0.008 up=261.38] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.078 up=261.45] stall: sent 32 write requests (8 pages each) on 2 rings; frontend now stops: no response is read, no event sent, for 15s
+[uf  15.080 up=276.45] stall: backend produced responses: [16, 16] of 16 per ring (never consumed)
+[uf  15.080 up=276.45] stall: exiting WITHOUT closing the device (simulated frontend crash)
+[V5-v2-stall] frontend events seen by the backend: 4 (first 293.280017, last 293.308195)
+[V5-v2-stall] unmap work at 303.309319 = first event + 10.029 s = last event + 10.001 s (kworker/1:3-531)
+[V5-v2-stall] unmap work at 303.312143 = first event + 10.032 s = last event + 10.004 s (kworker/0:2-231)
+[V5-v2-stall] unmap work at 303.314046 = first event + 10.034 s = last event + 10.006 s (kworker/1:3-531)
+[V5-v2-stall] unmap work at 303.421230 = first event + 10.141 s = last event + 10.113 s (kworker/1:3-531)
+[V5-v2-stall] unmap work at 303.424979 = first event + 10.145 s = last event + 10.117 s (kworker/0:2-231)
+[V5-v2-stall] unmap work runs: 5  ring kicks: 4  kick_all: 2  reclaim_memory: 0
+[V5-v2-stall] ring-thread wake-ups per second, summed over rings: 0 0 0 0 0 0 0 0 0 2 11 0 0 2 8 0 0 0 0 
+[V5-v2-stall] total ring-thread wake-ups in 19s: 23
+[V5-v2-stall] persistent grants still mapped at +14s (pgstat-on 305.82):
+    [  306.290950] xen-blkback: (290.xvdi-1): oo   0  |  rd    0  |  wr   16  |  f    0  |  ds    0 | pg:    0/1056
+    [  306.291105] xen-blkback: (290.xvdi-0): oo   0  |  rd    0  |  wr   16  |  f    0  |  ds    0 | pg:    0/1056
+after the frontend died: ring threads: 290.xvdi-0(S) 290.xvdi-1(S) 
+# per-thread wakeups/s over 5.0s: 290.xvdi-0=0.00 290.xvdi-1=0.00
+
+### 2026-12-08T04:37:33Z V6-v2: frontend sends a bogus ring index (req_prod +1000), ring thread parks; then freezer on the backend
+[  317.568153] xen-blkback: Frontend provided bogus ring requests (1002 - 2 = 1000). Halting ring processing on dev=700000
+ring threads: 290.xvdi-0(S) 
+bash: line 3: echo: write error: Device or resource busy
+FREEZER V6-v2: rc=1 elapsed=20.12s
+[  324.810508] PM: suspend entry (s2idle)
+[  324.869463] Freezing user space processes
+[  324.874074] Freezing user space processes completed (elapsed 0.004 seconds)
+[  324.877119] Freezing remaining freezable tasks
+[  344.882965] Freezing remaining freezable tasks failed after 20.005 seconds (1 tasks refusing to freeze, wq_busy=0):
+[  344.884593] task:290.xvdi-0      state:S stack:0     pid:5470  tgid:5470  ppid:2      task_flags:0x200040 flags:0x00080000
+[  344.888323]  xen_blkif_schedule+0x4a4/0x730 [xen_blkback]
+[  344.890323]  ? __pfx_xen_blkif_schedule+0x10/0x10 [xen_blkback]
+[  344.891493]  kthread+0xfc/0x240
+[  344.892086]  ? __pfx_kthread+0x10/0x10
+[  344.893328]  ? __pfx_kthread+0x10/0x10
+[  344.911336] PM: suspend exit
+parked ring, 3 s after a parameter write and a resize: kick_all=1 size-poll runs=29 ring kicks=30 'VBD Resize' lines since: 0
+[uf   0.015 up=285.94] device device/vbd/51840 backend dom 289 /local/domain/289/backend/vbd/290/51840
+[uf   0.017 up=285.94] bogus: device still connected from the crashed frontend; closing it first
+[uf   0.040 up=285.96] bogus: backend state after close: 6
+[uf   0.118 up=286.04] bogus: connected with 1 ring, verify before: True
+[uf   0.119 up=286.04] bogus: wrote req_prod = +1000 (ring has 32 slots) and notified; holding 45s
+[uf  46.123 up=332.04] bogus: responses after the bogus index: 0 (0 = ring processing halted)
+[uf  46.157 up=332.08] bogus: disconnect: True
+[uf  46.312 up=332.23] bogus: reconnect with 2 rings + verified I/O: True
+[uf  46.351 up=332.27] bogus: final disconnect: True
+--- backend kernel log, problem lines so far (after-V6):
+[   14.645189] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[  146.491648] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+--- end (taint=12288)
+
+### 2026-12-08T04:38:20Z V7: flood on 2 rings, then the frontend qube is killed mid-I/O
+# per-thread wakeups/s over 2.0s: 290.xvdi-0=70.94 290.xvdi-1=81.21
+qvm-kill pb-verify-pf2 rc=0 in 1.9 s
+[uf   8.123 up=341.30] flood: 5052 responses so far
+[uf  10.123 up=343.30] flood: 6496 responses so far
+2026-12-08 04:38:41.288 qrexec-client[2686291]: process_io.c:251:qrexec_process_io: vchan connection closed early (fds: 1 -1 -1, status: -1 -1)
+ring threads after the kill: '' (expect none)
+backend vbd devices left: 0
+size-poll work runs in 5 s with no VBD: 0
+RMMOD_V2_OK
+xen_blkback still loaded: 0
+cat: /sys/module/xen_blkback/srcversion: No such file or directory
+stock restored: 
+--- backend kernel log, problem lines so far (final):
+[   14.645189] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[  146.491648] xen_blkback: module verification failed: signature and/or required key missing - tainting kernel
+--- end (taint=12288)
+
+### 2026-12-08T04:38:53Z done
+
+### 2026-12-08T04:38:53Z cleanup: removing pb-verify-pf1 pb-verify-pf2
+pb-verify qubes left: 0
+
+### 2026-12-08T04:39:07Z cleanup done
