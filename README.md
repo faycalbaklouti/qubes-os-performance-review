@@ -12,7 +12,7 @@ stubdomains, firewall, colored borders, update notifications...). Every finding 
 independent adversarial reviewers (Anthropic Claude Fable 5.2 and Google Gemini 4 Carbon, direct providers), often in
 several rounds; ideas that failed are listed in section 4 with the reason.
 
-**Status:** research and patches only. Nothing has been submitted upstream. No patch has been run on real hardware
+**Status (2026-12-08, final):** research and patches only. Nothing has been submitted upstream; every patch listed as ready in [`PATCHES-INDEX.md`](PATCHES-INDEX.md) passed its final Fable + Gemini review. No patch has been run on real hardware
 as an installed system yet; where the text says "real hardware" it means read-only measurements or small benchmarks
 inside a qube on the author's real Qubes OS 4.3 machine.
 
