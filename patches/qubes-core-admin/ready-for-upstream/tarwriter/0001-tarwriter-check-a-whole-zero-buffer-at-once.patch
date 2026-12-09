@@ -1,0 +1,167 @@
+From 934b394683df2617e694532fd714202bfec92d49 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:33:16 +0000
+Subject: [PATCH] tarwriter: check a whole zero buffer at once
+
+Before a backup writes a volume, tarwriter reads all of it to build the
+sparse map, and get_sparse_map() compares every 512-byte block with a
+zero block in Python: 800 slices and comparisons per 400 KiB buffer,
+also in the unused, all-zero parts of the volume.
+
+When a full buffer is all zero, check it with one comparison and skip
+the per-block loop. At the first block of such a buffer the loop only
+ends an open data block, which the new branch does as well. Partial
+buffers (the end of the file) still go through the loop, so the sparse
+map and the archive do not change. New tests pin the map around buffer
+boundaries and for odd file sizes, and check that all-zero buffers are
+not scanned block by block.
+
+For the root volume of the fedora-44-xfce template (20 GiB, 5.0 GiB of
+data) this cuts the CPU time of the scan from 10.9 s to 6.9 s, and for
+an empty 20 GiB volume from 10.7 s to 4.8 s (medians of 7 runs on an
+x86 server CPU).
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubes/tarwriter.py       |  9 +++++
+ qubes/tests/tarwriter.py | 86 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 95 insertions(+)
+
+diff --git a/qubes/tarwriter.py b/qubes/tarwriter.py
+index c681280f..a741301f 100644
+--- a/qubes/tarwriter.py
++++ b/qubes/tarwriter.py
+@@ -93,6 +93,7 @@ def get_sparse_map(input_file):
+     :return: iterable of (offset, size)
+     """
+     zero_block = bytearray(tarfile.BLOCKSIZE)
++    zero_buf = bytes(BUF_SIZE)
+     buf = bytearray(BUF_SIZE)
+     in_data_block = False
+     data_block_start = 0
+@@ -101,6 +102,14 @@ def get_sparse_map(input_file):
+         buf_len = input_file.readinto(buf)
+         if not buf_len:
+             break
++        if buf_len == BUF_SIZE and buf == zero_buf:
++            # a whole zero buffer, common in volumes: one comparison instead
++            # of one per block
++            if in_data_block:
++                in_data_block = False
++                yield (data_block_start, buf_start_offset - data_block_start)
++            buf_start_offset += buf_len
++            continue
+         for offset in range(0, buf_len, tarfile.BLOCKSIZE):
+             if buf[offset : offset + tarfile.BLOCKSIZE] == zero_block:
+                 if in_data_block:
+diff --git a/qubes/tests/tarwriter.py b/qubes/tests/tarwriter.py
+index 3a9ae54a..04dc083f 100644
+--- a/qubes/tests/tarwriter.py
++++ b/qubes/tests/tarwriter.py
+@@ -22,6 +22,7 @@ import os
+ import subprocess
+ import sys
+ import tempfile
++from unittest import mock
+ 
+ import shutil
+ 
+@@ -80,6 +81,17 @@ class TC_00_TarWriter(qubes.tests.QubesTestCase):
+                 f.seek(8192 * i)
+                 f.write("a" * 4096)
+ 
++    def write_data_chunks(self, size, chunks):
++        with open(self.input_path, "wb") as f:
++            for offset, length in chunks:
++                f.seek(offset)
++                f.write(b"a" * length)
++            f.truncate(size)
++
++    def read_sparse_map(self):
++        with open(self.input_path, "rb") as f:
++            return list(qubes.tarwriter.get_sparse_map(f))
++
+     def test_000_simple(self):
+         self.write_sparse_chunks(1)
+         with open(self.input_path, "w") as f:
+@@ -176,3 +188,77 @@ class TC_00_TarWriter(qubes.tests.QubesTestCase):
+             check=False,
+         )
+         self.assertEqual(proc.returncode, 3)
++
++    def test_020_sparse_map_buffer_boundaries(self):
++        buf = qubes.tarwriter.BUF_SIZE
++        cases = [
++            # file size, data chunks (offset, length), expected sparse map
++            (3 * buf + 100, [], [(3 * buf + 100, 0)]),
++            (
++                3 * buf + 100,
++                [(buf - 512, 1024)],
++                [(buf - 512, 1024), (3 * buf + 100, 0)],
++            ),
++            (
++                3 * buf,
++                [(buf - 512, buf + 512)],
++                [(buf - 512, buf + 512), (3 * buf, 0)],
++            ),
++            (
++                2 * buf + 512,
++                [(buf - 512, 512), (2 * buf + 511, 1)],
++                [(buf - 512, 512), (2 * buf, 512)],
++            ),
++        ]
++        for size, chunks, expected_map in cases:
++            with self.subTest(size=size, chunks=chunks):
++                self.write_data_chunks(size, chunks)
++                self.assertEqual(self.read_sparse_map(), expected_map)
++                qubes.tarwriter.main([self.input_path, self.output_path])
++                shutil.rmtree(self.extract_dir)
++                os.mkdir(self.extract_dir)
++                self.assertTarExtractable()
++
++    def test_021_sparse_map_odd_size(self):
++        buf = qubes.tarwriter.BUF_SIZE
++        cases = [
++            # file size, data chunks (offset, length), expected sparse map
++            (
++                2 * buf + 1,
++                [(buf - 512, 512), (2 * buf, 1)],
++                [(buf - 512, 512), (2 * buf, 1)],
++            ),
++            (
++                2 * buf + 1,
++                [(buf - 512, 512)],
++                [(buf - 512, 512), (2 * buf + 1, 0)],
++            ),
++            # the last, partial block is compared together with the rest of
++            # the buffer left from the previous read, so this zero tail is
++            # kept as data
++            (buf + 100, [(0, 512)], [(0, 512), (buf, 100)]),
++        ]
++        for size, chunks, expected_map in cases:
++            with self.subTest(size=size, chunks=chunks):
++                self.write_data_chunks(size, chunks)
++                self.assertEqual(self.read_sparse_map(), expected_map)
++
++    def test_022_zero_buffers_not_scanned_per_block(self):
++        # an all-zero buffer is checked with one comparison, so only the
++        # buffer with data goes through the per-block loop
++        buf = qubes.tarwriter.BUF_SIZE
++        self.write_data_chunks(4 * buf, [(buf, 512)])
++        checked_blocks = 0
++
++        def counting_range(*args):
++            nonlocal checked_blocks
++            blocks = range(*args)
++            checked_blocks += len(blocks)
++            return blocks
++
++        with mock.patch.object(
++            qubes.tarwriter, "range", counting_range, create=True
++        ):
++            sparse_map = self.read_sparse_map()
++        self.assertEqual(sparse_map, [(buf, 512), (4 * buf, 0)])
++        self.assertEqual(checked_blocks, buf // 512)
+-- 
+2.43.0
+

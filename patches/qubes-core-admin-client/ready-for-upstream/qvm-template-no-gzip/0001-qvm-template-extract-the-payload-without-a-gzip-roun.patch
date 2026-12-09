@@ -1,0 +1,194 @@
+From 1d6ea579b1ac7ac99302e73023862298f9946bb6 Mon Sep 17 00:00:00 2001
+From: faycalbaklouti <133955468+faycalbaklouti@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 02:29:39 +0000
+Subject: [PATCH] qvm-template: extract the payload without a gzip round trip
+
+rpm2archive writes a gzip-compressed tar unless it is given -n, and
+both template pipelines decompress it right away with tar's z flag:
+extract_rpm() when installing the package and import_root_img() when
+importing root.img into the template. Both read the whole payload
+(5.9 GB for the current debian-13-xfce template), so every install,
+reinstall, upgrade and downgrade compresses and decompresses it twice.
+
+Ask rpm2archive for a plain tar and drop the z flag. tar gets the same
+archive members and applies the same member filters. The package is
+still verified before it is extracted; that code is not changed.
+
+With the debian-13-xfce template RPM on a shared x86 server (Fedora 41
+rpm 4.20.1 and tar 1.35; 4 repeats of 5 interleaved runs, range of the
+repeats' medians), the CPU time of rpm2archive and tar went from
+136-154 s to 8.9-9.9 s in extract_rpm() and from 170-182 s to
+38.5-45.3 s in import_root_img(), with byte-identical results.
+
+rpm2archive has -n since rpm 4.17; require that version.
+
+Co-authored-by: sisyphus-dev-ai <sisyphus-dev-ai@users.noreply.github.com>
+---
+ qubesadmin/tests/tools/qvm_template.py        |  8 ++---
+ .../tests/tools/qvm_template_postprocess.py   | 34 ++++++++++++++++++-
+ qubesadmin/tools/qvm_template.py              |  6 ++--
+ qubesadmin/tools/qvm_template_postprocess.py  |  5 +--
+ rpm_spec/qubes-core-admin-client.spec.in      |  2 ++
+ 5 files changed, 46 insertions(+), 9 deletions(-)
+
+diff --git a/qubesadmin/tests/tools/qvm_template.py b/qubesadmin/tests/tools/qvm_template.py
+index 449740a..76971b4 100644
+--- a/qubesadmin/tests/tools/qvm_template.py
++++ b/qubesadmin/tests/tools/qvm_template.py
+@@ -240,13 +240,13 @@ class TC_00_qvm_template(qubesadmin.tests.QubesTestCase):
+         self.assertEqual(ret, True)
+         # pylint: disable=unnecessary-dunder-call
+         self.assertEqual(mock_popen.mock_calls, [
+-            mock.call(['rpm2archive', '-'],
++            mock.call(['rpm2archive', '-n', '-'],
+                 stdin=mock.ANY,
+                 stdout=subprocess.PIPE),
+             mock.call().__enter__(),
+             mock.call([
+                     'tar',
+-                    'xz',
++                    'x',
+                     '-C',
+                     dirpath,
+                     './var/lib/qubes/vm-templates/test-vm/',
+@@ -313,13 +313,13 @@ class TC_00_qvm_template(qubesadmin.tests.QubesTestCase):
+                 self.assertEqual(ret, False)
+                 # pylint: disable=unnecessary-dunder-call
+                 self.assertEqual(mock_popen.mock_calls, [
+-                    mock.call(['rpm2archive', '-'],
++                    mock.call(['rpm2archive', '-n', '-'],
+                         stdin=mock.ANY,
+                         stdout=subprocess.PIPE),
+                     mock.call().__enter__(),
+                     mock.call([
+                             'tar',
+-                            'xz',
++                            'x',
+                             '-C',
+                             dirpath,
+                             './var/lib/qubes/vm-templates/test-vm/',
+diff --git a/qubesadmin/tests/tools/qvm_template_postprocess.py b/qubesadmin/tests/tools/qvm_template_postprocess.py
+index 2612079..2e9d22a 100644
+--- a/qubesadmin/tests/tools/qvm_template_postprocess.py
++++ b/qubesadmin/tests/tools/qvm_template_postprocess.py
+@@ -23,7 +23,9 @@
+ import argparse
+ import asyncio
+ import os
++import shutil
+ import subprocess
++import tarfile
+ import tempfile
+ import time
+ from unittest import mock
+@@ -104,7 +106,7 @@ class TC_00_qvm_template_postprocess(qubesadmin.tests.QubesTestCase):
+         else:
+             assert False
+ 
+-    def test_001_import_root_img_tar(self):
++    def _import_root_img_tar(self):
+         root_img = os.path.join(self.source_dir.name, 'root.img')
+         volume_data = b'volume data' * 1000
+         with open(root_img, 'wb') as f_root:
+@@ -164,6 +166,9 @@ class TC_00_qvm_template_postprocess(qubesadmin.tests.QubesTestCase):
+             vm, self.source_dir.name)
+         self.assertAllCalled()
+ 
++    def test_001_import_root_img_tar(self):
++        self._import_root_img_tar()
++
+     def test_002_import_root_img_no_overwrite(self):
+         self.app.qubesd_connection_type = 'socket'
+ 
+@@ -204,6 +209,33 @@ class TC_00_qvm_template_postprocess(qubesadmin.tests.QubesTestCase):
+             vm, template_dir)
+         self.assertAllCalled()
+ 
++    def test_003_import_root_img_tar_uncompressed(self):
++        # rpm2archive must give tar a plain tar stream; gzip would only be
++        # undone by tar right away
++        real_rpm2archive = shutil.which('rpm2archive')
++        self.assertIsNotNone(real_rpm2archive)
++        wrapper_dir = os.path.join(self.source_dir.name, 'wrapper')
++        os.mkdir(wrapper_dir)
++        stream_path = os.path.join(self.source_dir.name, 'rpm2archive.out')
++        wrapper_path = os.path.join(wrapper_dir, 'rpm2archive')
++        with open(wrapper_path, 'w', encoding="utf-8") as f_wrapper:
++            f_wrapper.write(
++                '#!/bin/sh\n'
++                f'"{real_rpm2archive}" "$@" >"{stream_path}" || exit\n'
++                f'exec cat "{stream_path}"\n')
++        os.chmod(wrapper_path, 0o755)
++        with mock.patch.dict(os.environ, {
++                'PATH': wrapper_dir + os.pathsep + os.environ['PATH']}):
++            self._import_root_img_tar()
++        with open(stream_path, 'rb') as f_stream:
++            self.assertNotEqual(f_stream.read(2), b'\x1f\x8b',
++                'rpm2archive output is gzip-compressed')
++        # mode 'r:' fails on compressed data
++        with tarfile.open(stream_path, 'r:') as tar:
++            names = tar.getnames()
++        self.assertTrue(any(name.endswith('/root.img.part.00')
++            for name in names), names)
++
+     def test_005_reset_private_img(self):
+         self.app.qubesd_connection_type = 'socket'
+ 
+diff --git a/qubesadmin/tools/qvm_template.py b/qubesadmin/tools/qvm_template.py
+index a31c91a..f6f5558 100644
+--- a/qubesadmin/tools/qvm_template.py
++++ b/qubesadmin/tools/qvm_template.py
+@@ -841,12 +841,14 @@ def extract_rpm(name: str, path: str, target: str) -> bool:
+     :return: Whether the extraction succeeded
+     """
+     with open(path, 'rb') as pkg_f:
+-        with subprocess.Popen(['rpm2archive', "-"],
++        # -n: without it, rpm2archive compresses the whole payload with gzip,
++        # only for tar to decompress it again
++        with subprocess.Popen(['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE) as rpm2archive:
+             # `-D` is GNUism
+             with subprocess.Popen([
+-                'tar', 'xz', '-C', target, f'.{PATH_PREFIX}/{name}/',
++                'tar', 'x', '-C', target, f'.{PATH_PREFIX}/{name}/',
+                 '--exclude=root.img.part.?[!0]',
+                 '--exclude=root.img.part.[!0]0'
+             ], stdin=rpm2archive.stdout, stdout=subprocess.DEVNULL) as tar:
+diff --git a/qubesadmin/tools/qvm_template_postprocess.py b/qubesadmin/tools/qvm_template_postprocess.py
+index de9e503..321eca1 100644
+--- a/qubesadmin/tools/qvm_template_postprocess.py
++++ b/qubesadmin/tools/qvm_template_postprocess.py
+@@ -100,13 +100,14 @@ def import_root_img(vm, source_dir):
+             # note: part files assumed to be in proper order, which is OK
+             #    (generated using an RPM spec file with a glob pattern
+             #    POSIX-required to sort matching files + tar preserves order)
++            # -n: uncompressed archive, gzip would only be undone by tar
+             with subprocess.Popen(
+-                ['rpm2archive', '-'],
++                ['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE
+             ) as rpm2archive:
+                 with subprocess.Popen(
+-                    ['tar', 'xzSOf', '-', '--wildcards', '*/root.img.part.*'],
++                    ['tar', 'xSOf', '-', '--wildcards', '*/root.img.part.*'],
+                     stdin=rpm2archive.stdout,
+                     stdout=subprocess.PIPE
+                 ) as tar_parts:
+diff --git a/rpm_spec/qubes-core-admin-client.spec.in b/rpm_spec/qubes-core-admin-client.spec.in
+index 066a346..55f8354 100644
+--- a/rpm_spec/qubes-core-admin-client.spec.in
++++ b/rpm_spec/qubes-core-admin-client.spec.in
+@@ -27,6 +27,8 @@ Requires:   qubes-repo-templates
+ Requires:   scrypt
+ Requires:   zstd
+ Requires:   qubes-rpm-oxide >= 0.2.3
++# rpm2archive -n
++Requires:   rpm >= 4.17
+ Requires:   xrandr
+ Requires:   qubes-core-qrexec >= 4.4.2
+ # for column
+-- 
+2.43.0
+
