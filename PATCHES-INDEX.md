@@ -1,9 +1,51 @@
 # Patch index — broad Qubes OS performance review (2026-12-08)
 
 All patches live on the AWS host under `/srv/qubes-lab/runs/perf-broad-20261208/` (paths below are relative to it).
-Nothing was pushed or submitted anywhere. Commits are authored as faycalbaklouti with the trailer
-`Co-authored-by: sisyphus-dev-ai`; none is GPG-signed (the submitter must sign, which changes the hashes).
+Commits are authored as faycalbaklouti with the trailer `Co-authored-by: sisyphus-dev-ai`. The copies here are
+unsigned; what went upstream was signed by the author, which changed the hashes (see "Upstream status" below).
 "Verified" = reviewed by both Fable 5.2 and Gemini 4 Carbon (direct providers) after the last code change.
+
+## Upstream status (2026-12-09)
+
+Checked on 2026-12-09 against the current upstream default branches: every patch below was applied with
+`git apply --check` in fresh clones, upstream commits on the touched files since 2026-12-06 were listed, and
+open and closed PRs plus `qubes-issues` were searched for the same topic. None of them is already fixed upstream. Submissions are paced on purpose:
+Qubes OS asks contributors to disclose AI use (every text below does) and warns that AI-assisted
+contributors can overwhelm its few human reviewers, and this account already had 25 open items upstream.
+
+### Submitted
+
+| Repo | Change | Upstream | Evidence stated in the PR |
+|---|---|---|---|
+| qubes-core-admin | qmemman: no surplus re-balance on every meminfo update (series commit 1) | draft [QubesOS/qubes-core-admin#1006](https://github.com/QubesOS/qubes-core-admin/pull/1006); diagnosis comment on QubesOS/qubes-issues#11121: [comment](https://github.com/QubesOS/qubes-issues/issues/11121#issuecomment-7546007858) | unit tests (25 fail on main, 37 pass); model replay of the #11121 debug log (337 -> 17 balances); not run on real hardware (draft). The comment shows that log's paused disposables get no target change: the churn is between six running qubes |
+| qubes-desktop-linux-manager | disk-space widget: check qubes created later; keep checking after a failed refresh | [QubesOS/qubes-desktop-linux-manager#362](https://github.com/QubesOS/qubes-desktop-linux-manager/pull/362) | unit tests (each new test fails without its commit; the new-qube test only with a constructor `TypeError` on main) + `./run-tests.sh`; not run in a real Qubes session |
+| qubes-linux-utils | meminfo-writer: stop rewriting `memory/swapinfo` on every sample (main only) | [QubesOS/qubes-linux-utils#155](https://github.com/QubesOS/qubes-linux-utils/pull/155) | unit harness (not in the PR) + nested-lab write counts with the raw output linked; not real hardware |
+
+Earlier PRs from the same review line, still open: QubesOS/qubes-core-qrexec#258 (draft; maintainers ran the
+openQA qrexec perf test; the nested-lab gain did not show on real hardware), QubesOS/qubes-core-qrexec#257,
+QubesOS/qubes-core-agent-linux#706, QubesOS/qubes-vmm-xen#224 (its only red CI job is the Arch VM build, which
+fails because Arch renamed `iasl` to `acpica`; QubesOS/qubes-vmm-xen#225 fixes that, unrelated to the patch).
+
+### Queued, most useful first, with the reason each one waits
+
+| # | Repo | Patch | Applies to current upstream | Duplicates / related | Why it waits |
+|---|---|---|---|---|---|
+| 1 | qubes-core-admin | qmemman series commits 2-4 (unchanged targets, static-max read, no 0.5 s poll) | yes (main) | follow-ups of the draft above | after maintainers react to commit 1 |
+| 2 | qubes-core-agent-linux | mount-dirs: no `systemctl daemon-reload` at every boot | yes (main, release4.3) | none found | this account already has 4 open PRs in this repo |
+| 3 | qubes-core-qrexec | qrexec-agent: no wakeup every second when idle | yes (main) | none found | #257 and #258 from this account still await review |
+| 4 | qubes-core-admin | tarwriter: check a whole zero buffer at once (backup) | yes (main) | none found | pacing (several open items in core-admin) |
+| 5 | qubes-core-admin-client | qvm-template: no gzip round trip | yes (main) | related: #201 (rpm2archive, merged 2021), qubes-issues#8876 (closed) | pacing |
+| 6 | qubes-desktop-linux-common | no app-menu runs for auto-cleanup disposables | yes (main) | none found | unit tests only; needs one run in a real qubesd first |
+| 7 | qubes-core-agent-linux | Debian: printer applet only with the cups service | yes (main) | none found | same repository load as #2 |
+| 8 | qubes-desktop-linux-manager | disk-space widget: one usage reply per pool; qui-domains: lazy disk usage | yes (main) | none found | performance follow-ups of the bug-fix PR |
+| 9 | qubes-core-admin-client | take power states from admin.vm.List when none is cached | yes (main) | none found | pacing |
+| 10 | qubes-linux-utils | file copy: slicing-by-4 CRC-32 + 64 KiB chunks | yes (main) | none found | security-sensitive path (table lookups on data from qubes in dom0 and the unpackers): ask maintainers about the cache-timing trade-off first |
+| 11 | qubes-gui-agent-linux | dummyqbs: grant-share only window backing pixmaps | yes (main) | related: qubes-issues#3175 | needs a real GUI session and the openQA GUI tests |
+| 12 | qubes-core-admin-linux, qubes-desktop-linux-manager | vmupdate: finite progress only + print only changed bars; qui-updater: ignore non-finite progress | yes (main) | open #212 and #213 change the same vmupdate files | wait until #212/#213 land |
+| 13 | qubes-core-admin (release4.3) | `get_power_state()`: 7 -> 3 libvirt calls | yes (release4.3) | main already has #819 (libvirt state cache) | ask whether a 4.3 backport of #819 is preferred |
+| 14 | qubes-gui-daemon | ask for vchan read events only when the ring is full | yes (main) | none found | model + compile only; never run in a real `qubes-guid` |
+| - | qubes-core-admin | qmemman series commit 5 (reject absurd meminfo values) | yes (main) | none found | its own small robustness PR later |
+| - | qubes-gui-daemon | tray-icon tint lookup table | conflicts in `.gitignore` only | none found | dropped: too little benefit for reviewer time |
 
 ## Ready for a (draft) upstream PR
 

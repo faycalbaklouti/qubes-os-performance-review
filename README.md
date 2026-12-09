@@ -12,7 +12,10 @@ stubdomains, firewall, colored borders, update notifications...). Every finding 
 independent adversarial reviewers (Anthropic Claude Fable 5.2 and Google Gemini 4 Carbon, direct providers), often in
 several rounds; ideas that failed are listed in section 4 with the reason.
 
-**Status (2026-12-08, final):** research and patches only. Nothing has been submitted upstream; every patch listed as ready in [`PATCHES-INDEX.md`](PATCHES-INDEX.md) passed its final Fable + Gemini review. No patch has been run on real hardware
+**Status (2026-12-09):** the review is finished. A first, deliberately small batch went upstream on 2026-12-09 (links
+and the queue of the remaining patches, with the reason each one waits, are in
+[`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status-2026-12-09)); every patch listed as ready passed its final
+Fable + Gemini review. No patch has been run on real hardware
 as an installed system yet; where the text says "real hardware" it means read-only measurements or small benchmarks
 inside a qube on the author's real Qubes OS 4.3 machine.
 
@@ -67,6 +70,9 @@ See [`PATCHES-INDEX.md`](PATCHES-INDEX.md) for every patch, its tests, review ve
 3. Fork-server-early change: measure the effect on preloaded disposables on real hardware.
 4. Kernel calibration one-liner: build and boot.
 5. Human sign-off and GPG signatures; upstream PR texts must keep the evidence tiers exactly as stated here.
+
+On 2026-12-09 the first batch went upstream with signed commits; the memory-balancing change is a draft PR because
+item 1 is still open (see [`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status-2026-12-09)).
 
 ## 4. Ideas that were rejected or corrected because they would change security or did not hold up
 
