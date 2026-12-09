@@ -61,7 +61,8 @@ icons, clipboard, cursor and fullscreen video paths are fine; merging GUI damage
 
 See [`PATCHES-INDEX.md`](PATCHES-INDEX.md) for every patch, its tests, review verdict and the branches it applies to
 (`main` and/or `release4.3`). Patches are under [`patches/`](patches/) and per-area directories. They are authored as
-`faycalbaklouti` with `Co-authored-by: sisyphus-dev-ai`; none is signed yet.
+`faycalbaklouti` with `Co-authored-by: sisyphus-dev-ai`. The copies here are unsigned; what went upstream was signed by the author (see
+`PATCHES-INDEX.md`, "Upstream status").
 
 ## 3. What still has to happen before anything goes upstream
 
