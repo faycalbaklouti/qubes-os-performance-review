@@ -12,10 +12,9 @@ stubdomains, firewall, colored borders, update notifications...). Every finding 
 independent adversarial reviewers (Anthropic Claude Fable 5.2 and Google Gemini 4 Carbon, direct providers), often in
 several rounds; ideas that failed are listed in section 4 with the reason.
 
-**Status (2026-12-09):** the review is finished. Seven PRs from it went upstream on 2026-12-09, all ready for review;
-more patches are ready but held back so as not to flood the few reviewers (links, the held patches and the reason
-each remaining patch waits are in
-[`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status-2026-12-09)); every patch listed as ready passed its final
+**Status (2026-12-10):** the review is finished. Fourteen PRs from it went upstream on 2026-12-09 and 2026-12-10,
+all ready for review (links, and the reason each remaining patch waits, are in
+[`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status)); every patch listed as ready passed its final
 Fable + Gemini review. No patch has been run on real hardware
 as an installed system yet; where the text says "real hardware" it means read-only measurements or small benchmarks
 inside a qube on the author's real Qubes OS 4.3 machine.
@@ -73,9 +72,9 @@ See [`PATCHES-INDEX.md`](PATCHES-INDEX.md) for every patch, its tests, review ve
 4. Kernel calibration one-liner: build and boot.
 5. Human sign-off and GPG signatures; upstream PR texts must keep the evidence tiers exactly as stated here.
 
-On 2026-12-09 seven PRs went upstream with signed commits. The memory-balancing change (QubesOS/qubes-core-admin#1006)
-is ready for review after a live A/B in the nested Qubes 4.3 lab (real Xen, not bare metal); its real-hardware run
-(item 1) is still open (see [`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status-2026-12-09)).
+On 2026-12-09 and 2026-12-10 fourteen PRs went upstream with signed commits. The memory-balancing change
+(QubesOS/qubes-core-admin#1006) is ready for review after a live A/B in the nested Qubes 4.3 lab (real Xen, not bare
+metal); its real-hardware run (item 1) is still open (see [`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status)).
 
 ## 4. Ideas that were rejected or corrected because they would change security or did not hold up
 

@@ -5,15 +5,16 @@ Commits are authored as faycalbaklouti with the trailer `Co-authored-by: sisyphu
 unsigned; what went upstream was signed by the author, which changed the hashes (see "Upstream status" below).
 "Verified" = reviewed by both Fable 5.2 and Gemini 4 Carbon (direct providers) after the last code change.
 
-## Upstream status (2026-12-09)
+## Upstream status
 
-Checked on 2026-12-09 against the current upstream default branches: every patch below was applied with
-`git apply --check` in fresh clones, upstream commits on the touched files since 2026-12-06 were listed, and
-open and closed PRs plus `qubes-issues` were searched for the same topic. None of them is already fixed upstream. Submissions are paced on purpose:
-Qubes OS asks contributors to disclose AI use (every text below does) and warns that AI-assisted
-contributors can overwhelm its few human reviewers, and this account already had 25 open items upstream.
-On 2026-12-09 a maintainer put #363 below in the "low priority" review order because of the volume of PRs (fixes for
-mostly theoretical issues go there), so the changes under "Ready, held for pacing" are not opened yet.
+Checked against the current upstream default branches before each submission (2026-12-09 and 2026-12-10): every
+patch below was applied with `git apply --check` in fresh clones, upstream commits on the touched files were listed,
+and open and closed PRs plus `qubes-issues` were searched for the same topic. None of them is already fixed upstream.
+Qubes OS asks contributors to disclose AI use (every text below does) and warns that AI-assisted contributors can
+overwhelm its few human reviewers. On 2026-12-09 a maintainer put #363 below in the "low priority" review order
+because of the volume of PRs (fixes for mostly theoretical issues go there); since 2026-12-10 five PRs of this line
+carry a "Low priority" label. Seven finished changes were held back that day and opened on 2026-12-10 at the user's
+request.
 
 ### Submitted
 
@@ -26,10 +27,27 @@ mostly theoretical issues go there), so the changes under "Ready, held for pacin
 | qubes-linux-utils | qrexec-lib: slicing-by-4 CRC-32 and 64 KiB file-copy chunks | [QubesOS/qubes-linux-utils#156](https://github.com/QubesOS/qubes-linux-utils/pull/156) | new `filecopy-test` (its chunk-count check fails on main), clean with ASan+UBSan; measured in a cloud VM, not a qube: CRC-32 CPU time per GiB 2.26 -> 0.94 s, read()+write() calls for a 64 MiB file 32778 -> 2058 (sender). The checksum stays not constant-time (QubesOS/qubes-issues#7546); slicing-by-8 was left out because half of its lookups are indexed by plain data bytes |
 | qubes-desktop-linux-manager | qui-updater: ignore progress values that are not finite | [QubesOS/qubes-desktop-linux-manager#363](https://github.com/QubesOS/qubes-desktop-linux-manager/pull/363) | unit test (`OverflowError` on main) + the update page run against a fake `qubes-vm-update`; not run in a real Qubes session. Maintainer: "low priority" review order |
 | qubes-desktop-linux-manager | qui-domains: read disk usage on the first tooltip query | [QubesOS/qubes-desktop-linux-manager#364](https://github.com/QubesOS/qubes-desktop-linux-manager/pull/364) | 3 unit tests (all fail on main); Admin API calls with the mock app: widget start with 35 qubes 323 -> 18 volume calls, tooltip text byte-identical; not run in a real Qubes session |
+| qubes-core-admin | tarwriter: check a whole zero buffer at once (backup sparse scan) | [QubesOS/qubes-core-admin#1007](https://github.com/QubesOS/qubes-core-admin/pull/1007) | unit test fails on main (3200 blocks checked, not 800); byte-identical archives (335 sparse files, a 20 GiB template image); `qvm-backup` and `qvm-backup-restore --verify-only` pass with the patched module in the nested Qubes 4.3.2 lab; scan CPU time on a cloud VM outside Qubes, medians of 7 interleaved runs at two host loads: 10.9 -> 6.9 s and 8.9 -> 5.4 s (image), 10.7 -> 4.8 s and 8.5 -> 3.9 s (empty volume) |
+| qubes-core-agent-linux | mount-dirs: no `systemctl daemon-reload` at every qube boot (also 4.3: cherry-picks cleanly) | [QubesOS/qubes-core-agent-linux#709](https://github.com/QubesOS/qubes-core-agent-linux/pull/709) | unit tests (2 of 3 fail on main: the stub `systemctl` gets `daemon-reload`); live boots in the nested Qubes 4.3 lab with Debian 13 and Fedora 44 test qubes: no reload from `qubes-mount-dirs.service`, the same unit states apart from `dev-disk-by*` units, custom-persist unchanged; the text says that unit files a template links into `/rw` need their own reload again, as on 4.2 |
+| qubes-core-admin-linux | vmupdate: take only 0-100 as progress (`nan`, `inf`, `-3`, `250` and a line of spaces from a qube are text, not progress), and print only the bar that changed (2 commits; GUI-side companion: #363 above) | [QubesOS/qubes-core-admin-linux#250](https://github.com/QubesOS/qubes-core-admin-linux/pull/250) | 5 new unit-test cases fail on main, suite 45 -> 50; the updater GUI's reader fed by the real bars on a cloud VM outside Qubes (5 runs): 8 qubes x 1000 values read as 128064 lines and 216 MiB peak RSS on main, 96 lines and 49.5 MiB with the change; related to QubesOS/qubes-issues#10473, not a fix; not seen in a real update |
+| qubes-desktop-linux-common | app menus: skip menu updates for auto-cleanup disposables (removal unchanged; a second commit that also skipped the removal was dropped because it left synced menu files of a removed disposable in dom0) | [QubesOS/qubes-desktop-linux-common#83](https://github.com/QubesOS/qubes-desktop-linux-common/pull/83) | 2 new tests: on main 4 subtests fail; app-menu calls per disposable 3 -> 1, per preloaded disposable 5 -> 2 (core-admin's DispVM code, storage mocked); live in the nested Qubes 4.3 lab: a disposable logged 2 updates and 1 removal before, only the removal with the change; a named disposable 3 calls both times |
+| qubes-core-qrexec | qrexec-agent: no wakeup every second when idle (SIGTERM still ends it at once) | [QubesOS/qubes-core-qrexec#259](https://github.com/QubesOS/qubes-core-qrexec/pull/259) | unit test fails on main (2 or 3 wakeups in 3 s of idling); on a cloud VM outside Qubes, socket-vchan build: 59-61 main-thread context switches per minute on main, 0 with the change; live on real Xen (nested Qubes 4.3 lab, the change on qrexec 4.3.15 in a Fedora 44 qube): 0 context switches per 60 s idle (stock 60-64), qrexec calls end as with the stock agent, SIGTERM stops it |
+| qubes-core-admin-client | qvm-template: extract the template payload without a gzip round trip (`rpm2archive -n`; requires rpm 4.17) | [QubesOS/qubes-core-admin-client#540](https://github.com/QubesOS/qubes-core-admin-client/pull/540) | new test fails on main (gzip magic); CPU time of rpm2archive and tar on a cloud VM outside Qubes, 4 repeats of 5 interleaved runs, range of the repeats' medians: `extract_rpm()` 136-154 s -> 8.9-9.9 s, `import_root_img()` 170-182 s -> 38.5-45.3 s, byte-identical results; a real install in the nested Qubes 4.3.2 lab, with the change on dom0's 4.3.36 tools, gave the same root volume |
+| qubes-core-admin-client | take power states from the `admin.vm.List` reply when none is cached (after a reconnect) | [QubesOS/qubes-core-admin-client#541](https://github.com/QubesOS/qubes-core-admin-client/pull/541) | `test_013` fails on main (an extra `admin.vm.CurrentState` call), `test_014`/`test_015` guard a cached value and a reply without `state=`; with the mock app and 20 qubes, per reconnect: qvm-start-daemon 19 -> 0 and qui-domains 20 -> 0 `admin.vm.CurrentState` calls; the overlap with draft #445 is named in the text |
 
-All seven are open and ready for review. Every commit is signed and passes `policy/qubesos/code-signing`, and
-`continuous-integration/pullrequest` is green on each. On #707 `codecov/project` is red (-0.40%) although the PR adds
-no measured lines; #701, another author's PR on the same base, shows the same -0.40%.
+All fourteen are open and ready for review, and every commit is signed and passes `policy/qubesos/code-signing`.
+`continuous-integration/pullrequest` is green on eleven of them. On #1007, #540 and #541 only the `checks:pylint`
+job fails, and it fails the same way on upstream `main`:
+- CI installs pylint without a version pin. With pylint 4.2.0 (released 2026-12-09), CI's own pylint command reports
+  five messages on `main`, in files these PRs do not touch (core-admin: `qubes/api/admin.py`, `qubes/app.py`,
+  `qubes/backup.py`, `qubes/storage/lvm.py`, `qubes/vm/qubesvm.py`; core-admin-client:
+  `qubesadmin/tests/backup/backupcompatibility.py`), and the same five on each PR tree.
+- The last green `checks:pylint` runs in both repositories are from before that release.
+- The other red jobs on #540 and #541 are allowed to fail: `devel:repro:host-fc41` fails on `main` too, and one
+  `devel:repro:vm-forky` run could not reach gitlab.com.
+
+On #707 `codecov/project` is red (-0.40%) although the PR adds no measured lines; #701, another author's PR on the
+same base, shows the same -0.40%.
 
 Earlier PRs from the same review line, still open: QubesOS/qubes-core-qrexec#257, QubesOS/qubes-core-agent-linux#706,
 QubesOS/qubes-vmm-xen#224 (its only red CI job is the Arch VM build, which fails because Arch renamed `iasl` to
@@ -37,22 +55,6 @@ QubesOS/qubes-vmm-xen#224 (its only red CI job is the Arch VM build, which fails
 xen-devel yet because that needs the author's own `Signed-off-by`). Withdrawn on 2026-12-09:
 QubesOS/qubes-core-qrexec#258 (maintainers ran the openQA qrexec perf test; on real hardware the exec data tests got
 slower, so it cannot become ready for review).
-
-### Ready, held for pacing
-
-These reached ready-for-review grade on 2026-12-09: tested on current upstream `main`, and Fable and Gemini reviewed
-the final commits and texts until neither had a required fix. They are not opened yet (see the maintainer note above).
-Each folder holds the commit as a format-patch file (an unsigned copy), the PR title and the PR body.
-
-| Repo | Change | Evidence in the prepared PR text | Files |
-|---|---|---|---|
-| qubes-core-admin | tarwriter: check a whole zero buffer at once (backup sparse scan) | unit test fails on main (3200 blocks checked, not 800); byte-identical archives (335 sparse files, a 20 GiB template image); `qvm-backup` and `qvm-backup-restore --verify-only` pass with the patched module in the nested Qubes 4.3.2 lab; scan CPU time on a cloud VM outside Qubes, medians of 7 interleaved runs at two host loads: 10.9 -> 6.9 s and 8.9 -> 5.4 s (image), 10.7 -> 4.8 s and 8.5 -> 3.9 s (empty volume) | [`patches/qubes-core-admin/ready-for-upstream/tarwriter/`](patches/qubes-core-admin/ready-for-upstream/tarwriter/) |
-| qubes-core-agent-linux | mount-dirs: no `systemctl daemon-reload` at every qube boot (also 4.3: cherry-picks cleanly) | unit tests (2 of 3 fail on main: the stub `systemctl` gets `daemon-reload`); live boots in the nested Qubes 4.3 lab with Debian 13 and Fedora 44 test qubes: no reload from `qubes-mount-dirs.service`, the same unit states apart from `dev-disk-by*` units, custom-persist unchanged; the text says that unit files a template links into `/rw` need their own reload again, as on 4.2 | [`patches/qubes-core-agent-linux/ready-for-upstream/mount-dirs/`](patches/qubes-core-agent-linux/ready-for-upstream/mount-dirs/) |
-| qubes-core-admin-linux | vmupdate: take only 0-100 as progress (`nan`, `inf`, `-3`, `250` and a line of spaces from a qube are text, not progress), and print only the bar that changed (2 commits; GUI-side companion: #363 above) | 5 new unit-test cases fail on main, suite 45 -> 50; the updater GUI's reader fed by the real bars on a cloud VM outside Qubes (5 runs): 8 qubes x 1000 values read as 128064 lines and 216 MiB peak RSS on main, 96 lines and 49.5 MiB with the change; related to QubesOS/qubes-issues#10473, not a fix; not seen in a real update | [`patches/qubes-core-admin-linux/ready-for-upstream/vmupdate-progress/`](patches/qubes-core-admin-linux/ready-for-upstream/vmupdate-progress/) |
-| qubes-desktop-linux-common | app menus: skip menu updates for auto-cleanup disposables (removal unchanged; a second commit that also skipped the removal was dropped because it left synced menu files of a removed disposable in dom0) | 2 new tests: on main 4 subtests fail; app-menu calls per disposable 3 -> 1, per preloaded disposable 5 -> 2 (core-admin's DispVM code, storage mocked); live in the nested Qubes 4.3 lab: a disposable logged 2 updates and 1 removal before, only the removal with the change; a named disposable 3 calls both times | [`patches/qubes-desktop-linux-common/ready-for-upstream/appmenus-auto-cleanup-dispvm/`](patches/qubes-desktop-linux-common/ready-for-upstream/appmenus-auto-cleanup-dispvm/) |
-| qubes-core-qrexec | qrexec-agent: no wakeup every second when idle (SIGTERM still ends it at once) | unit test fails on main (2 or 3 wakeups in 3 s of idling); on a cloud VM outside Qubes, socket-vchan build: 59-61 main-thread context switches per minute on main, 0 with the change; live on real Xen (nested Qubes 4.3 lab, the change on qrexec 4.3.15 in a Fedora 44 qube): 0 context switches per 60 s idle (stock 60-64), qrexec calls end as with the stock agent, SIGTERM stops it | [`patches/qubes-core-qrexec/ready-for-upstream/agent-idle-wakeup/`](patches/qubes-core-qrexec/ready-for-upstream/agent-idle-wakeup/) |
-| qubes-core-admin-client | qvm-template: extract the template payload without a gzip round trip (`rpm2archive -n`; requires rpm 4.17) | new test fails on main (gzip magic); CPU time of rpm2archive and tar on a cloud VM outside Qubes, 4 repeats of 5 interleaved runs, range of the repeats' medians: `extract_rpm()` 136-154 s -> 8.9-9.9 s, `import_root_img()` 170-182 s -> 38.5-45.3 s, byte-identical results (this timing sentence replaced one that cited only the busiest repeat, after Fable's last review noted it; Gemini judged the final text); a real install in the nested Qubes 4.3.2 lab, with the change on dom0's 4.3.36 tools, gave the same root volume | [`patches/qubes-core-admin-client/ready-for-upstream/qvm-template-no-gzip/`](patches/qubes-core-admin-client/ready-for-upstream/qvm-template-no-gzip/) |
-| qubes-core-admin-client | take power states from the `admin.vm.List` reply when none is cached (after a reconnect) | `test_013` fails on main (an extra `admin.vm.CurrentState` call), `test_014`/`test_015` guard a cached value and a reply without `state=`; with the mock app and 20 qubes, per reconnect: qvm-start-daemon 19 -> 0 and qui-domains 20 -> 0 `admin.vm.CurrentState` calls; the overlap with draft #445 is named in the text | [`patches/qubes-core-admin-client/ready-for-upstream/power-state-from-vm-list/`](patches/qubes-core-admin-client/ready-for-upstream/power-state-from-vm-list/) |
 
 ### Waiting for another PR or for more evidence
 
