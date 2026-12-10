@@ -54,9 +54,8 @@ On #707 and #709 `codecov/project` is red (-0.40%) although neither PR adds meas
 not affected); #701, another author's PR on the same base, shows the same -0.40%.
 
 Earlier PRs from the same review line, still open: QubesOS/qubes-core-qrexec#257, QubesOS/qubes-core-agent-linux#706,
-QubesOS/qubes-vmm-xen#224 (its only red CI job is the Arch VM build, which fails because Arch renamed `iasl` to
-`acpica`; QubesOS/qubes-vmm-xen#225 fixes that, unrelated to the patch; the libxenvchan fix in #224 is not on
-xen-devel yet because that needs the author's own `Signed-off-by`). Withdrawn on 2026-12-09:
+QubesOS/qubes-vmm-xen#224 (CI green; the libxenvchan fix in it is not on xen-devel yet because that needs the
+author's own `Signed-off-by`). Withdrawn on 2026-12-09:
 QubesOS/qubes-core-qrexec#258 (maintainers ran the openQA qrexec perf test; on real hardware the exec data tests got
 slower, so it cannot become ready for review).
 
