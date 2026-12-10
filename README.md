@@ -9,13 +9,13 @@ updates and backups — plus tested patches for the issues that held up.
 treating everything from qubes as untrusted, no new parsing of qube data in dom0, no new channel between qubes
 (including cache/timing channels), and no security feature is switched off (SMT off, mitigations, page scrubbing,
 stubdomains, firewall, colored borders, update notifications...). Every finding and every patch was attacked by two
-independent adversarial reviewers (Anthropic Claude Fable 5.2 and Google Gemini 4 Carbon, direct providers), often in
+two independent adversarial reviewers from different model families, often in
 several rounds; ideas that failed are listed in section 4 with the reason.
 
 **Status (2026-12-10):** the review is finished. Fourteen PRs from it went upstream on 2026-12-09 and 2026-12-10,
 all ready for review (links, and the reason each remaining patch waits, are in
 [`PATCHES-INDEX.md`](PATCHES-INDEX.md#upstream-status)); every patch listed as ready passed its final
-Fable + Gemini review. No patch has been run on real hardware
+review by both reviewers. No patch has been run on real hardware
 as an installed system yet; where the text says "real hardware" it means read-only measurements or small benchmarks
 inside a qube on the author's real Qubes OS 4.3 machine.
 
@@ -124,7 +124,7 @@ shared host need a memory cap.
 | Path | Contents |
 |---|---|
 | `PATCHES-INDEX.md` | Every patch, its tests, reviews and target branches. |
-| `notes/` | One report per area (`netvm`, `vm-idle`, `gui`, `audio`, `dom0-mgmt`, `dom0-desktop`, `vm-lifecycle`, `qrexec-io`, `platform`, `maintenance`), implementation reports (`impl-*`), the qmemman fix report, and every adversarial verification (`verify-*-fable*.md`, `verify-*-gemini*.md`). |
+| `notes/` | One report per area (`netvm`, `vm-idle`, `gui`, `audio`, `dom0-mgmt`, `dom0-desktop`, `vm-lifecycle`, `qrexec-io`, `platform`, `maintenance`), implementation reports (`impl-*`), the qmemman fix report, and every adversarial verification (`verify-*.md`). |
 | `patches/` | Exported patches (`git am`-able), incl. `release4.3/` variants. |
 | `<area>/`, `verify-*/`, `bench/` | Scripts, harnesses, models and raw evidence per area (upstream clones, virtualenvs and build products removed). |
 | `coordination/` | The shared brief, implementation brief, verification template, coordination log and the coordinator's measurement scripts. |
