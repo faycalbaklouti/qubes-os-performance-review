@@ -46,8 +46,8 @@ job fails, and it fails the same way on upstream `main`:
 - The other red jobs on #540 and #541 are allowed to fail: `devel:repro:host-fc41` fails on `main` too, and one
   `devel:repro:vm-forky` run could not reach gitlab.com.
 
-On #707 `codecov/project` is red (-0.40%) although the PR adds no measured lines; #701, another author's PR on the
-same base, shows the same -0.40%.
+On #707 and #709 `codecov/project` is red (-0.40%) although neither PR adds measured lines (`codecov/patch`: coverage
+not affected); #701, another author's PR on the same base, shows the same -0.40%.
 
 Earlier PRs from the same review line, still open: QubesOS/qubes-core-qrexec#257, QubesOS/qubes-core-agent-linux#706,
 QubesOS/qubes-vmm-xen#224 (its only red CI job is the Arch VM build, which fails because Arch renamed `iasl` to
