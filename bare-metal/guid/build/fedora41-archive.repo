@@ -1,0 +1,13 @@
+[f41-archive-releases]
+name=Fedora 41 - archived release
+baseurl=https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/41/Everything/x86_64/os/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-41-x86_64
+
+[f41-archive-updates]
+name=Fedora 41 - archived updates
+baseurl=https://archives.fedoraproject.org/pub/archive/fedora/linux/updates/41/Everything/x86_64/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-41-x86_64

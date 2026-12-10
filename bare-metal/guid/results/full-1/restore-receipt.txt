@@ -1,0 +1,112 @@
+# guid lane restore receipt 2026-12-10T19:32:59Z (read-only checks)
+-- qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    4435.9
+-- qubes-guid processes: 0
+-- /usr/bin/qubes-guid: -rwsr-x--- root:qubes 112008 sha256=dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04
+-- rpm -V qubes-gui-daemon:  rc=0
+-- rpm -V qubes-core-dom0 (lane baseline: only '.M.......  /var/run/qubes'):
+.M.......    /var/run/qubes
+rc=1
+-- /run/qubes: 2770 root:qubes; xattrs: 
+-- processes with a mount on /usr/bin/qubes-guid: 0
+-- /run/perf2bm-guid: not mounted, absent
+-- uprobe_events lines: 0; tracing instances: 
+-- perf2bm processes: 0; entries in /tmp and /run: 0
+-- perf2bm LVs: 0
+-- clipboard files: 
+-- services:
+   qubesd active
+   qubes-qmemman active
+   qubes-db-dom0 active
+   qubes-qrexec-policy-daemon active
+   lightdm active
+-- qvm-start-daemon watcher pid: 2220 (lane start: 2220)
+-- screen saver: The screensaver is active The screensaver is not inhibited 
+-- screen saver processes:
+2214 xss-lock xflock4
+2222 xfce4-screensaver
+2232 xfce4-power-manager
+-- poke loops left: 0
+-- template fedora-44-xfce update log, GUI agent and core agent package lines:
+ qubes-core-agent                                    x86_64 0:4.3.48-1.fc44                 qubes-vm-r4.3-current                 505.4 KiB
+   replacing qubes-core-agent                        x86_64 0:4.3.47-1.fc44                 qubes-builder-vm-r4.3-current-testing 505.2 KiB
+[373/449] qubes-core-agent-0:4.3.48-1.f 100% |   2.4 MiB/s | 185.6 KiB |  00m00s
+[245/873] Upgrading qubes-core-agent-0: 100% |   3.4 MiB/s | 560.1 KiB |  00m00s
+[710/873] Removing qubes-core-agent-0:4 100% |  14.4 KiB/s | 354.0   B |  00m00s
+-- kernel log warnings since the lane started (18:52 UTC):
+2026-12-10T19:13:44+00:00 dom0 kernel: kauditd_printk_skb: 28 callbacks suppressed
+2026-12-10T19:13:56+00:00 dom0 kernel: xen-backend console-166-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:14:02+00:00 dom0 kernel: kauditd_printk_skb: 60 callbacks suppressed
+2026-12-10T19:14:09+00:00 dom0 kernel: kauditd_printk_skb: 60 callbacks suppressed
+2026-12-10T19:14:55+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T19:15:57+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-10T19:16:41+00:00 dom0 kernel: xen-backend console-167-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:17:32+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T19:18:33+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-10T19:19:18+00:00 dom0 kernel: xen-backend console-168-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:20:08+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T19:21:10+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-10T19:21:55+00:00 dom0 kernel: xen-backend console-169-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:22:45+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T19:23:47+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-10T19:24:31+00:00 dom0 kernel: xen-backend console-170-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:25:22+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T19:26:24+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-10T19:27:08+00:00 dom0 kernel: xen-backend console-171-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:27:59+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T19:29:01+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-10T19:29:45+00:00 dom0 kernel: xen-backend console-172-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:29:56+00:00 dom0 kernel: kauditd_printk_skb: 48 callbacks suppressed
+2026-12-10T19:30:07+00:00 dom0 kernel: kauditd_printk_skb: 30 callbacks suppressed
+2026-12-10T19:30:13+00:00 dom0 kernel: kauditd_printk_skb: 34 callbacks suppressed
+2026-12-10T19:30:20+00:00 dom0 kernel: kauditd_printk_skb: 28 callbacks suppressed
+2026-12-10T19:30:27+00:00 dom0 kernel: kauditd_printk_skb: 4 callbacks suppressed
+2026-12-10T19:30:41+00:00 dom0 kernel: kauditd_printk_skb: 4 callbacks suppressed
+2026-12-10T19:31:00+00:00 dom0 kernel: xen-backend console-173-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:31:08+00:00 dom0 kernel: kauditd_printk_skb: 51 callbacks suppressed
+2026-12-10T19:31:23+00:00 dom0 kernel: kauditd_printk_skb: 30 callbacks suppressed
+2026-12-10T19:31:28+00:00 dom0 kernel: kauditd_printk_skb: 30 callbacks suppressed
+2026-12-10T19:31:37+00:00 dom0 kernel: kauditd_printk_skb: 36 callbacks suppressed
+2026-12-10T19:31:44+00:00 dom0 kernel: kauditd_printk_skb: 4 callbacks suppressed
+2026-12-10T19:31:57+00:00 dom0 kernel: kauditd_printk_skb: 4 callbacks suppressed
+2026-12-10T19:32:16+00:00 dom0 kernel: xen-backend console-174-0: xenbus: device forcefully removed from xenstore
+2026-12-10T19:32:24+00:00 dom0 kernel: kauditd_printk_skb: 22 callbacks suppressed
+2026-12-10T19:32:29+00:00 dom0 kernel: kauditd_printk_skb: 48 callbacks suppressed
+2026-12-10T19:32:35+00:00 dom0 kernel: kauditd_printk_skb: 30 callbacks suppressed
+2026-12-10T19:32:48+00:00 dom0 kernel: kauditd_printk_skb: 21 callbacks suppressed
+-- xl dmesg (last 25 lines):
+(XEN) *** Building a PV Dom0 ***
+(XEN)  Xen  kernel: 64-bit, lsb
+(XEN)  Dom0 kernel: 64-bit, lsb, paddr 0x200000 -> 0x4000000
+(XEN) PHYSICAL MEMORY ARRANGEMENT:
+(XEN)  Dom0 alloc.:   0000000828000000->0000000830000000 (958095 pages to be allocated)
+(XEN)  Init. ramdisk: 0000000851e8f000->000000085ffff793
+(XEN) VIRTUAL MEMORY ARRANGEMENT:
+(XEN)  Loaded kernel: ffffffff80200000->ffffffff84000000
+(XEN)  Phys-Mach map: 0000008000000000->0000008000800000
+(XEN)  Start info:    ffffffff84000000->ffffffff840004b8
+(XEN)  Page tables:   ffffffff84001000->ffffffff84026000
+(XEN)  Boot stack:    ffffffff84026000->ffffffff84027000
+(XEN)  TOTAL:         ffffffff80000000->ffffffff84400000
+(XEN)  ENTRY ADDRESS: ffffffff82f77e00
+(XEN) Dom0 has maximum 6 VCPUs
+(XEN) Initial low memory virq threshold set at 0x4000 pages.
+(XEN) Scrubbing Free RAM in background
+(XEN) Std. Loglevel: Errors, warnings and info
+(XEN) Guest Loglevel: Nothing (Rate-limited: Errors and warnings)
+(XEN) Xen is relinquishing VGA console.
+(XEN) *** Serial input to DOM0 (type 'CTRL-a' three times to switch input)
+(XEN) Freed 672kB init memory
+(XEN) Monitor-Mwait will be used to enter C1 state
+(XEN) Monitor-Mwait will be used to enter C2 state
+(XEN) Monitor-Mwait will be used to enter C3 state
+# end 2026-12-10T19:33:00Z

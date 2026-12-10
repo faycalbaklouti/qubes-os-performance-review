@@ -1,0 +1,4 @@
+LAUNCHED tag=f-patched-1 qube=perf2bm-guid-1 xid=174 arm=patched pid=106520 exe_sha256=d58d658c9c67ee3d marker=patched irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.patched on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.174", "-d", "174"] parent_exit=0

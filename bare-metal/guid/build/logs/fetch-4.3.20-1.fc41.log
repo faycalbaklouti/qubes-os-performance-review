@@ -1,0 +1,34 @@
+[fetch 17:53:27] keys: Qubes master key pinned to 427F11FD0FAA4B080123F01CDDFA1A3E36879494
+[fetch 17:53:27] release 4.3 key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4: certified by the master key
+[keys] 4af7195d4357ab7d79caf26f3e58a395e0c94b276b64c93fa3e920999737253e  ./build/keys/qubes-developers-keys.asc
+[keys] 636483a85ff5953f3db25e5f95c759151bf028698c51ba4c93520b79935bcc2c  ./build/keys/qubes-master-signing-key.asc
+[keys] 904e0f2c99ece6d500061936d66c6cb219713e79318384098497499a524f7c36  ./build/keys/qubes-release-4.3-signing-key.asc
+[fetch 17:53:27] repository versions (dom0/fc41)
+qubes-gui-daemon             current           4.3.10-1.fc41.src 4.3.10-1.fc41.x86_64 4.3.12-1.fc41.src 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.src 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.src 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.src 4.3.15-1.fc41.x86_64 4.3.18-1.fc41.src 4.3.18-1.fc41.x86_64
+qubes-gui-daemon             current-testing   4.3.3-1.fc41.src 4.3.3-1.fc41.x86_64 4.3.4-1.fc41.src 4.3.4-1.fc41.x86_64 4.3.5-1.fc41.src 4.3.5-1.fc41.x86_64 4.3.6-1.fc41.src 4.3.6-1.fc41.x86_64 4.3.7-1.fc41.src 4.3.7-1.fc41.x86_64 4.3.8-1.fc41.src 4.3.8-1.fc41.x86_64 4.3.9-1.fc41.src 4.3.9-1.fc41.x86_64 4.3.10-1.fc41.src 4.3.10-1.fc41.x86_64 4.3.11-1.fc41.src 4.3.11-1.fc41.x86_64 4.3.12-1.fc41.src 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.src 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.src 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.src 4.3.15-1.fc41.x86_64 4.3.16-1.fc41.src 4.3.16-1.fc41.x86_64 4.3.17-1.fc41.src 4.3.17-1.fc41.x86_64 4.3.18-1.fc41.src 4.3.18-1.fc41.x86_64 4.3.20-1.fc41.src 4.3.20-1.fc41.x86_64
+qubes-gui-daemon             security-testing  4.3.20-1.fc41.src 4.3.20-1.fc41.x86_64
+qubes-gui-dom0               current           4.3.10-1.fc41.x86_64 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.x86_64 4.3.18-1.fc41.x86_64
+qubes-gui-dom0               current-testing   4.3.3-1.fc41.x86_64 4.3.4-1.fc41.x86_64 4.3.5-1.fc41.x86_64 4.3.6-1.fc41.x86_64 4.3.7-1.fc41.x86_64 4.3.8-1.fc41.x86_64 4.3.9-1.fc41.x86_64 4.3.10-1.fc41.x86_64 4.3.11-1.fc41.x86_64 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.x86_64 4.3.16-1.fc41.x86_64 4.3.17-1.fc41.x86_64 4.3.18-1.fc41.x86_64 4.3.20-1.fc41.x86_64
+qubes-gui-dom0               security-testing  4.3.20-1.fc41.x86_64
+qubes-libvchan-xen           current           4.2.7-1.fc41.src 4.2.7-1.fc41.x86_64 4.2.8-1.fc41.src 4.2.8-1.fc41.x86_64
+qubes-libvchan-xen           current-testing   4.2.3-1.fc41.src 4.2.3-1.fc41.x86_64 4.2.4-1.fc41.src 4.2.4-1.fc41.x86_64 4.2.5-1.fc41.src 4.2.5-1.fc41.x86_64 4.2.6-1.fc41.src 4.2.6-1.fc41.x86_64 4.2.7-1.fc41.src 4.2.7-1.fc41.x86_64 4.2.8-1.fc41.src 4.2.8-1.fc41.x86_64
+qubes-libvchan-xen           security-testing  -
+xen-libs                     current           4.19.2-4.fc41.x86_64 4.19.3-1.fc41.x86_64 4.19.3-2.fc41.x86_64 4.19.4-2.fc41.x86_64 4.19.4-3.fc41.x86_64 4.19.4-4.fc41.x86_64 4.19.4-5.fc41.x86_64 4.19.4-7.fc41.x86_64 4.19.4-8.fc41.x86_64 4.19.4-9.fc41.x86_64 4.19.5-1.fc41.x86_64 4.19.5-2.fc41.x86_64 4.19.6-1.fc41.x86_64 4.19.6-2.fc41.x86_64 4.19.6-3.fc41.x86_64 4.19.6-4.fc41.x86_64 4.19.6-5.fc41.x86_64
+xen-libs                     current-testing   4.19.0-2.fc41.x86_64 4.19.0-3.fc41.x86_64 4.19.0-4.fc41.x86_64 4.19.0-5.fc41.x86_64 4.19.1-1.fc41.x86_64 4.19.1-2.fc41.x86_64 4.19.1-3.fc41.x86_64 4.19.1-4.fc41.x86_64 4.19.2-1.fc41.x86_64 4.19.2-2.fc41.x86_64 4.19.2-3.fc41.x86_64 4.19.2-4.fc41.x86_64 4.19.3-1.fc41.x86_64 4.19.3-2.fc41.x86_64 4.19.4-1.fc41.x86_64 4.19.4-2.fc41.x86_64 4.19.4-3.fc41.x86_64 4.19.4-4.fc41.x86_64 4.19.4-5.fc41.x86_64 4.19.4-6.fc41.x86_64 4.19.4-7.fc41.x86_64 4.19.4-8.fc41.x86_64 4.19.4-9.fc41.x86_64 4.19.5-1.fc41.x86_64 4.19.5-2.fc41.x86_64 4.19.6-1.fc41.x86_64 4.19.6-2.fc41.x86_64 4.19.6-3.fc41.x86_64 4.19.6-4.fc41.x86_64 4.19.6-5.fc41.x86_64 4.19.6-6.fc41.x86_64 4.19.6-7.fc41.x86_64
+xen-libs                     security-testing  4.19.4-5.fc41.x86_64 4.19.4-7.fc41.x86_64 4.19.4-8.fc41.x86_64 4.19.4-9.fc41.x86_64 4.19.5-2.fc41.x86_64 4.19.6-3.fc41.x86_64 4.19.6-4.fc41.x86_64 4.19.6-5.fc41.x86_64 4.19.6-6.fc41.x86_64 4.19.6-7.fc41.x86_64
+[fetch 17:53:40] download qubes-gui-daemon-4.3.20-1.fc41 (src, x86_64)
+7b8bc5a4752b185dfdea40adc7e95ce81340495d657d9b6017caccf28ffd29c7  qubes-gui-daemon-4.3.20-1.fc41.src.rpm  (from https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41/rpm/qubes-gui-daemon-4.3.20-1.fc41.src.rpm, listed in: current-testing,security-testing; build time 1796428800; sha256 matches repo metadata)
+4450b097c85459c1e4abc4d1d4101d59d7b20787d8ec1e94311f8fdf1efca936  qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm  (from https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41/rpm/qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm, listed in: current-testing,security-testing; build time 1796428800; sha256 matches repo metadata)
+c75aa38ebd528cd73b316a7498504d2d0a2647536777815ce7898e1d47da4b81  qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm  (from https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41/rpm/qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm, listed in: current-testing,security-testing; build time 1796428800; sha256 matches repo metadata)
+[fetch 17:54:04] git: mirror https://github.com/QubesOS/qubes-gui-daemon
+[fetch 17:54:05] v4.3.20 = 0542143e1bafbab52230feb8bed8433d86672ff2 (tag object 78791e5eecf4ae9c101a79cf92499cdc3e39caac, type tag)
+branch main = 4d8c2519ec7037d4cf7199404505418d343e401d (contains v4.3.20: no)
+branch release4.3 = 0542143e1bafbab52230feb8bed8433d86672ff2 (contains v4.3.20: yes)
+[fetch 17:54:05] tag signature: verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies
+SOURCE_TAG="v4.3.20"
+SOURCE_COMMIT="0542143e1bafbab52230feb8bed8433d86672ff2"
+SOURCE_TAG_SIGNATURE="verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies"
+RELEASE_KEY_FPR="F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4"
+MASTER_KEY_FPR="427F11FD0FAA4B080123F01CDDFA1A3E36879494"
+FETCHED_AT="2026-12-10T17:54:05Z"
+[fetch 17:54:05] done: ./build/work/4.3.20-1.fc41

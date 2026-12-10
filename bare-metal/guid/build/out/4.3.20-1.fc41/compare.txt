@@ -1,0 +1,29 @@
+== sha256
+dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04  distro/qubes-guid
+b15386be474ec4726ac296dcaac65b75ffd8d000fa30e16d10548228407dfb01  stock/qubes-guid.unmarked
+7ccd3d63c07d684a8e29f500af62ba26b832dc1a3e407880e12393c871b9aeec  patched/qubes-guid.unmarked
+== shipped vs stock rebuild
+NOT byte-identical: first difference at /out/distro/qubes-guid /out/stock/qubes-guid.unmarked differ: char 41, line 1
+DW_AT_producer distro/qubes-guid.debug: 7 GNU C17 14.3.1 20251022 (Red Hat 14.3.1-4) -m64 -march=x86-64 -mtune=generic -mtls-dialect=gnu2 -mno-omit-leaf-frame-pointer -g -g -O2 -O2 -fPIC -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -flto -ffat-lto-objects -fexceptions -fstack-protector-strong -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection=full -fno-omit-frame-pointe
+DW_AT_producer stock/qubes-guid.debug: 7 GNU C17 14.3.1 20251022 (Red Hat 14.3.1-4) -m64 -march=x86-64 -mtune=generic -mtls-dialect=gnu2 -mno-omit-leaf-frame-pointer -g -g -O2 -O2 -fPIC -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -flto -ffat-lto-objects -fexceptions -fstack-protector-strong -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection=full -fno-omit-frame-pointe
+build-id: shipped 4d6c77877c84a24546c4fa716ad93a7e6b957b30, stock 6d5b1fa83ca046c9711838b2cf4c2f8f3991c97d, patched f978b3ee920754d4f88e0f713d9a5d43171d90b4
+section differences:
+32c32
+< .gnu_debugdata 00087c
+---
+> .gnu_debugdata 000880
+.text bytes identical
+LOADDIFF program headers identical; 21 of 101793 loaded bytes differ, in 2 range(s): 0x28-0x29 (ELF header); 0x378-0x38c (.note.gnu.build-id)
+functions with the same size (symbols from both debuginfos): 77 of 77; differing: 
+masked disassembly (addresses and 3+ digit hex masked): 13237 vs 13237 lines, 0 differing
+dynamic symbols identical
+DT_NEEDED identical: libm.so.6 libX11-xcb.so.1 libX11.so.6 libxcb-shm.so.0 libxcb-util.so.1 libxcb.so.1 libvchan-xen.so.1 libpng16.so.16 libnotify.so.4 libgdk_pixbuf-2.0.so.0 libgio-2.0.so.0 libgobject-2.0.so.0 libglib-2.0.so.0 libconfig.so.11 libqubes-pure.so.0 libc.so.6 
+== stock rebuild vs patched rebuild
+  only stock imports: libvchan_buffer_space
+  only patched imports: libvchan_set_blocking
+functions whose size differs (symbols from the debuginfo):
+  process_xevent_core.constprop.0: 6457 -> 6473 bytes
+  write_data.isra.0: 679 -> 721 bytes
+  (2 function(s) differ)
+calls into libvchan in the stock build:  1 libvchan_buffer_space; 1 libvchan_client_init; 1 libvchan_close; 2 libvchan_data_ready; 1 libvchan_fd_for_select; 2 libvchan_is_open; 1 libvchan_read; 1 libvchan_wait; 1 libvchan_write;
+calls into libvchan in the patched build:  1 libvchan_client_init; 1 libvchan_close; 2 libvchan_data_ready; 1 libvchan_fd_for_select; 3 libvchan_is_open; 1 libvchan_read; 2 libvchan_set_blocking; 1 libvchan_wait; 1 libvchan_write;

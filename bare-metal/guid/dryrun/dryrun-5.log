@@ -1,0 +1,164 @@
+tools: ShellCheck-0.10.0-3.fc41.x86_64 python3-pyflakes-3.1.0-3.fc41.noarch python3-xlib-0.33-8.fc41.noarch xorg-x11-server-Xvfb-21.1.21-1.fc41.x86_64 gtk3-3.24.43-2.fc41.x86_64 python3-3.13.9-1.fc41.x86_64 
+== static checks
+DRY PASS bash -n: build/build.sh
+DRY PASS shellcheck: build/build.sh
+DRY PASS bash -n: build/fetch.sh
+DRY PASS shellcheck: build/fetch.sh
+DRY PASS bash -n: build/in-container.sh
+DRY PASS shellcheck: build/in-container.sh
+DRY PASS bash -n: dryrun/counters-test.sh
+DRY PASS shellcheck: dryrun/counters-test.sh
+DRY PASS bash -n: dryrun/driver-test.sh
+DRY PASS shellcheck: dryrun/driver-test.sh
+DRY PASS bash -n: dryrun/in-container.sh
+DRY PASS shellcheck: dryrun/in-container.sh
+DRY PASS bash -n: dryrun/ns-test.sh
+DRY PASS shellcheck: dryrun/ns-test.sh
+DRY PASS bash -n: dryrun/run.sh
+DRY PASS shellcheck: dryrun/run.sh
+DRY PASS bash -n: kit/dom0/ab.sh
+DRY PASS shellcheck: kit/dom0/ab.sh
+DRY PASS bash -n: kit/dom0/capture.sh
+DRY PASS shellcheck: kit/dom0/capture.sh
+DRY PASS bash -n: kit/dom0/create-qube.sh
+DRY PASS shellcheck: kit/dom0/create-qube.sh
+DRY PASS bash -n: kit/dom0/destroy-qube.sh
+DRY PASS shellcheck: kit/dom0/destroy-qube.sh
+DRY PASS bash -n: kit/dom0/detach.sh
+DRY PASS shellcheck: kit/dom0/detach.sh
+DRY PASS bash -n: kit/dom0/func.sh
+DRY FAIL shellcheck: kit/dom0/func.sh
+    
+    In func.sh line 166:
+        runuser -u "$XUSER" -- flock /run/qubes/appviewer.lock sh -c '
+                                                                     ^-- SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+    
+    
+    In func.sh line 169:
+            printf "{\n\"vmname\":\"dom0\",\n\"xevent_timestamp\":0,\n\"successful\":1,\n\"copy_action\":1,\n\"paste_action\":0,\n\"malformed_request\":0,\n\"cleared\":0,\n\"qrexec_clipboard\":0,\n\"sent_size\":%s,\n\"buffer_size\":256000,\n\"protocol_version_xside\":65544,\n\"protocol_version_vmside\":65544,\n}\n" "$2" > "$1.metadata"' sh "$CB" "$(stat -c %s "$f")" < "$f"
+                                                                                                                                                                                                                                                                                                                                                                          ^--^ SC2094 (info): Make sure not to read and write the same file in the same pipeline.
+                                                                                                                                                                                                                                                                                                                                                                                   ^--^ SC2094 (info): Make sure not to read and write the same file in the same pipeline.
+    
+    
+    In func.sh line 179:
+        local name=$1 want=$2 got= _
+                                  ^-- SC1007 (warning): Remove space after = if trying to assign a value (for empty string, use var='' ... ).
+    
+    For more information:
+      https://www.shellcheck.net/wiki/SC1007 -- Remove space after = if trying to...
+      https://www.shellcheck.net/wiki/SC2016 -- Expressions don't expand in singl...
+      https://www.shellcheck.net/wiki/SC2094 -- Make sure not to read and write t...
+DRY PASS bash -n: kit/dom0/install-bins.sh
+DRY PASS shellcheck: kit/dom0/install-bins.sh
+DRY PASS bash -n: kit/dom0/launch.sh
+DRY PASS shellcheck: kit/dom0/launch.sh
+DRY PASS bash -n: kit/dom0/lib.sh
+DRY PASS shellcheck: kit/dom0/lib.sh
+DRY PASS bash -n: kit/dom0/nslaunch.sh
+DRY PASS shellcheck: kit/dom0/nslaunch.sh
+DRY PASS bash -n: kit/dom0/preflight.sh
+DRY PASS shellcheck: kit/dom0/preflight.sh
+DRY PASS bash -n: kit/dom0/restore.sh
+DRY PASS shellcheck: kit/dom0/restore.sh
+DRY PASS bash -n: kit/dom0/screensaver.sh
+DRY PASS shellcheck: kit/dom0/screensaver.sh
+DRY PASS bash -n: kit/dom0/uprobes.sh
+DRY PASS shellcheck: kit/dom0/uprobes.sh
+DRY PASS bash -n: kit/guid-ab.sh
+DRY PASS shellcheck: kit/guid-ab.sh
+DRY PASS bash -n: kit/qube/agent.sh
+DRY PASS shellcheck: kit/qube/agent.sh
+DRY PASS bash -n: kit/qube/apps.sh
+DRY PASS shellcheck: kit/qube/apps.sh
+DRY PASS bash -n: kit/qube/common.sh
+DRY PASS shellcheck: kit/qube/common.sh
+DRY PASS py-compile: build/repoquery.py
+DRY PASS pyflakes: build/repoquery.py
+DRY PASS py-compile: dryrun/fakeguid.py
+DRY PASS pyflakes: dryrun/fakeguid.py
+DRY PASS py-compile: dryrun/synth.py
+DRY PASS pyflakes: dryrun/synth.py
+DRY PASS py-compile: dryrun/xtest.py
+DRY PASS pyflakes: dryrun/xtest.py
+DRY PASS py-compile: kit/analyze.py
+DRY PASS pyflakes: kit/analyze.py
+DRY PASS py-compile: kit/dom0/abline.py
+DRY PASS pyflakes: kit/dom0/abline.py
+DRY PASS py-compile: kit/dom0/counters.py
+DRY PASS pyflakes: kit/dom0/counters.py
+DRY PASS py-compile: kit/dom0/elfinfo.py
+DRY PASS pyflakes: kit/dom0/elfinfo.py
+DRY PASS py-compile: kit/dom0/launch.py
+DRY PASS pyflakes: kit/dom0/launch.py
+DRY PASS py-compile: kit/dom0/xq.py
+DRY PASS pyflakes: kit/dom0/xq.py
+DRY PASS py-compile: kit/qube/clip.py
+DRY PASS pyflakes: kit/qube/clip.py
+DRY PASS py-compile: kit/qube/evwin.py
+DRY PASS pyflakes: kit/qube/evwin.py
+DRY PASS py-compile: kit/qube/tray.py
+DRY PASS pyflakes: kit/qube/tray.py
+== X: xq.py against a fake qubes-guid window, evwin.py, clip.py (Xvfb, no window manager)
+DRY PASS xq wait present: WIN 0x200000 x=50 y=60 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-dry
+DRY PASS xq find (position and size): WIN 0x200000 x=50 y=60 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-dry
+DRY PASS xq list (window and tray icon): WIN 0x200000 x=50 y=60 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-dry parent_is_root=1 xembed=0 | WIN 0x200001 x=990 y=4 w=24 h=24 viewable=1 or=0 title=tray parent_is_root=1 xembed=1
+DRY PASS xq colours: COLOURS 0x200000 distinct=1 top=cc8800 share=1.000
+DRY PASS xq tray: TRAY 0x200001 24x24 viewable=1 parent_is_root=1 distinct=1 top=808080
+DRY PASS xq rootcolours (black root and the orange window on the 32-pixel grid): ROOTCOLOURS distinct=2 sample=000000,cc8800
+DRY PASS xq motion 500 as fast as possible -> 500 MotionNotify: SENT motion count=500 seconds=0.006 rate_asked=0 rate_done=84221.8 window=0x200000 area=464x304 distinct=500; fake window counted 500
+DRY PASS xq motion 300 at 200/s: SENT motion count=300 seconds=1.496 rate_asked=200 rate_done=200.6 window=0x200000 area=464x304 distinct=300; counted 800
+DRY PASS xq keys 50 (focus follows the pointer without a WM): SENT keys count=50 seconds=0.006 keysym=a window=0x200000 focused=0; counted 50
+DRY PASS xq chord Control_L+Shift_L+v (3 key presses): SENT chord Control_L+Shift_L+v; counted 53
+DRY PASS xq configure size: CONFIGURE-REQUESTED 0x200000 - - 300 200; window conf [50, 60, 300, 200]
+DRY PASS xq configure position: CONFIGURE-REQUESTED 0x200000 100 100 - -; window conf [100, 100, 300, 200]
+DRY INFO xq activate without a window manager (expected NOFOCUS here; on dom0 xfwm4 handles it): rc=1 NOFOCUS 0x200000
+DRY PASS xq close -> WM_DELETE_WINDOW: CLOSE-SENT 0x200000
+DRY PASS xq park: PARKED 1023,767
+DRY PASS xq wait absent: GONE qube=perf2bm-guid-1 title~perf2bm-guid-dry
+DRY PASS evwin starts and writes state.json: no stderr
+DRY INFO evwin window 0x200003 tagged with _QUBES_VMNAME for xq.py (stderr: )
+DRY PASS evwin counts 1000 XTest motions (GDK compression off) and logs each: SENT motion count=1000 seconds=0.023 rate_asked=0 rate_done=43492.5 window=0x200003 area=384x284 distinct=1000; state motion=1000, motion.log lines=1000
+DRY PASS evwin counts key presses: SENT keys count=20 seconds=0.006 keysym=a window=0x200003 focused=1; keys=20
+DRY PASS evwin command resize 320 240: conf=[0, 0, 320, 240]
+DRY PASS evwin command move 200 150: conf=[200, 150, 320, 240]
+DRY PASS evwin: WM_DELETE_WINDOW -> delete-event, exits: CLOSE-SENT 0x200003; delete=1 exited=True
+DRY PASS clip.py set + get, 19 bytes: OWNING CLIPBOARD 19 bytes; GOT 19 bytes
+DRY PASS clip.py set + get, 60000 bytes: OWNING CLIPBOARD 60000 bytes; GOT 60000 bytes
+== nslaunch.sh and detach.sh
+    FOO=bar
+    SPACE=a b
+    DISPLAY=:0
+    HOME=/home/user
+    LANG=C.UTF-8
+DRY PASS nslaunch passes exactly the environment of ENVPID (spaces kept, nothing added): rc=0
+DRY PASS nslaunch runs the program as the user: id -u gave '1000', user is 1000
+DRY PASS inside the namespace /usr/bin/qubes-guid is the arm, arguments kept: PATCHED-GUID uid=1000 binds=1 -d 5 -N qube-a
+DRY PASS outside the namespace /usr/bin/qubes-guid is unchanged and not bind-mounted: outside: STOCK-GUID -d 5; binds here: 0
+    STARTED t1 pid=386: bash -c echo hello; sleep 1; echo bye; exit 3
+    hello
+    bye
+    ENDED t1 rc=3
+DRY PASS detach.sh start + follow (log, exit status 3 reported, follow fails): follow rc=1
+DRY PASS detach.sh follow again after the job ended (re-attach): ENDED t1 rc=3
+DRY INFO detach.sh files: t1.rc t1.pid t1.log 
+== counters.py, irqs_named, agent.sh irq against fake interrupt tables
+    {"alive": true, "irq": {"120": 124, "122": 50}, "irq_sum": 174, "irqs": ["120", "122"], "label": "before", "pid": 417, "proc": {"main_nvcs": 2, "main_vcs": 1, "nvcs": 2, "run_ns": 801398, "slices": 3, "stime": 0, "syscr": 8, "syscw": 0, "threads": 1, "utime": 0, "vcs": 1, "wait_ns": 1099187}, "t": 672507.265843428, "tck": 100, "wall": 1796929883.1864803}
+DRY PASS counters.py: IRQ sums over 6 CPUs and the process counters: irq_sum and 12 process fields
+DRY PASS counters.py marks a vanished process alive=false: {"alive": false, "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/fakeproc/417/stat'", "irq": {"1
+DRY PASS irqs_named evtchn:qubes-guid: got '120 122 '
+DRY PASS agent.sh irq sums the agent's evtchn line over all CPUs: AGENTIRQ pid=413 comm=bash sum=6 irqs=130:
+== abline.py + analyze.py on synthetic results
+DRY PASS abline.py wrote one JSON line per window (separated): 30 lines
+DRY PASS analyze.py runs and fills the motion rows (separated): rc=0; | motion | stock | 3 | 3017-3027 (median 3018) | 1.006-1.009 (median 1.006) | 6038-6040 (median 6038) | 2.013-2.013 (median 2.013) | 6.03-6.03 (median 6.03) | 400-400 (median 400) | 3010-3010 (median 3010) | 9000/9000 | || | motion | patched | 3 | 46-59 (median 47) | 0.015-0.020 (median 0.016) | 306
+DRY PASS analyze.py claims a clear difference only when the ranges are apart: ['CLAIM: with the patch, dom0 took fewer event-channel interrupts per pointer event on this host (ranges do not overlap); see the table for the size. Counts transfer to other machines, times do not.']
+DRY PASS analyze.py tallies the agent-restart outcomes per arm: ['| agent-restart-flood-r1 | INFO: exited pid=4242 | INFO: restarted pid=4242 |', '| agent-restart-flood-r2 | INFO: exited pid=4242 | INFO: restarted pid=4242 |', '| agent-restart-flood-r3 | INFO: exited pid=4242 | INFO: restarted pid=4242 |', "- agent restarted under a pointer flood: stock {'exited': 3}; patched {'restarted': 3}"]
+DRY PASS analyze.py lists guid log lines seen in one arm only: ['- only stock (1 kinds): `EOF` x1', '- only patched (1 kinds): `Failed to connect to gui-agent` x1']
+DRY PASS abline.py wrote one JSON line per window (overlap): 30 lines
+DRY PASS analyze.py runs and fills the motion rows (overlap): rc=0; | motion | stock | 3 | 3010-3040 (median 3025) | 1.003-1.013 (median 1.008) | 6024-6033 (median 6033) | 2.008-2.011 (median 2.011) | 6.03-6.03 (median 6.03) | 400-400 (median 400) | 3010-3010 (median 3010) | 9000/9000 | || | motion | patched | 3 | 3015-3045 (median 3020) | 1.005-1.015 (median 1.007)
+DRY PASS analyze.py refuses the claim when the ranges overlap: ['CLAIM: fewer qubes-guid wakeups NOT CLAIMED: motion IRQ ranges overlap.']
+== guid-ab.sh: options, binaries check, analyze
+DRY PASS guid-ab.sh --help prints the usage from its header: Bare-metal A/B kit for the qubes-gui-daemon change "gui-common: ask for vchan read events only when the ring is
+DRY PASS guid-ab.sh rejects a bad --order before doing anything: rc=1 ERROR: --order must be alt, AB or BA
+DRY PASS guid-ab.sh refuses a qube name outside perf2bm-*: rc=1 ERROR: the throwaway qube name must start with perf2bm- (not-a-kit-qube)
+DRY PASS guid-ab.sh finds bins/4.3.20-1.fc41, checks their sha256 and runs analyze: rc=0 ## Verdict CLAIM: with the patch, dom0 took fewer event-channel interrupts per pointer event on this host (ranges do not overlap); see the table for the size. Counts transfer to other machines, times do not. 
+DRY SUMMARY: 122 pass, 1 fail, 3 info

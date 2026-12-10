@@ -1,0 +1,15 @@
+== dom0 screen saver (after-off) 2026-12-10T19:14:02Z
+process 2214 xss-lock xflock4
+process 2222 xfce4-screensaver
+process 2232 xfce4-power-manager
+process 102516 bash -c echo $$ > "$1"; end=$((SECONDS + 10800)); while [ $SECONDS -lt $end ]; do xfce4-screensaver-command --poke > /dev/null 2>&1; sleep 30; done poke /tmp/perf2bm-guid/out/screensaver/poke.pid
+query: The screensaver is inactive The screensaver is not inhibited 
+logind session=1 IdleHint=no LockedHint=no 
+xset Screen Saver:
+xset   prefer blanking:  no    allow exposures:  no
+xset   timeout:  0    cycle:  300
+xset DPMS (Display Power Management Signaling):
+xset   Standby: 600    Suspend: 0    Off: 900
+xset   DPMS is Disabled
+poke loop: 102516
+ROOTCOLOURS distinct=32 sample=424a50,434b51,434b53,454a51,495059,51595f,525a61,62676f

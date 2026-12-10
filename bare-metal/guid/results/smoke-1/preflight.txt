@@ -1,0 +1,161 @@
+# control machine <aws-host> 2026-12-10T18:53:26Z; kit binaries 4.3.20-1.fc41:
+#   88101a878c3c1bec1538dd3626cd6e2f33bcbdf382eee856a97fce4f6bd9a339  qubes-guid.stock
+#   d58d658c9c67ee3dac088866375da35cf8a83207c9383a2f5c172ffdea04be7e  qubes-guid.patched
+#   dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04  qubes-guid.distro
+HOST dom0 date=2026-12-10T18:53:27Z uptime=18:53:27 up  7:22,  4 users,  load average: 0.06, 0.04, 0.06
+RELEASE Qubes release 4.3.2 (R4.3)
+PKG qubes-release-4.3-6.fc41.noarch
+PKG qubes-gui-daemon-4.3.20-1.fc41.x86_64
+PKG qubes-gui-dom0-4.3.20-1.fc41.x86_64
+PKG qubes-gui-daemon-selinux-4.3.20-1.fc41.x86_64
+PKG qubes-core-dom0-4.3.53-1.fc41.noarch
+PKG qubes-core-admin-client-4.3.36-1.fc41.noarch
+PKG qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+PKG xen-libs-4.19.6-7.fc41.x86_64
+PKG xen-hypervisor-4.19.6-7.fc41.x86_64
+PKG kernel-6.18.51-1.qubes.fc41.x86_64
+PKG kernel-6.18.64-1.qubes.fc41.x86_64
+PKG python3-xlib-0.33-8.fc41.noarch
+PKG xdotool-3.20211022.1-6.fc41.x86_64
+PKG util-linux-2.40.4-1.fc41.x86_64
+PKG xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64
+PKG xfwm4-4.18.0-4.fc41.x86_64
+PKG xfce4-screensaver-4.18.4-5.fc41.x86_64
+PKG package strace is not installed
+PKG package perf is not installed
+KERNEL running=6.18.64-1.qubes.fc41.x86_64 CONFIG_UPROBES=y CONFIG_UPROBE_EVENTS=y 
+XEN nr_cpus                : 6
+XEN total_memory           : 32658
+XEN free_memory            : 28249
+XEN xen_extra              : .6
+XEN xen_version            : 4.19.6
+XEN xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+GUID /usr/bin/qubes-guid -rwsr-x--- root:qubes 112008 sha256=dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04
+GUID MATCH: dom0 runs the shipped binary the kit was built against (4.3.20-1.fc41)
+GUID rpm -V qubes-gui-daemon: (rc=0)
+LIB /usr/lib64/libvchan-xen.so.1 sha256=9430ec8560d1c6857672295e2a69abd63af7635d520fb729920d30574480be5d owner=qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+LIB /usr/lib64/libxenvchan.so.4.19.0 sha256=eb8a9241544ec895f78dda5524fee1920745b1431b39715b68a969d2364095d7 owner=xen-libs-4.19.6-7.fc41.x86_64
+TOOL python3=/usr/bin/python3
+TOOL runuser=/usr/sbin/runuser
+TOOL unshare=/usr/bin/unshare
+TOOL nsenter=/usr/bin/nsenter
+TOOL setsid=/usr/bin/setsid
+TOOL flock=/usr/bin/flock
+TOOL findmnt=/usr/bin/findmnt
+TOOL mountpoint=/usr/bin/mountpoint
+TOOL xdotool=/usr/bin/xdotool
+TOOL strace=missing
+TOOL perf=missing
+TOOL python3-xlib=present
+TRACE tracefs=/sys/kernel/tracing  uprobe_events=writable instances=yes existing_uprobes=0 perf2bm_uprobes=0
+SELINUX Disabled label=?
+MOUNT /tmp tmpfs rw,nosuid,nodev,size=1992672k,nr_inodes=1048576,inode64
+MOUNT /run tmpfs rw,nosuid,nodev,size=797068k,nr_inodes=819200,mode=755,inode64
+MOUNT /run/qubes tmpfs rw,nosuid,nodev,size=797068k,nr_inodes=819200,mode=755,inode64
+MOUNT /run/perf2bm-guid not mounted (install-bins.sh mounts it)
+GROUP user in qubes: yes
+SESSION display=:0.0 xauthority=/run/lightdm/user/xauthority env_from_pid=2220
+WATCHER pid=2220 started=Thu Dec 10 11:31:42 2026 cgroup=/user.slice/user-1000.slice/session-1.scope argv=/usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch 
+WATCHER env names: DBUS_SESSION_BUS_ADDRESS DEBUGINFOD_IMA_CERT_PATH DEBUGINFOD_URLS DESKTOP_SESSION DISPLAY EDITOR GDMSESSION GPG_TTY HISTCONTROL HISTSIZE HOME HOSTNAME LANG LOGNAME MAIL PATH PWD SESSION_MANAGER SHELL SHLVL SSH_AGENT_PID SSH_AUTH_SOCK USER XAUTHORITY XDG_CACHE_HOME XDG_CONFIG_DIRS XDG_CONFIG_HOME XDG_CURRENT_DESKTOP XDG_DATA_DIRS XDG_GREETER_DATA_DIR XDG_MENU_PREFIX XDG_RUNTIME_DIR XDG_SEAT XDG_SEAT_PATH XDG_SESSION_CLASS XDG_SESSION_DESKTOP XDG_SESSION_ID XDG_SESSION_PATH XDG_SESSION_TYPE XDG_VTNR 
+GUIDCONF global: {
+GUIDCONF }
+POLICY qubes.ClipboardPaste * @adminvm	@anyvm	ask
+POLICY qubes.ClipboardPaste * @anyvm	@anyvm	ask
+CLIPBOARD no files
+SCREENSAVER process 2214 xss-lock xflock4
+SCREENSAVER process 2222 xfce4-screensaver
+SCREENSAVER process 2232 xfce4-power-manager
+SCREENSAVER query: The screensaver is active The screensaver is not inhibited 
+QVM-LS
+  NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+  default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+  dom0            Running  AdminVM     black  -               -
+  fedora-44-xfce  Halted   TemplateVM  black  -               -
+RUNNING dom0 
+EVTCHN qubes-guid IRQs now: 
+TEMPLATE fedora-44-xfce virt_mode=pvh kernel=6.18.64-1.fc41 memory=400 maxmem=4000 vcpus=2 
+QUBE perf2bm-guid-1 does not exist yet (create makes it)
+LOAD 0.14 0.06 0.07 1/429 94682 mem_avail_mb=2801
+UPROBES available: /sys/kernel/tracing (kernel 6.18.64-1.qubes.fc41.x86_64: CONFIG_UPROBE_EVENTS=y)
+# control machine <aws-host> 2026-12-10T19:09:10Z; kit binaries 4.3.20-1.fc41:
+#   88101a878c3c1bec1538dd3626cd6e2f33bcbdf382eee856a97fce4f6bd9a339  qubes-guid.stock
+#   d58d658c9c67ee3dac088866375da35cf8a83207c9383a2f5c172ffdea04be7e  qubes-guid.patched
+#   dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04  qubes-guid.distro
+HOST dom0 date=2026-12-10T19:09:11Z uptime=19:09:11 up  7:37,  5 users,  load average: 0.00, 0.02, 0.04
+RELEASE Qubes release 4.3.2 (R4.3)
+PKG qubes-release-4.3-6.fc41.noarch
+PKG qubes-gui-daemon-4.3.20-1.fc41.x86_64
+PKG qubes-gui-dom0-4.3.20-1.fc41.x86_64
+PKG qubes-gui-daemon-selinux-4.3.20-1.fc41.x86_64
+PKG qubes-core-dom0-4.3.53-1.fc41.noarch
+PKG qubes-core-admin-client-4.3.36-1.fc41.noarch
+PKG qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+PKG xen-libs-4.19.6-7.fc41.x86_64
+PKG xen-hypervisor-4.19.6-7.fc41.x86_64
+PKG kernel-6.18.51-1.qubes.fc41.x86_64
+PKG kernel-6.18.64-1.qubes.fc41.x86_64
+PKG python3-xlib-0.33-8.fc41.noarch
+PKG xdotool-3.20211022.1-6.fc41.x86_64
+PKG util-linux-2.40.4-1.fc41.x86_64
+PKG xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64
+PKG xfwm4-4.18.0-4.fc41.x86_64
+PKG xfce4-screensaver-4.18.4-5.fc41.x86_64
+PKG package strace is not installed
+PKG package perf is not installed
+KERNEL running=6.18.64-1.qubes.fc41.x86_64 CONFIG_UPROBES=y CONFIG_UPROBE_EVENTS=y 
+XEN nr_cpus                : 6
+XEN total_memory           : 32658
+XEN free_memory            : 28249
+XEN xen_extra              : .6
+XEN xen_version            : 4.19.6
+XEN xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+GUID /usr/bin/qubes-guid -rwsr-x--- root:qubes 112008 sha256=dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04
+GUID MATCH: dom0 runs the shipped binary the kit was built against (4.3.20-1.fc41)
+GUID rpm -V qubes-gui-daemon: (rc=0)
+LIB /usr/lib64/libvchan-xen.so.1 sha256=9430ec8560d1c6857672295e2a69abd63af7635d520fb729920d30574480be5d owner=qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+LIB /usr/lib64/libxenvchan.so.4.19.0 sha256=eb8a9241544ec895f78dda5524fee1920745b1431b39715b68a969d2364095d7 owner=xen-libs-4.19.6-7.fc41.x86_64
+TOOL python3=/usr/bin/python3
+TOOL runuser=/usr/sbin/runuser
+TOOL unshare=/usr/bin/unshare
+TOOL nsenter=/usr/bin/nsenter
+TOOL setsid=/usr/bin/setsid
+TOOL flock=/usr/bin/flock
+TOOL findmnt=/usr/bin/findmnt
+TOOL mountpoint=/usr/bin/mountpoint
+TOOL xdotool=/usr/bin/xdotool
+TOOL strace=missing
+TOOL perf=missing
+TOOL python3-xlib=present
+TRACE tracefs=/sys/kernel/tracing  uprobe_events=writable instances=yes existing_uprobes=0 perf2bm_uprobes=0
+SELINUX Disabled label=?
+MOUNT /tmp tmpfs rw,nosuid,nodev,size=1992672k,nr_inodes=1048576,inode64
+MOUNT /run tmpfs rw,nosuid,nodev,size=797068k,nr_inodes=819200,mode=755,inode64
+MOUNT /run/qubes tmpfs rw,nosuid,nodev,size=797068k,nr_inodes=819200,mode=755,inode64
+RUNQUBES 2770 root:qubes (tmpfiles.d sets 2770 root:qubes)
+MOUNT /run/perf2bm-guid tmpfs rw,nodev,relatime,size=65536k,mode=755,inode64
+GROUP user in qubes: yes
+SESSION display=:0.0 xauthority=/run/lightdm/user/xauthority env_from_pid=2220
+WATCHER pid=2220 started=Thu Dec 10 11:31:42 2026 cgroup=/user.slice/user-1000.slice/session-1.scope argv=/usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch 
+WATCHER env names: DBUS_SESSION_BUS_ADDRESS DEBUGINFOD_IMA_CERT_PATH DEBUGINFOD_URLS DESKTOP_SESSION DISPLAY EDITOR GDMSESSION GPG_TTY HISTCONTROL HISTSIZE HOME HOSTNAME LANG LOGNAME MAIL PATH PWD SESSION_MANAGER SHELL SHLVL SSH_AGENT_PID SSH_AUTH_SOCK USER XAUTHORITY XDG_CACHE_HOME XDG_CONFIG_DIRS XDG_CONFIG_HOME XDG_CURRENT_DESKTOP XDG_DATA_DIRS XDG_GREETER_DATA_DIR XDG_MENU_PREFIX XDG_RUNTIME_DIR XDG_SEAT XDG_SEAT_PATH XDG_SESSION_CLASS XDG_SESSION_DESKTOP XDG_SESSION_ID XDG_SESSION_PATH XDG_SESSION_TYPE XDG_VTNR 
+GUIDCONF global: {
+GUIDCONF }
+POLICY qubes.ClipboardPaste * @adminvm	@anyvm	ask
+POLICY qubes.ClipboardPaste * @anyvm	@anyvm	ask
+CLIPBOARD no files
+SCREENSAVER process 2214 xss-lock xflock4
+SCREENSAVER process 2222 xfce4-screensaver
+SCREENSAVER process 2232 xfce4-power-manager
+SCREENSAVER process 95567 bash -c echo $$ > "$1"; end=$((SECONDS + 10800)); while [ $SECONDS -lt $end ]; do xfce4-screensaver-command --poke > /dev/null 2>&1; sleep 30; done poke /tmp/perf2bm-guid/out/screensaver/poke.pid
+SCREENSAVER query: The screensaver is inactive The screensaver is not inhibited 
+QVM-LS
+  NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+  default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+  dom0            Running  AdminVM     black  -               -
+  fedora-44-xfce  Halted   TemplateVM  black  -               -
+  perf2bm-guid-1  Halted   AppVM       red    fedora-44-xfce  -
+RUNNING dom0 
+EVTCHN qubes-guid IRQs now: 
+TEMPLATE fedora-44-xfce virt_mode=pvh kernel=6.18.64-1.fc41 memory=400 maxmem=4000 vcpus=2 
+QUBE perf2bm-guid-1 exists throwaway=yes gui_feature_off=yes
+LOAD 0.08 0.04 0.04 1/431 98530 mem_avail_mb=2825
+UPROBES available: /sys/kernel/tracing (kernel 6.18.64-1.qubes.fc41.x86_64: CONFIG_UPROBE_EVENTS=y)

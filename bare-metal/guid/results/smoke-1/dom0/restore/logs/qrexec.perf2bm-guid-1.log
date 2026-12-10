@@ -1,0 +1,12 @@
+Unknown capability x-canonical-private-icon-only detected
+Server capabilities: body markup true, persistence false
+Entering loop
+2026-12-10 19:11:00.229 qrexec-daemon[99933]: process_io.c:251:qrexec_process_io: vchan connection closed early (fds: 4 4 -1, status: -1 -1)
+2026-12-10 19:11:06.376 qrexec-daemon[100465]: process_io.c:251:qrexec_process_io: vchan connection closed early (fds: 4 4 -1, status: -1 -1)
+2026-12-10 19:11:13.973 qrexec-daemon[100500]: process_io.c:251:qrexec_process_io: vchan connection closed early (fds: 4 4 -1, status: -1 -1)
+2026-12-10 19:11:14.001 qrexec-daemon[99730]: qrexec-daemon.c:1794:main: qrexec-agent has disconnected
+2026-12-10 19:11:14.389 qrexec-daemon[99839]: process_io.c:251:qrexec_process_io: vchan connection closed early (fds: 5 6 -1, status: -1 -1)
+Leaving loop
+domain dead
+2026-12-10 19:11:16.736 qrexec-daemon[99730]: qrexec-daemon.c:1650:handle_agent_restart: cannot connect to qrexec agent: No such file or directory
+2026-12-10 19:11:16.736 qrexec-daemon[99730]: qrexec-daemon.c:1796:main: Failed to reconnect to qrexec-agent, terminating

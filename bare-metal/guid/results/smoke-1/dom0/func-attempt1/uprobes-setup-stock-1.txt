@@ -1,0 +1,7 @@
+UPROBES set up for pid 96644: /usr/lib64/libvchan-xen.so.1 (9430ec8560d1c685), /usr/lib64/libxenvchan.so.4.19.0 (eb8a9241544ec895)
+  p:perf2bmguid/vwrite /usr/lib64/libvchan-xen.so.1:0x0000000000001e60 size=%dx:u64
+  r:perf2bmguid/vwrite_ret /usr/lib64/libvchan-xen.so.1:0x0000000000001e60 ret=$retval:s32
+  r:perf2bmguid/vspace_ret /usr/lib64/libvchan-xen.so.1:0x0000000000002310 ret=$retval:s32
+  p:perf2bmguid/vblocking /usr/lib64/libvchan-xen.so.1:0x0000000000001ef0 blocking=%si:u8
+  p:perf2bmguid/vwait /usr/lib64/libvchan-xen.so.1:0x0000000000001f50
+  r:perf2bmguid/xwrite_ret /usr/lib64/libxenvchan.so.4.19.0:0x0000000000002500 ret=$retval:s32

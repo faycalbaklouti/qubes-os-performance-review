@@ -1,0 +1,48 @@
+== restore 2026-12-10T19:32:26Z
+UPROBES removed: 0 perf2bmguid probes left, instance gone
+RESTORED screen saver as found: ACTIVE=yes S_TIMEOUT=600 S_CYCLE=300 DPMS=on STANDBY=600 SUSPEND=0 OFF=900 MONITOR=Off 
+query: The screensaver is active The screensaver is not inhibited 
+xset Screen Saver:
+xset   prefer blanking:  no    allow exposures:  no
+xset   timeout:  600    cycle:  300
+xset DPMS (Display Power Management Signaling):
+xset   Standby: 600    Suspend: 0    Off: 900
+xset   DPMS is Enabled
+xset   Monitor is Off
+ROOTCOLOURS distinct=1 sample=000000
+domain IDs the throwaway qube had: 166 167 168 169 170 171 172 173 174 
+DESTROYED perf2bm-guid-1
+removing leftover /run/qubes/guid-booting.166
+removing leftover /run/qubes/guid-booting.167
+removing leftover /run/qubes/guid-booting.168
+removing leftover /run/qubes/guid-booting.169
+removing leftover /run/qubes/guid-booting.170
+removing leftover /run/qubes/guid-booting.171
+removing leftover /run/qubes/guid-booting.172
+removing leftover /run/qubes/guid-booting.174
+log of the throwaway qube moved to the results: /var/log/qubes/guid.perf2bm-guid-1.log
+log of the throwaway qube moved to the results: /var/log/qubes/guid.perf2bm-guid-1.log.old
+log of the throwaway qube moved to the results: /var/log/qubes/qrexec.perf2bm-guid-1.log
+log of the throwaway qube moved to the results: /var/log/qubes/qubesdb.perf2bm-guid-1.log
+REMOVED /run/perf2bm-guid: mounted=no exists=no
+== proof 2026-12-10T19:32:31Z
+qvm-ls:
+  NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+  default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+  dom0            Running  AdminVM     black  -               -
+  fedora-44-xfce  Halted   TemplateVM  black  -               -
+running domains: dom0 
+throwaway qube perf2bm-guid-1: removed
+kit qubes-guid processes: 0
+/run/perf2bm-guid: not mounted, absent
+uprobes of the kit: 0; tracing instance: absent
+/usr/bin/qubes-guid sha256 dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04 = RPM digest
+rpm -V qubes-gui-daemon: (rc=0)
+bind mounts on /usr/bin/qubes-guid in dom0's namespace: 0
+qvm-start-daemon watcher: now pid 2220 (preflight: 2220) unchanged
+screen saver: The screensaver is active The screensaver is not inhibited 
+perf2bm processes left: 0
+perf2bm LVs: 0
+clipboard files: 
+/run/qubes owner and mode: 2770 root:qubes (tmpfiles.d sets 2770 root:qubes)
+kit directory left for 'cleanup': /tmp/perf2bm-guid (6.2M)

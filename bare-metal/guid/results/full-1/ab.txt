@@ -1,0 +1,94 @@
+STARTED ab pid=102599: bash /tmp/perf2bm-guid/ab.sh perf2bm-guid-1 3 alt idle,motion,motionfast,keys,term /tmp/perf2bm-guid/out/ab
+[19:14:05] AB qube=perf2bm-guid-1 pairs=3 order=alt loads=idle,motion,motionfast,keys,term idle=30s motion=3000@100/s fast=3000@1000/s keys=500@25/s term=30s settle=2s
+[19:14:05] PAIR 1 ARM stock: fresh start of perf2bm-guid-1
+LAUNCHED tag=p1-stock qube=perf2bm-guid-1 xid=167 arm=stock pid=102795 exe_sha256=88101a878c3c1bec marker=stock irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.stock on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.167", "-d", "167"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 762
+EVWIN p1-stock pid=1000
+WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-p1-stock
+WINDOW pair=1 arm=stock load=idle sent=0 guid_evtchn_irqs=+0 guid_wakeups=+32 syscalls=+0 cpu_ticks=+0 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+WINDOW pair=1 arm=stock load=motion sent=3000 guid_evtchn_irqs=+3003 guid_wakeups=+6006 syscalls=+6008 cpu_ticks=+37 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=1 arm=stock load=motionfast sent=3000 guid_evtchn_irqs=+3003 guid_wakeups=+6005 syscalls=+6008 cpu_ticks=+32 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=1 arm=stock load=keys sent=500 guid_evtchn_irqs=+983 guid_wakeups=+1483 syscalls=+2466 cpu_ticks=+11 agent_irqs=+500 window_motion=+0 window_keys=+500 alive=True
+WINDOW pair=1 arm=stock load=term sent=0 guid_evtchn_irqs=+239 guid_wakeups=+239 syscalls=+717 cpu_ticks=+3 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+[19:16:38] PAIR 1 ARM stock: qvm-shutdown with the windows open
+SHUTDOWN tag=p1-stock qube halted after 4 s, qubes-guid 102795 gone
+[19:16:42] PAIR 1 ARM patched: fresh start of perf2bm-guid-1
+LAUNCHED tag=p1-patched qube=perf2bm-guid-1 xid=168 arm=patched pid=103204 exe_sha256=d58d658c9c67ee3d marker=patched irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.patched on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.168", "-d", "168"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 763
+EVWIN p1-patched pid=1004
+WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-p1-patched
+WINDOW pair=1 arm=patched load=idle sent=0 guid_evtchn_irqs=+0 guid_wakeups=+32 syscalls=+0 cpu_ticks=+1 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+WINDOW pair=1 arm=patched load=motion sent=3000 guid_evtchn_irqs=+0 guid_wakeups=+3003 syscalls=+1 cpu_ticks=+26 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=1 arm=patched load=motionfast sent=3000 guid_evtchn_irqs=+1 guid_wakeups=+3004 syscalls=+4 cpu_ticks=+8 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=1 arm=patched load=keys sent=500 guid_evtchn_irqs=+0 guid_wakeups=+502 syscalls=+500 cpu_ticks=+6 agent_irqs=+500 window_motion=+0 window_keys=+500 alive=True
+WINDOW pair=1 arm=patched load=term sent=0 guid_evtchn_irqs=+241 guid_wakeups=+241 syscalls=+723 cpu_ticks=+3 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+[19:19:15] PAIR 1 ARM patched: qvm-shutdown with the windows open
+SHUTDOWN tag=p1-patched qube halted after 4 s, qubes-guid 103204 gone
+[19:19:19] PAIR 2 ARM patched: fresh start of perf2bm-guid-1
+LAUNCHED tag=p2-patched qube=perf2bm-guid-1 xid=169 arm=patched pid=103628 exe_sha256=d58d658c9c67ee3d marker=patched irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.patched on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.169", "-d", "169"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 761
+EVWIN p2-patched pid=1002
+WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-p2-patched
+WINDOW pair=2 arm=patched load=idle sent=0 guid_evtchn_irqs=+0 guid_wakeups=+32 syscalls=+0 cpu_ticks=+0 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+WINDOW pair=2 arm=patched load=motion sent=3000 guid_evtchn_irqs=+0 guid_wakeups=+3003 syscalls=+1 cpu_ticks=+26 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=2 arm=patched load=motionfast sent=3000 guid_evtchn_irqs=+1 guid_wakeups=+3004 syscalls=+4 cpu_ticks=+10 agent_irqs=+2999 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=2 arm=patched load=keys sent=500 guid_evtchn_irqs=+0 guid_wakeups=+502 syscalls=+500 cpu_ticks=+5 agent_irqs=+500 window_motion=+0 window_keys=+500 alive=True
+WINDOW pair=2 arm=patched load=term sent=0 guid_evtchn_irqs=+238 guid_wakeups=+238 syscalls=+714 cpu_ticks=+3 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+[19:21:52] PAIR 2 ARM patched: qvm-shutdown with the windows open
+SHUTDOWN tag=p2-patched qube halted after 3 s, qubes-guid 103628 gone
+[19:21:55] PAIR 2 ARM stock: fresh start of perf2bm-guid-1
+LAUNCHED tag=p2-stock qube=perf2bm-guid-1 xid=170 arm=stock pid=104043 exe_sha256=88101a878c3c1bec marker=stock irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.stock on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.170", "-d", "170"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 758
+EVWIN p2-stock pid=1002
+WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-p2-stock
+WINDOW pair=2 arm=stock load=idle sent=0 guid_evtchn_irqs=+0 guid_wakeups=+32 syscalls=+0 cpu_ticks=+0 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+WINDOW pair=2 arm=stock load=motion sent=3000 guid_evtchn_irqs=+3002 guid_wakeups=+6005 syscalls=+6005 cpu_ticks=+41 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=2 arm=stock load=motionfast sent=3000 guid_evtchn_irqs=+3003 guid_wakeups=+6006 syscalls=+6008 cpu_ticks=+13 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=2 arm=stock load=keys sent=500 guid_evtchn_irqs=+781 guid_wakeups=+1283 syscalls=+2062 cpu_ticks=+9 agent_irqs=+500 window_motion=+0 window_keys=+500 alive=True
+WINDOW pair=2 arm=stock load=term sent=0 guid_evtchn_irqs=+238 guid_wakeups=+238 syscalls=+714 cpu_ticks=+3 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+[19:24:29] PAIR 2 ARM stock: qvm-shutdown with the windows open
+SHUTDOWN tag=p2-stock qube halted after 3 s, qubes-guid 104043 gone
+[19:24:32] PAIR 3 ARM stock: fresh start of perf2bm-guid-1
+LAUNCHED tag=p3-stock qube=perf2bm-guid-1 xid=171 arm=stock pid=104458 exe_sha256=88101a878c3c1bec marker=stock irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.stock on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.171", "-d", "171"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 758
+EVWIN p3-stock pid=1003
+WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-p3-stock
+WINDOW pair=3 arm=stock load=idle sent=0 guid_evtchn_irqs=+0 guid_wakeups=+32 syscalls=+0 cpu_ticks=+0 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+WINDOW pair=3 arm=stock load=motion sent=3000 guid_evtchn_irqs=+3002 guid_wakeups=+6005 syscalls=+6005 cpu_ticks=+40 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=3 arm=stock load=motionfast sent=3000 guid_evtchn_irqs=+3003 guid_wakeups=+6005 syscalls=+6008 cpu_ticks=+33 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=3 arm=stock load=keys sent=500 guid_evtchn_irqs=+999 guid_wakeups=+1501 syscalls=+2498 cpu_ticks=+10 agent_irqs=+500 window_motion=+0 window_keys=+500 alive=True
+WINDOW pair=3 arm=stock load=term sent=0 guid_evtchn_irqs=+240 guid_wakeups=+240 syscalls=+720 cpu_ticks=+4 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+[19:27:05] PAIR 3 ARM stock: qvm-shutdown with the windows open
+SHUTDOWN tag=p3-stock qube halted after 4 s, qubes-guid 104458 gone
+[19:27:09] PAIR 3 ARM patched: fresh start of perf2bm-guid-1
+LAUNCHED tag=p3-patched qube=perf2bm-guid-1 xid=172 arm=patched pid=104874 exe_sha256=d58d658c9c67ee3d marker=patched irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.patched on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.172", "-d", "172"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 758
+EVWIN p3-patched pid=1001
+WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-p3-patched
+WINDOW pair=3 arm=patched load=idle sent=0 guid_evtchn_irqs=+0 guid_wakeups=+32 syscalls=+0 cpu_ticks=+1 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+WINDOW pair=3 arm=patched load=motion sent=3000 guid_evtchn_irqs=+0 guid_wakeups=+3003 syscalls=+1 cpu_ticks=+25 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=3 arm=patched load=motionfast sent=3000 guid_evtchn_irqs=+1 guid_wakeups=+3004 syscalls=+4 cpu_ticks=+19 agent_irqs=+3000 window_motion=+3001 window_keys=+0 alive=True
+WINDOW pair=3 arm=patched load=keys sent=500 guid_evtchn_irqs=+0 guid_wakeups=+502 syscalls=+500 cpu_ticks=+6 agent_irqs=+500 window_motion=+0 window_keys=+500 alive=True
+WINDOW pair=3 arm=patched load=term sent=0 guid_evtchn_irqs=+240 guid_wakeups=+240 syscalls=+720 cpu_ticks=+4 agent_irqs=+0 window_motion=+0 window_keys=+0 alive=True
+[19:29:42] PAIR 3 ARM patched: qvm-shutdown with the windows open
+SHUTDOWN tag=p3-patched qube halted after 4 s, qubes-guid 104874 gone
+[19:29:46] AB-END 30 windows in /tmp/perf2bm-guid/out/ab/ab.jsonl
+ENDED ab rc=0

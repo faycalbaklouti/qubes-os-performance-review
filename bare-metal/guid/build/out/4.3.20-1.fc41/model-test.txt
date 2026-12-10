@@ -1,0 +1,34 @@
+# compiler: gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4); warnings are errors (-Wall -Wextra -Werror -Werror=missing-prototypes)
+# before = v4.3.20 + the patch's test files and gui-common/Makefile only; after = v4.3.20 + the whole patch
+MODEL before-strict xen: exit 1; 0 ok, 0 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+MODEL before-strict socket: exit 1; 0 ok, 0 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+MODEL before-recover xen: exit 1; 4 ok, 3 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+      1000 messages: 3000 event requests, 1000 events from the agent
+    FAIL: ring with room: no event from the agent per message: the agent sent 1000 events (1.00 per message)
+    FAIL: ring with room: no event from the agent per message: 3000 event requests (3.00 per message)
+      seed 1: 1097648 bytes, 18143 writes (0 partial), 33864 event requests, 18140 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (0 partial), 34531 event requests, 18750 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (0 partial), 33983 event requests, 18278 events from the agent
+    FAIL: agent closes the vchan, new message: vchan_at_eof is called: the daemon exited instead of returning to its main loop
+MODEL before-recover socket: exit 1; 5 ok, 1 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+      1000 messages: 0 event requests, 0 events from the agent
+      seed 1: 1097648 bytes, 18143 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (0 partial), 0 event requests, 0 events from the agent
+    FAIL: agent closes the vchan, new message: vchan_at_eof is called: the daemon exited instead of returning to its main loop
+MODEL after-strict xen: exit 0; 6 ok, 0 FAIL, 0 runtime errors
+      1000 messages: 0 event requests, 0 events from the agent
+      seed 1: 1097648 bytes, 18143 writes (18139 partial), 33857 event requests, 18139 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (18749 partial), 34528 event requests, 18749 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (18277 partial), 33980 event requests, 18277 events from the agent
+    all tests passed
+MODEL after-strict socket: exit 0; 6 ok, 0 FAIL, 0 runtime errors
+      1000 messages: 0 event requests, 0 events from the agent
+      seed 1: 1097648 bytes, 18143 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (0 partial), 0 event requests, 0 events from the agent
+    all tests passed

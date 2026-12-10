@@ -1,0 +1,15 @@
+== dom0 screen saver (after-restore) 2026-12-10T19:11:47Z
+process 2214 xss-lock xflock4
+process 2222 xfce4-screensaver
+process 2232 xfce4-power-manager
+query: The screensaver is active The screensaver is not inhibited 
+logind session=1 IdleHint=yes LockedHint=no 
+xset Screen Saver:
+xset   prefer blanking:  no    allow exposures:  no
+xset   timeout:  600    cycle:  300
+xset DPMS (Display Power Management Signaling):
+xset   Standby: 600    Suspend: 0    Off: 900
+xset   DPMS is Enabled
+xset   Monitor is Off
+poke loop: none
+ROOTCOLOURS distinct=1 sample=000000

@@ -1,0 +1,12 @@
+INSTALLED qubes-guid.stock: OK
+INSTALLED qubes-guid.patched: OK
+INSTALLED qubes-guid.distro: OK
+MARKER stock: PERF2GUID-ARM=stock 
+MARKER patched: PERF2GUID-ARM=patched 
+DISTRO copy is /usr/bin/qubes-guid byte for byte: yes
+MOUNT perf2bm-guid tmpfs rw,nodev,relatime,size=65536k,mode=755,inode64
+LS -rw-r--r-- root:root 3335 BUILD-INFO.txt
+LS -rwsr-x--- root:qubes 112008 qubes-guid.distro
+LS -rwsr-x--- root:qubes 112434 qubes-guid.patched
+LS -rwsr-x--- root:qubes 112312 qubes-guid.stock
+LS -rw-r--r-- root:root 252 SHA256SUMS

@@ -1,0 +1,10 @@
+%build
+%{?set_build_flags}
+make clean
+make all all-selinux BACKEND_VMM=xen
+
+%py3_build
+
+%pre
+
+%install

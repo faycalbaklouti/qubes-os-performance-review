@@ -1,0 +1,14 @@
+vchan model: Xen
+  1000 messages: 0 event requests, 0 events from the agent
+ok: ring with room: no event from the agent per message
+  seed 1: 1097648 bytes, 18143 writes (18139 partial), 33857 event requests, 18139 events from the agent
+ok: full ring: byte order, no blocking, no lost wakeup
+  seed 2: 1135231 bytes, 18751 writes (18749 partial), 34528 event requests, 18749 events from the agent
+ok: full ring: byte order, no blocking, no lost wakeup
+  seed 3: 1105599 bytes, 18279 writes (18277 partial), 33980 event requests, 18277 events from the agent
+ok: full ring: byte order, no blocking, no lost wakeup
+libvchan_is_eof
+ok: agent closes the vchan, ring full: vchan_at_eof is called
+libvchan_is_eof
+ok: agent closes the vchan, new message: vchan_at_eof is called
+all tests passed

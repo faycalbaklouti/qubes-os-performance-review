@@ -1,0 +1,350 @@
+setting SOURCE_DATE_EPOCH=1796428800
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.7h63uz
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.Y9xPQ5
++ umask 022
++ cd /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ cd /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ rm -rf qubes-gui-daemon-4.3.20
++ /usr/lib/rpm/rpmuncompress -x /work/rpmbuild-patched/SOURCES/qubes-gui-daemon-4.3.20.tar.gz
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd qubes-gui-daemon-4.3.20
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ echo 'Patch #0 (gui-0001-gui-common-ask-for-vchan-read-events-only-when-the-r.patch):'
+Patch #0 (gui-0001-gui-common-ask-for-vchan-read-events-only-when-the-r.patch):
++ /usr/bin/patch --no-backup-if-mismatch -f -p1 --fuzz=0
+patching file .gitignore
+patching file gui-common/Makefile
+patching file gui-common/tests/libvchan.h
+patching file gui-common/tests/test-txrx-vchan.c
+patching file gui-common/txrx-vchan.c
+patching file gui-daemon/Makefile
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.vWesrP
++ umask 022
++ cd /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib64:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-gui-daemon-4.3.20
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib64:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ make clean
+(cd common; make clean)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/common'
+rm -f *.o
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/common'
+(cd gui-common; make clean)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-common'
+rm -f *.o tests/test-txrx-vchan-xen tests/test-txrx-vchan-socket
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-common'
+(cd gui-daemon; make clean)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-daemon'
+rm -f qubes-guid ./*.o ./*~
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-daemon'
+(cd shmoverride; make clean)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+rm -f ./*~ ./*.o shmoverride.so X-wrapper-qubes Xwayland-wrapper
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+make -C pulse clean
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/pulse'
+rm -f ./*~ ./*.o ./*.so ./pacat-simple-vchan
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/pulse'
++ make all all-selinux BACKEND_VMM=xen
+make -C gui-daemon qubes-guid qubes-guid.1
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-daemon'
+gcc -MD -MP -MF xside.o.dep -c -o xside.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  xside.c
+gcc -MD -MP -MF png.o.dep -c -o png.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  png.c
+gcc -MD -MP -MF trayicon.o.dep -c -o trayicon.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  trayicon.c
+gcc -MD -MP -MF ../gui-common/double-buffer.o.dep -c -o ../gui-common/double-buffer.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  ../gui-common/double-buffer.c
+gcc -MD -MP -MF ../gui-common/txrx-vchan.o.dep -c -o ../gui-common/txrx-vchan.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  ../gui-common/txrx-vchan.c
+gcc -MD -MP -MF ../gui-common/error.o.dep -c -o ../gui-common/error.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  ../gui-common/error.c
+gcc -MD -MP -MF list.o.dep -c -o list.o -I../include/ -g -O2 -Wall -Wextra -Werror -pie -fPIC -I/usr/include/vchan-xen -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/libpng16 -I/usr/include/webp -I/usr/include/gio-unix-2.0 -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -DWITH_GZFILEOP -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/sysprof-6 -pthread -DBACKEND_VMM_xen -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -Wp,-D_GNU_SOURCE -Werror=missing-prototypes -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  ../common/list.c
+gcc -g -pie -o qubes-guid xside.o png.o trayicon.o ../gui-common/double-buffer.o ../gui-common/txrx-vchan.o ../gui-common/error.o list.o -Wall -lm -lX11-xcb -lX11 -lxcb-shm -lxcb-util -lxcb -lvchan-xen -lpng16 -lnotify -lgdk_pixbuf-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lconfig -lqubes-pure -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  -Wl,-Bsymbolic
+LC_ALL=C help2man --version-string=`cat ../version` --no-info --name="Qubes GUI daemon" ./qubes-guid  > qubes-guid.1
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-daemon'
+make -C gui-daemon qubes-guid qubes-guid.1
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-daemon'
+make[1]: 'qubes-guid' is up to date.
+make[1]: 'qubes-guid.1' is up to date.
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/gui-daemon'
+(cd shmoverride; make shmoverride.so)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+gcc -MD -MP -MF shmoverride.o.dep -c -o shmoverride.o -g -O2 -I../include/ -fPIC -Wall -Wextra -Werror -DBACKEND_VMM_xen -DSHMOVERRIDE_LIB_PATH=\"/usr/lib64/qubes-gui-daemon/shmoverride.so\" -I../include -fvisibility=hidden -pthread -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  shmoverride.c
+gcc -MD -MP -MF list.o.dep -c -o list.o -g -O2 -I../include/ -fPIC -Wall -Wextra -Werror -DBACKEND_VMM_xen -DSHMOVERRIDE_LIB_PATH=\"/usr/lib64/qubes-gui-daemon/shmoverride.so\" -I../include -fvisibility=hidden -pthread -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  ../common/list.c
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -g -O2 -I../include/ -fPIC -Wall -Wextra -Werror -DBACKEND_VMM_xen -DSHMOVERRIDE_LIB_PATH=\"/usr/lib64/qubes-gui-daemon/shmoverride.so\" -I../include -fvisibility=hidden -pthread -shared -o shmoverride.so \
+	shmoverride.o list.o -ldl -lxenctrl -lxengnttab -Wl,-Bsymbolic
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+(cd shmoverride; make X-wrapper-qubes)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+gcc -MD -MP -MF X-wrapper-qubes.o.dep -c -o X-wrapper-qubes.o -g -O2 -I../include/ -fPIC -Wall -Wextra -Werror -DBACKEND_VMM_xen -DSHMOVERRIDE_LIB_PATH=\"/usr/lib64/qubes-gui-daemon/shmoverride.so\" -I../include -fvisibility=hidden -pthread -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  X-wrapper-qubes.c
+gcc -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes   X-wrapper-qubes.o   -o X-wrapper-qubes
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+(cd shmoverride; make Xwayland-wrapper)
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+sed -e "s,@SHMOVERRIDE_LIB_PATH@,/usr/lib64/qubes-gui-daemon/shmoverride.so," < Xwayland-wrapper.in > Xwayland-wrapper
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/shmoverride'
+make -C pulse pacat-simple-vchan
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/pulse'
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  -Wall -Wextra -Werror -g -O2 -fPIC -fcf-protection -fstack-clash-protection -D_GNU_SOURCE= -c `pkg-config --cflags vchan-xen` -I. `pkg-config --cflags glib-2.0` pacat-simple-vchan.c
+gcc -o pacat-simple-vchan pacat-simple-vchan.o \
+	`pkg-config --libs vchan-xen` -lpulse -lpulse-mainloop-glib -lqubesdb `pkg-config --libs glib-2.0`
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/pulse'
+make -C screen-layout-handler watch-screen-layout-changes
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/screen-layout-handler'
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes   watch-screen-layout-changes.c  -lX11 -lXrandr -o watch-screen-layout-changes
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/screen-layout-handler'
+make -C selinux -f /usr/share/selinux/devel/Makefile
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/selinux'
+Compiling targeted qubes-gui-daemon module
+Creating targeted qubes-gui-daemon.pp policy package
+rm tmp/qubes-gui-daemon.mod tmp/qubes-gui-daemon.mod.fc
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/selinux'
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes '
++ /usr/bin/python3 setup.py build '--executable=/usr/bin/python3 -sP'
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/qubesguidaemon
+copying qubesguidaemon/__init__.py -> build/lib/qubesguidaemon
+copying qubesguidaemon/mic.py -> build/lib/qubesguidaemon
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.mKsCkK
++ umask 022
++ cd /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ '[' /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT '!=' / ']'
++ rm -rf /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
+++ dirname /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
++ mkdir -p /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ mkdir /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib64:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-gui-daemon-4.3.20
++ rm -rf /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
++ /usr/bin/make install DESTDIR=/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT 'INSTALL=/usr/bin/install -p'
+install -D gui-daemon/qubes-guid /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/bin/qubes-guid
+install -m 0644 -D gui-daemon/qubes-guid.1 /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/share/man/man1/qubes-guid.1
+install -D pulse/pacat-simple-vchan /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/bin/pacat-simple-vchan
+install -D shmoverride/X-wrapper-qubes /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/bin/X-wrapper-qubes
+install -D shmoverride/shmoverride.so /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib64/qubes-gui-daemon/shmoverride.so
+install -D shmoverride/Xwayland-wrapper /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/libexec/qubes/wrappers/Xwayland
+install -D -m 0644 gui-daemon/guid.conf /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/qubes/guid.conf
+install -D gui-daemon/qubes-localgroup.sh /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/X11/xinit/xinitrc.d/qubes-localgroup.sh
+install -D -m 0644 common/90-default-gui-daemon.policy /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/qubes/policy.d/90-default-gui-daemon.policy
+install -D screen-layout-handler/watch-screen-layout-changes /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/libexec/qubes/watch-screen-layout-changes
+install -D -m 0644 screen-layout-handler/qubes-screen-layout-watches.desktop /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/xdg/autostart/qubes-screen-layout-watches.desktop
+/usr/bin/make -C window-icon-updater install
+make[1]: Entering directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/window-icon-updater'
+install -D icon-receiver /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/qubes/icon-receiver
+install -d /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/qubes-rpc
+ln -s /var/run/qubes/icon-receiver.sock /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/qubes-rpc/qubes.WindowIconUpdater
+install -d /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/qubes/rpc-config
+install -m 0664 -D qubes.WindowIconUpdater.config /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/qubes/rpc-config/qubes.WindowIconUpdater
+install -m 0664 -D qubes-icon-receiver.desktop /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/etc/xdg/autostart/qubes-icon-receiver.desktop
+make[1]: Leaving directory '/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20/window-icon-updater'
++ make install-selinux DESTDIR=/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
+install -D -t /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/share/selinux/packages selinux/qubes-gui-daemon.pp
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes '
++ /usr/bin/python3 setup.py install -O1 --skip-build --root /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT --prefix /usr
+running install
+/usr/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:66: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        Follow the current Python packaging guidelines when building
+        Python RPM packages.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html
+        and https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/ for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+running install_lib
+creating /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13
+creating /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages
+creating /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon
+copying build/lib/qubesguidaemon/__init__.py -> /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon
+copying build/lib/qubesguidaemon/mic.py -> /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon
+byte-compiling /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon/__init__.py to __init__.cpython-313.pyc
+byte-compiling /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon/mic.py to mic.cpython-313.pyc
+writing byte-compilation script '/tmp/tmp_99yxnio.py'
+/usr/bin/python3 /tmp/tmp_99yxnio.py
+removing /tmp/tmp_99yxnio.py
+running install_egg_info
+running egg_info
+creating qubesguidaemon.egg-info
+writing qubesguidaemon.egg-info/PKG-INFO
+writing dependency_links to qubesguidaemon.egg-info/dependency_links.txt
+writing entry points to qubesguidaemon.egg-info/entry_points.txt
+writing top-level names to qubesguidaemon.egg-info/top_level.txt
+writing manifest file 'qubesguidaemon.egg-info/SOURCES.txt'
+reading manifest file 'qubesguidaemon.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'qubesguidaemon.egg-info/SOURCES.txt'
+Copying qubesguidaemon.egg-info to /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon-4.3.20-py3.13.egg-info
+running install_scripts
++ rm -rfv /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/bin/__pycache__
++ /usr/bin/find-debuginfo -j16 --strict-build-id -m -i --build-id-seed 4.3.20-1.fc41 --unique-debug-suffix -4.3.20-1.fc41.x86_64 --unique-debug-src-base qubes-gui-daemon-4.3.20-1.fc41.x86_64 --run-dwz --dwz-low-mem-die-limit 10000000 --dwz-max-die-limit 110000000 -S debugsourcefiles.list /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/qubes-gui-daemon-4.3.20
+find-debuginfo: starting
+Extracting debug info from 5 files
+DWARF-compressing 5 files
+sepdebugcrcfix: Updated 5 CRC32s, 0 CRC32s did match.
+Creating .debug symlinks for symlinks to ELF files
+Copying sources found by 'debugedit -l' to /usr/src/debug/qubes-gui-daemon-4.3.20-1.fc41.x86_64
+find-debuginfo: done
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
+mangling shebang in /etc/X11/xinit/xinitrc.d/qubes-localgroup.sh from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/libexec/qubes/wrappers/Xwayland from /bin/sh to #!/usr/bin/sh
++ /usr/lib/rpm/brp-remove-la-files
++ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16
+Bytecompiling .py files below /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13 using python3.13
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-determinism --brp -j16 /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
+/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon/__pycache__/mic.cpython-313.opt-1.pyc: replacing with normalized version
+/work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesguidaemon/__pycache__/mic.cpython-313.pyc: replacing with normalized version
+Scanned 48 directories and 54 files,
+               processed 3 inodes,
+               3 modified (2 replaced + 1 rewritten),
+               0 unsupported format, 0 errors
+Reading /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/SPECPARTS/rpm-debuginfo.specpart
+Processing files: qubes-gui-daemon-4.3.20-1.fc41.x86_64
+warning: absolute symlink: /etc/qubes-rpc/qubes.WindowIconUpdater -> /var/run/qubes/icon-receiver.sock
+Provides: config(qubes-gui-daemon) = 4.3.20-1.fc41 qubes-gui-daemon = 4.3.20-1.fc41 qubes-gui-daemon(x86-64) = 4.3.20-1.fc41
+Requires(interp): /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(pre): /bin/sh
+Requires(postun): /bin/sh
+Requires: /usr/bin/python3 /usr/bin/sh libX11-xcb.so.1()(64bit) libX11.so.6()(64bit) libXrandr.so.2()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.11)(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.15)(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.25)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.38)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.7)(64bit) libc.so.6(GLIBC_ABI_DT_RELR)(64bit) libconfig.so.11()(64bit) libgdk_pixbuf-2.0.so.0()(64bit) libgio-2.0.so.0()(64bit) libglib-2.0.so.0()(64bit) libgobject-2.0.so.0()(64bit) libm.so.6()(64bit) libnotify.so.4()(64bit) libpng16.so.16()(64bit) libpng16.so.16(PNG16_0)(64bit) libqubes-pure.so.0()(64bit) libvchan-xen.so.1()(64bit) libxcb-shm.so.0()(64bit) libxcb-util.so.1()(64bit) libxcb.so.1()(64bit) libxenctrl.so.4.19()(64bit) libxenctrl.so.4.19(libxenctrl_4.19.0)(64bit) libxengnttab.so.1()(64bit) libxengnttab.so.1(VERS_1.0)(64bit) rtld(GNU_HASH)
+Recommends: group(qubes)
+Processing files: qubes-gui-dom0-4.3.20-1.fc41.x86_64
+Provides: config(qubes-gui-dom0) = 4.3.20-1.fc41 qubes-gui-dom0 = 4.3.20-1.fc41 qubes-gui-dom0(x86-64) = 4.3.20-1.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Processing files: qubes-audio-daemon-4.3.20-1.fc41.x86_64
+Provides: qubes-audio-daemon = 4.3.20-1.fc41 qubes-audio-daemon(x86-64) = 4.3.20-1.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.38)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.8)(64bit) libglib-2.0.so.0()(64bit) libpulse-mainloop-glib.so.0()(64bit) libpulse-mainloop-glib.so.0(PULSE_0)(64bit) libpulse.so.0()(64bit) libpulse.so.0(PULSE_0)(64bit) libqubesdb.so()(64bit) libvchan-xen.so.1()(64bit) rtld(GNU_HASH)
+Processing files: qubes-audio-dom0-4.3.20-1.fc41.x86_64
+Provides: python3.13dist(qubesguidaemon) = 4.3.20 python3dist(qubesguidaemon) = 4.3.20 qubes-audio-dom0 = 4.3.20-1.fc41 qubes-audio-dom0(x86-64) = 4.3.20-1.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: python(abi) = 3.13
+Processing files: qubes-gui-daemon-selinux-4.3.20-1.fc41.x86_64
+Provides: qubes-gui-daemon-selinux = 4.3.20-1.fc41 qubes-gui-daemon-selinux(x86-64) = 4.3.20-1.fc41
+Requires(interp): /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh libselinux-utils policycoreutils policycoreutils-python-utils selinux-policy-base >= 41.47
+Requires(postun): /bin/sh
+Requires(posttrans): /bin/sh
+Processing files: qubes-gui-daemon-debugsource-4.3.20-1.fc41.x86_64
+Provides: qubes-gui-daemon-debugsource = 4.3.20-1.fc41 qubes-gui-daemon-debugsource(x86-64) = 4.3.20-1.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Processing files: qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64
+Provides: debuginfo(build-id) = 0d76de09ed539a185a328b55b8f8715d913aef21 debuginfo(build-id) = 538b193069387b91e4908282cff31270f1c99082 debuginfo(build-id) = 62e4cf3ad462cce208487538923727fadb0b2ca1 debuginfo(build-id) = f978b3ee920754d4f88e0f713d9a5d43171d90b4 qubes-gui-daemon-debuginfo = 4.3.20-1.fc41 qubes-gui-daemon-debuginfo(x86-64) = 4.3.20-1.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Recommends: qubes-gui-daemon-debugsource(x86-64) = 4.3.20-1.fc41
+Processing files: qubes-audio-daemon-debuginfo-4.3.20-1.fc41.x86_64
+Provides: debuginfo(build-id) = be70eaba9289559f43e4e0bc97e07cd203a27621 qubes-audio-daemon-debuginfo = 4.3.20-1.fc41 qubes-audio-daemon-debuginfo(x86-64) = 4.3.20-1.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Recommends: qubes-gui-daemon-debugsource(x86-64) = 4.3.20-1.fc41
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
+Wrote: /work/rpmbuild-patched/SRPMS/qubes-gui-daemon-4.3.20-1.fc41.src.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-audio-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-gui-dom0-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-audio-dom0-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-audio-daemon-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-gui-daemon-selinux-4.3.20-1.fc41.x86_64.rpm
+Wrote: /work/rpmbuild-patched/RPMS/x86_64/qubes-gui-daemon-debugsource-4.3.20-1.fc41.x86_64.rpm
+Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.CjGvIE
++ umask 022
++ cd /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ cd qubes-gui-daemon-4.3.20
++ rm -rf /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build/BUILDROOT
++ rm -f qubes-gui-daemon-4.3.20
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.hjEX5H
++ umask 022
++ cd /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ test -d /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ rm -rf /work/rpmbuild-patched/BUILD/qubes-gui-daemon-4.3.20-build
++ RPM_EC=0
+++ jobs -p
++ exit 0
+
+RPM build warnings:
+    absolute symlink: /etc/qubes-rpc/qubes.WindowIconUpdater -> /var/run/qubes/icon-receiver.sock

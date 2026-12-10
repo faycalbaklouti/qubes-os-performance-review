@@ -1,0 +1,164 @@
+results: ./results/smoke-1
+# control machine <aws-host> 2026-12-10T19:09:10Z; kit binaries 4.3.20-1.fc41:
+#   88101a878c3c1bec1538dd3626cd6e2f33bcbdf382eee856a97fce4f6bd9a339  qubes-guid.stock
+#   d58d658c9c67ee3dac088866375da35cf8a83207c9383a2f5c172ffdea04be7e  qubes-guid.patched
+#   dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04  qubes-guid.distro
+HOST dom0 date=2026-12-10T19:09:11Z uptime=19:09:11 up  7:37,  5 users,  load average: 0.00, 0.02, 0.04
+RELEASE Qubes release 4.3.2 (R4.3)
+PKG qubes-release-4.3-6.fc41.noarch
+PKG qubes-gui-daemon-4.3.20-1.fc41.x86_64
+PKG qubes-gui-dom0-4.3.20-1.fc41.x86_64
+PKG qubes-gui-daemon-selinux-4.3.20-1.fc41.x86_64
+PKG qubes-core-dom0-4.3.53-1.fc41.noarch
+PKG qubes-core-admin-client-4.3.36-1.fc41.noarch
+PKG qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+PKG xen-libs-4.19.6-7.fc41.x86_64
+PKG xen-hypervisor-4.19.6-7.fc41.x86_64
+PKG kernel-6.18.51-1.qubes.fc41.x86_64
+PKG kernel-6.18.64-1.qubes.fc41.x86_64
+PKG python3-xlib-0.33-8.fc41.noarch
+PKG xdotool-3.20211022.1-6.fc41.x86_64
+PKG util-linux-2.40.4-1.fc41.x86_64
+PKG xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64
+PKG xfwm4-4.18.0-4.fc41.x86_64
+PKG xfce4-screensaver-4.18.4-5.fc41.x86_64
+PKG package strace is not installed
+PKG package perf is not installed
+KERNEL running=6.18.64-1.qubes.fc41.x86_64 CONFIG_UPROBES=y CONFIG_UPROBE_EVENTS=y 
+XEN nr_cpus                : 6
+XEN total_memory           : 32658
+XEN free_memory            : 28249
+XEN xen_extra              : .6
+XEN xen_version            : 4.19.6
+XEN xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+GUID /usr/bin/qubes-guid -rwsr-x--- root:qubes 112008 sha256=dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04
+GUID MATCH: dom0 runs the shipped binary the kit was built against (4.3.20-1.fc41)
+GUID rpm -V qubes-gui-daemon: (rc=0)
+LIB /usr/lib64/libvchan-xen.so.1 sha256=9430ec8560d1c6857672295e2a69abd63af7635d520fb729920d30574480be5d owner=qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+LIB /usr/lib64/libxenvchan.so.4.19.0 sha256=eb8a9241544ec895f78dda5524fee1920745b1431b39715b68a969d2364095d7 owner=xen-libs-4.19.6-7.fc41.x86_64
+TOOL python3=/usr/bin/python3
+TOOL runuser=/usr/sbin/runuser
+TOOL unshare=/usr/bin/unshare
+TOOL nsenter=/usr/bin/nsenter
+TOOL setsid=/usr/bin/setsid
+TOOL flock=/usr/bin/flock
+TOOL findmnt=/usr/bin/findmnt
+TOOL mountpoint=/usr/bin/mountpoint
+TOOL xdotool=/usr/bin/xdotool
+TOOL strace=missing
+TOOL perf=missing
+TOOL python3-xlib=present
+TRACE tracefs=/sys/kernel/tracing  uprobe_events=writable instances=yes existing_uprobes=0 perf2bm_uprobes=0
+SELINUX Disabled label=?
+MOUNT /tmp tmpfs rw,nosuid,nodev,size=1992672k,nr_inodes=1048576,inode64
+MOUNT /run tmpfs rw,nosuid,nodev,size=797068k,nr_inodes=819200,mode=755,inode64
+MOUNT /run/qubes tmpfs rw,nosuid,nodev,size=797068k,nr_inodes=819200,mode=755,inode64
+RUNQUBES 2770 root:qubes (tmpfiles.d sets 2770 root:qubes)
+MOUNT /run/perf2bm-guid tmpfs rw,nodev,relatime,size=65536k,mode=755,inode64
+GROUP user in qubes: yes
+SESSION display=:0.0 xauthority=/run/lightdm/user/xauthority env_from_pid=2220
+WATCHER pid=2220 started=Thu Dec 10 11:31:42 2026 cgroup=/user.slice/user-1000.slice/session-1.scope argv=/usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch 
+WATCHER env names: DBUS_SESSION_BUS_ADDRESS DEBUGINFOD_IMA_CERT_PATH DEBUGINFOD_URLS DESKTOP_SESSION DISPLAY EDITOR GDMSESSION GPG_TTY HISTCONTROL HISTSIZE HOME HOSTNAME LANG LOGNAME MAIL PATH PWD SESSION_MANAGER SHELL SHLVL SSH_AGENT_PID SSH_AUTH_SOCK USER XAUTHORITY XDG_CACHE_HOME XDG_CONFIG_DIRS XDG_CONFIG_HOME XDG_CURRENT_DESKTOP XDG_DATA_DIRS XDG_GREETER_DATA_DIR XDG_MENU_PREFIX XDG_RUNTIME_DIR XDG_SEAT XDG_SEAT_PATH XDG_SESSION_CLASS XDG_SESSION_DESKTOP XDG_SESSION_ID XDG_SESSION_PATH XDG_SESSION_TYPE XDG_VTNR 
+GUIDCONF global: {
+GUIDCONF }
+POLICY qubes.ClipboardPaste * @adminvm	@anyvm	ask
+POLICY qubes.ClipboardPaste * @anyvm	@anyvm	ask
+CLIPBOARD no files
+SCREENSAVER process 2214 xss-lock xflock4
+SCREENSAVER process 2222 xfce4-screensaver
+SCREENSAVER process 2232 xfce4-power-manager
+SCREENSAVER process 95567 bash -c echo $$ > "$1"; end=$((SECONDS + 10800)); while [ $SECONDS -lt $end ]; do xfce4-screensaver-command --poke > /dev/null 2>&1; sleep 30; done poke /tmp/perf2bm-guid/out/screensaver/poke.pid
+SCREENSAVER query: The screensaver is inactive The screensaver is not inhibited 
+QVM-LS
+  NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+  default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+  dom0            Running  AdminVM     black  -               -
+  fedora-44-xfce  Halted   TemplateVM  black  -               -
+  perf2bm-guid-1  Halted   AppVM       red    fedora-44-xfce  -
+RUNNING dom0 
+EVTCHN qubes-guid IRQs now: 
+TEMPLATE fedora-44-xfce virt_mode=pvh kernel=6.18.64-1.fc41 memory=400 maxmem=4000 vcpus=2 
+QUBE perf2bm-guid-1 exists throwaway=yes gui_feature_off=yes
+LOAD 0.08 0.04 0.04 1/431 98530 mem_avail_mb=2825
+UPROBES available: /sys/kernel/tracing (kernel 6.18.64-1.qubes.fc41.x86_64: CONFIG_UPROBE_EVENTS=y)
+STARTED func-stock pid=98620: bash /tmp/perf2bm-guid/func.sh perf2bm-guid-1 stock /tmp/perf2bm-guid/out/func 1
+[19:09:18] FUNC arm=stock qube=perf2bm-guid-1 reps=1
+UPROBES available: /sys/kernel/tracing (kernel 6.18.64-1.qubes.fc41.x86_64: CONFIG_UPROBE_EVENTS=y)
+LAUNCHED tag=f-stock-1 qube=perf2bm-guid-1 xid=164 arm=stock pid=98819 exe_sha256=88101a878c3c1bec marker=stock irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.stock on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.164", "-d", "164"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 760
+FUNC check=launch arm=stock result=PASS pid=98819 xid=164 irqs=[209] argv=MATCH config=MATCH env=MATCH creds=MATCH uprobes=yes
+FUNC check=window-create arm=stock result=PASS WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-fn1
+FUNC check=window-content arm=stock result=PASS COLOURS 0x4000192 distinct=1 top=cc8800 share=1.000
+FUNC check=resize-from-qube arm=stock result=PASS WIN 0x4000192 x=4 y=55 w=640 h=400 viewable=1 or=0 title=perf2bm-guid-fn1
+FUNC check=move-from-qube arm=stock result=PASS dom0 position 4,55 -> 300,200
+FUNC check=resize-from-dom0 arm=stock result=PASS qube window conf=[300, 200, 560, 360]
+FUNC check=move-from-dom0 arm=stock result=PASS qube window position 300,200 -> 204,174
+FUNC check=close-from-dom0 arm=stock result=PASS the qube window got delete-event and its dom0 window is gone
+FUNC check=close-from-qube arm=stock result=PASS dom0 window gone
+NOTRAY qube=perf2bm-guid-1
+FUNC check=tray-icon arm=stock result=PASS TRAY 0x40001a2 22x22 viewable=1 parent_is_root=0 distinct=2 top=ff0000 
+FUNC check=tray-remove arm=stock result=PASS tray window gone
+CLIPBOARD backup: 
+FUNC check=copy-qube-to-dom0-small arm=stock result=PASS bytes=32 bytes=32 sha256=9f28ebf9cce9e9ab source=perf2bm-guid-1
+FUNC check=copy-qube-to-dom0-big arm=stock result=PASS bytes=60000 bytes=60000 sha256=21a96c7a042bbc70 source=perf2bm-guid-1
+FUNC check=paste-dom0-to-qube-small arm=stock result=PASS GOT 32 bytes
+CLIPGET bytes=32 sha256=dff997d745fb00e4136c0030a13c8c4abf6c82cc98513057f5d11ed8e8bdbdf8; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=paste-dom0-to-qube-big arm=stock result=PASS GOT 60000 bytes
+CLIPGET bytes=60000 sha256=277a0eed0bdf5656987c0ed37a341a7cc1a2d73a8c680630e7e5dcb05c46c754; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=uprobes-paste-big arm=stock result=INFO UPROBES vwrite=22 vwrite_partial=0 vwrite_neg=0 vspace=35 vspace_zero=1 vblocking=0 vwait=19 xwrite=22 lost_lines=0
+FUNC check=pause-burst arm=stock result=PASS sent=2000 received=2001 (nothing lost) drain_ms=80 max_gap_ms=0; SENT motion count=2000 seconds=3.999 rate_asked=500 rate_done=500.2 window=0x40001ba area=464x304 distinct=2000; UPROBES vwrite=1672 vwrite_partial=0 vwrite_neg=0 vspace=7532 vspace_zero=5577 vblocking=0 vwait=1524 xwrite=1672 lost_lines=0
+FUNC check=pause-paste-big arm=stock result=PASS GOT 60000 bytes
+CLIPGET bytes=60000 sha256=9ae4a2398ca332b83505e4a4668d2004106035a1391a5b4bbc70ccbcf3ab3a8e; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=uprobes-pause-paste arm=stock result=INFO UPROBES vwrite=12 vwrite_partial=0 vwrite_neg=0 vspace=22 vspace_zero=7 vblocking=0 vwait=0 xwrite=12 lost_lines=0
+FUNC check=agent-kill-ring-full arm=stock result=INFO after the kill: alive-not-connected pid=98819 arm=stock; after the agent restart: restarted pid=98819 arm=stock connected=yes; SENT motion count=400 seconds=0.799 rate_asked=500 rate_done=500.9 window=0x40001c3 area=464x304 distinct=400; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=window-after-agent-restart arm=stock result=PASS WIN 0x3e00190 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-fnk2
+FUNC check=agent-restart-flood-r1 arm=stock result=INFO restarted pid=98819 arm=stock connected=yes; flood: SENT motion count=60000 seconds=6.000 rate_asked=10000 rate_done=9999.9 window=0x3e00198 area=464x304 distinct=60000; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=shutdown-flood arm=stock result=INFO qubes-guid gone 5 s after the shutdown began; dom0 windows of perf2bm-guid-1 left: 0; alive flag: gone; guid log: libvchan_is_eof|Icon size: 128x128|domain dead|Failed to connect to gui-agent|
+[19:10:16] FUNC-END arm=stock
+UPROBES removed: 0 perf2bmguid probes left, instance gone
+CLIPBOARD files put back: 
+ENDED func-stock rc=0
+STARTED func-patched pid=99636: bash /tmp/perf2bm-guid/func.sh perf2bm-guid-1 patched /tmp/perf2bm-guid/out/func 1
+[19:10:20] FUNC arm=patched qube=perf2bm-guid-1 reps=1
+UPROBES available: /sys/kernel/tracing (kernel 6.18.64-1.qubes.fc41.x86_64: CONFIG_UPROBE_EVENTS=y)
+LAUNCHED tag=f-patched-1 qube=perf2bm-guid-1 xid=165 arm=patched pid=99833 exe_sha256=d58d658c9c67ee3d marker=patched irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.patched on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.165", "-d", "165"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 746
+FUNC check=launch arm=patched result=PASS pid=99833 xid=165 irqs=[209] argv=MATCH config=MATCH env=MATCH creds=MATCH uprobes=yes
+FUNC check=window-create arm=patched result=PASS WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-fn1
+FUNC check=window-content arm=patched result=PASS COLOURS 0x4000192 distinct=1 top=cc8800 share=1.000
+FUNC check=resize-from-qube arm=patched result=PASS WIN 0x4000192 x=4 y=55 w=640 h=400 viewable=1 or=0 title=perf2bm-guid-fn1
+FUNC check=move-from-qube arm=patched result=PASS dom0 position 4,55 -> 300,200
+FUNC check=resize-from-dom0 arm=patched result=PASS qube window conf=[300, 200, 560, 360]
+FUNC check=move-from-dom0 arm=patched result=PASS qube window position 300,200 -> 204,174
+FUNC check=close-from-dom0 arm=patched result=PASS the qube window got delete-event and its dom0 window is gone
+FUNC check=close-from-qube arm=patched result=PASS dom0 window gone
+NOTRAY qube=perf2bm-guid-1
+FUNC check=tray-icon arm=patched result=PASS TRAY 0x40001a2 22x22 viewable=1 parent_is_root=0 distinct=2 top=ff0000 
+FUNC check=tray-remove arm=patched result=PASS tray window gone
+CLIPBOARD backup: 
+FUNC check=copy-qube-to-dom0-small arm=patched result=PASS bytes=32 bytes=32 sha256=5068fe60cd372a3a source=perf2bm-guid-1
+FUNC check=copy-qube-to-dom0-big arm=patched result=PASS bytes=60000 bytes=60000 sha256=8978b529d4ad055a source=perf2bm-guid-1
+FUNC check=paste-dom0-to-qube-small arm=patched result=PASS GOT 32 bytes
+CLIPGET bytes=32 sha256=96d194e50bb07f0cc0815783d4916661ccb1c97dcbcc17692bae8065c79cf425; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=paste-dom0-to-qube-big arm=patched result=PASS GOT 60000 bytes
+CLIPGET bytes=60000 sha256=44ca00d0fdf16454500e2ba33f590a421d100023476cb24fd2dc3299c52bd6ff; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=uprobes-paste-big arm=patched result=INFO UPROBES vwrite=26 vwrite_partial=18 vwrite_neg=0 vspace=0 vspace_zero=0 vblocking=52 vwait=18 xwrite=26 lost_lines=0
+FUNC check=pause-burst arm=patched result=PASS sent=2000 received=2001 (nothing lost) drain_ms=88 max_gap_ms=0; SENT motion count=2000 seconds=3.999 rate_asked=500 rate_done=500.2 window=0x40001bc area=464x304 distinct=2000; UPROBES vwrite=6945 vwrite_partial=6655 vwrite_neg=0 vspace=0 vspace_zero=0 vblocking=13890 vwait=1079 xwrite=6945 lost_lines=0
+FUNC check=pause-paste-big arm=patched result=PASS GOT 60000 bytes
+CLIPGET bytes=60000 sha256=753e8dddd3040f2c70a8b472f060cd5ea25f1e0e8fcf8816e416b398e5b74062; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=uprobes-pause-paste arm=patched result=INFO UPROBES vwrite=19 vwrite_partial=8 vwrite_neg=0 vspace=0 vspace_zero=0 vblocking=38 vwait=0 xwrite=19 lost_lines=0
+FUNC check=agent-kill-ring-full arm=patched result=INFO after the kill: alive-not-connected pid=99833 arm=patched; after the agent restart: restarted pid=99833 arm=patched connected=yes; SENT motion count=400 seconds=0.799 rate_asked=500 rate_done=500.9 window=0x40001c5 area=464x304 distinct=400; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=window-after-agent-restart arm=patched result=PASS WIN 0x3e00190 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-fnk2
+FUNC check=agent-restart-flood-r1 arm=patched result=INFO restarted pid=99833 arm=patched connected=yes; flood: SENT motion count=60000 seconds=6.000 rate_asked=10000 rate_done=9999.8 window=0x3e00198 area=464x304 distinct=60000; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=shutdown-flood arm=patched result=INFO qubes-guid gone 5 s after the shutdown began; dom0 windows of perf2bm-guid-1 left: 0; alive flag: gone; guid log: libvchan_is_eof|Icon size: 128x128|domain dead|Failed to connect to gui-agent|
+[19:11:19] FUNC-END arm=patched
+UPROBES removed: 0 perf2bmguid probes left, instance gone
+CLIPBOARD files put back: 
+ENDED func-patched rc=0
+FUNC_RC=0

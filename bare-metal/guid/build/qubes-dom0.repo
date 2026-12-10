@@ -1,0 +1,26 @@
+[qubes-dom0-current]
+name=Qubes R4.3 dom0 current
+baseurl=https://yum.qubes-os.org/r4.3/current/dom0/fc41
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+priority=10
+gpgkey=file:///kit/build/keys/qubes-release-4.3-signing-key.asc
+
+[qubes-dom0-current-testing]
+name=Qubes R4.3 dom0 current-testing
+baseurl=https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+priority=10
+gpgkey=file:///kit/build/keys/qubes-release-4.3-signing-key.asc
+
+[qubes-dom0-security-testing]
+name=Qubes R4.3 dom0 security-testing
+baseurl=https://yum.qubes-os.org/r4.3/security-testing/dom0/fc41
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+priority=10
+gpgkey=file:///kit/build/keys/qubes-release-4.3-signing-key.asc

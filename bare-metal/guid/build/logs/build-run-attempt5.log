@@ -1,0 +1,759 @@
+[fetch 17:30:57] keys: Qubes master key pinned to 427F11FD0FAA4B080123F01CDDFA1A3E36879494
+[fetch 17:30:57] release 4.3 key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4: certified by the master key
+[keys] 4af7195d4357ab7d79caf26f3e58a395e0c94b276b64c93fa3e920999737253e  ./build/keys/qubes-developers-keys.asc
+[keys] 636483a85ff5953f3db25e5f95c759151bf028698c51ba4c93520b79935bcc2c  ./build/keys/qubes-master-signing-key.asc
+[keys] 904e0f2c99ece6d500061936d66c6cb219713e79318384098497499a524f7c36  ./build/keys/qubes-release-4.3-signing-key.asc
+[fetch 17:30:57] repository versions (dom0/fc41)
+qubes-gui-daemon             current           4.3.10-1.fc41.src 4.3.10-1.fc41.x86_64 4.3.12-1.fc41.src 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.src 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.src 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.src 4.3.15-1.fc41.x86_64 4.3.18-1.fc41.src 4.3.18-1.fc41.x86_64
+qubes-gui-daemon             current-testing   4.3.3-1.fc41.src 4.3.3-1.fc41.x86_64 4.3.4-1.fc41.src 4.3.4-1.fc41.x86_64 4.3.5-1.fc41.src 4.3.5-1.fc41.x86_64 4.3.6-1.fc41.src 4.3.6-1.fc41.x86_64 4.3.7-1.fc41.src 4.3.7-1.fc41.x86_64 4.3.8-1.fc41.src 4.3.8-1.fc41.x86_64 4.3.9-1.fc41.src 4.3.9-1.fc41.x86_64 4.3.10-1.fc41.src 4.3.10-1.fc41.x86_64 4.3.11-1.fc41.src 4.3.11-1.fc41.x86_64 4.3.12-1.fc41.src 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.src 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.src 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.src 4.3.15-1.fc41.x86_64 4.3.16-1.fc41.src 4.3.16-1.fc41.x86_64 4.3.17-1.fc41.src 4.3.17-1.fc41.x86_64 4.3.18-1.fc41.src 4.3.18-1.fc41.x86_64 4.3.20-1.fc41.src 4.3.20-1.fc41.x86_64
+qubes-gui-daemon             security-testing  4.3.20-1.fc41.src 4.3.20-1.fc41.x86_64
+qubes-gui-dom0               current           4.3.10-1.fc41.x86_64 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.x86_64 4.3.18-1.fc41.x86_64
+qubes-gui-dom0               current-testing   4.3.3-1.fc41.x86_64 4.3.4-1.fc41.x86_64 4.3.5-1.fc41.x86_64 4.3.6-1.fc41.x86_64 4.3.7-1.fc41.x86_64 4.3.8-1.fc41.x86_64 4.3.9-1.fc41.x86_64 4.3.10-1.fc41.x86_64 4.3.11-1.fc41.x86_64 4.3.12-1.fc41.x86_64 4.3.13-1.fc41.x86_64 4.3.14-1.fc41.x86_64 4.3.15-1.fc41.x86_64 4.3.16-1.fc41.x86_64 4.3.17-1.fc41.x86_64 4.3.18-1.fc41.x86_64 4.3.20-1.fc41.x86_64
+qubes-gui-dom0               security-testing  4.3.20-1.fc41.x86_64
+qubes-libvchan-xen           current           4.2.7-1.fc41.src 4.2.7-1.fc41.x86_64 4.2.8-1.fc41.src 4.2.8-1.fc41.x86_64
+qubes-libvchan-xen           current-testing   4.2.3-1.fc41.src 4.2.3-1.fc41.x86_64 4.2.4-1.fc41.src 4.2.4-1.fc41.x86_64 4.2.5-1.fc41.src 4.2.5-1.fc41.x86_64 4.2.6-1.fc41.src 4.2.6-1.fc41.x86_64 4.2.7-1.fc41.src 4.2.7-1.fc41.x86_64 4.2.8-1.fc41.src 4.2.8-1.fc41.x86_64
+qubes-libvchan-xen           security-testing  -
+xen-libs                     current           4.19.2-4.fc41.x86_64 4.19.3-1.fc41.x86_64 4.19.3-2.fc41.x86_64 4.19.4-2.fc41.x86_64 4.19.4-3.fc41.x86_64 4.19.4-4.fc41.x86_64 4.19.4-5.fc41.x86_64 4.19.4-7.fc41.x86_64 4.19.4-8.fc41.x86_64 4.19.4-9.fc41.x86_64 4.19.5-1.fc41.x86_64 4.19.5-2.fc41.x86_64 4.19.6-1.fc41.x86_64 4.19.6-2.fc41.x86_64 4.19.6-3.fc41.x86_64 4.19.6-4.fc41.x86_64 4.19.6-5.fc41.x86_64
+xen-libs                     current-testing   4.19.0-2.fc41.x86_64 4.19.0-3.fc41.x86_64 4.19.0-4.fc41.x86_64 4.19.0-5.fc41.x86_64 4.19.1-1.fc41.x86_64 4.19.1-2.fc41.x86_64 4.19.1-3.fc41.x86_64 4.19.1-4.fc41.x86_64 4.19.2-1.fc41.x86_64 4.19.2-2.fc41.x86_64 4.19.2-3.fc41.x86_64 4.19.2-4.fc41.x86_64 4.19.3-1.fc41.x86_64 4.19.3-2.fc41.x86_64 4.19.4-1.fc41.x86_64 4.19.4-2.fc41.x86_64 4.19.4-3.fc41.x86_64 4.19.4-4.fc41.x86_64 4.19.4-5.fc41.x86_64 4.19.4-6.fc41.x86_64 4.19.4-7.fc41.x86_64 4.19.4-8.fc41.x86_64 4.19.4-9.fc41.x86_64 4.19.5-1.fc41.x86_64 4.19.5-2.fc41.x86_64 4.19.6-1.fc41.x86_64 4.19.6-2.fc41.x86_64 4.19.6-3.fc41.x86_64 4.19.6-4.fc41.x86_64 4.19.6-5.fc41.x86_64 4.19.6-6.fc41.x86_64 4.19.6-7.fc41.x86_64
+xen-libs                     security-testing  4.19.4-5.fc41.x86_64 4.19.4-7.fc41.x86_64 4.19.4-8.fc41.x86_64 4.19.4-9.fc41.x86_64 4.19.5-2.fc41.x86_64 4.19.6-3.fc41.x86_64 4.19.6-4.fc41.x86_64 4.19.6-5.fc41.x86_64 4.19.6-6.fc41.x86_64 4.19.6-7.fc41.x86_64
+[fetch 17:31:10] download qubes-gui-daemon-4.3.20-1.fc41 (src, x86_64)
+7b8bc5a4752b185dfdea40adc7e95ce81340495d657d9b6017caccf28ffd29c7  qubes-gui-daemon-4.3.20-1.fc41.src.rpm  (from https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41/rpm/qubes-gui-daemon-4.3.20-1.fc41.src.rpm, listed in: current-testing,security-testing; build time 1796428800; sha256 matches repo metadata)
+4450b097c85459c1e4abc4d1d4101d59d7b20787d8ec1e94311f8fdf1efca936  qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm  (from https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41/rpm/qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm, listed in: current-testing,security-testing; build time 1796428800; sha256 matches repo metadata)
+c75aa38ebd528cd73b316a7498504d2d0a2647536777815ce7898e1d47da4b81  qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm  (from https://yum.qubes-os.org/r4.3/current-testing/dom0/fc41/rpm/qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm, listed in: current-testing,security-testing; build time 1796428800; sha256 matches repo metadata)
+[fetch 17:31:36] git: mirror https://github.com/QubesOS/qubes-gui-daemon
+[fetch 17:31:37] v4.3.20 = 0542143e1bafbab52230feb8bed8433d86672ff2 (tag object 78791e5eecf4ae9c101a79cf92499cdc3e39caac, type tag)
+branch main = 4d8c2519ec7037d4cf7199404505418d343e401d (contains v4.3.20: no)
+branch release4.3 = 0542143e1bafbab52230feb8bed8433d86672ff2 (contains v4.3.20: yes)
+[fetch 17:31:37] tag signature: verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies
+SOURCE_TAG="v4.3.20"
+SOURCE_COMMIT="0542143e1bafbab52230feb8bed8433d86672ff2"
+SOURCE_TAG_SIGNATURE="verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies"
+RELEASE_KEY_FPR="F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4"
+MASTER_KEY_FPR="427F11FD0FAA4B080123F01CDDFA1A3E36879494"
+FETCHED_AT="2026-12-10T17:31:37Z"
+[fetch 17:31:37] done: ./build/work/4.3.20-1.fc41
+
+### 17:31:37 repositories: Fedora 41 archive and Qubes R4.3 dom0 (gpgcheck=1; repo_gpgcheck=1 for Qubes)
+Package "findutils-1:4.10.0-4.fc41.x86_64" is already installed.
+
+Package                            Arch   Version                 Repository                Size
+Installing:
+ binutils                          x86_64 2.43.1-14.fc41          f41-archive-updates   27.5 MiB
+ cpio                              x86_64 2.15-2.fc41             f41-archive-releases   1.1 MiB
+ diffutils                         x86_64 3.10-8.fc41             f41-archive-releases   1.6 MiB
+ elfutils                          x86_64 0.194-1.fc41            f41-archive-updates    3.0 MiB
+ file                              x86_64 5.45-7.fc41             f41-archive-releases 103.5 KiB
+ gcc                               x86_64 14.3.1-4.fc41           f41-archive-updates  104.3 MiB
+ git-core                          x86_64 2.52.0-1.fc41           f41-archive-updates   24.0 MiB
+ libasan                           x86_64 14.3.1-4.fc41           f41-archive-updates    1.6 MiB
+ libubsan                          x86_64 14.3.1-4.fc41           f41-archive-updates  467.4 KiB
+ make                              x86_64 1:4.4.1-8.fc41          f41-archive-releases   1.8 MiB
+ patch                             x86_64 2.7.6-25.fc41           f41-archive-releases 266.7 KiB
+ python3                           x86_64 3.13.9-1.fc41           f41-archive-updates   32.8 KiB
+ redhat-rpm-config                 noarch 294-1.fc41              f41-archive-updates  183.6 KiB
+ rpm-build                         x86_64 4.20.1-1.fc41           f41-archive-updates  193.8 KiB
+ which                             x86_64 2.21-42.fc41            f41-archive-releases  80.2 KiB
+Installing dependencies:
+ add-determinism                   x86_64 0.3.6-3.fc41            f41-archive-updates    2.4 MiB
+ annobin-docs                      noarch 12.69-1.fc41            f41-archive-releases  97.7 KiB
+ annobin-plugin-gcc                x86_64 12.69-1.fc41            f41-archive-releases 985.0 KiB
+ ansible-srpm-macros               noarch 1-16.fc41               f41-archive-releases  35.7 KiB
+ build-reproducibility-srpm-macros noarch 0.3.6-3.fc41            f41-archive-updates  735.0   B
+ cpp                               x86_64 14.3.1-4.fc41           f41-archive-updates   35.0 MiB
+ debugedit                         x86_64 5.1-6.fc41              f41-archive-updates  200.9 KiB
+ dwz                               x86_64 0.15-8.fc41             f41-archive-releases 298.9 KiB
+ ed                                x86_64 1.20.2-2.fc41           f41-archive-releases 146.9 KiB
+ efi-srpm-macros                   noarch 5-13.fc41               f41-archive-updates   40.2 KiB
+ elfutils-debuginfod-client        x86_64 0.194-1.fc41            f41-archive-updates   84.2 KiB
+ expat                             x86_64 2.7.2-1.fc41            f41-archive-updates  306.8 KiB
+ fonts-srpm-macros                 noarch 1:2.0.5-17.fc41         f41-archive-releases  55.8 KiB
+ forge-srpm-macros                 noarch 0.4.0-1.fc41            f41-archive-updates   38.9 KiB
+ fpc-srpm-macros                   noarch 1.3-13.fc41             f41-archive-releases 144.0   B
+ gcc-plugin-annobin                x86_64 14.3.1-4.fc41           f41-archive-updates   61.1 KiB
+ gdb-minimal                       x86_64 16.3-1.fc41             f41-archive-updates   13.3 MiB
+ ghc-srpm-macros                   noarch 1.9.1-2.fc41            f41-archive-releases 747.0   B
+ glibc-devel                       x86_64 2.40-28.fc41            f41-archive-updates    2.3 MiB
+ glibc-gconv-extra                 x86_64 2.40-28.fc41            f41-archive-updates    8.0 MiB
+ gnat-srpm-macros                  noarch 6-6.fc41                f41-archive-releases   1.0 KiB
+ go-srpm-macros                    noarch 3.8.0-1.fc41            f41-archive-updates   61.9 KiB
+ jansson                           x86_64 2.13.1-10.fc41          f41-archive-releases  88.3 KiB
+ kernel-headers                    x86_64 6.17.4-100.fc41         f41-archive-updates    6.7 MiB
+ kernel-srpm-macros                noarch 1.0-24.fc41             f41-archive-releases   1.9 KiB
+ less                              x86_64 679-1.fc41              f41-archive-updates  418.6 KiB
+ libb2                             x86_64 0.98.1-12.fc41          f41-archive-releases  42.2 KiB
+ libcbor                           x86_64 0.11.0-2.fc41           f41-archive-releases  73.9 KiB
+ libedit                           x86_64 3.1-55.20251016cvs.fc41 f41-archive-updates  244.2 KiB
+ libfdisk                          x86_64 2.40.4-1.fc41           f41-archive-updates  356.4 KiB
+ libfido2                          x86_64 1.15.0-2.fc41           f41-archive-releases 238.2 KiB
+ libmpc                            x86_64 1.3.1-6.fc41            f41-archive-releases 164.7 KiB
+ libpkgconf                        x86_64 2.3.0-1.fc41            f41-archive-releases  78.2 KiB
+ libutempter                       x86_64 1.2.1-15.fc41           f41-archive-releases  57.7 KiB
+ libxcrypt-devel                   x86_64 4.5.2-1.fc41            f41-archive-updates   31.1 KiB
+ lua-srpm-macros                   noarch 1-14.fc41               f41-archive-releases   1.3 KiB
+ mpdecimal                         x86_64 2.5.1-16.fc41           f41-archive-releases 204.9 KiB
+ ocaml-srpm-macros                 noarch 10-3.fc41               f41-archive-releases   1.9 KiB
+ openblas-srpm-macros              noarch 2-18.fc41               f41-archive-releases 112.0   B
+ openssh                           x86_64 9.9p1-4.fc41            f41-archive-updates    1.4 MiB
+ openssh-clients                   x86_64 9.9p1-4.fc41            f41-archive-updates    2.7 MiB
+ package-notes-srpm-macros         noarch 0.5-12.fc41             f41-archive-releases   1.6 KiB
+ perl-srpm-macros                  noarch 1-56.fc41               f41-archive-releases 861.0   B
+ pkgconf                           x86_64 2.3.0-1.fc41            f41-archive-releases  88.6 KiB
+ pkgconf-m4                        noarch 2.3.0-1.fc41            f41-archive-releases  14.4 KiB
+ pkgconf-pkg-config                x86_64 2.3.0-1.fc41            f41-archive-releases 989.0   B
+ pyproject-srpm-macros             noarch 1.18.5-1.fc41           f41-archive-updates    1.9 KiB
+ python-pip-wheel                  noarch 24.2-3.fc41             f41-archive-updates    1.2 MiB
+ python-srpm-macros                noarch 3.13-5.fc41             f41-archive-updates   51.0 KiB
+ python3-libs                      x86_64 3.13.9-1.fc41           f41-archive-updates   40.6 MiB
+ qt5-srpm-macros                   noarch 5.15.17-1.fc41          f41-archive-updates  500.0   B
+ qt6-srpm-macros                   noarch 6.8.3-1.fc41            f41-archive-updates  456.0   B
+ rust-srpm-macros                  noarch 26.4-1.fc41             f41-archive-updates    4.8 KiB
+ unzip                             x86_64 6.0-64.fc41             f41-archive-releases 386.8 KiB
+ util-linux                        x86_64 2.40.4-1.fc41           f41-archive-updates    3.6 MiB
+ xxhash-libs                       x86_64 0.8.3-1.fc41            f41-archive-updates   88.5 KiB
+ zig-srpm-macros                   noarch 1-3.fc41                f41-archive-releases   1.1 KiB
+ zip                               x86_64 3.0-41.fc41             f41-archive-releases 703.2 KiB
+
+Transaction Summary:
+ Installing:        73 packages
+
+[ 1/75] Verify package files            100% | 125.0   B/s |  73.0   B |  00m01s
+[ 2/75] Prepare transaction             100% | 793.0   B/s |  73.0   B |  00m00s
+[ 3/75] Installing elfutils-debuginfod- 100% |  14.1 MiB/s |  86.5 KiB |  00m00s
+[ 4/75] Installing elfutils-0:0.194-1.f 100% | 142.3 MiB/s |   3.0 MiB |  00m00s
+[ 5/75] Installing expat-0:2.7.2-1.fc41 100% | 100.5 MiB/s | 308.9 KiB |  00m00s
+[ 6/75] Installing libmpc-0:1.3.1-6.fc4 100% |  81.1 MiB/s | 166.2 KiB |  00m00s
+[ 7/75] Installing dwz-0:0.15-8.fc41.x8 100% |  73.3 MiB/s | 300.3 KiB |  00m00s
+[ 8/75] Installing unzip-0:6.0-64.fc41. 100% | 127.0 MiB/s | 390.3 KiB |  00m00s
+[ 9/75] Installing file-0:5.45-7.fc41.x 100% |  51.3 MiB/s | 105.0 KiB |  00m00s
+[10/75] Installing zip-0:3.0-41.fc41.x8 100% |  86.3 MiB/s | 707.1 KiB |  00m00s
+[11/75] Installing cpp-0:14.3.1-4.fc41. 100% | 230.2 MiB/s |  35.0 MiB |  00m00s
+[12/75] Installing xxhash-libs-0:0.8.3- 100% |  29.3 MiB/s |  89.9 KiB |  00m00s
+[13/75] Installing gdb-minimal-0:16.3-1 100% | 141.1 MiB/s |  13.3 MiB |  00m00s
+[14/75] Installing libfdisk-0:2.40.4-1. 100% |  58.2 MiB/s | 357.4 KiB |  00m00s
+[15/75] Installing kernel-headers-0:6.1 100% |  39.1 MiB/s |   6.9 MiB |  00m00s
+[16/75] Installing libutempter-0:1.2.1- 100% |  14.6 MiB/s |  59.7 KiB |  00m00s
+[17/75] Installing util-linux-0:2.40.4- 100% |  43.6 MiB/s |   3.7 MiB |  00m00s
+[18/75] Installing openssh-0:9.9p1-4.fc 100% | 125.6 MiB/s |   1.4 MiB |  00m00s
+[19/75] Installing libedit-0:3.1-55.202 100% |  80.1 MiB/s | 245.9 KiB |  00m00s
+[20/75] Installing libcbor-0:0.11.0-2.f 100% |  24.5 MiB/s |  75.3 KiB |  00m00s
+[21/75] Installing libfido2-0:1.15.0-2. 100% | 117.1 MiB/s | 239.7 KiB |  00m00s
+[22/75] Installing openssh-clients-0:9. 100% |  76.6 MiB/s |   2.7 MiB |  00m00s
+[23/75] Installing less-0:679-1.fc41.x8 100% |  68.7 MiB/s | 421.9 KiB |  00m00s
+[24/75] Installing python-pip-wheel-0:2 100% | 248.4 MiB/s |   1.2 MiB |  00m00s
+[25/75] Installing rust-srpm-macros-0:2 100% |   2.7 MiB/s |   5.6 KiB |  00m00s
+[26/75] Installing qt6-srpm-macros-0:6. 100% | 357.4 KiB/s | 732.0   B |  00m00s
+[27/75] Installing qt5-srpm-macros-0:5. 100% | 757.8 KiB/s | 776.0   B |  00m00s
+[28/75] Installing efi-srpm-macros-0:5- 100% |  20.1 MiB/s |  41.2 KiB |  00m00s
+[29/75] Installing add-determinism-0:0. 100% | 181.2 MiB/s |   2.4 MiB |  00m00s
+[30/75] Installing build-reproducibilit 100% | 500.0 KiB/s |   1.0 KiB |  00m00s
+[31/75] Installing libpkgconf-0:2.3.0-1 100% |  38.7 MiB/s |  79.3 KiB |  00m00s
+[32/75] Installing pkgconf-0:2.3.0-1.fc 100% |  29.7 MiB/s |  91.1 KiB |  00m00s
+[33/75] Installing pkgconf-m4-0:2.3.0-1 100% |  14.5 MiB/s |  14.8 KiB |  00m00s
+[34/75] Installing pkgconf-pkg-config-0 100% | 591.1 KiB/s |   1.8 KiB |  00m00s
+[35/75] Installing glibc-devel-0:2.40-2 100% |  47.4 MiB/s |   2.3 MiB |  00m00s
+[36/75] Installing libxcrypt-devel-0:4. 100% |  32.6 MiB/s |  33.4 KiB |  00m00s
+[37/75] Installing mpdecimal-0:2.5.1-16 100% |  67.1 MiB/s | 206.0 KiB |  00m00s
+[38/75] Installing libb2-0:0.98.1-12.fc 100% |   4.7 MiB/s |  43.3 KiB |  00m00s
+[39/75] Installing python3-libs-0:3.13. 100% | 166.6 MiB/s |  41.0 MiB |  00m00s
+[40/75] Installing jansson-0:2.13.1-10. 100% |  43.8 MiB/s |  89.7 KiB |  00m00s
+[41/75] Installing binutils-0:2.43.1-14 100% | 306.4 MiB/s |  27.6 MiB |  00m00s
+[42/75] Installing debugedit-0:5.1-6.fc 100% |  39.8 MiB/s | 203.6 KiB |  00m00s
+[43/75] Installing annobin-docs-0:12.69 100% |  96.5 MiB/s |  98.8 KiB |  00m00s
+[44/75] Installing zig-srpm-macros-0:1- 100% |   1.6 MiB/s |   1.7 KiB |  00m00s
+[45/75] Installing perl-srpm-macros-0:1 100% | 556.6 KiB/s |   1.1 KiB |  00m00s
+[46/75] Installing package-notes-srpm-m 100% |   2.0 MiB/s |   2.0 KiB |  00m00s
+[47/75] Installing openblas-srpm-macros 100% |   0.0   B/s | 392.0   B |  00m00s
+[48/75] Installing ocaml-srpm-macros-0: 100% |   0.0   B/s |   2.2 KiB |  00m00s
+[49/75] Installing lua-srpm-macros-0:1- 100% |   1.9 MiB/s |   1.9 KiB |  00m00s
+[50/75] Installing kernel-srpm-macros-0 100% |   2.3 MiB/s |   2.3 KiB |  00m00s
+[51/75] Installing gnat-srpm-macros-0:6 100% |   0.0   B/s |   1.3 KiB |  00m00s
+[52/75] Installing ghc-srpm-macros-0:1. 100% |   0.0   B/s |   1.0 KiB |  00m00s
+[53/75] Installing fpc-srpm-macros-0:1. 100% | 410.2 KiB/s | 420.0   B |  00m00s
+[54/75] Installing ansible-srpm-macros- 100% |  35.4 MiB/s |  36.2 KiB |  00m00s
+[55/75] Installing ed-0:1.20.2-2.fc41.x 100% |  20.8 MiB/s | 149.2 KiB |  00m00s
+[56/75] Installing patch-0:2.7.6-25.fc4 100% |  65.5 MiB/s | 268.2 KiB |  00m00s
+[57/75] Installing cpio-0:2.15-2.fc41.x 100% | 274.9 MiB/s |   1.1 MiB |  00m00s
+[58/75] Installing diffutils-0:3.10-8.f 100% | 265.0 MiB/s |   1.6 MiB |  00m00s
+[59/75] Installing make-1:4.4.1-8.fc41. 100% | 257.2 MiB/s |   1.8 MiB |  00m00s
+[60/75] Installing gcc-0:14.3.1-4.fc41. 100% | 357.4 MiB/s | 104.4 MiB |  00m00s
+[61/75] Installing annobin-plugin-gcc-0 100% | 481.8 MiB/s | 986.7 KiB |  00m00s
+[62/75] Installing gcc-plugin-annobin-0 100% |  61.1 MiB/s |  62.6 KiB |  00m00s
+[63/75] Installing pyproject-srpm-macro 100% |   1.2 MiB/s |   2.5 KiB |  00m00s
+[64/75] Installing rpm-build-0:4.20.1-1 100% |  49.4 MiB/s | 202.3 KiB |  00m00s
+[65/75] Installing fonts-srpm-macros-1: 100% |  55.7 MiB/s |  57.0 KiB |  00m00s
+[66/75] Installing forge-srpm-macros-0: 100% |   9.8 MiB/s |  40.3 KiB |  00m00s
+[67/75] Installing go-srpm-macros-0:3.8 100% |  61.6 MiB/s |  63.0 KiB |  00m00s
+[68/75] Installing python-srpm-macros-0 100% |  50.9 MiB/s |  52.2 KiB |  00m00s
+[69/75] Installing redhat-rpm-config-0: 100% |   3.6 MiB/s | 190.2 KiB |  00m00s
+[70/75] Installing python3-0:3.13.9-1.f 100% |  16.9 MiB/s |  34.6 KiB |  00m00s
+[71/75] Installing git-core-0:2.52.0-1. 100% | 338.3 MiB/s |  24.0 MiB |  00m00s
+[72/75] Installing glibc-gconv-extra-0: 100% |  40.4 MiB/s |   8.0 MiB |  00m00s
+[73/75] Installing libubsan-0:14.3.1-4. 100% | 152.4 MiB/s | 468.2 KiB |  00m00s
+[74/75] Installing libasan-0:14.3.1-4.f 100% | 161.0 MiB/s |   1.6 MiB |  00m00s
+[75/75] Installing which-0:2.21-42.fc41 100% | 440.8 KiB/s |  82.4 KiB |  00m00s
+
+### 17:31:47 RPM signatures (Qubes OS Release 4.3 Signing Key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4)
+SIGNATURE OK: /rpms/qubes-gui-daemon-4.3.20-1.fc41.src.rpm: digests signatures OK
+    /rpms/qubes-gui-daemon-4.3.20-1.fc41.src.rpm:
+        Header V4 RSA/SHA256 Signature, key ID 7f3fada4: OK
+        Header SHA256 digest: OK
+        Header SHA1 digest: OK
+        Payload SHA256 digest: OK
+        V4 RSA/SHA256 Signature, key ID 7f3fada4: OK
+        MD5 digest: OK
+SIGNATURE OK: /rpms/qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm: digests signatures OK
+    /rpms/qubes-gui-daemon-4.3.20-1.fc41.x86_64.rpm:
+        Header V4 RSA/SHA256 Signature, key ID 7f3fada4: OK
+        Header SHA256 digest: OK
+        Header SHA1 digest: OK
+        Payload SHA256 digest: OK
+        V4 RSA/SHA256 Signature, key ID 7f3fada4: OK
+        MD5 digest: OK
+SIGNATURE OK: /rpms/qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm: digests signatures OK
+    /rpms/qubes-gui-daemon-debuginfo-4.3.20-1.fc41.x86_64.rpm:
+        Header V4 RSA/SHA256 Signature, key ID 7f3fada4: OK
+        Header SHA256 digest: OK
+        Header SHA1 digest: OK
+        Payload SHA256 digest: OK
+        V4 RSA/SHA256 Signature, key ID 7f3fada4: OK
+        MD5 digest: OK
+
+### 17:31:48 shipped /usr/bin/qubes-guid and its compiler (DW_AT_producer of the signed debuginfo)
+-rwsr-x--- root:qubes dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04 /usr/bin/qubes-guid
+BUILDHOST=reproducible
+BUILDTIME=Sat Dec  5 00:00:00 2026
+      7 GNU C17 14.3.1 20251022 (Red Hat 14.3.1-4) -m64 -march=x86-64 -mtune=generic -mtls-dialect=gnu2 -mno-omit-leaf-frame-pointer -g -g -O2 -O2 -fPIC -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -flto -ffat-lto-objects -fexceptions -fstack-protector-strong -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection=full -fno-omit-frame-pointer -fplugin=gcc-annobin
+      1 GNU GIMPLE 14.3.1 20251022 (Red Hat 14.3.1-4) -m64 -mtls-dialect=gnu2 -mno-omit-leaf-frame-pointer -mtune=generic -march=x86-64 -g -g -O2 -O2 -fno-openmp -fno-openacc -fPIC -fasynchronous-unwind-tables -fcf-protection=full -foffload-options=-l_GCC_m -fltrans -fplugin=gcc-annobin
+container compiler: gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4) (gcc-14.3.1-4.fc41.x86_64)
+COMPILER MATCH: the shipped debuginfo names 14.3.1 20251022 (Red Hat 14.3.1-4), the container's gcc
+
+### 17:31:48 SRPM source against the signed tag v4.3.20 (0542143e1bafbab52230feb8bed8433d86672ff2; verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies)
+total 124
+-rw-r--r-- 1 root root  12031 Dec  5 00:00 gui-daemon.spec
+-rw-r--r-- 1 root root 111649 Dec  5 00:00 qubes-gui-daemon-4.3.20.tar.gz
+SOURCE MATCH: the SRPM tarball qubes-gui-daemon-4.3.20.tar.gz has exactly the files of git archive v4.3.20 (apart from an extra .git entry: drwxr-xr-x qubes-gui-daemon-4.3.20/.git/)
+%build
+%{?set_build_flags}
+make clean
+make all all-selinux BACKEND_VMM=xen
+
+%py3_build
+
+%pre
+
+%install
+reproducible-build settings of the shipped RPM: BUILDHOST=reproducible, BUILDTIME=1796428800 (changelog date); rpmbuild --define _buildhost reproducible --define source_date_epoch_from_changelog 1 --define use_source_date_epoch_as_buildtime 1 --define clamp_mtime_to_source_date_epoch 1
+
+### 17:31:48 build dependencies (dnf builddep of the SRPM and of its spec, Fedora 41 archive + Qubes dom0)
+Package "gcc-14.3.1-4.fc41.x86_64" is already installed.
+
+Package                       Arch   Version              Repository                      Size
+Installing:
+ help2man                     noarch 1.49.3-6.fc41        f41-archive-releases       415.6 KiB
+ libX11-devel                 x86_64 1.8.11-1.fc41        f41-archive-updates          1.0 MiB
+ libXrandr-devel              x86_64 1.5.4-4.fc41         f41-archive-releases        21.8 KiB
+ libconfig-devel              x86_64 1.7.3-9.fc41         f41-archive-releases       375.5 KiB
+ libnotify-devel              x86_64 0.8.7-1.fc41         f41-archive-updates        550.4 KiB
+ libpng-devel                 x86_64 2:1.6.40-4.fc41      f41-archive-releases       881.5 KiB
+ libxcb-devel                 x86_64 1.17.0-3.fc41        f41-archive-releases         2.7 MiB
+ pulseaudio-libs-devel        x86_64 17.0-2.fc41          f41-archive-releases         4.9 MiB
+ python3-devel                x86_64 3.13.9-1.fc41        f41-archive-updates          1.8 MiB
+ python3-setuptools           noarch 69.2.0-10.fc41       f41-archive-updates          7.2 MiB
+ qubes-db-devel               x86_64 4.3.4-1.fc41         qubes-dom0-current-testing   9.3 KiB
+ qubes-gui-common-devel       noarch 4.3.1-1.fc41         qubes-dom0-current          11.3 KiB
+ qubes-libvchan-xen           x86_64 4.2.8-1.fc41         qubes-dom0-current          23.4 KiB
+ qubes-libvchan-xen-devel     x86_64 4.2.8-1.fc41         qubes-dom0-current           3.1 KiB
+ qubes-utils-devel            x86_64 4.3.20-1.fc41        qubes-dom0-current-testing  15.2 KiB
+ selinux-policy               noarch 41.47-1.fc41         f41-archive-updates         31.6 KiB
+ selinux-policy-devel         noarch 41.47-1.fc41         f41-archive-updates         22.9 MiB
+ xcb-util-devel               x86_64 0.4.1-6.fc41         f41-archive-releases        12.1 KiB
+ xen-devel                    x86_64 2001:4.19.6-7.fc41   qubes-dom0-current-testing   1.4 MiB
+Installing dependencies:
+ checkpolicy                  x86_64 3.7-2.fc41           f41-archive-releases         1.5 MiB
+ cmake-filesystem             x86_64 3.30.8-1.fc41        f41-archive-updates          0.0   B
+ dbus-libs                    x86_64 1:1.14.10-4.fc41     f41-archive-releases       368.9 KiB
+ dnf-data                     noarch 4.24.0-1.fc41        f41-archive-updates         39.8 KiB
+ flac-libs                    x86_64 1.4.3-5.fc41         f41-archive-releases       674.2 KiB
+ gdk-pixbuf2                  x86_64 2.42.12-9.fc41       f41-archive-updates          2.5 MiB
+ gdk-pixbuf2-devel            x86_64 2.42.12-9.fc41       f41-archive-updates          2.3 MiB
+ glib2-devel                  x86_64 2.82.5-1.fc41        f41-archive-updates         15.7 MiB
+ gnupg2                       x86_64 2.4.5-3.fc41         f41-archive-releases         9.5 MiB
+ groff-base                   x86_64 1.23.0-7.fc41        f41-archive-releases         3.8 MiB
+ gsm                          x86_64 1.0.22-7.fc41        f41-archive-releases        68.8 KiB
+ ima-evm-utils-libs           x86_64 1.6.2-2.fc41         f41-archive-releases        60.8 KiB
+ jbigkit-libs                 x86_64 2.1-30.fc41          f41-archive-releases       117.6 KiB
+ lame-libs                    x86_64 3.100-18.fc41        f41-archive-releases         1.2 MiB
+ libX11                       x86_64 1.8.11-1.fc41        f41-archive-updates          1.3 MiB
+ libX11-common                noarch 1.8.11-1.fc41        f41-archive-updates          1.2 MiB
+ libX11-xcb                   x86_64 1.8.11-1.fc41        f41-archive-updates         15.0 KiB
+ libXau                       x86_64 1.0.11-7.fc41        f41-archive-releases        66.9 KiB
+ libXau-devel                 x86_64 1.0.11-7.fc41        f41-archive-releases         6.4 KiB
+ libXext                      x86_64 1.3.6-2.fc41         f41-archive-releases        90.1 KiB
+ libXext-devel                x86_64 1.3.6-2.fc41         f41-archive-releases        98.9 KiB
+ libXrandr                    x86_64 1.5.4-4.fc41         f41-archive-releases        51.9 KiB
+ libXrender                   x86_64 0.9.12-1.fc41        f41-archive-updates         48.8 KiB
+ libXrender-devel             x86_64 0.9.12-1.fc41        f41-archive-updates         50.1 KiB
+ libassuan                    x86_64 2.5.7-2.fc41         f41-archive-releases       163.8 KiB
+ libasyncns                   x86_64 0.8-29.fc41          f41-archive-releases        59.4 KiB
+ libblkid-devel               x86_64 2.40.4-1.fc41        f41-archive-updates         44.9 KiB
+ libcomps                     x86_64 0.1.22-1.fc41        f41-archive-updates        209.4 KiB
+ libconfig                    x86_64 1.7.3-9.fc41         f41-archive-releases       221.4 KiB
+ libdnf                       x86_64 0.75.0-1.fc41        f41-archive-updates          2.2 MiB
+ libffi-devel                 x86_64 3.4.6-3.fc41         f41-archive-releases        33.1 KiB
+ libfsverity                  x86_64 1.6-1.fc41           f41-archive-releases        32.6 KiB
+ libgcrypt                    x86_64 1.11.0-3.fc41        f41-archive-releases         1.5 MiB
+ libgpg-error                 x86_64 1.50-2.fc41          f41-archive-releases       889.5 KiB
+ libjpeg-turbo                x86_64 3.0.2-3.fc41         f41-archive-releases       776.9 KiB
+ libjpeg-turbo-devel          x86_64 3.0.2-3.fc41         f41-archive-releases       352.9 KiB
+ libksba                      x86_64 1.6.7-2.fc41         f41-archive-releases       398.4 KiB
+ liblerc                      x86_64 4.0.0-8.fc41         f41-archive-updates        607.5 KiB
+ libmount-devel               x86_64 2.40.4-1.fc41        f41-archive-updates         63.5 KiB
+ libnl3                       x86_64 3.11.0-1.fc41        f41-archive-updates          1.0 MiB
+ libnotify                    x86_64 0.8.7-1.fc41         f41-archive-updates        131.8 KiB
+ libogg                       x86_64 2:1.3.5-9.fc41       f41-archive-releases        49.4 KiB
+ libpng                       x86_64 2:1.6.40-4.fc41      f41-archive-releases       245.8 KiB
+ libselinux-devel             x86_64 3.7-5.fc41           f41-archive-releases       126.4 KiB
+ libselinux-utils             x86_64 3.7-5.fc41           f41-archive-releases       344.6 KiB
+ libsepol-devel               x86_64 3.7-2.fc41           f41-archive-releases       120.3 KiB
+ libsndfile                   x86_64 1.2.2-5.fc41         f41-archive-updates        534.0 KiB
+ libtiff                      x86_64 4.6.0-6.fc41.2       f41-archive-updates        602.0 KiB
+ libtiff-devel                x86_64 4.6.0-6.fc41.2       f41-archive-updates        709.2 KiB
+ libuuid-devel                x86_64 2.40.4-1.fc41        f41-archive-updates         40.9 KiB
+ libvorbis                    x86_64 1:1.3.7-11.fc41      f41-archive-releases       833.6 KiB
+ libwebp                      x86_64 1.5.0-1.fc41         f41-archive-updates        814.4 KiB
+ libwebp-devel                x86_64 1.5.0-1.fc41         f41-archive-updates        121.2 KiB
+ libxcb                       x86_64 1.17.0-3.fc41        f41-archive-releases         1.2 MiB
+ libzstd-devel                x86_64 1.5.7-1.fc41         f41-archive-updates        208.0 KiB
+ m4                           x86_64 1.4.19-10.fc41       f41-archive-releases       592.9 KiB
+ mpg123-libs                  x86_64 1.32.10-1.fc41       f41-archive-updates        806.3 KiB
+ ncurses                      x86_64 6.5-2.20240629.fc41  f41-archive-releases       627.3 KiB
+ npth                         x86_64 1.7-2.fc41           f41-archive-releases        49.6 KiB
+ opus                         x86_64 1.5.2-2.fc41         f41-archive-updates        411.7 KiB
+ pcre2-devel                  x86_64 10.44-1.fc41.1       f41-archive-releases         2.0 MiB
+ pcre2-utf16                  x86_64 10.44-1.fc41.1       f41-archive-releases       590.1 KiB
+ pcre2-utf32                  x86_64 10.44-1.fc41.1       f41-archive-releases       562.0 KiB
+ perl-AutoLoader              noarch 5.74-517.fc41        f41-archive-updates         20.5 KiB
+ perl-B                       x86_64 1.89-517.fc41        f41-archive-updates        498.0 KiB
+ perl-Carp                    noarch 1.54-511.fc41        f41-archive-releases        46.6 KiB
+ perl-Class-Struct            noarch 0.68-517.fc41        f41-archive-updates         25.4 KiB
+ perl-Data-Dumper             x86_64 2.189-512.fc41       f41-archive-releases       111.7 KiB
+ perl-Digest                  noarch 1.20-511.fc41        f41-archive-releases        35.3 KiB
+ perl-Digest-MD5              x86_64 2.59-5.fc41          f41-archive-releases        59.8 KiB
+ perl-DynaLoader              x86_64 1.56-517.fc41        f41-archive-updates         32.1 KiB
+ perl-Encode                  x86_64 4:3.21-511.fc41      f41-archive-releases         4.7 MiB
+ perl-Errno                   x86_64 1.38-517.fc41        f41-archive-updates          8.3 KiB
+ perl-Exporter                noarch 5.78-511.fc41        f41-archive-releases        54.3 KiB
+ perl-Fcntl                   x86_64 1.18-517.fc41        f41-archive-updates         49.0 KiB
+ perl-File-Basename           noarch 2.86-517.fc41        f41-archive-updates         14.0 KiB
+ perl-File-Path               noarch 2.18-511.fc41        f41-archive-releases        63.5 KiB
+ perl-File-Temp               noarch 1:0.231.100-511.fc41 f41-archive-releases       162.3 KiB
+ perl-File-stat               noarch 1.14-517.fc41        f41-archive-updates         12.5 KiB
+ perl-FileHandle              noarch 2.05-517.fc41        f41-archive-updates          9.3 KiB
+ perl-Getopt-Long             noarch 1:2.58-2.fc41        f41-archive-releases       144.5 KiB
+ perl-Getopt-Std              noarch 1.14-517.fc41        f41-archive-updates         11.2 KiB
+ perl-HTTP-Tiny               noarch 0.090-1.fc41         f41-archive-updates        154.4 KiB
+ perl-IO                      x86_64 1.55-517.fc41        f41-archive-updates        151.1 KiB
+ perl-IO-Socket-IP            noarch 0.43-1.fc41          f41-archive-updates        100.3 KiB
+ perl-IO-Socket-SSL           noarch 2.089-1.fc41         f41-archive-releases       703.3 KiB
+ perl-IPC-Open3               noarch 1.22-517.fc41        f41-archive-updates         22.5 KiB
+ perl-MIME-Base32             noarch 1.303-21.fc41        f41-archive-releases        30.7 KiB
+ perl-MIME-Base64             x86_64 3.16-511.fc41        f41-archive-releases        46.1 KiB
+ perl-Net-SSLeay              x86_64 1.94-7.fc41          f41-archive-releases         1.3 MiB
+ perl-POSIX                   x86_64 2.20-517.fc41        f41-archive-updates        235.1 KiB
+ perl-PathTools               x86_64 3.91-512.fc41        f41-archive-updates        184.1 KiB
+ perl-Pod-Escapes             noarch 1:1.07-511.fc41      f41-archive-releases        24.9 KiB
+ perl-Pod-Perldoc             noarch 3.28.01-512.fc41     f41-archive-releases       163.7 KiB
+ perl-Pod-Simple              noarch 1:3.45-511.fc41      f41-archive-releases       560.9 KiB
+ perl-Pod-Usage               noarch 4:2.03-511.fc41      f41-archive-releases        84.8 KiB
+ perl-Scalar-List-Utils       x86_64 5:1.68-1.fc41        f41-archive-updates        148.9 KiB
+ perl-SelectSaver             noarch 1.02-517.fc41        f41-archive-updates          2.2 KiB
+ perl-Socket                  x86_64 4:2.038-511.fc41     f41-archive-releases       124.0 KiB
+ perl-Storable                x86_64 1:3.32-511.fc41      f41-archive-releases       232.4 KiB
+ perl-Symbol                  noarch 1.09-517.fc41        f41-archive-updates          6.8 KiB
+ perl-Term-ANSIColor          noarch 5.01-512.fc41        f41-archive-releases        97.5 KiB
+ perl-Term-Cap                noarch 1.18-511.fc41        f41-archive-releases        29.3 KiB
+ perl-Text-ParseWords         noarch 3.31-511.fc41        f41-archive-releases        13.6 KiB
+ perl-Text-Tabs+Wrap          noarch 2024.001-511.fc41    f41-archive-releases        22.6 KiB
+ perl-Time-Local              noarch 2:1.350-511.fc41     f41-archive-releases        69.0 KiB
+ perl-URI                     noarch 5.30-1.fc41          f41-archive-releases       256.9 KiB
+ perl-base                    noarch 2.27-517.fc41        f41-archive-updates         12.5 KiB
+ perl-constant                noarch 1.33-512.fc41        f41-archive-releases        26.2 KiB
+ perl-if                      noarch 0.61.000-517.fc41    f41-archive-updates          5.8 KiB
+ perl-interpreter             x86_64 4:5.40.3-517.fc41    f41-archive-updates        122.5 KiB
+ perl-libnet                  noarch 3.15-512.fc41        f41-archive-releases       289.4 KiB
+ perl-libs                    x86_64 4:5.40.3-517.fc41    f41-archive-updates          9.8 MiB
+ perl-locale                  noarch 1.12-517.fc41        f41-archive-updates          6.5 KiB
+ perl-mro                     x86_64 1.29-517.fc41        f41-archive-updates         45.6 KiB
+ perl-overload                noarch 1.37-517.fc41        f41-archive-updates         71.5 KiB
+ perl-overloading             noarch 0.02-517.fc41        f41-archive-updates          4.8 KiB
+ perl-parent                  noarch 1:0.242-1.fc41       f41-archive-releases        10.0 KiB
+ perl-podlators               noarch 1:6.0.2-2.fc41       f41-archive-releases       317.5 KiB
+ perl-vars                    noarch 1.05-517.fc41        f41-archive-updates          3.9 KiB
+ policycoreutils              x86_64 3.7-8.fc41           f41-archive-updates        709.4 KiB
+ policycoreutils-devel        x86_64 3.7-8.fc41           f41-archive-updates        325.7 KiB
+ policycoreutils-python-utils noarch 3.7-8.fc41           f41-archive-updates         94.2 KiB
+ pulseaudio-libs              x86_64 17.0-2.fc41          f41-archive-releases         3.4 MiB
+ pulseaudio-libs-glib2        x86_64 17.0-2.fc41          f41-archive-releases        19.8 KiB
+ pyproject-rpm-macros         noarch 1.18.5-1.fc41        f41-archive-updates        115.0 KiB
+ python-rpm-macros            noarch 3.13-5.fc41          f41-archive-updates         22.1 KiB
+ python3-audit                x86_64 4.1.1-1.fc41         f41-archive-updates        258.9 KiB
+ python3-distro               noarch 1.9.0-5.fc41         f41-archive-releases       198.7 KiB
+ python3-dnf                  noarch 4.24.0-1.fc41        f41-archive-updates          2.7 MiB
+ python3-hawkey               x86_64 0.75.0-1.fc41        f41-archive-updates        306.4 KiB
+ python3-libcomps             x86_64 0.1.22-1.fc41        f41-archive-updates        143.4 KiB
+ python3-libdnf               x86_64 0.75.0-1.fc41        f41-archive-updates          3.8 MiB
+ python3-libselinux           x86_64 3.7-5.fc41           f41-archive-releases       609.9 KiB
+ python3-libsemanage          x86_64 3.7-2.fc41           f41-archive-releases       402.3 KiB
+ python3-packaging            noarch 24.2-3.fc41          f41-archive-updates        558.3 KiB
+ python3-policycoreutils      noarch 3.7-8.fc41           f41-archive-updates          5.8 MiB
+ python3-rpm                  x86_64 4.20.1-1.fc41        f41-archive-updates        175.3 KiB
+ python3-rpm-generators       noarch 14-11.fc41           f41-archive-releases        81.7 KiB
+ python3-rpm-macros           noarch 3.13-5.fc41          f41-archive-updates          6.4 KiB
+ python3-setools              x86_64 4.5.1-6.fc41         f41-archive-updates          2.9 MiB
+ qubes-db-libs                x86_64 4.3.4-1.fc41         qubes-dom0-current-testing  23.5 KiB
+ qubes-utils-libs             x86_64 4.3.20-1.fc41        qubes-dom0-current-testing  51.1 KiB
+ rpm-plugin-selinux           x86_64 4.20.1-1.fc41        f41-archive-updates         16.0 KiB
+ rpm-sign-libs                x86_64 4.20.1-1.fc41        f41-archive-updates         39.4 KiB
+ selinux-policy-targeted      noarch 41.47-1.fc41         f41-archive-updates         18.8 MiB
+ shared-mime-info             x86_64 2.3-6.fc41           f41-archive-releases         5.2 MiB
+ sysprof-capture-devel        x86_64 47.2-1.fc41          f41-archive-updates        252.8 KiB
+ tpm2-tss                     x86_64 4.1.3-3.fc41         f41-archive-releases         1.6 MiB
+ xcb-util                     x86_64 0.4.1-6.fc41         f41-archive-releases        30.4 KiB
+ xen-libs                     x86_64 2001:4.19.6-7.fc41   qubes-dom0-current-testing   1.7 MiB
+ xen-licenses                 x86_64 2001:4.19.6-7.fc41   qubes-dom0-current-testing 243.1 KiB
+ xorg-x11-proto-devel         noarch 2024.1-3.fc41        f41-archive-releases         1.7 MiB
+ yajl                         x86_64 2.1.0-24.fc41        f41-archive-releases        90.6 KiB
+ zlib-ng-compat-devel         x86_64 2.2.3-2.fc41         f41-archive-updates        107.0 KiB
+
+Transaction Summary:
+ Installing:       174 packages
+
+[  1/176] Verify package files          100% |   1.0 KiB/s | 174.0   B |  00m00s
+[  2/176] Prepare transaction           100% |   1.4 KiB/s | 174.0   B |  00m00s
+[  3/176] Installing xorg-x11-proto-dev 100% | 127.3 MiB/s |   1.8 MiB |  00m00s
+[  4/176] Installing libgpg-error-0:1.5 100% | 174.9 MiB/s | 895.4 KiB |  00m00s
+[  5/176] Installing python-rpm-macros- 100% |   0.0   B/s |  22.8 KiB |  00m00s
+[  6/176] Installing libjpeg-turbo-0:3. 100% | 253.5 MiB/s | 778.7 KiB |  00m00s
+[  7/176] Installing cmake-filesystem-0 100% |   2.4 MiB/s |   7.3 KiB |  00m00s
+[  8/176] Installing zlib-ng-compat-dev 100% | 106.0 MiB/s | 108.5 KiB |  00m00s
+[  9/176] Installing libogg-2:1.3.5-9.f 100% |  49.8 MiB/s |  51.0 KiB |  00m00s
+[ 10/176] Installing libjpeg-turbo-deve 100% | 173.6 MiB/s | 355.5 KiB |  00m00s
+[ 11/176] Installing python3-rpm-macros 100% |  53.6 KiB/s |   6.7 KiB |  00m00s
+[ 12/176] Installing tpm2-tss-0:4.1.3-3 100% |  83.2 MiB/s |   1.6 MiB |  00m00s
+[ 13/176] Installing libwebp-0:1.5.0-1. 100% |  79.9 MiB/s | 818.6 KiB |  00m00s
+[ 14/176] Installing python3-packaging- 100% | 111.4 MiB/s | 570.6 KiB |  00m00s
+[ 15/176] Installing shared-mime-info-0 100% |  29.0 MiB/s |   2.6 MiB |  00m00s
+[ 16/176] Installing libdnf-0:0.75.0-1. 100% |  39.3 MiB/s |   2.2 MiB |  00m00s
+[ 17/176] Installing python3-libdnf-0:0 100% |  31.5 MiB/s |   3.8 MiB |  00m00s
+[ 18/176] Installing python3-libselinux 100% | 119.8 MiB/s | 613.6 KiB |  00m00s
+[ 19/176] Installing checkpolicy-0:3.7- 100% | 214.3 MiB/s |   1.5 MiB |  00m00s
+[ 20/176] Installing libXau-0:1.0.11-7. 100% |  33.4 MiB/s |  68.4 KiB |  00m00s
+[ 21/176] Installing libxcb-0:1.17.0-3. 100% |  84.9 MiB/s |   1.2 MiB |  00m00s
+[ 22/176] Installing libpng-2:1.6.40-4. 100% |  60.3 MiB/s | 247.1 KiB |  00m00s
+[ 23/176] Installing gdk-pixbuf2-0:2.42 100% | 210.5 MiB/s |   2.5 MiB |  00m00s
+[ 24/176] Installing libnotify-0:0.8.7- 100% |  43.7 MiB/s | 134.3 KiB |  00m00s
+[ 25/176] Installing libpng-devel-2:1.6 100% |  48.0 MiB/s | 885.4 KiB |  00m00s
+[ 26/176] Installing xcb-util-0:0.4.1-6 100% |  31.0 MiB/s |  31.8 KiB |  00m00s
+[ 27/176] Installing libXau-devel-0:1.0 100% |   1.3 MiB/s |   8.2 KiB |  00m00s
+[ 28/176] Installing libxcb-devel-0:1.1 100% |  95.9 MiB/s |   3.1 MiB |  00m00s
+[ 29/176] Installing python3-libsemanag 100% |  98.6 MiB/s | 403.7 KiB |  00m00s
+[ 30/176] Installing python3-hawkey-0:0 100% |  60.4 MiB/s | 309.3 KiB |  00m00s
+[ 31/176] Installing python3-rpm-genera 100% |  81.0 MiB/s |  82.9 KiB |  00m00s
+[ 32/176] Installing libwebp-devel-0:1. 100% |  40.7 MiB/s | 124.9 KiB |  00m00s
+[ 33/176] Installing ima-evm-utils-libs 100% |  60.6 MiB/s |  62.1 KiB |  00m00s
+[ 34/176] Installing pyproject-rpm-macr 100% |   1.9 MiB/s | 117.0 KiB |  00m00s
+[ 35/176] Installing flac-libs-0:1.4.3- 100% |  82.6 MiB/s | 677.0 KiB |  00m00s
+[ 36/176] Installing libvorbis-1:1.3.7- 100% | 102.1 MiB/s | 836.2 KiB |  00m00s
+[ 37/176] Installing libassuan-0:2.5.7- 100% |  53.9 MiB/s | 165.6 KiB |  00m00s
+[ 38/176] Installing libgcrypt-0:1.11.0 100% | 154.2 MiB/s |   1.5 MiB |  00m00s
+[ 39/176] Installing libksba-0:1.6.7-2. 100% |  39.2 MiB/s | 401.0 KiB |  00m00s
+[ 40/176] Installing npth-0:1.7-2.fc41. 100% |   9.9 MiB/s |  50.7 KiB |  00m00s
+[ 41/176] Installing gnupg2-0:2.4.5-3.f 100% | 127.2 MiB/s |   9.5 MiB |  00m00s
+[ 42/176] Installing libfsverity-0:1.6- 100% |  10.9 MiB/s |  33.6 KiB |  00m00s
+[ 43/176] Installing rpm-sign-libs-0:4. 100% |  13.1 MiB/s |  40.2 KiB |  00m00s
+[ 44/176] Installing python3-rpm-0:4.20 100% |  29.1 MiB/s | 179.1 KiB |  00m00s
+[ 45/176] Installing libblkid-devel-0:2 100% |  15.0 MiB/s |  46.0 KiB |  00m00s
+[ 46/176] Installing liblerc-0:4.0.0-8. 100% |  85.0 MiB/s | 609.0 KiB |  00m00s
+[ 47/176] Installing libzstd-devel-0:1. 100% |  40.8 MiB/s | 208.8 KiB |  00m00s
+[ 48/176] Installing libcomps-0:0.1.22- 100% |  51.4 MiB/s | 210.7 KiB |  00m00s
+[ 49/176] Installing python3-libcomps-0 100% |  35.6 MiB/s | 145.9 KiB |  00m00s
+[ 50/176] Installing libnl3-0:3.11.0-1. 100% |  80.6 MiB/s |   1.0 MiB |  00m00s
+[ 51/176] Installing xen-licenses-2001: 100% |  81.8 MiB/s | 251.4 KiB |  00m00s
+[ 52/176] Installing jbigkit-libs-0:2.1 100% |  38.9 MiB/s | 119.6 KiB |  00m00s
+[ 53/176] Installing libtiff-0:4.6.0-6. 100% |  98.4 MiB/s | 604.3 KiB |  00m00s
+[ 54/176] Installing libtiff-devel-0:4. 100% | 140.6 MiB/s | 720.0 KiB |  00m00s
+[ 55/176] Installing pcre2-utf32-0:10.4 100% | 109.9 MiB/s | 562.8 KiB |  00m00s
+[ 56/176] Installing pcre2-utf16-0:10.4 100% |  96.2 MiB/s | 590.9 KiB |  00m00s
+[ 57/176] Installing pcre2-devel-0:10.4 100% | 249.4 MiB/s |   2.0 MiB |  00m00s
+[ 58/176] Installing libsepol-devel-0:3 100% |  15.6 MiB/s | 127.8 KiB |  00m00s
+[ 59/176] Installing libselinux-devel-0 100% |  31.5 MiB/s | 161.2 KiB |  00m00s
+[ 60/176] Installing libmount-devel-0:2 100% |  31.5 MiB/s |  64.5 KiB |  00m00s
+[ 61/176] Installing libffi-devel-0:3.4 100% |  17.0 MiB/s |  34.8 KiB |  00m00s
+[ 62/176] Installing sysprof-capture-de 100% |  49.9 MiB/s | 255.7 KiB |  00m00s
+[ 63/176] Installing glib2-devel-0:2.82 100% | 163.8 MiB/s |  15.7 MiB |  00m00s
+[ 64/176] Installing gdk-pixbuf2-devel- 100% | 256.0 MiB/s |   2.3 MiB |  00m00s
+[ 65/176] Installing libX11-xcb-0:1.8.1 100% |  15.5 MiB/s |  15.9 KiB |  00m00s
+[ 66/176] Installing opus-0:1.5.2-2.fc4 100% | 100.8 MiB/s | 412.8 KiB |  00m00s
+[ 67/176] Installing mpg123-libs-0:1.32 100% | 158.0 MiB/s | 808.9 KiB |  00m00s
+[ 68/176] Installing dnf-data-0:4.24.0- 100% |  13.6 MiB/s |  41.8 KiB |  00m00s
+[ 69/176] Installing python3-dnf-0:4.24 100% | 124.9 MiB/s |   2.7 MiB |  00m00s
+[ 70/176] Installing python3-audit-0:4. 100% |  84.9 MiB/s | 260.7 KiB |  00m00s
+[ 71/176] Installing libselinux-utils-0 100% |  43.8 MiB/s | 358.4 KiB |  00m00s
+[ 72/176] Installing policycoreutils-0: 100% |  18.5 MiB/s | 737.3 KiB |  00m00s
+[ 73/176] Installing selinux-policy-0:4 100% | 487.3 KiB/s |  33.1 KiB |  00m00s
+[ 74/176] Installing selinux-policy-tar 100% |  98.6 MiB/s |  14.9 MiB |  00m00s
+[ 75/176] Installing python3-distro-0:1 100% |  66.1 MiB/s | 203.1 KiB |  00m00s
+[ 76/176] Installing qubes-db-libs-0:4. 100% |   7.9 MiB/s |  24.1 KiB |  00m00s
+[ 77/176] Installing qubes-utils-libs-0 100% |   2.2 MiB/s |  52.2 KiB |  00m00s
+[ 78/176] Installing libuuid-devel-0:2. 100% |  42.8 MiB/s |  43.8 KiB |  00m00s
+[ 79/176] Installing yajl-0:2.1.0-24.fc 100% |   2.5 MiB/s |  93.1 KiB |  00m00s
+[ 80/176] Installing xen-libs-2001:4.19 100% |  55.6 MiB/s |   1.7 MiB |  00m00s
+[ 81/176] Installing qubes-libvchan-xen 100% |  23.5 MiB/s |  24.1 KiB |  00m00s
+[ 82/176] Installing libX11-common-0:1. 100% |  49.5 MiB/s |   1.2 MiB |  00m00s
+[ 83/176] Installing libX11-0:1.8.11-1. 100% | 128.2 MiB/s |   1.3 MiB |  00m00s
+[ 84/176] Installing libX11-devel-0:1.8 100% | 101.7 MiB/s |   1.1 MiB |  00m00s
+[ 85/176] Installing libXext-0:1.3.6-2. 100% |  89.2 MiB/s |  91.3 KiB |  00m00s
+[ 86/176] Installing libXrender-0:0.9.1 100% |  24.4 MiB/s |  50.0 KiB |  00m00s
+[ 87/176] Installing libXrandr-0:1.5.4- 100% |  51.9 MiB/s |  53.1 KiB |  00m00s
+[ 88/176] Installing libXrender-devel-0 100% |  24.9 MiB/s |  51.0 KiB |  00m00s
+[ 89/176] Installing libXext-devel-0:1. 100% |  21.7 MiB/s | 110.9 KiB |  00m00s
+[ 90/176] Installing lame-libs-0:3.100- 100% | 597.1 MiB/s |   1.2 MiB |  00m00s
+[ 91/176] Installing gsm-0:1.0.22-7.fc4 100% |  17.2 MiB/s |  70.4 KiB |  00m00s
+[ 92/176] Installing libsndfile-0:1.2.2 100% | 104.6 MiB/s | 535.6 KiB |  00m00s
+[ 93/176] Installing m4-0:1.4.19-10.fc4 100% |  65.0 MiB/s | 599.2 KiB |  00m00s
+[ 94/176] Installing python3-setuptools 100% |  93.9 MiB/s |   7.3 MiB |  00m00s
+[ 95/176] Installing python3-setools-0: 100% |  92.3 MiB/s |   3.0 MiB |  00m00s
+[ 96/176] Installing python3-policycore 100% | 163.5 MiB/s |   5.9 MiB |  00m00s
+[ 97/176] Installing policycoreutils-py 100% |  95.5 MiB/s |  97.8 KiB |  00m00s
+[ 98/176] Installing policycoreutils-de 100% |  40.1 MiB/s | 328.4 KiB |  00m00s
+[ 99/176] Installing selinux-policy-dev 100% | 110.1 MiB/s |  23.1 MiB |  00m00s
+[100/176] Installing libasyncns-0:0.8-2 100% |  11.8 MiB/s |  60.6 KiB |  00m00s
+[101/176] Installing dbus-libs-1:1.14.1 100% |  36.1 MiB/s | 370.0 KiB |  00m00s
+[102/176] Installing pulseaudio-libs-0: 100% | 154.0 MiB/s |   3.4 MiB |  00m00s
+[103/176] Installing pulseaudio-libs-gl 100% |   6.7 MiB/s |  20.5 KiB |  00m00s
+[104/176] Installing libconfig-0:1.7.3- 100% |  31.2 MiB/s | 223.7 KiB |  00m00s
+[105/176] Installing ncurses-0:6.5-2.20 100% |   6.1 MiB/s | 633.9 KiB |  00m00s
+[106/176] Installing groff-base-0:1.23. 100% |  54.6 MiB/s |   3.9 MiB |  00m00s
+[107/176] Installing perl-Digest-0:1.20 100% |   6.0 MiB/s |  37.1 KiB |  00m00s
+[108/176] Installing perl-Digest-MD5-0: 100% |  60.2 MiB/s |  61.7 KiB |  00m00s
+[109/176] Installing perl-B-0:1.89-517. 100% |  25.8 MiB/s | 501.4 KiB |  00m00s
+[110/176] Installing perl-FileHandle-0: 100% |   2.4 MiB/s |   9.8 KiB |  00m00s
+[111/176] Installing perl-MIME-Base32-0 100% |  31.4 MiB/s |  32.2 KiB |  00m00s
+[112/176] Installing perl-Data-Dumper-0 100% |   9.2 MiB/s | 113.6 KiB |  00m00s
+[113/176] Installing perl-libnet-0:3.15 100% |  28.8 MiB/s | 294.7 KiB |  00m00s
+[114/176] Installing perl-AutoLoader-0: 100% |   2.9 MiB/s |  20.9 KiB |  00m00s
+[115/176] Installing perl-IO-Socket-IP- 100% |   8.3 MiB/s | 102.2 KiB |  00m00s
+[116/176] Installing perl-URI-0:5.30-1. 100% |   9.4 MiB/s | 269.5 KiB |  00m00s
+[117/176] Installing perl-Text-Tabs+Wra 100% |   5.8 MiB/s |  23.9 KiB |  00m00s
+[118/176] Installing perl-Pod-Escapes-1 100% |   8.4 MiB/s |  25.9 KiB |  00m00s
+[119/176] Installing perl-if-0:0.61.000 100% |   1.5 MiB/s |   6.2 KiB |  00m00s
+[120/176] Installing perl-Time-Local-2: 100% |  23.0 MiB/s |  70.6 KiB |  00m00s
+[121/176] Installing perl-Net-SSLeay-0: 100% |  26.2 MiB/s |   1.4 MiB |  00m00s
+[122/176] Installing perl-File-Path-0:2 100% |   0.0   B/s |  64.5 KiB |  00m00s
+[123/176] Installing perl-locale-0:1.12 100% |   1.1 MiB/s |   6.9 KiB |  00m00s
+[124/176] Installing perl-IO-Socket-SSL 100% |  27.6 MiB/s | 707.4 KiB |  00m00s
+[125/176] Installing perl-Term-ANSIColo 100% |  96.9 MiB/s |  99.2 KiB |  00m00s
+[126/176] Installing perl-Term-Cap-0:1. 100% |   2.7 MiB/s |  30.6 KiB |  00m00s
+[127/176] Installing perl-Pod-Simple-1: 100% |  26.5 MiB/s | 570.5 KiB |  00m00s
+[128/176] Installing perl-POSIX-0:2.20- 100% |  25.7 MiB/s | 236.4 KiB |  00m00s
+[129/176] Installing perl-File-Temp-1:0 100% |  22.9 MiB/s | 164.1 KiB |  00m00s
+[130/176] Installing perl-IPC-Open3-0:1 100% |   2.3 MiB/s |  23.3 KiB |  00m00s
+[131/176] Installing perl-Class-Struct- 100% |   0.0   B/s |  25.9 KiB |  00m00s
+[132/176] Installing perl-HTTP-Tiny-0:0 100% | 152.8 MiB/s | 156.4 KiB |  00m00s
+[133/176] Installing perl-Socket-4:2.03 100% |   6.2 MiB/s | 126.1 KiB |  00m00s
+[134/176] Installing perl-Symbol-0:1.09 100% | 802.1 KiB/s |   7.2 KiB |  00m00s
+[135/176] Installing perl-SelectSaver-0 100% | 644.5 KiB/s |   2.6 KiB |  00m00s
+[136/176] Installing perl-File-stat-0:1 100% |   6.4 MiB/s |  13.1 KiB |  00m00s
+[137/176] Installing perl-podlators-1:6 100% |  10.1 MiB/s | 321.4 KiB |  00m00s
+[138/176] Installing perl-Pod-Perldoc-0 100% |  12.7 MiB/s | 169.3 KiB |  00m00s
+[139/176] Installing perl-Text-ParseWor 100% |   3.6 MiB/s |  14.6 KiB |  00m00s
+[140/176] Installing perl-Fcntl-0:1.18- 100% |   9.8 MiB/s |  50.1 KiB |  00m00s
+[141/176] Installing perl-base-0:2.27-5 100% |   1.8 MiB/s |  12.9 KiB |  00m00s
+[142/176] Installing perl-mro-0:1.29-51 100% |   3.5 MiB/s |  46.7 KiB |  00m00s
+[143/176] Installing perl-overloading-0 100% |   1.4 MiB/s |   5.5 KiB |  00m00s
+[144/176] Installing perl-IO-0:1.55-517 100% |   4.7 MiB/s | 155.4 KiB |  00m00s
+[145/176] Installing perl-Pod-Usage-4:2 100% |  21.1 MiB/s |  86.3 KiB |  00m00s
+[146/176] Installing perl-constant-0:1. 100% |   4.5 MiB/s |  27.4 KiB |  00m00s
+[147/176] Installing perl-parent-1:0.24 100% |   3.5 MiB/s |  10.7 KiB |  00m00s
+[148/176] Installing perl-File-Basename 100% |   4.7 MiB/s |  14.6 KiB |  00m00s
+[149/176] Installing perl-Errno-0:1.38- 100% |   4.3 MiB/s |   8.7 KiB |  00m00s
+[150/176] Installing perl-MIME-Base64-0 100% |   4.3 MiB/s |  48.4 KiB |  00m00s
+[151/176] Installing perl-vars-0:1.05-5 100% |   1.4 MiB/s |   4.3 KiB |  00m00s
+[152/176] Installing perl-Scalar-List-U 100% |  16.6 MiB/s | 152.6 KiB |  00m00s
+[153/176] Installing perl-Getopt-Std-0: 100% |  11.5 MiB/s |  11.7 KiB |  00m00s
+[154/176] Installing perl-overload-0:1. 100% |  17.6 MiB/s |  71.9 KiB |  00m00s
+[155/176] Installing perl-Storable-1:3. 100% |  38.1 MiB/s | 234.0 KiB |  00m00s
+[156/176] Installing perl-Getopt-Long-1 100% |  12.0 MiB/s | 147.2 KiB |  00m00s
+[157/176] Installing perl-Exporter-0:5. 100% |  18.1 MiB/s |  55.6 KiB |  00m00s
+[158/176] Installing perl-Carp-0:1.54-5 100% |  46.6 MiB/s |  47.7 KiB |  00m00s
+[159/176] Installing perl-PathTools-0:3 100% |  26.3 MiB/s | 188.6 KiB |  00m00s
+[160/176] Installing perl-DynaLoader-0: 100% |   2.9 MiB/s |  32.5 KiB |  00m00s
+[161/176] Installing perl-Encode-4:3.21 100% | 196.6 MiB/s |   4.7 MiB |  00m00s
+[162/176] Installing perl-libs-4:5.40.3 100% | 162.4 MiB/s |   9.9 MiB |  00m00s
+[163/176] Installing perl-interpreter-4 100% |  40.4 MiB/s | 124.2 KiB |  00m00s
+[164/176] Installing help2man-0:1.49.3- 100% | 207.7 MiB/s | 425.4 KiB |  00m00s
+[165/176] Installing libconfig-devel-0: 100% |  92.2 MiB/s | 377.5 KiB |  00m00s
+[166/176] Installing pulseaudio-libs-de 100% | 618.6 MiB/s |   4.9 MiB |  00m00s
+[167/176] Installing libXrandr-devel-0: 100% |   0.0   B/s |  24.7 KiB |  00m00s
+[168/176] Installing qubes-libvchan-xen 100% |   1.9 MiB/s |   3.9 KiB |  00m00s
+[169/176] Installing xen-devel-2001:4.1 100% |  91.7 MiB/s |   1.4 MiB |  00m00s
+[170/176] Installing qubes-utils-devel- 100% |  15.6 MiB/s |  16.0 KiB |  00m00s
+[171/176] Installing qubes-db-devel-0:4 100% |   9.5 MiB/s |   9.7 KiB |  00m00s
+[172/176] Installing libnotify-devel-0: 100% | 110.0 MiB/s | 563.2 KiB |  00m00s
+[173/176] Installing python3-devel-0:3. 100% |  83.1 MiB/s |   1.8 MiB |  00m00s
+[174/176] Installing xcb-util-devel-0:0 100% |   4.5 MiB/s |  13.7 KiB |  00m00s
+[175/176] Installing rpm-plugin-selinux 100% |  16.6 MiB/s |  17.0 KiB |  00m00s
+[176/176] Installing qubes-gui-common-d 100% |   1.2 KiB/s |  11.7 KiB |  00m10s
+Package "gcc-14.3.1-4.fc41.x86_64" is already installed.
+Package "help2man-1.49.3-6.fc41.noarch" is already installed.
+Package "libXrandr-devel-1.5.4-4.fc41.x86_64" is already installed.
+Package "libconfig-devel-1.7.3-9.fc41.x86_64" is already installed.
+Package "libnotify-devel-0.8.7-1.fc41.x86_64" is already installed.
+Package "libpng-devel-2:1.6.40-4.fc41.x86_64" is already installed.
+Package "libX11-devel-1.8.11-1.fc41.x86_64" is already installed.
+Package "libX11-devel-1.8.11-1.fc41.x86_64" is already installed.
+Package "libxcb-devel-1.17.0-3.fc41.x86_64" is already installed.
+Package "xcb-util-devel-0.4.1-6.fc41.x86_64" is already installed.
+Package "libxcb-devel-1.17.0-3.fc41.x86_64" is already installed.
+Package "pulseaudio-libs-devel-17.0-2.fc41.x86_64" is already installed.
+Package "python3-devel-3.13.9-1.fc41.x86_64" is already installed.
+Package "python3-setuptools-69.2.0-10.fc41.noarch" is already installed.
+Package "qubes-libvchan-xen-4.2.8-1.fc41.x86_64" is already installed.
+Package "qubes-libvchan-xen-devel-4.2.8-1.fc41.x86_64" is already installed.
+Package "qubes-db-devel-4.3.4-1.fc41.x86_64" is already installed.
+Package "qubes-gui-common-devel-4.3.1-1.fc41.noarch" is already installed.
+Package "qubes-libvchan-xen-devel-4.2.8-1.fc41.x86_64" is already installed.
+Package "qubes-utils-devel-4.3.20-1.fc41.x86_64" is already installed.
+Package "selinux-policy-41.47-1.fc41.noarch" is already installed.
+Package "selinux-policy-devel-41.47-1.fc41.noarch" is already installed.
+Package "xen-devel-2001:4.19.6-7.fc41.x86_64" is already installed.
+
+Package             Arch   Version          Repository                Size
+Installing:
+ systemd            x86_64 256.17-1.fc41    f41-archive-updates   16.4 MiB
+Installing dependencies:
+ dbus               x86_64 1:1.14.10-4.fc41 f41-archive-releases   0.0   B
+ dbus-broker        x86_64 36-5.fc41        f41-archive-updates  386.8 KiB
+ dbus-common        noarch 1:1.14.10-4.fc41 f41-archive-releases  11.2 KiB
+ libseccomp         x86_64 2.5.5-2.fc41     f41-archive-releases 173.3 KiB
+ systemd-pam        x86_64 256.17-1.fc41    f41-archive-updates    1.1 MiB
+ systemd-rpm-macros noarch 256.17-1.fc41    f41-archive-updates   10.7 KiB
+
+Transaction Summary:
+ Installing:         7 packages
+
+[1/9] Verify package files              100% | 291.0   B/s |   7.0   B |  00m00s
+[2/9] Prepare transaction               100% | 148.0   B/s |   7.0   B |  00m00s
+[3/9] Installing dbus-common-1:1.14.10- 100% | 222.1 KiB/s |  13.6 KiB |  00m00s
+[4/9] Installing dbus-broker-0:36-5.fc4 100% |  29.2 MiB/s | 389.2 KiB |  00m00s
+[5/9] Installing dbus-1:1.14.10-4.fc41. 100% |   0.0   B/s | 124.0   B |  00m00s
+[6/9] Installing libseccomp-0:2.5.5-2.f 100% |  42.8 MiB/s | 175.2 KiB |  00m00s
+[7/9] Installing systemd-pam-0:256.17-1 100% | 155.0 MiB/s |   1.1 MiB |  00m00s
+[8/9] Installing systemd-0:256.17-1.fc4 100% |  23.1 MiB/s |  16.6 MiB |  00m01s
+>>> Running %post scriptlet: systemd-0:256.17-1.fc41.x86_64                     
+>>> Finished %post scriptlet: systemd-0:256.17-1.fc41.x86_64                    
+>>> Scriptlet output:                                                           
+>>> Creating group 'systemd-journal' with GID 190.                              
+>>> Creating group 'systemd-oom' with GID 999.                                  
+>>> Creating user 'systemd-oom' (systemd Userspace OOM Killer) with UID 999 and 
+>>>                                                                             
+[9/9] Installing systemd-rpm-macros-0:2 100% |   9.0 KiB/s |  11.2 KiB |  00m01s
+gcc-14.3.1-4.fc41.x86_64
+binutils-2.43.1-14.fc41.x86_64
+glibc-2.40-28.fc41.x86_64
+redhat-rpm-config-294-1.fc41.noarch
+annobin-plugin-gcc-12.69-1.fc41.x86_64
+xen-devel-4.19.6-7.fc41.x86_64
+xen-libs-4.19.6-7.fc41.x86_64
+qubes-libvchan-xen-devel-4.2.8-1.fc41.x86_64
+qubes-libvchan-xen-4.2.8-1.fc41.x86_64
+qubes-gui-common-devel-4.3.1-1.fc41.noarch
+qubes-db-devel-4.3.4-1.fc41.x86_64
+qubes-utils-devel-4.3.20-1.fc41.x86_64
+libconfig-devel-1.7.3-9.fc41.x86_64
+libnotify-devel-0.8.7-1.fc41.x86_64
+
+### 17:32:16 patch: gui-0001-gui-common-ask-for-vchan-read-events-only-when-the-r.patch sha256 76ec16dd5cb13049ee521ac92ea7f163c6f1c7d39e8ec077f575a57272d1da90
+Checking patch .gitignore...
+Checking patch gui-common/Makefile...
+Checking patch gui-common/tests/libvchan.h...
+Checking patch gui-common/tests/test-txrx-vchan.c...
+Checking patch gui-common/txrx-vchan.c...
+Checking patch gui-daemon/Makefile...
+patching file .gitignore
+patching file gui-common/Makefile
+patching file gui-common/tests/libvchan.h
+patching file gui-common/tests/test-txrx-vchan.c
+patching file gui-common/txrx-vchan.c
+patching file gui-daemon/Makefile
+RESULT: applies to v4.3.20 with git apply --check and patch --fuzz=0
+
+### 17:32:16 rpmbuild -ba, stock (spec changes: logs/spec-stock.diff)
+stock: rpmbuild ok; compiler warnings in the log: 0
+
+### 17:32:36 rpmbuild -ba, patched (spec changes: logs/spec-patched.diff)
+patched: rpmbuild ok; compiler warnings in the log: 0
+
+### 17:32:56 model test (gui-common/tests of the patch, make -C gui-common check) with gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+Files /work/cmp/tag/qubes-gui-daemon-4.3.20/.gitignore and /work/t-before/.gitignore differ
+Files /work/cmp/tag/qubes-gui-daemon-4.3.20/gui-common/Makefile and /work/t-before/gui-common/Makefile differ
+Only in /work/t-before/gui-common: tests
+# compiler: gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4); warnings are errors (-Wall -Wextra -Werror -Werror=missing-prototypes)
+# before = v4.3.20 + the patch's test files and gui-common/Makefile only; after = v4.3.20 + the whole patch
+MODEL before-strict xen: exit 1; 0 ok, 0 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+MODEL before-strict socket: exit 1; 0 ok, 0 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+MODEL before-recover xen: exit 1; 4 ok, 3 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+      1000 messages: 3000 event requests, 1000 events from the agent
+    FAIL: ring with room: no event from the agent per message: the agent sent 1000 events (1.00 per message)
+    FAIL: ring with room: no event from the agent per message: 3000 event requests (3.00 per message)
+      seed 1: 1097648 bytes, 18143 writes (0 partial), 33864 event requests, 18140 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (0 partial), 34531 event requests, 18750 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (0 partial), 33983 event requests, 18278 events from the agent
+    FAIL: agent closes the vchan, new message: vchan_at_eof is called: the daemon exited instead of returning to its main loop
+MODEL before-recover socket: exit 1; 5 ok, 1 FAIL, 1 runtime errors
+    double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+      1000 messages: 0 event requests, 0 events from the agent
+      seed 1: 1097648 bytes, 18143 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (0 partial), 0 event requests, 0 events from the agent
+    FAIL: agent closes the vchan, new message: vchan_at_eof is called: the daemon exited instead of returning to its main loop
+MODEL after-strict xen: exit 0; 6 ok, 0 FAIL, 0 runtime errors
+      1000 messages: 0 event requests, 0 events from the agent
+      seed 1: 1097648 bytes, 18143 writes (18139 partial), 33857 event requests, 18139 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (18749 partial), 34528 event requests, 18749 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (18277 partial), 33980 event requests, 18277 events from the agent
+    all tests passed
+MODEL after-strict socket: exit 0; 6 ok, 0 FAIL, 0 runtime errors
+      1000 messages: 0 event requests, 0 events from the agent
+      seed 1: 1097648 bytes, 18143 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 2: 1135231 bytes, 18751 writes (0 partial), 0 event requests, 0 events from the agent
+      seed 3: 1105599 bytes, 18279 writes (0 partial), 0 event requests, 0 events from the agent
+    all tests passed
+
+### 17:33:01 compare builds
+== sha256
+dbc928611de9af1ab51e73edc26baab748d7fe9e694e9213d744c93c5fdc2d04  distro/qubes-guid
+b15386be474ec4726ac296dcaac65b75ffd8d000fa30e16d10548228407dfb01  stock/qubes-guid.unmarked
+7ccd3d63c07d684a8e29f500af62ba26b832dc1a3e407880e12393c871b9aeec  patched/qubes-guid.unmarked
+== shipped vs stock rebuild
+NOT byte-identical: first difference at /out/distro/qubes-guid /out/stock/qubes-guid.unmarked differ: char 41, line 1
+DW_AT_producer distro/qubes-guid.debug: 7 GNU C17 14.3.1 20251022 (Red Hat 14.3.1-4) -m64 -march=x86-64 -mtune=generic -mtls-dialect=gnu2 -mno-omit-leaf-frame-pointer -g -g -O2 -O2 -fPIC -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -flto -ffat-lto-objects -fexceptions -fstack-protector-strong -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection=full -fno-omit-frame-pointe
+DW_AT_producer stock/qubes-guid.debug: 7 GNU C17 14.3.1 20251022 (Red Hat 14.3.1-4) -m64 -march=x86-64 -mtune=generic -mtls-dialect=gnu2 -mno-omit-leaf-frame-pointer -g -g -O2 -O2 -fPIC -fvisibility=hidden -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -flto -ffat-lto-objects -fexceptions -fstack-protector-strong -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection=full -fno-omit-frame-pointe
+build-id: shipped 4d6c77877c84a24546c4fa716ad93a7e6b957b30, stock 6d5b1fa83ca046c9711838b2cf4c2f8f3991c97d, patched f978b3ee920754d4f88e0f713d9a5d43171d90b4
+section differences:
+32c32
+< .gnu_debugdata 00087c
+---
+> .gnu_debugdata 000880
+.text bytes identical
+functions with the same size (symbols from both debuginfos): 77 of 77; differing: 
+masked disassembly (addresses and 3+ digit hex masked): 13237 vs 13237 lines, 0 differing
+dynamic symbols identical
+DT_NEEDED identical: libm.so.6 libX11-xcb.so.1 libX11.so.6 libxcb-shm.so.0 libxcb-util.so.1 libxcb.so.1 libvchan-xen.so.1 libpng16.so.16 libnotify.so.4 libgdk_pixbuf-2.0.so.0 libgio-2.0.so.0 libgobject-2.0.so.0 libglib-2.0.so.0 libconfig.so.11 libqubes-pure.so.0 libc.so.6 
+== stock rebuild vs patched rebuild
+  only stock imports: libvchan_buffer_space
+  only patched imports: libvchan_set_blocking
+BUILD_RC=1

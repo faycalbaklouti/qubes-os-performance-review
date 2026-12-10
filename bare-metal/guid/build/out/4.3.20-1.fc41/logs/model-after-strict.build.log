@@ -1,0 +1,4 @@
+make: Entering directory '/work/t-after/gui-common'
+cc -o tests/test-txrx-vchan-xen -g -O1 -Wall -Wextra -Werror -Werror=missing-prototypes -I../include -Itests -fsanitize=address,undefined -fno-sanitize-recover=all  -DBACKEND_VMM_xen tests/test-txrx-vchan.c txrx-vchan.c double-buffer.c 
+cc -o tests/test-txrx-vchan-socket -g -O1 -Wall -Wextra -Werror -Werror=missing-prototypes -I../include -Itests -fsanitize=address,undefined -fno-sanitize-recover=all  -DBACKEND_VMM_socket tests/test-txrx-vchan.c txrx-vchan.c double-buffer.c 
+make: Leaving directory '/work/t-after/gui-common'

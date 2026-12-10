@@ -1,0 +1,18 @@
+--- /work/srpm/gui-daemon.spec	2026-12-05 00:00:00.000000000 +0000
++++ /work/rpmbuild-patched/SPECS/gui-daemon.spec	2026-12-10 17:55:00.040751661 +0000
+@@ -68,6 +68,7 @@
+ BuildRequires:  selinux-policy-devel
+ 
+ Source0: %{name}-%{version}.tar.gz
++Patch0: gui-0001-gui-common-ask-for-vchan-read-events-only-when-the-r.patch
+ 
+ %description
+ The Qubes GUI virtualization infrastructure that needs to be installed in GuiVM.
+@@ -139,6 +140,7 @@
+ 
+ %prep
+ %setup -q
++%patch -P0 -p1
+ 
+ %build
+ %{?set_build_flags}

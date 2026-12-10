@@ -1,0 +1,22 @@
+== libvchan-xen.so.1 sha256 9430ec8560d1c6857672295e2a69abd63af7635d520fb729920d30574480be5d
+== libxenvchan.so.4.19.0 sha256 eb8a9241544ec895f78dda5524fee1920745b1431b39715b68a969d2364095d7
+== elfinfo.py symoff (the kit's method)
+libvchan_write 0x1e60
+libvchan_buffer_space 0x2310
+libvchan_set_blocking 0x1ef0
+libvchan_wait 0x1f50
+libvchan_data_ready 0x22f0
+libvchan_is_open 0x2330
+libxenvchan_write 0x2500
+libxenvchan_buffer_space 0x2340
+libxenvchan_wait 0x2390
+== cross-check with binutils (nm -D value, readelf LOAD segments)
+libvchan_buffer_space 0x2310
+libvchan_data_ready 0x22f0
+libvchan_is_open 0x2330
+libvchan_set_blocking 0x1ef0
+libvchan_wait 0x1f50
+libvchan_write 0x1e60
+libxenvchan_buffer_space 0x2340
+libxenvchan_wait 0x2390
+libxenvchan_write 0x2500

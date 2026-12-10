@@ -1,0 +1,14 @@
+vchan model: socket
+double-buffer.c:82:5: runtime error: null pointer passed as argument 2, which is declared to never be null
+  1000 messages: 0 event requests, 0 events from the agent
+ok: ring with room: no event from the agent per message
+  seed 1: 1097648 bytes, 18143 writes (0 partial), 0 event requests, 0 events from the agent
+ok: full ring: byte order, no blocking, no lost wakeup
+  seed 2: 1135231 bytes, 18751 writes (0 partial), 0 event requests, 0 events from the agent
+ok: full ring: byte order, no blocking, no lost wakeup
+  seed 3: 1105599 bytes, 18279 writes (0 partial), 0 event requests, 0 events from the agent
+ok: full ring: byte order, no blocking, no lost wakeup
+libvchan_is_eof
+ok: agent closes the vchan, ring full: vchan_at_eof is called
+EOF
+FAIL: agent closes the vchan, new message: vchan_at_eof is called: the daemon exited instead of returning to its main loop

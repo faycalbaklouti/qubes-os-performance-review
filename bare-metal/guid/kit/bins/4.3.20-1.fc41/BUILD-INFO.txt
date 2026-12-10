@@ -1,0 +1,30 @@
+VERSION_RELEASE=4.3.20-1.fc41
+SOURCE_TAG=v4.3.20
+SOURCE_COMMIT=0542143e1bafbab52230feb8bed8433d86672ff2
+SOURCE_TAG_SIGNATURE=verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies
+PATCH=build/patches/release4.3/gui-0001-gui-common-ask-for-vchan-read-events-only-when-the-r.patch sha256 76ec16dd5cb13049ee521ac92ea7f163c6f1c7d39e8ec077f575a57272d1da90
+COMPILER=COMPILER MATCH: the shipped debuginfo names 14.3.1 20251022 (Red Hat 14.3.1-4), the container's gcc
+SIGNATURES=3 of 3 RPMs (binary, SRPM, debuginfo) OK with key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+SOURCE_CHECK=SOURCE MATCH: the SRPM tarball qubes-gui-daemon-4.3.20.tar.gz has exactly the files of git archive v4.3.20 (apart from an extra .git entry: drwxr-xr-x qubes-gui-daemon-4.3.20/.git/)
+STOCK_VS_SHIPPED=NOT byte-identical: first difference at /out/distro/qubes-guid /out/stock/qubes-guid.unmarked differ: char 41, line 1
+STOCK_VS_SHIPPED=.text bytes identical
+STOCK_VS_SHIPPED=LOADDIFF program headers identical; 21 of 101793 loaded bytes differ, in 2 range(s): 0x28-0x29 (ELF header); 0x378-0x38c (.note.gnu.build-id)
+STOCK_VS_SHIPPED=functions with the same size (symbols from both debuginfos): 77 of 77; differing: 
+STOCK_VS_SHIPPED=masked disassembly (addresses and 3+ digit hex masked): 13237 vs 13237 lines, 0 differing
+STOCK_VS_SHIPPED=dynamic symbols identical
+STOCK_VS_SHIPPED=DT_NEEDED identical: libm.so.6 libX11-xcb.so.1 libX11.so.6 libxcb-shm.so.0 libxcb-util.so.1 libxcb.so.1 libvchan-xen.so.1 libpng16.so.16 libnotify.so.4 libgdk_pixbuf-2.0.so.0 libgio-2.0.so.0 libgobject-2.0.so.0 libglib-2.0.so.0 libconfig.so.11 libqubes-pure.so.0 libc.so.6 
+STOCK_VS_PATCHED=only stock imports: libvchan_buffer_space
+STOCK_VS_PATCHED=only patched imports: libvchan_set_blocking
+STOCK_VS_PATCHED=functions whose size differs (symbols from the debuginfo):
+STOCK_VS_PATCHED=process_xevent_core.constprop.0: 6457 -> 6473 bytes
+STOCK_VS_PATCHED=write_data.isra.0: 679 -> 721 bytes
+STOCK_VS_PATCHED=(2 function(s) differ)
+STOCK_VS_PATCHED=calls into libvchan in the stock build:  1 libvchan_buffer_space; 1 libvchan_client_init; 1 libvchan_close; 2 libvchan_data_ready; 1 libvchan_fd_for_select; 2 libvchan_is_open; 1 libvchan_read; 1 libvchan_wait; 1 libvchan_write;
+STOCK_VS_PATCHED=calls into libvchan in the patched build:  1 libvchan_client_init; 1 libvchan_close; 2 libvchan_data_ready; 1 libvchan_fd_for_select; 3 libvchan_is_open; 1 libvchan_read; 2 libvchan_set_blocking; 1 libvchan_wait; 1 libvchan_write;
+MARKER=stock: marked binary = unmarked binary (112016 bytes, identical prefix) + 296 marker bytes; grep finds: PERF2GUID-ARM=stock 
+MARKER=patched: marked binary = unmarked binary (112008 bytes, identical prefix) + 426 marker bytes; grep finds: PERF2GUID-ARM=patched 
+SMOKE=SMOKE distro/qubes-guid: --help exit 0, first line: Usage: qubes-guid -d domain_id -N domain_name [options]; unresolved libraries: 0
+SMOKE=SMOKE stock/qubes-guid: --help exit 0, first line: Usage: qubes-guid -d domain_id -N domain_name [options]; unresolved libraries: 0
+SMOKE=SMOKE patched/qubes-guid: --help exit 0, first line: Usage: qubes-guid -d domain_id -N domain_name [options]; unresolved libraries: 0
+MODEL_TEST=6 runs, see build/out/4.3.20-1.fc41/model-test.txt
+BUILD_LOGS=build/out/4.3.20-1.fc41/logs/

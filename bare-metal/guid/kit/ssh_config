@@ -1,0 +1,9 @@
+# The bare-metal dom0 as "perf2bm-dom0", with the key and known_hosts that the host notes name (paths on the AWS lab host).
+Host perf2bm-dom0
+    HostName <server-net>
+    User root
+    IdentityFile <lab-run>/install/secrets/<key>
+    IdentitiesOnly yes
+    UserKnownHostsFile <lab-run>/install/secrets/known_hosts.dom0
+    StrictHostKeyChecking yes
+    ConnectTimeout 20

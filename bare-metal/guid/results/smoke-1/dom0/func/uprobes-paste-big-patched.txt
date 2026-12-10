@@ -1,0 +1,160 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 148/148   #P:6
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      qubes-guid-99833   [002] DBZff 27563.113633: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [002] DBZff 27563.113684: vwrite: (0x79c43acffe60) size=12
+      qubes-guid-99833   [002] DBZff 27563.113708: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=12
+      qubes-guid-99833   [002] DBZff 27563.113709: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=12
+      qubes-guid-99833   [002] DBZff 27563.113712: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [002] DBZff 27563.113719: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [002] DBZff 27563.113726: vwrite: (0x79c43acffe60) size=20
+      qubes-guid-99833   [002] DBZff 27563.113740: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=20
+      qubes-guid-99833   [002] DBZff 27563.113740: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=20
+      qubes-guid-99833   [002] DBZff 27563.113743: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [000] DBZff 27563.114004: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [000] DBZff 27563.114014: vwrite: (0x79c43acffe60) size=12
+      qubes-guid-99833   [000] DBZff 27563.114034: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=12
+      qubes-guid-99833   [000] DBZff 27563.114035: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=12
+      qubes-guid-99833   [000] DBZff 27563.114039: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [000] DBZff 27563.114046: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [000] DBZff 27563.114053: vwrite: (0x79c43acffe60) size=20
+      qubes-guid-99833   [000] DBZff 27563.114068: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=20
+      qubes-guid-99833   [000] DBZff 27563.114068: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=20
+      qubes-guid-99833   [000] DBZff 27563.114071: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.115764: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.115775: vwrite: (0x79c43acffe60) size=12
+      qubes-guid-99833   [004] DBZff 27563.115818: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=12
+      qubes-guid-99833   [004] DBZff 27563.115818: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=12
+      qubes-guid-99833   [004] DBZff 27563.115821: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.115897: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.115904: vwrite: (0x79c43acffe60) size=60000
+      qubes-guid-99833   [004] DBZff 27563.115925: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.115925: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.115928: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.115946: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.115953: vwrite: (0x79c43acffe60) size=55916
+      qubes-guid-99833   [004] DBZff 27563.115973: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.115973: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.115976: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.115985: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.115992: vwrite: (0x79c43acffe60) size=51840
+      qubes-guid-99833   [004] DBZff 27563.116012: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116012: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116015: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116047: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116054: vwrite: (0x79c43acffe60) size=47756
+      qubes-guid-99833   [004] DBZff 27563.116072: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116073: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116075: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116083: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116090: vwrite: (0x79c43acffe60) size=43680
+      qubes-guid-99833   [004] DBZff 27563.116104: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116104: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116107: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116126: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116133: vwrite: (0x79c43acffe60) size=43680
+      qubes-guid-99833   [004] DBZff 27563.116146: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116147: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116149: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116167: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116189: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116196: vwrite: (0x79c43acffe60) size=43680
+      qubes-guid-99833   [004] DBZff 27563.116210: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116211: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116213: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116227: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116243: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116250: vwrite: (0x79c43acffe60) size=43680
+      qubes-guid-99833   [004] DBZff 27563.116282: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116282: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116285: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116299: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116312: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116318: vwrite: (0x79c43acffe60) size=39584
+      qubes-guid-99833   [004] DBZff 27563.116336: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116336: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116338: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116351: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116365: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116372: vwrite: (0x79c43acffe60) size=35488
+      qubes-guid-99833   [004] DBZff 27563.116387: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116388: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116391: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116402: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116416: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116422: vwrite: (0x79c43acffe60) size=31392
+      qubes-guid-99833   [004] DBZff 27563.116438: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116438: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116440: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116452: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116465: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116471: vwrite: (0x79c43acffe60) size=27296
+      qubes-guid-99833   [004] DBZff 27563.116488: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116488: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116490: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116502: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116516: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116522: vwrite: (0x79c43acffe60) size=23200
+      qubes-guid-99833   [004] DBZff 27563.116538: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116539: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116541: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116553: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116566: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116573: vwrite: (0x79c43acffe60) size=19104
+      qubes-guid-99833   [004] DBZff 27563.116589: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116589: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=0
+      qubes-guid-99833   [004] DBZff 27563.116591: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116661: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116675: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116682: vwrite: (0x79c43acffe60) size=19104
+      qubes-guid-99833   [004] DBZff 27563.116698: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116699: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116701: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116773: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116789: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116807: vwrite: (0x79c43acffe60) size=15008
+      qubes-guid-99833   [004] DBZff 27563.116824: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116824: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116827: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.116896: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.116911: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.116917: vwrite: (0x79c43acffe60) size=10912
+      qubes-guid-99833   [004] DBZff 27563.116935: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116936: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.116938: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.117035: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.117055: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.117061: vwrite: (0x79c43acffe60) size=6816
+      qubes-guid-99833   [004] DBZff 27563.117079: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.117080: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=4096
+      qubes-guid-99833   [004] DBZff 27563.117083: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.117175: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.117193: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.117199: vwrite: (0x79c43acffe60) size=2720
+      qubes-guid-99833   [004] DBZff 27563.117217: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=2720
+      qubes-guid-99833   [004] DBZff 27563.117217: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=2720
+      qubes-guid-99833   [004] DBZff 27563.117220: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.369706: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.369963: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.370000: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.396672: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.410552: vwait: (0x79c43acfff50)
+      qubes-guid-99833   [004] DBZff 27563.410585: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.410593: vwrite: (0x79c43acffe60) size=12
+      qubes-guid-99833   [004] DBZff 27563.410613: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=12
+      qubes-guid-99833   [004] DBZff 27563.410613: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=12
+      qubes-guid-99833   [004] DBZff 27563.410616: vblocking: (0x79c43acffef0) blocking=1
+      qubes-guid-99833   [004] DBZff 27563.410643: vblocking: (0x79c43acffef0) blocking=0
+      qubes-guid-99833   [004] DBZff 27563.410649: vwrite: (0x79c43acffe60) size=12
+      qubes-guid-99833   [004] DBZff 27563.410666: xwrite_ret: (0x5703e2083a7e <- 0x79c43a6f0500) ret=12
+      qubes-guid-99833   [004] DBZff 27563.410666: vwrite_ret: (0x5703e2083a7e <- 0x79c43acffe60) ret=12
+      qubes-guid-99833   [004] DBZff 27563.410668: vblocking: (0x79c43acffef0) blocking=1

@@ -1,0 +1,2 @@
+SOURCE MATCH: the SRPM tarball qubes-gui-daemon-4.3.20.tar.gz has exactly the files of git archive v4.3.20 (apart from an extra .git entry: drwxr-xr-x qubes-gui-daemon-4.3.20/.git/)
+reproducible-build settings of the shipped RPM: BUILDHOST=reproducible, BUILDTIME=1796428800 (changelog date); rpmbuild --define _buildhost reproducible --define source_date_epoch_from_changelog 1 --define use_source_date_epoch_as_buildtime 1 --define clamp_mtime_to_source_date_epoch 1

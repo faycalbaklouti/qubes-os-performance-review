@@ -1,0 +1,42 @@
+STARTED func-stock pid=105217: bash /tmp/perf2bm-guid/func.sh perf2bm-guid-1 stock /tmp/perf2bm-guid/out/func 3
+[19:29:49] FUNC arm=stock qube=perf2bm-guid-1 reps=3
+UPROBES available: /sys/kernel/tracing (kernel 6.18.64-1.qubes.fc41.x86_64: CONFIG_UPROBE_EVENTS=y)
+LAUNCHED tag=f-stock-1 qube=perf2bm-guid-1 xid=173 arm=stock pid=105420 exe_sha256=88101a878c3c1bec marker=stock irqs=[209]
+  checks against the stock daemon: argv=MATCH config=MATCH environment=MATCH credentials=MATCH
+  namespace bind: /qubes-guid.stock on /usr/bin/qubes-guid rw,nodev,relatime; bind mounts on /usr/bin/qubes-guid in dom0's own namespace: 0; cgroup moved to the watcher's (/user.slice/user-1000.slice/session-1.scope): yes
+  LAUNCH argv=["/usr/bin/qubes-guid", "-N", "perf2bm-guid-1", "-c", "0xcc0000", "-i", "/usr/share/icons/hicolor/128x128/devices/appvm-red.png", "-l", "1", "-q", "-C", "/var/run/qubes/guid-conf.173", "-d", "173"] parent_exit=0
+SESSION display :0 up after 0 s; Xorg pid 762
+FUNC check=launch arm=stock result=PASS pid=105420 xid=173 irqs=[209] argv=MATCH config=MATCH env=MATCH creds=MATCH uprobes=yes
+FUNC check=window-create arm=stock result=PASS WIN 0x4000192 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-fn1
+FUNC check=window-content arm=stock result=PASS COLOURS 0x4000192 distinct=1 top=cc8800 share=1.000
+FUNC check=resize-from-qube arm=stock result=PASS WIN 0x4000192 x=4 y=55 w=640 h=400 viewable=1 or=0 title=perf2bm-guid-fn1
+FUNC check=move-from-qube arm=stock result=PASS dom0 position 4,55 -> 300,200
+FUNC check=resize-from-dom0 arm=stock result=PASS qube window conf=[300, 200, 560, 360]
+FUNC check=move-from-dom0 arm=stock result=PASS qube window position 300,200 -> 204,174
+FUNC check=close-from-dom0 arm=stock result=PASS the qube window got delete-event and its dom0 window is gone
+FUNC check=close-from-qube arm=stock result=PASS dom0 window gone
+NOTRAY qube=perf2bm-guid-1
+FUNC check=tray-icon arm=stock result=PASS TRAY 0x40001a2 22x22 viewable=1 parent_is_root=0 distinct=2 top=ff0000 
+FUNC check=tray-remove arm=stock result=PASS tray window gone
+CLIPBOARD backup: 
+FUNC check=copy-qube-to-dom0-small arm=stock result=PASS bytes=32 bytes=32 sha256=b8e9f682f392eaac source=perf2bm-guid-1
+FUNC check=copy-qube-to-dom0-big arm=stock result=PASS bytes=60000 bytes=60000 sha256=3efdd708fc7c2dca source=perf2bm-guid-1
+FUNC check=paste-dom0-to-qube-small arm=stock result=PASS GOT 32 bytes
+CLIPGET bytes=32 sha256=cf13dde2492eaea1f72a0cab1956873bc7f29a6a051f250af1454606e57427c0; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=paste-dom0-to-qube-big arm=stock result=PASS GOT 60000 bytes
+CLIPGET bytes=60000 sha256=c7ae95c4724779942a66cc6774c4fda710133a0dcee4ad9375950b86e48f9e47; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=uprobes-paste-big arm=stock result=INFO UPROBES vwrite=22 vwrite_partial=0 vwrite_neg=0 vspace=40 vspace_zero=3 vblocking=0 vwait=22 xwrite=22 lost_lines=0
+FUNC check=pause-burst arm=stock result=PASS sent=2000 received=2001 (nothing lost) drain_ms=77 max_gap_ms=0; SENT motion count=2000 seconds=3.999 rate_asked=500 rate_done=500.2 window=0x40001bc area=464x304 distinct=2000; UPROBES vwrite=1201 vwrite_partial=0 vwrite_neg=0 vspace=6990 vspace_zero=5571 vblocking=0 vwait=985 xwrite=1201 lost_lines=0
+FUNC check=pause-paste-big arm=stock result=PASS GOT 60000 bytes
+CLIPGET bytes=60000 sha256=9eee8015ed5bc3eaddc62277dc0101f5cf9bf40b42a52500b090079bcc02b596; dom0 after paste: bytes=0 sha256=e3b0c44298fc1c14 source=
+FUNC check=uprobes-pause-paste arm=stock result=INFO UPROBES vwrite=12 vwrite_partial=0 vwrite_neg=0 vspace=22 vspace_zero=7 vblocking=0 vwait=0 xwrite=12 lost_lines=0
+FUNC check=agent-kill-ring-full arm=stock result=INFO after the kill: alive-not-connected pid=105420 arm=stock; after the agent restart: restarted pid=105420 arm=stock connected=yes; SENT motion count=400 seconds=0.799 rate_asked=500 rate_done=500.9 window=0x40001c5 area=464x304 distinct=400; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=window-after-agent-restart arm=stock result=PASS WIN 0x3e00191 x=4 y=55 w=480 h=320 viewable=1 or=0 title=perf2bm-guid-fnk2
+FUNC check=agent-restart-flood-r1 arm=stock result=INFO restarted pid=105420 arm=stock connected=yes; flood: SENT motion count=60000 seconds=6.000 rate_asked=10000 rate_done=9999.9 window=0x3e00198 area=464x304 distinct=60000; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=agent-restart-flood-r2 arm=stock result=INFO restarted pid=105420 arm=stock connected=yes; flood: SENT motion count=60000 seconds=6.000 rate_asked=10000 rate_done=9999.9 window=0x3e00192 area=464x304 distinct=60000; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=agent-restart-flood-r3 arm=stock result=INFO restarted pid=105420 arm=stock connected=yes; flood: SENT motion count=60000 seconds=6.000 rate_asked=10000 rate_done=9999.9 window=0x3e00192 area=464x304 distinct=60000; guid log: libvchan_is_eof|Icon size: 128x128|
+FUNC check=shutdown-flood arm=stock result=INFO qubes-guid gone 5 s after the shutdown began; dom0 windows of perf2bm-guid-1 left: 0; alive flag: gone; guid log: EOF|
+[19:31:02] FUNC-END arm=stock
+UPROBES removed: 0 perf2bmguid probes left, instance gone
+CLIPBOARD files put back: 
+ENDED func-stock rc=0

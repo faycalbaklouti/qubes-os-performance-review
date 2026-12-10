@@ -1,0 +1,3 @@
+CREATE created perf2bm-guid-1 from fedora-44-xfce
+CREATE ready: template=fedora-44-xfce label=red netvm= memory=4000 maxmem=0 vcpus=2 virt_mode=pvh kernel=6.18.64-1.fc41 guivm=dom0 audiovm=dom0 
+CREATE features: menu-items qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop;perf2bm-throwaway 1;
