@@ -43,6 +43,10 @@ job fails, and it fails the same way on upstream `main`:
   `qubes/backup.py`, `qubes/storage/lvm.py`, `qubes/vm/qubesvm.py`; core-admin-client:
   `qubesadmin/tests/backup/backupcompatibility.py`), and the same five on each PR tree.
 - The last green `checks:pylint` runs in both repositories are from before that release.
+- Fix PRs, one per repository: [QubesOS/qubes-core-admin#1008](https://github.com/QubesOS/qubes-core-admin/pull/1008)
+  and [QubesOS/qubes-core-admin-client#542](https://github.com/QubesOS/qubes-core-admin-client/pull/542). They adapt
+  the flagged code without changing its behaviour, and `checks:pylint` passes on both. Once they are merged, #1007,
+  #540 and #541 get rebased.
 - The other red jobs on #540 and #541 are allowed to fail: `devel:repro:host-fc41` fails on `main` too, and one
   `devel:repro:vm-forky` run could not reach gitlab.com.
 
