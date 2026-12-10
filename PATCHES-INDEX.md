@@ -36,17 +36,18 @@ request.
 | qubes-core-admin-client | take power states from the `admin.vm.List` reply when none is cached (after a reconnect) | [QubesOS/qubes-core-admin-client#541](https://github.com/QubesOS/qubes-core-admin-client/pull/541) | `test_013` fails on main (an extra `admin.vm.CurrentState` call), `test_014`/`test_015` guard a cached value and a reply without `state=`; with the mock app and 20 qubes, per reconnect: qvm-start-daemon 19 -> 0 and qui-domains 20 -> 0 `admin.vm.CurrentState` calls; the overlap with draft #445 is named in the text |
 
 All fourteen are open and ready for review, and every commit is signed and passes `policy/qubesos/code-signing`.
-`continuous-integration/pullrequest` is green on eleven of them. On #1007, #540 and #541 only the `checks:pylint`
-job fails, and it fails the same way on upstream `main`:
-- CI installs pylint without a version pin. With pylint 4.2.0 (released 2026-12-09), CI's own pylint command reports
+`continuous-integration/pullrequest` is green on twelve of them. On #540 and #541 only the `checks:pylint`
+job fails, and it fails the same way on upstream `main` of qubes-core-admin-client:
+- CI installs pylint without a version pin. With pylint 4.2.0 (released 2026-12-09), CI's own pylint command reported
   five messages on `main`, in files these PRs do not touch (core-admin: `qubes/api/admin.py`, `qubes/app.py`,
   `qubes/backup.py`, `qubes/storage/lvm.py`, `qubes/vm/qubesvm.py`; core-admin-client:
   `qubesadmin/tests/backup/backupcompatibility.py`), and the same five on each PR tree.
-- The last green `checks:pylint` runs in both repositories are from before that release.
+- Before the fix PRs, the last green `checks:pylint` runs in both repositories were from before that release.
 - Fix PRs, one per repository: [QubesOS/qubes-core-admin#1008](https://github.com/QubesOS/qubes-core-admin/pull/1008)
   and [QubesOS/qubes-core-admin-client#542](https://github.com/QubesOS/qubes-core-admin-client/pull/542). They adapt
-  the flagged code without changing its behaviour, and `checks:pylint` passes on both. Once they are merged, #1007,
-  #540 and #541 get rebased.
+  the flagged code without changing its behaviour, and `checks:pylint` passes on both.
+- #1008 was merged on 2026-12-10. #1007 was then rebased onto the new `main` with the same change and commit
+  message, and its CI is green. #540 and #541 get the same rebase once #542 is merged.
 - The other red jobs on #540 and #541 are allowed to fail: `devel:repro:host-fc41` fails on `main` too, and one
   `devel:repro:vm-forky` run could not reach gitlab.com.
 
