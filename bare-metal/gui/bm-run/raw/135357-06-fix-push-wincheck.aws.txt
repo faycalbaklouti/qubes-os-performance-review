@@ -1,0 +1,169 @@
+== keep attempt 1 (stock half + probes) 2026-12-10T13:53:57Z
+./results/root_perf2bm-dom0/qube-attempt1/clients/glxgears.log
+./results/root_perf2bm-dom0/qube-attempt1/clients/term.log
+./results/root_perf2bm-dom0/qube-attempt1/clients/tray.log
+./results/root_perf2bm-dom0/qube-attempt1/clients/wins.log
+./results/root_perf2bm-dom0/qube-attempt1/probe-wins.log
+probe-or
+wincheck-attempt1
+no perf2bm-dom0 test windows left in dom0
+== kit fix
+EDITED qube/swap-driver.sh sha256 8f74ff5b6b7f18b9c17cbf718c07d16916134ccfc98f23f65bf652cd037b2129 -> f0a8b2a5f2149c8164987f39300b59c367eebc51b8501843edf525b727c8d90f
+EDITED qube/restore.sh sha256 c4cdc60fb5e27741446af229999e47e987ea54629b8df8e41dc067b2be3cfa84 -> ffb8d608e9a4ac5148d3962a8e3e896f3dfcdb30dcf74057a4d294864d7a8516
+EDITED dom0/wincheck.sh sha256 26f714d0faa082c38fe48dec646ea627ecadeb8a651e2390c963d84c16de5a08 -> 2e0ee73b92cf3607c57e4c271cbe00041a071114a4bf566b2df8e3f36b085ec4
+bash -n OK kit/qube/swap-driver.sh
+bash -n OK kit/qube/restore.sh
+bash -n OK kit/dom0/wincheck.sh
+
+In kit/qube/swap-driver.sh line 7:
+. /tmp/perf2bm/qube/common.sh
+  ^-------------------------^ SC1091 (info): Not following: /tmp/perf2bm/qube/common.sh: openBinaryFile: does not exist (No such file or directory)
+
+
+In kit/qube/restore.sh line 7:
+. /tmp/perf2bm/qube/common.sh
+  ^-------------------------^ SC1091 (info): Not following: /tmp/perf2bm/qube/common.sh: openBinaryFile: does not exist (No such file or directory)
+
+
+In kit/dom0/wincheck.sh line 8:
+. "$(dirname "$0")/lib.sh"
+  ^----------------------^ SC1091 (info): Not following: ./lib.sh: openBinaryFile: does not exist (No such file or directory)
+
+For more information:
+  https://www.shellcheck.net/wiki/SC1091 -- Not following: ./lib.sh: openBina...
+--- a/kit/qube/swap-driver.sh
++++ b/kit/qube/swap-driver.sh
+@@ -13,7 +13,9 @@
+ esac
+ "$Q/workload.sh" stopall
+ "$Q/clients.sh" stop
+-while mountpoint -q "$DRV"; do umount "$DRV"; done
++# lazy unmount: the running Xorg :0 still maps the mounted driver (a plain umount fails with "target is busy");
++# the restart below replaces that Xorg, and loaded-driver.sh then hashes the file the new Xorg really mapped
++while mountpoint -q "$DRV"; do umount -l "$DRV"; done
+ [ -z "$SRC" ] || mount --bind "$SRC" "$DRV"
+ mkdir -p /run/systemd/system/qubes-gui-agent.service.d
+ printf '[Service]\nTimeoutStartSec=600\n' > /run/systemd/system/qubes-gui-agent.service.d/zz-perf2bm.conf
+--- a/kit/qube/restore.sh
++++ b/kit/qube/restore.sh
+@@ -9,7 +9,8 @@
+ "$Q/clients.sh" stop
+ if p=$(xorg_pid :1); then kill "$p"; fi
+ n=0
+-while mountpoint -q "$DRV"; do umount "$DRV"; n=$((n + 1)); done
++# lazy unmount: Xorg :0 still maps the mounted driver until the restart below (see swap-driver.sh)
++while mountpoint -q "$DRV"; do umount -l "$DRV"; n=$((n + 1)); done
+ rm -f /run/systemd/system/qubes-gui-agent.service.d/zz-perf2bm.conf
+ systemctl daemon-reload
+ old=$(xorg_pid :0 || echo none)
+--- a/kit/dom0/wincheck.sh
++++ b/kit/dom0/wincheck.sh
+@@ -29,7 +29,9 @@
+     echo "RESIZE skipped: xdotool not installed in dom0"
+ fi
+ if has_xlib; then
+-    xrun python3 "$D0/d0check.py" "$QUBE" | tee "$OUT/d0check-$VARIANT.txt"
++    # the VISIBLE line of the dom0-resized terminal is what analyze.py judges for that row
++    { xrun python3 "$D0/d0check.py" "$QUBE"; xrun python3 "$D0/d0visible.py" "$QUBE" perf2bm-wc-term || true; } |
++        tee "$OUT/d0check-$VARIANT.txt"
+     xrun python3 "$D0/d0shot.py" "$QUBE" "$OUT/shots-$VARIANT"
+ elif command -v xfce4-screenshooter > /dev/null; then
+     echo "D0CHECK unavailable: python3-xlib missing in dom0 (no pixel comparison)"
+== push (fixed qube scripts into the qube) 2026-12-10T13:54:03Z
+results: ./kit/../results/root_perf2bm-dom0
+QUBE kernel=6.18.64-1.qubes.fc41.x86_64 os=Fedora Linux 44 (Forty Four)
+PKG qubes-gui-agent-4.3.21-1.fc44.x86_64
+PKG xorg-x11-server-Xorg-21.1.26-1.fc44.x86_64
+PKG xen-libs-4.21.2-6.fc44.x86_64
+PKG gtk3-3.24.52-3.fc44.x86_64
+PKG python3-gobject-3.56.3-1.fc44.x86_64
+PKG python3-cairo-1.28.0-5.fc44.x86_64
+PKG xfce4-terminal-1.2.0-1.fc44.x86_64
+PKG firefox-162.0-1.fc44.x86_64
+PKG mesa-dri-drivers-26.2.8-1.fc44.x86_64
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-current]	/etc/yum.repos.d/qubes-r4.repo:enabled=1
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-current-testing]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-security-testing]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-unstable]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+GUIAGENT installed=4.3.21-1.fc44 kit_drivers=4.3.21-1.fc44 match=yes
+GUIDOMID GUIDomID" "0"
+DRIVER xorg_pid=1358 xorg_start=1796910253 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so (deleted) loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+KITDRIVER dummyqbs_drv.stock.so: OK
+KITDRIVER dummyqbs_drv.patched.so: OK
+CAN term=yes gtkimg=yes tray=yes browser=yes glxgears=yes
+MEM MemTotal: 3972348 kB MemAvailable: 3571200 kB vcpus=2
+== wincheck, both drivers 2026-12-10T13:54:13Z
+results: ./kit/../results/root_perf2bm-dom0
+WINCHECK qube=perf2bm-gui-1 variant=stock start=2026-12-10T13:54:17Z
+SWAP variant=stock old_xorg=1358 new_xorg=3504
+DRIVER xorg_pid=3504 xorg_start=1796910858 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+CLIENTS wins.py: normal mapped 0xe00001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0xe00005;argb32 resized 300x220;override-redirect mapped 0xe00006;override-redirect resized 240x140;shaped mapped 0xe00007;tray icon docked 0xe00008 (tray owner 0x200002);READY;
+CLIENTS tray.py:  glxgears: /usr/bin/glxgears
+RESIZE dom0 window 65012134 (perf2bm-wc-term) resized to 800x500 from dom0
+0x3e001a6                1024x713  map=2 or=0 (8,8)=f6f5f4 (512,356)=000000 (1016,705)=7e8182 (110,110)=000000
+0x3e0018e                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a4                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001ad                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a5                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001b1                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=000000 (120,70)=000000 (232,132)=000000 (110,110)=000000
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=ffffff (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+0x3e0018f VMapp command     1x1    map=0 or=0 (0,0)=ERR:BadMatch
+0x3e00190 VMapp command    10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a9 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+0x3e001b6 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+VISIBLE window=0x3e001a6 title=perf2bm-wc-term size=1024x713 colours=422 crc=0c18b6b5
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/screen.png 1024x768
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00191.png 520x340
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00192.png 300x220
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e0019c.png 240x160
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001a5.png 200x200
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001a6.png 1024x713
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e0019f.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001b1.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00198.png 240x140
+Xorg pid 3504 driver: /usr/lib64/xorg/modules/drivers/dummyqbs_drv.so sha256(mapped file)=960ee30188c71c10
+granted mappings: 78, pages 1150, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (713, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 3466 failed-dump-lines=0
+WINCHECK-END variant=stock end=2026-12-10T13:55:03Z
+WINCHECK qube=perf2bm-gui-1 variant=patched start=2026-12-10T13:55:05Z
+SWAP variant=patched old_xorg=3504 new_xorg=4361
+DRIVER xorg_pid=4361 xorg_start=1796910906 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+CLIENTS wins.py: normal mapped 0xe00001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0xe00005;argb32 resized 300x220;override-redirect mapped 0xe00006;override-redirect resized 240x140;shaped mapped 0xe00007;tray icon docked 0xe00008 (tray owner 0x200002);READY;
+CLIENTS tray.py:  glxgears: /usr/bin/glxgears
+RESIZE dom0 window 65012137 (perf2bm-wc-term) resized to 800x500 from dom0
+0x3e001a9                1024x713  map=2 or=0 (8,8)=f6f5f4 (512,356)=000000 (1016,705)=7e8182 (110,110)=000000
+0x3e0018e                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a4                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a6                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a5                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001ae                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=000000 (120,70)=000000 (232,132)=000000 (110,110)=000000
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=ffffff (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+0x3e0018f VMapp command     1x1    map=0 or=0 (0,0)=ERR:BadMatch
+0x3e00190 VMapp command    10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001aa VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+0x3e001b6 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+VISIBLE window=0x3e001a9 title=perf2bm-wc-term size=1024x713 colours=422 crc=0c18b6b5
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/screen.png 1024x768
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00191.png 520x340
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00192.png 300x220
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e0019c.png 240x160
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001a5.png 200x200
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001a9.png 1024x713
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e0019f.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001ae.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00198.png 240x140
+Xorg pid 4361 driver: /usr/lib64/xorg/modules/drivers/dummyqbs_drv.so sha256(mapped file)=ad6637bde54cac1c
+granted mappings: 8, pages 1064, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (713, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 4321 failed-dump-lines=0
+WINCHECK-END variant=patched end=2026-12-10T13:55:51Z
+== done 2026-12-10T13:55:51Z

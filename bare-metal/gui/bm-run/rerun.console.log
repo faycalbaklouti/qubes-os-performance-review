@@ -1,0 +1,259 @@
+RERUN-START 2026-12-10T16:37:57Z ba_deadline=2026-12-10T16:54:00Z
+results: ./results/rerun-ss-off
+CREATE created perf2bm-gui-1 from fedora-44-xfce
+46642
+778
+CREATE ready: template=fedora-44-xfce label=red netvm= memory=4000 maxmem=0 vcpus=2 virt_mode=pvh kernel=6.18.64-1.fc41 guid_pid=46642
+QUBE kernel=6.18.64-1.qubes.fc41.x86_64 os=Fedora Linux 44 (Forty Four)
+PKG qubes-gui-agent-4.3.21-1.fc44.x86_64
+PKG xorg-x11-server-Xorg-21.1.26-1.fc44.x86_64
+PKG xen-libs-4.21.2-6.fc44.x86_64
+PKG gtk3-3.24.52-3.fc44.x86_64
+PKG python3-gobject-3.56.3-1.fc44.x86_64
+PKG python3-cairo-1.28.0-5.fc44.x86_64
+PKG xfce4-terminal-1.2.0-1.fc44.x86_64
+PKG firefox-162.0-1.fc44.x86_64
+PKG mesa-dri-drivers-26.2.8-1.fc44.x86_64
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-current]	/etc/yum.repos.d/qubes-r4.repo:enabled=1
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-current-testing]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-security-testing]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-unstable]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+GUIAGENT installed=4.3.21-1.fc44 kit_drivers=4.3.21-1.fc44 match=yes
+GUIDOMID GUIDomID" "0"
+DRIVER xorg_pid=778 xorg_start=1796920689 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+KITDRIVER dummyqbs_drv.stock.so: OK
+KITDRIVER dummyqbs_drv.patched.so: OK
+CAN term=yes gtkimg=yes tray=yes browser=yes glxgears=yes
+MEM MemTotal: 3972348 kB MemAvailable: 3565684 kB vcpus=2
+WINCHECK qube=perf2bm-gui-1 variant=stock start=2026-12-10T16:38:26Z
+SWAP variant=stock old_xorg=778 new_xorg=1350
+DRIVER xorg_pid=1350 xorg_start=1796920707 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+CLIENTS wins.py: normal mapped 0xe00001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0xe00005;argb32 resized 300x220;override-redirect mapped 0xe00006;override-redirect resized 240x140;shaped mapped 0xe00007;tray icon docked 0xe00008 (tray owner 0x200002);READY;
+CLIENTS tray.py:  glxgears: /usr/bin/glxgears
+RESIZE dom0 window 65012148 (perf2bm-wc-term) resized to 800x500 from dom0
+0x3e0018e                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a4                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a6                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a5                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001a9                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=ffffff (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+0x3e001b4                 797x489  map=2 or=0 (8,8)=f6f5f4 (398,244)=000000 (789,481)=7e8182 (110,110)=000000
+0x3e0018f VMapp command     1x1    map=0 or=0 (0,0)=ERR:BadMatch
+0x3e00190 VMapp command    10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001ae VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+0x3e001b5 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+VISIBLE window=0x3e001b4 title=perf2bm-wc-term size=797x489 colours=415 crc=720d5ed0
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/screen.png 1024x768
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00191.png 520x340
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00192.png 300x220
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e0019c.png 240x160
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001a5.png 200x200
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001b4.png 797x489
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e0019f.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001a9.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00198.png 240x140
+Xorg pid 1350 driver: /usr/lib64/xorg/modules/drivers/dummyqbs_drv.so sha256(mapped file)=960ee30188c71c10
+granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 1309 failed-dump-lines=0
+WINCHECK-END variant=stock end=2026-12-10T16:39:12Z
+WINCHECK qube=perf2bm-gui-1 variant=patched start=2026-12-10T16:39:14Z
+SWAP variant=patched old_xorg=1350 new_xorg=2199
+DRIVER xorg_pid=2199 xorg_start=1796920755 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+CLIENTS wins.py: normal mapped 0xe00001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0xe00005;argb32 resized 300x220;override-redirect mapped 0xe00006;override-redirect resized 240x140;shaped mapped 0xe00007;tray icon docked 0xe00008 (tray owner 0x200002);READY;
+CLIENTS tray.py:  glxgears: /usr/bin/glxgears
+RESIZE dom0 window 65012138 (perf2bm-wc-term) resized to 800x500 from dom0
+0x3e0018e                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a5                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a7                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a4                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001af                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=ffffff (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+0x3e001aa                 797x489  map=2 or=0 (8,8)=f6f5f4 (398,244)=000000 (789,481)=7e8182 (110,110)=000000
+0x3e0018f VMapp command     1x1    map=0 or=0 (0,0)=ERR:BadMatch
+0x3e00190 VMapp command    10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001ab VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+0x3e001b1 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+VISIBLE window=0x3e001aa title=perf2bm-wc-term size=797x489 colours=415 crc=720d5ed0
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/screen.png 1024x768
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00191.png 520x340
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00192.png 300x220
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e0019c.png 240x160
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001a4.png 200x200
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001aa.png 797x489
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e0019f.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001af.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00198.png 240x140
+Xorg pid 2199 driver: /usr/lib64/xorg/modules/drivers/dummyqbs_drv.so sha256(mapped file)=ad6637bde54cac1c
+granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 2162 failed-dump-lines=0
+WINCHECK-END variant=patched end=2026-12-10T16:40:00Z
+DRIVER xorg_pid=3045 xorg_start=1796920803 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+RPMVERIFY 0 changed-file line(s) for the driver
+RESTORED unmounted=1 xorg_pid=3045 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest
+collected into ./results/rerun-ss-off
+# Bare-metal A/B: dummyqbs, grant-share only window backing pixmaps
+
+Generated 2026-12-10 16:40 UTC from `./results/rerun-ss-off`. Values are mean [min-max] over valid windows; CPU is % of one CPU from Xorg clock ticks. Pass/fail rules: TEST-PLAN.md.
+
+## Run validity
+
+- Windows parsed: 0; valid: 0; invalid: 0.
+- Loaded driver sha256 per variant: none; one hash per variant and different variants: NO.
+
+## A/B table
+
+| Mode | Workload | Variant | n | Xorg CPU % | Xorg kernel % | Xorg user % | Xorg ctx sw/s | grant churn MB/s | new grant maps | live grant maps | workload CPU % | fps | dom0 Xorg % | qubes-guid % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## Verdicts
+
+
+## Headline (TEST-PLAN.md, section "Claim")
+
+- NO RESULT: the real-session terminal A/B (e2e / term) has no valid windows.
+- Possible regressions: none flagged.
+
+## Functional check of window kinds (real session, dom0 pixels)
+
+- Verdict: **PASS**
+- PASS normal (resized, remapped, client pixmap at 110,110): patched (8,8)=11aa33 (110,110)=3355ff (260,170)=11aa33 (512,332)=11aa33; stock identical
+- PASS ARGB depth 32 (resized): patched (8,8)=2266cc (110,110)=2266cc (150,110)=2266cc (292,212)=2266cc; stock identical
+- PASS override-redirect (resized): patched (8,8)=cc8800 (110,110)=cc8800 (120,70)=cc8800 (232,132)=cc8800; stock identical
+- PASS shaped: patched (8,8)=9933cc (110,110)=9933cc (120,80)=9933cc (232,152)=ffffff; stock identical
+- PASS tray icon (GTK status icon): patched ['ff0000 x242,ffc1c1 x242']; stock ['ff0000 x242,ffc1c1 x242']
+- PASS dom0-resized terminal shows content: distinct colours patched [415], stock [415]
+- PASS no window-dump errors, agent alive (stock): granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]; error counters [0, 0, 0, 0, 0]
+- PASS no window-dump errors, agent alive (patched): granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]; error counters [0, 0, 0, 0, 0]
+- Qube grants with stock: granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+- Qube grants with patched: granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+
+## Restore
+
+- RESTORED unmounted=1 xorg_pid=3045 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest
+RERUN-WINCHECK-DONE 2026-12-10T16:40:10Z
+results: ./results/rerun-ss-off
+RUN mode=e2e qube=perf2bm-gui-1 workloads=gtkimg pairs=3 seconds=40 warmup=30 order=patched,stock start=2026-12-10T16:40:14Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-1-patched start=2026-12-10T16:40:14Z
+SWAP variant=patched old_xorg=3045 new_xorg=3401
+DRIVER xorg_pid=3401 xorg_start=1796920815 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=3586
+ABMEAS patched: dt=40.0s Xorg usr=5.5% sys=0.2% wakeups/s=51 minflt/s=0 | terminal usr+sys=1.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=563
+XTICKS xorg_pid=3401 clk_tck=100 t0=1796920848.730 utime0=184 stime0=9 t1=1796920888.774 utime1=406 stime1=16
+WORK workload=gtkimg pid=3586 frames0=965 frames1=2172 t0=1796920848.730 t1=1796920888.774
+DOM0 dt=40.0s dom0-Xorg usr=4.52% sys=19.32% cs/s=123 | qubes-guid usr=0.20% sys=0.27% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-1-patched end=2026-12-10T16:41:30Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-1-stock start=2026-12-10T16:41:30Z
+SWAP variant=stock old_xorg=3401 new_xorg=3869
+DRIVER xorg_pid=3869 xorg_start=1796920890 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4053
+ABMEAS stock: dt=40.0s Xorg usr=6.5% sys=3.3% wakeups/s=67 minflt/s=0 | terminal usr+sys=1.6% | 266 new gntalloc mappings seen, index advance 77.4 MB/s | live gntalloc mappings=25 pages=1149
+XTICKS xorg_pid=3869 clk_tck=100 t0=1796920924.273 utime0=208 stime0=116 t1=1796920964.316 utime1=468 stime1=250
+WORK workload=gtkimg pid=4053 frames0=966 frames1=2172 t0=1796920924.273 t1=1796920964.316
+DOM0 dt=40.0s dom0-Xorg usr=4.30% sys=19.30% cs/s=122 | qubes-guid usr=0.15% sys=0.27% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-1-stock end=2026-12-10T16:42:45Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-2-patched start=2026-12-10T16:42:46Z
+SWAP variant=patched old_xorg=3869 new_xorg=4335
+DRIVER xorg_pid=4335 xorg_start=1796920966 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4520
+ABMEAS patched: dt=40.0s Xorg usr=5.6% sys=0.2% wakeups/s=56 minflt/s=0 | terminal usr+sys=1.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=563
+XTICKS xorg_pid=4335 clk_tck=100 t0=1796920999.828 utime0=178 stime0=8 t1=1796921039.865 utime1=402 stime1=15
+WORK workload=gtkimg pid=4520 frames0=966 frames1=2172 t0=1796920999.828 t1=1796921039.865
+DOM0 dt=40.0s dom0-Xorg usr=4.50% sys=19.37% cs/s=123 | qubes-guid usr=0.15% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-2-patched end=2026-12-10T16:44:01Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-2-stock start=2026-12-10T16:44:01Z
+SWAP variant=stock old_xorg=4335 new_xorg=4813
+DRIVER xorg_pid=4813 xorg_start=1796921041 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4998
+ABMEAS stock: dt=40.0s Xorg usr=6.4% sys=3.5% wakeups/s=66 minflt/s=0 | terminal usr+sys=1.7% | 255 new gntalloc mappings seen, index advance 77.4 MB/s | live gntalloc mappings=24 pages=586
+XTICKS xorg_pid=4813 clk_tck=100 t0=1796921075.322 utime0=210 stime0=117 t1=1796921115.363 utime1=468 stime1=256
+WORK workload=gtkimg pid=4998 frames0=966 frames1=2172 t0=1796921075.322 t1=1796921115.363
+DOM0 dt=40.0s dom0-Xorg usr=4.35% sys=19.27% cs/s=123 | qubes-guid usr=0.15% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-2-stock end=2026-12-10T16:45:15Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-3-patched start=2026-12-10T16:45:16Z
+SWAP variant=patched old_xorg=4813 new_xorg=5278
+DRIVER xorg_pid=5278 xorg_start=1796921116 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=5463
+ABMEAS patched: dt=40.0s Xorg usr=5.6% sys=0.2% wakeups/s=59 minflt/s=0 | terminal usr+sys=1.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=563
+XTICKS xorg_pid=5278 clk_tck=100 t0=1796921149.840 utime0=178 stime0=9 t1=1796921189.885 utime1=401 stime1=17
+WORK workload=gtkimg pid=5463 frames0=966 frames1=2172 t0=1796921149.840 t1=1796921189.885
+DOM0 dt=40.0s dom0-Xorg usr=4.55% sys=19.32% cs/s=123 | qubes-guid usr=0.17% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-3-patched end=2026-12-10T16:46:31Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-3-stock start=2026-12-10T16:46:31Z
+SWAP variant=stock old_xorg=5278 new_xorg=5744
+DRIVER xorg_pid=5744 xorg_start=1796921191 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=5928
+ABMEAS stock: dt=40.0s Xorg usr=6.4% sys=3.4% wakeups/s=71 minflt/s=0 | terminal usr+sys=1.6% | 266 new gntalloc mappings seen, index advance 77.4 MB/s | live gntalloc mappings=24 pages=586
+XTICKS xorg_pid=5744 clk_tck=100 t0=1796921225.377 utime0=207 stime0=116 t1=1796921265.423 utime1=466 stime1=254
+WORK workload=gtkimg pid=5928 frames0=966 frames1=2172 t0=1796921225.377 t1=1796921265.423
+DOM0 dt=40.0s dom0-Xorg usr=4.35% sys=19.32% cs/s=123 | qubes-guid usr=0.20% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-3-stock end=2026-12-10T16:47:47Z
+AB-DONE mode=e2e end=2026-12-10T16:47:47Z
+RERUN-BA-DONE 2026-12-10T16:47:48Z
+results: ./results/rerun-ss-off
+DRIVER xorg_pid=6209 xorg_start=1796921270 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+RPMVERIFY 0 changed-file line(s) for the driver
+RESTORED unmounted=1 xorg_pid=6209 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest
+collected into ./results/rerun-ss-off
+# Bare-metal A/B: dummyqbs, grant-share only window backing pixmaps
+
+Generated 2026-12-10 16:47 UTC from `./results/rerun-ss-off`. Values are mean [min-max] over valid windows; CPU is % of one CPU from Xorg clock ticks. Pass/fail rules: TEST-PLAN.md.
+
+## Run validity
+
+- Windows parsed: 6; valid: 6; invalid: 0.
+- Loaded driver sha256 per variant: patched ad6637bde54cac1c, stock 960ee30188c71c10; one hash per variant and different variants: yes.
+
+## A/B table
+
+| Mode | Workload | Variant | n | Xorg CPU % | Xorg kernel % | Xorg user % | Xorg ctx sw/s | grant churn MB/s | new grant maps | live grant maps | workload CPU % | fps | dom0 Xorg % | qubes-guid % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e2e | gtkimg | stock | 3 | 9.89 [9.84-9.91] | 3.42 [3.35-3.47] | 6.47 [6.44-6.49] | 68.0 [66.0-71.0] | 77.40 [77.40-77.40] | 262.3 [255.0-266.0] | 24.3 [24.0-25.0] | 1.63 [1.60-1.70] | 30.1 [30.1-30.1] | 23.63 [23.60-23.67] | 0.46 [0.42-0.50] |
+| e2e | gtkimg | patched | 3 | 5.75 [5.72-5.77] | 0.18 [0.17-0.20] | 5.57 [5.54-5.59] | 55.3 [51.0-59.0] | 0.00 [0.00-0.00] | 0.0 [0.0-0.0] | 1.0 [1.0-1.0] | 1.70 [1.70-1.70] | 30.1 [30.1-30.1] | 23.86 [23.84-23.87] | 0.46 [0.45-0.47] |
+
+## Verdicts
+
+- **e2e / gtkimg**: runs ok (3+3 valid windows); same work ok (fps 30.1 vs 30.1, +0.0%); grant churn ok: stock allocates transient grants in every window, patched in none; Xorg CPU LOWER (ranges do not overlap, -42%); Xorg kernel time LOWER (ranges do not overlap, -95%); dom0 Xorg no clear difference (+1%, ranges overlap or change < 10%); qubes-guid no clear difference (+1%, ranges overlap or change < 10%).
+
+## Headline (TEST-PLAN.md, section "Claim")
+
+- NO RESULT: the real-session terminal A/B (e2e / term) has no valid windows.
+- Possible regressions: none flagged.
+
+## Functional check of window kinds (real session, dom0 pixels)
+
+- Verdict: **PASS**
+- PASS normal (resized, remapped, client pixmap at 110,110): patched (8,8)=11aa33 (110,110)=3355ff (260,170)=11aa33 (512,332)=11aa33; stock identical
+- PASS ARGB depth 32 (resized): patched (8,8)=2266cc (110,110)=2266cc (150,110)=2266cc (292,212)=2266cc; stock identical
+- PASS override-redirect (resized): patched (8,8)=cc8800 (110,110)=cc8800 (120,70)=cc8800 (232,132)=cc8800; stock identical
+- PASS shaped: patched (8,8)=9933cc (110,110)=9933cc (120,80)=9933cc (232,152)=ffffff; stock identical
+- PASS tray icon (GTK status icon): patched ['ff0000 x242,ffc1c1 x242']; stock ['ff0000 x242,ffc1c1 x242']
+- PASS dom0-resized terminal shows content: distinct colours patched [415], stock [415]
+- PASS no window-dump errors, agent alive (stock): granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]; error counters [0, 0, 0, 0, 0]
+- PASS no window-dump errors, agent alive (patched): granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]; error counters [0, 0, 0, 0, 0]
+- Qube grants with stock: granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+- Qube grants with patched: granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+
+## Restore
+
+- RESTORED unmounted=1 xorg_pid=3045 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest
+RERUN-FINAL-RC=0 2026-12-10T16:47:57Z
+results: ./results/rerun-ss-off
+DESTROYED perf2bm-gui-1
+RERUN-DESTROY-RC=0 2026-12-10T16:48:03Z
+RERUN-END 2026-12-10T16:48:03Z

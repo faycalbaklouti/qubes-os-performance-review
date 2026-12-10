@@ -1,0 +1,49 @@
+# 2026-12-10T15:02:46Z d0run 10-restore-proof script_sha256=adc10696e5cd7be478f82b5f81a1df83579456ebd871ca90021999d31d439e2d
+== put back the dom0 screen saver settings recorded at 13:44 (timeout 600, cycle 300, DPMS on, 600/0/900)
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  600    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Enabled
+== stock receipt 2026-12-10T15:02:48Z
+-- qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    1806.9
+-- throwaway qube, its volumes, dom0 scratch dir, temp scripts
+qvm-check: perf2bm-gui-1: non-existent!
+perf2bm LVs: 0
+ls: cannot access '/tmp/perf2bm-d0': No such file or directory
+other perf2bm-gui temp scripts in /root: 0
+-- dom0 GUI packages (nothing was installed or swapped in dom0)
+....L....    /usr/bin/X
+rpm -V rc=1
+-- features
+dom0: 0 entries
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- template fedora-44-xfce not started since this lane began (13:40 UTC)
+qubesd journal lines naming fedora-44-xfce since 13:40: 0
+-rw-r----- 1 root qubes     97 2026-12-10T11:35:18 /var/log/qubes/guid.fedora-44-xfce.log
+-rw-r--r-- 1 root qubes 214526 2026-12-10T11:35:18 /var/log/xen/console/guest-fedora-44-xfce.log
+-- services
+active active active active active active active active 
+-- dom0 X session is the same one as at the lane start (Xorg 1973, xfce4-session 2040)
+1973 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+2040
+-- perf2bm units: 0
+-- versions
+xen-hypervisor-4.19.6-7.fc41.x86_64 qubes-core-dom0-4.3.53-1.fc41.noarch qubes-gui-daemon-4.3.20-1.fc41.x86_64 qubes-gui-dom0-4.3.20-1.fc41.x86_64 
+running kernel 6.18.64-1.qubes.fc41.x86_64
+-- dom0 freshness, current + security-testing
+check-upgrade rc=0 (0 = nothing newer, 100 = updates available)
+# rc=0 end=2026-12-10T15:02:51Z

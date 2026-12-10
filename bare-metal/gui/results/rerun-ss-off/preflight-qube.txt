@@ -1,0 +1,21 @@
+QUBE kernel=6.18.64-1.qubes.fc41.x86_64 os=Fedora Linux 44 (Forty Four)
+PKG qubes-gui-agent-4.3.21-1.fc44.x86_64
+PKG xorg-x11-server-Xorg-21.1.26-1.fc44.x86_64
+PKG xen-libs-4.21.2-6.fc44.x86_64
+PKG gtk3-3.24.52-3.fc44.x86_64
+PKG python3-gobject-3.56.3-1.fc44.x86_64
+PKG python3-cairo-1.28.0-5.fc44.x86_64
+PKG xfce4-terminal-1.2.0-1.fc44.x86_64
+PKG firefox-162.0-1.fc44.x86_64
+PKG mesa-dri-drivers-26.2.8-1.fc44.x86_64
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-current]	/etc/yum.repos.d/qubes-r4.repo:enabled=1
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-current-testing]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-security-testing]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+REPO /etc/yum.repos.d/qubes-r4.repo:[qubes-vm-r4.3-unstable]	/etc/yum.repos.d/qubes-r4.repo:enabled=0
+GUIAGENT installed=4.3.21-1.fc44 kit_drivers=4.3.21-1.fc44 match=yes
+GUIDOMID GUIDomID" "0"
+DRIVER xorg_pid=778 xorg_start=1796920689 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+KITDRIVER dummyqbs_drv.stock.so: OK
+KITDRIVER dummyqbs_drv.patched.so: OK
+CAN term=yes gtkimg=yes tray=yes browser=yes glxgears=yes
+MEM MemTotal: 3972348 kB MemAvailable: 3565684 kB vcpus=2

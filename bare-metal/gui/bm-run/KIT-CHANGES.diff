@@ -1,0 +1,125 @@
+--- a/kit/qube/swap-driver.sh
++++ b/kit/qube/swap-driver.sh
+@@ -13,7 +13,9 @@
+ esac
+ "$Q/workload.sh" stopall
+ "$Q/clients.sh" stop
+-while mountpoint -q "$DRV"; do umount "$DRV"; done
++# lazy unmount: the running Xorg :0 still maps the mounted driver (a plain umount fails with "target is busy");
++# the restart below replaces that Xorg, and loaded-driver.sh then hashes the file the new Xorg really mapped
++while mountpoint -q "$DRV"; do umount -l "$DRV"; done
+ [ -z "$SRC" ] || mount --bind "$SRC" "$DRV"
+ mkdir -p /run/systemd/system/qubes-gui-agent.service.d
+ printf '[Service]\nTimeoutStartSec=600\n' > /run/systemd/system/qubes-gui-agent.service.d/zz-perf2bm.conf
+--- a/kit/qube/restore.sh
++++ b/kit/qube/restore.sh
+@@ -9,7 +9,8 @@
+ "$Q/clients.sh" stop
+ if p=$(xorg_pid :1); then kill "$p"; fi
+ n=0
+-while mountpoint -q "$DRV"; do umount "$DRV"; n=$((n + 1)); done
++# lazy unmount: Xorg :0 still maps the mounted driver until the restart below (see swap-driver.sh)
++while mountpoint -q "$DRV"; do umount -l "$DRV"; n=$((n + 1)); done
+ rm -f /run/systemd/system/qubes-gui-agent.service.d/zz-perf2bm.conf
+ systemctl daemon-reload
+ old=$(xorg_pid :0 || echo none)
+--- a/kit/dom0/wincheck.sh
++++ b/kit/dom0/wincheck.sh
+@@ -29,7 +29,9 @@
+     echo "RESIZE skipped: xdotool not installed in dom0"
+ fi
+ if has_xlib; then
+-    xrun python3 "$D0/d0check.py" "$QUBE" | tee "$OUT/d0check-$VARIANT.txt"
++    # the VISIBLE line of the dom0-resized terminal is what analyze.py judges for that row
++    { xrun python3 "$D0/d0check.py" "$QUBE"; xrun python3 "$D0/d0visible.py" "$QUBE" perf2bm-wc-term || true; } |
++        tee "$OUT/d0check-$VARIANT.txt"
+     xrun python3 "$D0/d0shot.py" "$QUBE" "$OUT/shots-$VARIANT"
+ elif command -v xfce4-screenshooter > /dev/null; then
+     echo "D0CHECK unavailable: python3-xlib missing in dom0 (no pixel comparison)"
+--- a/kit/qube/clients.sh
++++ b/kit/qube/clients.sh
+@@ -14,7 +14,8 @@
+         as_user_bg :0 "$C/wins.log" python3 "$Q/wins.py" 900
+         wait_for 120 "wins.py READY" grep -q READY "$C/wins.log"
+         as_user_bg :0 "$C/tray.log" python3 "$Q/tray.py" 900
+-        as_user_bg :0 "$C/term.log" xfce4-terminal --disable-server -T perf2bm-wc-term --geometry 100x30 \
++        # 80x24 fits a 1024x768 dom0 screen: at 100x30 xfwm4 maximized the window and the dom0 resize had no effect
++        as_user_bg :0 "$C/term.log" xfce4-terminal --disable-server -T perf2bm-wc-term --geometry 80x24 \
+             -x bash -c 'while :; do clear; ls -l /usr/bin | head -28; sleep 0.25; done'
+         if command -v glxgears > /dev/null; then
+             as_user_bg :0 "$C/glxgears.log" glxgears -geometry 200x200+900+300
+--- a/kit/analyze.py
++++ b/kit/analyze.py
+@@ -195,7 +195,8 @@
+         m = RE['d0check'].match(line.strip())
+         if m:
+             samples = {(int(a), int(b)): c for a, b, c in RE['sample'].findall(m[7])}
+-            hist = re.search(r'colours:(\S+)', m[7])
++            # the colour list is the last field and has spaces ("ff0000 x242,ffc1c1 x242")
++            hist = re.search(r'colours:(.+)', m[7])
+             wins.append({'id': m[1], 'name': m[2].strip(), 'w': int(m[3]), 'h': int(m[4]), 'or': int(m[6]),
+                          'samples': samples, 'hist': hist[1] if hist else None})
+         elif line.startswith('VISIBLE'):
+@@ -313,18 +314,24 @@
+         out.append('- **%s / %s**: runs %s; same work %s; grant churn %s; Xorg CPU %s; Xorg kernel time %s%s.' % (
+             mode, wl, v['runs'], v['same_work'], v['mechanism'], v['xorg_cpu'], v['xorg_sys'],
+             ('; ' + v['dom0']) if 'dom0' in v else ''))
++    wc = wincheck(base)
+     headline = table.get(('e2e', 'term'), {}).get('verdicts')
+     out += ['', '## Headline (TEST-PLAN.md, section "Claim")', '']
+     if not headline:
+         out.append('- NO RESULT: the real-session terminal A/B (e2e / term) has no valid windows.')
+     else:
+-        speedup = headline['runs'].startswith('ok') and headline['same_work'].startswith('ok') and \
++        cpu_lower = headline['runs'].startswith('ok') and headline['same_work'].startswith('ok') and \
+             headline['mechanism'].startswith('ok') and headline['xorg_cpu'].startswith('LOWER')
+         churn_only = headline['runs'].startswith('ok') and headline['mechanism'].startswith('ok')
+-        if speedup:
++        # TEST-PLAN.md claim rule: the four A/B gates above and a passing window check
++        if cpu_lower and wc['verdict'] == 'PASS':
+             out.append('- SPEED-UP SHOWN: in the real GUI session on this machine, the patched driver used less qube '
+-                       'Xorg CPU for the terminal load (%+.0f%%), with the same work and no transient grants.'
++                       'Xorg CPU for the terminal load (%+.0f%%), with the same work and no transient grants seen.'
+                        % headline['xorg_cpu_change'])
++        elif cpu_lower:
++            out.append('- SPEED-UP NOT CLAIMED: the patched driver used less qube Xorg CPU for the terminal load '
++                       '(%+.0f%%), with the same work and no transient grants seen, but the claim rule also needs a '
++                       'passing window check and the window check is %s.' % (headline['xorg_cpu_change'], wc['verdict']))
+         elif churn_only:
+             out.append('- GRANT CHURN REMOVED, NO SPEED-UP SHOWN: the mechanism holds on real hardware, but the qube '
+                        'Xorg CPU difference does not meet the rule (%s; same work: %s).'
+@@ -338,7 +345,6 @@
+     regressions += ['%s/%s frame rate %s' % (k[0], k[1], t['verdicts']['same_work']) for k, t in table.items()
+                     if t['verdicts']['same_work'].startswith('NOT SAME WORK') and k[1] in ('gtkimg', 'browser')]
+     out.append('- Possible regressions: %s.' % ('; '.join(regressions) if regressions else 'none flagged'))
+-    wc = wincheck(base)
+     out += ['', '## Functional check of window kinds (real session, dom0 pixels)', '', '- Verdict: **%s**' % wc['verdict']]
+     out += ['- %s %s: %s' % c for c in wc['checks']]
+     for v in ('stock', 'patched'):
+--- a/kit/dom0/preflight.sh
++++ b/kit/dom0/preflight.sh
+@@ -26,8 +26,22 @@
+     echo "TOOL $t=$(command -v "$t" || echo missing)"
+ done
+ echo "TOOL python3-xlib=$(has_xlib && echo present || echo missing)"
+-xfconf=$(xrun xfconf-query -c xfwm4 -p /general/use_compositing 2> /dev/null || echo unknown)
+-echo "XFWM4 use_compositing=$xfconf"
++# xfconf and the screen saver answer on the session bus, which runuser alone does not provide
++xdbus() {
++    local uid
++    uid=$(id -u "$XUSER")
++    xrun env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@"
++}
++for p in use_compositing unredirect_overlays; do
++    echo "XFWM4 $p=$(xdbus xfconf-query -c xfwm4 -p "/general/$p" 2> /dev/null || echo unknown)"
++done
++# process names are cut to 15 characters (xfce4-screensav), so match the full command line
++pgrep -a -u "$XUSER" -f 'xfce4-screensaver|xscreensaver|light-locker|xss-lock|xfce4-power-manager' |
++    sed 's/^/SCREENSAVER process /' || echo "SCREENSAVER process none"
++echo "SCREENSAVER query: $(xdbus xfce4-screensaver-command --query 2>&1 | tr '\n' ' ')"
++sid=$(loginctl show-user "$XUSER" -p Display --value 2> /dev/null || true)
++echo "SCREENSAVER logind session=${sid:-none} $(if [ -n "$sid" ]; then loginctl show-session "$sid" -p LockedHint -p IdleHint 2> /dev/null | tr '\n' ' '; fi)"
++xrun xset q | sed -n '/^Screen Saver/,/timeout/p;/^DPMS/,$p' | sed 's/^/SCREENSAVER xset /' || echo "SCREENSAVER xset unavailable"
+ if qvm-check -q "$TEMPLATE" 2> /dev/null; then
+     echo "TEMPLATE $TEMPLATE exists; $(for p in virt_mode kernel memory maxmem vcpus; do printf '%s=%s ' "$p" "$(qvm-prefs "$TEMPLATE" "$p")"; done)"
+ else

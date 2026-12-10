@@ -1,0 +1,21 @@
+== e2e t0 spacing (previous window's t0 to this window's t0), by the driver of this window
+idle    into patched [72.297, 72.291, 72.293] | into stock [72.268, 72.273]
+term    into patched [74.477, 74.617, 74.486] | into stock [74.487, 74.471]
+gtkimg  into patched [75.508, 75.518, 75.539] | into stock [75.488, 75.501]
+browser into patched [74.622, 74.635, 74.625] | into stock [74.595, 74.635]
+== e2e dom0 processes per window: (usr %, sys %, ticks, cs/s)
+idle    stock   dom0-Xorg [(0.0, 0.0, 0.0, 0), (0.0, 0.0, 0.0, 0), (0.0, 0.02, 0.8, 0)] | qubes-guid [(0.0, 0.02, 0.8, 1), (0.0, 0.0, 0.0, 1), (0.0, 0.0, 0.0, 1)]
+idle    patched dom0-Xorg [(0.0, 0.0, 0.0, 0), (0.0, 0.0, 0.0, 1), (0.0, 0.0, 0.0, 0)] | qubes-guid [(0.0, 0.0, 0.0, 1), (0.0, 0.0, 0.0, 1), (0.02, 0.02, 1.6, 1)]
+term    stock   dom0-Xorg [(0.42, 0.12, 21.6, 37), (0.42, 0.12, 21.6, 37), (0.42, 0.12, 21.6, 37)] | qubes-guid [(0.02, 0.05, 2.8, 7), (0.02, 0.07, 3.6, 7), (0.02, 0.07, 3.6, 7)]
+term    patched dom0-Xorg [(0.4, 0.12, 20.8, 37), (0.42, 0.15, 22.8, 37), (0.4, 0.15, 22.0, 38)] | qubes-guid [(0.05, 0.05, 4.0, 7), (0.02, 0.07, 3.6, 7), (0.02, 0.05, 2.8, 7)]
+gtkimg  stock   dom0-Xorg [(1.57, 0.65, 88.8, 151), (1.6, 0.65, 90.0, 151), (1.52, 0.72, 89.6, 151)] | qubes-guid [(0.15, 0.27, 16.8, 30), (0.12, 0.27, 15.6, 30), (0.07, 0.27, 13.6, 30)]
+gtkimg  patched dom0-Xorg [(1.6, 0.72, 92.8, 151), (1.62, 0.67, 91.6, 151), (1.6, 0.7, 92.0, 151)] | qubes-guid [(0.15, 0.25, 16.0, 30), (0.15, 0.32, 18.8, 30), (0.1, 0.35, 18.0, 30)]
+browser stock   dom0-Xorg [(1.62, 0.75, 94.8, 127), (1.57, 0.75, 92.8, 127), (1.6, 0.77, 94.8, 128)] | qubes-guid [(0.15, 0.22, 14.8, 26), (0.15, 0.25, 16.0, 26), (0.15, 0.22, 14.8, 26)]
+browser patched dom0-Xorg [(1.65, 0.72, 94.8, 129), (1.7, 0.65, 94.0, 127), (1.7, 0.7, 96.0, 128)] | qubes-guid [(0.15, 0.22, 14.8, 26), (0.17, 0.2, 14.8, 26), (0.17, 0.22, 15.6, 26)]
+== Xorg ticks before t0 (start-up + 30 s warm-up, no polling) and in the window
+e2e term    stock   pre-t0 [80, 80, 77] | window [95, 96, 96]
+e2e term    patched pre-t0 [55, 55, 55] | window [63, 63, 62]
+e2e gtkimg  stock   pre-t0 [304, 302, 301] | window [367, 362, 371]
+e2e gtkimg  patched pre-t0 [168, 170, 171] | window [201, 205, 202]
+private browser stock   Xorg ticks [42, 42, 41]
+private browser patched Xorg ticks [43, 43, 43]

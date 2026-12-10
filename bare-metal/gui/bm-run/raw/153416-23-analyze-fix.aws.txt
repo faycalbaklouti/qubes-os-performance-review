@@ -1,0 +1,102 @@
+== unit-test case table (name, hint, w, h, depth, expected grant)
++    { "client pixmap (for example a GTK frame)", 0, 1280, 720, 24, 0 },
++    { "client bitmap", 0, 33, 7, 1, 0 },
++    { "scratch pixmap", CREATE_PIXMAP_USAGE_SCRATCH, 64, 64, 24, 0 },
++    { "glyph picture", CREATE_PIXMAP_USAGE_GLYPH_PICTURE, 12, 16, 8, 0 },
++    { "shared pixmap", CREATE_PIXMAP_USAGE_SHARED, 256, 256, 24, 0 },
++    { "window backing pixmap", CREATE_PIXMAP_USAGE_BACKING_PIXMAP,
++      520, 340, 24, 1 },
++    { "ARGB window backing pixmap", CREATE_PIXMAP_USAGE_BACKING_PIXMAP,
++      300, 220, 32, 1 },
++    { "empty pixmap", CREATE_PIXMAP_USAGE_BACKING_PIXMAP, 0, 0, 24, 0 },
++};
+== analyze.py: window-check gate in the claim rule
+EDITED analyze.py sha256 3ffd08845ac7bfb2befd759b434e99d4255edee939906d8ace454328f63a7de4 -> e70ece1ac0ae404d1875e7d2aae9927917af827199b1ea1765ab761623cbb73c
+parse OK kit/analyze.py
+== kit synthetic test with the changed analyze.py
+ok: faulty: frame-rate drop listed as a possible regression
+ok: faulty: ARGB window difference fails the window check
+ok: faulty: missing restore reported
+synthetic check: PASS
+== analyze the bare-metal results again
+## Headline (TEST-PLAN.md, section "Claim")
+
+- SPEED-UP NOT CLAIMED: the patched driver used less qube Xorg CPU for the terminal load (-34%), with the same work and no transient grants seen, but the claim rule also needs a passing window check and the window check is FAIL.
+- Possible regressions: none flagged.
+0
+== diff against the pre-run kit
+--- a/kit/analyze.py
++++ b/kit/analyze.py
+@@ -195,7 +195,8 @@
+         m = RE['d0check'].match(line.strip())
+         if m:
+             samples = {(int(a), int(b)): c for a, b, c in RE['sample'].findall(m[7])}
+-            hist = re.search(r'colours:(\S+)', m[7])
++            # the colour list is the last field and has spaces ("ff0000 x242,ffc1c1 x242")
++            hist = re.search(r'colours:(.+)', m[7])
+             wins.append({'id': m[1], 'name': m[2].strip(), 'w': int(m[3]), 'h': int(m[4]), 'or': int(m[6]),
+                          'samples': samples, 'hist': hist[1] if hist else None})
+         elif line.startswith('VISIBLE'):
+@@ -313,18 +314,24 @@
+         out.append('- **%s / %s**: runs %s; same work %s; grant churn %s; Xorg CPU %s; Xorg kernel time %s%s.' % (
+             mode, wl, v['runs'], v['same_work'], v['mechanism'], v['xorg_cpu'], v['xorg_sys'],
+             ('; ' + v['dom0']) if 'dom0' in v else ''))
++    wc = wincheck(base)
+     headline = table.get(('e2e', 'term'), {}).get('verdicts')
+     out += ['', '## Headline (TEST-PLAN.md, section "Claim")', '']
+     if not headline:
+         out.append('- NO RESULT: the real-session terminal A/B (e2e / term) has no valid windows.')
+     else:
+-        speedup = headline['runs'].startswith('ok') and headline['same_work'].startswith('ok') and \
++        cpu_lower = headline['runs'].startswith('ok') and headline['same_work'].startswith('ok') and \
+             headline['mechanism'].startswith('ok') and headline['xorg_cpu'].startswith('LOWER')
+         churn_only = headline['runs'].startswith('ok') and headline['mechanism'].startswith('ok')
+-        if speedup:
++        # TEST-PLAN.md claim rule: the four A/B gates above and a passing window check
++        if cpu_lower and wc['verdict'] == 'PASS':
+             out.append('- SPEED-UP SHOWN: in the real GUI session on this machine, the patched driver used less qube '
+-                       'Xorg CPU for the terminal load (%+.0f%%), with the same work and no transient grants.'
++                       'Xorg CPU for the terminal load (%+.0f%%), with the same work and no transient grants seen.'
+                        % headline['xorg_cpu_change'])
++        elif cpu_lower:
++            out.append('- SPEED-UP NOT CLAIMED: the patched driver used less qube Xorg CPU for the terminal load '
++                       '(%+.0f%%), with the same work and no transient grants seen, but the claim rule also needs a '
++                       'passing window check and the window check is %s.' % (headline['xorg_cpu_change'], wc['verdict']))
+         elif churn_only:
+             out.append('- GRANT CHURN REMOVED, NO SPEED-UP SHOWN: the mechanism holds on real hardware, but the qube '
+                        'Xorg CPU difference does not meet the rule (%s; same work: %s).'
+@@ -338,7 +345,6 @@
+     regressions += ['%s/%s frame rate %s' % (k[0], k[1], t['verdicts']['same_work']) for k, t in table.items()
+                     if t['verdicts']['same_work'].startswith('NOT SAME WORK') and k[1] in ('gtkimg', 'browser')]
+     out.append('- Possible regressions: %s.' % ('; '.join(regressions) if regressions else 'none flagged'))
+-    wc = wincheck(base)
+     out += ['', '## Functional check of window kinds (real session, dom0 pixels)', '', '- Verdict: **%s**' % wc['verdict']]
+     out += ['- %s %s: %s' % c for c in wc['checks']]
+     for v in ('stock', 'patched'):
+== kit history note
+# Kit history
+
+Changes to the kit after it was built and dry-run. The originals are in `../bm-run/kit-orig/`, the full diff is
+`../bm-run/KIT-CHANGES.diff`, and `../RESULTS.md` ("Kit changes made during the run") gives the evidence for each.
+
+| UTC, 2026-12-10 | File | Change | Why |
+|---|---|---|---|
+| 13:53 | `qube/swap-driver.sh`, `qube/restore.sh` | `umount -l` | On real Qubes the running Xorg keeps the bind-mounted driver busy, so a plain `umount` failed at the second swap. |
+| 13:53 | `dom0/wincheck.sh` | also writes `d0visible.py`'s `VISIBLE` line for the dom0-resized terminal | `analyze.py` judges that row from that line, which was never written. |
+| 14:59 | `qube/clients.sh` | window-check terminal 80x24 | At 100x30 xfwm4 maximized it on a 1024x768 screen, so the dom0 resize did nothing. |
+| 14:59 | `analyze.py` | `colours:(.+)` | `d0check.py` writes the colour list with spaces, so a two-colour tray icon read as one colour. |
+| 15:34 | `analyze.py` | "SPEED-UP SHOWN" now also needs a passing window check; otherwise it prints "SPEED-UP NOT CLAIMED" with the reason | `TEST-PLAN.md`'s claim rule has five gates and the code checked four (found in review). |
+
+After the last change the kit's synthetic test passes (`../bm-run/synthetic-recheck`), and on the bare-metal results
+`analyze.py` prints "SPEED-UP NOT CLAIMED" because the window check is FAIL there.
+total 60
+drwxr-xr-x 6 ubuntu ubuntu  4096 Dec 10 15:34 .
+drwxr-xr-x 8 ubuntu ubuntu  4096 Dec 10 15:07 ..
+-rw-rw-r-- 1 ubuntu ubuntu  1382 Dec 10 15:34 KIT-HISTORY.md
+-rw-rw-r-- 1 ubuntu ubuntu  1506 Dec 10 09:58 LAB-SCRIPTS-PROVENANCE.txt
+drwxrwxr-x 2 ubuntu ubuntu  4096 Dec 10 14:59 __pycache__
+-rwxr-xr-x 1 ubuntu ubuntu 19235 Dec 10 15:34 analyze.py
+-rwxr-xr-x 1 ubuntu ubuntu  7991 Dec 10 10:06 bm-gui.sh
+drwxr-xr-x 2 ubuntu ubuntu  4096 Dec 10 09:52 dom0
+drwxrwxr-x 3 ubuntu ubuntu  4096 Dec 10 10:17 drivers
+drwxr-xr-x 3 ubuntu ubuntu  4096 Dec 10 09:49 qube

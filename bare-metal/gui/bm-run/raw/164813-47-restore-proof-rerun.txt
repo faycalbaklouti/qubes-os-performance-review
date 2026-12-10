@@ -1,0 +1,42 @@
+# 2026-12-10T16:48:13Z d0run 47-restore-proof-rerun script_sha256=d31d708594301b1f09aafe77a62a808f944c3e6aec58af7911e050cf6a995011
+== stock receipt after the rerun 2026-12-10T16:48:15Z
+-- qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    2649.1
+-- throwaway qube, its volumes, dom0 scratch dirs, temp scripts
+qvm-check: perf2bm-gui-1: non-existent!
+perf2bm LVs: 0
+ls: cannot access '/tmp/perf2bm-d0': No such file or directory
+ls: cannot access '/tmp/perf2bm-ss': No such file or directory
+other perf2bm-gui temp scripts in /root: 0
+-- poke loops or inhibitors left: 0
+-- dom0 GUI packages (nothing installed or swapped in dom0)
+....L....    /usr/bin/X
+rpm -V rc=1
+-- features
+dom0: 0 entries
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- template fedora-44-xfce not started by this rerun (since 16:33 UTC)
+qubesd journal lines naming fedora-44-xfce since 16:33: 0
+-- services
+active active active active active active active active 
+-- dom0 X session is the same one (Xorg 1973, xfce4-session 2040)
+1973 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+2040
+-- perf2bm units: 0
+-- versions
+xen-hypervisor-4.19.6-7.fc41.x86_64 qubes-core-dom0-4.3.53-1.fc41.noarch qubes-gui-daemon-4.3.20-1.fc41.x86_64 qubes-gui-dom0-4.3.20-1.fc41.x86_64 
+running kernel 6.18.64-1.qubes.fc41.x86_64
+-- dom0 freshness, current + security-testing
+check-upgrade rc=0 (0 = nothing newer, 100 = updates available)
+# rc=0 end=2026-12-10T16:48:17Z

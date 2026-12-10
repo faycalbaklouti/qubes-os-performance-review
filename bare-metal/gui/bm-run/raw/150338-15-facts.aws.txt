@@ -1,0 +1,155 @@
+-- private Xorg :1 logs: (EE) lines, unique texts (stock and patched)
+Xorg.1.patched.1796911089.log
+Xorg.1.patched.1796911238.log
+Xorg.1.patched.1796911387.log
+Xorg.1.patched.1796911538.log
+Xorg.1.patched.1796911692.log
+Xorg.1.patched.1796911845.log
+Xorg.1.patched.1796911999.log
+Xorg.1.patched.1796912154.log
+Xorg.1.patched.1796912309.log
+Xorg.1.patched.1796912464.log
+24
+## qube/private/Xorg.1.stock.1796911015.log
+      1 	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+      1 (EE) DUMMYQBS(0): Open render /dev/dri/renderD128 fail
+      2 (EE) Failed to load module "kbd" (module does not exist, 0)
+      2 (EE) Failed to load module "mouse" (module does not exist, 0)
+      1 (EE) No input driver matching `kbd'
+      1 (EE) No input driver matching `mouse'
+      1 (EE) PreInit returned 2 for "<default keyboard>"
+      1 (EE) PreInit returned 2 for "<default pointer>"
+## qube/private/Xorg.1.patched.1796911089.log
+      1 	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+      1 (EE) DUMMYQBS(0): Open render /dev/dri/renderD128 fail
+      2 (EE) Failed to load module "kbd" (module does not exist, 0)
+      2 (EE) Failed to load module "mouse" (module does not exist, 0)
+      1 (EE) No input driver matching `kbd'
+      1 (EE) No input driver matching `mouse'
+      1 (EE) PreInit returned 2 for "<default keyboard>"
+      1 (EE) PreInit returned 2 for "<default pointer>"
+-- qube :0 Xorg log (EE) lines
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[  4686.029] (EE) DUMMYQBS(0): Open render /dev/dri/renderD128 fail
+-- gui-agent journal warnings
+-- dom0 guid log for the qube
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+invalid PMaxSize for 0x3e00192 (16384/16384)
+libvchan_is_eof
+Icon size: 128x128
+invalid PMaxSize for 0x3e00192 (16384/16384)
+libvchan_is_eof
+Icon size: 128x128
+invalid PMaxSize for 0x3e00192 (16384/16384)
+libvchan_is_eof
+Icon size: 128x128
+invalid PMaxSize for 0x3e00192 (16384/16384)
+libvchan_is_eof
+Icon size: 128x128
+invalid PMaxSize for 0x3e00192 (16384/16384)
+libvchan_is_eof
+Icon size: 128x128
+invalid PMaxSize for 0x3e00192 (16384/16384)
+invalid PMaxSize for 0x3e00192 (16384/16384)
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+libvchan_is_eof
+Icon size: 128x128
+domain dead
+Failed to connect to gui-agent
+-- terminal screenshots identical?
+d6b896f28a11a665ad59d86240614bb1  dom0/wincheck/shots-patched/window-0x3e001a8.png
+d6b896f28a11a665ad59d86240614bb1  dom0/wincheck/shots-stock/window-0x3e001a6.png
+-- results tree
+.
+./RESULTS.md
+./ab-e2e.follow.log
+./ab-e2e.log
+./ab-private.follow.log
+./ab-private.log
+./create.txt
+./destroy.txt
+./dom0
+./dom0-logs
+./dom0-logs/var
+./dom0/ab-e2e.log
+./dom0/ab-private.log
+./dom0/probe-or
+./dom0/run-ab-e2e.pid
+./dom0/run-ab-private.pid
+./dom0/wincheck
+./dom0/wincheck-attempt1
+./dom0/wincheck-run2
+./preflight-qube.txt
+./preflight.txt
+./qube
+./qube-attempt1
+./qube-attempt1/clients
+./qube-attempt1/probe-wins.log
+./qube-final-logs.txt
+./qube/browser
+./qube/clients
+./qube/gtkimg
+./qube/idle
+./qube/private
+./qube/term
+./restore-after-ab.txt
+./restore-before-ab.txt
+./restore.txt
+./results.json
+./wincheck-attempt1.txt
+./wincheck-run2.txt
+./wincheck.txt
+2.1M	.

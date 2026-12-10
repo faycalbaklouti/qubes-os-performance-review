@@ -1,0 +1,32 @@
+# 2026-12-10T16:37:42Z d0run 42-ss-off script_sha256=29e908756200742f25e3fc98c08c0dd4f94ece47d483a2713ff5380635d3ca0c
+== deactivate the dom0 screen saver for the rerun 2026-12-10T16:37:44Z
+-- 1. X screen saver timer and DPMS off, monitor on (put back afterwards: s 600 300, +dpms, dpms 600 0 900)
+-- 2. xfce4-screensaver-command --deactivate
+The screensaver is inactive
+The screensaver is not inhibited
+-- 3. hold an org.freedesktop.ScreenSaver inhibit for the run (session-bus client, 2400 s cap)
+INHIBIT failed path=/org/freedesktop/ScreenSaver: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable (2)
+INHIBIT failed path=/ScreenSaver: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable (2)
+INHIBITOR not running
+-- state after
+The screensaver is inactive
+The screensaver is not inhibited
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  0    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Disabled
+# rc=0 end=2026-12-10T16:37:50Z
+# 2026-12-10T16:37:50Z d0run 43-gates2 script_sha256=c909ad3fc33a76b20754c6ecf89b59c9a777667cd111a1ee53c2af726d2585d4
+== readability gates with the screen saver off 2026-12-10T16:37:52Z
+GATE root grab: 27 distinct colours on a 32 px grid ['424a50', '434b51', '434b53', '454a51', '495059', '51595f', '525a61', '62676f']
+GATE dom0 normal            want 11aa33: window(8,8)=11aa33 root at its position=11aa33
+GATE dom0 override-redirect want cc8800: window(8,8)=cc8800 root at its position=cc8800
+GATE PASS
+SHOT /tmp/perf2bm-d0/out/gates/screen.png 1024x768
+no perf2bm-dom0 test windows left
+# rc=0 end=2026-12-10T16:37:57Z
+RERUN-START 2026-12-10T16:37:57Z ba_deadline=2026-12-10T16:54:00Z
+results: ./results/rerun-ss-off
+RERUN LAUNCHED 2026-12-10T16:38:00Z

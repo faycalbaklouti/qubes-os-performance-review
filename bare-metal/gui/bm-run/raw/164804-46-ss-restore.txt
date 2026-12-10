@@ -1,0 +1,7 @@
+# 2026-12-10T16:48:04Z d0run 46-ss-restore script_sha256=d3a1538b5e1f5c502c1069de8c5582d8775b6610a94688ee30e09e21c45a101a
+== put the dom0 screen saver back as it was found at 16:35 2026-12-10T16:48:06Z
+poke loop 47012 stopped
+-- X screen saver timer and DPMS back to the recorded values
+-- xfce4-screensaver back to active, as found
+removed /tmp/perf2bm-ss: yes
+# rc=0 end=2026-12-10T16:48:10Z

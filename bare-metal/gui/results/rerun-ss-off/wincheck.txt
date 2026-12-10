@@ -1,0 +1,72 @@
+WINCHECK qube=perf2bm-gui-1 variant=stock start=2026-12-10T16:38:26Z
+SWAP variant=stock old_xorg=778 new_xorg=1350
+DRIVER xorg_pid=1350 xorg_start=1796920707 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+CLIENTS wins.py: normal mapped 0xe00001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0xe00005;argb32 resized 300x220;override-redirect mapped 0xe00006;override-redirect resized 240x140;shaped mapped 0xe00007;tray icon docked 0xe00008 (tray owner 0x200002);READY;
+CLIENTS tray.py:  glxgears: /usr/bin/glxgears
+RESIZE dom0 window 65012148 (perf2bm-wc-term) resized to 800x500 from dom0
+0x3e0018e                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a4                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a6                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a5                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001a9                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=ffffff (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+0x3e001b4                 797x489  map=2 or=0 (8,8)=f6f5f4 (398,244)=000000 (789,481)=7e8182 (110,110)=000000
+0x3e0018f VMapp command     1x1    map=0 or=0 (0,0)=ERR:BadMatch
+0x3e00190 VMapp command    10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001ae VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+0x3e001b5 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+VISIBLE window=0x3e001b4 title=perf2bm-wc-term size=797x489 colours=415 crc=720d5ed0
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/screen.png 1024x768
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00191.png 520x340
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00192.png 300x220
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e0019c.png 240x160
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001a5.png 200x200
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001b4.png 797x489
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e0019f.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e001a9.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-stock/window-0x3e00198.png 240x140
+Xorg pid 1350 driver: /usr/lib64/xorg/modules/drivers/dummyqbs_drv.so sha256(mapped file)=960ee30188c71c10
+granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 1309 failed-dump-lines=0
+WINCHECK-END variant=stock end=2026-12-10T16:39:12Z
+WINCHECK qube=perf2bm-gui-1 variant=patched start=2026-12-10T16:39:14Z
+SWAP variant=patched old_xorg=1350 new_xorg=2199
+DRIVER xorg_pid=2199 xorg_start=1796920755 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+CLIENTS wins.py: normal mapped 0xe00001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0xe00005;argb32 resized 300x220;override-redirect mapped 0xe00006;override-redirect resized 240x140;shaped mapped 0xe00007;tray icon docked 0xe00008 (tray owner 0x200002);READY;
+CLIENTS tray.py:  glxgears: /usr/bin/glxgears
+RESIZE dom0 window 65012138 (perf2bm-wc-term) resized to 800x500 from dom0
+0x3e0018e                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a5                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a7                  10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001a4                 200x200  map=2 or=0 (8,8)=000000 (100,100)=c11800 (192,192)=000000 (110,110)=c11800
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001af                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+0x3e0019c                 240x160  map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=ffffff (110,110)=9933cc
+0x3e00192                 300x220  map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+0x3e00191                 520x340  map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+0x3e001aa                 797x489  map=2 or=0 (8,8)=f6f5f4 (398,244)=000000 (789,481)=7e8182 (110,110)=000000
+0x3e0018f VMapp command     1x1    map=0 or=0 (0,0)=ERR:BadMatch
+0x3e00190 VMapp command    10x10   map=0 or=0 (8,8)=ERR:BadMatch (5,5)=ERR:BadMatch (2,2)=ERR:BadMatch
+0x3e001ab VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+0x3e001b1 VMapp command     1x1    map=0 or=1 (0,0)=ERR:BadMatch
+VISIBLE window=0x3e001aa title=perf2bm-wc-term size=797x489 colours=415 crc=720d5ed0
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/screen.png 1024x768
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00191.png 520x340
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00192.png 300x220
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e0019c.png 240x160
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001a4.png 200x200
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001aa.png 797x489
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e0019f.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e001af.png 22x22
+SHOT /tmp/perf2bm-d0/out/wincheck/shots-patched/window-0x3e00198.png 240x140
+Xorg pid 2199 driver: /usr/lib64/xorg/modules/drivers/dummyqbs_drv.so sha256(mapped file)=ad6637bde54cac1c
+granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 2162 failed-dump-lines=0
+WINCHECK-END variant=patched end=2026-12-10T16:40:00Z

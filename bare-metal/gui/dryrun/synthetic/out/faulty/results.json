@@ -1,0 +1,1941 @@
+{
+ "windows": [
+  {
+   "mode": "private",
+   "workload": "term",
+   "variant": "stock",
+   "tag": "private-term-1-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4000,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 1.6,
+   "ab_sys": 0.8,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 73,
+   "churn": 30.8,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4000,
+   "xorg_usr": 1.6,
+   "xorg_sys": 0.85,
+   "xorg_cpu": 2.45,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "term",
+   "variant": "patched",
+   "tag": "private-term-1-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4100,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 1.3,
+   "ab_sys": 0.1,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4100,
+   "xorg_usr": 1.325,
+   "xorg_sys": 0.1,
+   "xorg_cpu": 1.425,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "term",
+   "variant": "stock",
+   "tag": "private-term-2-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4200,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 1.6,
+   "ab_sys": 0.8,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 72,
+   "churn": 31.4,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4200,
+   "xorg_usr": 1.6,
+   "xorg_sys": 0.825,
+   "xorg_cpu": 2.425,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "term",
+   "variant": "patched",
+   "tag": "private-term-2-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4300,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 1.4,
+   "ab_sys": 0.1,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4300,
+   "xorg_usr": 1.4,
+   "xorg_sys": 0.1,
+   "xorg_cpu": 1.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "term",
+   "variant": "stock",
+   "tag": "private-term-3-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4400,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 1.6,
+   "ab_sys": 0.9,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 84,
+   "churn": 31.3,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4400,
+   "xorg_usr": 1.575,
+   "xorg_sys": 0.875,
+   "xorg_cpu": 2.45,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "term",
+   "variant": "patched",
+   "tag": "private-term-3-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4500,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 1.3,
+   "ab_sys": 0.1,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4500,
+   "xorg_usr": 1.325,
+   "xorg_sys": 0.1,
+   "xorg_cpu": 1.425,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "gtkimg",
+   "variant": "stock",
+   "tag": "private-gtkimg-1-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4600,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 4.1,
+   "ab_sys": 2.2,
+   "wakeups": 15,
+   "work_cpu": 8.9,
+   "new_maps": 903,
+   "churn": 109.3,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4600,
+   "xorg_usr": 4.075,
+   "xorg_sys": 2.225,
+   "xorg_cpu": 6.300000000000001,
+   "fps": 30.0,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "gtkimg",
+   "variant": "patched",
+   "tag": "private-gtkimg-1-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4700,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 3.2,
+   "ab_sys": 0.3,
+   "wakeups": 15,
+   "work_cpu": 9.1,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4700,
+   "xorg_usr": 3.2,
+   "xorg_sys": 0.3,
+   "xorg_cpu": 3.5,
+   "fps": 30.0,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "gtkimg",
+   "variant": "stock",
+   "tag": "private-gtkimg-2-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4800,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 4.1,
+   "ab_sys": 2.2,
+   "wakeups": 15,
+   "work_cpu": 9.2,
+   "new_maps": 987,
+   "churn": 112.4,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4800,
+   "xorg_usr": 4.1,
+   "xorg_sys": 2.2,
+   "xorg_cpu": 6.3,
+   "fps": 30.0,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "gtkimg",
+   "variant": "patched",
+   "tag": "private-gtkimg-2-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4900,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 3.3,
+   "ab_sys": 0.3,
+   "wakeups": 15,
+   "work_cpu": 8.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4900,
+   "xorg_usr": 3.275,
+   "xorg_sys": 0.3,
+   "xorg_cpu": 3.5749999999999997,
+   "fps": 30.0,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "gtkimg",
+   "variant": "stock",
+   "tag": "private-gtkimg-3-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4000,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 4.0,
+   "ab_sys": 2.3,
+   "wakeups": 15,
+   "work_cpu": 9.1,
+   "new_maps": 896,
+   "churn": 112.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4000,
+   "xorg_usr": 4.025,
+   "xorg_sys": 2.25,
+   "xorg_cpu": 6.275,
+   "fps": 30.0,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "private",
+   "workload": "gtkimg",
+   "variant": "patched",
+   "tag": "private-gtkimg-3-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4100,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 3.4,
+   "ab_sys": 0.3,
+   "wakeups": 15,
+   "work_cpu": 9.2,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4100,
+   "xorg_usr": 3.35,
+   "xorg_sys": 0.3,
+   "xorg_cpu": 3.65,
+   "fps": 30.0,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "idle",
+   "variant": "stock",
+   "tag": "e2e-idle-1-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4000,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 0.0,
+   "ab_sys": 0.0,
+   "wakeups": 15,
+   "work_cpu": 0.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4000,
+   "xorg_usr": 0.05,
+   "xorg_sys": 0.025,
+   "xorg_cpu": 0.07500000000000001,
+   "dom0_xorg": 1.29,
+   "guid": 0.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "idle",
+   "variant": "patched",
+   "tag": "e2e-idle-1-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4100,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 0.0,
+   "ab_sys": 0.0,
+   "wakeups": 15,
+   "work_cpu": 0.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4100,
+   "xorg_usr": 0.05,
+   "xorg_sys": 0.025,
+   "xorg_cpu": 0.07500000000000001,
+   "dom0_xorg": 1.26,
+   "guid": 0.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "idle",
+   "variant": "stock",
+   "tag": "e2e-idle-2-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4200,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 0.0,
+   "ab_sys": 0.0,
+   "wakeups": 15,
+   "work_cpu": 0.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4200,
+   "xorg_usr": 0.05,
+   "xorg_sys": 0.025,
+   "xorg_cpu": 0.07500000000000001,
+   "dom0_xorg": 1.3399999999999999,
+   "guid": 0.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "idle",
+   "variant": "patched",
+   "tag": "e2e-idle-2-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4300,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 0.1,
+   "ab_sys": 0.0,
+   "wakeups": 15,
+   "work_cpu": 0.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4300,
+   "xorg_usr": 0.05,
+   "xorg_sys": 0.025,
+   "xorg_cpu": 0.07500000000000001,
+   "dom0_xorg": 1.28,
+   "guid": 0.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "idle",
+   "variant": "stock",
+   "tag": "e2e-idle-3-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4400,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 0.0,
+   "ab_sys": 0.0,
+   "wakeups": 15,
+   "work_cpu": 0.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4400,
+   "xorg_usr": 0.05,
+   "xorg_sys": 0.025,
+   "xorg_cpu": 0.07500000000000001,
+   "dom0_xorg": 1.31,
+   "guid": 0.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "idle",
+   "variant": "patched",
+   "tag": "e2e-idle-3-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4500,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 0.1,
+   "ab_sys": 0.0,
+   "wakeups": 15,
+   "work_cpu": 0.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4500,
+   "xorg_usr": 0.05,
+   "xorg_sys": 0.025,
+   "xorg_cpu": 0.07500000000000001,
+   "dom0_xorg": 1.27,
+   "guid": 0.5,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "term",
+   "variant": "stock",
+   "tag": "e2e-term-1-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4600,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 1.6,
+   "ab_sys": 0.8,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 81,
+   "churn": 31.1,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4600,
+   "xorg_usr": 1.625,
+   "xorg_sys": 0.85,
+   "xorg_cpu": 2.475,
+   "dom0_xorg": 1.28,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "term",
+   "variant": "patched",
+   "tag": "e2e-term-1-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4700,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 1.4,
+   "ab_sys": 0.1,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4700,
+   "xorg_usr": 1.375,
+   "xorg_sys": 0.1,
+   "xorg_cpu": 1.475,
+   "dom0_xorg": 1.33,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "term",
+   "variant": "stock",
+   "tag": "e2e-term-2-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4800,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 1.6,
+   "ab_sys": 0.8,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 73,
+   "churn": 31.9,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4800,
+   "xorg_usr": 1.625,
+   "xorg_sys": 0.85,
+   "xorg_cpu": 2.475,
+   "dom0_xorg": 1.32,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "term",
+   "variant": "patched",
+   "tag": "e2e-term-2-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [
+    "loaded driver not verified (match=no)"
+   ],
+   "driver_pid": 4900,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "no",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 1.3,
+   "ab_sys": 0.1,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4900,
+   "xorg_usr": 1.325,
+   "xorg_sys": 0.1,
+   "xorg_cpu": 1.425,
+   "dom0_xorg": 1.31,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": false
+  },
+  {
+   "mode": "e2e",
+   "workload": "term",
+   "variant": "stock",
+   "tag": "e2e-term-3-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4000,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 1.6,
+   "ab_sys": 0.8,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 81,
+   "churn": 31.5,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4000,
+   "xorg_usr": 1.625,
+   "xorg_sys": 0.85,
+   "xorg_cpu": 2.475,
+   "dom0_xorg": 1.3,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "term",
+   "variant": "patched",
+   "tag": "e2e-term-3-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4100,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 1.4,
+   "ab_sys": 0.1,
+   "wakeups": 15,
+   "work_cpu": 0.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4100,
+   "xorg_usr": 1.375,
+   "xorg_sys": 0.1,
+   "xorg_cpu": 1.475,
+   "dom0_xorg": 1.32,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "gtkimg",
+   "variant": "stock",
+   "tag": "e2e-gtkimg-1-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4200,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 4.0,
+   "ab_sys": 2.3,
+   "wakeups": 15,
+   "work_cpu": 8.9,
+   "new_maps": 861,
+   "churn": 111.9,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4200,
+   "xorg_usr": 4.025,
+   "xorg_sys": 2.275,
+   "xorg_cpu": 6.300000000000001,
+   "fps": 30.0,
+   "dom0_xorg": 1.32,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "gtkimg",
+   "variant": "patched",
+   "tag": "e2e-gtkimg-1-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4300,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 3.2,
+   "ab_sys": 0.3,
+   "wakeups": 15,
+   "work_cpu": 8.8,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4300,
+   "xorg_usr": 3.2,
+   "xorg_sys": 0.3,
+   "xorg_cpu": 3.5,
+   "fps": 30.0,
+   "dom0_xorg": 1.32,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "gtkimg",
+   "variant": "stock",
+   "tag": "e2e-gtkimg-2-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4400,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 3.9,
+   "ab_sys": 2.2,
+   "wakeups": 15,
+   "work_cpu": 8.8,
+   "new_maps": 966,
+   "churn": 110.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4400,
+   "xorg_usr": 3.9,
+   "xorg_sys": 2.175,
+   "xorg_cpu": 6.074999999999999,
+   "fps": 30.0,
+   "dom0_xorg": 1.3,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "gtkimg",
+   "variant": "patched",
+   "tag": "e2e-gtkimg-2-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4500,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 3.3,
+   "ab_sys": 0.3,
+   "wakeups": 15,
+   "work_cpu": 8.9,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4500,
+   "xorg_usr": 3.3,
+   "xorg_sys": 0.3,
+   "xorg_cpu": 3.5999999999999996,
+   "fps": 30.0,
+   "dom0_xorg": 1.29,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "gtkimg",
+   "variant": "stock",
+   "tag": "e2e-gtkimg-3-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4600,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 4.0,
+   "ab_sys": 2.3,
+   "wakeups": 15,
+   "work_cpu": 8.8,
+   "new_maps": 837,
+   "churn": 112.5,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4600,
+   "xorg_usr": 3.975,
+   "xorg_sys": 2.25,
+   "xorg_cpu": 6.225,
+   "fps": 30.0,
+   "dom0_xorg": 1.28,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "gtkimg",
+   "variant": "patched",
+   "tag": "e2e-gtkimg-3-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [
+    "not visible in dom0 (3 colours)"
+   ],
+   "driver_pid": 4700,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 3.2,
+   "ab_sys": 0.3,
+   "wakeups": 15,
+   "work_cpu": 8.7,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4700,
+   "xorg_usr": 3.25,
+   "xorg_sys": 0.3,
+   "xorg_cpu": 3.55,
+   "fps": 30.0,
+   "dom0_xorg": 1.29,
+   "guid": 0.5,
+   "visible": 3,
+   "ended": true,
+   "valid": false
+  },
+  {
+   "mode": "e2e",
+   "workload": "browser",
+   "variant": "stock",
+   "tag": "e2e-browser-1-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4800,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 2.0,
+   "ab_sys": 0.5,
+   "wakeups": 15,
+   "work_cpu": 12.0,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4800,
+   "xorg_usr": 1.975,
+   "xorg_sys": 0.5,
+   "xorg_cpu": 2.475,
+   "fps": 30.0,
+   "dom0_xorg": 1.31,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "browser",
+   "variant": "patched",
+   "tag": "e2e-browser-1-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4900,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 2.0,
+   "ab_sys": 0.5,
+   "wakeups": 15,
+   "work_cpu": 12.3,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4900,
+   "xorg_usr": 2.05,
+   "xorg_sys": 0.475,
+   "xorg_cpu": 2.525,
+   "fps": 25.5,
+   "dom0_xorg": 1.33,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "browser",
+   "variant": "stock",
+   "tag": "e2e-browser-2-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4000,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 2.0,
+   "ab_sys": 0.5,
+   "wakeups": 15,
+   "work_cpu": 11.7,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4000,
+   "xorg_usr": 1.975,
+   "xorg_sys": 0.5,
+   "xorg_cpu": 2.475,
+   "fps": 30.0,
+   "dom0_xorg": 1.26,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "browser",
+   "variant": "patched",
+   "tag": "e2e-browser-2-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4100,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 2.0,
+   "ab_sys": 0.5,
+   "wakeups": 15,
+   "work_cpu": 11.6,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4100,
+   "xorg_usr": 1.975,
+   "xorg_sys": 0.5,
+   "xorg_cpu": 2.475,
+   "fps": 25.5,
+   "dom0_xorg": 1.27,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "browser",
+   "variant": "stock",
+   "tag": "e2e-browser-3-stock",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4200,
+   "loaded_sha256": "960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba",
+   "driver_match": "yes",
+   "ab_label": "stock",
+   "ab_dt": 40.0,
+   "ab_usr": 2.0,
+   "ab_sys": 0.5,
+   "wakeups": 15,
+   "work_cpu": 12.1,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 71,
+   "live_pages": 1214,
+   "xticks_pid": 4200,
+   "xorg_usr": 1.95,
+   "xorg_sys": 0.5,
+   "xorg_cpu": 2.45,
+   "fps": 30.0,
+   "dom0_xorg": 1.27,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  },
+  {
+   "mode": "e2e",
+   "workload": "browser",
+   "variant": "patched",
+   "tag": "e2e-browser-3-patched",
+   "start": "2026-12-11T10:00:00Z",
+   "problems": [],
+   "driver_pid": 4300,
+   "loaded_sha256": "ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72",
+   "driver_match": "yes",
+   "ab_label": "patched",
+   "ab_dt": 40.0,
+   "ab_usr": 2.0,
+   "ab_sys": 0.5,
+   "wakeups": 15,
+   "work_cpu": 12.3,
+   "new_maps": 0,
+   "churn": 0.0,
+   "live_maps": 1,
+   "live_pages": 1128,
+   "xticks_pid": 4300,
+   "xorg_usr": 2.0,
+   "xorg_sys": 0.5,
+   "xorg_cpu": 2.5,
+   "fps": 25.5,
+   "dom0_xorg": 1.3399999999999999,
+   "guid": 0.5,
+   "visible": 400,
+   "ended": true,
+   "valid": true
+  }
+ ],
+ "table": {
+  "e2e/idle": {
+   "arms": {
+    "stock": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 0.07500000000000001,
+      "min": 0.07500000000000001,
+      "max": 0.07500000000000001
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.025,
+      "min": 0.025,
+      "max": 0.025
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 0.05,
+      "min": 0.05,
+      "max": 0.05
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 71,
+      "min": 71,
+      "max": 71
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "fps": null,
+     "dom0_xorg": {
+      "n": 3,
+      "mean": 1.3133333333333332,
+      "min": 1.29,
+      "max": 1.3399999999999999
+     },
+     "guid": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "patched": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 0.07500000000000001,
+      "min": 0.07500000000000001,
+      "max": 0.07500000000000001
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.025,
+      "min": 0.025,
+      "max": 0.025
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 0.05,
+      "min": 0.05,
+      "max": 0.05
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 1,
+      "min": 1,
+      "max": 1
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "fps": null,
+     "dom0_xorg": {
+      "n": 3,
+      "mean": 1.27,
+      "min": 1.26,
+      "max": 1.28
+     },
+     "guid": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    }
+   },
+   "verdicts": {
+    "runs": "ok (3+3 valid windows)",
+    "same_work": "n/a (no client)",
+    "mechanism": "report only",
+    "xorg_cpu_change": 0.0,
+    "xorg_cpu": "no clear difference (+0%, ranges overlap or change < 10%)",
+    "xorg_sys_change": 0.0,
+    "xorg_sys": "no clear difference (+0%, ranges overlap or change < 10%)",
+    "dom0": "dom0 Xorg no clear difference (-3%, ranges overlap or change < 10%); qubes-guid no clear difference (+0%, ranges overlap or change < 10%)"
+   }
+  },
+  "e2e/term": {
+   "arms": {
+    "stock": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 2.475,
+      "min": 2.475,
+      "max": 2.475
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.85,
+      "min": 0.85,
+      "max": 0.85
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 1.625,
+      "min": 1.625,
+      "max": 1.625
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 31.5,
+      "min": 31.1,
+      "max": 31.9
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 78.33333333333333,
+      "min": 73,
+      "max": 81
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 71,
+      "min": 71,
+      "max": 71
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 0.8,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "fps": null,
+     "dom0_xorg": {
+      "n": 3,
+      "mean": 1.3,
+      "min": 1.28,
+      "max": 1.32
+     },
+     "guid": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "patched": {
+     "xorg_cpu": {
+      "n": 2,
+      "mean": 1.475,
+      "min": 1.475,
+      "max": 1.475
+     },
+     "xorg_sys": {
+      "n": 2,
+      "mean": 0.1,
+      "min": 0.1,
+      "max": 0.1
+     },
+     "xorg_usr": {
+      "n": 2,
+      "mean": 1.375,
+      "min": 1.375,
+      "max": 1.375
+     },
+     "wakeups": {
+      "n": 2,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 2,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 2,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 2,
+      "mean": 1,
+      "min": 1,
+      "max": 1
+     },
+     "work_cpu": {
+      "n": 2,
+      "mean": 0.8,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "fps": null,
+     "dom0_xorg": {
+      "n": 2,
+      "mean": 1.3250000000000002,
+      "min": 1.32,
+      "max": 1.33
+     },
+     "guid": {
+      "n": 2,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    }
+   },
+   "verdicts": {
+    "runs": "INSUFFICIENT (3 stock, 2 patched valid windows; need 3 each)",
+    "same_work": "ok (terminal CPU 0.80% vs 0.80%)",
+    "mechanism": "ok: stock allocates transient grants in every window, patched in none",
+    "xorg_cpu_change": -40.4040404040404,
+    "xorg_cpu": "LOWER (ranges do not overlap, -40%)",
+    "xorg_sys_change": -88.23529411764706,
+    "xorg_sys": "LOWER (ranges do not overlap, -88%)",
+    "dom0": "dom0 Xorg no clear difference (+2%, ranges overlap or change < 10%); qubes-guid no clear difference (+0%, ranges overlap or change < 10%)"
+   }
+  },
+  "e2e/gtkimg": {
+   "arms": {
+    "stock": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 6.2,
+      "min": 6.074999999999999,
+      "max": 6.300000000000001
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 2.2333333333333334,
+      "min": 2.175,
+      "max": 2.275
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 3.966666666666667,
+      "min": 3.9,
+      "max": 4.025
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 111.46666666666667,
+      "min": 110.0,
+      "max": 112.5
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 888,
+      "min": 837,
+      "max": 966
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 71,
+      "min": 71,
+      "max": 71
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 8.833333333333334,
+      "min": 8.8,
+      "max": 8.9
+     },
+     "fps": {
+      "n": 3,
+      "mean": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "dom0_xorg": {
+      "n": 3,
+      "mean": 1.3,
+      "min": 1.28,
+      "max": 1.32
+     },
+     "guid": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "patched": {
+     "xorg_cpu": {
+      "n": 2,
+      "mean": 3.55,
+      "min": 3.5,
+      "max": 3.5999999999999996
+     },
+     "xorg_sys": {
+      "n": 2,
+      "mean": 0.3,
+      "min": 0.3,
+      "max": 0.3
+     },
+     "xorg_usr": {
+      "n": 2,
+      "mean": 3.25,
+      "min": 3.2,
+      "max": 3.3
+     },
+     "wakeups": {
+      "n": 2,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 2,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 2,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 2,
+      "mean": 1,
+      "min": 1,
+      "max": 1
+     },
+     "work_cpu": {
+      "n": 2,
+      "mean": 8.850000000000001,
+      "min": 8.8,
+      "max": 8.9
+     },
+     "fps": {
+      "n": 2,
+      "mean": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "dom0_xorg": {
+      "n": 2,
+      "mean": 1.3050000000000002,
+      "min": 1.29,
+      "max": 1.32
+     },
+     "guid": {
+      "n": 2,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    }
+   },
+   "verdicts": {
+    "runs": "INSUFFICIENT (3 stock, 2 patched valid windows; need 3 each)",
+    "same_work": "ok (fps 30.0 vs 30.0, +0.0%)",
+    "mechanism": "ok: stock allocates transient grants in every window, patched in none",
+    "xorg_cpu_change": -42.741935483870975,
+    "xorg_cpu": "LOWER (ranges do not overlap, -43%)",
+    "xorg_sys_change": -86.56716417910448,
+    "xorg_sys": "LOWER (ranges do not overlap, -87%)",
+    "dom0": "dom0 Xorg no clear difference (+0%, ranges overlap or change < 10%); qubes-guid no clear difference (+0%, ranges overlap or change < 10%)"
+   }
+  },
+  "e2e/browser": {
+   "arms": {
+    "stock": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 2.466666666666667,
+      "min": 2.45,
+      "max": 2.475
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 1.9666666666666668,
+      "min": 1.95,
+      "max": 1.975
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 71,
+      "min": 71,
+      "max": 71
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 11.933333333333334,
+      "min": 11.7,
+      "max": 12.1
+     },
+     "fps": {
+      "n": 3,
+      "mean": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "dom0_xorg": {
+      "n": 3,
+      "mean": 1.28,
+      "min": 1.26,
+      "max": 1.31
+     },
+     "guid": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    },
+    "patched": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 2.5,
+      "min": 2.475,
+      "max": 2.525
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.49166666666666664,
+      "min": 0.475,
+      "max": 0.5
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 2.0083333333333333,
+      "min": 1.975,
+      "max": 2.05
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 1,
+      "min": 1,
+      "max": 1
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 12.066666666666666,
+      "min": 11.6,
+      "max": 12.3
+     },
+     "fps": {
+      "n": 3,
+      "mean": 25.5,
+      "min": 25.5,
+      "max": 25.5
+     },
+     "dom0_xorg": {
+      "n": 3,
+      "mean": 1.3133333333333332,
+      "min": 1.27,
+      "max": 1.3399999999999999
+     },
+     "guid": {
+      "n": 3,
+      "mean": 0.5,
+      "min": 0.5,
+      "max": 0.5
+     }
+    }
+   },
+   "verdicts": {
+    "runs": "ok (3+3 valid windows)",
+    "same_work": "NOT SAME WORK (fps 30.0 vs 25.5, -15.0%)",
+    "mechanism": "report only",
+    "xorg_cpu_change": 1.3513513513513464,
+    "xorg_cpu": "no clear difference (+1%, ranges overlap or change < 10%)",
+    "xorg_sys_change": -1.6666666666666718,
+    "xorg_sys": "no clear difference (-2%, ranges overlap or change < 10%)",
+    "dom0": "dom0 Xorg no clear difference (+3%, ranges overlap or change < 10%); qubes-guid no clear difference (+0%, ranges overlap or change < 10%)"
+   }
+  },
+  "private/term": {
+   "arms": {
+    "stock": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 2.441666666666667,
+      "min": 2.425,
+      "max": 2.45
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.85,
+      "min": 0.825,
+      "max": 0.875
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 1.5916666666666668,
+      "min": 1.575,
+      "max": 1.6
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 31.166666666666668,
+      "min": 30.8,
+      "max": 31.4
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 76.33333333333333,
+      "min": 72,
+      "max": 84
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 71,
+      "min": 71,
+      "max": 71
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 0.8,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "fps": null,
+     "dom0_xorg": null,
+     "guid": null
+    },
+    "patched": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 1.45,
+      "min": 1.425,
+      "max": 1.5
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.1,
+      "min": 0.1,
+      "max": 0.1
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 1.3499999999999999,
+      "min": 1.325,
+      "max": 1.4
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 1,
+      "min": 1,
+      "max": 1
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 0.8,
+      "min": 0.8,
+      "max": 0.8
+     },
+     "fps": null,
+     "dom0_xorg": null,
+     "guid": null
+    }
+   },
+   "verdicts": {
+    "runs": "ok (3+3 valid windows)",
+    "same_work": "ok (terminal CPU 0.80% vs 0.80%)",
+    "mechanism": "ok: stock allocates transient grants in every window, patched in none",
+    "xorg_cpu_change": -40.61433447098977,
+    "xorg_cpu": "LOWER (ranges do not overlap, -41%)",
+    "xorg_sys_change": -88.23529411764706,
+    "xorg_sys": "LOWER (ranges do not overlap, -88%)"
+   }
+  },
+  "private/gtkimg": {
+   "arms": {
+    "stock": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 6.291666666666667,
+      "min": 6.275,
+      "max": 6.300000000000001
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 2.225,
+      "min": 2.2,
+      "max": 2.25
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 4.066666666666666,
+      "min": 4.025,
+      "max": 4.1
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 111.23333333333333,
+      "min": 109.3,
+      "max": 112.4
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 928.6666666666666,
+      "min": 896,
+      "max": 987
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 71,
+      "min": 71,
+      "max": 71
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 9.066666666666666,
+      "min": 8.9,
+      "max": 9.2
+     },
+     "fps": {
+      "n": 3,
+      "mean": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "dom0_xorg": null,
+     "guid": null
+    },
+    "patched": {
+     "xorg_cpu": {
+      "n": 3,
+      "mean": 3.5749999999999997,
+      "min": 3.5,
+      "max": 3.65
+     },
+     "xorg_sys": {
+      "n": 3,
+      "mean": 0.3,
+      "min": 0.3,
+      "max": 0.3
+     },
+     "xorg_usr": {
+      "n": 3,
+      "mean": 3.275,
+      "min": 3.2,
+      "max": 3.35
+     },
+     "wakeups": {
+      "n": 3,
+      "mean": 15,
+      "min": 15,
+      "max": 15
+     },
+     "churn": {
+      "n": 3,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "new_maps": {
+      "n": 3,
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "live_maps": {
+      "n": 3,
+      "mean": 1,
+      "min": 1,
+      "max": 1
+     },
+     "work_cpu": {
+      "n": 3,
+      "mean": 9.033333333333333,
+      "min": 8.8,
+      "max": 9.2
+     },
+     "fps": {
+      "n": 3,
+      "mean": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "dom0_xorg": null,
+     "guid": null
+    }
+   },
+   "verdicts": {
+    "runs": "ok (3+3 valid windows)",
+    "same_work": "ok (fps 30.0 vs 30.0, +0.0%)",
+    "mechanism": "ok: stock allocates transient grants in every window, patched in none",
+    "xorg_cpu_change": -43.17880794701988,
+    "xorg_cpu": "LOWER (ranges do not overlap, -43%)",
+    "xorg_sys_change": -86.51685393258427,
+    "xorg_sys": "LOWER (ranges do not overlap, -87%)"
+   }
+  }
+ },
+ "wincheck": {
+  "checks": [
+   [
+    "PASS",
+    "normal (resized, remapped, client pixmap at 110,110)",
+    "patched (8,8)=11aa33 (110,110)=3355ff (260,170)=11aa33 (512,332)=11aa33; stock identical"
+   ],
+   [
+    "FAIL",
+    "ARGB depth 32 (resized)",
+    "patched (8,8)=000000 (110,110)=000000 (150,110)=000000 (292,212)=000000; stock different: {(8, 8): '2266cc', (150, 110): '2266cc', (292, 212): '2266cc', (110, 110): '2266cc'}"
+   ],
+   [
+    "PASS",
+    "override-redirect (resized)",
+    "patched (8,8)=cc8800 (110,110)=cc8800 (120,70)=cc8800 (232,132)=cc8800; stock identical"
+   ],
+   [
+    "PASS",
+    "shaped",
+    "patched (8,8)=9933cc (110,110)=9933cc (120,80)=9933cc (232,152)=11aa33; stock identical"
+   ],
+   [
+    "INCONCLUSIVE",
+    "tray icon (GTK status icon)",
+    "no small dom0 window with two or more colours, with either driver"
+   ],
+   [
+    "PASS",
+    "dom0-resized terminal shows content",
+    "distinct colours patched [212], stock [212]"
+   ],
+   [
+    "PASS",
+    "no window-dump errors, agent alive (stock)",
+    "granted mappings: 76, pages 1150, by size (pages:count) [(1, 68), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (715, 1)]; error counters [0, 0, 0, 0, 0]"
+   ],
+   [
+    "PASS",
+    "no window-dump errors, agent alive (patched)",
+    "granted mappings: 7, pages 1063, by size (pages:count) [(1, 2), (33, 1), (38, 1), (65, 1), (173, 1), (715, 1)]; error counters [0, 0, 0, 0, 0]"
+   ]
+  ],
+  "verdict": "FAIL",
+  "grants_stock": "granted mappings: 76, pages 1150, by size (pages:count) [(1, 68), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (715, 1)]",
+  "grants_patched": "granted mappings: 7, pages 1063, by size (pages:count) [(1, 2), (33, 1), (38, 1), (65, 1), (173, 1), (715, 1)]"
+ }
+}

@@ -1,0 +1,260 @@
+RUN mode=e2e qube=perf2bm-gui-1 workloads=idle,term,gtkimg,browser pairs=3 seconds=40 warmup=30 order=stock,patched
+WINDOW mode=e2e workload=idle variant=stock tag=e2e-idle-1-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=3999 new_xorg=4000
+DRIVER xorg_pid=4000 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=idle display=:0 pid=-
+ABMEAS stock: dt=40.0s Xorg usr=0.0% sys=0.0% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4000 clk_tck=100 t0=1796900000.000 utime0=1000 stime0=500 t1=1796900040.000 utime1=1002 stime1=501
+WORK workload=idle pid=- frames0=na frames1=na t0=1796900000.000 t1=1796900040.000
+DOM0 dt=40.0s dom0-Xorg usr=0.89% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+WORKLOAD stopped
+END tag=e2e-idle-1-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=idle variant=patched tag=e2e-idle-1-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4099 new_xorg=4100
+DRIVER xorg_pid=4100 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=idle display=:0 pid=-
+ABMEAS patched: dt=40.0s Xorg usr=0.0% sys=0.0% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4100 clk_tck=100 t0=1796900100.000 utime0=1000 stime0=500 t1=1796900140.000 utime1=1002 stime1=501
+WORK workload=idle pid=- frames0=na frames1=na t0=1796900100.000 t1=1796900140.000
+DOM0 dt=40.0s dom0-Xorg usr=0.86% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+WORKLOAD stopped
+END tag=e2e-idle-1-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=idle variant=stock tag=e2e-idle-2-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4199 new_xorg=4200
+DRIVER xorg_pid=4200 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=idle display=:0 pid=-
+ABMEAS stock: dt=40.0s Xorg usr=0.0% sys=0.0% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4200 clk_tck=100 t0=1796900200.000 utime0=1000 stime0=500 t1=1796900240.000 utime1=1002 stime1=501
+WORK workload=idle pid=- frames0=na frames1=na t0=1796900200.000 t1=1796900240.000
+DOM0 dt=40.0s dom0-Xorg usr=0.94% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+WORKLOAD stopped
+END tag=e2e-idle-2-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=idle variant=patched tag=e2e-idle-2-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4299 new_xorg=4300
+DRIVER xorg_pid=4300 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=idle display=:0 pid=-
+ABMEAS patched: dt=40.0s Xorg usr=0.1% sys=0.0% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4300 clk_tck=100 t0=1796900300.000 utime0=1000 stime0=500 t1=1796900340.000 utime1=1002 stime1=501
+WORK workload=idle pid=- frames0=na frames1=na t0=1796900300.000 t1=1796900340.000
+DOM0 dt=40.0s dom0-Xorg usr=0.88% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+WORKLOAD stopped
+END tag=e2e-idle-2-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=idle variant=stock tag=e2e-idle-3-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4399 new_xorg=4400
+DRIVER xorg_pid=4400 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=idle display=:0 pid=-
+ABMEAS stock: dt=40.0s Xorg usr=0.0% sys=0.0% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4400 clk_tck=100 t0=1796900400.000 utime0=1000 stime0=500 t1=1796900440.000 utime1=1002 stime1=501
+WORK workload=idle pid=- frames0=na frames1=na t0=1796900400.000 t1=1796900440.000
+DOM0 dt=40.0s dom0-Xorg usr=0.91% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+WORKLOAD stopped
+END tag=e2e-idle-3-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=idle variant=patched tag=e2e-idle-3-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4499 new_xorg=4500
+DRIVER xorg_pid=4500 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=idle display=:0 pid=-
+ABMEAS patched: dt=40.0s Xorg usr=0.1% sys=0.0% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4500 clk_tck=100 t0=1796900500.000 utime0=1000 stime0=500 t1=1796900540.000 utime1=1002 stime1=501
+WORK workload=idle pid=- frames0=na frames1=na t0=1796900500.000 t1=1796900540.000
+DOM0 dt=40.0s dom0-Xorg usr=0.87% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+WORKLOAD stopped
+END tag=e2e-idle-3-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=term variant=stock tag=e2e-term-1-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4599 new_xorg=4600
+DRIVER xorg_pid=4600 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4650
+ABMEAS stock: dt=40.0s Xorg usr=1.6% sys=0.8% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 81 new gntalloc mappings seen, index advance 31.1 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4600 clk_tck=100 t0=1796900600.000 utime0=1000 stime0=500 t1=1796900640.000 utime1=1065 stime1=534
+WORK workload=term pid=4650 frames0=na frames1=na t0=1796900600.000 t1=1796900640.000
+DOM0 dt=40.0s dom0-Xorg usr=0.88% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-term size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-term-1-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=term variant=patched tag=e2e-term-1-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4699 new_xorg=4700
+DRIVER xorg_pid=4700 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4750
+ABMEAS patched: dt=40.0s Xorg usr=1.4% sys=0.1% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4700 clk_tck=100 t0=1796900700.000 utime0=1000 stime0=500 t1=1796900740.000 utime1=1055 stime1=504
+WORK workload=term pid=4750 frames0=na frames1=na t0=1796900700.000 t1=1796900740.000
+DOM0 dt=40.0s dom0-Xorg usr=0.93% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-term size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-term-1-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=term variant=stock tag=e2e-term-2-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4799 new_xorg=4800
+DRIVER xorg_pid=4800 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4850
+ABMEAS stock: dt=40.0s Xorg usr=1.6% sys=0.8% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 73 new gntalloc mappings seen, index advance 31.9 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4800 clk_tck=100 t0=1796900800.000 utime0=1000 stime0=500 t1=1796900840.000 utime1=1065 stime1=534
+WORK workload=term pid=4850 frames0=na frames1=na t0=1796900800.000 t1=1796900840.000
+DOM0 dt=40.0s dom0-Xorg usr=0.92% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-term size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-term-2-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=term variant=patched tag=e2e-term-2-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4899 new_xorg=4900
+DRIVER xorg_pid=4900 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4950
+ABMEAS patched: dt=40.0s Xorg usr=1.3% sys=0.1% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4900 clk_tck=100 t0=1796900900.000 utime0=1000 stime0=500 t1=1796900940.000 utime1=1053 stime1=504
+WORK workload=term pid=4950 frames0=na frames1=na t0=1796900900.000 t1=1796900940.000
+DOM0 dt=40.0s dom0-Xorg usr=0.91% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-term size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-term-2-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=term variant=stock tag=e2e-term-3-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=3999 new_xorg=4000
+DRIVER xorg_pid=4000 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4050
+ABMEAS stock: dt=40.0s Xorg usr=1.6% sys=0.8% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 81 new gntalloc mappings seen, index advance 31.5 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4000 clk_tck=100 t0=1796901000.000 utime0=1000 stime0=500 t1=1796901040.000 utime1=1065 stime1=534
+WORK workload=term pid=4050 frames0=na frames1=na t0=1796901000.000 t1=1796901040.000
+DOM0 dt=40.0s dom0-Xorg usr=0.90% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-term size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-term-3-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=term variant=patched tag=e2e-term-3-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4099 new_xorg=4100
+DRIVER xorg_pid=4100 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4150
+ABMEAS patched: dt=40.0s Xorg usr=1.4% sys=0.1% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4100 clk_tck=100 t0=1796901100.000 utime0=1000 stime0=500 t1=1796901140.000 utime1=1055 stime1=504
+WORK workload=term pid=4150 frames0=na frames1=na t0=1796901100.000 t1=1796901140.000
+DOM0 dt=40.0s dom0-Xorg usr=0.92% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-term size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-term-3-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-1-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4199 new_xorg=4200
+DRIVER xorg_pid=4200 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4250
+ABMEAS stock: dt=40.0s Xorg usr=4.0% sys=2.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.9% | 861 new gntalloc mappings seen, index advance 111.9 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4200 clk_tck=100 t0=1796901200.000 utime0=1000 stime0=500 t1=1796901240.000 utime1=1161 stime1=591
+WORK workload=gtkimg pid=4250 frames0=100 frames1=1300 t0=1796901200.000 t1=1796901240.000
+DOM0 dt=40.0s dom0-Xorg usr=0.92% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-gtkimg size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-gtkimg-1-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-1-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4299 new_xorg=4300
+DRIVER xorg_pid=4300 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4350
+ABMEAS patched: dt=40.0s Xorg usr=3.2% sys=0.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4300 clk_tck=100 t0=1796901300.000 utime0=1000 stime0=500 t1=1796901340.000 utime1=1128 stime1=512
+WORK workload=gtkimg pid=4350 frames0=100 frames1=1300 t0=1796901300.000 t1=1796901340.000
+DOM0 dt=40.0s dom0-Xorg usr=0.92% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-gtkimg size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-gtkimg-1-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-2-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4399 new_xorg=4400
+DRIVER xorg_pid=4400 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4450
+ABMEAS stock: dt=40.0s Xorg usr=3.9% sys=2.2% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.8% | 966 new gntalloc mappings seen, index advance 110.0 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4400 clk_tck=100 t0=1796901400.000 utime0=1000 stime0=500 t1=1796901440.000 utime1=1156 stime1=587
+WORK workload=gtkimg pid=4450 frames0=100 frames1=1300 t0=1796901400.000 t1=1796901440.000
+DOM0 dt=40.0s dom0-Xorg usr=0.90% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-gtkimg size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-gtkimg-2-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-2-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4499 new_xorg=4500
+DRIVER xorg_pid=4500 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4550
+ABMEAS patched: dt=40.0s Xorg usr=3.3% sys=0.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.9% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4500 clk_tck=100 t0=1796901500.000 utime0=1000 stime0=500 t1=1796901540.000 utime1=1132 stime1=512
+WORK workload=gtkimg pid=4550 frames0=100 frames1=1300 t0=1796901500.000 t1=1796901540.000
+DOM0 dt=40.0s dom0-Xorg usr=0.89% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-gtkimg size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-gtkimg-2-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-3-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4599 new_xorg=4600
+DRIVER xorg_pid=4600 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4650
+ABMEAS stock: dt=40.0s Xorg usr=4.0% sys=2.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.8% | 837 new gntalloc mappings seen, index advance 112.5 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4600 clk_tck=100 t0=1796901600.000 utime0=1000 stime0=500 t1=1796901640.000 utime1=1159 stime1=590
+WORK workload=gtkimg pid=4650 frames0=100 frames1=1300 t0=1796901600.000 t1=1796901640.000
+DOM0 dt=40.0s dom0-Xorg usr=0.88% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-gtkimg size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-gtkimg-3-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-3-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4699 new_xorg=4700
+DRIVER xorg_pid=4700 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4750
+ABMEAS patched: dt=40.0s Xorg usr=3.2% sys=0.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4700 clk_tck=100 t0=1796901700.000 utime0=1000 stime0=500 t1=1796901740.000 utime1=1130 stime1=512
+WORK workload=gtkimg pid=4750 frames0=100 frames1=1300 t0=1796901700.000 t1=1796901740.000
+DOM0 dt=40.0s dom0-Xorg usr=0.89% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-gtkimg size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-gtkimg-3-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=browser variant=stock tag=e2e-browser-1-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4799 new_xorg=4800
+DRIVER xorg_pid=4800 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=browser display=:0 pid=4850
+ABMEAS stock: dt=40.0s Xorg usr=2.0% sys=0.5% wakeups/s=15 minflt/s=0 | terminal usr+sys=12.0% | 0 new gntalloc mappings seen | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4800 clk_tck=100 t0=1796901800.000 utime0=1000 stime0=500 t1=1796901840.000 utime1=1079 stime1=520
+WORK workload=browser pid=4850 frames0=100 frames1=1300 t0=1796901800.000 t1=1796901840.000
+DOM0 dt=40.0s dom0-Xorg usr=0.91% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-browser size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-browser-1-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=browser variant=patched tag=e2e-browser-1-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4899 new_xorg=4900
+DRIVER xorg_pid=4900 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=browser display=:0 pid=4950
+ABMEAS patched: dt=40.0s Xorg usr=2.0% sys=0.5% wakeups/s=15 minflt/s=0 | terminal usr+sys=12.3% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4900 clk_tck=100 t0=1796901900.000 utime0=1000 stime0=500 t1=1796901940.000 utime1=1082 stime1=519
+WORK workload=browser pid=4950 frames0=100 frames1=1300 t0=1796901900.000 t1=1796901940.000
+DOM0 dt=40.0s dom0-Xorg usr=0.93% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-browser size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-browser-1-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=browser variant=stock tag=e2e-browser-2-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=3999 new_xorg=4000
+DRIVER xorg_pid=4000 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=browser display=:0 pid=4050
+ABMEAS stock: dt=40.0s Xorg usr=2.0% sys=0.5% wakeups/s=15 minflt/s=0 | terminal usr+sys=11.7% | 0 new gntalloc mappings seen | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4000 clk_tck=100 t0=1796902000.000 utime0=1000 stime0=500 t1=1796902040.000 utime1=1079 stime1=520
+WORK workload=browser pid=4050 frames0=100 frames1=1300 t0=1796902000.000 t1=1796902040.000
+DOM0 dt=40.0s dom0-Xorg usr=0.86% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-browser size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-browser-2-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=browser variant=patched tag=e2e-browser-2-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4099 new_xorg=4100
+DRIVER xorg_pid=4100 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=browser display=:0 pid=4150
+ABMEAS patched: dt=40.0s Xorg usr=2.0% sys=0.5% wakeups/s=15 minflt/s=0 | terminal usr+sys=11.6% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4100 clk_tck=100 t0=1796902100.000 utime0=1000 stime0=500 t1=1796902140.000 utime1=1079 stime1=520
+WORK workload=browser pid=4150 frames0=100 frames1=1300 t0=1796902100.000 t1=1796902140.000
+DOM0 dt=40.0s dom0-Xorg usr=0.87% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-browser size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-browser-2-patched end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=browser variant=stock tag=e2e-browser-3-stock start=2026-12-11T10:00:00Z
+SWAP variant=stock old_xorg=4199 new_xorg=4200
+DRIVER xorg_pid=4200 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=browser display=:0 pid=4250
+ABMEAS stock: dt=40.0s Xorg usr=2.0% sys=0.5% wakeups/s=15 minflt/s=0 | terminal usr+sys=12.1% | 0 new gntalloc mappings seen | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4200 clk_tck=100 t0=1796902200.000 utime0=1000 stime0=500 t1=1796902240.000 utime1=1078 stime1=520
+WORK workload=browser pid=4250 frames0=100 frames1=1300 t0=1796902200.000 t1=1796902240.000
+DOM0 dt=40.0s dom0-Xorg usr=0.87% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-browser size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-browser-3-stock end=2026-12-11T10:01:40Z
+WINDOW mode=e2e workload=browser variant=patched tag=e2e-browser-3-patched start=2026-12-11T10:00:00Z
+SWAP variant=patched old_xorg=4299 new_xorg=4300
+DRIVER xorg_pid=4300 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=browser display=:0 pid=4350
+ABMEAS patched: dt=40.0s Xorg usr=2.0% sys=0.5% wakeups/s=15 minflt/s=0 | terminal usr+sys=12.3% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4300 clk_tck=100 t0=1796902300.000 utime0=1000 stime0=500 t1=1796902340.000 utime1=1080 stime1=520
+WORK workload=browser pid=4350 frames0=100 frames1=1300 t0=1796902300.000 t1=1796902340.000
+DOM0 dt=40.0s dom0-Xorg usr=0.94% sys=0.40% cs/s=120 | qubes-guid usr=0.30% sys=0.20% cs/s=40
+VISIBLE window=0x1c00012 title=[perf2bm-gui-1]_perf2bm-browser size=960x600 colours=400 crc=0badf00d
+WORKLOAD stopped
+END tag=e2e-browser-3-patched end=2026-12-11T10:01:40Z
+AB-DONE mode=e2e end=2026-12-11T11:00:00Z

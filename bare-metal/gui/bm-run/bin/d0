@@ -1,0 +1,4 @@
+#!/bin/bash
+# perf2-bm GUI lane: run a command in bare-metal dom0 (root) over SSH with the lane's ssh_config.
+exec /usr/bin/ssh -F ./bm-run/ssh_config -o BatchMode=yes \
+    -o ServerAliveInterval=15 -o ServerAliveCountMax=8 perf2bm-dom0 "$@"

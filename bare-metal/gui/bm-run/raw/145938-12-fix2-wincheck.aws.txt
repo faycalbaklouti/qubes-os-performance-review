@@ -1,0 +1,94 @@
+== kit fix 2: window-check terminal 80x24 (100x30 was maximized by xfwm4 on the 1024x768 screen)
+== kit fix 3: analyze.py reads the whole colour list of small dom0 windows
+EDITED analyze.py sha256 9543551d704ce993957030904ad7e7244f24869e434cff8b8e85eb31c71c9f64 -> 3ffd08845ac7bfb2befd759b434e99d4255edee939906d8ace454328f63a7de4
+py_compile OK kit/analyze.py
+--- a/kit/qube/clients.sh
++++ b/kit/qube/clients.sh
+@@ -14,7 +14,8 @@
+         as_user_bg :0 "$C/wins.log" python3 "$Q/wins.py" 900
+         wait_for 120 "wins.py READY" grep -q READY "$C/wins.log"
+         as_user_bg :0 "$C/tray.log" python3 "$Q/tray.py" 900
+-        as_user_bg :0 "$C/term.log" xfce4-terminal --disable-server -T perf2bm-wc-term --geometry 100x30 \
++        # 80x24 fits a 1024x768 dom0 screen: at 100x30 xfwm4 maximized the window and the dom0 resize had no effect
++        as_user_bg :0 "$C/term.log" xfce4-terminal --disable-server -T perf2bm-wc-term --geometry 80x24 \
+             -x bash -c 'while :; do clear; ls -l /usr/bin | head -28; sleep 0.25; done'
+         if command -v glxgears > /dev/null; then
+             as_user_bg :0 "$C/glxgears.log" glxgears -geometry 200x200+900+300
+--- a/kit/analyze.py
++++ b/kit/analyze.py
+@@ -195,7 +195,8 @@
+         m = RE['d0check'].match(line.strip())
+         if m:
+             samples = {(int(a), int(b)): c for a, b, c in RE['sample'].findall(m[7])}
+-            hist = re.search(r'colours:(\S+)', m[7])
++            # the colour list is the last field and has spaces ("ff0000 x242,ffc1c1 x242")
++            hist = re.search(r'colours:(.+)', m[7])
+             wins.append({'id': m[1], 'name': m[2].strip(), 'w': int(m[3]), 'h': int(m[4]), 'or': int(m[6]),
+                          'samples': samples, 'hist': hist[1] if hist else None})
+         elif line.startswith('VISIBLE'):
+== kit's synthetic analysis test with the fixed analyze.py (separate output dir)
+ok: faulty: ARGB window difference fails the window check
+ok: faulty: missing restore reported
+synthetic check: PASS
+== the fixed analyze.py on run 2's window check (dom0/wincheck as collected after the A/B run)
+- Verdict: **FAIL**
+- FAIL override-redirect (resized): patched (8,8)=000000 (110,110)=000000 (120,70)=000000 (232,132)=000000; stock identical
+- PASS tray icon (GTK status icon): patched ['ff0000 x242,ffc1c1 x242']; stock ['ff0000 x242,ffc1c1 x242']
+- PASS dom0-resized terminal shows content: distinct colours patched [422], stock [422]
+== keep run 2's window check and the A/B run's restore output
+ab-e2e.log
+ab-private.log
+probe-or
+run-ab-e2e.pid
+run-ab-private.pid
+wincheck-attempt1
+wincheck-run2
+== push, wincheck, restore, collect, analyze 2026-12-10T14:59:41Z
+kit rc=0 2026-12-10T15:01:39Z
+DRIVER xorg_pid=37564 xorg_start=1796914640 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+WINCHECK qube=perf2bm-gui-1 variant=stock start=2026-12-10T14:59:56Z
+SWAP variant=stock old_xorg=37564 new_xorg=38657
+DRIVER xorg_pid=38657 xorg_start=1796914796 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+RESIZE dom0 window 65012134 (perf2bm-wc-term) resized to 800x500 from dom0
+VISIBLE window=0x3e001a6 title=perf2bm-wc-term size=797x489 colours=415 crc=720d5ed0
+granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 38617 failed-dump-lines=0
+WINCHECK-END variant=stock end=2026-12-10T15:00:42Z
+WINCHECK qube=perf2bm-gui-1 variant=patched start=2026-12-10T15:00:44Z
+SWAP variant=patched old_xorg=38657 new_xorg=39507
+DRIVER xorg_pid=39507 xorg_start=1796914844 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+RESIZE dom0 window 65012136 (perf2bm-wc-term) resized to 800x500 from dom0
+VISIBLE window=0x3e001a8 title=perf2bm-wc-term size=797x489 colours=415 crc=720d5ed0
+granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+Xorg log: cant-dump-no-grant=0 not-realized=0 grant-alloc-fail=0 invalid-dim=0
+agent: pid 39467 failed-dump-lines=0
+WINCHECK-END variant=patched end=2026-12-10T15:01:30Z
+DRIVER xorg_pid=40357 xorg_start=1796914892 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+RESTORED unmounted=1 xorg_pid=40357 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest
+collected into ./kit/../results/root_perf2bm-dom0
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001ae                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=000000 (120,70)=000000 (232,132)=000000 (110,110)=000000
+0x3e001a6                 797x489  map=2 or=0 (8,8)=f6f5f4 (398,244)=000000 (789,481)=7e8182 (110,110)=000000
+0x3e0019f                  22x22   map=2 or=0 (8,8)=000000 (11,11)=000000 (14,14)=000000 colours:000000 x484
+0x3e001ae                  22x22   map=2 or=0 (8,8)=ff0000 (11,11)=ffc1c1 (14,14)=ffc1c1 colours:ff0000 x242,ffc1c1 x242
+0x3e00198                 240x140  map=2 or=1 (8,8)=000000 (120,70)=000000 (232,132)=000000 (110,110)=000000
+0x3e001a8                 797x489  map=2 or=0 (8,8)=f6f5f4 (398,244)=000000 (789,481)=7e8182 (110,110)=000000
+## Functional check of window kinds (real session, dom0 pixels)
+
+- Verdict: **FAIL**
+- PASS normal (resized, remapped, client pixmap at 110,110): patched (8,8)=11aa33 (110,110)=3355ff (260,170)=11aa33 (512,332)=11aa33; stock identical
+- PASS ARGB depth 32 (resized): patched (8,8)=2266cc (110,110)=2266cc (150,110)=2266cc (292,212)=2266cc; stock identical
+- FAIL override-redirect (resized): patched (8,8)=000000 (110,110)=000000 (120,70)=000000 (232,132)=000000; stock identical
+- PASS shaped: patched (8,8)=9933cc (110,110)=9933cc (120,80)=9933cc (232,152)=ffffff; stock identical
+- PASS tray icon (GTK status icon): patched ['ff0000 x242,ffc1c1 x242']; stock ['ff0000 x242,ffc1c1 x242']
+- PASS dom0-resized terminal shows content: distinct colours patched [415], stock [415]
+- PASS no window-dump errors, agent alive (stock): granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]; error counters [0, 0, 0, 0, 0]
+- PASS no window-dump errors, agent alive (patched): granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]; error counters [0, 0, 0, 0, 0]
+- Qube grants with stock: granted mappings: 78, pages 818, by size (pages:count) [(1, 70), (2, 1), (16, 1), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+- Qube grants with patched: granted mappings: 8, pages 732, by size (pages:count) [(1, 2), (33, 1), (38, 1), (40, 1), (65, 1), (173, 1), (381, 1)]
+
+## Restore
+
+- RESTORED unmounted=1 xorg_pid=40357 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest

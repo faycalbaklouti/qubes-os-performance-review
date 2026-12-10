@@ -1,0 +1,226 @@
+== host check (HOST.md) 2026-12-10T16:35:39Z
+# 2026-12-10T16:35:40Z d0run 01-host-check-rerun script_sha256=4226fdc2e7669be53df6607be351e4ed287bad7c1894b27a5224790493d0d073
+== host state check (read-only) 2026-12-10T16:35:42Z
+-- qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    2434.6
+-- versions
+uname -r: 6.18.64-1.qubes.fc41.x86_64
+qubes-release-4.3-6.fc41.noarch
+xen-4.19.6-7.fc41.x86_64
+xen-hypervisor-4.19.6-7.fc41.x86_64
+xen-libs-4.19.6-7.fc41.x86_64
+kernel-6.18.51-1.qubes.fc41.x86_64
+kernel-6.18.64-1.qubes.fc41.x86_64
+package kernel-latest is not installed
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+qubes-gui-daemon-4.3.20-1.fc41.x86_64
+qubes-gui-dom0-4.3.20-1.fc41.x86_64
+xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64
+python3-xlib-0.33-8.fc41.noarch
+xdotool-3.20211022.1-6.fc41.x86_64
+nr_cpus                : 6
+total_memory           : 32658
+free_memory            : 28249
+xen_extra              : .6
+xen_version            : 4.19.6
+xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+-- template update service
+inactive
+TEMPLATE_UPDATE_RC=0
+-- default-dvm features
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- dom0 features: 0 entries
+-- fedora-44-xfce prefs
+memory=400 maxmem=4000 vcpus=2 kernel=6.18.64-1.fc41 virt_mode=pvh netvm= 
+-- perf2bm units/timers
+-- perf2bm LVs: 0
+-- /root
+total 100
+dr-xr-x---   6 root root  4096 Dec 10 16:35 .
+dr-xr-xr-x. 19 root root  4096 Dec 10 09:29 ..
+-rw-------   1 root root  5196 Dec 10 09:50 anaconda-ks.cfg
+-rw-r--r--   1 root root    18 Jul 19  2024 .bash_logout
+-rw-r--r--   1 root root   141 Jul 19  2024 .bash_profile
+-rw-r--r--   1 root root   429 Jul 19  2024 .bashrc
+drwx------   5 root root  4096 Dec 10 11:10 .cache
+-rw-r--r--   1 root root   100 Jul 19  2024 .cshrc
+-rw-------   1 root root  4785 Dec 10 09:59 ks-post-lab.log
+drwx------   3 root root  4096 Dec 10 10:39 .local
+-rw-------   1 root root  4943 Dec 10 10:06 original-ks.cfg
+drwx------   2 root root  4096 Dec 10 11:32 perf2bm
+-rw-------   1 root root  1757 Dec 10 16:35 perf2bm-gui-script.NG4ysY
+-rw-r--r--   1 root root 25388 Dec 10 11:16 perf2bm-upgrade.log
+drwx------   2 root root  4096 Dec 10 09:50 .ssh
+-rw-r--r--   1 root root   129 Jul 19  2024 .tcshrc
+-- kit scratch /tmp/perf2bm-d0
+ls: cannot access '/tmp/perf2bm-d0': No such file or directory
+-- logins
+user     tty1         2026-12-10 11:31 (:0)
+45509 sshd-session: root [priv]
+45535 sshd-session: root@notty
+-- session
+1973 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+2040 xfce4-session
+active
+active
+active
+active
+-- load
+ 16:35:43 up  5:04,  4 users,  load average: 0.00, 0.00, 0.00
+               total        used        free      shared  buff/cache   available
+Mem:            3875         957        2071           8         907        2918
+Swap:          12082           1       12081
+tmpfs                        2.0G  8.0K  2.0G   1% /tmp
+/dev/mapper/qubes_dom0-root   40G   12G   26G  33% /
+-- cpufreq
+scaling_driver       : hwp
+turbo mode           : enabled
+-- rpm -V qubes-core-dom0 (swapped by the qmemman lane)
+.M.......    /var/run/qubes
+rc=1
+# rc=0 end=2026-12-10T16:35:43Z
+== kit preflight into ./results/rerun-ss-off
+results: ./results/rerun-ss-off
+# control machine: <aws-host> 2026-12-10T16:35:46Z; kit drivers: 4.3.21-1.fc44
+960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba  dummyqbs_drv.stock.so
+ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+# qubes-gui-agent in the R4.3 vm/fc44 repositories (needs internet on this machine):
+current           4.3.15-1.fc44 4.3.16-1.fc44 4.3.17-1.fc44 4.3.18-1.fc44 4.3.19-1.fc44 4.3.21-1.fc44
+current-testing   4.3.15-1.fc44 4.3.16-1.fc44 4.3.17-1.fc44 4.3.18-1.fc44 4.3.19-1.fc44 4.3.20-1.fc44 4.3.21-1.fc44
+security-testing  -
+HOST dom0 date=2026-12-10T16:35:52Z uptime=16:35:52 up  5:04,  4 users,  load average: 0.00, 0.00, 0.00
+RELEASE Qubes release 4.3.2 (R4.3)
+PKG qubes-release-4.3-6.fc41.noarch
+PKG qubes-core-dom0-4.3.53-1.fc41.noarch
+PKG qubes-core-admin-client-4.3.36-1.fc41.noarch
+PKG qubes-gui-daemon-4.3.20-1.fc41.x86_64
+PKG qubes-gui-dom0-4.3.20-1.fc41.x86_64
+PKG qubes-desktop-linux-manager-4.3.26-1.fc41.noarch
+PKG xen-4.19.6-7.fc41.x86_64
+PKG xen-hypervisor-4.19.6-7.fc41.x86_64
+PKG xen-libs-4.19.6-7.fc41.x86_64
+PKG kernel-6.18.51-1.qubes.fc41.x86_64
+PKG kernel-6.18.64-1.qubes.fc41.x86_64
+PKG package kernel-latest is not installed
+PKG xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64
+PKG xfwm4-4.18.0-4.fc41.x86_64
+PKG lightdm-1.32.0-11.fc41.x86_64
+PKG python3-xlib-0.33-8.fc41.noarch
+PKG xdotool-3.20211022.1-6.fc41.x86_64
+REPO /etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-current]	/etc/yum.repos.d/qubes-dom0.repo:enabled = 1
+REPO /etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-current-testing]	/etc/yum.repos.d/qubes-dom0.repo:enabled = 0
+REPO /etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-security-testing]	/etc/yum.repos.d/qubes-dom0.repo:enabled = 0
+REPO /etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-unstable]	/etc/yum.repos.d/qubes-dom0.repo:enabled = 0
+XEN host                   : dom0
+XEN release                : 6.18.64-1.qubes.fc41.x86_64
+XEN nr_cpus                : 6
+XEN nr_nodes               : 1
+XEN cores_per_socket       : 6
+XEN threads_per_core       : 1
+XEN cpu_mhz                : 3504.030
+XEN hw_caps                : bfebfbff:77faf3ff:2c100800:00000121:0000000f:f2bf67ef:00405f4e:00000100
+XEN virt_caps              : pv hvm hvm_directio pv_directio hap iommu_hap_pt_share vmtrace gnttab-v1
+XEN total_memory           : 32658
+XEN free_memory            : 28249
+XEN xen_extra              : .6
+XEN xen_version            : 4.19.6
+XEN xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+CPUFREQ scaling_driver       : hwp
+CPUFREQ turbo mode           : enabled
+CPU model name	: Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+DOM0X 1973 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+DOM0X [    20.077] (II) LoadModule: "ast"
+DOM0X [    20.078] (II) LoadModule: "modesetting"
+DOM0X [    20.079] (II) LoadModule: "fbdev"
+DOM0X [    20.079] (II) LoadModule: "vesa"
+DOM0X [    20.200] (II) modeset(0): glamor: Using OpenGL 4.5 context.
+DOM0X [    20.200] (II) modeset(0): Refusing to try glamor on llvmpipe
+DOM0X [    20.202] (II) modeset(0): glamor initialization failed
+DOM0X [    20.206] (II) modeset(0): Output VGA-1 has no monitor section
+DOM0X [    20.210] (II) modeset(0): Output VGA-1 connected
+DOM0X [    20.210] (II) modeset(0): Using exact sizes for initial modes
+DOM0X [    20.210] (II) modeset(0): Output VGA-1 using initial mode 1024x768 +0+0
+LIGHTDM autologin-user=user
+LIGHTDM autologin-user-timeout=0
+LIGHTDM autologin-session=xfce
+SESSION display=:0 xauthority=/run/lightdm/user/xauthority qvm-start-daemon=2220
+XRANDR Screen 0: minimum 320 x 200, current 1024 x 768, maximum 1920 x 2048
+XRANDR VGA-1 connected primary 1024x768+0+0 (normal left inverted right x axis y axis) 0mm x 0mm
+XRANDR    1024x768      60.00*+
+XRANDR    1920x1200     59.95  
+TOOL xwd=missing
+TOOL xfce4-screenshooter=/usr/bin/xfce4-screenshooter
+TOOL import=missing
+TOOL xdotool=/usr/bin/xdotool
+TOOL xprop=/usr/bin/xprop
+TOOL xwininfo=missing
+TOOL xrandr=/usr/bin/xrandr
+TOOL python3-xlib=present
+XFWM4 use_compositing=true
+XFWM4 unredirect_overlays=true
+SCREENSAVER process 2214 xss-lock xflock4
+SCREENSAVER process 2222 xfce4-screensaver
+SCREENSAVER process 2232 xfce4-power-manager
+SCREENSAVER query: The screensaver is active The screensaver is not inhibited 
+SCREENSAVER logind session=1 IdleHint=yes LockedHint=no 
+SCREENSAVER xset Screen Saver:
+SCREENSAVER xset   prefer blanking:  no    allow exposures:  no
+SCREENSAVER xset   timeout:  600    cycle:  300
+SCREENSAVER xset DPMS (Display Power Management Signaling):
+SCREENSAVER xset   Standby: 600    Suspend: 0    Off: 900
+SCREENSAVER xset   DPMS is Enabled
+SCREENSAVER xset   Monitor is Off
+TEMPLATE fedora-44-xfce exists; virt_mode=pvh kernel=6.18.64-1.fc41 memory=400 maxmem=4000 vcpus=2 
+QUBE perf2bm-gui-1 does not exist yet (create makes it)
+XL Name                                        ID   Mem VCPUs	State	Time(s)
+XL Domain-0                                     0  4080     6     r-----    2438.1
+== screen saver state before any change
+# 2026-12-10T16:35:56Z d0run 40-ss-state-before script_sha256=ee4729c8b39374e248c9d4bbe09bbaeca978435317bd0bbe0ec1fefcbe84fd76
+== dom0 screen saver state (state) 2026-12-10T16:35:58Z, read-only
+xfce4-session pid=2040 started=Thu Dec 10 11:31:41 2026 DISPLAY=:0 bus=unix:path=/run/user/1000/bus
+-- processes (pgrep -af matches the full command line; names are cut to 15 characters)
+2214 ppid=2040 started=Thu Dec 10 11:31:42 2026 xss-lock xflock4
+2222 ppid=2040 started=Thu Dec 10 11:31:42 2026 xfce4-screensaver
+2232 ppid=2040 started=Thu Dec 10 11:31:42 2026 xfce4-power-manager
+-- xfce4-screensaver-command --query
+The screensaver is active
+The screensaver is not inhibited
+-- xfce4-screensaver-command --time
+The screensaver has been active for 17955 seconds.
+-- logind session 1
+Active=yes
+State=active
+IdleHint=yes
+IdleSinceHint=1796915568933757
+LockedHint=no
+-- xset q
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  600    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Enabled
+  Monitor is Off
+-- xfconf xfce4-screensaver
+-- xfconf xfwm4
+use_compositing=true
+unredirect_overlays=true
+-- viewable override-redirect top-level windows and root colours (python3-xlib)
+OR window 0x800039 1024x1+0+768 class=None pid=-
+OR window 0x800038 1024x1+0+-1 class=None pid=-
+OR window 0x140000c 7680x4320+0+0 class=('xfce4-screensaver', 'Xfce4-screensaver') pid=2222
+OR window 0x1400011 1024x768+0+0 class=('xfce4-screensaver', 'Xfce4-screensaver') pid=2222
+root grab: 1 distinct colours on a 32 px grid ['000000']
+# rc=0 end=2026-12-10T16:35:59Z

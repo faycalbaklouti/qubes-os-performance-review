@@ -1,0 +1,18 @@
+cc -c -o test-pixmap-grants.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable test-pixmap-grants.c
+cc -c -o driver.o -Wall -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable driver.c
+In file included from driver.c:10:
+../src/dummy_driver.c: In function 'qubes_destroy_pixmap':
+../src/dummy_driver.c:1015:14: error: unused variable 'dPtr' [-Werror=unused-variable]
+ 1015 |     DUMMYPtr dPtr = DUMMYPTR(DUMMYScrn);
+      |              ^~~~
+../src/dummy_driver.c: In function 'DUMMYAdjustFrame':
+../src/dummy_driver.c:1295:9: warning: variable 'Base' set but not used [-Wunused-but-set-variable=]
+ 1295 |     int Base;
+      |         ^~~~
+driver.c: In function 'test_init_screen':
+driver.c:20:9: error: 'struct dummyRec' has no member named 'DestroyPixmap'
+   20 |     dPtr->DestroyPixmap = pScreen->DestroyPixmap;
+      |         ^~
+cc1: all warnings being treated as errors
+make: *** [Makefile:22: driver.o] Error 1
+### make check CFLAGS='-Wno-error=unused-but-set-variable' exit status: 2

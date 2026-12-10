@@ -1,0 +1,70 @@
+RUN mode=private qube=container workloads=idle,term,gtkimg,browser pairs=1 seconds=10 warmup=8 order=stock,patched
+WINDOW mode=private workload=idle variant=stock tag=private-idle-1-stock start=2026-12-10T10:07:38Z
+XORG1 pid=155 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796897258.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/155/map_files/76fc1f779000-76fc1f77d000: Operation not permitted
+DRIVER xorg_pid=155 xorg_start=1796897258 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+WORKLOAD started=idle display=:1 pid=-
+ABMEAS stock: dt=10.0s Xorg usr=0.0% sys=0.0% wakeups/s=0 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1
+XTICKS xorg_pid=155 clk_tck=100 t0=1796897272.047 utime0=3 stime0=4 t1=1796897282.108 utime1=3 stime1=4
+WORK workload=idle pid=- frames0=na frames1=na t0=1796897272.047 t1=1796897282.108
+END tag=private-idle-1-stock end=2026-12-10T10:08:03Z
+WINDOW mode=private workload=idle variant=patched tag=private-idle-1-patched start=2026-12-10T10:08:03Z
+XORG1 pid=243 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796897283.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/243/map_files/785d4e35e000-785d4e362000: Operation not permitted
+DRIVER xorg_pid=243 xorg_start=1796897283 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+WORKLOAD started=idle display=:1 pid=-
+ABMEAS patched: dt=10.0s Xorg usr=0.0% sys=0.0% wakeups/s=0 minflt/s=0 | terminal usr+sys=0.0% | 0 new gntalloc mappings seen | live gntalloc mappings=0 pages=0
+XTICKS xorg_pid=243 clk_tck=100 t0=1796897295.193 utime0=2 stime0=3 t1=1796897305.233 utime1=2 stime1=3
+WORK workload=idle pid=- frames0=na frames1=na t0=1796897295.193 t1=1796897305.233
+END tag=private-idle-1-patched end=2026-12-10T10:08:26Z
+WINDOW mode=private workload=term variant=stock tag=private-term-1-stock start=2026-12-10T10:08:26Z
+XORG1 pid=331 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796897306.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/331/map_files/7d006f163000-7d006f167000: Operation not permitted
+DRIVER xorg_pid=331 xorg_start=1796897306 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+WORKLOAD started=term display=:1 pid=364
+ABMEAS stock: dt=10.0s Xorg usr=1.0% sys=1.5% wakeups/s=24 minflt/s=6706 | terminal usr+sys=0.8% | 22 new gntalloc mappings seen, index advance 27.6 MB/s | live gntalloc mappings=70 pages=1023
+XTICKS xorg_pid=331 clk_tck=100 t0=1796897319.537 utime0=13 stime0=13 t1=1796897329.654 utime1=24 stime1=28
+WORK workload=term pid=364 frames0=na frames1=na t0=1796897319.537 t1=1796897329.654
+END tag=private-term-1-stock end=2026-12-10T10:08:51Z
+WINDOW mode=private workload=term variant=patched tag=private-term-1-patched start=2026-12-10T10:08:51Z
+XORG1 pid=725 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796897331.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/725/map_files/7902f9629000-7902f962d000: Operation not permitted
+DRIVER xorg_pid=725 xorg_start=1796897331 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+WORKLOAD started=term display=:1 pid=758
+ABMEAS patched: dt=10.0s Xorg usr=1.1% sys=0.1% wakeups/s=17 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=938
+XTICKS xorg_pid=725 clk_tck=100 t0=1796897344.401 utime0=12 stime0=3 t1=1796897354.428 utime1=23 stime1=4
+WORK workload=term pid=758 frames0=na frames1=na t0=1796897344.401 t1=1796897354.428
+END tag=private-term-1-patched end=2026-12-10T10:09:16Z
+WINDOW mode=private workload=gtkimg variant=stock tag=private-gtkimg-1-stock start=2026-12-10T10:09:16Z
+XORG1 pid=1127 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796897356.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/1127/map_files/7a26fa2a7000-7a26fa2ab000: Operation not permitted
+DRIVER xorg_pid=1127 xorg_start=1796897356 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+TIMEOUT waiting 60s for gtkimg frames
+WINDOW-FAILED tag=private-gtkimg-1-stock
+END tag=private-gtkimg-1-stock end=2026-12-10T10:10:20Z
+WINDOW mode=private workload=gtkimg variant=patched tag=private-gtkimg-1-patched start=2026-12-10T10:10:20Z
+XORG1 pid=1256 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796897420.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/1256/map_files/7a325fdfe000-7a325fe02000: Operation not permitted
+DRIVER xorg_pid=1256 xorg_start=1796897420 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+TIMEOUT waiting 60s for gtkimg frames
+WINDOW-FAILED tag=private-gtkimg-1-patched
+END tag=private-gtkimg-1-patched end=2026-12-10T10:11:25Z
+WINDOW mode=private workload=browser variant=stock tag=private-browser-1-stock start=2026-12-10T10:11:25Z
+XORG1 pid=1385 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796897485.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/1385/map_files/7e8131c1c000-7e8131c20000: Operation not permitted
+DRIVER xorg_pid=1385 xorg_start=1796897485 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=1424
+ABMEAS stock: dt=10.0s Xorg usr=1.2% sys=1.1% wakeups/s=735 minflt/s=0 | terminal usr+sys=26.5% | 0 new gntalloc mappings seen | live gntalloc mappings=10 pages=1289
+XTICKS xorg_pid=1385 clk_tck=100 t0=1796897505.263 utime0=16 stime0=15 t1=1796897515.472 utime1=28 stime1=26
+WORK workload=browser pid=1424 frames0=237 frames1=472 t0=1796897505.263 t1=1796897515.472
+END tag=private-browser-1-stock end=2026-12-10T10:11:57Z
+WINDOW mode=private workload=browser variant=patched tag=private-browser-1-patched start=2026-12-10T10:11:57Z
+XORG1 pid=2078 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796897517.log driver_load_lines=1 EE_lines=12
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/2078/map_files/7a10002df000-7a10002e3000: Operation not permitted
+DRIVER xorg_pid=2078 xorg_start=1796897517 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=2117
+ABMEAS patched: dt=10.0s Xorg usr=1.3% sys=0.7% wakeups/s=681 minflt/s=0 | terminal usr+sys=39.6% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1215
+XTICKS xorg_pid=2078 clk_tck=100 t0=1796897539.254 utime0=13 stime0=15 t1=1796897549.586 utime1=26 stime1=22
+WORK workload=browser pid=2117 frames0=181 frames1=403 t0=1796897539.254 t1=1796897549.586
+END tag=private-browser-1-patched end=2026-12-10T10:12:31Z
+AB-DONE mode=private

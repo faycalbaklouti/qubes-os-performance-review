@@ -1,0 +1,6 @@
+%build
+%{?set_build_flags}
+#make clean
+make appvm
+
+%install

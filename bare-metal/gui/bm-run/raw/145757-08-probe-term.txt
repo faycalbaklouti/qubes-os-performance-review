@@ -1,0 +1,20 @@
+# 2026-12-10T14:57:57Z d0run 08-probe-term script_sha256=f2c654d1f423b9714f5bf075c181aeee151188418564cec30c30dfaa20ff8ac1
+-- qube Xorg :0 driver now
+DRIVER xorg_pid=37564 xorg_start=1796914640 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=- match=unchecked via=map_files bind_mounted=no
+-- start the window-check clients (wins.py, tray.py, 100x30 terminal, glxgears)
+terminal dom0 window 65012134
+-- dom0 work area and the terminal's window state, before any resize
+_NET_WORKAREA(CARDINAL) = 0, 31, 1024, 737, 0, 31, 1024, 737, 0, 31, 1024, 737, 0, 31, 1024, 737
+_NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_HORZ, _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_FOCUSED
+Window 65012134
+  Position: 0,55 (screen: 0)
+  Geometry: 1024x713
+-- the kit's resize (xdotool windowsize 800 500), 5 s later
+_NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_HORZ, _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_FOCUSED
+Window 65012134
+  Position: 0,55 (screen: 0)
+  Geometry: 1024x713
+-- xdotool windowstate support in dom0
+1
+clients stopped
+# rc=0 end=2026-12-10T14:58:44Z

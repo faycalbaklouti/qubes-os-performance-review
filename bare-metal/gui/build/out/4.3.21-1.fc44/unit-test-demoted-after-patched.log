@@ -1,0 +1,23 @@
+cc -c -o test-pixmap-grants.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable test-pixmap-grants.c
+cc -c -o driver.o -Wall -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable driver.c
+In file included from driver.c:10:
+../src/dummy_driver.c: In function 'DUMMYAdjustFrame':
+../src/dummy_driver.c:1323:9: warning: variable 'Base' set but not used [-Wunused-but-set-variable=]
+ 1323 |     int Base;
+      |         ^~~~
+cc -c -o stubs.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable stubs.c
+cc -c -o list.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable ../../gui-agent/list.c
+cc -o test-pixmap-grants -fsanitize=address,undefined -fno-sanitize-recover=all test-pixmap-grants.o driver.o stubs.o list.o 
+./test-pixmap-grants
+ok: client pixmap (for example a GTK frame)
+ok: client bitmap
+ok: scratch pixmap
+ok: glyph picture
+ok: shared pixmap
+ok: window backing pixmap
+ok: ARGB window backing pixmap
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+all tests passed
+### make check CFLAGS='-Wno-error=unused-but-set-variable' exit status: 0

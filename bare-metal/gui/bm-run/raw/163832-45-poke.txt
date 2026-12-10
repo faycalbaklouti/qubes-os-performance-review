@@ -1,0 +1,8 @@
+# 2026-12-10T16:38:33Z d0run 45-poke script_sha256=ad2230cbbc6a2db0e2ccb75e44b6ffd92c0e978a1746073220624645ad30003c
+== keep the dom0 screen saver inactive: --poke every 30 s, 1800 s cap 2026-12-10T16:38:35Z
+The screensaver is inactive
+The screensaver is not inhibited
+poke loop pid=47012   47012 bash -c echo $$ > /tmp/perf2bm-ss/poke.pid; end=$((SECONDS + 1800)); while [ $SECONDS -lt $end ]; do xfce4-screensaver-command --poke > /dev/null 2>&1; sleep 30; done
+The screensaver is inactive
+The screensaver is not inhibited
+# rc=0 end=2026-12-10T16:38:38Z

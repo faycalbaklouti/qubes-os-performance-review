@@ -1,0 +1,10 @@
+cc -c -o test-pixmap-grants.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all  test-pixmap-grants.c
+cc -c -o driver.o -Wall -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all  driver.c
+In file included from driver.c:10:
+../src/dummy_driver.c: In function 'DUMMYAdjustFrame':
+../src/dummy_driver.c:1312:9: error: variable 'Base' set but not used [-Werror=unused-but-set-variable=]
+ 1312 |     int Base;
+      |         ^~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:22: driver.o] Error 1
+### make check exit status: 2

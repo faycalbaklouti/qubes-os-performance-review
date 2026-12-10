@@ -1,0 +1,403 @@
+[  2102.715] 
+X.Org X Server 1.21.1.26
+X Protocol Version 11, Revision 0
+[  2102.715] Current Operating System: Linux perf2bm-gui-1 6.18.64-1.qubes.fc41.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 24 07:25:54 UTC 2026 x86_64
+[  2102.715] Kernel command line: systemd.machine_id=3a84549b6ad8481d846e2387fee0f391 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 selinux=1 security=selinux
+[  2102.715] Build ID: xorg-x11-server 21.1.26-1.fc44 
+[  2102.715] Current version of pixman: 0.46.2
+[  2102.715] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[  2102.715] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[  2102.715] (++) Log file: "/tmp/perf2bm/run/private/Xorg.1.patched.1796912309.log", Time: Thu Dec 10 14:18:29 2026
+[  2102.715] (++) Using config file: "/tmp/perf2bm/run/private/xorg-ab.conf"
+[  2102.715] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[  2102.715] (==) ServerLayout "Default Layout"
+[  2102.715] (**) |-->Screen "Screen0" (0)
+[  2102.715] (**) |   |-->Monitor "Monitor0"
+[  2102.715] (**) |   |-->Device "Videocard0"
+[  2102.715] (**) Option "AutoAddDevices" "false"
+[  2102.715] (**) Allowing byte-swapped clients
+[  2102.715] (**) Not automatically adding devices
+[  2102.715] (==) Automatically enabling devices
+[  2102.715] (==) Automatically adding GPU devices
+[  2102.715] (==) Automatically binding GPU devices
+[  2102.715] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[  2102.715] (==) FontPath set to:
+	catalogue:/etc/X11/fontpath.d,
+	built-ins
+[  2102.715] (++) ModulePath set to "/tmp/perf2bm/run/private/mod_patched,/usr/lib64/xorg/modules"
+[  2102.715] (==) |-->Input Device "<default pointer>"
+[  2102.715] (==) |-->Input Device "<default keyboard>"
+[  2102.715] (==) The core pointer device wasn't specified explicitly in the layout.
+	Using the default mouse configuration.
+[  2102.715] (==) The core keyboard device wasn't specified explicitly in the layout.
+	Using the default keyboard configuration.
+[  2102.715] (II) Module ABI versions:
+[  2102.715] 	X.Org ANSI C Emulation: 0.4
+[  2102.715] 	X.Org Video Driver: 25.2
+[  2102.715] 	X.Org XInput driver : 24.4
+[  2102.715] 	X.Org Server Extension : 10.0
+[  2102.716] (++) using VT number 7
+
+[  2102.716] (II) systemd-logind: logind integration requires -keeptty and -keeptty was not provided, disabling logind integration
+[  2102.716] (II) no primary bus or device found
+[  2102.716] (II) "glx" will be loaded by default.
+[  2102.716] (II) LoadModule: "fb"
+[  2102.716] (II) Module "fb" already built-in
+[  2102.716] (II) LoadModule: "glamoregl"
+[  2102.716] (II) Loading /usr/lib64/xorg/modules/libglamoregl.so
+[  2102.717] (II) Module glamoregl: vendor="X.Org Foundation"
+[  2102.717] 	compiled for 1.21.1.26, module version = 1.0.1
+[  2102.717] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[  2102.717] (II) LoadModule: "glx"
+[  2102.717] (II) Loading /usr/lib64/xorg/modules/extensions/libglx.so
+[  2102.718] (II) Module glx: vendor="X.Org Foundation"
+[  2102.718] 	compiled for 1.21.1.26, module version = 1.0.0
+[  2102.718] 	ABI class: X.Org Server Extension, version 10.0
+[  2102.718] (II) LoadModule: "dummyqbs"
+[  2102.718] (II) Loading /tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so
+[  2102.718] (II) Module dummyqbs: vendor="X.Org Foundation"
+[  2102.718] 	compiled for 1.21.1.26, module version = 4.2.2
+[  2102.718] 	Module class: X.Org Video Driver
+[  2102.718] 	ABI class: X.Org Video Driver, version 25.2
+[  2102.718] (II) LoadModule: "mouse"
+[  2102.718] (WW) Warning, couldn't open module mouse
+[  2102.718] (EE) Failed to load module "mouse" (module does not exist, 0)
+[  2102.718] (II) LoadModule: "kbd"
+[  2102.718] (WW) Warning, couldn't open module kbd
+[  2102.718] (EE) Failed to load module "kbd" (module does not exist, 0)
+[  2102.718] (II) DUMMYQBS: Driver for Dummy chipsets: dummy
+[  2102.718] (WW) Falling back to old probe method for dummyqbs
+[  2102.718] (II) DUMMYQBS(0): Chipset is a DUMMY
+[  2102.718] (**) DUMMYQBS(0): Depth 24, (--) framebuffer bpp 32
+[  2102.718] (==) DUMMYQBS(0): RGB weight 888
+[  2102.718] (==) DUMMYQBS(0): Default visual is TrueColor
+[  2102.718] (==) DUMMYQBS(0): Using gamma correction (1.0, 1.0, 1.0)
+[  2102.718] (DB) xf86MergeOutputClassOptions unsupported bus type 0
+[  2102.718] (**) DUMMYQBS(0): Option "GUIDomID" "0"
+[  2102.718] (**) DUMMYQBS(0): VideoRAM: 11173 kByte
+[  2102.718] (--) DUMMYQBS(0): Max Clock: 300000 kHz
+[  2102.718] (II) DUMMYQBS(0): Monitor0: Using hsync range of 49.00-50.00 kHz
+[  2102.718] (II) DUMMYQBS(0): Monitor0: Using vrefresh range of 64.00-65.00 Hz
+[  2102.718] (II) DUMMYQBS(0): Clock range:  11.00 to 300.00 MHz
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x350" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x175" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x400" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "720x400" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "360x200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768i" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x384i" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1152x864" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "576x432" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x960" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x960" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x1024" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x512" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x1024" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x512" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x1024" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x512" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1792x1344" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "896x672" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1792x1344" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "896x672" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1856x1392" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "928x696" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1856x1392" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "928x696" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1440" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1440" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "832x624" (vrefresh out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "416x312" (vrefresh out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1400x1050" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "700x525" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1400x1050" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "700x525" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1440" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1536" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1536" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1536" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x180" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "320x180" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "720x405" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "360x202" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "720x405" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "360x202" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "864x486" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "432x243" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "864x486" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "432x243" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "480x270" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "480x270" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x288" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "512x288" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1368x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "684x384" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1368x768" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "684x384" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x450" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "800x450" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1080" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1080" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1152" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1152" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2560x1440" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2560x1440" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2880x1620" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1440x810" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2880x1620" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1440x810" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "3200x1800" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "3200x1800" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1080" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1080" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "4096x2304" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1152" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "4096x2304" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2048x1152" (bad mode clock/interlace/doublescan)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "5120x2880" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2560x1440" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "5120x2880" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2560x1440" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "15360x8640" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "15360x8640" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x800" (vrefresh out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x400" (vrefresh out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x800" (vrefresh out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "640x400" (vrefresh out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1400x900" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "700x450" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1400x900" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "700x450" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1680x1050" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "840x525" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1680x1050" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "840x525" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1920x1200" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "960x600" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2560x1600" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x800" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "2560x1600" (insufficient memory for mode)
+[  2102.718] (II) DUMMYQBS(0): Not using default mode "1280x800" (hsync out of range)
+[  2102.718] (II) DUMMYQBS(0): Virtual size is 1024x768 (pitch 1024)
+[  2102.718] (**) DUMMYQBS(0): *Mode "QB1024x768": 51.0 MHz, 49.7 kHz, 64.4 Hz
+[  2102.718] (II) DUMMYQBS(0): Modeline "QB1024x768"x64.4   51.00  1024 1025 1026 1027  768 769 770 771 (49.7 kHz z)
+[  2102.718] (==) DUMMYQBS(0): DPI set to (96, 96)
+[  2102.718] (II) Loading sub module "fb"
+[  2102.718] (II) LoadModule: "fb"
+[  2102.718] (II) Module "fb" already built-in
+[  2102.718] (II) Loading sub module "ramdac"
+[  2102.718] (II) LoadModule: "ramdac"
+[  2102.718] (II) Module "ramdac" already built-in
+[  2102.718] (EE) DUMMYQBS(0): Open render /dev/dri/renderD128 fail
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY0 using monitor section Monitor0
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY0 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22befb20) and output DUMMY0 (0x22bf05f0)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY1 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf0a50) and output DUMMY1 (0x22bf1520)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY2 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf1940) and output DUMMY2 (0x22bf2410)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY3 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf2830) and output DUMMY3 (0x22bf3300)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY4 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf3720) and output DUMMY4 (0x22bf41f0)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY5 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf4610) and output DUMMY5 (0x22bf50e0)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY6 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf5540) and output DUMMY6 (0x22bf6010)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY7 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf6430) and output DUMMY7 (0x22bf6f00)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY8 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf7370) and output DUMMY8 (0x22bf7e40)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY9 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf8260) and output DUMMY9 (0x22bf8d90)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY10 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bf9210) and output DUMMY10 (0x22bf9ce0)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY11 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bfa100) and output DUMMY11 (0x22bfa630)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY12 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bfb260) and output DUMMY12 (0x22bfa780)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY13 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bfc070) and output DUMMY13 (0x22bfcbc0)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY14 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bfd060) and output DUMMY14 (0x22bfdb30)
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY15 has no monitor section
+[  2102.718] (II) DUMMYQBS(0): Created crtc (0x22bfdf50) and output DUMMY15 (0x22bfeab0)
+[  2102.718] (II) DUMMYQBS(0): Printing probed modes for output DUMMY0
+[  2102.718] (II) DUMMYQBS(0): Modeline "QB1024x768"x64.4   51.00  1024 1025 1026 1027  768 769 770 771 (49.7 kHz UzP)
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY1
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY2
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY3
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY4
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY5
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY6
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY7
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY8
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY9
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY10
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY11
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY12
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY13
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY14
+[  2102.718] (II) DUMMYQBS(0): EDID for output DUMMY15
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY0 connected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY1 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY2 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY3 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY4 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY5 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY6 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY7 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY8 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY9 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY10 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY11 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY12 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY13 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY14 disconnected
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY15 disconnected
+[  2102.718] (II) DUMMYQBS(0): Using user preference for initial modes
+[  2102.718] (II) DUMMYQBS(0): Output DUMMY0 using initial mode QB1024x768 +0+0
+[  2102.719] (II) DUMMYQBS(0): Using 2025 scanlines of offscreen memory 
+[  2102.719] (==) DUMMYQBS(0): Backing store enabled
+[  2102.719] (==) DUMMYQBS(0): Silken mouse enabled
+[  2102.719] (II) Initializing extension Generic Event Extension
+[  2102.719] (II) Initializing extension SHAPE
+[  2102.719] (II) Initializing extension MIT-SHM
+[  2102.719] (II) Initializing extension XInputExtension
+[  2102.719] (II) Initializing extension XTEST
+[  2102.719] (II) Initializing extension BIG-REQUESTS
+[  2102.719] (II) Initializing extension SYNC
+[  2102.719] (II) Initializing extension XKEYBOARD
+[  2102.719] (II) Initializing extension XC-MISC
+[  2102.719] (II) Initializing extension SECURITY
+[  2102.719] (II) Initializing extension XFIXES
+[  2102.719] (II) Initializing extension RENDER
+[  2102.719] (II) Initializing extension RANDR
+[  2102.719] (II) Initializing extension COMPOSITE
+[  2102.719] (II) Initializing extension DAMAGE
+[  2102.719] (II) Initializing extension MIT-SCREEN-SAVER
+[  2102.719] (II) Initializing extension DOUBLE-BUFFER
+[  2102.719] (II) Initializing extension RECORD
+[  2102.719] (II) Initializing extension DPMS
+[  2102.719] (II) Initializing extension Present
+[  2102.719] (II) Initializing extension DRI3
+[  2102.719] (II) Initializing extension X-Resource
+[  2102.719] (II) Initializing extension XVideo
+[  2102.719] (II) Initializing extension XVideo-MotionCompensation
+[  2102.719] (II) Initializing extension SELinux
+[  2102.719] (II) SELinux: Disabled by boolean
+[  2102.719] (II) Initializing extension GLX
+[  2102.720] (II) AIGLX: Screen 0 is not DRI2 capable
+[  2102.732] (II) IGLX: Loaded and initialized swrast
+[  2102.732] (II) GLX: Initialized DRISWRAST GL provider for screen 0
+[  2102.732] (II) Initializing extension XFree86-VidModeExtension
+[  2102.732] (II) Initializing extension XFree86-DGA
+[  2102.732] (II) Initializing extension DRI2
+[  2102.732] (II) DUMMYQBS(0): Setting screen physical size to 270 x 203
+[  2102.742] (II) LoadModule: "mouse"
+[  2102.742] (WW) Warning, couldn't open module mouse
+[  2102.742] (EE) Failed to load module "mouse" (module does not exist, 0)
+[  2102.742] (EE) No input driver matching `mouse'
+[  2102.742] (II) Falling back to input driver `libinput'
+[  2102.742] (II) LoadModule: "libinput"
+[  2102.742] (II) Loading /usr/lib64/xorg/modules/input/libinput_drv.so
+[  2102.743] (II) Module libinput: vendor="X.Org Foundation"
+[  2102.743] 	compiled for 1.21.1.21, module version = 1.5.0
+[  2102.743] 	Module class: X.Org XInput Driver
+[  2102.743] 	ABI class: X.Org XInput driver, version 24.4
+[  2102.743] (II) Using input driver 'libinput' for '<default pointer>'
+[  2102.743] (**) Option "CorePointer" "on"
+[  2102.743] (**) <default pointer>: always reports core events
+[  2102.743] (EE) PreInit returned 2 for "<default pointer>"
+[  2102.743] (II) UnloadModule: "libinput"
+[  2102.743] (II) LoadModule: "kbd"
+[  2102.743] (WW) Warning, couldn't open module kbd
+[  2102.743] (EE) Failed to load module "kbd" (module does not exist, 0)
+[  2102.743] (EE) No input driver matching `kbd'
+[  2102.743] (II) Falling back to input driver `libinput'
+[  2102.743] (II) Using input driver 'libinput' for '<default keyboard>'
+[  2102.743] (**) Option "CoreKeyboard" "on"
+[  2102.743] (**) <default keyboard>: always reports core events
+[  2102.743] (EE) PreInit returned 2 for "<default keyboard>"
+[  2102.743] (II) UnloadModule: "libinput"
+[  2102.754] (II) config/udev: Adding input device PC Speaker (/dev/input/event0)
+[  2102.754] (II) AutoAddDevices is off - not adding device.
+[  2178.908] (II) Server terminated successfully (0). Closing log file.

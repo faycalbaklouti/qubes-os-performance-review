@@ -1,0 +1,7 @@
+# 1. strict, exactly as the patch's Makefile builds it (driver source with -Wall -Werror)
+strict-before-stock: exit 2, 0 ok, 0 FAIL lines; last line: make: *** [Makefile:22: driver.o] Error 1
+strict-after-patched: exit 2, 0 ok, 0 FAIL lines; last line: make: *** [Makefile:22: driver.o] Error 1
+# 2. CFLAGS=-Wno-error=unused-but-set-variable: only the pre-existing 'Base set but not used' diagnostic of gcc 16 in
+#    DUMMYAdjustFrame() stays a warning (still printed); every other warning is still an error
+demoted-before-stock: exit 2, 4 ok, 15 FAIL lines; last line: make: *** [Makefile:18: check] Error 1
+demoted-after-patched: exit 0, 9 ok, 0 FAIL lines; last line: all tests passed

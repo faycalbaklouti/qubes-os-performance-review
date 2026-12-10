@@ -1,0 +1,169 @@
+== claim rule in TEST-PLAN.md
+115:**Claim rule.** "Speed-up shown on real hardware" needs all of these for e2e `term`: enough runs, same
+116:work, mechanism, Xorg CPU LOWER, and a passing window check. If only the mechanism passes, the result is
+== 6e72 / 0e72 occurrences in lane docs and kit
+./RESULTS.md:34:| patched rebuild | `ad6637bd...6e72` |
+./kit/drivers/4.3.21-1.fc44/SHA256SUMS:2:ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+./dryrun/logs/xorg-container/results/wincheck-private.txt:9:== patched: DRIVER xorg_pid=2721 xorg_start=1796898123 mapped_path=/tmp/perf2bm/run/private/mod_patc
+./dryrun/logs/attempt-2-no-gobject-introspection/results/wincheck-private.txt:11:== patched: DRIVER xorg_pid=2811 xorg_start=1796897577 mapped_path=/tmp/perf2bm
+./results/root_perf2bm-dom0/wincheck.txt:39:DRIVER xorg_pid=39507 xorg_start=1796914844 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha25
+./results/root_perf2bm-dom0/preflight.txt:3:ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+./results/root_perf2bm-dom0/wincheck-run2.txt:39:DRIVER xorg_pid=4361 xorg_start=1796910906 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_s
+./KIT-HANDOFF.md:81:| Drivers | stock `960ee301...ebba`, patched `ad6637bd...6e72`; built twice with identical sha256 | `SHA256SUMS`, `build-run*.log` |
+./build/out/4.3.21-1.fc44/SHA256SUMS:2:ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+./build/out/4.3.21-1.fc44/compare.txt:4:ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+./TEST-PLAN.md:19:| Patched driver | `kit/drivers/4.3.21-1.fc44/dummyqbs_drv.patched.so`, sha256 `ad6637bd...6e72` |
+== full patched sha256
+960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba  dummyqbs_drv.stock.so
+ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+== analyze.py headline region
+264:def main():
+317:    headline = table.get(('e2e', 'term'), {}).get('verdicts')
+322:        speedup = headline['runs'].startswith('ok') and headline['same_work'].startswith('ok') and \
+324:        churn_only = headline['runs'].startswith('ok') and headline['mechanism'].startswith('ok')
+325:        if speedup:
+329:        elif churn_only:
+334:            out.append('- NOT SHOWN: %s' % '; '.join('%s %s' % kv for kv in headline.items() if not str(kv[1]).startswith('ok')))
+335:    regressions = ['%s/%s Xorg CPU %s' % (k[0], k[1], t['verdicts']['xorg_cpu']) for k, t in table.items()
+342:    wc = wincheck(base)
+343:    out += ['', '## Functional check of window kinds (real session, dom0 pixels)', '', '- Verdict: **%s**' % wc['verdict']]
+== patch hunk
+gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch
+main-variant-gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-9-contents are ever sent to the GUI daemon: dump_window_grant_refs() sends
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-10-the grants of the window pixmap, which for the redirected top-level
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch:11:windows is a composite backing pixmap (CREATE_PIXMAP_USAGE_BACKING_PIXMAP).
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-12-Glyphs, scratch pixmaps and client pixmaps never leave the X server.
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-13-This is costly with GTK3, which paints every frame into a new pixmap the
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-14-size of the repainted area.
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-15-
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-16-Allocate all other pixmaps with fbCreatePixmap(), as zero-sized pixmaps
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-17-already are (AllocatePixmap() zero-fills them too).  Window pixmaps are
+--
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-72-+     * revoke grant pages for each of them.
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-73-+     */
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch:74:+    if (hint != CREATE_PIXMAP_USAGE_BACKING_PIXMAP)
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-75-+        return fbCreatePixmap(pScreen, width, height, depth, hint);
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-76-+
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-77-     pixmap = fbCreatePixmap(pScreen, 0, 0, depth, hint);
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-78-     if (pixmap == NULL)
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-79-         return NULL;
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-80-diff --git a/xf86-video-dummy/test/Makefile b/xf86-video-dummy/test/Makefile
+--
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-269-+ * Only window contents are sent to the GUI domain: dump_window_grant_refs()
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-270-+ * (xf86-input-mfndev) sends the grants of the window pixmap, which composite
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch:271:+ * allocates with CREATE_PIXMAP_USAGE_BACKING_PIXMAP.  Those pixmaps must be
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-272-+ * backed by grant pages; all other pixmaps (client pixmaps, scratch pixmaps,
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-273-+ * glyphs, ...) must use ordinary memory.
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-274-+ *
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-275-+ * The driver (driver.c) runs against the stubs of the X server and
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-276-+ * libxengnttab below; stubs.c aborts on any other X server function.
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-277-+ */
+--
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-572-+    st.fail_share = 1;
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-573-+    pixmap = test_screen.CreatePixmap(&test_screen, 64, 64, 24,
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch:574:+                                      CREATE_PIXMAP_USAGE_BACKING_PIXMAP);
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-575-+    CHECK(pixmap == NULL, "CreatePixmap() did not fail");
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-576-+    if (pixmap != NULL)
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-577-+        test_screen.DestroyPixmap(pixmap);
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-578-+    CHECK(st.share_calls == 1 && st.fb_create == st.fb_destroy,
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-579-+          "pixmap not freed");
+patch/gui-0001-dummyqbs-grant-share-only-window-backing-pixmaps.patch-580-+    if (ok)
+--
+== unit test logs
+unit-test-after-patched.log
+unit-test-before-stock.log
+unit-test-demoted-after-patched.log
+unit-test-demoted-before-stock.log
+unit-test-strict-after-patched.log
+unit-test-strict-before-stock.log
+unit-test-summary.txt
+## build/out/4.3.21-1.fc44/unit-test-after-patched.log
+ 1323 |     int Base;
+      |         ^~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:22: driver.o] Error 1
+### make check exit status: 2
+## build/out/4.3.21-1.fc44/unit-test-before-stock.log
+ 1312 |     int Base;
+      |         ^~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:22: driver.o] Error 1
+### make check exit status: 2
+## build/out/4.3.21-1.fc44/unit-test-demoted-after-patched.log
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+all tests passed
+### make check CFLAGS='-Wno-error=unused-but-set-variable' exit status: 0
+## build/out/4.3.21-1.fc44/unit-test-demoted-before-stock.log
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+15 check(s) failed
+make: *** [Makefile:18: check] Error 1
+### make check CFLAGS='-Wno-error=unused-but-set-variable' exit status: 2
+## build/out/4.3.21-1.fc44/unit-test-strict-after-patched.log
+ 1323 |     int Base;
+      |         ^~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:22: driver.o] Error 1
+### make check CFLAGS='' exit status: 2
+## build/out/4.3.21-1.fc44/unit-test-strict-before-stock.log
+ 1312 |     int Base;
+      |         ^~~~
+cc1: all warnings being treated as errors
+make: *** [Makefile:22: driver.o] Error 1
+### make check CFLAGS='' exit status: 2
+## build/out/4.3.21-1.fc44/unit-test-summary.txt
+strict-after-patched: exit 2, 0 ok, 0 FAIL lines; last line: make: *** [Makefile:22: driver.o] Error 1
+# 2. CFLAGS=-Wno-error=unused-but-set-variable: only the pre-existing 'Base set but not used' diagnostic of gcc 16 in
+#    DUMMYAdjustFrame() stays a warning (still printed); every other warning is still an error
+demoted-before-stock: exit 2, 4 ok, 15 FAIL lines; last line: make: *** [Makefile:18: check] Error 1
+demoted-after-patched: exit 0, 9 ok, 0 FAIL lines; last line: all tests passed
+== run 3 PNG sha256 (stock vs patched)
+06e54d8db1a596402  shots-patched/window-0x3e0019c.png
+06e54d8db1a596402  shots-stock/window-0x3e0019c.png
+17a84a2272f742f20  shots-patched/window-0x3e001ae.png
+17a84a2272f742f20  shots-stock/window-0x3e001ae.png
+364f8bf27f0274106  shots-patched/window-0x3e001a8.png
+364f8bf27f0274106  shots-stock/window-0x3e001a6.png
+5519c58058f6968a1  shots-patched/window-0x3e0019f.png
+5519c58058f6968a1  shots-stock/window-0x3e0019f.png
+63373382cfa360786  shots-patched/screen.png
+63373382cfa360786  shots-stock/screen.png
+63a5ea42bac8ca970  shots-patched/window-0x3e001a4.png
+74a9c075f3363e48c  shots-stock/window-0x3e001a5.png
+842dcc82a84118b19  shots-patched/window-0x3e00192.png
+842dcc82a84118b19  shots-stock/window-0x3e00192.png
+a3f82084ce00bd844  shots-patched/window-0x3e00198.png
+a3f82084ce00bd844  shots-stock/window-0x3e00198.png
+e6600150489fefbad  shots-patched/window-0x3e00191.png
+e6600150489fefbad  shots-stock/window-0x3e00191.png
+== run 2 terminal PNGs
+-rw-r--r-- 1 ubuntu ubuntu 112166 Dec 10 13:55 window-0x3e001a9.png
+-rw-r--r-- 1 ubuntu ubuntu 112166 Dec 10 13:55 window-0x3e001a6.png
+06e54d8db1a596402  shots-patched/window-0x3e0019c.png
+06e54d8db1a596402  shots-stock/window-0x3e0019c.png
+17a84a2272f742f20  shots-patched/window-0x3e001ae.png
+17a84a2272f742f20  shots-stock/window-0x3e001b1.png
+5519c58058f6968a1  shots-patched/window-0x3e0019f.png
+5519c58058f6968a1  shots-stock/window-0x3e0019f.png
+63373382cfa360786  shots-patched/screen.png
+63373382cfa360786  shots-stock/screen.png
+842dcc82a84118b19  shots-patched/window-0x3e00192.png
+842dcc82a84118b19  shots-stock/window-0x3e00192.png
+a3f82084ce00bd844  shots-patched/window-0x3e00198.png
+a3f82084ce00bd844  shots-stock/window-0x3e00198.png
+b1facc14bdd48cf50  shots-stock/window-0x3e001a5.png
+e4445bf17ddf84c43  shots-patched/window-0x3e001a5.png
+e6600150489fefbad  shots-patched/window-0x3e00191.png
+e6600150489fefbad  shots-stock/window-0x3e00191.png
+f1d743dab14b94c63  shots-patched/window-0x3e001a9.png
+f1d743dab14b94c63  shots-stock/window-0x3e001a6.png
+== d0visible crop
+44:img = w.get_image(0, 0, min(g.width, 600), min(g.height, 400), X.ZPixmap, 0xffffffff)
+== HOST.md deviations
+18:- Qubes: dom0, fedora-44-xfce, default-dvm (disposable template, default_dispvm). No sys-net/sys-firewall/sys-usb:
+19:  the NIC stays in dom0, so qubes have no network (netvm none). default_pool vm-pool (LVM thin, ~384 GiB).
+20:- Lab deviations from a stock install: no disk encryption; NetworkManager + sshd in dom0 with root key login;
+21:  generic initramfs; serial console (Xen com1, dom0 hvc0); lightdm autologin of `user` (an XFCE session runs on seat0).

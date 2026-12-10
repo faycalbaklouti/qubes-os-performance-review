@@ -1,0 +1,44 @@
+# bash -n on every shell script (2026-12-10T10:24:07Z, GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu))
+ok   bash -n build/build.sh
+ok   bash -n build/in-container.sh
+ok   bash -n dryrun/debug-gtkimg.sh
+ok   bash -n dryrun/plumbing/in-container.sh
+ok   bash -n dryrun/plumbing/run.sh
+ok   bash -n dryrun/xorg-container/in-container.sh
+ok   bash -n dryrun/xorg-container/run.sh
+ok   bash -n kit/bm-gui.sh
+ok   bash -n kit/dom0/create-qube.sh
+ok   bash -n kit/dom0/destroy-qube.sh
+ok   bash -n kit/dom0/lib.sh
+ok   bash -n kit/dom0/preflight.sh
+ok   bash -n kit/dom0/run-ab.sh
+ok   bash -n kit/dom0/wincheck.sh
+ok   bash -n kit/dom0/window.sh
+ok   bash -n kit/qube/clients.sh
+ok   bash -n kit/qube/common.sh
+ok   bash -n kit/qube/loaded-driver.sh
+ok   bash -n kit/qube/measure.sh
+ok   bash -n kit/qube/preflight.sh
+ok   bash -n kit/qube/private-window.sh
+ok   bash -n kit/qube/qstate.sh
+ok   bash -n kit/qube/restore.sh
+ok   bash -n kit/qube/swap-driver.sh
+ok   bash -n kit/qube/workload.sh
+# python3 ast parse of every python script (Python 3.12.3)
+ok   ast build/repoquery.py
+ok   ast dryrun/synthetic/check_synthetic.py
+ok   ast dryrun/synthetic/make_synthetic.py
+ok   ast kit/analyze.py
+ok   ast kit/dom0/d0check.py
+ok   ast kit/dom0/d0proc.py
+ok   ast kit/dom0/d0shot.py
+ok   ast kit/dom0/d0visible.py
+ok   ast kit/qube/abmeas.py
+ok   ast kit/qube/gtkimg.py
+ok   ast kit/qube/redirect.py
+ok   ast kit/qube/tray.py
+ok   ast kit/qube/wins.py
+ok   ast kit/qube/wintitle.py
+ok   ast kit/qube/xorgpid.py
+# shellcheck -S warning (0.9.0)
+shellcheck: no findings at warning level or above

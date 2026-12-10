@@ -1,0 +1,3 @@
+#!/bin/bash
+# PATH wrapper for kit/bm-gui.sh: every ssh the kit runs uses the lane's ssh_config (HOST.md key and known_hosts).
+exec /usr/bin/ssh -F ./bm-run/ssh_config "$@"

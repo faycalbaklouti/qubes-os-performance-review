@@ -1,0 +1,6 @@
+RUN mode=private qube=container workloads=idle,term,gtkimg,browser pairs=1 seconds=10 warmup=8 order=stock,patched
+WINDOW mode=private workload=idle variant=stock tag=private-idle-1-stock start=2026-12-10T10:03:10Z
+TIMEOUT waiting 90s for Xorg :1
+WINDOW-FAILED tag=private-idle-1-stock
+END tag=private-idle-1-stock end=2026-12-10T10:04:41Z
+WINDOW mode=private workload=idle variant=patched tag=private-idle-1-patched start=2026-12-10T10:04:41Z

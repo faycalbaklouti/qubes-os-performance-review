@@ -1,0 +1,62 @@
+RUN mode=e2e qube=perf2bm-gui-1 workloads=gtkimg pairs=3 seconds=40 warmup=30 order=patched,stock start=2026-12-10T16:40:14Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-1-patched start=2026-12-10T16:40:14Z
+SWAP variant=patched old_xorg=3045 new_xorg=3401
+DRIVER xorg_pid=3401 xorg_start=1796920815 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=3586
+ABMEAS patched: dt=40.0s Xorg usr=5.5% sys=0.2% wakeups/s=51 minflt/s=0 | terminal usr+sys=1.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=563
+XTICKS xorg_pid=3401 clk_tck=100 t0=1796920848.730 utime0=184 stime0=9 t1=1796920888.774 utime1=406 stime1=16
+WORK workload=gtkimg pid=3586 frames0=965 frames1=2172 t0=1796920848.730 t1=1796920888.774
+DOM0 dt=40.0s dom0-Xorg usr=4.52% sys=19.32% cs/s=123 | qubes-guid usr=0.20% sys=0.27% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-1-patched end=2026-12-10T16:41:30Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-1-stock start=2026-12-10T16:41:30Z
+SWAP variant=stock old_xorg=3401 new_xorg=3869
+DRIVER xorg_pid=3869 xorg_start=1796920890 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4053
+ABMEAS stock: dt=40.0s Xorg usr=6.5% sys=3.3% wakeups/s=67 minflt/s=0 | terminal usr+sys=1.6% | 266 new gntalloc mappings seen, index advance 77.4 MB/s | live gntalloc mappings=25 pages=1149
+XTICKS xorg_pid=3869 clk_tck=100 t0=1796920924.273 utime0=208 stime0=116 t1=1796920964.316 utime1=468 stime1=250
+WORK workload=gtkimg pid=4053 frames0=966 frames1=2172 t0=1796920924.273 t1=1796920964.316
+DOM0 dt=40.0s dom0-Xorg usr=4.30% sys=19.30% cs/s=122 | qubes-guid usr=0.15% sys=0.27% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-1-stock end=2026-12-10T16:42:45Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-2-patched start=2026-12-10T16:42:46Z
+SWAP variant=patched old_xorg=3869 new_xorg=4335
+DRIVER xorg_pid=4335 xorg_start=1796920966 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4520
+ABMEAS patched: dt=40.0s Xorg usr=5.6% sys=0.2% wakeups/s=56 minflt/s=0 | terminal usr+sys=1.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=563
+XTICKS xorg_pid=4335 clk_tck=100 t0=1796920999.828 utime0=178 stime0=8 t1=1796921039.865 utime1=402 stime1=15
+WORK workload=gtkimg pid=4520 frames0=966 frames1=2172 t0=1796920999.828 t1=1796921039.865
+DOM0 dt=40.0s dom0-Xorg usr=4.50% sys=19.37% cs/s=123 | qubes-guid usr=0.15% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-2-patched end=2026-12-10T16:44:01Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-2-stock start=2026-12-10T16:44:01Z
+SWAP variant=stock old_xorg=4335 new_xorg=4813
+DRIVER xorg_pid=4813 xorg_start=1796921041 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4998
+ABMEAS stock: dt=40.0s Xorg usr=6.4% sys=3.5% wakeups/s=66 minflt/s=0 | terminal usr+sys=1.7% | 255 new gntalloc mappings seen, index advance 77.4 MB/s | live gntalloc mappings=24 pages=586
+XTICKS xorg_pid=4813 clk_tck=100 t0=1796921075.322 utime0=210 stime0=117 t1=1796921115.363 utime1=468 stime1=256
+WORK workload=gtkimg pid=4998 frames0=966 frames1=2172 t0=1796921075.322 t1=1796921115.363
+DOM0 dt=40.0s dom0-Xorg usr=4.35% sys=19.27% cs/s=123 | qubes-guid usr=0.15% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-2-stock end=2026-12-10T16:45:15Z
+WINDOW mode=e2e workload=gtkimg variant=patched tag=e2e-gtkimg-3-patched start=2026-12-10T16:45:16Z
+SWAP variant=patched old_xorg=4813 new_xorg=5278
+DRIVER xorg_pid=5278 xorg_start=1796921116 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=5463
+ABMEAS patched: dt=40.0s Xorg usr=5.6% sys=0.2% wakeups/s=59 minflt/s=0 | terminal usr+sys=1.7% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=563
+XTICKS xorg_pid=5278 clk_tck=100 t0=1796921149.840 utime0=178 stime0=9 t1=1796921189.885 utime1=401 stime1=17
+WORK workload=gtkimg pid=5463 frames0=966 frames1=2172 t0=1796921149.840 t1=1796921189.885
+DOM0 dt=40.0s dom0-Xorg usr=4.55% sys=19.32% cs/s=123 | qubes-guid usr=0.17% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-3-patched end=2026-12-10T16:46:31Z
+WINDOW mode=e2e workload=gtkimg variant=stock tag=e2e-gtkimg-3-stock start=2026-12-10T16:46:31Z
+SWAP variant=stock old_xorg=5278 new_xorg=5744
+DRIVER xorg_pid=5744 xorg_start=1796921191 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=map_files bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=5928
+ABMEAS stock: dt=40.0s Xorg usr=6.4% sys=3.4% wakeups/s=71 minflt/s=0 | terminal usr+sys=1.6% | 266 new gntalloc mappings seen, index advance 77.4 MB/s | live gntalloc mappings=24 pages=586
+XTICKS xorg_pid=5744 clk_tck=100 t0=1796921225.377 utime0=207 stime0=116 t1=1796921265.423 utime1=466 stime1=254
+WORK workload=gtkimg pid=5928 frames0=966 frames1=2172 t0=1796921225.377 t1=1796921265.423
+DOM0 dt=40.0s dom0-Xorg usr=4.35% sys=19.32% cs/s=123 | qubes-guid usr=0.20% sys=0.30% cs/s=30
+VISIBLE window=0x3e00192 title=perf2bm-gtkimg size=960x600 colours=66939 crc=ba4e6ab5
+END tag=e2e-gtkimg-3-stock end=2026-12-10T16:47:47Z
+AB-DONE mode=e2e end=2026-12-10T16:47:47Z

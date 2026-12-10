@@ -1,0 +1,9 @@
+ab-run.sh syntax OK
+== restore the qube's own session to the packaged driver before private mode 2026-12-10T13:56:46Z
+results: ./kit/../results/root_perf2bm-dom0
+DRIVER xorg_pid=5214 xorg_start=1796911009 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f expected_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f match=yes via=map_files bind_mounted=no
+RPMVERIFY 0 changed-file line(s) for the driver
+RESTORED unmounted=1 xorg_pid=5214 loaded_sha256=ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f == rpm digest
+== start the detached A/B run 2026-12-10T13:56:50Z
+LANE-AB-START 2026-12-10T13:56:50Z options: 
+results: ./kit/../results/root_perf2bm-dom0

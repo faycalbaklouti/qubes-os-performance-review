@@ -1,0 +1,12 @@
+== final qube logs before destroy 2026-12-10T15:02:29Z
+664 ./results/root_perf2bm-dom0/qube-final-logs.txt
+2
+== destroy 2026-12-10T15:02:31Z
+results: ./kit/../results/root_perf2bm-dom0
+DESTROYED perf2bm-gui-1
+== copy the removed qube's dom0 logs
+./results/root_perf2bm-dom0/dom0-logs/var/log/libvirt/libxl/perf2bm-gui-1.log
+./results/root_perf2bm-dom0/dom0-logs/var/log/qubes/guid.perf2bm-gui-1.log
+./results/root_perf2bm-dom0/dom0-logs/var/log/qubes/qrexec.perf2bm-gui-1.log
+./results/root_perf2bm-dom0/dom0-logs/var/log/qubes/qubesdb.perf2bm-gui-1.log
+./results/root_perf2bm-dom0/dom0-logs/var/log/xen/console/guest-perf2bm-gui-1.log

@@ -1,0 +1,34 @@
+cc -c -o test-pixmap-grants.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable test-pixmap-grants.c
+cc -c -o driver.o -Wall -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable driver.c
+In file included from driver.c:10:
+../src/dummy_driver.c: In function 'DUMMYAdjustFrame':
+../src/dummy_driver.c:1312:9: warning: variable 'Base' set but not used [-Wunused-but-set-variable=]
+ 1312 |     int Base;
+      |         ^~~~
+cc -c -o stubs.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable stubs.c
+cc -c -o list.o -Wall -Wextra -Werror -g -O1 -I../../include -isystem /usr/include/xorg -fvisibility=hidden -isystem /usr/include/pixman-1 -fsanitize=address,undefined -fno-sanitize-recover=all -Wno-error=unused-but-set-variable ../../gui-agent/list.c
+cc -o test-pixmap-grants -fsanitize=address,undefined -fno-sanitize-recover=all test-pixmap-grants.o driver.o stubs.o list.o 
+./test-pixmap-grants
+FAIL: client pixmap (for example a GTK frame): grant pages allocated 1 time(s), expected 0
+FAIL: client pixmap (for example a GTK frame): 900 grant pages shared with the GUI domain
+FAIL: client pixmap (for example a GTK frame): grant pages released 1 time(s), expected 0
+FAIL: client bitmap: grant pages allocated 1 time(s), expected 0
+FAIL: client bitmap: 1 grant pages shared with the GUI domain
+FAIL: client bitmap: grant pages released 1 time(s), expected 0
+FAIL: scratch pixmap: grant pages allocated 1 time(s), expected 0
+FAIL: scratch pixmap: 4 grant pages shared with the GUI domain
+FAIL: scratch pixmap: grant pages released 1 time(s), expected 0
+FAIL: glyph picture: grant pages allocated 1 time(s), expected 0
+FAIL: glyph picture: 1 grant pages shared with the GUI domain
+FAIL: glyph picture: grant pages released 1 time(s), expected 0
+FAIL: shared pixmap: grant pages allocated 1 time(s), expected 0
+FAIL: shared pixmap: 64 grant pages shared with the GUI domain
+FAIL: shared pixmap: grant pages released 1 time(s), expected 0
+ok: window backing pixmap
+ok: ARGB window backing pixmap
+ok: empty pixmap
+  (driver) Failed to allocate 4 grant pages!
+ok: window backing pixmap, grant allocation fails
+15 check(s) failed
+make: *** [Makefile:18: check] Error 1
+### make check CFLAGS='-Wno-error=unused-but-set-variable' exit status: 2

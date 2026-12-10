@@ -1,0 +1,198 @@
+Domain start: {
+    "c_info": {
+        "type": "pvh",
+        "hap": "True",
+        "oos": "True",
+        "ssidref": 12,
+        "name": "perf2bm-gui-1",
+        "uuid": "3a84549b-6ad8-481d-846e-2387fee0f391",
+        "run_hotplug_scripts": "True",
+        "driver_domain": "False",
+        "passthrough": "disabled",
+        "xend_suspend_evtchn_compat": "False"
+    },
+    "b_info": {
+        "max_vcpus": 2,
+        "avail_vcpus": [
+            0,
+            1
+        ],
+        "nodemap": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+        ],
+        "numa_placement": "False",
+        "tsc_mode": "native",
+        "max_memkb": 4096000,
+        "target_memkb": 4096000,
+        "video_memkb": 0,
+        "shadow_memkb": 34048,
+        "iommu_memkb": 0,
+        "localtime": "False",
+        "disable_migrate": "True",
+        "cpuid": {
+            "cpuid": [
+                {
+                    "leaf": 2147483649,
+                    "ecx": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx0xx"
+                },
+                {
+                    "leaf": 2147483655,
+                    "edx": "xxxxxxxxxxxxxxxxxxxxxxx1xxxxxxxx"
+                }
+            ],
+            "msr": [
+
+            ]
+        },
+        "blkdev_start": "xvda",
+        "max_grant_version": 1,
+        "device_model_version": "qemu_xen_traditional",
+        "device_model_stubdomain": "False",
+        "stubdomain_memkb": 0,
+        "sched_params": {
+
+        },
+        "claim_mode": "False",
+        "event_channels": 1023,
+        "kernel": "/var/lib/qubes/vm-kernels/6.18.64-1.fc41/vmlinuz",
+        "cmdline": "systemd.machine_id=3a84549b6ad8481d846e2387fee0f391 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 selinux=1 security=selinux",
+        "ramdisk": "/var/lib/qubes/vm-kernels/6.18.64-1.fc41/initramfs",
+        "acpi": "True",
+        "bootloader_restrict": "False",
+        "timer_mode": "no_delay_for_missed_ticks",
+        "nested_hvm": "False",
+        "apic": "True",
+        "dm_restrict": "False",
+        "type.pvh": {
+            "pvshim": "False"
+        },
+        "arch_arm": {
+
+        },
+        "arch_x86": {
+            "msr_relaxed": "False"
+        },
+        "vpmu": "False"
+    },
+    "disks": [
+        {
+            "pdev_path": "/dev/mapper/qubes_dom0-vm--perf2bm--gui--1--root--snap",
+            "vdev": "xvda",
+            "backend": "phy",
+            "format": "raw",
+            "script": "/etc/xen/scripts/qubes-block",
+            "removable": 1,
+            "readwrite": 1,
+            "discard_enable": "True",
+            "specification": "xen",
+            "colo_enable": "False",
+            "colo_restore_enable": "False",
+            "trusted": "True"
+        },
+        {
+            "pdev_path": "/dev/mapper/qubes_dom0-vm--perf2bm--gui--1--private--snap",
+            "vdev": "xvdb",
+            "backend": "phy",
+            "format": "raw",
+            "script": "/etc/xen/scripts/qubes-block",
+            "removable": 1,
+            "readwrite": 1,
+            "discard_enable": "True",
+            "specification": "xen",
+            "colo_enable": "False",
+            "colo_restore_enable": "False",
+            "trusted": "True"
+        },
+        {
+            "pdev_path": "/dev/mapper/qubes_dom0-vm--perf2bm--gui--1--volatile",
+            "vdev": "xvdc",
+            "backend": "phy",
+            "format": "raw",
+            "script": "/etc/xen/scripts/qubes-block",
+            "removable": 1,
+            "readwrite": 1,
+            "discard_enable": "True",
+            "specification": "xen",
+            "colo_enable": "False",
+            "colo_restore_enable": "False",
+            "trusted": "True"
+        },
+        {
+            "pdev_path": "/var/lib/qubes/vm-kernels/6.18.64-1.fc41/modules.img",
+            "vdev": "xvdd",
+            "backend": "phy",
+            "format": "raw",
+            "script": "/etc/xen/scripts/qubes-block",
+            "removable": 1,
+            "discard_enable": "False",
+            "specification": "xen",
+            "colo_enable": "False",
+            "colo_restore_enable": "False",
+            "trusted": "True"
+        }
+    ]
+}
+

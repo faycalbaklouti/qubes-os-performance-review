@@ -1,0 +1,408 @@
+[640555.606] 
+X.Org X Server 1.21.1.26
+X Protocol Version 11, Revision 0
+[640555.606] Current Operating System: Linux 7a171623f951 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64
+[640555.606] Kernel command line: BOOT_IMAGE=/vmlinuz-7.0.0-1018-aws root=PARTUUID=<id> ro console=tty1 console=ttyS0 nvme_core.io_timeout=4294967295 panic=-1
+[640555.606] Build ID: xorg-x11-server 21.1.26-1.fc44 
+[640555.606] Current version of pixman: 0.46.2
+[640555.606] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[640555.606] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[640555.606] (++) Log file: "/tmp/perf2bm/run/private/Xorg.1.stock.1796897931.log", Time: Thu Dec 10 10:18:51 2026
+[640555.607] (++) Using config file: "/tmp/perf2bm/run/private/xorg-ab.conf"
+[640555.607] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[640555.607] (==) ServerLayout "Default Layout"
+[640555.607] (**) |-->Screen "Screen0" (0)
+[640555.607] (**) |   |-->Monitor "Monitor0"
+[640555.607] (**) |   |-->Device "Videocard0"
+[640555.607] (**) Option "AutoAddDevices" "false"
+[640555.607] (**) Allowing byte-swapped clients
+[640555.607] (**) Not automatically adding devices
+[640555.607] (==) Automatically enabling devices
+[640555.607] (==) Automatically adding GPU devices
+[640555.607] (==) Automatically binding GPU devices
+[640555.607] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[640555.607] (==) FontPath set to:
+	catalogue:/etc/X11/fontpath.d,
+	built-ins
+[640555.607] (++) ModulePath set to "/tmp/perf2bm/run/private/mod_stock,/usr/lib64/xorg/modules"
+[640555.607] (==) |-->Input Device "<default pointer>"
+[640555.607] (==) |-->Input Device "<default keyboard>"
+[640555.607] (==) The core pointer device wasn't specified explicitly in the layout.
+	Using the default mouse configuration.
+[640555.607] (==) The core keyboard device wasn't specified explicitly in the layout.
+	Using the default keyboard configuration.
+[640555.607] (II) Module ABI versions:
+[640555.607] 	X.Org ANSI C Emulation: 0.4
+[640555.607] 	X.Org Video Driver: 25.2
+[640555.607] 	X.Org XInput driver : 24.4
+[640555.607] 	X.Org Server Extension : 10.0
+[640555.607] (EE) dbus-core: error connecting to system bus: org.freedesktop.DBus.Error.FileNotFound (Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory)
+[640555.608] (II) xfree86: Adding drm device (/dev/dri/card0)
+[640555.608] (II) Platform probe for /sys/devices/pci0000:00/0000:00:03.0/simple-framebuffer.0/drm/card0
+[640555.611] (--) PCI:*(0@0:3:0) 1d0f:1111:0000:0000 rev 0, Mem @ 0xc2000000/4194304, BIOS @ 0x????????/65536
+[640555.611] (II) "glx" will be loaded by default.
+[640555.611] (II) LoadModule: "fb"
+[640555.611] (II) Module "fb" already built-in
+[640555.611] (II) LoadModule: "glamoregl"
+[640555.611] (II) Loading /usr/lib64/xorg/modules/libglamoregl.so
+[640555.614] (II) Module glamoregl: vendor="X.Org Foundation"
+[640555.614] 	compiled for 1.21.1.26, module version = 1.0.1
+[640555.614] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[640555.614] (II) LoadModule: "glx"
+[640555.614] (II) Loading /usr/lib64/xorg/modules/extensions/libglx.so
+[640555.616] (II) Module glx: vendor="X.Org Foundation"
+[640555.616] 	compiled for 1.21.1.26, module version = 1.0.0
+[640555.616] 	ABI class: X.Org Server Extension, version 10.0
+[640555.616] (II) LoadModule: "dummyqbs"
+[640555.616] (II) Loading /tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so
+[640555.626] (II) Module dummyqbs: vendor="X.Org Foundation"
+[640555.626] 	compiled for 1.21.1.26, module version = 4.2.2
+[640555.626] 	Module class: X.Org Video Driver
+[640555.626] 	ABI class: X.Org Video Driver, version 25.2
+[640555.626] (II) LoadModule: "mouse"
+[640555.626] (WW) Warning, couldn't open module mouse
+[640555.626] (EE) Failed to load module "mouse" (module does not exist, 0)
+[640555.626] (II) LoadModule: "kbd"
+[640555.626] (WW) Warning, couldn't open module kbd
+[640555.626] (EE) Failed to load module "kbd" (module does not exist, 0)
+[640555.626] (II) DUMMYQBS: Driver for Dummy chipsets: dummy
+[640555.626] (WW) Falling back to old probe method for dummyqbs
+[640555.626] (WW) VGA arbiter: cannot open kernel arbiter, no multi-card support
+[640555.626] (II) DUMMYQBS(0): Chipset is a DUMMY
+[640555.626] (**) DUMMYQBS(0): Depth 24, (--) framebuffer bpp 32
+[640555.626] (==) DUMMYQBS(0): RGB weight 888
+[640555.626] (==) DUMMYQBS(0): Default visual is TrueColor
+[640555.626] (==) DUMMYQBS(0): Using gamma correction (1.0, 1.0, 1.0)
+[640555.626] (DB) xf86MergeOutputClassOptions unsupported bus type 0
+[640555.626] (**) DUMMYQBS(0): Option "GUIDomID" "0"
+[640555.626] (**) DUMMYQBS(0): VideoRAM: 16384 kByte
+[640555.626] (--) DUMMYQBS(0): Max Clock: 300000 kHz
+[640555.626] (II) DUMMYQBS(0): Monitor0: Using hsync range of 49.00-50.00 kHz
+[640555.626] (II) DUMMYQBS(0): Monitor0: Using vrefresh range of 45.00-46.00 Hz
+[640555.626] (II) DUMMYQBS(0): Clock range:  11.00 to 300.00 MHz
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x350" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x175" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x400" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "720x400" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "360x200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x240" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "400x300" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768i" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x384i" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x384" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1152x864" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "576x432" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x960" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x960" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x480" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x1024" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x512" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x1024" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x512" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x1024" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x512" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1792x1344" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "896x672" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1792x1344" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "896x672" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1856x1392" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "928x696" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1856x1392" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "928x696" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1440" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1440" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "832x624" (vrefresh out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "416x312" (vrefresh out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1400x1050" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "700x525" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1400x1050" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "700x525" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1440" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1536" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1536" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1536" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x180" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "320x180" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "720x405" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "360x202" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "720x405" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "360x202" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "864x486" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "432x243" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "864x486" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "432x243" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "480x270" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "480x270" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x288" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "512x288" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x360" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1368x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "684x384" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1368x768" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "684x384" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x450" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "800x450" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1080" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1080" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x540" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1152" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1152" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1024x576" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2560x1440" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2560x1440" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x720" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2880x1620" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1440x810" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2880x1620" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1440x810" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "3200x1800" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "3200x1800" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1600x900" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1080" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1080" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "4096x2304" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1152" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "4096x2304" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2048x1152" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "5120x2880" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2560x1440" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "5120x2880" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2560x1440" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "3840x2160" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "15360x8640" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "15360x8640" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "7680x4320" (insufficient memory for mode)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x800" (vrefresh out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x400" (vrefresh out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x800" (vrefresh out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "640x400" (vrefresh out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1400x900" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "700x450" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1400x900" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "700x450" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1680x1050" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "840x525" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1680x1050" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "840x525" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1920x1200" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "960x600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2560x1600" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x800" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "2560x1600" (bad mode clock/interlace/doublescan)
+[640555.626] (II) DUMMYQBS(0): Not using default mode "1280x800" (hsync out of range)
+[640555.626] (II) DUMMYQBS(0): Virtual size is 1920x1080 (pitch 1920)
+[640555.626] (**) DUMMYQBS(0): *Mode "QB1920x1080": 95.2 MHz, 49.5 kHz, 45.7 Hz
+[640555.626] (II) DUMMYQBS(0): Modeline "QB1920x1080"x45.7   95.20  1920 1921 1922 1923  1080 1081 1082 1083 (49.5 kHz z)
+[640555.626] (==) DUMMYQBS(0): DPI set to (96, 96)
+[640555.626] (II) Loading sub module "fb"
+[640555.626] (II) LoadModule: "fb"
+[640555.626] (II) Module "fb" already built-in
+[640555.626] (II) Loading sub module "ramdac"
+[640555.626] (II) LoadModule: "ramdac"
+[640555.626] (II) Module "ramdac" already built-in
+[640555.626] (EE) DUMMYQBS(0): Open render /dev/dri/renderD128 fail
+[640555.626] (II) DUMMYQBS(0): Output DUMMY0 using monitor section Monitor0
+[640555.626] (II) DUMMYQBS(0): Output DUMMY0 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc1fed0) and output DUMMY0 (0xfc209a0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY1 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc20dc0) and output DUMMY1 (0xfc21890)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY2 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc21cd0) and output DUMMY2 (0xfc227a0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY3 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc22bc0) and output DUMMY3 (0xfc23690)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY4 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc23ae0) and output DUMMY4 (0xfc245b0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY5 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc249d0) and output DUMMY5 (0xfc254e0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY6 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc25940) and output DUMMY6 (0xfc26410)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY7 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc26830) and output DUMMY7 (0xfc27350)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY8 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc277c0) and output DUMMY8 (0xfc28290)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY9 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc286b0) and output DUMMY9 (0xfc291e0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY10 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc29660) and output DUMMY10 (0xfc2a130)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY11 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc2a550) and output DUMMY11 (0xfc2b090)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY12 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc2b520) and output DUMMY12 (0xfc2bff0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY13 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc2c410) and output DUMMY13 (0xfc2cf60)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY14 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc2d400) and output DUMMY14 (0xfc2ded0)
+[640555.626] (II) DUMMYQBS(0): Output DUMMY15 has no monitor section
+[640555.626] (II) DUMMYQBS(0): Created crtc (0xfc2e2f0) and output DUMMY15 (0xfc2ee50)
+[640555.626] (II) DUMMYQBS(0): Printing probed modes for output DUMMY0
+[640555.626] (II) DUMMYQBS(0): Modeline "QB1920x1080"x45.7   95.20  1920 1921 1922 1923  1080 1081 1082 1083 (49.5 kHz UzP)
+[640555.626] (II) DUMMYQBS(0): EDID for output DUMMY1
+[640555.626] (II) DUMMYQBS(0): EDID for output DUMMY2
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY3
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY4
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY5
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY6
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY7
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY8
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY9
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY10
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY11
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY12
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY13
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY14
+[640555.627] (II) DUMMYQBS(0): EDID for output DUMMY15
+[640555.627] (II) DUMMYQBS(0): Output DUMMY0 connected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY1 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY2 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY3 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY4 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY5 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY6 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY7 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY8 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY9 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY10 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY11 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY12 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY13 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY14 disconnected
+[640555.627] (II) DUMMYQBS(0): Output DUMMY15 disconnected
+[640555.627] (II) DUMMYQBS(0): Using user preference for initial modes
+[640555.627] (II) DUMMYQBS(0): Output DUMMY0 using initial mode QB1920x1080 +0+0
+[640555.627] (II) DUMMYQBS(0): Using 1104 scanlines of offscreen memory 
+[640555.627] (==) DUMMYQBS(0): Backing store enabled
+[640555.627] (==) DUMMYQBS(0): Silken mouse enabled
+[640555.627] (II) Initializing extension Generic Event Extension
+[640555.627] (II) Initializing extension SHAPE
+[640555.627] (II) Initializing extension MIT-SHM
+[640555.627] (II) Initializing extension XInputExtension
+[640555.627] (II) Initializing extension XTEST
+[640555.627] (II) Initializing extension BIG-REQUESTS
+[640555.627] (II) Initializing extension SYNC
+[640555.627] (II) Initializing extension XKEYBOARD
+[640555.627] (II) Initializing extension XC-MISC
+[640555.627] (II) Initializing extension SECURITY
+[640555.627] (II) Initializing extension XFIXES
+[640555.627] (II) Initializing extension RENDER
+[640555.627] (II) Initializing extension RANDR
+[640555.628] (II) Initializing extension COMPOSITE
+[640555.628] (II) Initializing extension DAMAGE
+[640555.628] (II) Initializing extension MIT-SCREEN-SAVER
+[640555.628] (II) Initializing extension DOUBLE-BUFFER
+[640555.628] (II) Initializing extension RECORD
+[640555.628] (II) Initializing extension DPMS
+[640555.628] (II) Initializing extension Present
+[640555.628] (II) Initializing extension DRI3
+[640555.628] (II) Initializing extension X-Resource
+[640555.628] (II) Initializing extension XVideo
+[640555.628] (II) Initializing extension XVideo-MotionCompensation
+[640555.628] (II) Initializing extension SELinux
+[640555.628] (II) SELinux: Disabled on system
+[640555.628] (II) Initializing extension GLX
+[640555.628] (II) AIGLX: Screen 0 is not DRI2 capable
+[640555.657] (II) IGLX: Loaded and initialized swrast
+[640555.657] (II) GLX: Initialized DRISWRAST GL provider for screen 0
+[640555.657] (II) Initializing extension XFree86-VidModeExtension
+[640555.657] (II) Initializing extension XFree86-DGA
+[640555.657] (II) Initializing extension DRI2
+[640555.657] (II) DUMMYQBS(0): Setting screen physical size to 508 x 285
+[640555.687] (II) LoadModule: "mouse"
+[640555.689] (WW) Warning, couldn't open module mouse
+[640555.689] (EE) Failed to load module "mouse" (module does not exist, 0)
+[640555.689] (EE) No input driver matching `mouse'
+[640555.689] (II) Falling back to input driver `libinput'
+[640555.689] (II) LoadModule: "libinput"
+[640555.689] (II) Loading /usr/lib64/xorg/modules/input/libinput_drv.so
+[640555.692] (II) Module libinput: vendor="X.Org Foundation"
+[640555.692] 	compiled for 1.21.1.21, module version = 1.5.0
+[640555.692] 	Module class: X.Org XInput Driver
+[640555.692] 	ABI class: X.Org XInput driver, version 24.4
+[640555.692] (II) Using input driver 'libinput' for '<default pointer>'
+[640555.692] (**) Option "CorePointer" "on"
+[640555.692] (**) <default pointer>: always reports core events
+[640555.692] (EE) PreInit returned 2 for "<default pointer>"
+[640555.692] (II) UnloadModule: "libinput"
+[640555.692] (II) LoadModule: "kbd"
+[640555.692] (WW) Warning, couldn't open module kbd
+[640555.692] (EE) Failed to load module "kbd" (module does not exist, 0)
+[640555.692] (EE) No input driver matching `kbd'
+[640555.692] (II) Falling back to input driver `libinput'
+[640555.692] (II) Using input driver 'libinput' for '<default keyboard>'
+[640555.692] (**) Option "CoreKeyboard" "on"
+[640555.692] (**) <default keyboard>: always reports core events
+[640555.692] (EE) PreInit returned 2 for "<default keyboard>"
+[640555.692] (II) UnloadModule: "libinput"
+[640555.709] (II) config/udev: Adding drm device (/dev/dri/card0)
+[640555.709] (II) xfree86: Adding drm device (/dev/dri/card0)
+[640555.709] (II) Platform probe for /sys/devices/pci0000:00/0000:00:03.0/simple-framebuffer.0/drm/card0
+[640555.719] (EE) dbus-core: error connecting to system bus: org.freedesktop.DBus.Error.FileNotFound (Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory)
+[640565.719] (EE) dbus-core: error connecting to system bus: org.freedesktop.DBus.Error.FileNotFound (Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory)
+[640575.721] (EE) dbus-core: error connecting to system bus: org.freedesktop.DBus.Error.FileNotFound (Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory)
+[640579.174] (II) Server terminated successfully (0). Closing log file.

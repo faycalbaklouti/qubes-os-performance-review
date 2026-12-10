@@ -1,0 +1,48 @@
+== sha256
+ef2ccd62454a73550f2802d4923d71a96f9d1ad8c322716171d95d637f14ac9f  dummyqbs_drv.shipped.so
+960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba  dummyqbs_drv.stock.so
+ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72  dummyqbs_drv.patched.so
+shipped: .text 9187 bytes sha256 ed174b4faba0821a, 101 undefined and 6 defined dynamic symbols
+stock: .text 9187 bytes sha256 43bd6db801f5bb10, 101 undefined and 6 defined dynamic symbols
+patched: .text 9187 bytes sha256 05113fdb98aef562, 101 undefined and 6 defined dynamic symbols
+== shipped vs stock, whole disassembly with addresses and 3+ digit hex numbers masked: 2891 vs 2891 lines, 0 differing
+== shipped vs stock
+.text differs
+undefined dynamic symbols identical
+defined dynamic symbols identical
+== stock vs patched
+.text differs
+undefined dynamic symbols identical
+defined dynamic symbols identical
+== functions whose size differs between the stock and patched builds (unstripped)
+  qubes_create_pixmap: 579 -> 587 bytes
+  (1 function(s) differ)
+== qubes_create_pixmap, stock vs patched (addresses masked); the patch adds the comparison with
+   CREATE_PIXMAP_USAGE_BACKING_PIXMAP (2) and the branch to fbCreatePixmap()
+   25a26,27
+   > cmp    $0x2,%r15d
+   > jne    ADDR
+   27,28d28
+   < mov    %r15d,%r8d
+   < mov    %ebx,%ecx
+   29a30
+   > mov    %ebx,%ecx
+   30a32
+   > mov    $0x2,%r8d
+   37c39
+   < mov    ADDR(%rip),%rsi        # ADDR
+   ---
+   > mov    ADDR(%rip),%rdi        # ADDR
+   41c43
+   < lea    (%rsi,%rax,8),%rdx
+   ---
+   > lea    (%rdi,%rax,8),%rdx
+   113c115
+   < nopl   0x0(%rax,%rax,1)
+   ---
+   > nopl   (%rax)
+   158,159c160
+   < xchg   %ax,%ax
+   < data16 cs nopw 0x0(%rax,%rax,1)
+   ---
+   > nopl   0x0(%rax,%rax,1)

@@ -1,0 +1,22 @@
+# 2026-12-10T13:52:30Z d0run 05-probe-dom0-or script_sha256=2f3de63058ead66acfbc1370bfa85a71f473ac5ab73ccae8aa03ad05888da4c2
+CM owner 0x800032 name='xfwm4' pid=2169
+dom0 normal            want 11aa33: window(8,8)=11aa33  root at its position=000000  overlay at its position=ERR:BadMatch  geometry 200x100 parent=0x85b0bb
+dom0 override-redirect want cc8800: window(8,8)=000000  root at its position=000000  overlay at its position=ERR:BadMatch  geometry 200x100 parent=0x231
+root grid colours: 1 ['000000']; overlay grid colours: 1 ['ERR:BadMatch']
+Traceback (most recent call last):
+  File "/tmp/perf2bm-d0/out/probe-or/dom0-or-test.py", line 40, in <module>
+    root.composite_release_overlay_window()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Window' object has no attribute 'composite_release_overlay_window'. Did you mean: 'composite_get_overlay_window'?
+-- compositor process and xfwm4 settings file
+    PID COMMAND
+   2169 xfwm4
+/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:    <property name="frame_opacity" type="int" value="100"/>
+/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:    <property name="show_popup_shadow" type="bool" value="false"/>
+/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:    <property name="vblank_mode" type="string" value="auto"/>
+/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:    <property name="unredirect_overlays" type="bool" value="true"/>
+/home/user/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml:    <property name="use_compositing" type="bool" value="true"/>
+unredirect_overlays=true
+use_compositing=true
+vblank_mode=auto
+# rc=0 end=2026-12-10T13:52:36Z

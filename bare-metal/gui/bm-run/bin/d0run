@@ -1,0 +1,19 @@
+#!/bin/bash
+# perf2-bm GUI lane: run the script on stdin in dom0 as root; keep script and output in raw/.
+# The script is copied to a temp file in dom0 and run with stdin from /dev/null (a qvm-run -p inside a
+# script fed on stdin would eat the rest of the script).
+# usage: d0run NAME < script.sh
+L=./bm-run
+name=$1
+ts=$(date -u +%H%M%S)
+mkdir -p "$L/raw"
+s="$L/raw/$ts-$name.sh"
+o="$L/raw/$ts-$name.txt"
+cat > "$s"
+{
+    echo "# $(date -u +%FT%TZ) d0run $name script_sha256=$(sha256sum < "$s" | cut -c1-64)"
+    "$L/bin/d0" 'f=$(mktemp /root/perf2bm-gui-script.XXXXXX); cat > "$f"; bash "$f" < /dev/null; rc=$?; rm -f "$f"; exit $rc' < "$s" 2>&1
+    echo "# rc=$? end=$(date -u +%FT%TZ)"
+} | tee "$o"
+rc=$(tail -n 1 "$o" | sed -n 's/^# rc=\([0-9]*\).*/\1/p')
+exit "${rc:-1}"

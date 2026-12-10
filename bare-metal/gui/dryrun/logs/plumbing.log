@@ -1,0 +1,90 @@
+Package "tar-2:1.35-9.fc44.x86_64" is already installed.
+Package "rpm-6.0.2-1.fc44.x86_64" is already installed.
+
+[ 1/12] Verify package files            100% |  82.0   B/s |  10.0   B |  00m00s
+[ 2/12] Prepare transaction             100% | 123.0   B/s |  10.0   B |  00m00s
+[ 3/12] Installing python-pip-wheel-0:2 100% | 122.4 MiB/s |   1.2 MiB |  00m00s
+[ 4/12] Installing liblastlog2-0:2.41.6 100% | 826.5 KiB/s |  43.8 KiB |  00m00s
+[ 5/12] Installing libfdisk-0:2.41.6-1. 100% |  63.4 MiB/s | 389.4 KiB |  00m00s
+[ 6/12] Installing mpdecimal-0:4.0.1-3. 100% |  35.6 MiB/s | 218.6 KiB |  00m00s
+[ 7/12] Installing expat-0:2.9.0-1.fc44 100% |   9.0 MiB/s | 351.7 KiB |  00m00s
+[ 8/12] Installing python3-libs-0:3.14. 100% |  68.9 MiB/s |  44.6 MiB |  00m01s
+[ 9/12] Installing python3-0:3.14.10-2. 100% |   1.2 MiB/s |  30.4 KiB |  00m00s
+[10/12] Installing util-linux-0:2.41.6- 100% |  37.8 MiB/s |   3.6 MiB |  00m00s
+[11/12] Installing procps-ng-0:4.0.6-1. 100% |  47.9 MiB/s |   1.1 MiB |  00m00s
+[12/12] Installing cpio-0:2.15-9.fc44.x 100% |  22.5 MiB/s |   1.1 MiB |  00m00s
+warning: /srpms/qubes-gui-agent-4.3.21-1.fc44.x86_64.rpm: Header OpenPGP V4 RSA/SHA256 signature, key ID 1c3d9b627f3fada4: NOKEY
+### --help
+Bare-metal before/after test of "dummyqbs: grant-share only window backing pixmaps"
+(qubes-gui-agent-linux). Runs on a control machine that reaches dom0 as `ssh root@HOST` (key auth).
+See ../HANDOFF.md for the exact sequence and ../TEST-PLAN.md for the pass/fail criteria.
+
+### argument checks
+ok: './bm-gui.sh preflight' refused: ERROR: give the dom0 ssh target with -d root@HOST
+ok: './bm-gui.sh -d root@stub --workloads term,foo push' refused: ERROR: bad workload list term,foo
+ok: './bm-gui.sh -d root@stub -q x;rm push' refused: ERROR: bad qube name x;rm
+ok: './bm-gui.sh -d root@stub --order CA push' refused: ERROR: order must be AB or BA
+### push (version auto-detected from the qube's RPM database)
+results: /tmp/k/../results/root_stub
+QUBE kernel=7.0.0-1018-aws os=Fedora Linux 44 (Container Image)
+PKG qubes-gui-agent-4.3.21-1.fc44.x86_64
+PKG package xorg-x11-server-Xorg is not installed
+PKG package xen-libs is not installed
+PKG package gtk3 is not installed
+PKG package python3-gobject is not installed
+PKG package python3-cairo is not installed
+PKG package xfce4-terminal is not installed
+PKG package firefox is not installed
+PKG package mesa-dri-drivers is not installed
+GUIAGENT installed=4.3.21-1.fc44 kit_drivers=4.3.21-1.fc44 match=yes
+GUIDOMID unknown
+DRIVER xorg :0 not running
+KITDRIVER dummyqbs_drv.stock.so: OK
+KITDRIVER dummyqbs_drv.patched.so: OK
+GTK3-PYTHON missing: ModuleNotFoundError: No module named 'gi' (gtkimg and the tray icon need python3-gobject, python3-cairo and gobject-introspection in the template)
+CAN term=no gtkimg=no tray=no browser=no glxgears=no
+MEM MemTotal: 64771520 kB MemAvailable: 14488572 kB vcpus=4
+### files in the qube layout
+./drivers/SHA256SUMS
+./drivers/dummyqbs_drv.patched.so
+./drivers/dummyqbs_drv.stock.so
+./qube/abmeas.py
+./qube/browser/anim.html
+./qube/browser/user.js
+./qube/clients.sh
+./qube/common.sh
+./qube/gtkimg.py
+./qube/loaded-driver.sh
+./qube/measure.sh
+./qube/preflight.sh
+./qube/private-window.sh
+./qube/qstate.sh
+./qube/redirect.py
+./qube/restore.sh
+./qube/swap-driver.sh
+./qube/tray.py
+./qube/wins.py
+./qube/wintitle.py
+./qube/workload.sh
+./qube/xorgpid.py
+dummyqbs_drv.stock.so: OK
+dummyqbs_drv.patched.so: OK
+### push with drivers of another version must refuse
+ok: './bm-gui.sh -d root@stub -v 4.3.19-1.fc44 push' refused: ERROR: perf2bm-gui-1 has qubes-gui-agent 4.3.21-1.fc44 but -v asks for drivers of 4.3.19-1.fc44
+### the strings that crossed ssh and qvm-run
+SSH qvm-run -p --no-gui -u root perf2bm-gui-1 'rpm -q --qf %{VERSION}-%{RELEASE} qubes-gui-agent'
+SSH qvm-run -p --no-gui -u root perf2bm-gui-1 'rm -rf /tmp/perf2bm && mkdir -p /tmp/perf2bm && tar -C /tmp/perf2bm -xf -'
+SSH qvm-run -p --no-gui -u root perf2bm-gui-1 'mkdir -p /tmp/perf2bm/drivers && tar -C /tmp/perf2bm/drivers -xf -'
+SSH qvm-run -p --no-gui -u root perf2bm-gui-1 '/tmp/perf2bm/qube/preflight.sh 4.3.21-1.fc44'
+SSH qvm-run -p --no-gui -u root perf2bm-gui-1 'rpm -q --qf %{VERSION}-%{RELEASE} qubes-gui-agent'
+QVM-RUN user=root qube=perf2bm-gui-1 cmd=rpm -q --qf %{VERSION}-%{RELEASE} qubes-gui-agent
+QVM-RUN user=root qube=perf2bm-gui-1 cmd=rm -rf /tmp/perf2bm && mkdir -p /tmp/perf2bm && tar -C /tmp/perf2bm -xf -
+QVM-RUN user=root qube=perf2bm-gui-1 cmd=mkdir -p /tmp/perf2bm/drivers && tar -C /tmp/perf2bm/drivers -xf -
+QVM-RUN user=root qube=perf2bm-gui-1 cmd=/tmp/perf2bm/qube/preflight.sh 4.3.21-1.fc44
+QVM-RUN user=root qube=perf2bm-gui-1 cmd=rpm -q --qf %{VERSION}-%{RELEASE} qubes-gui-agent
+### results directory
+total 12
+drwxr-xr-x 2 root root 4096 Dec 10 10:19 .
+drwxr-xr-x 3 root root 4096 Dec 10 10:19 ..
+-rw-r--r-- 1 root root  910 Dec 10 10:19 preflight-qube.txt
+PLUMBING-OK

@@ -1,0 +1,50 @@
+RUN mode=private qube=container workloads=browser pairs=3 seconds=10 warmup=8 order=stock,patched
+WINDOW mode=private workload=browser variant=stock tag=private-browser-1-stock start=2026-12-10T10:24:15Z
+XORG1 pid=156 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796898256.log driver_load_lines=1 EE_lines=12
+DRIVER xorg_pid=156 xorg_start=1796898256 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=197
+ABMEAS stock: dt=10.0s Xorg usr=1.1% sys=1.3% wakeups/s=662 minflt/s=0 | terminal usr+sys=38.6% | 0 new gntalloc mappings seen | live gntalloc mappings=10 pages=1289
+XTICKS xorg_pid=156 clk_tck=100 t0=1796898273.882 utime0=12 stime0=16 t1=1796898283.960 utime1=23 stime1=29
+WORK workload=browser pid=197 frames0=201 frames1=454 t0=1796898273.882 t1=1796898283.960
+END tag=private-browser-1-stock end=2026-12-10T10:24:46Z
+WINDOW mode=private workload=browser variant=patched tag=private-browser-1-patched start=2026-12-10T10:24:46Z
+XORG1 pid=826 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796898287.log driver_load_lines=1 EE_lines=12
+DRIVER xorg_pid=826 xorg_start=1796898287 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=865
+ABMEAS patched: dt=10.0s Xorg usr=1.1% sys=1.5% wakeups/s=696 minflt/s=0 | terminal usr+sys=29.0% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1215
+XTICKS xorg_pid=826 clk_tck=100 t0=1796898303.585 utime0=13 stime0=17 t1=1796898313.617 utime1=24 stime1=32
+WORK workload=browser pid=865 frames0=210 frames1=505 t0=1796898303.585 t1=1796898313.617
+END tag=private-browser-1-patched end=2026-12-10T10:25:16Z
+WINDOW mode=private workload=browser variant=stock tag=private-browser-2-stock start=2026-12-10T10:25:16Z
+XORG1 pid=1448 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796898316.log driver_load_lines=1 EE_lines=12
+DRIVER xorg_pid=1448 xorg_start=1796898316 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=1488
+ABMEAS stock: dt=10.0s Xorg usr=0.9% sys=1.5% wakeups/s=802 minflt/s=0 | terminal usr+sys=35.0% | 0 new gntalloc mappings seen | live gntalloc mappings=10 pages=1289
+XTICKS xorg_pid=1448 clk_tck=100 t0=1796898332.385 utime0=12 stime0=23 t1=1796898342.418 utime1=21 stime1=38
+WORK workload=browser pid=1488 frames0=226 frames1=541 t0=1796898332.385 t1=1796898342.418
+END tag=private-browser-2-stock end=2026-12-10T10:25:45Z
+WINDOW mode=private workload=browser variant=patched tag=private-browser-2-patched start=2026-12-10T10:25:45Z
+XORG1 pid=2072 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796898345.log driver_load_lines=1 EE_lines=12
+DRIVER xorg_pid=2072 xorg_start=1796898345 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=2112
+ABMEAS patched: dt=10.0s Xorg usr=1.1% sys=1.3% wakeups/s=737 minflt/s=0 | terminal usr+sys=28.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1215
+XTICKS xorg_pid=2072 clk_tck=100 t0=1796898360.112 utime0=14 stime0=16 t1=1796898370.156 utime1=25 stime1=29
+WORK workload=browser pid=2112 frames0=222 frames1=483 t0=1796898360.112 t1=1796898370.156
+END tag=private-browser-2-patched end=2026-12-10T10:26:12Z
+WINDOW mode=private workload=browser variant=stock tag=private-browser-3-stock start=2026-12-10T10:26:12Z
+XORG1 pid=2712 log=/tmp/perf2bm/run/private/Xorg.1.stock.1796898372.log driver_load_lines=1 EE_lines=12
+DRIVER xorg_pid=2712 xorg_start=1796898372 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=2751
+ABMEAS stock: dt=10.0s Xorg usr=1.4% sys=1.5% wakeups/s=828 minflt/s=0 | terminal usr+sys=34.7% | 0 new gntalloc mappings seen | live gntalloc mappings=10 pages=1289
+XTICKS xorg_pid=2712 clk_tck=100 t0=1796898389.208 utime0=12 stime0=13 t1=1796898399.254 utime1=26 stime1=28
+WORK workload=browser pid=2751 frames0=175 frames1=454 t0=1796898389.208 t1=1796898399.254
+END tag=private-browser-3-stock end=2026-12-10T10:26:42Z
+WINDOW mode=private workload=browser variant=patched tag=private-browser-3-patched start=2026-12-10T10:26:42Z
+XORG1 pid=3363 log=/tmp/perf2bm/run/private/Xorg.1.patched.1796898402.log driver_load_lines=1 EE_lines=12
+DRIVER xorg_pid=3363 xorg_start=1796898402 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+WORKLOAD started=browser display=:1 pid=3402
+ABMEAS patched: dt=10.0s Xorg usr=1.0% sys=1.5% wakeups/s=714 minflt/s=0 | terminal usr+sys=29.5% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1215
+XTICKS xorg_pid=3363 clk_tck=100 t0=1796898417.555 utime0=14 stime0=14 t1=1796898427.591 utime1=24 stime1=29
+WORK workload=browser pid=3402 frames0=192 frames1=496 t0=1796898417.555 t1=1796898427.591
+END tag=private-browser-3-patched end=2026-12-10T10:27:09Z
+AB-DONE mode=private

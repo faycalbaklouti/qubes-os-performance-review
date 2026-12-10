@@ -1,0 +1,35 @@
+# 2026-12-10T13:49:51Z d0run 04-probe-or script_sha256=ec42993a4a5e7ebc33d472fc3f0e27677488af94f67fc2c97d91e7f6b7ec78d6
+-- qube Xorg :0 driver now
+DRIVER xorg_pid=1358 xorg_start=1796910253 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=- match=unchecked via=map_files bind_mounted=yes
+-- full-screen grab check (display awake since 13:44)
+root window: 1 distinct colours on a 32x24 grid
+Traceback (most recent call last):
+  File "/tmp/perf2bm-d0/out/probe-or/screen-grab.py", line 13, in <module>
+    grid(d.create_resource_object('window', ow), 'composite overlay window 0x%x' % ow)
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+TypeError: %x format: an integer is required, not Window
+-- start the timeline sampler (45 s), then wins.py in the qube
+wins.py started
+-- wins.py log (READY after 23.580601731 s)
+normal mapped 0xa00001
+normal resized 520x340
+normal unmapped
+normal remapped
+client pixmap copied into normal window
+argb32 mapped 0xa00005
+argb32 resized 300x220
+override-redirect mapped 0xa00006
+override-redirect resized 240x140
+shaped mapped 0xa00007
+tray icon docked 0xa00008 (tray owner 0x200002)
+READY
+-- qube-side pixel of the OR window 0xa00006
+QUBE pixel (8,8) of 0xa00006 in the qube = cc8800
+-- force a repaint of the OR window in the qube at +28.101584372 s on the sampler clock
+QUBE XClearArea(exposures=True) on 0xa00006
+-- dom0 timeline (sampler clock starts 1 s before wins.py; printed on change)
+  0.01 no viewable OR window
+ 15.19 0x3e001c2 200x100+40+440 (8,8)=000000 (mid)=000000
+ 17.41 0x3e001c2 240x140+40+440 (8,8)=000000 (mid)=000000
+wins.py stopped
+# rc=0 end=2026-12-10T13:50:39Z

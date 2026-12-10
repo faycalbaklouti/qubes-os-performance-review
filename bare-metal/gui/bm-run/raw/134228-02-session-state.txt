@@ -1,0 +1,53 @@
+# 2026-12-10T13:42:28Z d0run 02-session-state script_sha256=de38aff9dbc6e655828e995bcff9d0d8bfee3334e8963ea9253eb4bcbe856d3c
+display=:0 xauth=/run/lightdm/user/xauthority
+-- locker / screensaver / power processes
+2169 xfwm4
+2171 xfce4-panel
+2214 xss-lock xflock4
+-- xset q
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  600    cycle:  300
+Colors:
+  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff
+Font Path:
+  catalogue:/etc/X11/fontpath.d,built-ins
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Enabled
+  Monitor is Off
+-- xscreensaver state
+env: ‘xscreensaver-command’: Permission denied
+-- xfce4-screensaver state
+** Message: 13:42:30.627: Failed to get session bus: Could not connect: Permission denied
+-- compositor and screen via python3-xlib
+_NET_WM_CM_S0 owner <Window 0x00800032>
+_NET_WM_CM_S1 owner 0x0
+root 1024 x 768
+-- xfwm4 xfconf
+Failed to init libxfconf: Could not connect: Permission denied.
+total 80
+drwxr-xr-x 2 root root 4096 Dec 10 09:33 .
+drwxr-xr-x 3 root root 4096 Jul 20  2024 ..
+-rw-r--r-- 1 root root  531 Jul 10 00:00 xfce4-desktop.xml
+-rw-r--r-- 1 root root 6295 Dec 10 09:33 xfce4-keyboard-shortcuts.xml
+-rw-r--r-- 1 root root 6295 Jul 10 00:00 xfce4-keyboard-shortcuts.xml.qubes
+-rw-r--r-- 1 root root 8403 Jul 18  2024 xfce4-keyboard-shortcuts.xml.xfce4
+lrwxrwxrwx 1 root root   23 Jul 10 00:00 xfce4-panel.xml -> ../../panel/default.xml
+-rw-r--r-- 1 root root  711 Dec 10 09:33 xfce4-power-manager.xml
+-rw-r--r-- 1 root root  711 Jul 10 00:00 xfce4-power-manager.xml.qubes
+-rw-r--r-- 1 root root  505 Jul 20  2024 xfce4-power-manager.xml.xfce4
+-rw-r--r-- 1 root root 1726 Dec 10 09:33 xfce4-session.xml
+-rw-r--r-- 1 root root 1726 Jul 10 00:00 xfce4-session.xml.qubes
+-rw-r--r-- 1 root root 1822 Jun  9  2024 xfce4-session.xml.xfce4
+-rw-r--r-- 1 root root  199 Jul 10 00:00 xfwm4.xml
+-rw-r--r-- 1 root root 2682 Dec 10 09:33 xsettings.xml
+-rw-r--r-- 1 root root 2682 Jul 10 00:00 xsettings.xml.qubes
+-rw-r--r-- 1 root root 2866 Jul 20  2024 xsettings.xml.xfce4
+/usr/share/xfwm4/defaults:use_compositing=true
+-- power manager settings
+Failed to init libxfconf: Could not connect: Permission denied.
+-- xscreensaver config
+ls: cannot access '/home/user/.xscreensaver': No such file or directory
+ls: cannot access '/etc/X11/app-defaults/XScreenSaver*': No such file or directory
+# rc=2 end=2026-12-10T13:42:31Z

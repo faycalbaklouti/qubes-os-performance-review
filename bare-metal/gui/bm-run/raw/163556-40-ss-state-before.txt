@@ -1,0 +1,37 @@
+# 2026-12-10T16:35:56Z d0run 40-ss-state-before script_sha256=ee4729c8b39374e248c9d4bbe09bbaeca978435317bd0bbe0ec1fefcbe84fd76
+== dom0 screen saver state (state) 2026-12-10T16:35:58Z, read-only
+xfce4-session pid=2040 started=Thu Dec 10 11:31:41 2026 DISPLAY=:0 bus=unix:path=/run/user/1000/bus
+-- processes (pgrep -af matches the full command line; names are cut to 15 characters)
+2214 ppid=2040 started=Thu Dec 10 11:31:42 2026 xss-lock xflock4
+2222 ppid=2040 started=Thu Dec 10 11:31:42 2026 xfce4-screensaver
+2232 ppid=2040 started=Thu Dec 10 11:31:42 2026 xfce4-power-manager
+-- xfce4-screensaver-command --query
+The screensaver is active
+The screensaver is not inhibited
+-- xfce4-screensaver-command --time
+The screensaver has been active for 17955 seconds.
+-- logind session 1
+Active=yes
+State=active
+IdleHint=yes
+IdleSinceHint=1796915568933757
+LockedHint=no
+-- xset q
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  600    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Enabled
+  Monitor is Off
+-- xfconf xfce4-screensaver
+-- xfconf xfwm4
+use_compositing=true
+unredirect_overlays=true
+-- viewable override-redirect top-level windows and root colours (python3-xlib)
+OR window 0x800039 1024x1+0+768 class=None pid=-
+OR window 0x800038 1024x1+0+-1 class=None pid=-
+OR window 0x140000c 7680x4320+0+0 class=('xfce4-screensaver', 'Xfce4-screensaver') pid=2222
+OR window 0x1400011 1024x768+0+0 class=('xfce4-screensaver', 'Xfce4-screensaver') pid=2222
+root grab: 1 distinct colours on a 32 px grid ['000000']
+# rc=0 end=2026-12-10T16:35:59Z

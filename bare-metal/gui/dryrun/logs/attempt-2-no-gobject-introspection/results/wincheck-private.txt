@@ -1,0 +1,18 @@
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/2730/map_files/7fd7130f3000-7fd7130f7000: Operation not permitted
+== stock: DRIVER xorg_pid=2730 xorg_start=1796897551 mapped_path=/tmp/perf2bm/run/private/mod_stock/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes via=path bind_mounted=no
+wins.py: normal mapped 0x400001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0x400005;argb32 resized 300x220;override-redirect mapped 0x400006;override-redirect resized 240x140;shaped mapped 0x400007;NO tray selection owner;READY;
+granted (emulated) mappings: 5, by size (pages:count) [(1, 1), (33, 1), (38, 1), (65, 1), (173, 1)]
+pbv-normal     520x340  depth 24 map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+pbv-argb32     300x220  depth 32 map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+pbv-override   240x140  depth 24 map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+pbv-shaped     240x160  depth 24 map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=000000 (110,110)=9933cc
+Xorg.1 log: 0 dump/allocation errors
+/tmp/perf2bm/qube/loaded-driver.sh: line 14: /proc/2811/map_files/7355b3a5d000-7355b3a61000: Operation not permitted
+== patched: DRIVER xorg_pid=2811 xorg_start=1796897577 mapped_path=/tmp/perf2bm/run/private/mod_patched/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes via=path bind_mounted=no
+wins.py: normal mapped 0x400001;normal resized 520x340;normal unmapped;normal remapped;client pixmap copied into normal window;argb32 mapped 0x400005;argb32 resized 300x220;override-redirect mapped 0x400006;override-redirect resized 240x140;shaped mapped 0x400007;NO tray selection owner;READY;
+granted (emulated) mappings: 4, by size (pages:count) [(33, 1), (38, 1), (65, 1), (173, 1)]
+pbv-normal     520x340  depth 24 map=2 or=0 (8,8)=11aa33 (260,170)=11aa33 (512,332)=11aa33 (110,110)=3355ff
+pbv-argb32     300x220  depth 32 map=2 or=0 (8,8)=2266cc (150,110)=2266cc (292,212)=2266cc (110,110)=2266cc
+pbv-override   240x140  depth 24 map=2 or=1 (8,8)=cc8800 (120,70)=cc8800 (232,132)=cc8800 (110,110)=cc8800
+pbv-shaped     240x160  depth 24 map=2 or=0 (8,8)=9933cc (120,80)=9933cc (232,152)=000000 (110,110)=9933cc
+Xorg.1 log: 0 dump/allocation errors

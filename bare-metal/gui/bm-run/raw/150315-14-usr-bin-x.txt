@@ -1,0 +1,13 @@
+# 2026-12-10T15:03:15Z d0run 14-usr-bin-x script_sha256=e06fffa8c0269741c84fa832de6029d23cd335be6af8a79b5e8f7bb576ebd8e3
+-- /usr/bin/X now
+lrwxrwxrwx 1 root root 24 Dec 10 11:15 /usr/bin/X -> /usr/bin/X-wrapper-qubes
+mtime 2026-12-10 11:15:23.434999592 +0000  ctime 2026-12-10 11:15:23.434999592 +0000
+-- owners and the link target each package records
+xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64
+xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64: /usr/bin/X -> Xorg
+-- rpm -V of each owner
+xorg-x11-server-Xorg-21.1.23-3.fc41.x86_64:
+....L....    /usr/bin/X
+-- install time of the owners
+xorg-x11-server-Xorg-21.1.23-3.fc41 installed Thu 10 Dec 2026 09:30:49 AM UTC
+# rc=0 end=2026-12-10T15:03:18Z

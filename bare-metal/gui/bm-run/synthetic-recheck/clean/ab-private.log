@@ -1,0 +1,110 @@
+RUN mode=private qube=perf2bm-gui-1 workloads=term,gtkimg pairs=3 seconds=40 warmup=30 order=stock,patched
+WINDOW mode=private workload=term variant=stock tag=private-term-1-stock start=2026-12-11T10:00:00Z
+XORG1 pid=4000 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4000 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4050
+ABMEAS stock: dt=40.0s Xorg usr=1.6% sys=0.8% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 73 new gntalloc mappings seen, index advance 30.8 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4000 clk_tck=100 t0=1796900000.000 utime0=1000 stime0=500 t1=1796900040.000 utime1=1064 stime1=534
+WORK workload=term pid=4050 frames0=na frames1=na t0=1796900000.000 t1=1796900040.000
+WORKLOAD stopped
+END tag=private-term-1-stock end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=term variant=patched tag=private-term-1-patched start=2026-12-11T10:00:00Z
+XORG1 pid=4100 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4100 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4150
+ABMEAS patched: dt=40.0s Xorg usr=1.3% sys=0.1% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4100 clk_tck=100 t0=1796900100.000 utime0=1000 stime0=500 t1=1796900140.000 utime1=1053 stime1=504
+WORK workload=term pid=4150 frames0=na frames1=na t0=1796900100.000 t1=1796900140.000
+WORKLOAD stopped
+END tag=private-term-1-patched end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=term variant=stock tag=private-term-2-stock start=2026-12-11T10:00:00Z
+XORG1 pid=4200 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4200 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4250
+ABMEAS stock: dt=40.0s Xorg usr=1.6% sys=0.8% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 72 new gntalloc mappings seen, index advance 31.4 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4200 clk_tck=100 t0=1796900200.000 utime0=1000 stime0=500 t1=1796900240.000 utime1=1064 stime1=533
+WORK workload=term pid=4250 frames0=na frames1=na t0=1796900200.000 t1=1796900240.000
+WORKLOAD stopped
+END tag=private-term-2-stock end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=term variant=patched tag=private-term-2-patched start=2026-12-11T10:00:00Z
+XORG1 pid=4300 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4300 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4350
+ABMEAS patched: dt=40.0s Xorg usr=1.4% sys=0.1% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4300 clk_tck=100 t0=1796900300.000 utime0=1000 stime0=500 t1=1796900340.000 utime1=1056 stime1=504
+WORK workload=term pid=4350 frames0=na frames1=na t0=1796900300.000 t1=1796900340.000
+WORKLOAD stopped
+END tag=private-term-2-patched end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=term variant=stock tag=private-term-3-stock start=2026-12-11T10:00:00Z
+XORG1 pid=4400 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4400 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4450
+ABMEAS stock: dt=40.0s Xorg usr=1.6% sys=0.9% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 84 new gntalloc mappings seen, index advance 31.3 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4400 clk_tck=100 t0=1796900400.000 utime0=1000 stime0=500 t1=1796900440.000 utime1=1063 stime1=535
+WORK workload=term pid=4450 frames0=na frames1=na t0=1796900400.000 t1=1796900440.000
+WORKLOAD stopped
+END tag=private-term-3-stock end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=term variant=patched tag=private-term-3-patched start=2026-12-11T10:00:00Z
+XORG1 pid=4500 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4500 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=term display=:0 pid=4550
+ABMEAS patched: dt=40.0s Xorg usr=1.3% sys=0.1% wakeups/s=15 minflt/s=0 | terminal usr+sys=0.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4500 clk_tck=100 t0=1796900500.000 utime0=1000 stime0=500 t1=1796900540.000 utime1=1053 stime1=504
+WORK workload=term pid=4550 frames0=na frames1=na t0=1796900500.000 t1=1796900540.000
+WORKLOAD stopped
+END tag=private-term-3-patched end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=gtkimg variant=stock tag=private-gtkimg-1-stock start=2026-12-11T10:00:00Z
+XORG1 pid=4600 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4600 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4650
+ABMEAS stock: dt=40.0s Xorg usr=4.1% sys=2.2% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.9% | 903 new gntalloc mappings seen, index advance 109.3 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4600 clk_tck=100 t0=1796900600.000 utime0=1000 stime0=500 t1=1796900640.000 utime1=1163 stime1=589
+WORK workload=gtkimg pid=4650 frames0=100 frames1=1300 t0=1796900600.000 t1=1796900640.000
+WORKLOAD stopped
+END tag=private-gtkimg-1-stock end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=gtkimg variant=patched tag=private-gtkimg-1-patched start=2026-12-11T10:00:00Z
+XORG1 pid=4700 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4700 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4750
+ABMEAS patched: dt=40.0s Xorg usr=3.2% sys=0.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=9.1% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4700 clk_tck=100 t0=1796900700.000 utime0=1000 stime0=500 t1=1796900740.000 utime1=1128 stime1=512
+WORK workload=gtkimg pid=4750 frames0=100 frames1=1300 t0=1796900700.000 t1=1796900740.000
+WORKLOAD stopped
+END tag=private-gtkimg-1-patched end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=gtkimg variant=stock tag=private-gtkimg-2-stock start=2026-12-11T10:00:00Z
+XORG1 pid=4800 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4800 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4850
+ABMEAS stock: dt=40.0s Xorg usr=4.1% sys=2.2% wakeups/s=15 minflt/s=0 | terminal usr+sys=9.2% | 987 new gntalloc mappings seen, index advance 112.4 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4800 clk_tck=100 t0=1796900800.000 utime0=1000 stime0=500 t1=1796900840.000 utime1=1164 stime1=588
+WORK workload=gtkimg pid=4850 frames0=100 frames1=1300 t0=1796900800.000 t1=1796900840.000
+WORKLOAD stopped
+END tag=private-gtkimg-2-stock end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=gtkimg variant=patched tag=private-gtkimg-2-patched start=2026-12-11T10:00:00Z
+XORG1 pid=4900 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4900 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4950
+ABMEAS patched: dt=40.0s Xorg usr=3.3% sys=0.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=8.8% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4900 clk_tck=100 t0=1796900900.000 utime0=1000 stime0=500 t1=1796900940.000 utime1=1131 stime1=512
+WORK workload=gtkimg pid=4950 frames0=100 frames1=1300 t0=1796900900.000 t1=1796900940.000
+WORKLOAD stopped
+END tag=private-gtkimg-2-patched end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=gtkimg variant=stock tag=private-gtkimg-3-stock start=2026-12-11T10:00:00Z
+XORG1 pid=4000 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4000 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba expected_sha256=960ee30188c71c100108f6ac3d5464588e442f8cba7062fea0f908e92e62ebba match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4050
+ABMEAS stock: dt=40.0s Xorg usr=4.0% sys=2.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=9.1% | 896 new gntalloc mappings seen, index advance 112.0 MB/s | live gntalloc mappings=71 pages=1214
+XTICKS xorg_pid=4000 clk_tck=100 t0=1796901000.000 utime0=1000 stime0=500 t1=1796901040.000 utime1=1161 stime1=590
+WORK workload=gtkimg pid=4050 frames0=100 frames1=1300 t0=1796901000.000 t1=1796901040.000
+WORKLOAD stopped
+END tag=private-gtkimg-3-stock end=2026-12-11T10:01:40Z
+WINDOW mode=private workload=gtkimg variant=patched tag=private-gtkimg-3-patched start=2026-12-11T10:00:00Z
+XORG1 pid=4100 log=/tmp/perf2bm/run/private/Xorg.1.log driver_load_lines=1 EE_lines=7
+DRIVER xorg_pid=4100 xorg_start=1796900000 mapped_path=/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so loaded_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 expected_sha256=ad6637bde54cac1c5e27327c379b4c8c182690e5cebbc34da7b455b471110e72 match=yes bind_mounted=yes
+WORKLOAD started=gtkimg display=:0 pid=4150
+ABMEAS patched: dt=40.0s Xorg usr=3.4% sys=0.3% wakeups/s=15 minflt/s=0 | terminal usr+sys=9.2% | 0 new gntalloc mappings seen | live gntalloc mappings=1 pages=1128
+XTICKS xorg_pid=4100 clk_tck=100 t0=1796901100.000 utime0=1000 stime0=500 t1=1796901140.000 utime1=1134 stime1=512
+WORK workload=gtkimg pid=4150 frames0=100 frames1=1300 t0=1796901100.000 t1=1796901140.000
+WORKLOAD stopped
+END tag=private-gtkimg-3-patched end=2026-12-11T10:01:40Z
+AB-DONE mode=private end=2026-12-11T11:00:00Z

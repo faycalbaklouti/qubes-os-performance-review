@@ -1,0 +1,19 @@
+# 2026-12-10T13:44:04Z d0run 03-display-awake script_sha256=08c0c00fff45954aa0eb6260cf8bfa81fb5f274c3dc5fd1c00fcdf95362b1334
+-- before
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  600    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Enabled
+  Monitor is Off
+-- pointer
+x:512 y:384 screen:0 window:0
+-- after (restore later to: s 600 300, noblank, noexpose, +dpms, dpms 600 0 900)
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  0    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Disabled
+# rc=0 end=2026-12-10T13:44:08Z

@@ -1,0 +1,23 @@
+ok: clean: headline says SPEED-UP SHOWN
+ok: clean: e2e/term grant churn removed
+ok: clean: e2e/term Xorg CPU LOWER
+ok: clean: e2e/term Xorg kernel LOWER
+ok: clean: e2e/gtkimg Xorg CPU LOWER
+ok: clean: e2e/browser no clear difference
+ok: clean: idle has no work check
+ok: clean: private/term Xorg CPU LOWER
+ok: clean: stock term Xorg CPU mean about 2.45 %
+ok: clean: patched churn 0
+ok: clean: no regression flagged
+ok: clean: window-kind check PASS
+ok: clean: restore reported
+ok: clean: no invalid windows
+ok: faulty: wrong driver window excluded
+ok: faulty: blank dom0 window excluded
+ok: faulty: e2e/term INSUFFICIENT runs
+ok: faulty: no speed-up claimed
+ok: faulty: browser frame-rate drop detected
+ok: faulty: frame-rate drop listed as a possible regression
+ok: faulty: ARGB window difference fails the window check
+ok: faulty: missing restore reported
+synthetic check: PASS

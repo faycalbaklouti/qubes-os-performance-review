@@ -1,0 +1,38 @@
+EDITED dom0/preflight.sh sha256 7f92e6c37b07f67c3dabfe6451c630bea3b8ed405d6af2bcc14257a328dec497 -> 485f0e45a35c3a5c5a97de1840b0c405f97ef37204334d20fd2151893d6d9da6
+bash -n OK kit/dom0/preflight.sh
+shellcheck OK kit/dom0/preflight.sh
+# xfconf and the screen saver answer on the session bus, which runuser alone does not provide
+xdbus() {
+    local uid
+    uid=$(id -u "$XUSER")
+    xrun env XDG_RUNTIME_DIR="/run/user/$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@"
+}
+for p in use_compositing unredirect_overlays; do
+    echo "XFWM4 $p=$(xdbus xfconf-query -c xfwm4 -p "/general/$p" 2> /dev/null || echo unknown)"
+done
+# process names are cut to 15 characters (xfce4-screensav), so match the full command line
+pgrep -a -u "$XUSER" -f 'xfce4-screensaver|xscreensaver|light-locker|xss-lock|xfce4-power-manager' |
+    sed 's/^/SCREENSAVER process /' || echo "SCREENSAVER process none"
+echo "SCREENSAVER query: $(xdbus xfce4-screensaver-command --query 2>&1 | tr '\n' ' ')"
+sid=$(loginctl show-user "$XUSER" -p Display --value 2> /dev/null || true)
+echo "SCREENSAVER logind session=${sid:-none} $(if [ -n "$sid" ]; then loginctl show-session "$sid" -p LockedHint -p IdleHint 2> /dev/null | tr '\n' ' '; fi)"
+xrun xset q | sed -n '/^Screen Saver/,/timeout/p;/^DPMS/,$p' | sed 's/^/SCREENSAVER xset /' || echo "SCREENSAVER xset unavailable"
+6
+# Kit history
+
+Changes to the kit after it was built and dry-run. The originals are in `../bm-run/kit-orig/`, the full diff is
+`../bm-run/KIT-CHANGES.diff`, and `../RESULTS.md` ("Kit changes made during the run") gives the evidence for each.
+
+| UTC, 2026-12-10 | File | Change | Why |
+|---|---|---|---|
+| 13:53 | `qube/swap-driver.sh`, `qube/restore.sh` | `umount -l` | On real Qubes the running Xorg keeps the bind-mounted driver busy, so a plain `umount` failed at the second swap. |
+| 13:53 | `dom0/wincheck.sh` | also writes `d0visible.py`'s `VISIBLE` line for the dom0-resized terminal | `analyze.py` judges that row from that line, which was never written. |
+| 14:59 | `qube/clients.sh` | window-check terminal 80x24 | At 100x30 xfwm4 maximized it on a 1024x768 screen, so the dom0 resize did nothing. |
+| 14:59 | `analyze.py` | `colours:(.+)` | `d0check.py` writes the colour list with spaces, so a two-colour tray icon read as one colour. |
+| 15:34 | `analyze.py` | "SPEED-UP SHOWN" now also needs a passing window check; otherwise it prints "SPEED-UP NOT CLAIMED" with the reason | `TEST-PLAN.md`'s claim rule has five gates and the code checked four (found in review). |
+| 16:07 | `dom0/preflight.sh` | reports the dom0 screen saver: its processes matched on the full command line (`pgrep -f`), `xfce4-screensaver-command --query` through the session bus, logind `LockedHint`, `xset q`; also reads xfwm4's `use_compositing` and `unredirect_overlays` through the session bus | The lane's own check used `pgrep` without `-f`, which can't match process names Linux cuts to 15 characters (`xfce4-screensav`), so it missed a very likely active screen saver (found in review); xfconf-query had failed without the session bus. Not yet run on the host. |
+
+After the analyze.py changes the kit's synthetic test passes (`../bm-run/synthetic-recheck`), and on the bare-metal
+results `analyze.py` prints "SPEED-UP NOT CLAIMED" because the window check is FAIL there. The preflight.sh change
+passes `bash -n` and shellcheck; it has not run on the host yet.
+
