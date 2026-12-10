@@ -1,0 +1,55 @@
+== A. headline paired differences (dom0 clock, from meta.env + xwatch.jsonl)
+appvm first window                           n=10 median -0.0179 mean -0.0196 sd 0.0755 95%CI -0.0736..+0.0344 (half 0.0540) min -0.1300 max +0.1233 B<A 6/10
+preload first window                         n=10 median -0.0362 mean -0.0659 sd 0.0764 95%CI -0.1206..-0.0112 (half 0.0547) min -0.2201 max +0.0299 B<A 8/10
+preload first window, rounds 2-10            n=9 median -0.0277 mean -0.0488 sd 0.0572 95%CI -0.0927..-0.0048 (half 0.0439) min -0.1249 max +0.0299 B<A 7/9
+   preload deltas [-0.2201, -0.0239, -0.1156, -0.0446, -0.0277, 0.0299, 0.0002, -0.1249, -0.1191, -0.0133]
+cold first window                            n=10 median +0.0273 mean -0.0143 sd 0.2033 95%CI -0.1598..+0.1311 (half 0.1454) min -0.4558 max +0.2643 B<A 4/10
+   cold r6/r7 deltas [0.2643, -0.0628, 0.0781, -0.1926, -0.4558, 0.1894, 0.0178, 0.0666, -0.0852, 0.0369]
+== B. preload pause/unpause from events.jsonl
+a paused rounds 2-10 median 29.588904 min 29.499462 max 30.985847 -> 29.59 (29.50-30.99) | req->unpause median 0.0721 min 0.0713 max 0.1099
+b paused rounds 2-10 median 29.556730 min 29.187069 max 30.314805 -> 29.56 (29.19-30.31) | req->unpause median 0.0721 min 0.0709 max 0.0814
+== C. AppVM guest: session ready -> first qubes.WaitForSession end
+a median 0.3105 min 0.2671 max 0.3563
+b median 0.0567 min 0.0153 max 0.0931
+appvm wfs-end after target, B-A              n=10 median -0.2611 mean -0.2551 sd 0.0425 95%CI -0.2855..-0.2247 (half 0.0304) min -0.3361 max -0.1843 B<A 10/10
+appvm qvm-run returned, B-A (dom0)           n=10 median -0.2204 mean -0.2555 sd 0.0841 95%CI -0.3157..-0.1953 (half 0.0602) min -0.4086 max -0.1252 B<A 10/10
+== D. preload: split request->window at session ready (unpause joins the clocks)
+  request -> session ready a median 1.0133 min 0.9113 max 1.6157
+  request -> session ready b median 0.9713 min 0.8997 max 1.3746
+  preload request -> session ready B-A       n=10 median -0.0143 mean -0.0388 sd 0.0846 95%CI -0.0993..+0.0218 (half 0.0605) min -0.2412 max +0.0694 B<A 6/10
+  session ready -> window a median 0.7457 min 0.6681 max 0.8421
+  session ready -> window b median 0.7111 min 0.6750 max 0.7710
+  preload session ready -> window B-A        n=10 median -0.0414 mean -0.0271 sd 0.0601 95%CI -0.0701..+0.0158 (half 0.0430) min -0.1133 max +0.0621 B<A 6/10
+  guest: first line after pause -> session ready a median 0.9338 min 0.8395 max 1.5323
+  guest: first line after pause -> session ready b median 0.8992 min 0.8277 max 1.3020
+  preload guest: first line after pause -> session ready B-A n=10 median -0.0142 mean -0.0346 sd 0.0798 95%CI -0.0918..+0.0225 (half 0.0571) min -0.2303 max +0.0720 B<A 6/10
+  round 1: before -0.2412 after +0.0211 total -0.2201
+  share of mean total lean before session ready: -0.039 of -0.066
+== D2. AppVM: split at session ready (qubes.WaitForSession start joins the clocks: dom0 t2 ~ guest wfs-start)
+  qvm-run -> session ready a median 0.7241 min 0.6139 max 0.8086
+  qvm-run -> session ready b median 0.7039 min 0.6569 max 0.8469
+  appvm qvm-run -> session ready B-A         n=10 median +0.0318 mean +0.0051 sd 0.0668 95%CI -0.0427..+0.0529 (half 0.0478) min -0.0839 max +0.0783 B<A 4/10
+  session ready -> window a median 1.1003 min 1.0686 max 1.1594
+  session ready -> window b median 1.0769 min 1.0352 max 1.1751
+  appvm session ready -> window B-A          n=10 median -0.0201 mean -0.0247 sd 0.0454 95%CI -0.0572..+0.0078 (half 0.0325) min -0.0949 max +0.0644 B<A 8/10
+== E. fork-server child timings (disposable runs)
+runs 40: child after server 0.010-0.120 s; probe after child 0.100-0.330 s
+== F. mapped frame vs client window
+mapped != window in 60/60; override_redirect True in 0; titles ['perf2fork-probe']
+== G. times (UTC)
+first request 17:01:25.724 ('appvm', 'a', 1) | last request 17:22:49.697 ('cold', 'b', 10) | last window 17:22:58.066 ('cold', 'b', 10)
+latest raw file mtime 17:23:08.000
+== H. autostart run time, paired (guest)
+appvm autostart B-A median +0.050 min +0.000 max +0.110; B longer 9, tie 1; medians A 0.435 B 0.480 (diff +0.045)
+preload autostart B-A median +0.090 min +0.030 max +0.160; B longer 10, tie 0; medians A 0.405 B 0.490 (diff +0.085)
+cold autostart B-A median +0.070 min +0.010 max +0.110; B longer 10, tie 0; medians A 0.395 B 0.465 (diff +0.070)
+== J. SigIgn of fork-server processes
+('a', 'child', '0000000001001000') 20
+('a', 'server', '0000000001011000') 30
+('b', 'child', '0000000000001000') 20
+('b', 'server', '0000000000011000') 30
+== app (probe) masks recorded anywhere? False
+== I. copies of runs.jsonl
+2bd75d43572104b899475920e0fbad9cbb229a5d54e96df0c2fd1ab52847cd54  ./results/20261210T165914Z/runs.jsonl
+aa47cff8c967e6693c5211e524f82d8d994fe5a8b8797d195c3874b0be7b6010  ./results/20261210T165914Z/orig-runs.jsonl
+aa47cff8c967e6693c5211e524f82d8d994fe5a8b8797d195c3874b0be7b6010  ./results/results/20261210T165914Z/runs.jsonl

@@ -73,6 +73,10 @@ slower, so it cannot become ready for review).
 Dropped: the qubes-gui-daemon tray-icon tint lookup table (too little benefit for reviewer time) and the
 release4.3-only `get_power_state()` change in qubes-core-admin (7 -> 3 libvirt calls, about 0.2-0.3 ms per running
 qube and query in a model; `main` already caches the state since #819).
+Also dropped after a bare-metal test on Qubes OS 4.3.2: starting the qrexec fork server before autostart in
+qubes-gui-agent-linux. The server starts 0.22-0.31 s earlier, but the first window does not appear measurably
+sooner, because the app then starts while autostart is still running. `main` (4.4) was not tested
+([`bare-metal/forkserver/`](bare-metal/forkserver/RESULTS.md)).
 
 ## Ready for a (draft) upstream PR
 
@@ -104,7 +108,6 @@ status" above.
 | Repo | Patch | Status / what is missing |
 |---|---|---|
 | Linux (dom0) | series `patches/platform-linux-xen-blkback-series-v3-1of2-halted-ring-freezable.patch` + `...-2of2-idle-wakeups.patch` (tag `blkback-series-v3`) | 2/2: idle blkback rings wake 0×/s instead of 10×/s (W=1 -Werror clean; lab two-qube tests pass — v2: hostile frontend, resize, freezer; v3: I/O, grant release within 100 ms of expiry as stock, idle). 1/2: a ring halted by a bogus request index no longer blocks the freezer (lab, qube as backend: stock `pm_test=freezer` EBUSY after 20 s; patched rc=0, ring stays halted). Both reviewers: ready for an RFC to xen-devel. Before real dom0s: dom0 as backend, real S3, 70–80 rings, KASAN/lockdep stress, repeat round-2 tests on v3, real-hardware numbers, Signed-off-by. |
-| qubes-gui-agent-linux | `patches/qubes-gui-agent-linux/0001-Start-qrexec-fork-server-before-processing-autostart.patch` | first app ~0.5 s sooner, but changes what `qubes.WaitForSession` means → may move autostart work into the first use of preloaded disposables; measure on real hardware first. |
 | qubes-linux-kernel / qubes-vmm-xen-stubdom-linux | `patches/qubes-linux-kernel/0001-Skip-PIT-based...`, `patches/qubes-vmm-xen-stubdom-linux/...`, `patches/linux/v*/` | removes ~67 ms PIT calibration per PVH boot (+ stubdomain); applies (dry run) to 7.3.7 / 6.18.62 / 6.6.44; never built or booted. |
 
 | qubes-gui-agent-linux | `audio/patches/qubes-gui-agent-linux/0001-pipewire-rate-limit...` | xrun log rate limit; tested 1000 → 1; add expiry test + reset on stream pause. |

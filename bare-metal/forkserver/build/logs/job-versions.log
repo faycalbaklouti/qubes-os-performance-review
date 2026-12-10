@@ -1,0 +1,85 @@
+bab516165d4f77d818739b43b7f987b0fdedff6c5a477e5dcb8856e6889816ab
+container perf2bm-fork-build memory=3221225472 nanocpus=4000000000
+gpg: no need for a trustdb check
+SETUP-OK release key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+Importing OpenPGP key 0x7F3FADA4:
+ UserID     : "Qubes OS Release 4.3 Signing Key"
+ Fingerprint: F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+ From       : file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qubes-4.3-primary
+The key was successfully imported.
+Importing OpenPGP key 0x7F3FADA4:
+ UserID     : "Qubes OS Release 4.3 Signing Key"
+ Fingerprint: F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+ From       : file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qubes-4.3-primary
+The key was successfully imported.
+Importing OpenPGP key 0x7F3FADA4:
+ UserID     : "Qubes OS Release 4.3 Signing Key"
+ Fingerprint: F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+ From       : file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qubes-4.3-primary
+The key was successfully imported.
+# Checked at 2026-12-10T09:48:34Z UTC. Newest version per package. Columns: repo name epoch:version-release.arch source-rpm
+qubes-vm-r4.3-current pipewire-qubes 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current pipewire-qubes-debuginfo 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current pulseaudio-qubes 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current pulseaudio-qubes-debuginfo 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-core-agent 0:4.3.48-1.fc44.src 
+qubes-vm-r4.3-current qubes-core-agent 0:4.3.48-1.fc44.x86_64 qubes-core-agent-4.3.48-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-core-qrexec 0:4.3.15-1.fc44.src 
+qubes-vm-r4.3-current qubes-core-qrexec 0:4.3.15-1.fc44.x86_64 qubes-core-qrexec-4.3.15-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-gui-agent 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-gui-agent-debuginfo 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-gui-agent-debugsource 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-gui-agent-selinux 0:4.3.21-1.fc44.noarch qubes-gui-agent-selinux-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-gui-agent-xfce 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current qubes-gui-vnc 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing pipewire-qubes 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing pipewire-qubes-debuginfo 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing pulseaudio-qubes 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing pulseaudio-qubes-debuginfo 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-core-agent 0:4.3.48-1.fc44.src 
+qubes-vm-r4.3-current-testing qubes-core-agent 0:4.3.48-1.fc44.x86_64 qubes-core-agent-4.3.48-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-core-qrexec 0:4.3.15-1.fc44.src 
+qubes-vm-r4.3-current-testing qubes-core-qrexec 0:4.3.15-1.fc44.x86_64 qubes-core-qrexec-4.3.15-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-gui-agent 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-gui-agent-debuginfo 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-gui-agent-debugsource 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-gui-agent-selinux 0:4.3.21-1.fc44.noarch qubes-gui-agent-selinux-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-gui-agent-xfce 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-current-testing qubes-gui-vnc 0:4.3.21-1.fc44.x86_64 qubes-gui-agent-4.3.21-1.fc44.src.rpm
+qubes-vm-r4.3-security-testing qubes-core-agent 0:4.3.48-1.fc44.src 
+qubes-vm-r4.3-security-testing qubes-core-agent 0:4.3.48-1.fc44.x86_64 qubes-core-agent-4.3.48-1.fc44.src.rpm
+# Checked at 2026-12-10T09:48:34Z UTC. Packages that own the two patched files, from the repo file lists
+## qubes-vm-r4.3-current /usr/bin/qubes-session
+qubes-gui-agent 0:4.3.15-1.fc44.x86_64
+qubes-gui-agent 0:4.3.16-1.fc44.x86_64
+qubes-gui-agent 0:4.3.17-1.fc44.x86_64
+qubes-gui-agent 0:4.3.18-1.fc44.x86_64
+qubes-gui-agent 0:4.3.19-1.fc44.x86_64
+qubes-gui-agent 0:4.3.21-1.fc44.x86_64
+## qubes-vm-r4.3-current /etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+qubes-gui-agent 0:4.3.15-1.fc44.x86_64
+qubes-gui-agent 0:4.3.16-1.fc44.x86_64
+qubes-gui-agent 0:4.3.17-1.fc44.x86_64
+qubes-gui-agent 0:4.3.18-1.fc44.x86_64
+qubes-gui-agent 0:4.3.19-1.fc44.x86_64
+qubes-gui-agent 0:4.3.21-1.fc44.x86_64
+## qubes-vm-r4.3-current-testing /usr/bin/qubes-session
+qubes-gui-agent 0:4.3.15-1.fc44.x86_64
+qubes-gui-agent 0:4.3.16-1.fc44.x86_64
+qubes-gui-agent 0:4.3.17-1.fc44.x86_64
+qubes-gui-agent 0:4.3.18-1.fc44.x86_64
+qubes-gui-agent 0:4.3.19-1.fc44.x86_64
+qubes-gui-agent 0:4.3.20-1.fc44.x86_64
+qubes-gui-agent 0:4.3.21-1.fc44.x86_64
+## qubes-vm-r4.3-current-testing /etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+qubes-gui-agent 0:4.3.15-1.fc44.x86_64
+qubes-gui-agent 0:4.3.16-1.fc44.x86_64
+qubes-gui-agent 0:4.3.17-1.fc44.x86_64
+qubes-gui-agent 0:4.3.18-1.fc44.x86_64
+qubes-gui-agent 0:4.3.19-1.fc44.x86_64
+qubes-gui-agent 0:4.3.20-1.fc44.x86_64
+qubes-gui-agent 0:4.3.21-1.fc44.x86_64
+## qubes-vm-r4.3-security-testing /usr/bin/qubes-session
+## qubes-vm-r4.3-security-testing /etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+VERSIONS-OK
+JOB-DONE

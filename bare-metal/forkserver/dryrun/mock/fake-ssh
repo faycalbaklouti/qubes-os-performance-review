@@ -1,0 +1,13 @@
+#!/bin/bash
+# ssh stand-in for the mock dom0: drops ssh options and the host name and runs
+# the remote command locally with the qmock tools first in PATH.
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -o) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+shift
+export PATH=$MOCK_DIR/bin:$PATH
+exec bash -c "$*"

@@ -1,0 +1,90 @@
+default-menu-items                          qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+menu-items                                  qubes-run-terminal.desktop org.mageia.dnfdragora.desktop xfce-settings-manager.desktop
+netvm-menu-items                            qubes-run-terminal.desktop
+selinux                                     1
+qrexec                                      1
+os                                          Linux
+supported-rpc.qubes.RegisterBackupLocation  1
+supported-rpc.qubes.ShowInTerminal          1
+supported-rpc.qubes.WaitForRunningSystem    1
+supported-rpc.qubes.SelectFile              1
+supported-rpc.qubes.SyncAppMenus            1
+supported-rpc.qubes.VMExec                  1
+supported-rpc.qubes.SaltLinuxVM             1
+supported-rpc.qubes.USBAttach               1
+supported-rpc.qubes.ResizeDisk              1
+supported-rpc.qubes.WaitForNetworkUplink    1
+supported-rpc.qubes.RestoreById             1
+supported-rpc.qubes.SuspendPost             1
+supported-rpc.qubes.VMExecGUI               1
+supported-rpc.qubes.SetDateTime             1
+supported-rpc.qubes.DetachPciDevice         1
+supported-rpc.qubes.Filecopy                1
+supported-rpc.qubes.SuspendPre              1
+supported-rpc.qubes.UpdateAppMenusFor       1
+supported-rpc.qubes.TemplateDownload        1
+supported-rpc.qubes.OpenInVM                1
+supported-rpc.qubes.Backup                  1
+supported-rpc.qubes.StartApp                1
+supported-rpc.qubes.PostInstall             1
+supported-rpc.qubes.SelectDirectory         1
+supported-rpc.qubes.RemoveAppMenusFor       1
+supported-rpc.qubes.GetDate                 1
+supported-rpc.qubes.GpgImportKey            1
+supported-rpc.qubes.VMShell                 1
+supported-rpc.qubes.USBDetach               1
+supported-rpc.qubes.PdfConvert              1
+supported-rpc.qubes.SetMonitorLayout        1
+supported-rpc.qubes.TemplateSearch          1
+supported-rpc.qubes.GetAppmenus             1
+supported-rpc.qubes.WaitForSession          1
+supported-rpc.qubes.VMRootExec              1
+supported-rpc.qubes.OpenURL                 1
+supported-rpc.qubes.SuspendPostAll          1
+supported-rpc.qubes.Restore                 1
+supported-rpc.qubes.VMRootShell             1
+supported-rpc.qubes.USB                     1
+supported-rpc.qubes.GetImageRGBA            1
+supported-rpc.qubes.GuiVMSession            1
+supported-rpc.qubes.Gpg                     1
+supported-rpc.qubes.InstallUpdatesGUI       1
+supported-rpc.qubes.SuspendPreAll           1
+supported-service.qubes-update-check        1
+supported-service.network-manager           1
+supported-service.minimal-netvm             1
+supported-service.pipewire                  1
+supported-service.gui-agent-clipboard-wipe  1
+supported-service.guivm-gui-agent           1
+supported-service.cups                      1
+supported-service.qubes-network             1
+supported-service.no-qubesincoming-cleanup  1
+supported-service.clocksync                 1
+supported-service.updates-proxy-setup       1
+supported-service.blueman                   1
+supported-service.minimal-usbvm             1
+supported-service.meminfo-writer            1
+supported-service.qubes-updates-proxy       1
+supported-service.qubes-firewall            1
+supported-service.modem-manager             1
+supported-feature.memory-hotplug            1
+supported-feature.keyboard-layout           1
+os-distribution                             fedora
+os-version                                  44
+os-eol                                      2027-05-19
+qubes-agent-version                         4.3
+gui                                         1
+qubes-firewall                              1
+vmexec                                      1
+template-name                               fedora-44-xfce
+template-epoch                              0
+template-version                            4.3.0
+template-release                            202609140233
+template-reponame                           @commandline
+template-buildtime                          2026-09-14 03:00:20
+template-installtime                        2026-12-10 11:14:02
+template-license                            GPLv3+
+template-url                                http://www.qubes-os.org
+template-summary                            Qubes OS template for fedora-44-xfce
+template-description                        Qubes OS template for fedora-44-xfce.
+updates-available                           
+last-updates-check                          2026-12-10 11:35:06

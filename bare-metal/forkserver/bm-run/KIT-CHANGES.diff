@@ -1,0 +1,60 @@
+--- a/analysis/analyze.py	2026-12-10 09:59:53.000000000 +0000
++++ b/analysis/analyze.py	2026-12-10 17:26:21.958739190 +0000
+@@ -101,7 +101,11 @@
+     trace = g.get('trace') or []
+     journal = g.get('journal') or {}
+     target = journal.get('session_target')
+-    forkservers = g.get('forkservers') or []
++    all_forkservers = g.get('forkservers') or []
++    # The server forks one child per request; in a disposable the child serving the
++    # still-running qubes.StartApp call is alive at collection time. Count servers only.
++    server_pids = {f['pid'] for f in all_forkservers}
++    forkservers = [f for f in all_forkservers if f['ppid'] not in server_pids]
+     fs_start = min((f['start_up'] for f in forkservers), default=None)
+     probes = trace_times(trace, 'probe-start')
+     probe = probes[0] if probes else None
+@@ -122,7 +126,8 @@
+         return round(d, 6)
+ 
+     m['forkserver_count'] = len(forkservers)
+-    m['sigint_or_sigquit_ignored'] = any(int(f['sigign'], 16) & SIGINT_SIGQUIT_BITS for f in forkservers)
++    m['forkserver_children'] = len(all_forkservers) - len(forkservers)
++    m['sigint_or_sigquit_ignored'] = any(int(f['sigign'], 16) & SIGINT_SIGQUIT_BITS for f in all_forkservers)
+     m['socket_after_target_s'] = span(target, fs_start)
+     m['probe_after_target_s'] = span(target, probe)
+     m['autostart_s'] = span(as_starts[0] if as_starts else None, as_end)
+--- a/kit/dom0/p2f-emit.py	2026-12-10 09:52:31.000000000 +0000
++++ b/kit/dom0/p2f-emit.py	2026-12-10 17:26:21.958859846 +0000
+@@ -91,13 +91,16 @@
+         d['used_preload'] = bool(rec.get('win_vm')) and rec.get('win_vm') in before.get('names', [])
+         if refill.get('event') == 'preload-ready':
+             d['refill_s'] = diff(rec['t_req'], refill.get('t'))
+-        if events_path and rec.get('win_vm'):
++        if events_path and rec.get('win_vm') and rec['t_req'] is not None:
+             mine = [e for e in load_jsonl(events_path) if e.get('subject') == rec['win_vm']]
+-            paused = [e['t'] for e in mine if e.get('event') == 'domain-paused']
+-            unpaused = [e['t'] for e in mine if e.get('event') == 'domain-unpaused']
+-            if paused and unpaused:
+-                d['paused_s'] = diff(paused[0], unpaused[0])
++            # qubesd also sends domain-unpaused when the preload is created, before it is
++            # paused; the unpause that serves the request is the first one after t_req.
++            paused = [e['t'] for e in mine if e.get('event') == 'domain-paused' and e['t'] <= rec['t_req']]
++            unpaused = [e['t'] for e in mine if e.get('event') == 'domain-unpaused' and e['t'] >= rec['t_req']]
++            if unpaused:
+                 d['unpause_after_req_s'] = diff(rec['t_req'], unpaused[0])
++                if paused:
++                    d['paused_s'] = diff(paused[-1], unpaused[0])
+     rec['dom0'] = d
+     rec['guest'] = load_json(raw, 'guest.json')
+     print(json.dumps(rec, sort_keys=True))
+--- a/TEST-PLAN.md	2026-12-10 10:14:09.000000000 +0000
++++ b/TEST-PLAN.md	2026-12-10 19:10:29.762743475 +0000
+@@ -19,7 +19,7 @@
+ | Component on R4.3.2 | Version | Behaviour |
+ |---|---|---|
+ | dom0 `qubes-core-dom0` (current and current-testing) | 4.3.53 (`release4.3` head, 16d5a733) | A preload is paused once `qubes.WaitForRunningSystem` returns. dom0 does not wait for `qubes.WaitForSession`. |
+-| dom0 `qvm-start-daemon` (core-admin-client 4.3.36) | 4.3.36 | No GUI daemon for a preload until it is used (late GUI daemon, 212b148e). |
++| dom0 `qvm-start-daemon` (core-admin-client 4.3.36) | 4.3.36 | No GUI daemon for a preload until it is used (late GUI daemon, core-admin-client 9c32984; the matching dom0 change is core-admin 212b148e). |
+ | qube `qubes-gui-agent` (fc44 current and current-testing) | 4.3.21 | The agent waits for the GUI daemon before it starts Xorg (`vmside.c`: `libvchan_wait()`, then the handshake, then Xorg). |
+ 
+ So on R4.3.2 a preload is most likely paused **before its X session starts**, in both arms. Xorg, `qubes-session`, autostart and the fork server then all run at first use. The patch should then save time at first use, as in (a), instead of costing time.

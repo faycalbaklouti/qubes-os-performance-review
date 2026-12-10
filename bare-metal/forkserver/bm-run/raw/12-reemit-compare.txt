@@ -1,0 +1,23 @@
+== orig-runs.jsonl (emitted in dom0 during the run) vs runs.jsonl (re-emitted on AWS from the same raw/ with the fixed p2f-emit.py)
+records: 60 vs 60; same order: True
+preload a round 1: other fields changed: none; dom0 old -> new: {'unpause_after_req_s': (None, 0.083433)}
+preload b round 1: other fields changed: none; dom0 old -> new: {'unpause_after_req_s': (None, 0.072508)}
+preload a round 2: other fields changed: none; dom0 old -> new: {'paused_s': (-5.632295, 30.985847), 'unpause_after_req_s': (-36.508277, 0.109865)}
+preload b round 2: other fields changed: none; dom0 old -> new: {'paused_s': (-5.564732, 30.314805), 'unpause_after_req_s': (-35.807254, 0.072283)}
+preload a round 3: other fields changed: none; dom0 old -> new: {'paused_s': (-5.696582, 29.601285), 'unpause_after_req_s': (-35.226364, 0.071502)}
+preload b round 3: other fields changed: none; dom0 old -> new: {'paused_s': (-5.558376, 29.574296), 'unpause_after_req_s': (-35.060421, 0.072251)}
+preload a round 4: other fields changed: none; dom0 old -> new: {'paused_s': (-5.550389, 29.588904), 'unpause_after_req_s': (-35.067395, 0.071898)}
+preload b round 4: other fields changed: none; dom0 old -> new: {'paused_s': (-5.705765, 29.43574), 'unpause_after_req_s': (-35.069348, 0.072157)}
+preload a round 5: other fields changed: none; dom0 old -> new: {'paused_s': (-5.571839, 29.588369), 'unpause_after_req_s': (-35.088584, 0.071625)}
+preload b round 5: other fields changed: none; dom0 old -> new: {'paused_s': (-5.567038, 29.55673), 'unpause_after_req_s': (-35.052379, 0.071389)}
+preload a round 6: other fields changed: none; dom0 old -> new: {'paused_s': (-5.502448, 29.720152), 'unpause_after_req_s': (-35.151293, 0.071307)}
+preload b round 6: other fields changed: none; dom0 old -> new: {'paused_s': (-5.465408, 29.670016), 'unpause_after_req_s': (-35.064017, 0.071407)}
+preload a round 7: other fields changed: none; dom0 old -> new: {'paused_s': (-5.513606, 29.624733), 'unpause_after_req_s': (-35.064831, 0.073508)}
+preload b round 7: other fields changed: none; dom0 old -> new: {'paused_s': (-5.635598, 29.496256), 'unpause_after_req_s': (-35.060955, 0.070899)}
+preload a round 8: other fields changed: none; dom0 old -> new: {'paused_s': (-5.694556, 29.499462), 'unpause_after_req_s': (-35.122218, 0.071799)}
+preload b round 8: other fields changed: none; dom0 old -> new: {'paused_s': (-5.625329, 29.485142), 'unpause_after_req_s': (-35.0385, 0.071971)}
+preload a round 9: other fields changed: none; dom0 old -> new: {'paused_s': (-5.50096, 29.547341), 'unpause_after_req_s': (-34.975979, 0.072322)}
+preload b round 9: other fields changed: none; dom0 old -> new: {'paused_s': (-5.56986, 29.780004), 'unpause_after_req_s': (-35.277833, 0.072031)}
+preload a round 10: other fields changed: none; dom0 old -> new: {'paused_s': (-5.582283, 29.541348), 'unpause_after_req_s': (-35.051416, 0.072215)}
+preload b round 10: other fields changed: none; dom0 old -> new: {'paused_s': (-5.764782, 29.187069), 'unpause_after_req_s': (-34.87046, 0.081392)}
+records changed: 20 of 60

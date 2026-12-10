@@ -1,0 +1,33 @@
+SOURCE_TAG=v4.3.21 BUILT_FOR_VERSION=4.3.21-1.fc44 COMPARE_REFS=2ff799ab85421dcbb34a2983c8c4e23dd611fc28
+source: https://github.com/QubesOS/qubes-gui-agent-linux tag v4.3.21 (tag object 85097a0b53f08127c85f4da7bc70168caa182cc5) -> commit a7528d157abea4fef71dacf64bb1981e24ef1a1d
+tag signature: verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies
+patch: applied.patch sha256 d5563634db1735f6c463b58346c395ab36fd551fbb45edea5abb9259329d9369 applied with git am -> ae174b4b07e61a714e0cb376fead7b6425946110
+same: appvm-scripts/usrbin/qubes-session at v4.3.21 and 2ff799ab85421dcbb34a2983c8c4e23dd611fc28
+same: appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop at v4.3.21 and 2ff799ab85421dcbb34a2983c8c4e23dd611fc28
+rebuilt: pipewire-qubes-4.3.21-1.perf2fork.fc44.x86_64.rpm pipewire-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm pulseaudio-qubes-4.3.21-1.perf2fork.fc44.x86_64.rpm pulseaudio-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-4.3.21-1.perf2fork.fc44.src.rpm qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-debugsource-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.noarch.rpm qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.src.rpm qubes-gui-agent-xfce-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-vnc-4.3.21-1.perf2fork.fc44.x86_64.rpm 
+official: qubes-gui-agent-4.3.21-1.fc44.x86_64.rpm from qubes-vm-r4.3-current-testing, rpm -K: digests signatures OK, key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+owner: both files are in the binary package qubes-gui-agent
+(i) stock /usr/bin/qubes-session is NOT byte-identical to v4.3.21:appvm-scripts/usrbin/qubes-session; it is byte-identical to that file after brp-mangle-shebangs (run by rpmbuild). diff of git file vs (i) stock /usr/bin/qubes-session:
+1c1
+< #!/bin/bash --
+---
+> #!/usr/bin/bash --
+(ii) patched /usr/bin/qubes-session is byte-identical to the file in qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64.rpm
+(iii) patched /usr/bin/qubes-session is NOT byte-identical to ae174b4b07e61a714e0cb376fead7b6425946110:appvm-scripts/usrbin/qubes-session; it is byte-identical to that file after brp-mangle-shebangs (run by rpmbuild). diff of git file vs (iii) patched /usr/bin/qubes-session:
+1c1
+< #!/bin/bash --
+---
+> #!/usr/bin/bash --
+(i) stock /etc/xdg/autostart/qubes-qrexec-fork-server.desktop is byte-identical to v4.3.21:appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop
+(ii) patched /etc/xdg/autostart/qubes-qrexec-fork-server.desktop is byte-identical to the file in qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64.rpm
+(iii) patched /etc/xdg/autostart/qubes-qrexec-fork-server.desktop is byte-identical to ae174b4b07e61a714e0cb376fead7b6425946110:appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop
+755 overlay/patched/usr/bin/qubes-session
+755 overlay/stock/usr/bin/qubes-session
+644 overlay/patched/etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+644 overlay/stock/etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+c5714b0ab912ab786076b6d5eb6b657ba9754a6efafa672f2383e1c57c4b75e1  overlay/patched/usr/bin/qubes-session
+4d6186949c3ca7f7b6b24cb88878090d9e82b1181ea07c4ef42ce4295df47862  overlay/stock/usr/bin/qubes-session
+ba54109a3733a129440c6407295981430e97450c6b0e4d373998647005f2bfd6  overlay/patched/etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+8a815a54dcdd9a00a7a67680671cf0d46927c2f14b73ac8ccc7823f9176c89f9  overlay/stock/etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+BUILD-OK
+JOB-DONE

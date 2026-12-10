@@ -1,0 +1,9 @@
+# perf2-bm forkserver lane: the bare-metal dom0 as "perf2fork-dom0", key and known_hosts from HOST.md.
+Host perf2fork-dom0
+    HostName <server-net>
+    User root
+    IdentityFile <lab-run>/install/secrets/<key>
+    IdentitiesOnly yes
+    UserKnownHostsFile <lab-run>/install/secrets/known_hosts.dom0
+    StrictHostKeyChecking yes
+    ConnectTimeout 20

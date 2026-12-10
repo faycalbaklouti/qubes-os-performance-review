@@ -1,0 +1,380 @@
+#
+# This is the SPEC file for creating binary and source RPMs for the VMs.
+#
+#
+# The Qubes OS Project, http://www.qubes-os.org
+#
+# Copyright (C) 2010  Joanna Rutkowska <joanna@invisiblethingslab.com>
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#
+#
+
+
+# default value in case of no qubes-builder's one
+
+Name:		qubes-gui-agent
+Version:	4.3.21
+Release:	1.perf2fork%{?dist}
+Summary:	The Qubes GUI Agent for AppVMs
+
+Group:		Qubes
+Vendor:		Invisible Things Lab
+License:	GPL
+URL:		https://www.qubes-os.org
+
+
+%if %{?!centos:9}%{?centos} >= 9
+%global enable_pipewire 1
+%else
+%global enable_pipewire 0
+%endif
+%define pa_ver_full %((pkg-config --modversion libpulse 2>/dev/null || echo 0.0) | cut -d "-" -f 1)
+%define pa_module_dir %(pkg-config --variable=modlibexecdir libpulse)
+%if 0%{?is_opensuse}
+%define xinitrc_dir /usr/etc/X11/xinit/xinitrc.d
+%define limits_dir /usr/etc/security/limits.d
+%else
+%define xinitrc_dir /etc/X11/xinit/xinitrc.d
+%define limits_dir /etc/security/limits.d
+%endif
+
+BuildRequires:	gcc
+BuildRequires:	libX11-devel
+BuildRequires:	libXcomposite-devel
+BuildRequires:  libXcursor-devel
+BuildRequires:	libXdamage-devel
+BuildRequires:	libXfixes-devel
+BuildRequires:	libXt-devel
+BuildRequires:	libtool-ltdl-devel
+BuildRequires:	libtool
+%if 0%{?is_opensuse}
+BuildRequires:	libpulse-devel >= 0.9.21
+BuildRequires:	libpulse-devel <= 17.0
+BuildRequires:	xorg-x11-server-sdk
+BuildRequires:	libgbm-devel
+%else
+BuildRequires:	pulseaudio-libs-devel >= 0.9.21, pulseaudio-libs-devel <= 17.0
+BuildRequires:	xorg-x11-server-devel
+BuildRequires:	mesa-libgbm-devel
+%endif
+BuildRequires:	pam-devel
+BuildRequires:	qubes-libvchan-devel
+BuildRequires:	qubes-gui-common-devel >= 4.3.0
+BuildRequires:	qubes-db-devel
+BuildRequires:	xen-devel
+BuildRequires:	systemd-rpm-macros
+BuildRequires:	libunistring-devel
+BuildRequires:  dbus-devel
+%if 0%{?is_opensuse}
+# for directory ownership
+BuildRequires:  xinit
+BuildRequires:	qubes-core-qrexec
+BuildRequires:	qubes-core-agent
+Requires(post): %fillup_prereq
+%endif
+Requires:	Xorg %(xserver-sdk-abi-requires ansic)
+Requires:	Xorg %(xserver-sdk-abi-requires videodrv)
+Requires:	qubes-core-vm >= 3.0.14
+Requires:	xorg-x11-xinit
+# qubesdb-read --wait option
+Requires:	qubes-db >= 4.1.4
+Requires:	python%{python3_pkgversion}-xcffib
+Requires:   xorg-x11-server-Xorg
+Requires:   xorg-x11-server-Xephyr
+%if 0%{?fedora} >= 41
+Requires:   cvt
+%endif
+Requires:   setxkbmap
+Requires:   xsetroot
+Requires:   xrdb
+Requires:   xmodmap
+Requires:   xev
+Requires:   xdpyinfo
+Requires:   xprop
+Requires:   xrandr
+Requires:   libunistring
+
+Provides:   qubes-gui-vm = %{version}-%{release}
+Obsoletes:  qubes-gui-vm < 4.0.0
+
+Source0: %{name}-%{version}.tar.gz
+
+Requires: (%{name}-selinux if selinux-policy)
+
+%package -n pulseaudio-qubes
+Summary: Audio support for Qubes VM
+# The vchan sink needs .h files from pulseaudio sources
+# that are not exported by any *-devel packages; thus they are internal and
+# possible to change across version. They are copied to gui git.
+# It is possible that our code will work fine with any later pulseaudio
+# version; but this needs to be verified for each pulseaudio version.
+Requires:	pulseaudio = %{pa_ver_full}
+# Needed so that systemd can manage PulseAudio
+Conflicts:	qubes-core-agent < 4.2.5
+Conflicts:  qubes-gui-vm < 4.0.0
+%if 0%{?is_opensuse}
+# for directory ownership
+BuildRequires: pulseaudio
+%endif
+
+%description -n pulseaudio-qubes
+Pulseaudio module to enable sound support in Qubes VM
+
+%if %enable_pipewire
+%package -n pipewire-qubes
+Summary:       PipeWire audio support for Qubes VMs
+Requires:      pipewire
+BuildRequires: pipewire-devel
+BuildRequires: qubes-db-devel
+BuildRequires: qubes-libvchan-devel
+%if 0%{?is_opensuse}
+# for directory ownership
+BuildRequires: pipewire
+%endif
+
+%description -n pipewire-qubes
+PipeWire module to enable sound support in Qubes VMs.  Unlike the
+PulseAudio support in the pulseaudio-qubes package, this works with
+the stock PipeWire service and does not depend on internal PipeWire
+headers.  It also promises lower latency than PulseAudio, at least
+once the audio daemon supports low latency.
+%endif
+
+%package xfce
+Summary: XFCE desktop support for Qubes VM
+
+%description xfce
+XFCE desktop support for Qubes VM
+
+%package -n qubes-gui-vnc
+Summary: Remote GuiVM support using VNC
+Requires: x11vnc
+%if 0%{?is_opensuse}
+# for directory ownership
+BuildRequires: (systemd or systemd-mini)
+%endif
+
+%description -n qubes-gui-vnc
+Remote GuiVM support using VNC
+
+%description
+The Qubes GUI agent that needs to be installed in VM in order to provide the
+Qubes fancy GUI.
+
+%prep
+%setup -q
+
+rm -f pulse/pulsecore
+ln -s pulsecore-%{pa_ver_full} pulse/pulsecore
+
+%build
+%{?set_build_flags}
+#make clean
+make appvm
+
+%install
+rm -rf -- "$RPM_BUILD_ROOT"
+make install "DESTDIR=$RPM_BUILD_ROOT" \
+                     LIBDIR=%{_libdir} \
+                     DATADIR=%{_datadir} \
+                     SYSLIBDIR=/usr/lib \
+                     XINITRCDIR=%{xinitrc_dir} \
+                     LIMITSDIR=%{limits_dir} \
+                     PA_VER_FULL=%{pa_ver_full} \
+                     ENABLE_SELINUX=%{with selinux} \
+                     UNITDIR=%{_unitdir} \
+                     USERUNITDIR=%{_userunitdir} \
+                     USERPRESETDIR=%{_userpresetdir} \
+                     UDEVRULESDIR=%{_udevrulesdir}
+
+%if 0%{?is_opensuse}
+mkdir -p $RPM_BUILD_ROOT/usr/lib/pam.d
+mv $RPM_BUILD_ROOT/etc/pam.d/* $RPM_BUILD_ROOT/usr/lib/pam.d/
+mkdir -p $RPM_BUILD_ROOT%{_fillupdir}
+mv $RPM_BUILD_ROOT/etc/sysconfig/desktop \
+    $RPM_BUILD_ROOT%{_fillupdir}/desktop.qubes-gui-agent
+%endif
+
+%post
+if [ -x /bin/systemctl ] && readlink /sbin/init | grep -q systemd; then
+    /bin/systemctl enable qubes-gui-agent.service 2> /dev/null
+fi
+
+%if 0%{?is_opensuse}
+%{fillup_and_insserv}
+%endif
+
+%post -n pulseaudio-qubes
+
+sed -i '/^autospawn/d' /etc/pulse/client.conf
+echo autospawn=no >> /etc/pulse/client.conf
+
+# simplified version of preset_units() from core-agent-linux
+preset_units() {
+    local represet=
+    cat "$1" | while read action unit_name
+    do
+        if [ "$action" = "#" -a "$unit_name" = "Units below this line will be re-preset on package upgrade" ]
+        then
+            represet=1
+            continue
+        fi
+        echo "$action $unit_name" | grep -q '^[[:space:]]*[^#;]' || continue
+        [ -n "$action" -a -n "$unit_name" ] || continue
+        if [ "$2" = "initial" -o "$represet" = "1" ]
+        then
+            systemctl --no-reload --global preset "$unit_name" >/dev/null 2>&1 || :
+        fi
+    done
+}
+
+if [ $1 -eq 1 ]
+then
+    preset_units /usr/lib/systemd/user-preset/75-pulseaudio-qubes.preset initial
+else
+    preset_units /usr/lib/systemd/user-preset/75-pulseaudio-qubes.preset upgrade
+fi
+
+%postun -n pulseaudio-qubes
+
+for unit_name in pipewire.socket pipewire.service \
+                 pipewire-pulse.socket pipewire-pulse.service \
+                 wireplumber.service; do
+    systemctl --no-reload --global preset "$unit_name" >/dev/null 2>&1 || :
+done
+
+%if %enable_pipewire
+%post -n pipewire-qubes
+%systemd_user_post pipewire.service pipewire.socket wireplumber.service
+
+%preun -n pipewire-qubes
+%systemd_user_preun pipewire.service pipewire.socket wireplumber.service
+%endif
+
+%preun
+if [ "$1" = 0 ] ; then
+	chkconfig qubes-gui-agent off
+    [ -x /bin/systemctl ] && /bin/systemctl disable qubes-gui-agent.service
+    /usr/bin/glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
+fi
+
+%posttrans
+    /usr/bin/glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
+
+if [ -d '/etc/init.d' ] && ! [ "$(ls -A /etc/init.d/ 2> /dev/null)" ]; then
+    rmdir /etc/init.d
+fi
+
+%triggerin -n pulseaudio-qubes -- pulseaudio-libs
+
+sed -i '/^autospawn/d' /etc/pulse/client.conf
+echo autospawn=no >> /etc/pulse/client.conf
+
+%clean
+rm -rf $RPM_BUILD_ROOT
+rm -f %{name}-%{version}
+
+%files
+%defattr(-,root,root,-)
+%_bindir/qubes-gui
+%_bindir/qubes-gui-runuser
+%_bindir/qubes-session
+%_bindir/qubes-run-xorg
+%_bindir/qubes-run-xephyr
+%_bindir/qubes-start-xephyr
+%_bindir/qubes-change-keyboard-layout
+%_bindir/qubes-set-monitor-layout
+%_libdir/xorg/modules/drivers/qubes_drv.so
+%_libdir/xorg/modules/drivers/dummyqbs_drv.so
+%_libdir/libxf86-qubes-common.so
+%attr(0644,root,root) /etc/X11/xorg-qubes.conf.template
+/etc/profile.d/qubes-gui.sh
+/etc/profile.d/qubes-gui.csh
+%if 0%{?is_opensuse}
+/usr/lib/pam.d/qubes-gui-agent
+%else
+%config /etc/pam.d/qubes-gui-agent
+%endif
+%config %{limits_dir}/90-qubes-gui.conf
+%config /etc/xdg/Trolltech.conf
+%{xinitrc_dir}/20qt-x11-no-mitshm.sh
+%{xinitrc_dir}/20qt-gnome-desktop-session-id.sh
+%{xinitrc_dir}/50guivm-windows-prefix.sh
+/etc/qubes-rpc/qubes.SetMonitorLayout
+/etc/qubes-rpc/qubes.GuiVMSession
+/etc/qubes/post-install.d/20-qubes-guivm-gui-agent.sh
+/etc/qubes/rpc-config/qubes.GuiVMSession
+%if 0%{?is_opensuse}
+%{_fillupdir}/desktop.qubes-gui-agent
+%else
+%config /etc/sysconfig/desktop
+%endif
+%_unitdir/qubes-gui-agent.service
+%{_userunitdir}/qubes-graphical-session.target
+%_udevrulesdir/70-master-of-seat.rules
+%_udevrulesdir/90-qubes-virtual-input-device.rules
+%_sysctldir/30-qubes-gui-agent.conf
+/usr/lib/qubes/gtk4-workarounds.sh
+/usr/lib/qubes/qubes-gui-agent-pre.sh
+/usr/lib/qubes/qubes-keymap.sh
+/usr/lib/qubes/qubes-xorg-wrapper
+%{_datadir}/glib-2.0/schemas/20_qubes-gui-vm.gschema.override
+/usr/lib/qubes/icon-sender
+/etc/xdg/autostart/qubes-gtk4-workarounds.desktop
+/etc/xdg/autostart/qubes-icon-sender.desktop
+/etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+/etc/xdg/autostart/qubes-keymap.desktop
+%dir /var/log/qubes
+
+%files -n pulseaudio-qubes
+%_tmpfilesdir/qubes-pulseaudio.conf
+/etc/pulse/qubes-default.pa
+%_bindir/start-pulseaudio-with-vchan
+%{pa_module_dir}/module-vchan-sink.so
+/etc/xdg/autostart/qubes-pulseaudio.desktop
+/usr/lib/systemd/user-preset/75-pulseaudio-qubes.preset
+%dir /usr/lib/systemd/user/pulseaudio.service.d
+/usr/lib/systemd/user/pulseaudio.service.d/30_qubes.conf
+
+%if %enable_pipewire
+%files -n pipewire-qubes
+# should be owned by pipewire, but it isn't
+%dir %_datadir/pipewire/pipewire.conf.d
+%_datadir/pipewire/pipewire.conf.d/30_qubes.conf
+%_userpresetdir/74-qubes-vm.preset
+%dir %_userunitdir/pipewire.service.d
+%_userunitdir/pipewire.service.d/30_qubes.conf
+%_libdir/pipewire-0.3/libpipewire-module-qubes.so
+%dir %_defaultlicensedir/pipewire-qubes
+%_defaultlicensedir/pipewire-qubes/COPYING
+/etc/qubes/post-install.d/20-qubes-pipewire.sh
+
+# Works with ordinary PipeWire service :)
+%endif
+
+%files xfce
+%{xinitrc_dir}/60xfce-desktop.sh
+
+%files -n qubes-gui-vnc
+#/lib/systemd/system/qubes-gui-vncserver.service
+%attr(0644,root,root) /etc/X11/xorg-qubes-x11vnc.conf.template
+%dir %{_unitdir}/lightdm.service.d
+%{_unitdir}/lightdm.service.d/qubes-guivm-vnc.conf
+%_bindir/qubes-run-x11vnc
+
+%changelog
+* Thu Sep 03 2026 perf2 measurement build <perf2-build@invalid> - 4.3.21
+- Unofficial rebuild of v4.3.21 (a7528d157abea4fef71dacf64bb1981e24ef1a1d) with applied.patch; not an official Qubes OS package

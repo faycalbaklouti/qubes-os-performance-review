@@ -1,0 +1,215 @@
+{
+ "excluded": 40,
+ "records": 60,
+ "scenarios": {
+  "appvm": [
+   {
+    "a": {
+     "max": 1.89564,
+     "median": 1.8357105,
+     "min": 1.744892,
+     "n": 10
+    },
+    "b": {
+     "max": 1.931407,
+     "median": 1.79986,
+     "min": 1.734356,
+     "n": 10
+    },
+    "b_faster": "6/10",
+    "delta": {
+     "max": 0.12331099999999995,
+     "median": -0.017862000000000045,
+     "min": -0.129996,
+     "n": 10
+    },
+    "label": "qvm-run -> probe window (s)",
+    "metric": "app_s"
+   },
+   {
+    "a": {
+     "max": 1.536604,
+     "median": 1.4287605,
+     "min": 1.307933,
+     "n": 10
+    },
+    "b": {
+     "max": 1.337799,
+     "median": 1.1293165,
+     "min": 1.094885,
+     "n": 10
+    },
+    "b_faster": "10/10",
+    "delta": {
+     "max": -0.12516999999999978,
+     "median": -0.2204155,
+     "min": -0.408593,
+     "n": 10
+    },
+    "label": "qvm-run returned (WaitForSession done) (s)",
+    "metric": "qvmrun_s"
+   },
+   {
+    "a": {
+     "max": 6.860513,
+     "median": 6.4926535,
+     "min": 6.299699,
+     "n": 10
+    },
+    "b": {
+     "max": 6.739863,
+     "median": 6.5863505,
+     "min": 6.288367,
+     "n": 10
+    },
+    "b_faster": "5/10",
+    "delta": {
+     "max": 0.4070450000000001,
+     "median": -0.058092500000000324,
+     "min": -0.2944689999999994,
+     "n": 10
+    },
+    "label": "qvm-start duration (s)",
+    "metric": "start_s"
+   },
+   {
+    "a": {
+     "max": 8.729698,
+     "median": 8.3726715,
+     "min": 8.054847,
+     "n": 10
+    },
+    "b": {
+     "max": 8.671298,
+     "median": 8.350054499999999,
+     "min": 8.022743,
+     "n": 10
+    },
+    "b_faster": "6/10",
+    "delta": {
+     "max": 0.5303609999999992,
+     "median": -0.06507750000000012,
+     "min": -0.30013499999999915,
+     "n": 10
+    },
+    "label": "qvm-start -> probe window (s)",
+    "metric": "total_s"
+   },
+   {
+    "a": {
+     "max": 0.291359,
+     "median": 0.2533995,
+     "min": 0.237056,
+     "n": 10
+    },
+    "b": {
+     "max": 0.003492,
+     "median": -0.002365,
+     "min": -0.006861,
+     "n": 10
+    },
+    "b_faster": "10/10",
+    "delta": {
+     "max": -0.23424999999999999,
+     "median": -0.2552795,
+     "min": -0.29380799999999996,
+     "n": 10
+    },
+    "label": "guest: session target -> fork server (s)",
+    "metric": "socket_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.637056,
+     "median": 0.6014094999999999,
+     "min": 0.581422,
+     "n": 10
+    },
+    "b": {
+     "max": 0.403101,
+     "median": 0.30673550000000005,
+     "min": 0.253492,
+     "n": 10
+    },
+    "b_faster": "10/10",
+    "delta": {
+     "max": -0.19322200000000006,
+     "median": -0.29182949999999996,
+     "min": -0.36889400000000006,
+     "n": 10
+    },
+    "label": "guest: session target -> probe runs (s)",
+    "metric": "probe_after_target_s"
+   },
+   {
+    "a": {
+     "max": -0.12,
+     "median": -0.19,
+     "min": -0.22,
+     "n": 10
+    },
+    "b": {
+     "max": 0.24,
+     "median": 0.18,
+     "min": 0.09,
+     "n": 10
+    },
+    "b_faster": "0/10",
+    "delta": {
+     "max": 0.44999999999999996,
+     "median": 0.35,
+     "min": 0.25,
+     "n": 10
+    },
+    "label": "guest: probe runs -> autostart done (s)",
+    "metric": "autostart_end_after_probe_s"
+   },
+   {
+    "a": {
+     "max": 0.17,
+     "median": 0.13,
+     "min": 0.02,
+     "n": 10
+    },
+    "b": {
+     "max": 0.47,
+     "median": 0.43,
+     "min": 0.38,
+     "n": 10
+    },
+    "b_faster": "0/10",
+    "delta": {
+     "max": 0.41000000000000003,
+     "median": 0.31,
+     "min": 0.21,
+     "n": 10
+    },
+    "label": "guest: first WaitForSession done -> autostart done (s)",
+    "metric": "autostart_end_after_first_wfs_end_s"
+   }
+  ]
+ },
+ "valid": 20,
+ "verdicts": [
+  {
+   "check": "V1 fresh AppVM, first app sooner (app_s)",
+   "detail": "median delta -0.018 s, B faster in 6/10 pairs",
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "check": "V3 qube start unchanged (start_s)",
+   "detail": "median delta -0.058 s over 10 pairs",
+   "verdict": "PASS"
+  },
+  {
+   "check": "M1 mechanism: fork server right after the session target only in B",
+   "detail": "A median 0.253 s; B <= 0.10 s in 10/10 runs",
+   "verdict": "PASS"
+  },
+  {
+   "check": "M4 no fork server ignores SIGINT/SIGQUIT",
+   "detail": "0 of 20 valid runs affected",
+   "verdict": "PASS"
+  }
+ ]
+}

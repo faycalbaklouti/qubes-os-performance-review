@@ -1,0 +1,15 @@
+# 2026-12-10T17:27:43Z d0run 15-ss-restore script_sha256=dc804dc5f5a6aa39bce03355aaf5280709de6f13d883a1582e999be48031820d
+== put the dom0 screen saver back as it was found at 16:58 2026-12-10T17:27:45Z
+-- poke loop log (every 10th poke)
+2026-12-10T16:58:24Z poke=0 rc=0 The screensaver is inactive
+2026-12-10T17:03:24Z poke=10 rc=0 The screensaver is inactive
+2026-12-10T17:08:24Z poke=20 rc=0 The screensaver is inactive
+2026-12-10T17:13:24Z poke=30 rc=0 The screensaver is inactive
+2026-12-10T17:18:24Z poke=40 rc=0 The screensaver is inactive
+2026-12-10T17:23:24Z poke=50 rc=0 The screensaver is inactive
+poke loop 49029 stopped
+-- X screen saver timer and DPMS back to the recorded values (s 600 300, DPMS enabled 600 0 900)
+-- xfce4-screensaver back to active, as found
+-- monitor back to off, as found
+removed /tmp/perf2fork-ss: yes
+# rc=0 end=2026-12-10T17:27:49Z

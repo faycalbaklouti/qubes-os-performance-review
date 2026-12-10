@@ -1,0 +1,19 @@
+# 2026-12-10T16:58:20Z d0run 03-ss-off script_sha256=8b7a061d1775bc875257fb0a3a494c8c1d3e65dc6cbf9cd429cde43c8a557d43
+== deactivate the dom0 screen saver for the forkserver run 2026-12-10T16:58:21Z
+-- 1. monitor on, X screen saver timer and DPMS off (restore: xset s 600 300, +dpms, dpms 600 0 900, --activate, dpms force off)
+-- 2. xfce4-screensaver-command --deactivate
+The screensaver is inactive
+The screensaver is not inhibited
+-- 3. keep it off: --poke every 30 s (10800 s cap); --query logged every 10th poke
+poke loop pid=49029: user     bash -c echo $$ > /tmp/perf2fork-ss/poke.pid; end=$((SECONDS + 10800)); i=0; while [ $SECONDS -lt $end ]; do xfce4-screensaver-command --poke > /dev/null 2>&1; rc=$?; if [ $((i % 10)) -eq 0 ]; then echo "$(date -u +%FT%TZ) poke=$i rc=$rc $(xfce4-screensaver-command --query 2>&1 | head -n 1)"; fi; i=$((i + 1)); sleep 30; done
+2026-12-10T16:58:24Z poke=0 rc=0 The screensaver is inactive
+-- state after
+The screensaver is inactive
+The screensaver is not inhibited
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  0    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Disabled
+# rc=0 end=2026-12-10T16:58:26Z

@@ -1,0 +1,35 @@
+# 2026-12-10T17:26:51Z d0run 13-ss-state-end-of-run script_sha256=3bed819b907debb68a45915f805b0b7bd6eaad0357d5d532b89b5e539463d220
+== dom0 screen saver state 2026-12-10T17:26:53Z, read-only
+xfce4-session pid=2040 started=Thu Dec 10 11:31:41 2026 DISPLAY=:0 bus=unix:path=/run/user/1000/bus
+-- processes (pgrep -af matches the full command line; names are cut to 15 characters)
+2214 ppid=2040 started=Thu Dec 10 11:31:42 2026 xss-lock xflock4
+2222 ppid=2040 started=Thu Dec 10 11:31:42 2026 xfce4-screensaver
+2232 ppid=2040 started=Thu Dec 10 11:31:42 2026 xfce4-power-manager
+49029 ppid=1 started=Thu Dec 10 16:58:23 2026 bash -c echo $$ > /tmp/perf2fork-ss/poke.pid; end=$((SECONDS + 10800)); i=0; while [ $SECONDS -lt $end ]; do xfce4-screensaver-command --poke > /dev/null 2>&1; rc=$?; if [ $((i % 10)) -eq 0 ]; then echo "$(date -u +%FT%TZ) poke=$i rc=$rc $(xfce4-screensaver-command --query 2>&1 | head -n 1)"; fi; i=$((i + 1)); sleep 30; done
+-- xfce4-screensaver-command --query
+The screensaver is inactive
+The screensaver is not inhibited
+-- xfce4-screensaver-command --time
+The screensaver has been active for 0 seconds.
+-- logind session 1
+Active=yes
+State=active
+IdleHint=no
+IdleSinceHint=1796921902022873
+LockedHint=no
+-- xset q
+Screen Saver:
+  prefer blanking:  no    allow exposures:  no
+  timeout:  0    cycle:  300
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 0    Off: 900
+  DPMS is Disabled
+-- xfwm4
+use_compositing=true
+unredirect_overlays=true
+-- poke loops or perf2fork-ss files: 1 / /tmp/perf2fork-ss
+-- viewable override-redirect top-level windows and root colours (python3-xlib)
+OR window 0x800039 1024x1+0+768 class=None pid=-
+OR window 0x800038 1024x1+0+-1 class=None pid=-
+root grab: 27 distinct colours on a 32 px grid ['424a50', '434b51', '434b53', '454a51', '495059', '51595f', '525a61', '62676f']
+# rc=0 end=2026-12-10T17:26:54Z

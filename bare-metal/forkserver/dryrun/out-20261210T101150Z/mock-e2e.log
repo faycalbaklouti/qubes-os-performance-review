@@ -1,0 +1,87 @@
+== perf2fork preflight 2026-12-10T10:12:53Z on 12764cc93669
+== release
+Qubes release 4.3.2 (mock dom0)
+== dom0 packages
+package qubes-core-dom0 is not installed
+package qubes-core-admin-client is not installed
+package python3-qubesadmin is not installed
+package qubes-core-qrexec-dom0 is not installed
+package qubes-gui-daemon is not installed
+package qubes-desktop-linux-manager is not installed
+package qubes-core-dom0-linux is not installed
+package xen-hypervisor is not installed
+package kernel is not installed
+== xen
+nr_cpus                : 8
+total_memory           : 32000
+free_memory            : 20000
+== cpufreq (cpu 0)
+(xenpm gave no data)
+== enabled dom0 repositories
+== source template fedora-44-xfce
+== existing p2f-* qubes
+(none)
+== preload settings
+(no preload-dispvm* feature on dom0)
+default_dispvm=default-dvm
+== dom0 desktop session and X access
+X ok: DISPLAY=:0 XAUTHORITY=/tmp/mockdom0/xauth GUI_USER=?
+== python qubesadmin
+/tmp/mockdom0/pylib/qubesadmin/__init__.py
+== memory
+total_memory           : 32000
+free_memory            : 20000
+== running qubes
+fedora-44-xfce|TemplateVM|Halted
+== load
+41.43 39.22 37.59 34/1146 581
+PREFLIGHT: OK
+preflight log: /tmp/mock-results/preflight-20261210T101253Z.txt
+10:12:54 p2f: cloning fedora-44-xfce to p2f-tpl-a
+10:12:54 p2f: installing arm a into p2f-tpl-a
+10:12:55 p2f: cloning fedora-44-xfce to p2f-tpl-b
+10:12:55 p2f: installing arm b into p2f-tpl-b
+10:12:55 p2f: creating p2f-app-a
+10:12:55 p2f: creating p2f-dvm-a
+10:12:55 p2f: creating p2f-cold-a
+10:12:55 p2f: creating p2f-app-b
+10:12:56 p2f: creating p2f-dvm-b
+10:12:56 p2f: creating p2f-cold-b
+10:12:56 p2f: warm-up boot of p2f-app-a
+10:12:57 p2f: warm-up boot of p2f-dvm-a
+10:12:58 p2f: warm-up boot of p2f-cold-a
+10:12:59 p2f: warm-up boot of p2f-app-b
+10:13:00 p2f: warm-up boot of p2f-dvm-b
+10:13:01 p2f: warm-up boot of p2f-cold-b
+10:13:03 p2f: setup done; manifests: /tmp/mockdom0/root/perf2fork/setup/manifest-a.txt /tmp/mockdom0/root/perf2fork/setup/manifest-b.txt
+setup done; manifests in /tmp/mock-results/setup/
+run id mock-e2e, results in /tmp/mock-results/mock-e2e
+10:13:03 appvm round 1/2 arm a
+10:13:06 appvm round 1/2 arm b
+10:13:11 appvm round 2/2 arm a
+10:13:15 appvm round 2/2 arm b
+10:13:18 preload round 1/2 arm a
+10:13:23 preload round 1/2 arm b
+10:13:28 preload round 2/2 arm a
+10:13:33 preload round 2/2 arm b
+10:13:37 cold round 1/2 arm a
+10:13:42 cold round 1/2 arm b
+10:13:47 cold round 2/2 arm a
+10:13:51 cold round 2/2 arm b
+measurement done: /tmp/mock-results/mock-e2e/runs.jsonl
+report: /tmp/mock-results/mock-e2e/REPORT.md
+done: read results/mock-e2e/REPORT.md, then run: /kit/kit/90-restore.sh 
+10:13:56 p2f: stopping preloads of p2f-dvm-a
+10:13:56 p2f: stopping preloads of p2f-dvm-b
+10:13:56 p2f: removing p2f-app-a
+10:13:56 p2f: removing p2f-app-b
+10:13:56 p2f: removing p2f-dvm-a
+10:13:56 p2f: removing p2f-dvm-b
+10:13:57 p2f: removing p2f-cold-a
+10:13:57 p2f: removing p2f-cold-b
+10:13:57 p2f: removing p2f-tpl-a
+10:13:57 p2f: removing p2f-tpl-b
+RESTORE: OK (all p2f-* qubes removed, fedora-44-xfce unchanged)
+removed /tmp/mockdom0/root/perf2fork from dom0 (results copied to /tmp/mock-results)
+mock e2e records ok: 12 runs, all windows seen, preloads used and refilled
+mock-e2e: all ok

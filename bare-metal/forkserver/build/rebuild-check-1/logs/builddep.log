@@ -1,0 +1,1066 @@
+Updating and loading repositories:
+ Qubes OS R4.3 VM packages, current, fc 100% |   2.5 KiB/s |   2.8 KiB |  00m01s
+Importing OpenPGP key 0x7F3FADA4:
+ UserID     : "Qubes OS Release 4.3 Signing Key"
+ Fingerprint: F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+ From       : file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qubes-4.3-primary
+The key was successfully imported.
+ Qubes OS R4.3 VM packages, current, fc 100% |  58.2 KiB/s | 114.9 KiB |  00m02s
+Repositories loaded.
+sh: line 1: xserver-sdk-abi-requires: command not found
+sh: line 1: xserver-sdk-abi-requires: command not found
+Package "pkgconf-pkg-config-2.5.1-1.fc44.x86_64" is already installed.
+Package "selinux-policy-44.13-1.fc44.noarch" is already installed.
+
+Package                                  Arch   Version                          Repository                 Size
+Installing:
+ dbus-devel                              x86_64 1:1.16.4-2.fc44                  updates               131.7 KiB
+ gcc                                     x86_64 0:16.2.1-3.fc44                  updates               121.8 MiB
+ libX11-devel                            x86_64 0:1.8.13-3.fc44                  updates                 1.0 MiB
+ libXcomposite-devel                     x86_64 0:0.4.6-7.fc44                   fedora                  7.6 KiB
+ libXcursor-devel                        x86_64 0:1.2.3-4.fc44                   fedora                 20.5 KiB
+ libXdamage-devel                        x86_64 0:1.1.6-7.fc44                   fedora                  2.5 KiB
+ libXfixes-devel                         x86_64 0:6.0.1-7.fc44                   fedora                  9.2 KiB
+ libXt-devel                             x86_64 0:1.3.1-4.fc44                   fedora                  1.6 MiB
+ libtool                                 x86_64 0:2.5.4-10.fc44                  fedora                  2.7 MiB
+ libtool-ltdl-devel                      x86_64 0:2.5.4-10.fc44                  fedora                855.1 KiB
+ libunistring-devel                      x86_64 0:1.1-11.fc44                    fedora                861.8 KiB
+ mesa-libgbm-devel                       x86_64 0:26.2.8-1.fc44                  updates                30.1 KiB
+ pam-devel                               x86_64 0:1.7.2-2.fc44                   updates               165.3 KiB
+ pipewire-devel                          x86_64 0:1.6.12-1.fc44                  updates               994.7 KiB
+ pulseaudio-libs-devel                   x86_64 0:17.0-9.fc44                    fedora                  4.8 MiB
+ qubes-core-agent-selinux                noarch 0:4.3.48-1.fc44                  qubes-vm-r4.3-current 257.7 KiB
+ qubes-core-qrexec-vm-selinux            x86_64 0:4.3.15-1.fc44                  qubes-vm-r4.3-current 107.9 KiB
+ qubes-db-devel                          x86_64 0:4.3.3-1.fc44                   qubes-vm-r4.3-current   9.2 KiB
+ qubes-gui-common-devel                  noarch 0:4.3.1-1.fc44                   qubes-vm-r4.3-current  11.3 KiB
+ qubes-libvchan-xen-devel                x86_64 0:4.2.8-1.fc44                   qubes-vm-r4.3-current   3.1 KiB
+ selinux-policy-devel                    noarch 0:44.13-1.fc44                   updates                23.1 MiB
+ systemd                                 x86_64 0:259.10-1.fc44                  updates                12.9 MiB
+ systemd-rpm-macros                      noarch 0:259.10-1.fc44                  updates                 8.5 KiB
+ xen-devel                               x86_64 0:4.21.2-6.fc44                  updates                 1.4 MiB
+ xorg-x11-server-devel                   x86_64 0:21.1.26-1.fc44                 updates                 1.2 MiB
+Installing dependencies:
+ abattis-cantarell-vf-fonts              noarch 0:0.301-17.fc44                  fedora                192.7 KiB
+ abseil-cpp                              x86_64 0:20260107.1-1.fc44              fedora                  2.6 MiB
+ alsa-lib                                x86_64 0:1.2.16.1-1.fc44                updates                 1.5 MiB
+ annobin-docs                            noarch 0:13.14-1.fc44                   updates                99.3 KiB
+ annobin-plugin-gcc                      x86_64 0:13.14-1.fc44                   updates               699.3 KiB
+ autoconf                                noarch 0:2.72-10.fc44                   fedora                  2.8 MiB
+ automake                                noarch 0:1.18.1-4.fc44                  fedora                  1.8 MiB
+ avahi-libs                              x86_64 0:0.9~rc2-8.fc44                 fedora                179.2 KiB
+ bluez-libs                              x86_64 0:5.88-1.fc44                    updates               202.2 KiB
+ brotli                                  x86_64 0:1.2.1-1.fc44                   updates                33.5 KiB
+ brotli-devel                            x86_64 0:1.2.1-1.fc44                   updates                65.8 KiB
+ bzip2-devel                             x86_64 0:1.0.8-23.fc44                  fedora                309.8 KiB
+ cairo                                   x86_64 0:1.18.6-1.fc44                  updates                 1.8 MiB
+ cairo-devel                             x86_64 0:1.18.6-1.fc44                  updates                 2.3 MiB
+ checkpolicy                             x86_64 0:3.11-1.fc44                    updates                 1.7 MiB
+ cmake-filesystem                        x86_64 0:4.3.0-1.fc44                   fedora                  0.0   B
+ cpp                                     x86_64 0:16.2.1-3.fc44                  updates                42.6 MiB
+ cryptsetup-libs                         x86_64 0:2.8.9-1.fc44                   updates                 3.1 MiB
+ dbus-broker                             x86_64 0:37-8.fc44                      fedora                394.9 KiB
+ dbus-common                             noarch 1:1.16.4-2.fc44                  updates                11.2 KiB
+ dbus-libs                               x86_64 1:1.16.4-2.fc44                  updates               357.5 KiB
+ default-fonts-core-sans                 noarch 0:4.3-1.fc44                     fedora                 11.9 KiB
+ device-mapper                           x86_64 0:1.02.212-2.fc44                fedora                346.8 KiB
+ device-mapper-libs                      x86_64 0:1.02.212-2.fc44                fedora                430.1 KiB
+ duktape                                 x86_64 0:2.7.0-11.fc44                  fedora                623.6 KiB
+ e2fsprogs-libs                          x86_64 0:1.47.3-4.fc44                  fedora                555.0 KiB
+ fdk-aac-free                            x86_64 0:2.0.3-2.fc44                   fedora                628.3 KiB
+ fftw-libs-single                        x86_64 0:3.3.10-17.fc44                 fedora                  3.6 MiB
+ flac-libs                               x86_64 0:1.5.0-8.fc44                   fedora                627.3 KiB
+ fontconfig                              x86_64 0:2.17.0-5.fc44                  updates               776.4 KiB
+ fontconfig-devel                        x86_64 0:2.17.0-5.fc44                  updates               123.6 KiB
+ fonts-filesystem                        noarch 1:5.0.0-2.fc44                   fedora                  0.0   B
+ freetype                                x86_64 0:2.14.3-1.fc44                  updates               918.3 KiB
+ freetype-devel                          x86_64 0:2.14.3-1.fc44                  updates                 8.6 MiB
+ gcc-plugin-annobin                      x86_64 0:16.2.1-3.fc44                  updates                57.2 KiB
+ gettext                                 x86_64 0:0.26-5.fc44                    updates                12.9 MiB
+ gettext-common-devel                    noarch 0:0.26-5.fc44                    updates               593.4 KiB
+ gettext-devel                           x86_64 0:0.26-5.fc44                    updates                 1.5 MiB
+ gettext-envsubst                        x86_64 0:0.26-5.fc44                    updates                87.5 KiB
+ gettext-libs                            x86_64 0:0.26-5.fc44                    updates                 2.4 MiB
+ gettext-runtime                         x86_64 0:0.26-5.fc44                    updates               738.3 KiB
+ glfw                                    x86_64 1:3.4-6.fc44                     fedora                386.1 KiB
+ glib2-devel                             x86_64 0:2.88.4-1.fc44                  updates                15.8 MiB
+ glibc-devel                             x86_64 0:2.43-9.fc44                    updates                 2.3 MiB
+ google-noto-fonts-common                noarch 0:20251201-2.fc44                fedora                 17.7 KiB
+ google-noto-sans-vf-fonts               noarch 0:20251201-2.fc44                fedora                  1.4 MiB
+ graphite2                               x86_64 0:1.3.14-20.fc44                 fedora                191.5 KiB
+ graphite2-devel                         x86_64 0:1.3.14-20.fc44                 fedora                 49.3 KiB
+ groff-base                              x86_64 0:1.23.0-12.fc44                 fedora                  3.9 MiB
+ gsm                                     x86_64 0:1.0.24-2.fc44                  fedora                 65.7 KiB
+ harfbuzz                                x86_64 0:14.1.0-2.fc44                  updates                 2.8 MiB
+ harfbuzz-cairo                          x86_64 0:14.1.0-2.fc44                  updates                52.1 KiB
+ harfbuzz-devel                          x86_64 0:14.1.0-2.fc44                  updates                 6.1 MiB
+ harfbuzz-gpu                            x86_64 0:14.1.0-2.fc44                  updates                87.7 KiB
+ harfbuzz-icu                            x86_64 0:14.1.0-2.fc44                  updates                15.2 KiB
+ harfbuzz-raster                         x86_64 0:14.1.0-2.fc44                  updates               209.8 KiB
+ harfbuzz-vector                         x86_64 0:14.1.0-2.fc44                  updates               100.9 KiB
+ hwdata                                  noarch 0:0.413-1.fc44                   updates                10.2 MiB
+ jbigkit-libs                            x86_64 0:2.1-33.fc44                    fedora                117.2 KiB
+ kbd                                     x86_64 0:2.9.0-4.fc44                   updates                 1.4 MiB
+ kbd-legacy                              noarch 0:2.9.0-4.fc44                   updates               559.6 KiB
+ kbd-misc                                noarch 0:2.9.0-4.fc44                   updates                 2.4 MiB
+ kernel-headers                          x86_64 0:7.3.3-200.fc44                 updates                 7.1 MiB
+ kmod                                    x86_64 0:34.2-4.fc44                    fedora                251.0 KiB
+ lame-libs                               x86_64 0:3.100-21.fc44                  fedora                  1.2 MiB
+ libGLEW                                 x86_64 0:2.2.0-12.fc44                  fedora                760.2 KiB
+ libICE                                  x86_64 0:1.1.2-4.fc44                   fedora                198.3 KiB
+ libICE-devel                            x86_64 0:1.1.2-4.fc44                   fedora                261.8 KiB
+ libSM                                   x86_64 0:1.2.5-4.fc44                   fedora                100.9 KiB
+ libSM-devel                             x86_64 0:1.2.5-4.fc44                   fedora                 18.8 KiB
+ libX11                                  x86_64 0:1.8.13-3.fc44                  updates                 1.3 MiB
+ libX11-common                           noarch 0:1.8.13-3.fc44                  updates                 1.1 MiB
+ libX11-xcb                              x86_64 0:1.8.13-3.fc44                  updates                10.8 KiB
+ libXau                                  x86_64 0:1.0.12-4.fc44                  fedora                 72.8 KiB
+ libXau-devel                            x86_64 0:1.0.12-4.fc44                  fedora                  7.3 KiB
+ libXcomposite                           x86_64 0:0.4.6-7.fc44                   fedora                 40.3 KiB
+ libXcursor                              x86_64 0:1.2.3-4.fc44                   fedora                 53.3 KiB
+ libXdamage                              x86_64 0:1.1.6-7.fc44                   fedora                 39.5 KiB
+ libXext                                 x86_64 0:1.3.6-5.fc44                   fedora                 89.8 KiB
+ libXext-devel                           x86_64 0:1.3.6-5.fc44                   fedora                 97.7 KiB
+ libXfixes                               x86_64 0:6.0.1-7.fc44                   fedora                 34.0 KiB
+ libXfont2                               x86_64 0:2.0.10-1.fc44                  updates               321.6 KiB
+ libXfont2-devel                         x86_64 0:2.0.10-1.fc44                  updates                 5.5 KiB
+ libXrender                              x86_64 0:0.9.12-4.fc44                  fedora                 49.9 KiB
+ libXrender-devel                        x86_64 0:0.9.12-4.fc44                  fedora                 50.1 KiB
+ libXt                                   x86_64 0:1.3.1-4.fc44                   fedora                437.6 KiB
+ libXxf86vm                              x86_64 0:1.1.6-4.fc44                   fedora                 25.1 KiB
+ libasyncns                              x86_64 0:0.8-34.fc44                    updates                55.4 KiB
+ libatomic                               x86_64 0:16.2.1-3.fc44                  updates                45.6 KiB
+ libblkid-devel                          x86_64 0:2.41.6-1.fc44                  updates                44.9 KiB
+ libcamera                               x86_64 0:0.7.2-2.fc44                   updates                 2.2 MiB
+ libdrm                                  x86_64 0:2.4.134-1.fc44                 updates               405.8 KiB
+ libebur128                              x86_64 0:1.2.6-15.fc44                  fedora                 39.2 KiB
+ libffi-devel                            x86_64 0:3.5.2-2.fc44                   fedora                 33.9 KiB
+ libfontenc                              x86_64 0:1.1.10-1.fc44                  updates                74.1 KiB
+ libfontenc-devel                        x86_64 0:1.1.10-1.fc44                  updates                 5.2 KiB
+ libglvnd                                x86_64 1:1.7.0-9.fc44                   fedora                526.5 KiB
+ libglvnd-egl                            x86_64 1:1.7.0-9.fc44                   fedora                 68.6 KiB
+ libglvnd-gles                           x86_64 1:1.7.0-9.fc44                   fedora                 97.7 KiB
+ libglvnd-glx                            x86_64 1:1.7.0-9.fc44                   fedora                601.0 KiB
+ libicu                                  x86_64 0:77.1-4.fc44                    updates                36.6 MiB
+ libicu-devel                            x86_64 0:77.1-4.fc44                    updates                 5.0 MiB
+ libjpeg-turbo                           x86_64 0:3.1.3-1.fc44                   fedora                818.2 KiB
+ liblc3                                  x86_64 0:1.1.3-7.fc44                   fedora                174.7 KiB
+ libldac                                 x86_64 0:2.0.2.3-19.fc44                fedora                 78.0 KiB
+ liblerc                                 x86_64 0:4.3.0-1.fc44                   updates               661.2 KiB
+ libmount-devel                          x86_64 0:2.41.6-1.fc44                  updates                65.5 KiB
+ libmpc                                  x86_64 0:1.4.1-1.fc44                   updates               168.7 KiB
+ libnl3                                  x86_64 0:3.12.0-3.fc44                  fedora                  1.1 MiB
+ libogg                                  x86_64 2:1.3.6-2.fc44                   fedora                 45.6 KiB
+ libpciaccess                            x86_64 0:0.16-17.fc44                   fedora                 48.4 KiB
+ libpciaccess-devel                      x86_64 0:0.16-17.fc44                   fedora                 15.3 KiB
+ libpng                                  x86_64 2:1.6.59-1.fc44                  updates               249.6 KiB
+ libpng-devel                            x86_64 2:1.6.59-1.fc44                  updates               906.6 KiB
+ libsbc                                  x86_64 0:2.1-2.fc44                     fedora                 93.3 KiB
+ libseccomp                              x86_64 0:2.6.1-2.fc44                   updates               222.2 KiB
+ libselinux-devel                        x86_64 0:3.11-2.fc44                    updates               121.9 KiB
+ libsepol-devel                          x86_64 0:3.11-1.fc44                    updates               120.7 KiB
+ libsndfile                              x86_64 0:1.2.2-11.fc44                  fedora                553.9 KiB
+ libtextstyle                            x86_64 0:0.26-5.fc44                    updates               382.0 KiB
+ libtiff                                 x86_64 0:4.7.2-3.fc44                   updates               648.6 KiB
+ libuuid-devel                           x86_64 0:2.41.6-1.fc44                  updates                41.0 KiB
+ libvorbis                               x86_64 1:1.3.7-14.fc44                  fedora                837.0 KiB
+ libwayland-client                       x86_64 0:1.26.0-1.fc44                  updates                66.0 KiB
+ libwebp                                 x86_64 0:1.6.0-3.fc44                   fedora                968.0 KiB
+ libxcb                                  x86_64 0:1.17.0-7.fc44                  fedora                  1.1 MiB
+ libxcb-devel                            x86_64 0:1.17.0-7.fc44                  fedora                  2.6 MiB
+ libxcrypt-devel                         x86_64 0:4.5.2-3.fc44                   fedora                 31.0 KiB
+ libxml2-devel                           x86_64 0:2.12.10-6.fc44                 fedora                  3.4 MiB
+ libxshmfence                            x86_64 0:1.3.2-8.fc44                   fedora                 12.3 KiB
+ libyuv                                  x86_64 0:0-0.61.20260213git6067afd.fc44 fedora                683.7 KiB
+ llvm-filesystem                         x86_64 0:22.1.8-4.fc44                  updates                 0.0   B
+ llvm-libs                               x86_64 0:22.1.8-4.fc44                  updates               140.5 MiB
+ lm_sensors-libs                         x86_64 0:3.6.0-24.fc44                  fedora                 85.7 KiB
+ lttng-ust                               x86_64 0:2.14.0-5.fc44                  fedora                  1.3 MiB
+ lzo                                     x86_64 0:2.10-16.fc44                   fedora                174.8 KiB
+ lzo-devel                               x86_64 0:2.10-16.fc44                   fedora                212.2 KiB
+ lzo-minilzo                             x86_64 0:2.10-16.fc44                   fedora                 36.6 KiB
+ m4                                      x86_64 0:1.4.21-1.fc44                  fedora                881.1 KiB
+ make                                    x86_64 1:4.4.1-12.fc44                  fedora                  1.8 MiB
+ mesa-dri-drivers                        x86_64 0:26.2.8-1.fc44                  updates                53.3 MiB
+ mesa-filesystem                         x86_64 0:26.2.8-1.fc44                  updates                 3.6 KiB
+ mesa-libEGL                             x86_64 0:26.2.8-1.fc44                  updates               398.4 KiB
+ mesa-libGL                              x86_64 0:26.2.8-1.fc44                  updates               374.2 KiB
+ mesa-libgbm                             x86_64 0:26.2.8-1.fc44                  updates                19.5 KiB
+ mpg123-libs                             x86_64 0:1.32.10-3.fc44                 fedora                825.7 KiB
+ ncurses                                 x86_64 0:6.6-1.fc44                     fedora                611.4 KiB
+ numactl-libs                            x86_64 0:2.0.19-4.fc44                  fedora                 56.8 KiB
+ opus                                    x86_64 0:1.6-2.fc44                     fedora                467.7 KiB
+ pcre2-devel                             x86_64 0:10.49-1.fc44                   updates                 2.1 MiB
+ pcre2-utf16                             x86_64 0:10.49-1.fc44                   updates               659.2 KiB
+ pcre2-utf32                             x86_64 0:10.49-1.fc44                   updates               627.1 KiB
+ perl-AutoLoader                         noarch 0:5.74-525.fc44                  updates                20.6 KiB
+ perl-B                                  x86_64 0:1.89-525.fc44                  updates               501.2 KiB
+ perl-Carp                               noarch 0:1.54-521.fc44                  fedora                 46.6 KiB
+ perl-Class-Struct                       noarch 0:0.68-525.fc44                  updates                25.4 KiB
+ perl-Data-Dumper                        x86_64 0:2.192-523.fc44                 updates               115.5 KiB
+ perl-Digest                             noarch 0:1.20-521.fc44                  fedora                 35.3 KiB
+ perl-Digest-MD5                         x86_64 0:2.59-521.fc44                  fedora                 59.6 KiB
+ perl-DynaLoader                         x86_64 0:1.57-525.fc44                  updates                32.1 KiB
+ perl-Encode                             x86_64 4:3.21-521.fc44                  fedora                  4.7 MiB
+ perl-Errno                              x86_64 0:1.38-525.fc44                  updates                 8.4 KiB
+ perl-Exporter                           noarch 0:5.79-521.fc44                  fedora                 54.3 KiB
+ perl-Fcntl                              x86_64 0:1.20-525.fc44                  updates                48.7 KiB
+ perl-File-Basename                      noarch 0:2.86-525.fc44                  updates                14.0 KiB
+ perl-File-Compare                       noarch 0:1.100.800-525.fc44             updates                 5.6 KiB
+ perl-File-Copy                          noarch 0:2.41-525.fc44                  updates                19.7 KiB
+ perl-File-Find                          noarch 0:1.44-525.fc44                  updates                42.0 KiB
+ perl-File-Path                          noarch 0:2.18-522.fc44                  fedora                 63.5 KiB
+ perl-File-Temp                          noarch 1:0.231.200-2.fc44               fedora                163.7 KiB
+ perl-File-stat                          noarch 0:1.14-525.fc44                  updates                12.5 KiB
+ perl-FileHandle                         noarch 0:2.05-525.fc44                  updates                 9.4 KiB
+ perl-Getopt-Long                        noarch 1:2.58-521.fc44                  fedora                144.5 KiB
+ perl-Getopt-Std                         noarch 0:1.14-525.fc44                  updates                11.2 KiB
+ perl-HTTP-Tiny                          noarch 0:0.096-1.fc44                   updates               162.4 KiB
+ perl-IO                                 x86_64 0:1.55-525.fc44                  updates               147.3 KiB
+ perl-IO-Socket-IP                       noarch 0:0.43-522.fc44                  fedora                100.3 KiB
+ perl-IO-Socket-SSL                      noarch 0:2.098-2.fc44                   fedora                723.5 KiB
+ perl-IPC-Open3                          noarch 0:1.24-525.fc44                  updates                27.7 KiB
+ perl-MIME-Base32                        noarch 0:1.303-25.fc44                  fedora                 30.7 KiB
+ perl-MIME-Base64                        x86_64 0:3.16-521.fc44                  fedora                 41.9 KiB
+ perl-Net-SSLeay                         x86_64 0:1.94-12.fc44                   fedora                  1.3 MiB
+ perl-POSIX                              x86_64 0:2.23-525.fc44                  updates               229.4 KiB
+ perl-PathTools                          x86_64 0:3.94-521.fc44                  fedora                179.9 KiB
+ perl-Pod-Escapes                        noarch 1:1.07-521.fc44                  fedora                 24.9 KiB
+ perl-Pod-Perldoc                        noarch 0:3.28.01-522.fc44               fedora                163.7 KiB
+ perl-Pod-Simple                         noarch 1:3.47-4.fc44                    fedora                565.3 KiB
+ perl-Pod-Usage                          noarch 4:2.05-521.fc44                  fedora                 86.3 KiB
+ perl-Scalar-List-Utils                  x86_64 5:1.70-2.fc44                    fedora                144.8 KiB
+ perl-SelectSaver                        noarch 0:1.02-525.fc44                  updates                 2.2 KiB
+ perl-Socket                             x86_64 4:2.043-1.fc44                   updates               121.8 KiB
+ perl-Storable                           x86_64 1:3.37-522.fc44                  fedora                235.1 KiB
+ perl-Symbol                             noarch 0:1.09-525.fc44                  updates                 6.8 KiB
+ perl-Term-ANSIColor                     noarch 0:5.01-522.fc44                  fedora                 97.5 KiB
+ perl-Term-Cap                           noarch 0:1.18-521.fc44                  fedora                 29.3 KiB
+ perl-Text-ParseWords                    noarch 0:3.31-521.fc44                  fedora                 13.6 KiB
+ perl-Text-Tabs+Wrap                     noarch 0:2024.001-521.fc44              fedora                 22.6 KiB
+ perl-Thread-Queue                       noarch 0:3.14-521.fc44                  fedora                 28.9 KiB
+ perl-Time-HiRes                         x86_64 4:1.9778-521.fc44                fedora                115.6 KiB
+ perl-Time-Local                         noarch 2:1.350-521.fc44                 fedora                 69.0 KiB
+ perl-URI                                noarch 0:5.36-1.fc44                    updates               275.7 KiB
+ perl-Unicode-Normalize                  x86_64 0:1.32-521.fc44                  fedora                486.0 KiB
+ perl-base                               noarch 0:2.27-525.fc44                  updates                12.6 KiB
+ perl-constant                           noarch 0:1.33-522.fc44                  fedora                 26.2 KiB
+ perl-if                                 noarch 0:0.61.000-525.fc44              updates                 5.8 KiB
+ perl-interpreter                        x86_64 4:5.42.3-525.fc44                updates               118.8 KiB
+ perl-libnet                             noarch 0:3.17-1.fc44                    updates               293.8 KiB
+ perl-libs                               x86_64 4:5.42.3-525.fc44                updates                11.6 MiB
+ perl-locale                             noarch 0:1.13-525.fc44                  updates                 6.1 KiB
+ perl-mro                                x86_64 0:1.29-525.fc44                  updates                41.4 KiB
+ perl-overload                           noarch 0:1.40-525.fc44                  updates                71.6 KiB
+ perl-overloading                        noarch 0:0.02-525.fc44                  updates                 4.9 KiB
+ perl-parent                             noarch 1:0.244-521.fc44                 fedora                 10.3 KiB
+ perl-podlators                          noarch 1:6.0.2-522.fc44                 updates               317.7 KiB
+ perl-threads                            x86_64 1:2.43-521.fc44                  fedora                114.9 KiB
+ perl-threads-shared                     x86_64 0:1.70-521.fc44                  fedora                 83.5 KiB
+ perl-vars                               noarch 0:1.05-525.fc44                  updates                 3.9 KiB
+ pipewire-jack-audio-connection-kit-libs x86_64 0:1.6.12-1.fc44                  updates               520.4 KiB
+ pipewire-libs                           x86_64 0:1.6.12-1.fc44                  updates                 9.7 MiB
+ pixman                                  x86_64 0:0.46.2-3.fc44                  fedora                718.2 KiB
+ pixman-devel                            x86_64 0:0.46.2-3.fc44                  fedora                 56.1 KiB
+ policycoreutils-devel                   x86_64 0:3.11-2.fc44                    updates               341.4 KiB
+ policycoreutils-python-utils            noarch 0:3.11-2.fc44                    updates                94.5 KiB
+ polkit                                  x86_64 0:127-2.fc44.2                   fedora                493.8 KiB
+ polkit-libs                             x86_64 0:127-2.fc44.2                   fedora                220.4 KiB
+ pulseaudio-libs                         x86_64 0:17.0-9.fc44                    fedora                  3.4 MiB
+ pulseaudio-libs-glib2                   x86_64 0:17.0-9.fc44                    fedora                 19.6 KiB
+ python3-audit                           x86_64 0:4.2.1-1.fc44                   updates               295.3 KiB
+ python3-distro                          noarch 0:1.9.0-11.fc44                  fedora                210.2 KiB
+ python3-libdnf5                         x86_64 0:5.4.9.0-1.fc44                 updates                10.5 MiB
+ python3-libselinux                      x86_64 0:3.11-2.fc44                    updates               629.3 KiB
+ python3-libsemanage                     x86_64 0:3.11-1.fc44                    updates               398.9 KiB
+ python3-packaging                       noarch 0:25.0-8.fc44                    fedora                607.4 KiB
+ python3-policycoreutils                 noarch 0:3.11-2.fc44                    updates                 5.8 MiB
+ python3-setools                         x86_64 0:4.6.0-6.fc44                   updates                 2.8 MiB
+ qubes-db-libs                           x86_64 0:4.3.3-1.fc44                   qubes-vm-r4.3-current  23.3 KiB
+ qubes-libvchan-xen                      x86_64 0:4.2.8-1.fc44                   qubes-vm-r4.3-current  19.2 KiB
+ rtkit                                   x86_64 0:0.11-70.fc44                   fedora                137.8 KiB
+ spandsp                                 x86_64 0:0.0.6-22.fc44                  fedora                856.3 KiB
+ spirv-tools-libs                        x86_64 0:2026.1-1.fc44                  fedora                  6.1 MiB
+ sysprof-capture-devel                   x86_64 0:50.0-1.fc44                    fedora                813.8 KiB
+ systemd-devel                           x86_64 0:259.10-1.fc44                  updates               614.1 KiB
+ systemd-shared                          x86_64 0:259.10-1.fc44                  updates                 5.5 MiB
+ webrtc-audio-processing                 x86_64 0:2.1-5.fc44                     fedora                  1.1 MiB
+ wireplumber                             x86_64 0:0.5.19-1.fc44                  updates               514.3 KiB
+ wireplumber-libs                        x86_64 0:0.5.19-1.fc44                  updates                 1.5 MiB
+ xen-libs                                x86_64 0:4.21.2-6.fc44                  updates                 1.8 MiB
+ xen-licenses                            x86_64 0:4.21.2-6.fc44                  updates               290.2 KiB
+ xkeyboard-config                        noarch 0:2.47-1.fc44                    fedora                  6.4 MiB
+ xml-common                              noarch 0:0.6.3-68.fc44                  fedora                 78.4 KiB
+ xorg-x11-proto-devel                    noarch 0:2025.1-2.fc44                  fedora                  1.8 MiB
+ xorg-x11-util-macros                    noarch 0:1.20.2-4.fc44                  fedora                173.0 KiB
+ xz-devel                                x86_64 1:5.8.2-2.fc44                   fedora                258.8 KiB
+ zlib-ng-compat-devel                    x86_64 0:2.3.3-3.fc44                   fedora                107.0 KiB
+Installing weak dependencies:
+ dbus                                    x86_64 1:1.16.4-2.fc44                  updates                 0.0   B
+ icu-tzdata                              noarch 0:2026f-1.fc44                   updates                 1.2 MiB
+ kmod-libs                               x86_64 0:34.2-4.fc44                    fedora                139.0 KiB
+ libbpf                                  x86_64 2:1.6.3-2.fc44                   updates               442.7 KiB
+ libcamera-ipa                           x86_64 0:0.7.2-2.fc44                   updates               593.2 KiB
+ libxkbcommon                            x86_64 0:1.13.1-2.fc44                  fedora                432.2 KiB
+ perl-NDBM_File                          x86_64 0:1.18-525.fc44                  updates                28.4 KiB
+ pipewire                                x86_64 0:1.6.12-1.fc44                  updates               463.1 KiB
+ pipewire-alsa                           x86_64 0:1.6.12-1.fc44                  updates               157.7 KiB
+ pipewire-jack-audio-connection-kit      x86_64 0:1.6.12-1.fc44                  updates                30.0   B
+ pipewire-plugin-libcamera               x86_64 0:1.6.12-1.fc44                  updates               142.5 KiB
+ pipewire-pulseaudio                     x86_64 0:1.6.12-1.fc44                  updates               464.3 KiB
+ polkit-pkla-compat                      x86_64 0:0.1-32.fc44                    fedora                 89.1 KiB
+ qrencode-libs                           x86_64 0:4.1.1-12.fc44                  fedora                164.7 KiB
+ systemd-networkd                        x86_64 0:259.10-1.fc44                  updates                 2.3 MiB
+ systemd-pam                             x86_64 0:259.10-1.fc44                  updates                 1.2 MiB
+ systemd-resolved                        x86_64 0:259.10-1.fc44                  updates               655.3 KiB
+ systemd-udev                            x86_64 0:259.10-1.fc44                  updates                13.1 MiB
+
+Transaction Summary:
+ Installing:       297 packages
+
+Total size of inbound packages is 197 MiB. Need to download 197 MiB.
+After this operation, 709 MiB extra will be used (install 709 MiB, remove 0 B).
+[  1/297] qubes-gui-common-devel-0:4.3. 100% |  12.5 KiB/s |  12.3 KiB |  00m01s
+[  2/297] qubes-libvchan-xen-devel-0:4. 100% |  13.0 KiB/s |  13.0 KiB |  00m01s
+[  3/297] libtool-0:2.5.4-10.fc44.x86_6 100% | 615.5 KiB/s | 621.6 KiB |  00m01s
+[  4/297] automake-0:1.18.1-4.fc44.noar 100% |   1.6 MiB/s | 723.6 KiB |  00m00s
+[  5/297] qubes-libvchan-xen-0:4.2.8-1. 100% |  38.6 KiB/s |  18.5 KiB |  00m00s
+[  6/297] m4-0:1.4.21-1.fc44.x86_64     100% |   2.1 MiB/s | 347.3 KiB |  00m00s
+[  7/297] perl-Exporter-0:5.79-521.fc44 100% | 331.4 KiB/s |  30.8 KiB |  00m00s
+[  8/297] perl-File-Temp-1:0.231.200-2. 100% | 601.6 KiB/s |  59.6 KiB |  00m00s
+[  9/297] autoconf-0:2.72-10.fc44.noarc 100% | 971.8 KiB/s | 830.9 KiB |  00m01s
+[ 10/297] perl-Carp-0:1.54-521.fc44.noa 100% |  80.2 KiB/s |  28.8 KiB |  00m00s
+[ 11/297] perl-Getopt-Long-1:2.58-521.f 100% | 195.1 KiB/s |  63.6 KiB |  00m00s
+[ 12/297] perl-PathTools-0:3.94-521.fc4 100% | 313.0 KiB/s |  87.3 KiB |  00m00s
+[ 13/297] perl-Text-ParseWords-0:3.31-5 100% |  59.3 KiB/s |  16.5 KiB |  00m00s
+[ 14/297] perl-constant-0:1.33-522.fc44 100% | 248.9 KiB/s |  22.9 KiB |  00m00s
+[ 15/297] perl-File-Path-0:2.18-522.fc4 100% | 391.7 KiB/s |  35.3 KiB |  00m00s
+[ 16/297] perl-Thread-Queue-0:3.14-521. 100% | 173.5 KiB/s |  21.3 KiB |  00m00s
+[ 17/297] perl-threads-1:2.43-521.fc44. 100% | 632.2 KiB/s |  58.2 KiB |  00m00s
+[ 18/297] perl-Scalar-List-Utils-5:1.70 100% | 761.6 KiB/s |  75.4 KiB |  00m00s
+[ 19/297] perl-parent-1:0.244-521.fc44. 100% | 136.5 KiB/s |  14.9 KiB |  00m00s
+[ 20/297] perl-Pod-Usage-4:2.05-521.fc4 100% | 442.0 KiB/s |  40.7 KiB |  00m00s
+[ 21/297] perl-threads-shared-0:1.70-52 100% | 502.1 KiB/s |  45.2 KiB |  00m00s
+[ 22/297] perl-Pod-Simple-1:3.47-4.fc44 100% | 371.0 KiB/s | 220.0 KiB |  00m01s
+[ 23/297] perl-Pod-Perldoc-0:3.28.01-52 100% | 132.1 KiB/s |  86.1 KiB |  00m01s
+[ 24/297] groff-base-0:1.23.0-12.fc44.x 100% |   1.8 MiB/s |   1.1 MiB |  00m01s
+[ 25/297] perl-Pod-Escapes-1:1.07-521.f 100% | 222.4 KiB/s |  19.8 KiB |  00m00s
+[ 26/297] perl-Text-Tabs+Wrap-0:2024.00 100% | 211.2 KiB/s |  21.8 KiB |  00m00s
+[ 27/297] cmake-filesystem-0:4.3.0-1.fc 100% | 163.0 KiB/s |  15.0 KiB |  00m00s
+[ 28/297] xml-common-0:0.6.3-68.fc44.no 100% | 345.9 KiB/s |  31.1 KiB |  00m00s
+[ 29/297] dbus-devel-1:1.16.4-2.fc44.x8 100% | 159.2 KiB/s |  38.8 KiB |  00m00s
+[ 30/297] make-1:4.4.1-12.fc44.x86_64   100% |   4.9 MiB/s | 588.7 KiB |  00m00s
+[ 31/297] dbus-libs-1:1.16.4-2.fc44.x86 100% | 401.1 KiB/s | 155.2 KiB |  00m00s
+[ 32/297] libX11-devel-0:1.8.13-3.fc44. 100% |   1.7 MiB/s |   1.0 MiB |  00m01s
+[ 33/297] xorg-x11-proto-devel-0:2025.1 100% |   2.8 MiB/s | 302.3 KiB |  00m00s
+[ 34/297] libXcomposite-devel-0:0.4.6-7 100% | 163.2 KiB/s |  15.8 KiB |  00m00s
+[ 35/297] libXcomposite-0:0.4.6-7.fc44. 100% | 163.4 KiB/s |  24.2 KiB |  00m00s
+[ 36/297] libXcursor-devel-0:1.2.3-4.fc 100% | 176.5 KiB/s |  39.5 KiB |  00m00s
+[ 37/297] libXcursor-0:1.2.3-4.fc44.x86 100% | 133.1 KiB/s |  32.5 KiB |  00m00s
+[ 38/297] libXfixes-0:6.0.1-7.fc44.x86_ 100% |  77.2 KiB/s |  19.3 KiB |  00m00s
+[ 39/297] libXrender-0:0.9.12-4.fc44.x8 100% |  76.8 KiB/s |  27.9 KiB |  00m00s
+[ 40/297] cpp-0:16.2.1-3.fc44.x86_64    100% |   6.4 MiB/s |  14.6 MiB |  00m02s
+[ 41/297] libXdamage-devel-0:1.1.6-7.fc 100% |  63.6 KiB/s |   9.5 KiB |  00m00s
+[ 42/297] libXfixes-devel-0:6.0.1-7.fc4 100% |  95.6 KiB/s |  12.5 KiB |  00m00s
+[ 43/297] libXt-devel-0:1.3.1-4.fc44.x8 100% |   3.5 MiB/s | 459.4 KiB |  00m00s
+[ 44/297] libXdamage-0:1.1.6-7.fc44.x86 100% |  61.1 KiB/s |  23.3 KiB |  00m00s
+[ 45/297] libXt-0:1.3.1-4.fc44.x86_64   100% |   1.6 MiB/s | 184.9 KiB |  00m00s
+[ 46/297] libSM-0:1.2.5-4.fc44.x86_64   100% | 297.2 KiB/s |  44.6 KiB |  00m00s
+[ 47/297] libICE-0:1.1.2-4.fc44.x86_64  100% | 298.0 KiB/s |  80.2 KiB |  00m00s
+[ 48/297] libtool-ltdl-devel-0:2.5.4-10 100% | 969.6 KiB/s | 166.8 KiB |  00m00s
+[ 49/297] mesa-libgbm-devel-0:26.2.8-1. 100% |  60.3 KiB/s |  14.5 KiB |  00m00s
+[ 50/297] libunistring-devel-0:1.1-11.f 100% | 431.6 KiB/s | 182.1 KiB |  00m00s
+[ 51/297] mesa-libgbm-0:26.2.8-1.fc44.x 100% | 140.5 KiB/s |  15.5 KiB |  00m00s
+[ 52/297] pipewire-devel-0:1.6.12-1.fc4 100% |   2.3 MiB/s | 238.3 KiB |  00m00s
+[ 53/297] pam-devel-0:1.7.2-2.fc44.x86_ 100% | 200.4 KiB/s | 105.0 KiB |  00m01s
+[ 54/297] pipewire-libs-0:1.6.12-1.fc44 100% |   7.7 MiB/s |   2.7 MiB |  00m00s
+[ 55/297] avahi-libs-0:0.9~rc2-8.fc44.x 100% | 515.8 KiB/s |  71.7 KiB |  00m00s
+[ 56/297] fdk-aac-free-0:2.0.3-2.fc44.x 100% |   1.7 MiB/s | 350.3 KiB |  00m00s
+[ 57/297] fftw-libs-single-0:3.3.10-17. 100% |   5.8 MiB/s |   1.2 MiB |  00m00s
+[ 58/297] libebur128-0:1.2.6-15.fc44.x8 100% | 191.9 KiB/s |  25.7 KiB |  00m00s
+[ 59/297] liblc3-0:1.1.3-7.fc44.x86_64  100% |   1.1 MiB/s | 106.5 KiB |  00m00s
+[ 60/297] libldac-0:2.0.2.3-19.fc44.x86 100% | 453.4 KiB/s |  43.5 KiB |  00m00s
+[ 61/297] libsbc-0:2.1-2.fc44.x86_64    100% | 307.7 KiB/s |  50.1 KiB |  00m00s
+[ 62/297] libsndfile-0:1.2.2-11.fc44.x8 100% |   1.4 MiB/s | 224.1 KiB |  00m00s
+[ 63/297] opus-0:1.6-2.fc44.x86_64      100% |   1.6 MiB/s | 255.4 KiB |  00m00s
+[ 64/297] pulseaudio-libs-0:17.0-9.fc44 100% |   2.6 MiB/s | 705.3 KiB |  00m00s
+[ 65/297] spandsp-0:0.0.6-22.fc44.x86_6 100% |   2.7 MiB/s | 335.0 KiB |  00m00s
+[ 66/297] flac-libs-0:1.5.0-8.fc44.x86_ 100% |   1.7 MiB/s | 225.7 KiB |  00m00s
+[ 67/297] webrtc-audio-processing-0:2.1 100% |   2.9 MiB/s | 441.9 KiB |  00m00s
+[ 68/297] gsm-0:1.0.24-2.fc44.x86_64    100% | 305.3 KiB/s |  36.0 KiB |  00m00s
+[ 69/297] lame-libs-0:3.100-21.fc44.x86 100% |   2.4 MiB/s | 341.0 KiB |  00m00s
+[ 70/297] libogg-2:1.3.6-2.fc44.x86_64  100% | 165.0 KiB/s |  33.5 KiB |  00m00s
+[ 71/297] libvorbis-1:1.3.7-14.fc44.x86 100% |   1.0 MiB/s | 191.0 KiB |  00m00s
+[ 72/297] mpg123-libs-0:1.32.10-3.fc44. 100% |   2.8 MiB/s | 362.3 KiB |  00m00s
+[ 73/297] libxcb-0:1.17.0-7.fc44.x86_64 100% |   1.5 MiB/s | 238.0 KiB |  00m00s
+[ 74/297] libjpeg-turbo-0:3.1.3-1.fc44. 100% |   1.6 MiB/s | 243.4 KiB |  00m00s
+[ 75/297] abseil-cpp-0:20260107.1-1.fc4 100% |   4.6 MiB/s | 799.6 KiB |  00m00s
+[ 76/297] libXau-0:1.0.12-4.fc44.x86_64 100% | 214.8 KiB/s |  33.7 KiB |  00m00s
+[ 77/297] systemd-shared-0:259.10-1.fc4 100% |   2.1 MiB/s |   2.0 MiB |  00m01s
+[ 78/297] systemd-0:259.10-1.fc44.x86_6 100% |   3.3 MiB/s |   4.3 MiB |  00m01s
+[ 79/297] pulseaudio-libs-devel-0:17.0- 100% |   1.7 MiB/s | 453.6 KiB |  00m00s
+[ 80/297] pulseaudio-libs-glib2-0:17.0- 100% | 122.0 KiB/s |  16.3 KiB |  00m00s
+[ 81/297] qubes-core-agent-selinux-0:4. 100% |  80.9 KiB/s |  32.8 KiB |  00m00s
+[ 82/297] qubes-core-qrexec-vm-selinux- 100% |  69.8 KiB/s |  26.3 KiB |  00m00s
+[ 83/297] qubes-db-devel-0:4.3.3-1.fc44 100% |  58.0 KiB/s |  13.7 KiB |  00m00s
+[ 84/297] selinux-policy-devel-0:44.13- 100% |   6.8 MiB/s |   1.4 MiB |  00m00s
+[ 85/297] systemd-rpm-macros-0:259.10-1 100% | 105.9 KiB/s |  16.0 KiB |  00m00s
+[ 86/297] xen-devel-0:4.21.2-6.fc44.x86 100% | 718.2 KiB/s | 317.5 KiB |  00m00s
+[ 87/297] xen-libs-0:4.21.2-6.fc44.x86_ 100% |   1.9 MiB/s | 674.2 KiB |  00m00s
+[ 88/297] e2fsprogs-libs-0:1.47.3-4.fc4 100% |   1.5 MiB/s | 239.6 KiB |  00m00s
+[ 89/297] libnl3-0:3.12.0-3.fc44.x86_64 100% | 972.5 KiB/s | 377.3 KiB |  00m00s
+[ 90/297] xorg-x11-server-devel-0:21.1. 100% | 894.7 KiB/s | 238.0 KiB |  00m00s
+[ 91/297] xorg-x11-util-macros-0:1.20.2 100% | 473.8 KiB/s |  52.1 KiB |  00m00s
+[ 92/297] gcc-0:16.2.1-3.fc44.x86_64    100% |   4.8 MiB/s |  43.2 MiB |  00m09s
+[ 93/297] qubes-db-libs-0:4.3.3-1.fc44. 100% |  42.7 KiB/s |  18.7 KiB |  00m00s
+[ 94/297] policycoreutils-python-utils- 100% | 136.3 KiB/s |  50.4 KiB |  00m00s
+[ 95/297] python3-distro-0:1.9.0-11.fc4 100% | 491.8 KiB/s |  47.2 KiB |  00m00s
+[ 96/297] python3-libsemanage-0:3.11-1. 100% | 788.8 KiB/s |  84.4 KiB |  00m00s
+[ 97/297] libXfont2-devel-0:2.0.10-1.fc 100% |  63.3 KiB/s |  10.7 KiB |  00m00s
+[ 98/297] python3-policycoreutils-0:3.1 100% |   5.7 MiB/s |   2.2 MiB |  00m00s
+[ 99/297] libXfont2-0:2.0.10-1.fc44.x86 100% | 544.5 KiB/s | 135.0 KiB |  00m00s
+[100/297] libpciaccess-devel-0:0.16-17. 100% | 124.9 KiB/s |  12.5 KiB |  00m00s
+[101/297] libpciaccess-0:0.16-17.fc44.x 100% | 272.1 KiB/s |  27.2 KiB |  00m00s
+[102/297] pixman-devel-0:0.46.2-3.fc44. 100% | 172.4 KiB/s |  17.9 KiB |  00m00s
+[103/297] xen-licenses-0:4.21.2-6.fc44. 100% | 265.5 KiB/s |  44.9 KiB |  00m00s
+[104/297] libuuid-devel-0:2.41.6-1.fc44 100% | 202.9 KiB/s |  31.7 KiB |  00m00s
+[105/297] device-mapper-libs-0:1.02.212 100% |   1.7 MiB/s | 186.6 KiB |  00m00s
+[106/297] cryptsetup-libs-0:2.8.9-1.fc4 100% |   2.3 MiB/s | 647.9 KiB |  00m00s
+[107/297] device-mapper-0:1.02.212-2.fc 100% | 771.1 KiB/s | 141.1 KiB |  00m00s
+[108/297] libseccomp-0:2.6.1-2.fc44.x86 100% | 503.1 KiB/s |  76.0 KiB |  00m00s
+[109/297] pixman-0:0.46.2-3.fc44.x86_64 100% | 306.0 KiB/s | 297.4 KiB |  00m01s
+[110/297] policycoreutils-devel-0:3.11- 100% | 474.2 KiB/s | 148.0 KiB |  00m00s
+[111/297] checkpolicy-0:3.11-1.fc44.x86 100% | 450.9 KiB/s | 381.9 KiB |  00m01s
+[112/297] python3-audit-0:4.2.1-1.fc44. 100% | 161.6 KiB/s |  73.4 KiB |  00m00s
+[113/297] python3-libselinux-0:3.11-2.f 100% | 424.0 KiB/s | 212.0 KiB |  00m01s
+[114/297] python3-setools-0:4.6.0-6.fc4 100% |   4.1 MiB/s | 730.4 KiB |  00m00s
+[115/297] bluez-libs-0:5.88-1.fc44.x86_ 100% | 786.7 KiB/s |  85.0 KiB |  00m00s
+[116/297] python3-libdnf5-0:5.4.9.0-1.f 100% |   4.8 MiB/s |   1.9 MiB |  00m00s
+[117/297] libdrm-0:2.4.134-1.fc44.x86_6 100% |   1.0 MiB/s | 166.7 KiB |  00m00s
+[118/297] libfontenc-devel-0:1.1.10-1.f 100% |  62.8 KiB/s |  10.2 KiB |  00m00s
+[119/297] alsa-lib-0:1.2.16.1-1.fc44.x8 100% |   1.0 MiB/s | 565.7 KiB |  00m01s
+[120/297] freetype-devel-0:2.14.3-1.fc4 100% |   4.1 MiB/s |   1.0 MiB |  00m00s
+[121/297] zlib-ng-compat-devel-0:2.3.3- 100% |  70.6 KiB/s |  38.1 KiB |  00m01s
+[122/297] libfontenc-0:1.1.10-1.fc44.x8 100% |  71.1 KiB/s |  34.5 KiB |  00m00s
+[123/297] freetype-0:2.14.3-1.fc44.x86_ 100% | 794.2 KiB/s | 444.0 KiB |  00m01s
+[124/297] libX11-0:1.8.13-3.fc44.x86_64 100% |   3.2 MiB/s | 680.0 KiB |  00m00s
+[125/297] libX11-common-0:1.8.13-3.fc44 100% | 552.9 KiB/s | 175.3 KiB |  00m00s
+[126/297] libX11-xcb-0:1.8.13-3.fc44.x8 100% |  17.1 KiB/s |  10.8 KiB |  00m01s
+[127/297] libxcb-devel-0:1.17.0-7.fc44. 100% |   2.9 MiB/s |   1.4 MiB |  00m00s
+[128/297] libmpc-0:1.4.1-1.fc44.x86_64  100% | 305.6 KiB/s |  75.5 KiB |  00m00s
+[129/297] glibc-devel-0:2.43-9.fc44.x86 100% |   2.2 MiB/s | 619.5 KiB |  00m00s
+[130/297] libatomic-0:16.2.1-3.fc44.x86 100% | 395.2 KiB/s |  58.9 KiB |  00m00s
+[131/297] brotli-devel-0:1.2.1-1.fc44.x 100% | 154.2 KiB/s |  34.2 KiB |  00m00s
+[132/297] libxcrypt-devel-0:4.5.2-3.fc4 100% |  59.2 KiB/s |  30.0 KiB |  00m01s
+[133/297] brotli-0:1.2.1-1.fc44.x86_64  100% | 168.6 KiB/s |  23.8 KiB |  00m00s
+[134/297] bzip2-devel-0:1.0.8-23.fc44.x 100% |   2.1 MiB/s | 213.7 KiB |  00m00s
+[135/297] harfbuzz-devel-0:14.1.0-2.fc4 100% |   3.6 MiB/s | 600.8 KiB |  00m00s
+[136/297] libGLEW-0:2.2.0-12.fc44.x86_6 100% |   1.2 MiB/s | 170.8 KiB |  00m00s
+[137/297] libglvnd-glx-1:1.7.0-9.fc44.x 100% | 766.0 KiB/s | 132.5 KiB |  00m00s
+[138/297] glfw-1:3.4-6.fc44.x86_64      100% | 347.3 KiB/s | 131.6 KiB |  00m00s
+[139/297] harfbuzz-0:14.1.0-2.fc44.x86_ 100% |   4.5 MiB/s |   1.1 MiB |  00m00s
+[140/297] harfbuzz-cairo-0:14.1.0-2.fc4 100% | 365.0 KiB/s |  31.8 KiB |  00m00s
+[141/297] harfbuzz-icu-0:14.1.0-2.fc44. 100% |  40.8 KiB/s |  16.6 KiB |  00m00s
+[142/297] harfbuzz-gpu-0:14.1.0-2.fc44. 100% |  63.3 KiB/s |  33.0 KiB |  00m01s
+[143/297] harfbuzz-raster-0:14.1.0-2.fc 100% | 200.4 KiB/s | 107.2 KiB |  00m01s
+[144/297] harfbuzz-vector-0:14.1.0-2.fc 100% | 297.6 KiB/s |  57.4 KiB |  00m00s
+[145/297] libXext-0:1.3.6-5.fc44.x86_64 100% | 419.8 KiB/s |  40.7 KiB |  00m00s
+[146/297] libglvnd-1:1.7.0-9.fc44.x86_6 100% | 825.2 KiB/s | 114.7 KiB |  00m00s
+[147/297] libpng-devel-2:1.6.59-1.fc44. 100% |   2.1 MiB/s | 303.3 KiB |  00m00s
+[148/297] libpng-2:1.6.59-1.fc44.x86_64 100% | 337.6 KiB/s | 129.7 KiB |  00m00s
+[149/297] systemd-devel-0:259.10-1.fc44 100% |   2.2 MiB/s | 701.6 KiB |  00m00s
+[150/297] graphite2-0:1.3.14-20.fc44.x8 100% | 186.0 KiB/s |  96.5 KiB |  00m01s
+[151/297] jbigkit-libs-0:2.1-33.fc44.x8 100% | 249.0 KiB/s |  54.3 KiB |  00m00s
+[152/297] libtiff-0:4.7.2-3.fc44.x86_64 100% | 923.0 KiB/s | 233.5 KiB |  00m00s
+[153/297] libwebp-0:1.6.0-3.fc44.x86_64 100% |   1.3 MiB/s | 329.9 KiB |  00m00s
+[154/297] python3-packaging-0:25.0-8.fc 100% |   1.4 MiB/s | 161.2 KiB |  00m00s
+[155/297] libasyncns-0:0.8-34.fc44.x86_ 100% | 331.8 KiB/s |  30.2 KiB |  00m00s
+[156/297] glib2-devel-0:2.88.4-1.fc44.x 100% |   7.5 MiB/s |   1.5 MiB |  00m00s
+[157/297] perl-interpreter-4:5.42.3-525 100% | 602.4 KiB/s |  71.7 KiB |  00m00s
+[158/297] perl-Errno-0:1.38-525.fc44.x8 100% | 162.0 KiB/s |  14.3 KiB |  00m00s
+[159/297] perl-overload-0:1.40-525.fc44 100% | 301.1 KiB/s |  44.9 KiB |  00m00s
+[160/297] perl-podlators-1:6.0.2-522.fc 100% | 854.5 KiB/s | 128.2 KiB |  00m00s
+[161/297] perl-Term-ANSIColor-0:5.01-52 100% | 462.9 KiB/s |  47.7 KiB |  00m00s
+[162/297] perl-Term-Cap-0:1.18-521.fc44 100% | 160.6 KiB/s |  22.0 KiB |  00m00s
+[163/297] ncurses-0:6.6-1.fc44.x86_64   100% |   3.4 MiB/s | 429.8 KiB |  00m00s
+[164/297] perl-MIME-Base64-0:3.16-521.f 100% | 201.2 KiB/s |  29.8 KiB |  00m00s
+[165/297] perl-libs-4:5.42.3-525.fc44.x 100% |   3.6 MiB/s |   2.6 MiB |  00m01s
+[166/297] perl-Encode-4:3.21-521.fc44.x 100% |   3.7 MiB/s |   1.1 MiB |  00m00s
+[167/297] perl-Storable-1:3.37-522.fc44 100% | 622.6 KiB/s | 100.9 KiB |  00m00s
+[168/297] perl-File-Basename-0:2.86-525 100% | 116.1 KiB/s |  16.5 KiB |  00m00s
+[169/297] perl-Symbol-0:1.09-525.fc44.n 100% | 104.7 KiB/s |  13.5 KiB |  00m00s
+[170/297] perl-if-0:0.61.000-525.fc44.n 100% | 158.4 KiB/s |  13.3 KiB |  00m00s
+[171/297] perl-Fcntl-0:1.20-525.fc44.x8 100% | 341.9 KiB/s |  29.1 KiB |  00m00s
+[172/297] perl-HTTP-Tiny-0:0.096-1.fc44 100% | 434.5 KiB/s |  57.8 KiB |  00m00s
+[173/297] perl-IO-Socket-SSL-0:2.098-2. 100% |   2.1 MiB/s | 234.7 KiB |  00m00s
+[174/297] perl-Net-SSLeay-0:1.94-12.fc4 100% |   3.3 MiB/s | 373.4 KiB |  00m00s
+[175/297] perl-Time-HiRes-4:1.9778-521. 100% | 330.6 KiB/s |  57.2 KiB |  00m00s
+[176/297] perl-Time-Local-2:1.350-521.f 100% | 250.1 KiB/s |  34.5 KiB |  00m00s
+[177/297] perl-IO-Socket-IP-0:0.43-522. 100% | 334.6 KiB/s |  42.2 KiB |  00m00s
+[178/297] perl-IO-0:1.55-525.fc44.x86_6 100% | 747.6 KiB/s |  81.5 KiB |  00m00s
+[179/297] perl-IPC-Open3-0:1.24-525.fc4 100% | 203.8 KiB/s |  23.2 KiB |  00m00s
+[180/297] perl-vars-0:1.05-525.fc44.noa 100% | 100.7 KiB/s |  12.3 KiB |  00m00s
+[181/297] perl-AutoLoader-0:5.74-525.fc 100% | 228.3 KiB/s |  20.5 KiB |  00m00s
+[182/297] perl-URI-0:5.36-1.fc44.noarch 100% |   1.6 MiB/s | 149.3 KiB |  00m00s
+[183/297] perl-Socket-4:2.043-1.fc44.x8 100% | 167.4 KiB/s |  55.4 KiB |  00m00s
+[184/297] perl-MIME-Base32-0:1.303-25.f 100% |  73.5 KiB/s |  20.5 KiB |  00m00s
+[185/297] perl-Unicode-Normalize-0:1.32 100% | 293.0 KiB/s |  74.4 KiB |  00m00s
+[186/297] perl-base-0:2.27-525.fc44.noa 100% |  62.9 KiB/s |  15.5 KiB |  00m00s
+[187/297] perl-Getopt-Std-0:1.14-525.fc 100% |  58.8 KiB/s |  15.0 KiB |  00m00s
+[188/297] perl-POSIX-0:2.23-525.fc44.x8 100% | 367.6 KiB/s |  96.3 KiB |  00m00s
+[189/297] libXau-devel-0:1.0.12-4.fc44. 100% |  88.3 KiB/s |  14.0 KiB |  00m00s
+[190/297] mesa-libGL-0:26.2.8-1.fc44.x8 100% | 760.1 KiB/s | 139.1 KiB |  00m00s
+[191/297] libXxf86vm-0:1.1.6-4.fc44.x86 100% | 159.3 KiB/s |  18.2 KiB |  00m00s
+[192/297] hwdata-0:0.413-1.fc44.noarch  100% |   5.3 MiB/s |   1.7 MiB |  00m00s
+[193/297] libxshmfence-0:1.3.2-8.fc44.x 100% | 129.6 KiB/s |  13.2 KiB |  00m00s
+[194/297] lm_sensors-libs-0:3.6.0-24.fc 100% | 432.3 KiB/s |  41.9 KiB |  00m00s
+[195/297] mesa-filesystem-0:26.2.8-1.fc 100% |  87.5 KiB/s |   9.4 KiB |  00m00s
+[196/297] spirv-tools-libs-0:2026.1-1.f 100% |   9.2 MiB/s |   1.7 MiB |  00m00s
+[197/297] libICE-devel-0:1.1.2-4.fc44.x 100% | 308.5 KiB/s |  46.0 KiB |  00m00s
+[198/297] libSM-devel-0:1.2.5-4.fc44.x8 100% |  61.5 KiB/s |  11.9 KiB |  00m00s
+[199/297] libXrender-devel-0:0.9.12-4.f 100% | 206.8 KiB/s |  19.0 KiB |  00m00s
+[200/297] perl-Class-Struct-0:0.68-525. 100% | 201.8 KiB/s |  21.4 KiB |  00m00s
+[201/297] gettext-0:0.26-5.fc44.x86_64  100% |   5.9 MiB/s |   1.7 MiB |  00m00s
+[202/297] gettext-devel-0:0.26-5.fc44.x 100% | 808.9 KiB/s | 313.8 KiB |  00m00s
+[203/297] gettext-common-devel-0:0.26-5 100% |   4.9 MiB/s | 602.8 KiB |  00m00s
+[204/297] gettext-runtime-0:0.26-5.fc44 100% |   1.3 MiB/s | 174.3 KiB |  00m00s
+[205/297] libtextstyle-0:0.26-5.fc44.x8 100% |   1.2 MiB/s | 140.7 KiB |  00m00s
+[206/297] gettext-envsubst-0:0.26-5.fc4 100% | 477.2 KiB/s |  45.3 KiB |  00m00s
+[207/297] gettext-libs-0:0.26-5.fc44.x8 100% |   6.0 MiB/s | 789.3 KiB |  00m00s
+[208/297] perl-Data-Dumper-0:2.192-523. 100% | 377.6 KiB/s |  56.3 KiB |  00m00s
+[209/297] perl-File-Compare-0:1.100.800 100% | 139.5 KiB/s |  12.6 KiB |  00m00s
+[210/297] perl-File-Copy-0:2.41-525.fc4 100% | 237.1 KiB/s |  19.4 KiB |  00m00s
+[211/297] perl-File-Find-0:1.44-525.fc4 100% | 228.2 KiB/s |  24.6 KiB |  00m00s
+[212/297] perl-File-stat-0:1.14-525.fc4 100% | 165.3 KiB/s |  16.4 KiB |  00m00s
+[213/297] perl-mro-0:1.29-525.fc44.x86_ 100% | 300.2 KiB/s |  29.1 KiB |  00m00s
+[214/297] perl-overloading-0:0.02-525.f 100% |  87.8 KiB/s |  12.2 KiB |  00m00s
+[215/297] perl-DynaLoader-0:1.57-525.fc 100% | 238.7 KiB/s |  25.3 KiB |  00m00s
+[216/297] perl-libnet-0:3.17-1.fc44.noa 100% |   1.0 MiB/s | 130.5 KiB |  00m00s
+[217/297] perl-Digest-MD5-0:2.59-521.fc 100% | 379.1 KiB/s |  36.0 KiB |  00m00s
+[218/297] perl-Digest-0:1.20-521.fc44.n 100% |  81.2 KiB/s |  24.9 KiB |  00m00s
+[219/297] perl-locale-0:1.13-525.fc44.n 100% |  41.9 KiB/s |  12.8 KiB |  00m00s
+[220/297] perl-SelectSaver-0:1.02-525.f 100% |  64.9 KiB/s |  11.0 KiB |  00m00s
+[221/297] perl-B-0:1.89-525.fc44.x86_64 100% |   1.1 MiB/s | 177.1 KiB |  00m00s
+[222/297] llvm-filesystem-0:22.1.8-4.fc 100% | 122.1 KiB/s |  10.0 KiB |  00m00s
+[223/297] liblerc-0:4.3.0-1.fc44.x86_64 100% |   1.7 MiB/s | 231.2 KiB |  00m00s
+[224/297] libicu-0:77.1-4.fc44.x86_64   100% |   7.7 MiB/s |  10.8 MiB |  00m01s
+[225/297] mesa-dri-drivers-0:26.2.8-1.f 100% |   3.4 MiB/s |  13.8 MiB |  00m04s
+[226/297] cairo-0:1.18.6-1.fc44.x86_64  100% |   5.3 MiB/s | 757.6 KiB |  00m00s
+[227/297] cairo-devel-0:1.18.6-1.fc44.x 100% |   1.1 MiB/s | 191.7 KiB |  00m00s
+[228/297] lzo-0:2.10-16.fc44.x86_64     100% | 111.0 KiB/s |  69.7 KiB |  00m01s
+[229/297] graphite2-devel-0:1.3.14-20.f 100% |  46.5 KiB/s |  20.6 KiB |  00m00s
+[230/297] libicu-devel-0:77.1-4.fc44.x8 100% |   2.7 MiB/s | 794.0 KiB |  00m00s
+[231/297] kernel-headers-0:7.3.3-200.fc 100% |   5.2 MiB/s |   1.8 MiB |  00m00s
+[232/297] libffi-devel-0:3.5.2-2.fc44.x 100% |  90.0 KiB/s |  29.7 KiB |  00m00s
+[233/297] libmount-devel-0:2.41.6-1.fc4 100% |  92.2 KiB/s |  25.1 KiB |  00m00s
+[234/297] libsepol-devel-0:3.11-1.fc44. 100% | 486.7 KiB/s |  48.2 KiB |  00m00s
+[235/297] libselinux-devel-0:3.11-2.fc4 100% |   1.0 MiB/s | 151.4 KiB |  00m00s
+[236/297] llvm-libs-0:22.1.8-4.fc44.x86 100% |  10.0 MiB/s |  34.1 MiB |  00m03s
+[237/297] pcre2-utf16-0:10.49-1.fc44.x8 100% | 867.5 KiB/s | 257.7 KiB |  00m00s
+[238/297] pcre2-devel-0:10.49-1.fc44.x8 100% |   1.1 MiB/s | 551.5 KiB |  00m00s
+[239/297] pcre2-utf32-0:10.49-1.fc44.x8 100% |   1.2 MiB/s | 243.2 KiB |  00m00s
+[240/297] sysprof-capture-devel-0:50.0- 100% | 352.4 KiB/s | 174.1 KiB |  00m00s
+[241/297] fontconfig-devel-0:2.17.0-5.f 100% | 534.1 KiB/s | 189.1 KiB |  00m00s
+[242/297] fontconfig-0:2.17.0-5.fc44.x8 100% | 772.3 KiB/s | 278.8 KiB |  00m00s
+[243/297] default-fonts-core-sans-0:4.3 100% |  65.5 KiB/s |  29.2 KiB |  00m00s
+[244/297] fonts-filesystem-1:5.0.0-2.fc 100% |  20.0 KiB/s |   8.9 KiB |  00m00s
+[245/297] google-noto-fonts-common-0:20 100% |  64.5 KiB/s |  17.7 KiB |  00m00s
+[246/297] google-noto-sans-vf-fonts-0:2 100% | 741.8 KiB/s | 614.9 KiB |  00m01s
+[247/297] abattis-cantarell-vf-fonts-0: 100% |  96.1 KiB/s | 120.4 KiB |  00m01s
+[248/297] libXext-devel-0:1.3.6-5.fc44. 100% | 152.2 KiB/s |  85.2 KiB |  00m01s
+[249/297] lzo-devel-0:2.10-16.fc44.x86_ 100% |  77.7 KiB/s |  39.1 KiB |  00m01s
+[250/297] lzo-minilzo-0:2.10-16.fc44.x8 100% |  47.7 KiB/s |  24.3 KiB |  00m01s
+[251/297] perl-FileHandle-0:2.05-525.fc 100% |  26.7 KiB/s |  14.8 KiB |  00m01s
+[252/297] libblkid-devel-0:2.41.6-1.fc4 100% |  55.0 KiB/s |  23.9 KiB |  00m00s
+[253/297] xz-devel-1:5.8.2-2.fc44.x86_6 100% | 172.7 KiB/s |  67.0 KiB |  00m00s
+[254/297] libxml2-devel-0:2.12.10-6.fc4 100% |   1.2 MiB/s | 523.6 KiB |  00m00s
+[255/297] gcc-plugin-annobin-0:16.2.1-3 100% | 146.3 KiB/s |  62.3 KiB |  00m00s
+[256/297] annobin-docs-0:13.14-1.fc44.n 100% | 221.2 KiB/s |  86.7 KiB |  00m00s
+[257/297] pipewire-0:1.6.12-1.fc44.x86_ 100% | 454.0 KiB/s | 142.1 KiB |  00m00s
+[258/297] rtkit-0:0.11-70.fc44.x86_64   100% | 178.9 KiB/s |  55.3 KiB |  00m00s
+[259/297] annobin-plugin-gcc-0:13.14-1. 100% | 897.0 KiB/s | 684.4 KiB |  00m01s
+[260/297] polkit-0:127-2.fc44.2.x86_64  100% | 332.3 KiB/s | 171.8 KiB |  00m01s
+[261/297] duktape-0:2.7.0-11.fc44.x86_6 100% | 319.1 KiB/s | 172.0 KiB |  00m01s
+[262/297] libxkbcommon-0:1.13.1-2.fc44. 100% |   1.5 MiB/s | 185.8 KiB |  00m00s
+[263/297] kmod-libs-0:34.2-4.fc44.x86_6 100% | 221.4 KiB/s |  70.4 KiB |  00m00s
+[264/297] polkit-libs-0:127-2.fc44.2.x8 100% |  68.4 KiB/s |  72.8 KiB |  00m01s
+[265/297] xkeyboard-config-0:2.47-1.fc4 100% |   1.6 MiB/s |   1.0 MiB |  00m01s
+[266/297] qrencode-libs-0:4.1.1-12.fc44 100% | 148.0 KiB/s |  64.1 KiB |  00m00s
+[267/297] libbpf-2:1.6.3-2.fc44.x86_64  100% | 301.0 KiB/s | 199.3 KiB |  00m01s
+[268/297] dbus-1:1.16.4-2.fc44.x86_64   100% |  13.0 KiB/s |   7.5 KiB |  00m01s
+[269/297] dbus-broker-0:37-8.fc44.x86_6 100% | 524.4 KiB/s | 178.8 KiB |  00m00s
+[270/297] systemd-networkd-0:259.10-1.f 100% |   1.6 MiB/s | 798.4 KiB |  00m00s
+[271/297] systemd-resolved-0:259.10-1.f 100% | 442.8 KiB/s | 286.5 KiB |  00m01s
+[272/297] perl-NDBM_File-0:1.18-525.fc4 100% | 126.2 KiB/s |  21.8 KiB |  00m00s
+[273/297] systemd-pam-0:259.10-1.fc44.x 100% | 767.3 KiB/s | 440.4 KiB |  00m01s
+[274/297] icu-tzdata-0:2026f-1.fc44.noa 100% | 572.5 KiB/s | 198.1 KiB |  00m00s
+[275/297] dbus-common-1:1.16.4-2.fc44.n 100% |  22.8 KiB/s |  14.2 KiB |  00m01s
+[276/297] wireplumber-0:0.5.19-1.fc44.x 100% | 240.8 KiB/s | 144.5 KiB |  00m01s
+[277/297] wireplumber-libs-0:0.5.19-1.f 100% |   1.4 MiB/s | 472.8 KiB |  00m00s
+[278/297] pipewire-jack-audio-connectio 100% |  83.2 KiB/s |  12.1 KiB |  00m00s
+[279/297] pipewire-jack-audio-connectio 100% | 652.7 KiB/s | 152.1 KiB |  00m00s
+[280/297] pipewire-alsa-0:1.6.12-1.fc44 100% | 168.4 KiB/s |  64.3 KiB |  00m00s
+[281/297] pipewire-pulseaudio-0:1.6.12- 100% | 811.1 KiB/s | 225.5 KiB |  00m00s
+[282/297] pipewire-plugin-libcamera-0:1 100% | 291.8 KiB/s |  75.6 KiB |  00m00s
+[283/297] polkit-pkla-compat-0:0.1-32.f 100% |  90.3 KiB/s |  43.8 KiB |  00m00s
+[284/297] kmod-0:34.2-4.fc44.x86_64     100% | 356.2 KiB/s | 136.1 KiB |  00m00s
+[285/297] systemd-udev-0:259.10-1.fc44. 100% |   5.6 MiB/s |   2.7 MiB |  00m00s
+[286/297] kbd-misc-0:2.9.0-4.fc44.noarc 100% |   2.4 MiB/s |   1.7 MiB |  00m01s
+[287/297] kbd-0:2.9.0-4.fc44.x86_64     100% | 476.7 KiB/s | 389.0 KiB |  00m01s
+[288/297] kbd-legacy-0:2.9.0-4.fc44.noa 100% | 643.0 KiB/s | 581.3 KiB |  00m01s
+[289/297] libglvnd-egl-1:1.7.0-9.fc44.x 100% | 167.6 KiB/s |  37.2 KiB |  00m00s
+[290/297] libglvnd-gles-1:1.7.0-9.fc44. 100% | 166.3 KiB/s |  28.6 KiB |  00m00s
+[291/297] libcamera-0:0.7.2-2.fc44.x86_ 100% |   1.7 MiB/s | 744.9 KiB |  00m00s
+[292/297] libyuv-0:0-0.61.20260213git60 100% | 982.8 KiB/s | 209.3 KiB |  00m00s
+[293/297] mesa-libEGL-0:26.2.8-1.fc44.x 100% | 479.2 KiB/s | 141.4 KiB |  00m00s
+[294/297] numactl-libs-0:2.0.19-4.fc44. 100% | 104.4 KiB/s |  32.2 KiB |  00m00s
+[295/297] libwayland-client-0:1.26.0-1. 100% | 136.0 KiB/s |  35.5 KiB |  00m00s
+[296/297] lttng-ust-0:2.14.0-5.fc44.x86 100% | 409.0 KiB/s | 376.3 KiB |  00m01s
+[297/297] libcamera-ipa-0:0.7.2-2.fc44. 100% | 341.0 KiB/s | 182.8 KiB |  00m01s
+--------------------------------------------------------------------------------
+[297/297] Total                         100% |   5.4 MiB/s | 197.2 MiB |  00m37s
+Running transaction
+[  1/299] Verify package files          100% | 133.0   B/s | 297.0   B |  00m02s
+[  2/299] Prepare transaction           100% | 919.0   B/s | 297.0   B |  00m00s
+[  3/299] Installing xorg-x11-proto-dev 100% |   9.1 MiB/s |   1.8 MiB |  00m00s
+[  4/299] Installing dbus-libs-1:1.16.4 100% |   7.1 MiB/s | 358.6 KiB |  00m00s
+[  5/299] Installing libpng-2:1.6.59-1. 100% |  13.6 MiB/s | 250.9 KiB |  00m00s
+[  6/299] Installing libX11-xcb-0:1.8.1 100% | 270.9 KiB/s |  11.6 KiB |  00m00s
+[  7/299] Installing systemd-shared-0:2 100% | 151.5 MiB/s |   5.5 MiB |  00m00s
+[  8/299] Installing cmake-filesystem-0 100% | 203.6 KiB/s |   9.4 KiB |  00m00s
+[  9/299] Installing zlib-ng-compat-dev 100% |   4.6 MiB/s | 108.6 KiB |  00m00s
+[ 10/299] Installing libpng-devel-2:1.6 100% |   7.5 MiB/s | 911.7 KiB |  00m00s
+[ 11/299] Installing fonts-filesystem-1 100% |  64.1 KiB/s | 788.0   B |  00m00s
+[ 12/299] Installing libicu-0:77.1-4.fc 100% |  73.7 MiB/s |  36.6 MiB |  00m00s
+[ 13/299] Installing libglvnd-1:1.7.0-9 100% |  27.1 MiB/s | 527.8 KiB |  00m00s
+[ 14/299] Installing libjpeg-turbo-0:3. 100% |  42.1 MiB/s | 819.9 KiB |  00m00s
+[ 15/299] Installing libogg-2:1.3.6-2.f 100% |   1.8 MiB/s |  47.1 KiB |  00m00s
+[ 16/299] Installing libICE-0:1.1.2-4.f 100% |   3.0 MiB/s | 199.7 KiB |  00m00s
+[ 17/299] Installing make-1:4.4.1-12.fc 100% |  17.0 MiB/s |   1.8 MiB |  00m00s
+[ 18/299] Installing libSM-0:1.2.5-4.fc 100% |   2.4 MiB/s | 102.2 KiB |  00m00s
+[ 19/299] Installing libICE-devel-0:1.1 100% |  23.4 MiB/s | 263.4 KiB |  00m00s
+[ 20/299] Installing avahi-libs-0:0.9~r 100% |   4.4 MiB/s | 181.8 KiB |  00m00s
+[ 21/299] Installing polkit-libs-0:127- 100% |   5.6 MiB/s | 222.2 KiB |  00m00s
+[ 22/299] Installing lzo-0:2.10-16.fc44 100% |  15.7 MiB/s | 176.4 KiB |  00m00s
+[ 23/299] Installing libtextstyle-0:0.2 100% |  26.7 MiB/s | 382.8 KiB |  00m00s
+[ 24/299] Installing gettext-libs-0:0.2 100% |  28.5 MiB/s |   2.4 MiB |  00m00s
+[ 25/299] Installing graphite2-0:1.3.14 100% |   1.7 MiB/s | 193.6 KiB |  00m00s
+[ 26/299] Installing freetype-0:2.14.3- 100% |  25.0 MiB/s | 920.0 KiB |  00m00s
+[ 27/299] Installing harfbuzz-0:14.1.0- 100% |  29.0 MiB/s |   2.8 MiB |  00m00s
+[ 28/299] Installing libmpc-0:1.4.1-1.f 100% |   3.1 MiB/s | 170.4 KiB |  00m00s
+[ 29/299] Installing libfontenc-0:1.1.1 100% |   4.1 MiB/s |  75.5 KiB |  00m00s
+[ 30/299] Installing alsa-lib-0:1.2.16. 100% |  10.1 MiB/s |   1.5 MiB |  00m00s
+[ 31/299] Installing python3-libselinux 100% |  13.7 MiB/s | 632.8 KiB |  00m00s
+[ 32/299] Installing checkpolicy-0:3.11 100% |  47.3 MiB/s |   1.7 MiB |  00m00s
+[ 33/299] Installing libuuid-devel-0:2. 100% |   4.8 MiB/s |  43.9 KiB |  00m00s
+[ 34/299] Installing pixman-0:0.46.2-3. 100% |  20.1 MiB/s | 719.3 KiB |  00m00s
+[ 35/299] Installing pixman-devel-0:0.4 100% |   7.9 MiB/s |  56.9 KiB |  00m00s
+[ 36/299] Installing libXau-0:1.0.12-4. 100% |   8.1 MiB/s |  74.3 KiB |  00m00s
+[ 37/299] Installing libxcb-0:1.17.0-7. 100% |   2.9 MiB/s |   1.1 MiB |  00m00s
+[ 38/299] Installing opus-0:1.6-2.fc44. 100% |   9.0 MiB/s | 468.8 KiB |  00m00s
+[ 39/299] Installing xml-common-0:0.6.3 100% |   5.7 MiB/s |  81.1 KiB |  00m00s
+[ 40/299] Installing m4-0:1.4.21-1.fc44 100% |   8.0 MiB/s | 887.6 KiB |  00m00s
+[ 41/299] Installing libXau-devel-0:1.0 100% | 202.7 KiB/s |   9.1 KiB |  00m00s
+[ 42/299] Installing libxcb-devel-0:1.1 100% |  23.6 MiB/s |   3.0 MiB |  00m00s
+[ 43/299] Installing libSM-devel-0:1.2. 100% | 352.0 KiB/s |  19.7 KiB |  00m00s
+[ 44/299] Installing python3-libsemanag 100% |   5.7 MiB/s | 400.3 KiB |  00m00s
+[ 45/299] Installing libXfont2-0:2.0.10 100% |  17.5 MiB/s | 323.3 KiB |  00m00s
+[ 46/299] Installing libfontenc-devel-0 100% | 715.3 KiB/s |   5.7 KiB |  00m00s
+[ 47/299] Installing cpp-0:16.2.1-3.fc4 100% | 124.9 MiB/s |  42.6 MiB |  00m00s
+[ 48/299] Installing harfbuzz-gpu-0:14. 100% |   6.2 MiB/s |  88.5 KiB |  00m00s
+[ 49/299] Installing harfbuzz-icu-0:14. 100% | 167.6 KiB/s |  16.1 KiB |  00m00s
+[ 50/299] Installing harfbuzz-raster-0: 100% |  10.3 MiB/s | 210.6 KiB |  00m00s
+[ 51/299] Installing harfbuzz-vector-0: 100% |   7.6 MiB/s | 101.8 KiB |  00m00s
+[ 52/299] Installing graphite2-devel-0: 100% |   3.5 MiB/s |  50.8 KiB |  00m00s
+[ 53/299] Installing flac-libs-0:1.5.0- 100% |  21.2 MiB/s | 630.1 KiB |  00m00s
+[ 54/299] Installing libvorbis-1:1.3.7- 100% |  19.1 MiB/s | 839.6 KiB |  00m00s
+[ 55/299] Installing libyuv-0:0-0.61.20 100% |  14.9 MiB/s | 685.3 KiB |  00m00s
+[ 56/299] Installing libicu-devel-0:77. 100% |  54.7 MiB/s |   5.1 MiB |  00m00s
+[ 57/299] Installing abattis-cantarell- 100% |   4.4 MiB/s | 194.4 KiB |  00m00s
+[ 58/299] Installing libwayland-client- 100% |   5.5 MiB/s |  67.2 KiB |  00m00s
+[ 59/299] Installing numactl-libs-0:2.0 100% |   2.6 MiB/s |  57.7 KiB |  00m00s
+[ 60/299] Installing lttng-ust-0:2.14.0 100% |   9.8 MiB/s |   1.3 MiB |  00m00s
+[ 61/299] Installing kbd-misc-0:2.9.0-4 100% |   8.3 MiB/s |   2.5 MiB |  00m00s
+[ 62/299] Installing kbd-legacy-0:2.9.0 100% |  10.5 MiB/s | 610.1 KiB |  00m00s
+[ 63/299] Installing kbd-0:2.9.0-4.fc44 100% |   7.2 MiB/s |   1.5 MiB |  00m00s
+[ 64/299] Installing kmod-0:34.2-4.fc44 100% | 598.9 KiB/s | 256.9 KiB |  00m00s
+>>> Running sysusers scriptlet: dbus-common-1:1.16.4-2.fc44.noarch
+>>> Finished sysusers scriptlet: dbus-common-1:1.16.4-2.fc44.noarch
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'dbus' with GID 81.
+>>> Creating user 'dbus' (System Message Bus) with UID 81 and GID 81.
+>>> 
+[ 65/299] Installing dbus-common-1:1.16 100% | 122.1 KiB/s |  13.6 KiB |  00m00s
+>>> Running sysusers scriptlet: dbus-broker-0:37-8.fc44.x86_64
+>>> Finished sysusers scriptlet: dbus-broker-0:37-8.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> 
+[ 66/299] Installing dbus-broker-0:37-8 100% |   3.1 MiB/s | 397.5 KiB |  00m00s
+[ 67/299] Installing dbus-1:1.16.4-2.fc 100% |   1.6 KiB/s | 124.0   B |  00m00s
+[ 68/299] Installing libbpf-2:1.6.3-2.f 100% |  14.4 MiB/s | 443.5 KiB |  00m00s
+[ 69/299] Installing kmod-libs-0:34.2-4 100% |  10.5 MiB/s | 140.1 KiB |  00m00s
+[ 70/299] Installing xkeyboard-config-0 100% |  54.3 MiB/s |   6.5 MiB |  00m00s
+[ 71/299] Installing duktape-0:2.7.0-11 100% |  33.9 MiB/s | 625.6 KiB |  00m00s
+[ 72/299] Installing annobin-docs-0:13. 100% |   8.9 MiB/s | 100.5 KiB |  00m00s
+[ 73/299] Installing xz-devel-1:5.8.2-2 100% |  10.7 MiB/s | 262.6 KiB |  00m00s
+[ 74/299] Installing libxml2-devel-0:2. 100% |  46.2 MiB/s |   3.4 MiB |  00m00s
+[ 75/299] Installing libblkid-devel-0:2 100% |   1.0 MiB/s |  46.0 KiB |  00m00s
+[ 76/299] Installing lzo-minilzo-0:2.10 100% |   1.3 MiB/s |  37.8 KiB |  00m00s
+[ 77/299] Installing lzo-devel-0:2.10-1 100% |   8.4 MiB/s | 215.3 KiB |  00m00s
+[ 78/299] Installing google-noto-fonts- 100% |   1.5 MiB/s |  18.5 KiB |  00m00s
+[ 79/299] Installing google-noto-sans-v 100% |  49.7 MiB/s |   1.4 MiB |  00m00s
+[ 80/299] Installing default-fonts-core 100% |   1.0 MiB/s |  18.2 KiB |  00m00s
+[ 81/299] Installing fontconfig-0:2.17. 100% | 592.1 KiB/s | 795.8 KiB |  00m01s
+[ 82/299] Installing sysprof-capture-de 100% |   4.0 MiB/s | 816.6 KiB |  00m00s
+[ 83/299] Installing pcre2-utf32-0:10.4 100% |  25.6 MiB/s | 627.9 KiB |  00m00s
+[ 84/299] Installing pcre2-utf16-0:10.4 100% |   5.5 MiB/s | 660.0 KiB |  00m00s
+[ 85/299] Installing pcre2-devel-0:10.4 100% |  21.5 MiB/s |   2.1 MiB |  00m00s
+[ 86/299] Installing libsepol-devel-0:3 100% |   7.0 MiB/s | 128.2 KiB |  00m00s
+[ 87/299] Installing libselinux-devel-0 100% |   8.5 MiB/s | 156.6 KiB |  00m00s
+[ 88/299] Installing libmount-devel-0:2 100% |   5.9 MiB/s |  66.5 KiB |  00m00s
+[ 89/299] Installing libffi-devel-0:3.5 100% |   2.7 MiB/s |  35.6 KiB |  00m00s
+[ 90/299] Installing kernel-headers-0:7 100% |  13.3 MiB/s |   7.2 MiB |  00m01s
+[ 91/299] Installing glibc-devel-0:2.43 100% |  12.7 MiB/s |   2.4 MiB |  00m00s
+[ 92/299] Installing libxcrypt-devel-0: 100% | 574.2 KiB/s |  33.3 KiB |  00m00s
+[ 93/299] Installing liblerc-0:4.3.0-1. 100% |  17.5 MiB/s | 662.7 KiB |  00m00s
+[ 94/299] Installing llvm-filesystem-0: 100% |  88.5 KiB/s |   1.1 KiB |  00m00s
+[ 95/299] Installing llvm-libs-0:22.1.8 100% |  72.6 MiB/s | 140.5 MiB |  00m02s
+[ 96/299] Installing gettext-envsubst-0 100% |   1.1 MiB/s |  88.9 KiB |  00m00s
+[ 97/299] Installing gettext-runtime-0: 100% |   7.7 MiB/s | 748.8 KiB |  00m00s
+[ 98/299] Installing gettext-0:0.26-5.f 100% |  28.7 MiB/s |  12.9 MiB |  00m00s
+[ 99/299] Installing gettext-common-dev 100% |   3.2 MiB/s | 593.7 KiB |  00m00s
+[100/299] Installing gettext-devel-0:0. 100% |   2.6 MiB/s |   1.5 MiB |  00m01s
+[101/299] Installing mesa-filesystem-0: 100% | 268.3 KiB/s |   4.3 KiB |  00m00s
+[102/299] Installing spirv-tools-libs-0 100% |  59.8 MiB/s |   6.1 MiB |  00m00s
+[103/299] Installing lm_sensors-libs-0: 100% |   4.0 MiB/s |  86.8 KiB |  00m00s
+[104/299] Installing libxshmfence-0:1.3 100% | 537.7 KiB/s |  13.4 KiB |  00m00s
+[105/299] Installing hwdata-0:0.413-1.f 100% |  29.6 MiB/s |  10.2 MiB |  00m00s
+[106/299] Installing libpciaccess-0:0.1 100% |   3.2 MiB/s |  49.8 KiB |  00m00s
+[107/299] Installing libdrm-0:2.4.134-1 100% |  14.3 MiB/s | 409.7 KiB |  00m00s
+[108/299] Installing mesa-libgbm-0:26.2 100% |   1.5 MiB/s |  20.4 KiB |  00m00s
+[109/299] Installing mesa-dri-drivers-0 100% | 116.6 MiB/s |  53.3 MiB |  00m00s
+[110/299] Installing libpciaccess-devel 100% | 417.9 KiB/s |  15.9 KiB |  00m00s
+[111/299] Installing ncurses-0:6.6-1.fc 100% |   4.2 MiB/s | 618.0 KiB |  00m00s
+[112/299] Installing libasyncns-0:0.8-3 100% |   4.6 MiB/s |  56.8 KiB |  00m00s
+[113/299] Installing python3-packaging- 100% |  15.1 MiB/s | 619.9 KiB |  00m00s
+[114/299] Installing glib2-devel-0:2.88 100% |  79.2 MiB/s |  15.8 MiB |  00m00s
+[115/299] Installing libwebp-0:1.6.0-3. 100% |  27.9 MiB/s | 972.1 KiB |  00m00s
+[116/299] Installing jbigkit-libs-0:2.1 100% |   6.8 MiB/s | 119.2 KiB |  00m00s
+[117/299] Installing libtiff-0:4.7.2-3. 100% |  18.2 MiB/s | 650.8 KiB |  00m00s
+[118/299] Installing spandsp-0:0.0.6-22 100% |  12.1 MiB/s | 858.4 KiB |  00m00s
+[119/299] Installing systemd-devel-0:25 100% |  12.6 MiB/s | 750.8 KiB |  00m00s
+[120/299] Installing glfw-1:3.4-6.fc44. 100% | 645.7 KiB/s | 387.4 KiB |  00m01s
+[121/299] Installing bzip2-devel-0:1.0. 100% |  13.2 MiB/s | 310.7 KiB |  00m00s
+[122/299] Installing brotli-0:1.2.1-1.f 100% | 489.7 KiB/s |  34.3 KiB |  00m00s
+[123/299] Installing brotli-devel-0:1.2 100% |   3.5 MiB/s |  68.2 KiB |  00m00s
+[124/299] Installing libatomic-0:16.2.1 100% |   2.0 MiB/s |  46.7 KiB |  00m00s
+[125/299] Installing gcc-0:16.2.1-3.fc4 100% | 102.3 MiB/s | 121.8 MiB |  00m01s
+[126/299] Installing libX11-common-0:1. 100% |   4.8 MiB/s |   1.2 MiB |  00m00s
+[127/299] Installing libX11-0:1.8.13-3. 100% |  31.3 MiB/s |   1.3 MiB |  00m00s
+[128/299] Installing libX11-devel-0:1.8 100% |  11.2 MiB/s |   1.1 MiB |  00m00s
+[129/299] Installing libXext-0:1.3.6-5. 100% |   3.9 MiB/s |  91.1 KiB |  00m00s
+[130/299] Installing libXfixes-0:6.0.1- 100% |   1.6 MiB/s |  35.4 KiB |  00m00s
+[131/299] Installing libXfixes-devel-0: 100% | 412.3 KiB/s |   9.9 KiB |  00m00s
+[132/299] Installing libXrender-0:0.9.1 100% |   1.2 MiB/s |  51.2 KiB |  00m00s
+[133/299] Installing cairo-0:1.18.6-1.f 100% |  67.7 MiB/s |   1.8 MiB |  00m00s
+[134/299] Installing libXrender-devel-0 100% |   3.6 MiB/s |  51.0 KiB |  00m00s
+[135/299] Installing mesa-libEGL-0:26.2 100% |  11.1 MiB/s | 399.4 KiB |  00m00s
+[136/299] Installing libglvnd-egl-1:1.7 100% |   3.3 MiB/s |  70.2 KiB |  00m00s
+[137/299] Installing libglvnd-gles-1:1. 100% |   3.1 MiB/s |  99.1 KiB |  00m00s
+[138/299] Installing libcamera-0:0.7.2- 100% |  20.2 MiB/s |   2.2 MiB |  00m00s
+[139/299] Installing harfbuzz-cairo-0:1 100% |   4.7 MiB/s |  52.9 KiB |  00m00s
+[140/299] Installing libXcursor-0:1.2.3 100% |   2.6 MiB/s |  55.0 KiB |  00m00s
+[141/299] Installing libXdamage-0:1.1.6 100% |   2.5 MiB/s |  41.1 KiB |  00m00s
+[142/299] Installing libXxf86vm-0:1.1.6 100% | 942.7 KiB/s |  26.4 KiB |  00m00s
+[143/299] Installing mesa-libGL-0:26.2. 100% |  28.2 MiB/s | 375.2 KiB |  00m00s
+[144/299] Installing libglvnd-glx-1:1.7 100% |  28.0 MiB/s | 602.4 KiB |  00m00s
+[145/299] Installing libGLEW-0:2.2.0-12 100% |   1.0 MiB/s | 761.3 KiB |  00m01s
+[146/299] Installing libXext-devel-0:1. 100% | 997.7 KiB/s | 109.8 KiB |  00m00s
+[147/299] Installing fontconfig-devel-0 100% |   1.5 MiB/s | 159.4 KiB |  00m00s
+[148/299] Installing cairo-devel-0:1.18 100% |  11.4 MiB/s |   2.3 MiB |  00m00s
+[149/299] Installing harfbuzz-devel-0:1 100% |   7.6 MiB/s |   6.1 MiB |  00m01s
+[150/299] Installing freetype-devel-0:2 100% |  18.2 MiB/s |   8.6 MiB |  00m00s
+[151/299] Installing libXfont2-devel-0: 100% |  45.4 KiB/s |   6.0 KiB |  00m00s
+[152/299] Installing libXcomposite-0:0. 100% | 194.0 KiB/s |  41.9 KiB |  00m00s
+[153/299] Installing libXt-0:1.3.1-4.fc 100% |   5.0 MiB/s | 438.9 KiB |  00m00s
+[154/299] Installing bluez-libs-0:5.88- 100% |   3.2 MiB/s | 203.3 KiB |  00m00s
+[155/299] Installing python3-libdnf5-0: 100% |  28.5 MiB/s |  10.5 MiB |  00m00s
+[156/299] Installing python3-setools-0: 100% |  10.2 MiB/s |   2.9 MiB |  00m00s
+[157/299] Installing python3-audit-0:4. 100% |   2.1 MiB/s | 297.3 KiB |  00m00s
+[158/299] Installing libseccomp-0:2.6.1 100% | 280.4 KiB/s | 224.0 KiB |  00m01s
+>>> Running sysusers scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'empower' with GID 999.
+>>> 
+>>> Running sysusers scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'systemd-journal' with GID 190.
+>>> 
+>>> Running sysusers scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'systemd-oom' with GID 998.
+>>> Creating user 'systemd-oom' (systemd Userspace OOM Killer) with UID 998 and GID 998.
+>>> 
+[159/299] Installing systemd-0:259.10-1 100% |   6.4 MiB/s |  13.1 MiB |  00m02s
+>>> Running %post scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Finished %post scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> 
+[160/299] Installing device-mapper-0:1. 100% |   1.6 MiB/s | 350.3 KiB |  00m00s
+[161/299] Installing device-mapper-libs 100% |   2.7 MiB/s | 431.3 KiB |  00m00s
+[162/299] Installing cryptsetup-libs-0: 100% |   3.9 MiB/s |   3.1 MiB |  00m01s
+>>> Running sysusers scriptlet: polkit-0:127-2.fc44.2.x86_64
+>>> Finished sysusers scriptlet: polkit-0:127-2.fc44.2.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'polkitd' with GID 114.
+>>> Creating user 'polkitd' (User for polkitd) with UID 114 and GID 114.
+>>> 
+[163/299] Installing polkit-0:127-2.fc4 100% | 678.6 KiB/s | 504.9 KiB |  00m01s
+>>> Running sysusers scriptlet: rtkit-0:0.11-70.fc44.x86_64
+>>> Finished sysusers scriptlet: rtkit-0:0.11-70.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'rtkit' with GID 997.
+>>> Creating user 'rtkit' (RealtimeKit) with UID 997 and GID 997.
+>>> 
+[164/299] Installing rtkit-0:0.11-70.fc 100% | 587.0 KiB/s | 140.9 KiB |  00m00s
+>>> Running %post scriptlet: rtkit-0:0.11-70.fc44.x86_64
+>>> Finished %post scriptlet: rtkit-0:0.11-70.fc44.x86_64
+>>> Scriptlet output:
+>>> Created symlink '/etc/systemd/system/graphical.target.wants/rtkit-daemon.service' → '/usr/lib/systemd/system/rtkit-daemon.service'.
+>>> 
+[165/299] Installing xen-licenses-0:4.2 100% |   2.7 MiB/s | 300.8 KiB |  00m00s
+[166/299] Installing python3-distro-0:1 100% |   1.2 MiB/s | 214.9 KiB |  00m00s
+[167/299] Installing python3-policycore 100% |  20.8 MiB/s |   5.9 MiB |  00m00s
+[168/299] Installing policycoreutils-py 100% |   1.2 MiB/s |  98.2 KiB |  00m00s
+[169/299] Installing policycoreutils-de 100% |   4.4 MiB/s | 344.3 KiB |  00m00s
+[170/299] Installing selinux-policy-dev 100% |  39.7 MiB/s |  23.3 MiB |  00m01s
+[171/299] Installing qubes-db-libs-0:4. 100% | 194.8 KiB/s |  24.0 KiB |  00m00s
+[172/299] Installing libnl3-0:3.12.0-3. 100% |   7.9 MiB/s |   1.1 MiB |  00m00s
+[173/299] Installing e2fsprogs-libs-0:1 100% |   4.6 MiB/s | 556.7 KiB |  00m00s
+[174/299] Installing xen-libs-0:4.21.2- 100% |   7.8 MiB/s |   1.9 MiB |  00m00s
+[175/299] Installing qubes-libvchan-xen 100% | 189.5 KiB/s |  19.9 KiB |  00m00s
+[176/299] Installing qubes-core-agent-s 100% |  15.9 KiB/s | 259.6 KiB |  00m16s
+>>> Running %post scriptlet: qubes-core-agent-selinux-0:4.3.48-1.fc44.noarch
+>>> Finished %post scriptlet: qubes-core-agent-selinux-0:4.3.48-1.fc44.noarch
+>>> Scriptlet output:
+>>> unshare: unshare failed: Operation not permitted
+>>> 
+[177/299] Installing abseil-cpp-0:20260 100% |   6.0 MiB/s |   2.6 MiB |  00m00s
+[178/299] Installing webrtc-audio-proce 100% |   9.6 MiB/s |   1.1 MiB |  00m00s
+[179/299] Installing mpg123-libs-0:1.32 100% |   4.5 MiB/s | 828.3 KiB |  00m00s
+[180/299] Installing lame-libs-0:3.100- 100% |  11.3 MiB/s |   1.2 MiB |  00m00s
+[181/299] Installing gsm-0:1.0.24-2.fc4 100% | 810.9 KiB/s |  67.3 KiB |  00m00s
+[182/299] Installing libsndfile-0:1.2.2 100% |   6.4 MiB/s | 555.4 KiB |  00m00s
+[183/299] Installing pulseaudio-libs-0: 100% |  10.2 MiB/s |   3.4 MiB |  00m00s
+[184/299] Installing pulseaudio-libs-gl 100% | 208.6 KiB/s |  20.4 KiB |  00m00s
+[185/299] Installing libsbc-0:2.1-2.fc4 100% |   1.5 MiB/s |  94.4 KiB |  00m00s
+[186/299] Installing libldac-0:2.0.2.3- 100% |   1.2 MiB/s |  80.0 KiB |  00m00s
+[187/299] Installing liblc3-0:1.1.3-7.f 100% |   2.5 MiB/s | 175.7 KiB |  00m00s
+[188/299] Installing libebur128-0:1.2.6 100% | 534.1 KiB/s |  40.6 KiB |  00m00s
+[189/299] Installing fftw-libs-single-0 100% |  21.9 MiB/s |   3.6 MiB |  00m00s
+[190/299] Installing fdk-aac-free-0:2.0 100% |   7.2 MiB/s | 629.8 KiB |  00m00s
+[191/299] Installing pipewire-libs-0:1. 100% |  17.0 MiB/s |   9.8 MiB |  00m01s
+[192/299] Installing wireplumber-libs-0 100% |   7.9 MiB/s |   1.5 MiB |  00m00s
+[193/299] Installing wireplumber-0:0.5. 100% |   3.1 MiB/s | 533.2 KiB |  00m00s
+[194/299] Installing pipewire-jack-audi 100% |   3.5 MiB/s | 522.8 KiB |  00m00s
+[195/299] Installing pipewire-jack-audi 100% |   3.5 KiB/s | 312.0   B |  00m00s
+[196/299] Installing groff-base-0:1.23. 100% |   9.4 MiB/s |   3.9 MiB |  00m00s
+[197/299] Installing perl-Digest-0:1.20 100% | 788.8 KiB/s |  37.1 KiB |  00m00s
+[198/299] Installing perl-B-0:1.89-525. 100% |   6.4 MiB/s | 504.4 KiB |  00m00s
+[199/299] Installing perl-FileHandle-0: 100% | 134.2 KiB/s |   9.8 KiB |  00m00s
+[200/299] Installing perl-Digest-MD5-0: 100% | 731.7 KiB/s |  61.5 KiB |  00m00s
+[201/299] Installing perl-Data-Dumper-0 100% | 747.9 KiB/s | 117.4 KiB |  00m00s
+[202/299] Installing perl-libnet-0:3.17 100% |   1.6 MiB/s | 299.1 KiB |  00m00s
+[203/299] Installing perl-Unicode-Norma 100% |   4.0 MiB/s | 488.3 KiB |  00m00s
+[204/299] Installing perl-MIME-Base32-0 100% | 518.8 KiB/s |  32.2 KiB |  00m00s
+[205/299] Installing perl-URI-0:5.36-1. 100% |   2.0 MiB/s | 289.5 KiB |  00m00s
+[206/299] Installing perl-IO-Socket-IP- 100% |   1.5 MiB/s | 102.2 KiB |  00m00s
+[207/299] Installing perl-AutoLoader-0: 100% | 437.4 KiB/s |  21.0 KiB |  00m00s
+[208/299] Installing perl-IO-Socket-SSL 100% |  10.3 MiB/s | 727.6 KiB |  00m00s
+[209/299] Installing perl-locale-0:1.13 100% | 148.7 KiB/s |   6.5 KiB |  00m00s
+[210/299] Installing perl-Net-SSLeay-0: 100% |  11.1 MiB/s |   1.3 MiB |  00m00s
+[211/299] Installing perl-Pod-Escapes-1 100% | 551.6 KiB/s |  25.9 KiB |  00m00s
+[212/299] Installing perl-File-Path-0:2 100% |   1.3 MiB/s |  64.5 KiB |  00m00s
+[213/299] Installing perl-Time-Local-2: 100% |   1.4 MiB/s |  70.6 KiB |  00m00s
+[214/299] Installing perl-Time-HiRes-4: 100% |   1.7 MiB/s | 117.7 KiB |  00m00s
+[215/299] Installing perl-if-0:0.61.000 100% | 152.2 KiB/s |   6.2 KiB |  00m00s
+[216/299] Installing perl-Text-Tabs+Wra 100% | 351.5 KiB/s |  23.9 KiB |  00m00s
+[217/299] Installing perl-HTTP-Tiny-0:0 100% |   1.9 MiB/s | 164.5 KiB |  00m00s
+[218/299] Installing perl-IPC-Open3-0:1 100% | 459.4 KiB/s |  28.5 KiB |  00m00s
+[219/299] Installing perl-File-Temp-1:0 100% |   1.5 MiB/s | 165.5 KiB |  00m00s
+[220/299] Installing perl-POSIX-0:2.23- 100% |   1.9 MiB/s | 230.6 KiB |  00m00s
+[221/299] Installing perl-Pod-Simple-1: 100% |   4.6 MiB/s | 574.9 KiB |  00m00s
+[222/299] Installing perl-Class-Struct- 100% | 439.8 KiB/s |  25.9 KiB |  00m00s
+[223/299] Installing perl-Term-Cap-0:1. 100% | 566.3 KiB/s |  30.6 KiB |  00m00s
+[224/299] Installing perl-Term-ANSIColo 100% |   1.1 MiB/s |  99.2 KiB |  00m00s
+[225/299] Installing perl-Pod-Perldoc-0 100% |   1.9 MiB/s | 169.2 KiB |  00m00s
+[226/299] Installing perl-podlators-1:6 100% |   2.2 MiB/s | 321.7 KiB |  00m00s
+[227/299] Installing perl-SelectSaver-0 100% |  11.8 KiB/s |   2.6 KiB |  00m00s
+[228/299] Installing perl-File-stat-0:1 100% | 192.5 KiB/s |  13.1 KiB |  00m00s
+[229/299] Installing perl-Socket-4:2.04 100% |   1.3 MiB/s | 123.8 KiB |  00m00s
+[230/299] Installing perl-Symbol-0:1.09 100% | 125.1 KiB/s |   7.3 KiB |  00m00s
+[231/299] Installing perl-Pod-Usage-4:2 100% | 945.1 KiB/s |  87.9 KiB |  00m00s
+[232/299] Installing perl-IO-0:1.55-525 100% |   1.3 MiB/s | 151.5 KiB |  00m00s
+[233/299] Installing perl-overloading-0 100% |  66.3 KiB/s |   5.6 KiB |  00m00s
+[234/299] Installing perl-mro-0:1.29-52 100% | 531.8 KiB/s |  42.5 KiB |  00m00s
+[235/299] Installing perl-base-0:2.27-5 100% | 216.4 KiB/s |  13.0 KiB |  00m00s
+[236/299] Installing perl-Fcntl-0:1.20- 100% | 498.0 KiB/s |  49.8 KiB |  00m00s
+[237/299] Installing perl-Text-ParseWor 100% | 182.3 KiB/s |  14.6 KiB |  00m00s
+[238/299] Installing perl-Getopt-Long-1 100% |   1.5 MiB/s | 147.2 KiB |  00m00s
+[239/299] Installing perl-Storable-1:3. 100% |   2.3 MiB/s | 236.7 KiB |  00m00s
+[240/299] Installing perl-overload-0:1. 100% |   1.3 MiB/s |  72.0 KiB |  00m00s
+[241/299] Installing perl-Getopt-Std-0: 100% | 235.2 KiB/s |  11.8 KiB |  00m00s
+[242/299] Installing perl-vars-0:1.05-5 100% |  53.8 KiB/s |   4.3 KiB |  00m00s
+[243/299] Installing perl-File-Basename 100% | 197.2 KiB/s |  14.6 KiB |  00m00s
+[244/299] Installing perl-MIME-Base64-0 100% | 311.0 KiB/s |  44.2 KiB |  00m00s
+[245/299] Installing perl-Errno-0:1.38- 100% | 183.6 KiB/s |   8.8 KiB |  00m00s
+[246/299] Installing perl-parent-1:0.24 100% | 267.5 KiB/s |  11.0 KiB |  00m00s
+[247/299] Installing perl-Scalar-List-U 100% |   1.6 MiB/s | 148.5 KiB |  00m00s
+[248/299] Installing perl-constant-0:1. 100% | 480.5 KiB/s |  27.4 KiB |  00m00s
+[249/299] Installing perl-Carp-0:1.54-5 100% | 131.8 KiB/s |  47.7 KiB |  00m00s
+[250/299] Installing perl-Encode-4:3.21 100% |  15.6 MiB/s |   4.7 MiB |  00m00s
+[251/299] Installing perl-DynaLoader-0: 100% | 878.1 KiB/s |  32.5 KiB |  00m00s
+[252/299] Installing perl-PathTools-0:3 100% |   1.3 MiB/s | 184.4 KiB |  00m00s
+[253/299] Installing perl-Exporter-0:5. 100% | 646.1 KiB/s |  55.6 KiB |  00m00s
+[254/299] Installing perl-libs-4:5.42.3 100% |  21.9 MiB/s |  11.7 MiB |  00m01s
+[255/299] Installing perl-interpreter-4 100% |   1.3 MiB/s | 120.5 KiB |  00m00s
+[256/299] Installing perl-threads-1:2.4 100% |   1.2 MiB/s | 117.0 KiB |  00m00s
+[257/299] Installing perl-threads-share 100% | 640.1 KiB/s |  85.8 KiB |  00m00s
+[258/299] Installing perl-Thread-Queue- 100% | 353.1 KiB/s |  30.4 KiB |  00m00s
+[259/299] Installing perl-File-Compare- 100% |  79.0 KiB/s |   6.2 KiB |  00m00s
+[260/299] Installing perl-File-Copy-0:2 100% | 360.8 KiB/s |  20.2 KiB |  00m00s
+[261/299] Installing perl-File-Find-0:1 100% | 531.6 KiB/s |  42.5 KiB |  00m00s
+[262/299] Installing autoconf-0:2.72-10 100% |  12.8 MiB/s |   2.8 MiB |  00m00s
+[263/299] Installing automake-0:1.18.1- 100% |   6.3 MiB/s |   1.8 MiB |  00m00s
+[264/299] Installing xorg-x11-util-macr 100% |   2.0 MiB/s | 174.1 KiB |  00m00s
+[265/299] Installing xorg-x11-server-de 100% |   2.7 MiB/s |   1.2 MiB |  00m00s
+[266/299] Installing libtool-0:2.5.4-10 100% |  26.4 MiB/s |   2.7 MiB |  00m00s
+[267/299] Installing libtool-ltdl-devel 100% |   9.9 MiB/s | 862.1 KiB |  00m00s
+[268/299] Installing perl-NDBM_File-0:1 100% |  59.7 KiB/s |  29.5 KiB |  00m00s
+>>> Running sysusers scriptlet: pipewire-0:1.6.12-1.fc44.x86_64
+>>> Finished sysusers scriptlet: pipewire-0:1.6.12-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'pipewire' with GID 996.
+>>> Creating user 'pipewire' (PipeWire System Daemon) with UID 996 and GID 996.
+>>> 
+[269/299] Installing pipewire-0:1.6.12- 100% |   1.8 MiB/s | 469.9 KiB |  00m00s
+>>> Running %post scriptlet: pipewire-0:1.6.12-1.fc44.x86_64
+>>> Finished %post scriptlet: pipewire-0:1.6.12-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Created symlink '/etc/systemd/user/sockets.target.wants/pipewire.socket' → '/usr/lib/systemd/user/pipewire.socket'.
+>>> 
+[270/299] Installing pipewire-devel-0:1 100% |   2.2 MiB/s |   1.0 MiB |  00m00s
+[271/299] Installing pipewire-alsa-0:1. 100% | 766.8 KiB/s | 159.5 KiB |  00m00s
+[272/299] Installing pipewire-pulseaudi 100% |   1.5 MiB/s | 472.3 KiB |  00m00s
+>>> Running %post scriptlet: pipewire-pulseaudio-0:1.6.12-1.fc44.x86_64
+>>> Finished %post scriptlet: pipewire-pulseaudio-0:1.6.12-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Created symlink '/etc/systemd/user/sockets.target.wants/pipewire-pulse.socket' → '/usr/lib/systemd/user/pipewire-pulse.socket'.
+>>> 
+[273/299] Installing pipewire-plugin-li 100% |   1.7 MiB/s | 143.4 KiB |  00m00s
+[274/299] Installing pulseaudio-libs-de 100% |  21.1 MiB/s |   4.8 MiB |  00m00s
+[275/299] Installing qubes-core-qrexec- 100% |  10.2 KiB/s | 108.4 KiB |  00m11s
+[276/299] Installing qubes-libvchan-xen 100% |  65.0 KiB/s |   3.9 KiB |  00m00s
+[277/299] Installing xen-devel-0:4.21.2 100% |   6.5 MiB/s |   1.4 MiB |  00m00s
+[278/299] Installing qubes-db-devel-0:4 100% | 209.2 KiB/s |   9.6 KiB |  00m00s
+[279/299] Installing polkit-pkla-compat 100% | 144.0 KiB/s |  93.7 KiB |  00m01s
+>>> Running sysusers scriptlet: systemd-udev-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-udev-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'systemd-coredump' with GID 995.
+>>> Creating user 'systemd-coredump' (systemd Core Dumper) with UID 995 and GID 995.
+>>> 
+>>> Running sysusers scriptlet: systemd-udev-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-udev-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'systemd-timesync' with GID 994.
+>>> Creating user 'systemd-timesync' (systemd Time Synchronization) with UID 994 and GID 994.
+>>> 
+[280/299] Installing systemd-udev-0:259 100% |   3.8 MiB/s |  13.2 MiB |  00m03s
+>>> Running %post scriptlet: systemd-udev-0:259.10-1.fc44.x86_64
+>>> Finished %post scriptlet: systemd-udev-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to preset unit: Unit systemd-tmpfiles-clear.service does not exist
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/remote-cryptsetup.target' → '/usr/lib/systemd/system/remote-cryptsetup.target'.
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/remote-veritysetup.target' → '/usr/lib/systemd/system/remote-veritysetup.target'.
+>>> Created symlink '/etc/systemd/system/systemd-homed.service.wants/systemd-homed-activate.service' → '/usr/lib/systemd/system/systemd-homed-activate.service'.
+>>> Created symlink '/etc/systemd/system/dbus-org.freedesktop.home1.service' → '/usr/lib/systemd/system/systemd-homed.service'.
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/systemd-homed.service' → '/usr/lib/systemd/system/systemd-homed.service'.
+>>> Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-network-generator.service' → '/usr/lib/systemd/system/systemd-network-generator.service'.
+>>> Created symlink '/etc/systemd/system/dbus-org.freedesktop.oom1.service' → '/usr/lib/systemd/system/systemd-oomd.service'.
+>>> Created symlink '/etc/systemd/system/multi-user.target.wants/systemd-oomd.service' → '/usr/lib/systemd/system/systemd-oomd.service'.
+>>> Created symlink '/etc/systemd/system/sockets.target.wants/systemd-oomd.socket' → '/usr/lib/systemd/system/systemd-oomd.socket'.
+>>> Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-pstore.service' → '/usr/lib/systemd/system/systemd-pstore.service'.
+>>> 
+>>> Running sysusers scriptlet: systemd-networkd-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-networkd-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'systemd-network' with GID 192.
+>>> Creating user 'systemd-network' (systemd Network Management) with UID 192 and GID 192.
+>>> 
+[281/299] Installing systemd-networkd-0 100% |   3.6 MiB/s |   2.3 MiB |  00m01s
+>>> Running sysusers scriptlet: systemd-resolved-0:259.10-1.fc44.x86_64
+>>> Finished sysusers scriptlet: systemd-resolved-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> Creating group 'systemd-resolve' with GID 193.
+>>> Creating user 'systemd-resolve' (systemd Resolver) with UID 193 and GID 193.
+>>> 
+[282/299] Installing systemd-resolved-0 100% |   2.2 MiB/s | 659.7 KiB |  00m00s
+>>> Running %post scriptlet: systemd-resolved-0:259.10-1.fc44.x86_64
+>>> Finished %post scriptlet: systemd-resolved-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Created symlink '/etc/systemd/system/dbus-org.freedesktop.resolve1.service' → '/usr/lib/systemd/system/systemd-resolved.service'.
+>>> Created symlink '/etc/systemd/system/sysinit.target.wants/systemd-resolved.service' → '/usr/lib/systemd/system/systemd-resolved.service'.
+>>> Created symlink '/etc/systemd/system/sockets.target.wants/systemd-resolved-varlink.socket' → '/usr/lib/systemd/system/systemd-resolved-varlink.socket'.
+>>> Created symlink '/etc/systemd/system/sockets.target.wants/systemd-resolved-monitor.socket' → '/usr/lib/systemd/system/systemd-resolved-monitor.socket'.
+>>> 
+[283/299] Installing systemd-pam-0:259. 100% |   6.0 MiB/s |   1.2 MiB |  00m00s
+[284/299] Installing libXt-devel-0:1.3. 100% |   4.6 MiB/s |   1.7 MiB |  00m00s
+[285/299] Installing libXcomposite-deve 100% |  55.3 KiB/s |  10.1 KiB |  00m00s
+[286/299] Installing libXdamage-devel-0 100% |  53.8 KiB/s |   3.1 KiB |  00m00s
+[287/299] Installing libXcursor-devel-0 100% | 372.2 KiB/s |  30.5 KiB |  00m00s
+[288/299] Installing libcamera-ipa-0:0. 100% |   2.8 MiB/s | 598.9 KiB |  00m00s
+[289/299] Installing gcc-plugin-annobin 100% |  81.6 KiB/s |  58.6 KiB |  00m01s
+[290/299] Installing annobin-plugin-gcc 100% |   2.7 MiB/s | 701.0 KiB |  00m00s
+[291/299] Installing dbus-devel-1:1.16. 100% |   1.1 MiB/s | 136.5 KiB |  00m00s
+[292/299] Installing mesa-libgbm-devel- 100% | 715.8 KiB/s |  30.8 KiB |  00m00s
+[293/299] Installing libxkbcommon-0:1.1 100% |   2.2 MiB/s | 433.9 KiB |  00m00s
+[294/299] Installing icu-tzdata-0:2026f 100% |   5.9 MiB/s |   1.2 MiB |  00m00s
+[295/299] Installing qrencode-libs-0:4. 100% | 789.2 KiB/s | 166.5 KiB |  00m00s
+[296/299] Installing systemd-rpm-macros 100% |  39.1 KiB/s |   8.9 KiB |  00m00s
+[297/299] Installing pam-devel-0:1.7.2- 100% | 222.4 KiB/s | 174.3 KiB |  00m01s
+[298/299] Installing libunistring-devel 100% |   4.2 MiB/s | 869.9 KiB |  00m00s
+[299/299] Installing qubes-gui-common-d 100% |   1.6 KiB/s |  11.7 KiB |  00m07s
+>>> Running %posttrans scriptlet: qubes-core-agent-selinux-0:4.3.48-1.fc44.noarch
+>>> Finished %posttrans scriptlet: qubes-core-agent-selinux-0:4.3.48-1.fc44.noarch
+>>> Scriptlet output:
+>>> System has not been booted with systemd as init system (PID 1). Can't operate.
+>>> Failed to connect to system scope bus via local transport: Host is down
+>>> 
+>>> Running %posttrans scriptlet: wireplumber-0:0.5.19-1.fc44.x86_64
+>>> Finished %posttrans scriptlet: wireplumber-0:0.5.19-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Created symlink '/etc/systemd/user/pipewire-session-manager.service' → '/usr/lib/systemd/user/wireplumber.service'.
+>>> Created symlink '/etc/systemd/user/pipewire.service.wants/wireplumber.service' → '/usr/lib/systemd/user/wireplumber.service'.
+>>> 
+>>> Running %triggerin scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Finished %triggerin scriptlet: systemd-0:259.10-1.fc44.x86_64
+>>> Scriptlet output:
+>>> Failed to connect to audit log, ignoring: Invalid argument
+>>> 
+Complete!

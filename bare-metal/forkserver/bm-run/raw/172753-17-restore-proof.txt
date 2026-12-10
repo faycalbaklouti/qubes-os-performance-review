@@ -1,0 +1,211 @@
+# 2026-12-10T17:27:53Z d0run 17-restore-proof script_sha256=37ffb74c5e3e2405c46a8aa7dee003d123703d454dd0c2092ce1b3e0a75c9b1a
+== stock receipt after the forkserver lane 2026-12-10T17:27:55Z on dom0
+-- what this lane changed in dom0, and how it was put back
+1. Qubes p2f-tpl-a/-b (clones of fedora-44-xfce), p2f-app-a/-b, p2f-dvm-a/-b (preload-dispvm-max=1), p2f-cold-a/-b, all tagged
+   perf2fork, and the disposables made from them: removed by kit/90-restore.sh.
+2. /root/perf2fork (kit payload, setup logs, results): copied to AWS, then deleted by kit/90-restore.sh --purge.
+3. dom0 screen saver (found active since 16:48, not locked, xset s 600 300, DPMS enabled 600/0/900, monitor off):
+   xset dpms force on, xset s reset, xset s off, xset -dpms, xfce4-screensaver-command --deactivate, and a
+   --poke loop every 30 s (/tmp/perf2fork-ss). Put back with xset s 600 300, +dpms, dpms 600 0 900, --activate,
+   dpms force off; loop stopped and /tmp/perf2fork-ss removed (scripts 03-ss-off, 08-ss-restore).
+4. Temporary copies of lane scripts (/root/perf2fork-lane-script.*): each removed right after it ran.
+Nothing was installed, swapped or edited in dom0 packages or in fedora-44-xfce; fedora-44-xfce was never started.
+-- qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    3277.0
+-- qubes named p2f-* or disp<N>: 0
+-- LVs (names; before the lane: root root-pool swap vm-default-dvm-private vm-fedora-44-xfce-private vm-fedora-44-xfce-private-1796901241-back vm-fedora-44-xfce-private-1796902518-back vm-fedora-44-xfce-root vm-fedora-44-xfce-root-1796901241-back vm-fedora-44-xfce-root-1796902518-back vm-pool)
+ root   root-pool   swap   vm-default-dvm-private   vm-fedora-44-xfce-private   vm-fedora-44-xfce-private-1796901241-back  vm-fedora-44-xfce-private-1796902518-back  vm-fedora-44-xfce-root   vm-fedora-44-xfce-root-1796901241-back   vm-fedora-44-xfce-root-1796902518-back   vm-pool  
+p2f LVs: 0
+-- dom0 files: ls: cannot access '/root/perf2fork': No such file or directory ls: cannot access '/tmp/perf2fork-ss': No such file or directory 
+-- other lane temp scripts in /root: 0
+-- poke loops left: 0
+-- rpm -V (dom0 packages the lane relies on; before the lane: only .M....... /var/run/qubes)
+.M.......    /var/run/qubes
+rpm -V rc=1
+-- features
+dom0: 0 entries
+default-dvm:
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- qubesd journal since 16:57 UTC: fedora-44-xfce start lines: 0
+-- fedora-44-xfce now (compared on AWS with the preflight snapshot)
+----- prefs
+appvm_default_bootmode  D  default
+audiovm                 D  dom0
+autostart               D  False
+backup_timestamp        U
+bootmode                D  default
+debug                   D  False
+default_dispvm          D  default-dvm
+default_user            D  user
+devices_denied          D  
+dns                     D  
+gateway                 D  
+gateway6                D  
+guivm                   D  dom0
+icon                    D  templatevm-black
+include_in_backups      D  True
+installed_by_rpm        -  False
+ip                      D  
+ip6                     D  
+kernel                  D  6.18.64-1.fc41
+kernelopts              D  swiotlb=2048
+keyboard_layout         D  us++
+klass                   D  TemplateVM
+label                   -  black
+mac                     D  <mac>
+management_dispvm       D  None
+maxmem                  D  4000
+memory                  D  400
+name                    -  fedora-44-xfce
+netvm                   D  None
+provides_network        D  False
+qid                     -  1
+qrexec_timeout          D  60
+shutdown_timeout        D  60
+start_time              D  
+stubdom_mem             U
+stubdom_uuid            D  
+stubdom_xid             D  -1
+updateable              D  True
+uuid                    -  bcf5400e-db42-4f78-bc4e-8bb4fb0b4702
+vcpus                   D  2
+virt_mode               D  pvh
+visible_gateway         D  
+visible_gateway6        D  
+visible_ip              D  
+visible_ip6             D  
+visible_netmask         D  
+xid                     D  -1
+----- features
+default-menu-items                          qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+menu-items                                  qubes-run-terminal.desktop org.mageia.dnfdragora.desktop xfce-settings-manager.desktop
+netvm-menu-items                            qubes-run-terminal.desktop
+selinux                                     1
+qrexec                                      1
+os                                          Linux
+supported-rpc.qubes.RegisterBackupLocation  1
+supported-rpc.qubes.ShowInTerminal          1
+supported-rpc.qubes.WaitForRunningSystem    1
+supported-rpc.qubes.SelectFile              1
+supported-rpc.qubes.SyncAppMenus            1
+supported-rpc.qubes.VMExec                  1
+supported-rpc.qubes.SaltLinuxVM             1
+supported-rpc.qubes.USBAttach               1
+supported-rpc.qubes.ResizeDisk              1
+supported-rpc.qubes.WaitForNetworkUplink    1
+supported-rpc.qubes.RestoreById             1
+supported-rpc.qubes.SuspendPost             1
+supported-rpc.qubes.VMExecGUI               1
+supported-rpc.qubes.SetDateTime             1
+supported-rpc.qubes.DetachPciDevice         1
+supported-rpc.qubes.Filecopy                1
+supported-rpc.qubes.SuspendPre              1
+supported-rpc.qubes.UpdateAppMenusFor       1
+supported-rpc.qubes.TemplateDownload        1
+supported-rpc.qubes.OpenInVM                1
+supported-rpc.qubes.Backup                  1
+supported-rpc.qubes.StartApp                1
+supported-rpc.qubes.PostInstall             1
+supported-rpc.qubes.SelectDirectory         1
+supported-rpc.qubes.RemoveAppMenusFor       1
+supported-rpc.qubes.GetDate                 1
+supported-rpc.qubes.GpgImportKey            1
+supported-rpc.qubes.VMShell                 1
+supported-rpc.qubes.USBDetach               1
+supported-rpc.qubes.PdfConvert              1
+supported-rpc.qubes.SetMonitorLayout        1
+supported-rpc.qubes.TemplateSearch          1
+supported-rpc.qubes.GetAppmenus             1
+supported-rpc.qubes.WaitForSession          1
+supported-rpc.qubes.VMRootExec              1
+supported-rpc.qubes.OpenURL                 1
+supported-rpc.qubes.SuspendPostAll          1
+supported-rpc.qubes.Restore                 1
+supported-rpc.qubes.VMRootShell             1
+supported-rpc.qubes.USB                     1
+supported-rpc.qubes.GetImageRGBA            1
+supported-rpc.qubes.GuiVMSession            1
+supported-rpc.qubes.Gpg                     1
+supported-rpc.qubes.InstallUpdatesGUI       1
+supported-rpc.qubes.SuspendPreAll           1
+supported-service.qubes-update-check        1
+supported-service.network-manager           1
+supported-service.minimal-netvm             1
+supported-service.pipewire                  1
+supported-service.gui-agent-clipboard-wipe  1
+supported-service.guivm-gui-agent           1
+supported-service.cups                      1
+supported-service.qubes-network             1
+supported-service.no-qubesincoming-cleanup  1
+supported-service.clocksync                 1
+supported-service.updates-proxy-setup       1
+supported-service.blueman                   1
+supported-service.minimal-usbvm             1
+supported-service.meminfo-writer            1
+supported-service.qubes-updates-proxy       1
+supported-service.qubes-firewall            1
+supported-service.modem-manager             1
+supported-feature.memory-hotplug            1
+supported-feature.keyboard-layout           1
+os-distribution                             fedora
+os-version                                  44
+os-eol                                      2027-05-19
+qubes-agent-version                         4.3
+gui                                         1
+qubes-firewall                              1
+vmexec                                      1
+template-name                               fedora-44-xfce
+template-epoch                              0
+template-version                            4.3.0
+template-release                            202609140233
+template-reponame                           @commandline
+template-buildtime                          2026-09-14 03:00:20
+template-installtime                        2026-12-10 11:14:02
+template-license                            GPLv3+
+template-url                                http://www.qubes-os.org
+template-summary                            Qubes OS template for fedora-44-xfce
+template-description                        Qubes OS template for fedora-44-xfce.
+updates-available                           
+last-updates-check                          2026-12-10 11:35:06
+----- root volume
+pool               vm-pool
+vid                qubes_dom0/vm-fedora-44-xfce-root
+rw                 True
+source             
+save_on_stop       True
+snap_on_start      False
+size               21474836480
+usage              6738803687
+revisions_to_keep  2
+ephemeral          False
+is_outdated        False
+List of available revisions (for revert):
+  1796901241-back
+  1796902518-back
+----- end
+-- services
+active active active active active active active active 
+-- qmemmand (before: pid 42174)
+42174 /usr/bin/python3 /usr/bin/qmemmand
+-- dom0 X session (before: Xorg 1973, xfce4-session 2040, qvm-start-daemon 2220)
+1973 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+2040 xfce4-session
+2220 /usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch
+-- perf2 systemd units: 0
+-- versions
+xen-hypervisor-4.19.6-7.fc41.x86_64 qubes-core-dom0-4.3.53-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-gui-daemon-4.3.20-1.fc41.x86_64 qubes-gui-dom0-4.3.20-1.fc41.x86_64 qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 
+running kernel 6.18.64-1.qubes.fc41.x86_64
+-- dom0 freshness, current + security-testing
+check-upgrade rc=0 (0 = nothing newer, 100 = updates available)
+# rc=0 end=2026-12-10T17:27:58Z

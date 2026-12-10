@@ -1,0 +1,32 @@
+== Qubes Master Signing Key (fingerprint pinned in inner.sh: 427F11FD0FAA4B080123F01CDDFA1A3E36879494)
+pub   rsa4096 2010-04-01 [SC]
+      427F 11FD 0FAA 4B08 0123  F01C DDFA 1A3E 3687 9494
+uid           [ultimate] Qubes Master Signing Key
+
+== Qubes OS Release 4.3 Signing Key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4, signatures checked
+pub   rsa4096 2024-04-10 [SC]
+      F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+uid           [  full  ] Qubes OS Release 4.3 Signing Key
+sig!3        1C3D9B627F3FADA4 2024-04-10  [self-signature]
+sig!         DDFA1A3E36879494 2024-04-16  Qubes Master Signing Key
+
+gpg: 2 good signatures
+== All imported keys, validity computed with the master key as the only trusted key
+/root/qubes-gnupg/pubring.kbx
+-----------------------------
+pub   rsa4096 2010-04-01 [SC]
+      427F11FD0FAA4B080123F01CDDFA1A3E36879494
+uid           [ultimate] Qubes Master Signing Key
+
+pub   rsa4096 2024-04-10 [SC]
+      F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+uid           [  full  ] Qubes OS Release 4.3 Signing Key
+
+pub   rsa4096 2014-03-05 [SC]
+      0064428F455451B3EBE78A7F063938BA42CFA724
+uid           [  full  ] Marek Marczykowski-Górecki (Qubes OS signing key) <marmarek@invisiblethingslab.com>
+
+pub   rsa4096 2018-11-05 [SC]
+      274E12AB03F2FE293765FC06DA0434BC706E1FCF
+uid           [  full  ] Simon Gaiser (Qubes OS signing key) <simon@invisiblethingslab.com>
+

@@ -1,0 +1,11 @@
+SOURCE_TAG=v4.3.21 BUILT_FOR_VERSION=4.3.21-1.fc44 COMPARE_REFS=2ff799ab85421dcbb34a2983c8c4e23dd611fc28
+source: https://github.com/QubesOS/qubes-gui-agent-linux tag v4.3.21 (tag object 85097a0b53f08127c85f4da7bc70168caa182cc5) -> commit a7528d157abea4fef71dacf64bb1981e24ef1a1d
+tag signature: verified: good signature by key 0064428F455451B3EBE78A7F063938BA42CFA724, which the Qubes Master Signing Key certifies
+patch: applied.patch sha256 d5563634db1735f6c463b58346c395ab36fd551fbb45edea5abb9259329d9369 applied with git am -> d43302cfd5d39c85c6911b4ed3f0e30abf7844e0
+same: appvm-scripts/usrbin/qubes-session at v4.3.21 and 2ff799ab85421dcbb34a2983c8c4e23dd611fc28
+same: appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop at v4.3.21 and 2ff799ab85421dcbb34a2983c8c4e23dd611fc28
+rebuilt: pipewire-qubes-4.3.21-1.perf2fork.fc44.x86_64.rpm pipewire-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm pulseaudio-qubes-4.3.21-1.perf2fork.fc44.x86_64.rpm pulseaudio-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-4.3.21-1.perf2fork.fc44.src.rpm qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-debugsource-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.noarch.rpm qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.src.rpm qubes-gui-agent-xfce-4.3.21-1.perf2fork.fc44.x86_64.rpm qubes-gui-vnc-4.3.21-1.perf2fork.fc44.x86_64.rpm 
+official: qubes-gui-agent-4.3.21-1.fc44.x86_64.rpm from qubes-vm-r4.3-current-testing, rpm -K: digests signatures OK, key F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4
+owner: both files are in the binary package qubes-gui-agent
+- /out/overlay/stock/usr/bin/qubes-session differ: char 4, line 1
+JOB-FAILED rc=1

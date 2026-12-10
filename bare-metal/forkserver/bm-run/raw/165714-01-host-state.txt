@@ -1,0 +1,96 @@
+# 2026-12-10T16:57:14Z d0run 01-host-state script_sha256=47a950d99e87422967584888e9c162b646600e25acf1e911f30e17a11408adc1
+== host state check before the forkserver lane 2026-12-10T16:57:16Z on dom0
+-- qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    2658.1
+-- qubes named p2f-* or perf2*
+(none)
+-- /root
+total 100
+dr-xr-x---   6 root root  4096 Dec 10 16:57 .
+dr-xr-xr-x. 19 root root  4096 Dec 10 09:29 ..
+-rw-------   1 root root  5196 Dec 10 09:50 anaconda-ks.cfg
+-rw-r--r--   1 root root    18 Jul 19  2024 .bash_logout
+-rw-r--r--   1 root root   141 Jul 19  2024 .bash_profile
+-rw-r--r--   1 root root   429 Jul 19  2024 .bashrc
+drwx------   5 root root  4096 Dec 10 11:10 .cache
+-rw-r--r--   1 root root   100 Jul 19  2024 .cshrc
+-rw-------   1 root root  4785 Dec 10 09:59 ks-post-lab.log
+drwx------   3 root root  4096 Dec 10 10:39 .local
+-rw-------   1 root root  4943 Dec 10 10:06 original-ks.cfg
+drwx------   2 root root  4096 Dec 10 11:32 perf2bm
+-rw-r--r--   1 root root 25388 Dec 10 11:16 perf2bm-upgrade.log
+-rw-------   1 root root  2124 Dec 10 16:57 perf2fork-lane-script.6gdJcR
+drwx------   2 root root  4096 Dec 10 09:50 .ssh
+-rw-r--r--   1 root root   129 Jul 19  2024 .tcshrc
+-- /root/perf2fork
+ls: cannot access '/root/perf2fork': No such file or directory
+-- /tmp perf2*
+ls: cannot access '/tmp/perf2*': No such file or directory
+-- dom0 features
+-- default-dvm features
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- fedora-44-xfce features (template-*)
+qrexec                                      1
+supported-service.qubes-update-check        1
+supported-service.qubes-network             1
+supported-service.qubes-updates-proxy       1
+supported-service.qubes-firewall            1
+os-distribution                             fedora
+os-version                                  44
+os-eol                                      2027-05-19
+gui                                         1
+template-name                               fedora-44-xfce
+template-epoch                              0
+template-version                            4.3.0
+template-release                            202609140233
+template-reponame                           @commandline
+template-buildtime                          2026-09-14 03:00:20
+template-installtime                        2026-12-10 11:14:02
+template-license                            GPLv3+
+template-url                                http://www.qubes-os.org
+template-summary                            Qubes OS template for fedora-44-xfce
+template-description                        Qubes OS template for fedora-44-xfce.
+-- default_dispvm=default-dvm
+-- template update unit: inactive
+TEMPLATE_UPDATE_RC=0
+-- versions
+xen-hypervisor-4.19.6-7.fc41.x86_64 qubes-core-dom0-4.3.53-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-gui-daemon-4.3.20-1.fc41.x86_64 qubes-gui-dom0-4.3.20-1.fc41.x86_64 qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 xfwm4-4.18.0-4.fc41.x86_64 xfce4-screensaver-4.18.4-5.fc41.x86_64 kernel-6.18.51-1.qubes.fc41.x86_64 kernel-6.18.64-1.qubes.fc41.x86_64 
+running kernel 6.18.64-1.qubes.fc41.x86_64
+nr_cpus                : 6
+total_memory           : 32658
+free_memory            : 28249
+xen_version            : 4.19.6
+xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+-- rpm -V (dom0 packages the lane relies on)
+.M.......    /var/run/qubes
+rpm -V rc=1
+-- services
+active active active active active active active active 
+-- qmemmand
+42174 /usr/bin/python3 /usr/bin/qmemmand
+-- perf2 systemd units
+-- dom0 X session
+1973 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+2040 xfce4-session
+2220 /usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch
+-- ssh connections into dom0
+Recv-Q Send-Q Local Address:Port  Peer Address:Port 
+0      796     <server-net>:22   <aws-host>:42978
+-- who
+user     tty1         2026-12-10 11:31 (:0)
+-- load
+0.08 0.05 0.07 2/422 48742
+-- LVs (names)
+ root   root-pool   swap   vm-default-dvm-private   vm-fedora-44-xfce-private   vm-fedora-44-xfce-private-1796901241-back  vm-fedora-44-xfce-private-1796902518-back  vm-fedora-44-xfce-root   vm-fedora-44-xfce-root-1796901241-back   vm-fedora-44-xfce-root-1796902518-back   vm-pool  
+# rc=0 end=2026-12-10T16:57:18Z

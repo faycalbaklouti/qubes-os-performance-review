@@ -1,0 +1,35 @@
+== arm a
+overlay: overlay
+arm=a
+overlay=overlay
+installed_at=2026-12-10T10:12:52Z
+trace=on
+qubes_session_sha256=4d6186949c3ca7f7b6b24cb88878090d9e82b1181ea07c4ef42ce4295df47862
+forkserver_desktop_sha256=8a815a54dcdd9a00a7a67680671cf0d46927c2f14b73ac8ccc7823f9176c89f9
+probe_exec=true
+rpm=package qubes-gui-agent is not installed
+rpm=package qubes-core-agent is not installed
+rpm=package qubes-core-qrexec is not installed
+owner=file /usr/bin/qubes-session is not owned by any package
+install-in-template: arm a done
+collector ok: 7 trace events, journal: [Errno 2] No such file or directory: 'journalctl'
+arm a: ok
+== arm b
+overlay: overlay
+arm=b
+overlay=overlay
+installed_at=2026-12-10T10:12:53Z
+trace=on
+qubes_session_sha256=c5714b0ab912ab786076b6d5eb6b657ba9754a6efafa672f2383e1c57c4b75e1
+forkserver_desktop_sha256=ba54109a3733a129440c6407295981430e97450c6b0e4d373998647005f2bfd6
+probe_exec=true
+rpm=package qubes-gui-agent is not installed
+rpm=package qubes-core-agent is not installed
+rpm=package qubes-core-qrexec is not installed
+owner=file /usr/bin/qubes-session is not owned by any package
+install-in-template: arm b done
+collector ok: 7 trace events, journal: [Errno 2] No such file or directory: 'journalctl'
+arm b: ok
+== mismatched template is refused
+refused as expected
+installer-test: all ok

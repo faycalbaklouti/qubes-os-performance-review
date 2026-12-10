@@ -1,0 +1,1242 @@
+setting SOURCE_DATE_EPOCH=1788393600
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.f8JwyH
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.tsIo9f
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ rm -rf qubes-gui-agent-4.3.21
++ /usr/lib/rpm/rpmuncompress -x /work/rpmbuild/SOURCES/qubes-gui-agent-4.3.21.tar.gz
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd qubes-gui-agent-4.3.21
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ rm -f pulse/pulsecore
++ ln -s pulsecore-17.0 pulse/pulsecore
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.mIXjpy
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib64:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-gui-agent-4.3.21
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib64:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ make appvm
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make -C gui-agent
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/gui-agent'
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I../include/ `pkg-config --cflags vchan` `pkg-config --cflags dbus-1` -g -Wall -Wextra -Werror -fPIC -Wmissing-prototypes -Wstrict-prototypes -Wold-style-declaration -Wold-style-definition   -c -o vmside.o vmside.c
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I../include/ `pkg-config --cflags vchan` `pkg-config --cflags dbus-1` -g -Wall -Wextra -Werror -fPIC -Wmissing-prototypes -Wstrict-prototypes -Wold-style-declaration -Wold-style-definition   -c -o txrx-vchan.o txrx-vchan.c
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I../include/ `pkg-config --cflags vchan` `pkg-config --cflags dbus-1` -g -Wall -Wextra -Werror -fPIC -Wmissing-prototypes -Wstrict-prototypes -Wold-style-declaration -Wold-style-definition   -c -o error.o error.c
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I../include/ `pkg-config --cflags vchan` `pkg-config --cflags dbus-1` -g -Wall -Wextra -Werror -fPIC -Wmissing-prototypes -Wstrict-prototypes -Wold-style-declaration -Wold-style-definition   -c -o list.o list.c
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I../include/ `pkg-config --cflags vchan` `pkg-config --cflags dbus-1` -g -Wall -Wextra -Werror -fPIC -Wmissing-prototypes -Wstrict-prototypes -Wold-style-declaration -Wold-style-definition   -c -o encoding.o encoding.c
+gcc -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes   -pie -g -o qubes-gui vmside.o txrx-vchan.o error.o list.o encoding.o \
+	-lX11 -lXdamage -lXcomposite -lXcursor -lXfixes `pkg-config --libs vchan` -lqubesdb -lunistring
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I../include/ `pkg-config --cflags vchan` `pkg-config --cflags dbus-1` -g -Wall -Wextra -Werror -fPIC -Wmissing-prototypes -Wstrict-prototypes -Wold-style-declaration -Wold-style-definition -g -Wall -Wextra -Werror -pie -fPIC  -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes    qubes-gui-runuser.c  -lpam -lqubesdb -ldbus-1 -o qubes-gui-runuser
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/gui-agent'
+make -C xf86-qubes-common libxf86-qubes-common.so
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-qubes-common'
+gcc -Wall -shared -fPIC -DPIC -I/usr/include/xorg -fvisibility=hidden -I/usr/include/pixman-1 -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes   \
+	-o libxf86-qubes-common.so xf86-qubes-common.c
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-qubes-common'
+(cd xf86-input-mfndev && ./autogen.sh && ./configure)
+++ dirname ./autogen.sh
++ srcdir=.
++ test -z .
+++ pwd
++ ORIGDIR=/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev
++ cd .
++ autoupdate -v -f
+autoupdate: running: echo dumpdef | /usr/bin/m4 2>/tmp/auc1qLOd/m4.defs >/dev/null
+autom4te: the trace request object is:
+autom4te: $VAR1 = bless( [
+autom4te:                  '0',
+autom4te:                  0,
+autom4te:                  [
+autom4te:                    '/usr/share/autoconf'
+autom4te:                  ],
+autom4te:                  [
+autom4te:                    '/usr/share/autoconf/m4sugar/m4sugar.m4',
+autom4te:                    '/usr/share/autoconf/m4sugar/m4sh.m4',
+autom4te:                    '/usr/share/autoconf/autoconf/autoconf.m4',
+autom4te:                    '/dev/null'
+autom4te:                  ],
+autom4te:                  {
+autom4te:                    'AC_CANONICAL_BUILD' => 1,
+autom4te:                    'AC_CANONICAL_HOST' => 1,
+autom4te:                    'AC_CANONICAL_SYSTEM' => 1,
+autom4te:                    'AC_CANONICAL_TARGET' => 1,
+autom4te:                    'AC_CONFIG_AUX_DIR' => 1,
+autom4te:                    'AC_CONFIG_FILES' => 1,
+autom4te:                    'AC_CONFIG_HEADERS' => 1,
+autom4te:                    'AC_CONFIG_LIBOBJ_DIR' => 1,
+autom4te:                    'AC_CONFIG_LINKS' => 1,
+autom4te:                    'AC_CONFIG_MACRO_DIR_TRACE' => 1,
+autom4te:                    'AC_CONFIG_SUBDIRS' => 1,
+autom4te:                    'AC_DEFINE_TRACE_LITERAL' => 1,
+autom4te:                    'AC_FC_FREEFORM' => 1,
+autom4te:                    'AC_FC_PP_DEFINE' => 1,
+autom4te:                    'AC_FC_PP_SRCEXT' => 1,
+autom4te:                    'AC_FC_SRCEXT' => 1,
+autom4te:                    'AC_INIT' => 1,
+autom4te:                    'AC_LIBSOURCE' => 1,
+autom4te:                    'AC_PROG_LIBTOOL' => 1,
+autom4te:                    'AC_REQUIRE_AUX_FILE' => 1,
+autom4te:                    'AC_SUBST' => 1,
+autom4te:                    'AC_SUBST_TRACE' => 1,
+autom4te:                    'AH_OUTPUT' => 1,
+autom4te:                    'AM_AUTOMAKE_VERSION' => 1,
+autom4te:                    'AM_CONDITIONAL' => 1,
+autom4te:                    'AM_ENABLE_MULTILIB' => 1,
+autom4te:                    'AM_EXTRA_RECURSIVE_TARGETS' => 1,
+autom4te:                    'AM_GNU_GETTEXT' => 1,
+autom4te:                    'AM_GNU_GETTEXT_INTL_SUBDIR' => 1,
+autom4te:                    'AM_INIT_AUTOMAKE' => 1,
+autom4te:                    'AM_MAINTAINER_MODE' => 1,
+autom4te:                    'AM_MAKEFILE_INCLUDE' => 1,
+autom4te:                    'AM_NLS' => 1,
+autom4te:                    'AM_PATH_GUILE' => 1,
+autom4te:                    'AM_POT_TOOLS' => 1,
+autom4te:                    'AM_PROG_AR' => 1,
+autom4te:                    'AM_PROG_CC_C_O' => 1,
+autom4te:                    'AM_PROG_CXX_C_O' => 1,
+autom4te:                    'AM_PROG_F77_C_O' => 1,
+autom4te:                    'AM_PROG_FC_C_O' => 1,
+autom4te:                    'AM_PROG_LIBTOOL' => 1,
+autom4te:                    'AM_PROG_MKDIR_P' => 1,
+autom4te:                    'AM_PROG_MOC' => 1,
+autom4te:                    'AM_SILENT_RULES' => 1,
+autom4te:                    'AM_XGETTEXT_OPTION' => 1,
+autom4te:                    'AU_DEFINE' => 1,
+autom4te:                    'GTK_DOC_CHECK' => 1,
+autom4te:                    'IT_PROG_INTLTOOL' => 1,
+autom4te:                    'LT_CONFIG_LTDL_DIR' => 1,
+autom4te:                    'LT_INIT' => 1,
+autom4te:                    'LT_SUPPORTED_TAG' => 1,
+autom4te:                    '_AM_COND_ELSE' => 1,
+autom4te:                    '_AM_COND_ENDIF' => 1,
+autom4te:                    '_AM_COND_IF' => 1,
+autom4te:                    '_AM_MAKEFILE_INCLUDE' => 1,
+autom4te:                    '_AM_SUBST_NOTMAKE' => 1,
+autom4te:                    '_LT_AC_TAGCONFIG' => 1,
+autom4te:                    '_m4_warn' => 1,
+autom4te:                    'define' => 1,
+autom4te:                    'include' => 1,
+autom4te:                    'm4_define' => 1,
+autom4te:                    'm4_include' => 1,
+autom4te:                    'm4_pattern_allow' => 1,
+autom4te:                    'm4_pattern_forbid' => 1,
+autom4te:                    'm4_sinclude' => 1,
+autom4te:                    'sinclude' => 1
+autom4te:                  }
+autom4te:                ], 'Autom4te::Request' );
+autom4te: running: /usr/bin/m4 --nesting-limit=1024 --gnu --include=/usr/share/autoconf --debug=aflq --fatal-warning --debugfile=autom4te.cache/traces.0t --trace=AC_CANONICAL_BUILD --trace=AC_CANONICAL_HOST --trace=AC_CANONICAL_SYSTEM --trace=AC_CANONICAL_TARGET --trace=AC_CONFIG_AUX_DIR --trace=AC_CONFIG_FILES --trace=AC_CONFIG_HEADERS --trace=AC_CONFIG_LIBOBJ_DIR --trace=AC_CONFIG_LINKS --trace=AC_CONFIG_MACRO_DIR_TRACE --trace=AC_CONFIG_SUBDIRS --trace=AC_DEFINE_TRACE_LITERAL --trace=AC_FC_FREEFORM --trace=AC_FC_PP_DEFINE --trace=AC_FC_PP_SRCEXT --trace=AC_FC_SRCEXT --trace=AC_INIT --trace=AC_LIBSOURCE --trace=AC_PROG_LIBTOOL --trace=AC_REQUIRE_AUX_FILE --trace=AC_SUBST --trace=AC_SUBST_TRACE --trace=AH_OUTPUT --trace=AM_AUTOMAKE_VERSION --trace=AM_CONDITIONAL --trace=AM_ENABLE_MULTILIB --trace=AM_EXTRA_RECURSIVE_TARGETS --trace=AM_GNU_GETTEXT --trace=AM_GNU_GETTEXT_INTL_SUBDIR --trace=AM_INIT_AUTOMAKE --trace=AM_MAINTAINER_MODE --trace=AM_MAKEFILE_INCLUDE --trace=AM_NLS --trace=AM_PATH_GUILE --trace=AM_POT_TOOLS --trace=AM_PROG_AR --trace=AM_PROG_CC_C_O --trace=AM_PROG_CXX_C_O --trace=AM_PROG_F77_C_O --trace=AM_PROG_FC_C_O --trace=AM_PROG_LIBTOOL --trace=AM_PROG_MKDIR_P --trace=AM_PROG_MOC --trace=AM_SILENT_RULES --trace=AM_XGETTEXT_OPTION --trace=AU_DEFINE --trace=GTK_DOC_CHECK --trace=IT_PROG_INTLTOOL --trace=LT_CONFIG_LTDL_DIR --trace=LT_INIT --trace=LT_SUPPORTED_TAG --trace=_AM_COND_ELSE --trace=_AM_COND_ENDIF --trace=_AM_COND_IF --trace=_AM_MAKEFILE_INCLUDE --trace=_AM_SUBST_NOTMAKE --trace=_LT_AC_TAGCONFIG --trace=_m4_warn --trace=define --trace=include --trace=m4_define --trace=m4_include --trace=m4_pattern_allow --trace=m4_pattern_forbid --trace=m4_sinclude --trace=sinclude /usr/share/autoconf/m4sugar/m4sugar.m4 /usr/share/autoconf/m4sugar/m4sh.m4 /usr/share/autoconf/autoconf/autoconf.m4 /dev/null > autom4te.cache/output.0t
+autom4te: formatting traces for '/tmp/am4tlpbLQh/warnings': _m4_warn
+autom4te: reading /tmp/am4tlpbLQh/warnings
+autom4te: formatting traces for '-': AU_DEFINE, define, m4_define
+autoupdate: running: /usr/bin/autom4te --language=autoconf --force --verbose --include=/usr/share/autoconf --trace AU_DEFINE:'_au_defun(@<:@$1@:>@,
+autoupdate: @<:@$2@:>@)' --melt /dev/null >/tmp/auc1qLOd/au.m4
+autom4te: the trace request object is:
+autom4te: $VAR1 = bless( [
+autom4te:                  '0',
+autom4te:                  0,
+autom4te:                  [
+autom4te:                    '/usr/share/autoconf'
+autom4te:                  ],
+autom4te:                  [
+autom4te:                    '/usr/share/autoconf/m4sugar/m4sugar.m4',
+autom4te:                    '/usr/share/autoconf/m4sugar/m4sh.m4',
+autom4te:                    '/usr/share/autoconf/autoconf/autoconf.m4',
+autom4te:                    '/dev/null'
+autom4te:                  ],
+autom4te:                  {
+autom4te:                    'AC_CANONICAL_BUILD' => 1,
+autom4te:                    'AC_CANONICAL_HOST' => 1,
+autom4te:                    'AC_CANONICAL_SYSTEM' => 1,
+autom4te:                    'AC_CANONICAL_TARGET' => 1,
+autom4te:                    'AC_CONFIG_AUX_DIR' => 1,
+autom4te:                    'AC_CONFIG_FILES' => 1,
+autom4te:                    'AC_CONFIG_HEADERS' => 1,
+autom4te:                    'AC_CONFIG_LIBOBJ_DIR' => 1,
+autom4te:                    'AC_CONFIG_LINKS' => 1,
+autom4te:                    'AC_CONFIG_MACRO_DIR_TRACE' => 1,
+autom4te:                    'AC_CONFIG_SUBDIRS' => 1,
+autom4te:                    'AC_DEFINE_TRACE_LITERAL' => 1,
+autom4te:                    'AC_FC_FREEFORM' => 1,
+autom4te:                    'AC_FC_PP_DEFINE' => 1,
+autom4te:                    'AC_FC_PP_SRCEXT' => 1,
+autom4te:                    'AC_FC_SRCEXT' => 1,
+autom4te:                    'AC_INIT' => 1,
+autom4te:                    'AC_LIBSOURCE' => 1,
+autom4te:                    'AC_PROG_LIBTOOL' => 1,
+autom4te:                    'AC_REQUIRE_AUX_FILE' => 1,
+autom4te:                    'AC_SUBST' => 1,
+autom4te:                    'AC_SUBST_TRACE' => 1,
+autom4te:                    'AH_OUTPUT' => 1,
+autom4te:                    'AM_AUTOMAKE_VERSION' => 1,
+autom4te:                    'AM_CONDITIONAL' => 1,
+autom4te:                    'AM_ENABLE_MULTILIB' => 1,
+autom4te:                    'AM_EXTRA_RECURSIVE_TARGETS' => 1,
+autom4te:                    'AM_GNU_GETTEXT' => 1,
+autom4te:                    'AM_GNU_GETTEXT_INTL_SUBDIR' => 1,
+autom4te:                    'AM_INIT_AUTOMAKE' => 1,
+autom4te:                    'AM_MAINTAINER_MODE' => 1,
+autom4te:                    'AM_MAKEFILE_INCLUDE' => 1,
+autom4te:                    'AM_NLS' => 1,
+autom4te:                    'AM_PATH_GUILE' => 1,
+autom4te:                    'AM_POT_TOOLS' => 1,
+autom4te:                    'AM_PROG_AR' => 1,
+autom4te:                    'AM_PROG_CC_C_O' => 1,
+autom4te:                    'AM_PROG_CXX_C_O' => 1,
+autom4te:                    'AM_PROG_F77_C_O' => 1,
+autom4te:                    'AM_PROG_FC_C_O' => 1,
+autom4te:                    'AM_PROG_LIBTOOL' => 1,
+autom4te:                    'AM_PROG_MKDIR_P' => 1,
+autom4te:                    'AM_PROG_MOC' => 1,
+autom4te:                    'AM_SILENT_RULES' => 1,
+autom4te:                    'AM_XGETTEXT_OPTION' => 1,
+autom4te:                    'AU_DEFINE' => 1,
+autom4te:                    'GTK_DOC_CHECK' => 1,
+autom4te:                    'IT_PROG_INTLTOOL' => 1,
+autom4te:                    'LT_CONFIG_LTDL_DIR' => 1,
+autom4te:                    'LT_INIT' => 1,
+autom4te:                    'LT_SUPPORTED_TAG' => 1,
+autom4te:                    '_AM_COND_ELSE' => 1,
+autom4te:                    '_AM_COND_ENDIF' => 1,
+autom4te:                    '_AM_COND_IF' => 1,
+autom4te:                    '_AM_MAKEFILE_INCLUDE' => 1,
+autom4te:                    '_AM_SUBST_NOTMAKE' => 1,
+autom4te:                    '_LT_AC_TAGCONFIG' => 1,
+autom4te:                    '_m4_warn' => 1,
+autom4te:                    'define' => 1,
+autom4te:                    'include' => 1,
+autom4te:                    'm4_define' => 1,
+autom4te:                    'm4_include' => 1,
+autom4te:                    'm4_pattern_allow' => 1,
+autom4te:                    'm4_pattern_forbid' => 1,
+autom4te:                    'm4_sinclude' => 1,
+autom4te:                    'sinclude' => 1
+autom4te:                  }
+autom4te:                ], 'Autom4te::Request' );
+autom4te: running: /usr/bin/m4 --nesting-limit=1024 --gnu --include=/usr/share/autoconf --debug=aflq --fatal-warning --debugfile=autom4te.cache/traces.0t --trace=AC_CANONICAL_BUILD --trace=AC_CANONICAL_HOST --trace=AC_CANONICAL_SYSTEM --trace=AC_CANONICAL_TARGET --trace=AC_CONFIG_AUX_DIR --trace=AC_CONFIG_FILES --trace=AC_CONFIG_HEADERS --trace=AC_CONFIG_LIBOBJ_DIR --trace=AC_CONFIG_LINKS --trace=AC_CONFIG_MACRO_DIR_TRACE --trace=AC_CONFIG_SUBDIRS --trace=AC_DEFINE_TRACE_LITERAL --trace=AC_FC_FREEFORM --trace=AC_FC_PP_DEFINE --trace=AC_FC_PP_SRCEXT --trace=AC_FC_SRCEXT --trace=AC_INIT --trace=AC_LIBSOURCE --trace=AC_PROG_LIBTOOL --trace=AC_REQUIRE_AUX_FILE --trace=AC_SUBST --trace=AC_SUBST_TRACE --trace=AH_OUTPUT --trace=AM_AUTOMAKE_VERSION --trace=AM_CONDITIONAL --trace=AM_ENABLE_MULTILIB --trace=AM_EXTRA_RECURSIVE_TARGETS --trace=AM_GNU_GETTEXT --trace=AM_GNU_GETTEXT_INTL_SUBDIR --trace=AM_INIT_AUTOMAKE --trace=AM_MAINTAINER_MODE --trace=AM_MAKEFILE_INCLUDE --trace=AM_NLS --trace=AM_PATH_GUILE --trace=AM_POT_TOOLS --trace=AM_PROG_AR --trace=AM_PROG_CC_C_O --trace=AM_PROG_CXX_C_O --trace=AM_PROG_F77_C_O --trace=AM_PROG_FC_C_O --trace=AM_PROG_LIBTOOL --trace=AM_PROG_MKDIR_P --trace=AM_PROG_MOC --trace=AM_SILENT_RULES --trace=AM_XGETTEXT_OPTION --trace=AU_DEFINE --trace=GTK_DOC_CHECK --trace=IT_PROG_INTLTOOL --trace=LT_CONFIG_LTDL_DIR --trace=LT_INIT --trace=LT_SUPPORTED_TAG --trace=_AM_COND_ELSE --trace=_AM_COND_ENDIF --trace=_AM_COND_IF --trace=_AM_MAKEFILE_INCLUDE --trace=_AM_SUBST_NOTMAKE --trace=_LT_AC_TAGCONFIG --trace=_m4_warn --trace=define --trace=include --trace=m4_define --trace=m4_include --trace=m4_pattern_allow --trace=m4_pattern_forbid --trace=m4_sinclude --trace=sinclude /usr/share/autoconf/m4sugar/m4sugar.m4 /usr/share/autoconf/m4sugar/m4sh.m4 /usr/share/autoconf/autoconf/autoconf.m4 /dev/null > autom4te.cache/output.0t
+autom4te: formatting traces for '/tmp/am4t4cwp_p/warnings': _m4_warn
+autom4te: reading /tmp/am4t4cwp_p/warnings
+autom4te: formatting traces for '-': AU_DEFINE
+autoupdate: running: /usr/bin/m4 --include=/tmp/auc1qLOd --include=/usr/share/autoconf /tmp/auc1qLOd/input.m4 > /tmp/auc1qLOd/updated
+autoupdate: 'configure.ac' is updated
++ autoreconf -v --install
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal 
+autoreconf: configure.ac: tracing
+autoreconf: running: libtoolize --copy
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+autoreconf: configure.ac: not using Intltool
+autoreconf: configure.ac: not using Gtkdoc
+autoreconf: configure.ac: not needing autopoint
+autoreconf: running: aclocal 
+autoreconf: running: /usr/bin/autoconf
+configure.ac:40: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
+configure.ac:40: You should run autoupdate.
+aclocal.m4:122: AC_PROG_LIBTOOL is expanded from...
+configure.ac:40: the top level
+autoreconf: running: /usr/bin/autoheader
+autoreconf: running: automake --add-missing --copy --no-force
+configure.ac:40: installing './compile'
+configure.ac:40: installing './config.guess'
+configure.ac:40: installing './config.sub'
+configure.ac:29: installing './install-sh'
+configure.ac:29: installing './missing'
+src/Makefile.am:34: warning: 'INCLUDES' is the old name for 'AM_CPPFLAGS' (or '*_CPPFLAGS')
+src/Makefile.am: installing './depcomp'
+autoreconf: Leaving directory '.'
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev
++ ./configure --enable-maintainer-mode
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether sleep supports fractional seconds... yes
+checking filesystem timestamp resolution... 0.01
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking xargs -n works... yes
+checking whether UID '0' is supported by ustar format... yes
+checking whether GID '0' is supported by ustar format... yes
+checking how to create a ustar tar archive... gnutar
+checking whether to enable maintainer-specific portions of Makefiles... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking whether make supports the include directive... yes (GNU style)
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C11 features... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ranlib... ranlib
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+checking for gcc... (cached) gcc
+checking whether the compiler supports GNU C... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to enable C11 features... (cached) none needed
+checking whether gcc understands -c and -o together... (cached) yes
+checking dependency style of gcc... (cached) gcc3
+checking for gcc options needed to detect all undeclared functions... none needed
+checking whether __clang__ is declared... no
+checking whether __INTEL_COMPILER is declared... no
+checking whether __SUNPRO_C is declared... no
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking if gcc supports -Werror=unknown-warning-option... no
+checking if gcc supports -Werror=unused-command-line-argument... no
+checking if gcc supports -Wall... yes
+checking if gcc supports -Wpointer-arith... yes
+checking if gcc supports -Wmissing-declarations... yes
+checking if gcc supports -Wformat=2... yes
+checking if gcc supports -Wstrict-prototypes... yes
+checking if gcc supports -Wmissing-prototypes... yes
+checking if gcc supports -Wnested-externs... yes
+checking if gcc supports -Wbad-function-cast... yes
+checking if gcc supports -Wold-style-definition... yes
+checking if gcc supports -Wunused... yes
+checking if gcc supports -Wuninitialized... yes
+checking if gcc supports -Wshadow... yes
+checking if gcc supports -Wmissing-noreturn... yes
+checking if gcc supports -Wmissing-format-attribute... yes
+checking if gcc supports -Wredundant-decls... yes
+checking if gcc supports -Wlogical-op... yes
+checking if gcc supports -Werror=implicit... yes
+checking if gcc supports -Werror=nonnull... yes
+checking if gcc supports -Werror=init-self... yes
+checking if gcc supports -Werror=main... yes
+checking if gcc supports -Werror=missing-braces... yes
+checking if gcc supports -Werror=sequence-point... yes
+checking if gcc supports -Werror=return-type... yes
+checking if gcc supports -Werror=trigraphs... yes
+checking if gcc supports -Werror=array-bounds... yes
+checking if gcc supports -Werror=write-strings... yes
+checking if gcc supports -Werror=address... yes
+checking if gcc supports -Werror=int-to-pointer-cast... yes
+checking if gcc supports -Werror=pointer-to-int-cast... yes
+checking if gcc supports -pedantic... yes
+checking if gcc supports -Werror... yes
+checking if gcc supports -Werror=attributes... yes
+checking for xorg-server xproto ... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating xorg-qubes.pc
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether sleep supports fractional seconds... yes
+checking filesystem timestamp resolution... 0.01
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking xargs -n works... yes
+checking whether UID '0' is supported by ustar format... yes
+checking whether GID '0' is supported by ustar format... yes
+checking how to create a ustar tar archive... gnutar
+checking whether to enable maintainer-specific portions of Makefiles... no
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking how to print strings... printf
+checking whether make supports the include directive... yes (GNU style)
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C11 features... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ranlib... ranlib
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+checking for gcc... (cached) gcc
+checking whether the compiler supports GNU C... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to enable C11 features... (cached) none needed
+checking whether gcc understands -c and -o together... (cached) yes
+checking dependency style of gcc... (cached) gcc3
+checking for gcc options needed to detect all undeclared functions... none needed
+checking whether __clang__ is declared... no
+checking whether __INTEL_COMPILER is declared... no
+checking whether __SUNPRO_C is declared... no
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking if gcc supports -Werror=unknown-warning-option... no
+checking if gcc supports -Werror=unused-command-line-argument... no
+checking if gcc supports -Wall... yes
+checking if gcc supports -Wpointer-arith... yes
+checking if gcc supports -Wmissing-declarations... yes
+checking if gcc supports -Wformat=2... yes
+checking if gcc supports -Wstrict-prototypes... yes
+checking if gcc supports -Wmissing-prototypes... yes
+checking if gcc supports -Wnested-externs... yes
+checking if gcc supports -Wbad-function-cast... yes
+checking if gcc supports -Wold-style-definition... yes
+checking if gcc supports -Wunused... yes
+checking if gcc supports -Wuninitialized... yes
+checking if gcc supports -Wshadow... yes
+checking if gcc supports -Wmissing-noreturn... yes
+checking if gcc supports -Wmissing-format-attribute... yes
+checking if gcc supports -Wredundant-decls... yes
+checking if gcc supports -Wlogical-op... yes
+checking if gcc supports -Werror=implicit... yes
+checking if gcc supports -Werror=nonnull... yes
+checking if gcc supports -Werror=init-self... yes
+checking if gcc supports -Werror=main... yes
+checking if gcc supports -Werror=missing-braces... yes
+checking if gcc supports -Werror=sequence-point... yes
+checking if gcc supports -Werror=return-type... yes
+checking if gcc supports -Werror=trigraphs... yes
+checking if gcc supports -Werror=array-bounds... yes
+checking if gcc supports -Werror=write-strings... yes
+checking if gcc supports -Werror=address... yes
+checking if gcc supports -Werror=int-to-pointer-cast... yes
+checking if gcc supports -Werror=pointer-to-int-cast... yes
+checking if gcc supports -pedantic... yes
+checking if gcc supports -Werror... yes
+checking if gcc supports -Werror=attributes... yes
+checking for xorg-server xproto ... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating xorg-qubes.pc
+config.status: creating config.h
+config.status: config.h is unchanged
+config.status: executing depfiles commands
+config.status: executing libtool commands
+make -C xf86-input-mfndev
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev'
+make  all-recursive
+make[2]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev'
+Making all in src
+make[3]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev/src'
+  CC       qubes.lo
+  CCLD     qubes_drv.la
+make[3]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev/src'
+make[3]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev'
+make[3]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev'
+make[2]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev'
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-input-mfndev'
+(cd xf86-video-dummy && ./autogen.sh)
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal 
+autoreconf: configure.ac: tracing
+autoreconf: running: libtoolize --copy
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+autoreconf: configure.ac: not using Intltool
+autoreconf: configure.ac: not using Gtkdoc
+autoreconf: configure.ac: not needing autopoint
+autoreconf: running: aclocal 
+autoreconf: running: /usr/bin/autoconf
+autoreconf: running: /usr/bin/autoheader
+autoreconf: running: automake --add-missing --copy --no-force
+configure.ac:38: installing './compile'
+configure.ac:38: installing './config.guess'
+configure.ac:38: installing './config.sub'
+configure.ac:31: installing './install-sh'
+configure.ac:31: installing './missing'
+src/Makefile.am:36: warning: source file '../../gui-agent/list.c' is in a subdirectory,
+src/Makefile.am:36: but option 'subdir-objects' is disabled
+automake: warning: possible forward-incompatibility.
+automake: At least one source file is in a subdirectory, but the 'subdir-objects'
+automake: automake option hasn't been enabled.  For now, the corresponding output
+automake: object file(s) will be placed in the top-level directory.  However, this
+automake: behavior may change in a future Automake major version, with object
+automake: files being placed in the same subdirectory as the corresponding sources.
+automake: You are advised to start using 'subdir-objects' option throughout your
+automake: project, to avoid future incompatibility.
+src/Makefile.am: installing './depcomp'
+autoreconf: Leaving directory '.'
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether sleep supports fractional seconds... yes
+checking filesystem timestamp resolution... 0.01
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking xargs -n works... yes
+checking whether UID '0' is supported by ustar format... yes
+checking whether GID '0' is supported by ustar format... yes
+checking how to create a ustar tar archive... gnutar
+checking whether to enable maintainer-specific portions of Makefiles... yes
+checking whether make supports the include directive... yes (GNU style)
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C11 features... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking for gcc options needed to detect all undeclared functions... none needed
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking whether __clang__ is declared... no
+checking whether __INTEL_COMPILER is declared... no
+checking whether __SUNPRO_C is declared... no
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking for a sed that does not truncate output... /usr/bin/sed
+checking if gcc supports -Werror=unknown-warning-option... no
+checking if gcc supports -Werror=unused-command-line-argument... no
+checking if gcc supports -Wall... yes
+checking if gcc supports -Wpointer-arith... yes
+checking if gcc supports -Wmissing-declarations... yes
+checking if gcc supports -Wformat=2... yes
+checking if gcc supports -Wstrict-prototypes... yes
+checking if gcc supports -Wmissing-prototypes... yes
+checking if gcc supports -Wnested-externs... yes
+checking if gcc supports -Wbad-function-cast... yes
+checking if gcc supports -Wold-style-definition... yes
+checking if gcc supports -Wunused... yes
+checking if gcc supports -Wuninitialized... yes
+checking if gcc supports -Wshadow... yes
+checking if gcc supports -Wmissing-noreturn... yes
+checking if gcc supports -Wmissing-format-attribute... yes
+checking if gcc supports -Wredundant-decls... yes
+checking if gcc supports -Wlogical-op... yes
+checking if gcc supports -Werror=implicit... yes
+checking if gcc supports -Werror=nonnull... yes
+checking if gcc supports -Werror=init-self... yes
+checking if gcc supports -Werror=main... yes
+checking if gcc supports -Werror=missing-braces... yes
+checking if gcc supports -Werror=sequence-point... yes
+checking if gcc supports -Werror=return-type... yes
+checking if gcc supports -Werror=trigraphs... yes
+checking if gcc supports -Werror=array-bounds... yes
+checking if gcc supports -Werror=write-strings... yes
+checking if gcc supports -Werror=address... yes
+checking if gcc supports -Werror=int-to-pointer-cast... yes
+checking if gcc supports -Werror=pointer-to-int-cast... yes
+checking if gcc supports -pedantic... yes
+checking if gcc supports -Werror... yes
+checking if gcc supports -Werror=attributes... yes
+checking how to print strings... printf
+checking for a sed that does not truncate output... (cached) /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ranlib... ranlib
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... no
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+checking if RANDR is defined... yes
+checking if RENDER is defined... yes
+checking if XV is defined... yes
+checking for xorg-server >= 1.0.99.901 xproto fontsproto  randrproto renderproto videoproto... yes
+checking for xengntshr_open in -lxengnttab... yes
+checking for xengnttab.h... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+make -C xf86-video-dummy
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy'
+make  all-recursive
+make[2]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy'
+Making all in src
+make[3]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy/src'
+  CC       dummyqbs_drv_la-dummy_cursor.lo
+  CC       dummyqbs_drv_la-dummy_driver.lo
+dummy_driver.c: In function 'DUMMYAdjustFrame':
+dummy_driver.c:1312:9: warning: variable 'Base' set but not used [-Wunused-but-set-variable=]
+ 1312 |     int Base;
+      |         ^~~~
+  CC       dummyqbs_drv_la-list.lo
+  CCLD     dummyqbs_drv.la
+make[3]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy/src'
+make[3]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy'
+make[3]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy'
+make[2]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy'
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/xf86-video-dummy'
+rm -f pulse/pulsecore
+ln -sf pulsecore-17.0 pulse/pulsecore
+make -C pulse module-vchan-sink.so
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/pulse'
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -Wall -Wextra -Werror -O2 -g -c `pkg-config --cflags vchan` -fPIC module-vchan-sink.c  -DHAVE_CONFIG_H -DHAVE_QUBESDB_CLIENT_H -DLIBPULSE_VERSION='"17.0"' -I.
+gcc -shared -o module-vchan-sink.so module-vchan-sink.o \
+	`pkg-config --libs vchan` -lqubesdb
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/pulse'
+make -C pipewire qubes-pw-module.so
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/pipewire'
+gcc  -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I/usr/include/pipewire-0.3 -I/usr/include/spa-0.2 -D_REENTRANT -fno-strict-aliasing -fno-strict-overflow -I/usr/include/vchan-xen -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -fPIC -Wall -Wextra -Werror -Wno-missing-field-initializers -Wno-unused-parameter -ggdb -O2 -c -o build/qubes-pw-module.o qubes-pw-module.c -MP -MD -MF build/qubes-pw-module.o.dep
+gcc -O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -I/usr/include/pipewire-0.3 -I/usr/include/spa-0.2 -D_REENTRANT -fno-strict-aliasing -fno-strict-overflow -I/usr/include/vchan-xen -fno-strict-aliasing -fno-strict-overflow -fno-delete-null-pointer-checks -fPIC -Wall -Wextra -Werror -Wno-missing-field-initializers -Wno-unused-parameter -ggdb -O2 -Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes   -ggdb -Wl,--no-as-needed,--no-allow-shlib-undefined,-z,relro,-z,now -o qubes-pw-module.so build/qubes-pw-module.o -shared -lpipewire-0.3 -lvchan-xen -lqubesdb
+rm build/qubes-pw-module.o
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/pipewire'
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.gbr5GP
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ '[' /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT '!=' / ']'
++ rm -rf /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
+++ dirname /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
++ mkdir -p /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ mkdir /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib64/gfortran/modules  '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes -Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed  -Wl,-z,pack-relative-relocs -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1 -specs=/usr/lib/rpm/redhat/redhat-package-notes  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib64:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-gui-agent-4.3.21
++ rm -rf -- /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
++ make install DESTDIR=/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT LIBDIR=/usr/lib64 DATADIR=/usr/share SYSLIBDIR=/usr/lib XINITRCDIR=/etc/X11/xinit/xinitrc.d LIMITSDIR=/etc/security/limits.d PA_VER_FULL=17.0 ENABLE_SELINUX=0 UNITDIR=/usr/lib/systemd/system USERUNITDIR=/usr/lib/systemd/user USERPRESETDIR=/usr/lib/systemd/user-preset UDEVRULESDIR=/usr/lib/udev/rules.d
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+rm -f pulse/pulsecore
+ln -sf pulsecore-17.0 pulse/pulsecore
+make -C pulse module-vchan-sink.so
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/pulse'
+make[1]: 'module-vchan-sink.so' is up to date.
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21/pulse'
+install -D gui-agent/qubes-gui /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-gui
+install -D gui-agent/qubes-gui-runuser /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-gui-runuser
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes/post-install.d
+install -m 0755 appvm-scripts/etc/qubes/post-install.d/20-qubes-guivm-gui-agent.sh \
+                /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes/post-install.d/20-qubes-guivm-gui-agent.sh
+install -D appvm-scripts/usrbin/qubes-session \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-session
+install -D appvm-scripts/usrbin/qubes-run-xorg \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-run-xorg
+install -D appvm-scripts/usrbin/qubes-run-xephyr \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-run-xephyr
+install -D appvm-scripts/usrbin/qubes-start-xephyr \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-start-xephyr
+install -D appvm-scripts/usrbin/qubes-run-x11vnc \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-run-x11vnc
+install -D appvm-scripts/usrbin/qubes-change-keyboard-layout \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-change-keyboard-layout
+install -D appvm-scripts/usrbin/qubes-set-monitor-layout \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/qubes-set-monitor-layout
+install -D xf86-qubes-common/libxf86-qubes-common.so \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib64/libxf86-qubes-common.so
+install -D xf86-input-mfndev/src/.libs/qubes_drv.so \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib64/xorg/modules/drivers/qubes_drv.so
+install -D xf86-video-dummy/src/.libs/dummyqbs_drv.so \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib64/xorg/modules/drivers/dummyqbs_drv.so
+install -m 0644 -D appvm-scripts/etc/X11/xorg-qubes.conf.template \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/X11/xorg-qubes.conf.template
+install -m 0644 -D appvm-scripts/etc/X11/xorg-qubes-x11vnc.conf.template \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/X11/xorg-qubes-x11vnc.conf.template
+install -m 0644 -D appvm-scripts/etc/systemd/system/lightdm.service.d/qubes-guivm-vnc.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/system/lightdm.service.d/qubes-guivm-vnc.conf
+install -m 0644 -D appvm-scripts/etc/profile.d/qubes-gui.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/profile.d/qubes-gui.sh
+install -m 0644 -D appvm-scripts/etc/profile.d/qubes-gui.csh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/profile.d/qubes-gui.csh
+install -m 0644 -D appvm-scripts/etc/securitylimits.d/90-qubes-gui.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/security/limits.d/90-qubes-gui.conf
+install -m 0644 -D appvm-scripts/etc/xdg/Trolltech.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/xdg/Trolltech.conf
+install -m 0644 -D appvm-scripts/qubes-gui-vm.gschema.override \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/share/glib-2.0/schemas/20_qubes-gui-vm.gschema.override
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes-rpc
+ln -sf ../../usr/bin/qubes-set-monitor-layout \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes-rpc/qubes.SetMonitorLayout
+ln -sf ../../usr/bin/qubes-start-xephyr \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes-rpc/qubes.GuiVMSession
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes/rpc-config
+echo "force-user='root'" > /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes/rpc-config/qubes.GuiVMSession
+install -D window-icon-updater/icon-sender \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/qubes/icon-sender
+install -m 0644 -D window-icon-updater/qubes-icon-sender.desktop \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/xdg/autostart/qubes-icon-sender.desktop
+install -m 0644 -D appvm-scripts/etc/xdgautostart/qubes-qrexec-fork-server.desktop \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/xdg/autostart/qubes-qrexec-fork-server.desktop
+install -m 0644 -D appvm-scripts/etc/xdgautostart/qubes-keymap.desktop \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/xdg/autostart/qubes-keymap.desktop
+install -m 0644 -D appvm-scripts/etc/xdgautostart/qubes-gtk4-workarounds.desktop \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/xdg/autostart/qubes-gtk4-workarounds.desktop
+install -D -m 0644 appvm-scripts/usr/lib/sysctl.d/30-qubes-gui-agent.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/sysctl.d/30-qubes-gui-agent.conf
+install -D -m 0644 appvm-scripts/lib/udev/rules.d/70-master-of-seat.rules \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT//usr/lib/udev/rules.d/70-master-of-seat.rules
+install -D -m 0644 appvm-scripts/lib/udev/rules.d/90-qubes-virtual-input-device.rules \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT//usr/lib/udev/rules.d/90-qubes-virtual-input-device.rules
+install -D appvm-scripts/usr/lib/qubes/qubes-gui-agent-pre.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/qubes/qubes-gui-agent-pre.sh
+install -D appvm-scripts/usr/lib/qubes/qubes-keymap.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/qubes/qubes-keymap.sh
+install -D appvm-scripts/usr/lib/qubes/qubes-xorg-wrapper \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/qubes/qubes-xorg-wrapper
+install -D appvm-scripts/usr/lib/qubes/gtk4-workarounds.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/qubes/gtk4-workarounds.sh
+install -D -m 0644 appvm-scripts/etc/pam.d/qubes-gui-agent \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/pam.d/qubes-gui-agent
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/var/log/qubes
+install -m 0644 -D appvm-scripts/qubes-gui-agent.service \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/system/qubes-gui-agent.service
+install -m 0644 -D appvm-scripts/lib/systemd/user/qubes-graphical-session.target \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user/qubes-graphical-session.target
+install -m 0644 -D appvm-scripts/etc/sysconfig/desktop \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/sysconfig/desktop
+install -D appvm-scripts/etc/X11/xinit/xinitrc.d/20qt-x11-no-mitshm.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/X11/xinit/xinitrc.d/20qt-x11-no-mitshm.sh
+install -D appvm-scripts/etc/X11/xinit/xinitrc.d/20qt-gnome-desktop-session-id.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/X11/xinit/xinitrc.d/20qt-gnome-desktop-session-id.sh
+install -D appvm-scripts/etc/X11/xinit/xinitrc.d/50guivm-windows-prefix.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/X11/xinit/xinitrc.d/50guivm-windows-prefix.sh
+install -D appvm-scripts/etc/X11/xinit/xinitrc.d/60xfce-desktop.sh \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/X11/xinit/xinitrc.d/60xfce-desktop.sh
+install -D pulse/start-pulseaudio-with-vchan \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/bin/start-pulseaudio-with-vchan
+install -m 0644 -D pulse/qubes-default.pa \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/pulse/qubes-default.pa
+install -D pulse/module-vchan-sink.so \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib64/pulseaudio/modules/module-vchan-sink.so
+install -m 0644 -D appvm-scripts/etc/tmpfiles.d/qubes-pulseaudio.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/tmpfiles.d/qubes-pulseaudio.conf
+install -m 0644 -D appvm-scripts/etc/xdgautostart/qubes-pulseaudio.desktop \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/xdg/autostart/qubes-pulseaudio.desktop
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user/pulseaudio.service.d
+install -m 0644 pulse/pulseaudio.service.d/*.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user/pulseaudio.service.d
+install -D -m 0644 pulse/75-pulseaudio-qubes.preset \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user-preset/75-pulseaudio-qubes.preset
+install -m 0755 -D pipewire/qubes-pw-module.so \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib64/pipewire-0.3/libpipewire-module-qubes.so
+install -m 0644 -D pipewire/30_qubes.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/share/pipewire/pipewire.conf.d/30_qubes.conf
+install -m 0644 -D pipewire/COPYING \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/share/licenses/pipewire-qubes/COPYING
+install -m 0644 -D appvm-scripts/lib/systemd/user-preset/74-qubes-vm.preset \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user-preset/74-qubes-vm.preset
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes/post-install.d
+install -m 0755 appvm-scripts/etc/qubes/post-install.d/20-qubes-pipewire.sh \
+                /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/etc/qubes/post-install.d/20-qubes-pipewire.sh
+install -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user/pipewire.service.d
+install -m 0644 appvm-scripts/lib/systemd/user/pipewire.service.d/30_qubes.conf \
+	/work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr/lib/systemd/user/pipewire.service.d/30_qubes.conf
++ /usr/bin/find-debuginfo -j16 --strict-build-id -m -i --build-id-seed 4.3.21-1.perf2fork.fc44 --unique-debug-suffix -4.3.21-1.perf2fork.fc44.x86_64 --unique-debug-src-base qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64 --run-dwz --dwz-low-mem-die-limit 10000000 --dwz-max-die-limit 110000000 --remove-section .gnu.build.attributes -S debugsourcefiles.list /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/qubes-gui-agent-4.3.21
+find-debuginfo: starting
+Extracting debug info from 7 files
+DWARF-compressing 7 files
+sepdebugcrcfix: Updated 7 CRC32s, 0 CRC32s did match.
+Creating .debug symlinks for symlinks to ELF files
+Copying sources found by 'debugedit -l' to /usr/src/debug/qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64
+find-debuginfo: done
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ COMPRESS='gzip -9 -n'
++ COMPRESS_EXT=.gz
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
+mangling shebang in /etc/qubes/post-install.d/20-qubes-pipewire.sh from /bin/sh -- to #!/usr/bin/sh --
+mangling shebang in /etc/qubes/post-install.d/20-qubes-guivm-gui-agent.sh from /bin/sh to #!/usr/bin/sh
+*** WARNING: ./etc/X11/xinit/xinitrc.d/20qt-gnome-desktop-session-id.sh is executable but has no shebang, removing executable bit
+mangling shebang in /etc/X11/xinit/xinitrc.d/60xfce-desktop.sh from /bin/sh to #!/usr/bin/sh
+mangling shebang in /etc/X11/xinit/xinitrc.d/50guivm-windows-prefix.sh from /bin/sh to #!/usr/bin/sh
+*** WARNING: ./etc/X11/xinit/xinitrc.d/20qt-x11-no-mitshm.sh is executable but has no shebang, removing executable bit
+mangling shebang in /usr/bin/qubes-run-xorg from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/bin/qubes-start-xephyr from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/bin/qubes-run-x11vnc from /bin/bash to #!/usr/bin/bash
+mangling shebang in /usr/bin/start-pulseaudio-with-vchan from /bin/sh -- to #!/usr/bin/sh --
+mangling shebang in /usr/bin/qubes-run-xephyr from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/bin/qubes-session from /bin/bash -- to #!/usr/bin/bash --
+mangling shebang in /usr/bin/qubes-set-monitor-layout from /bin/bash to #!/usr/bin/bash
+mangling shebang in /usr/bin/qubes-change-keyboard-layout from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/lib/qubes/qubes-gui-agent-pre.sh from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/lib/qubes/qubes-xorg-wrapper from /bin/sh -- to #!/usr/bin/sh --
+mangling shebang in /usr/lib/qubes/qubes-keymap.sh from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/lib/qubes/gtk4-workarounds.sh from /bin/bash to #!/usr/bin/bash
++ /usr/lib/rpm/brp-remove-la-files
++ /usr/lib/rpm/redhat/brp-python-rpm-in-distinfo
++ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-det --brp -j16 /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
+Scanned 75 directories and 124 files,
+    processed 0 inodes,
+    0 modified (0 replaced + 0 rewritten),
+    0 unsupported format, 0 errors
++ /usr/bin/linkdupes --brp /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT/usr
+Scanned 55 directories and 101 files,
+    considered 101 files, read 0 files, linked 0 files, 0 errors
+    sum of sizes of linked files: 0 bytes
+Reading /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/SPECPARTS/rpm-debuginfo.specpart
+Processing files: qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64
+Provides: config(qubes-gui-agent) = 4.3.21-1.perf2fork.fc44 libxf86-qubes-common.so()(64bit) qubes-gui-agent = 4.3.21-1.perf2fork.fc44 qubes-gui-agent(x86-64) = 4.3.21-1.perf2fork.fc44 qubes-gui-vm = 4.3.21-1.perf2fork.fc44
+Requires(interp): /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(preun): /bin/sh
+Requires(posttrans): /bin/sh
+Requires: /usr/bin/bash /usr/bin/python3 /usr/bin/sh libX11.so.6()(64bit) libXcomposite.so.1()(64bit) libXcursor.so.1()(64bit) libXdamage.so.1()(64bit) libXfixes.so.3()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.26)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.38)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_ABI_DT_RELR)(64bit) libdbus-1.so.3()(64bit) libdbus-1.so.3(LIBDBUS_1_3)(64bit) libpam.so.0()(64bit) libpam.so.0(LIBPAM_1.0)(64bit) libqubesdb.so()(64bit) libunistring.so.5()(64bit) libvchan-xen.so.1()(64bit) libxengnttab.so.1()(64bit) libxengnttab.so.1(VERS_1.0)(64bit) libxf86-qubes-common.so()(64bit) rtld(GNU_HASH)
+Obsoletes: qubes-gui-vm < 4.0.0
+Processing files: pulseaudio-qubes-4.3.21-1.perf2fork.fc44.x86_64
+Provides: pulseaudio-qubes = 4.3.21-1.perf2fork.fc44 pulseaudio-qubes(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(interp): /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(postun): /bin/sh
+Requires: /usr/bin/sh libc.so.6()(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.38)(64bit) libc.so.6(GLIBC_2.4)(64bit) libqubesdb.so()(64bit) libvchan-xen.so.1()(64bit) rtld(GNU_HASH)
+Conflicts: qubes-core-agent < 4.2.5 qubes-gui-vm < 4.0.0
+Processing files: pipewire-qubes-4.3.21-1.perf2fork.fc44.x86_64
+Provides: libpipewire-module-qubes.so()(64bit) pipewire-qubes = 4.3.21-1.perf2fork.fc44 pipewire-qubes(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(interp): /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(preun): /bin/sh
+Requires: /usr/bin/sh libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.38)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_ABI_DT_RELR)(64bit) libpipewire-0.3.so.0()(64bit) libqubesdb.so()(64bit) libvchan-xen.so.1()(64bit) rtld(GNU_HASH)
+Processing files: qubes-gui-agent-xfce-4.3.21-1.perf2fork.fc44.x86_64
+Provides: qubes-gui-agent-xfce = 4.3.21-1.perf2fork.fc44 qubes-gui-agent-xfce(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /usr/bin/sh
+Processing files: qubes-gui-vnc-4.3.21-1.perf2fork.fc44.x86_64
+Provides: qubes-gui-vnc = 4.3.21-1.perf2fork.fc44 qubes-gui-vnc(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /usr/bin/bash
+Processing files: qubes-gui-agent-debugsource-4.3.21-1.perf2fork.fc44.x86_64
+Provides: qubes-gui-agent-debugsource = 4.3.21-1.perf2fork.fc44 qubes-gui-agent-debugsource(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Processing files: qubes-gui-agent-debuginfo-4.3.21-1.perf2fork.fc44.x86_64
+Provides: debuginfo(build-id) = 3a41c6f2d22f20f3241dd87b20db585e05cd4fbb debuginfo(build-id) = 99624afc88c7ea5449220b727028c95e954579eb debuginfo(build-id) = bace94eb738b8f106ac4bffb6db14a4bfdd14c33 debuginfo(build-id) = d39f9495573c4ef8dee1e4c937c0c4560a57d811 debuginfo(build-id) = da9b63730276a2414b0cf6dc4191814acf535b53 libxf86-qubes-common.so-4.3.21-1.perf2fork.fc44.x86_64.debug()(64bit) qubes-gui-agent-debuginfo = 4.3.21-1.perf2fork.fc44 qubes-gui-agent-debuginfo(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Recommends: qubes-gui-agent-debugsource(x86-64) = 4.3.21-1.perf2fork.fc44
+Processing files: pulseaudio-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64
+Provides: debuginfo(build-id) = 98e552423f4de48d2c019fa0ece3e776f8b6193e pulseaudio-qubes-debuginfo = 4.3.21-1.perf2fork.fc44 pulseaudio-qubes-debuginfo(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Recommends: qubes-gui-agent-debugsource(x86-64) = 4.3.21-1.perf2fork.fc44
+Processing files: pipewire-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64
+Provides: debuginfo(build-id) = f094e279a4ce7ad86a9fd06d9bd8a260505612a8 libpipewire-module-qubes.so-4.3.21-1.perf2fork.fc44.x86_64.debug()(64bit) pipewire-qubes-debuginfo = 4.3.21-1.perf2fork.fc44 pipewire-qubes-debuginfo(x86-64) = 4.3.21-1.perf2fork.fc44
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Recommends: qubes-gui-agent-debugsource(x86-64) = 4.3.21-1.perf2fork.fc44
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
+Wrote: /work/rpmbuild/SRPMS/qubes-gui-agent-4.3.21-1.perf2fork.fc44.src.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/pulseaudio-qubes-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/qubes-gui-agent-xfce-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/qubes-gui-vnc-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/pipewire-qubes-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/qubes-gui-agent-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/pulseaudio-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/pipewire-qubes-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/qubes-gui-agent-debuginfo-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Wrote: /work/rpmbuild/RPMS/x86_64/qubes-gui-agent-debugsource-4.3.21-1.perf2fork.fc44.x86_64.rpm
+Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.70z4Ti
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ cd qubes-gui-agent-4.3.21
++ rm -rf /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build/BUILDROOT
++ rm -f qubes-gui-agent-4.3.21
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.tHdWhu
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ test -d /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ rm -rf /work/rpmbuild/BUILD/qubes-gui-agent-4.3.21-build
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Building target platforms: noarch
+Building for target noarch
+setting SOURCE_DATE_EPOCH=1788393600
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.Z9UFz3
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.EBhSFV
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ rm -rf qubes-gui-agent-4.3.21
++ /usr/lib/rpm/rpmuncompress -x /work/rpmbuild/SOURCES/qubes-gui-agent-4.3.21.tar.gz
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd qubes-gui-agent-4.3.21
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.DQAokz
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules  '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules  '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1   '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-gui-agent-4.3.21
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules  '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules  '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1   '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ make selinux
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make -C selinux -f /usr/share/selinux/devel/Makefile
+make[1]: Entering directory '/work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/qubes-gui-agent-4.3.21/selinux'
+Compiling targeted qubes-gui-agent module
+Creating targeted qubes-gui-agent.pp policy package
+rm tmp/qubes-gui-agent.mod.fc tmp/qubes-gui-agent.mod
+make[1]: Leaving directory '/work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/qubes-gui-agent-4.3.21/selinux'
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.W4DcVB
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ '[' /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT '!=' / ']'
++ rm -rf /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT
+++ dirname /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT
++ mkdir -p /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ mkdir /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer  '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules  '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules  '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-hardened-ld-errors -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1   '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-gui-agent-4.3.21
++ make install-selinux DESTDIR=/work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT LIBDIR=/usr/lib DATADIR=/usr/share
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+make: lsb_release: No such file or directory
+install -D -t /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT/usr/share/selinux/packages selinux/qubes-gui-agent.pp
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ COMPRESS='gzip -9 -n'
++ COMPRESS_EXT=.gz
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/brp-strip /usr/bin/strip
++ /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
++ /usr/lib/rpm/brp-remove-la-files
++ /usr/lib/rpm/redhat/brp-python-rpm-in-distinfo
++ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-det --brp -j16 /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT
+Scanned 5 directories and 1 files,
+    processed 0 inodes,
+    0 modified (0 replaced + 0 rewritten),
+    0 unsupported format, 0 errors
++ /usr/bin/linkdupes --brp /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT/usr
+Scanned 4 directories and 1 files,
+    considered 1 files, read 0 files, linked 0 files, 0 errors
+    sum of sizes of linked files: 0 bytes
+Processing files: qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.noarch
+Provides: qubes-gui-agent-selinux = 4.3.21-1.perf2fork.fc44
+Requires(interp): /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh libselinux-utils policycoreutils policycoreutils-python-utils qubes-core-agent-selinux qubes-core-qrexec-vm-selinux selinux-policy-base >= 42.10
+Requires(postun): /bin/sh
+Requires(posttrans): /bin/sh
+Recommends: selinux-policy >= 44.13
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT
+Wrote: /work/rpmbuild/SRPMS/qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.src.rpm
+Wrote: /work/rpmbuild/RPMS/noarch/qubes-gui-agent-selinux-4.3.21-1.perf2fork.fc44.noarch.rpm
+Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.YHfmCc
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ cd qubes-gui-agent-4.3.21
++ rm -rf /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build/BUILDROOT
++ rm -f qubes-gui-agent-selinux-4.3.21
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.X0j7ZT
++ umask 022
++ cd /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ test -d /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ rm -rf /work/rpmbuild/BUILD/qubes-gui-agent-selinux-4.3.21-build
++ RPM_EC=0
+++ jobs -p
++ exit 0

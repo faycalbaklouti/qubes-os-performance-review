@@ -1,0 +1,14 @@
+pool               vm-pool
+vid                qubes_dom0/vm-fedora-44-xfce-root
+rw                 True
+source             
+save_on_stop       True
+snap_on_start      False
+size               21474836480
+usage              6738803687
+revisions_to_keep  2
+ephemeral          False
+is_outdated        False
+List of available revisions (for revert):
+  1796901241-back
+  1796902518-back

@@ -1,0 +1,162 @@
+== installing test tools
+== bash -n
+ok build/rebuild.sh
+ok build/scripts/finalize.sh
+ok build/scripts/inner.sh
+ok build/scripts/job-build.sh
+ok build/scripts/job-rebuild.sh
+ok build/scripts/job-versions.sh
+ok dryrun/inside.sh
+ok dryrun/installer-test.sh
+ok dryrun/mock-e2e.sh
+ok dryrun/run-dryrun.sh
+ok kit/00-preflight.sh
+ok kit/10-setup.sh
+ok kit/20-measure.sh
+ok kit/30-collect.sh
+ok kit/90-restore.sh
+ok kit/dom0/p2f-common.sh
+ok kit/dom0/p2f-preflight-dom0.sh
+ok kit/dom0/p2f-restore-dom0.sh
+ok kit/dom0/p2f-round.sh
+ok kit/dom0/p2f-setup-dom0.sh
+ok kit/guest/install-in-template.sh
+ok kit/lib.sh
+ok kit/run-all.sh
+RESULT bash-n: PASS
+== shellcheck
+build/rebuild.sh:33:3: note: Not following: version.env: openBinaryFile: does not exist (No such file or directory) [SC1091]
+build/scripts/finalize.sh:6:3: note: Not following: ./build-info.env: openBinaryFile: does not exist (No such file or directory) [SC1091]
+build/scripts/finalize.sh:34:24: note: Make sure not to read and write the same file in the same pipeline. [SC2094]
+build/scripts/finalize.sh:35:30: note: Make sure not to read and write the same file in the same pipeline. [SC2094]
+build/scripts/inner.sh:171:15: note: Expressions don't expand in single quotes, use double quotes for that. [SC2016]
+build/scripts/inner.sh:297:40: note: Use find instead of ls to better handle non-alphanumeric filenames. [SC2012]
+kit/00-preflight.sh:6:3: note: Not following: ./lib.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/10-setup.sh:6:3: note: Not following: ./lib.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/20-measure.sh:7:3: note: Not following: ./lib.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/30-collect.sh:5:3: note: Not following: ./lib.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/90-restore.sh:7:3: note: Not following: ./lib.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/dom0/p2f-preflight-dom0.sh:6:3: note: Not following: ./p2f-common.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/dom0/p2f-restore-dom0.sh:7:3: note: Not following: ./p2f-common.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/dom0/p2f-round.sh:13:3: note: Not following: ./p2f-common.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+kit/dom0/p2f-setup-dom0.sh:10:3: note: Not following: ./p2f-common.sh: openBinaryFile: does not exist (No such file or directory) [SC1091]
+RESULT shellcheck: PASS
+== python compile
+ok analysis/analyze.py
+ok analysis/make-synthetic.py
+ok dryrun/mock/mock_guest.py
+ok dryrun/mock/mock_qwait.py
+ok dryrun/mock/mock_xwatch.py
+ok dryrun/xwatch-test.py
+ok kit/dom0/p2f-emit.py
+ok kit/dom0/p2f-guest-collect.py
+ok kit/dom0/p2f-qwait.py
+ok kit/dom0/p2f-xwatch.py
+RESULT py-compile: PASS
+== synthetic data -> p2f-emit.py -> analyze.py
+verdicts: {'V1': 'PASS', 'V2': 'PASS', 'V3': 'PASS', 'V4': 'PASS', 'M1': 'PASS', 'M4': 'PASS'} excluded: 3
+RESULT analysis-gain: PASS
+verdicts: {'V1': 'PASS', 'V2': 'FAIL', 'V3': 'PASS', 'V4': 'PASS', 'M1': 'PASS', 'M4': 'PASS'} excluded: 3
+RESULT analysis-regression: PASS
+== X11 window watcher against Xvfb
+ok   no-wm/match: vm=p2f-app-a latency=0.0001 s rc=0 ignored=[] mapped=0x200001 window=0x200001
+ok   no-wm/other qube first: vm=p2f-app-b latency=0.0001 s rc=0 ignored=['p2f-app-a'] mapped=0x200003 window=0x200003
+ok   no-wm/dom0 window first: vm=disp1234 latency=0.0001 s rc=0 ignored=[] mapped=0x200005 window=0x200005
+ok   no-wm/no match -> timeout: timeout, rc 2
+RESULT xwatch-no-wm: PASS
+ok   openbox/match: vm=p2f-app-a latency=0.0052 s rc=0 ignored=[] mapped=0x2000c6 window=0x400003
+ok   openbox/other qube first: vm=p2f-app-b latency=0.0199 s rc=0 ignored=['p2f-app-a'] mapped=0x20016b window=0x400005
+ok   openbox/dom0 window first: vm=disp1234 latency=0.0346 s rc=0 ignored=[] mapped=0x20021f window=0x400007
+ok   openbox/no match -> timeout: timeout, rc 2
+RESULT xwatch-wm: PASS (openbox)
+RESULT xwatch-bad-display: PASS
+== template installer and guest collector in a fake template layout
+RESULT installer: PASS
+== arm a
+overlay: overlay
+arm=a
+overlay=overlay
+installed_at=2026-12-10T10:12:52Z
+trace=on
+qubes_session_sha256=4d6186949c3ca7f7b6b24cb88878090d9e82b1181ea07c4ef42ce4295df47862
+forkserver_desktop_sha256=8a815a54dcdd9a00a7a67680671cf0d46927c2f14b73ac8ccc7823f9176c89f9
+probe_exec=true
+rpm=package qubes-gui-agent is not installed
+rpm=package qubes-core-agent is not installed
+rpm=package qubes-core-qrexec is not installed
+owner=file /usr/bin/qubes-session is not owned by any package
+install-in-template: arm a done
+collector ok: 7 trace events, journal: [Errno 2] No such file or directory: 'journalctl'
+arm a: ok
+== arm b
+overlay: overlay
+arm=b
+overlay=overlay
+installed_at=2026-12-10T10:12:53Z
+trace=on
+qubes_session_sha256=c5714b0ab912ab786076b6d5eb6b657ba9754a6efafa672f2383e1c57c4b75e1
+forkserver_desktop_sha256=ba54109a3733a129440c6407295981430e97450c6b0e4d373998647005f2bfd6
+probe_exec=true
+rpm=package qubes-gui-agent is not installed
+rpm=package qubes-core-agent is not installed
+rpm=package qubes-core-qrexec is not installed
+owner=file /usr/bin/qubes-session is not owned by any package
+install-in-template: arm b done
+collector ok: 7 trace events, journal: [Errno 2] No such file or directory: 'journalctl'
+arm b: ok
+== mismatched template is refused
+refused as expected
+installer-test: all ok
+== controller and dom0 scripts end to end against a mock dom0
+RESULT mock-e2e: PASS
+10:12:56 p2f: creating p2f-dvm-b
+10:12:56 p2f: creating p2f-cold-b
+10:12:56 p2f: warm-up boot of p2f-app-a
+10:12:57 p2f: warm-up boot of p2f-dvm-a
+10:12:58 p2f: warm-up boot of p2f-cold-a
+10:12:59 p2f: warm-up boot of p2f-app-b
+10:13:00 p2f: warm-up boot of p2f-dvm-b
+10:13:01 p2f: warm-up boot of p2f-cold-b
+10:13:03 p2f: setup done; manifests: /tmp/mockdom0/root/perf2fork/setup/manifest-a.txt /tmp/mockdom0/root/perf2fork/setup/manifest-b.txt
+setup done; manifests in /tmp/mock-results/setup/
+run id mock-e2e, results in /tmp/mock-results/mock-e2e
+10:13:03 appvm round 1/2 arm a
+10:13:06 appvm round 1/2 arm b
+10:13:11 appvm round 2/2 arm a
+10:13:15 appvm round 2/2 arm b
+10:13:18 preload round 1/2 arm a
+10:13:23 preload round 1/2 arm b
+10:13:28 preload round 2/2 arm a
+10:13:33 preload round 2/2 arm b
+10:13:37 cold round 1/2 arm a
+10:13:42 cold round 1/2 arm b
+10:13:47 cold round 2/2 arm a
+10:13:51 cold round 2/2 arm b
+measurement done: /tmp/mock-results/mock-e2e/runs.jsonl
+report: /tmp/mock-results/mock-e2e/REPORT.md
+done: read results/mock-e2e/REPORT.md, then run: /kit/kit/90-restore.sh 
+10:13:56 p2f: stopping preloads of p2f-dvm-a
+10:13:56 p2f: stopping preloads of p2f-dvm-b
+10:13:56 p2f: removing p2f-app-a
+10:13:56 p2f: removing p2f-app-b
+10:13:56 p2f: removing p2f-dvm-a
+10:13:56 p2f: removing p2f-dvm-b
+10:13:57 p2f: removing p2f-cold-a
+10:13:57 p2f: removing p2f-cold-b
+10:13:57 p2f: removing p2f-tpl-a
+10:13:57 p2f: removing p2f-tpl-b
+RESTORE: OK (all p2f-* qubes removed, fedora-44-xfce unchanged)
+removed /tmp/mockdom0/root/perf2fork from dom0 (results copied to /tmp/mock-results)
+mock e2e records ok: 12 runs, all windows seen, preloads used and refilled
+mock-e2e: all ok
+== summary
+analysis-gain: PASS
+analysis-regression: PASS
+bash-n: PASS
+installer: PASS
+mock-e2e: PASS
+py-compile: PASS
+shellcheck: PASS
+xwatch-bad-display: PASS
+xwatch-no-wm: PASS
+xwatch-wm: PASS (openbox)

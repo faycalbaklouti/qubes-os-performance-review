@@ -1,0 +1,463 @@
+{
+ "excluded": 3,
+ "preload_session_before_pause": {
+  "a": "9/9",
+  "b": "10/10"
+ },
+ "records": 60,
+ "scenarios": {
+  "appvm": [
+   {
+    "a": {
+     "max": 3.133958,
+     "median": 2.9912549999999998,
+     "min": 2.882237,
+     "n": 10
+    },
+    "b": {
+     "max": 2.697554,
+     "median": 2.562266,
+     "min": 2.433018,
+     "n": 9
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.26509800000000006,
+     "median": -0.41628,
+     "min": -0.656962,
+     "n": 9
+    },
+    "label": "qvm-run -> probe window (s)",
+    "metric": "app_s"
+   },
+   {
+    "a": {
+     "max": 2.815406,
+     "median": 2.725503,
+     "min": 2.571387,
+     "n": 10
+    },
+    "b": {
+     "max": 2.376605,
+     "median": 2.256543,
+     "min": 2.134283,
+     "n": 9
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.305758,
+     "median": -0.4465089999999998,
+     "min": -0.6709559999999999,
+     "n": 9
+    },
+    "label": "qvm-run returned (WaitForSession done) (s)",
+    "metric": "qvmrun_s"
+   },
+   {
+    "a": {
+     "max": 4.677634,
+     "median": 4.594826,
+     "min": 4.551549,
+     "n": 10
+    },
+    "b": {
+     "max": 4.665482,
+     "median": 4.617511,
+     "min": 4.489481,
+     "n": 9
+    },
+    "b_faster": "3/9",
+    "delta": {
+     "max": 0.08704100000000015,
+     "median": 0.009792000000000023,
+     "min": -0.15527099999999994,
+     "n": 9
+    },
+    "label": "qvm-start duration (s)",
+    "metric": "start_s"
+   },
+   {
+    "a": {
+     "max": 7.742389,
+     "median": 7.6309015,
+     "min": 7.47177,
+     "n": 10
+    },
+    "b": {
+     "max": 7.32895,
+     "median": 7.136153,
+     "min": 7.010215,
+     "n": 9
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.19280900000000045,
+     "median": -0.43171099999999996,
+     "min": -0.7085610000000004,
+     "n": 9
+    },
+    "label": "qvm-start -> probe window (s)",
+    "metric": "total_s"
+   },
+   {
+    "a": {
+     "max": 0.554766,
+     "median": 0.5198995,
+     "min": 0.470056,
+     "n": 10
+    },
+    "b": {
+     "max": 0.049786,
+     "median": 0.033033,
+     "min": 0.030121,
+     "n": 9
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.435587,
+     "median": -0.46251200000000003,
+     "min": -0.524525,
+     "n": 9
+    },
+    "label": "guest: session target -> fork server (s)",
+    "metric": "socket_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.759904,
+     "median": 0.7183405,
+     "min": 0.661313,
+     "n": 10
+    },
+    "b": {
+     "max": 0.309372,
+     "median": 0.286655,
+     "min": 0.268656,
+     "n": 9
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.37465800000000005,
+     "median": -0.404764,
+     "min": -0.474621,
+     "n": 9
+    },
+    "label": "guest: session target -> probe runs (s)",
+    "metric": "probe_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.024273,
+     "median": -0.0541215,
+     "min": -0.110085,
+     "n": 10
+    },
+    "b": {
+     "max": 0.478666,
+     "median": 0.396864,
+     "min": 0.340868,
+     "n": 9
+    },
+    "b_faster": "0/9",
+    "delta": {
+     "max": 0.513853,
+     "median": 0.454393,
+     "min": 0.34085,
+     "n": 9
+    },
+    "label": "guest: probe runs -> autostart done (s)",
+    "metric": "autostart_end_after_probe_s"
+   }
+  ],
+  "cold": [
+   {
+    "a": {
+     "max": 7.488734,
+     "median": 7.410568,
+     "min": 7.377452,
+     "n": 9
+    },
+    "b": {
+     "max": 7.032526,
+     "median": 6.994016500000001,
+     "min": 6.954809,
+     "n": 10
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.3695719999999998,
+     "median": -0.41571599999999975,
+     "min": -0.501163,
+     "n": 9
+    },
+    "label": "request -> probe window (s)",
+    "metric": "first_use_s"
+   },
+   {
+    "a": {
+     "max": 0.543137,
+     "median": 0.516109,
+     "min": 0.459588,
+     "n": 9
+    },
+    "b": {
+     "max": 0.049435,
+     "median": 0.0381725,
+     "min": 0.031466,
+     "n": 10
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.42278899999999997,
+     "median": -0.46667400000000003,
+     "min": -0.5041829999999999,
+     "n": 9
+    },
+    "label": "guest: session target -> fork server (s)",
+    "metric": "socket_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.739109,
+     "median": 0.705691,
+     "min": 0.657918,
+     "n": 9
+    },
+    "b": {
+     "max": 0.297719,
+     "median": 0.289003,
+     "min": 0.267546,
+     "n": 10
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.364393,
+     "median": -0.418351,
+     "min": -0.45733,
+     "n": 9
+    },
+    "label": "guest: session target -> probe runs (s)",
+    "metric": "probe_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.003906,
+     "median": -0.044098,
+     "min": -0.110459,
+     "n": 9
+    },
+    "b": {
+     "max": 0.458269,
+     "median": 0.418437,
+     "min": 0.36223,
+     "n": 10
+    },
+    "b_faster": "0/9",
+    "delta": {
+     "max": 0.538178,
+     "median": 0.456866,
+     "min": 0.358324,
+     "n": 9
+    },
+    "label": "guest: probe runs -> autostart done (s)",
+    "metric": "autostart_end_after_probe_s"
+   }
+  ],
+  "preload": [
+   {
+    "a": {
+     "max": 2.286201,
+     "median": 2.21121,
+     "min": 2.10393,
+     "n": 9
+    },
+    "b": {
+     "max": 2.59498,
+     "median": 2.4928800000000004,
+     "min": 2.444196,
+     "n": 10
+    },
+    "b_faster": "0/9",
+    "delta": {
+     "max": 0.453522,
+     "median": 0.26446900000000007,
+     "min": 0.15799499999999966,
+     "n": 9
+    },
+    "label": "request -> probe window (s)",
+    "metric": "first_use_s"
+   },
+   {
+    "a": {
+     "max": 10.063255,
+     "median": 9.382018,
+     "min": 9.127801,
+     "n": 9
+    },
+    "b": {
+     "max": 9.548863,
+     "median": 9.428650999999999,
+     "min": 9.058991,
+     "n": 10
+    },
+    "b_faster": "6/9",
+    "delta": {
+     "max": 0.42106200000000094,
+     "median": -0.04024900000000109,
+     "min": -0.5934229999999996,
+     "n": 9
+    },
+    "label": "request -> new preload ready (s)",
+    "metric": "refill_s"
+   },
+   {
+    "a": {
+     "max": 0.534447,
+     "median": 0.496452,
+     "min": 0.449304,
+     "n": 9
+    },
+    "b": {
+     "max": 0.047356,
+     "median": 0.040460499999999996,
+     "min": 0.032053,
+     "n": 10
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.40194799999999997,
+     "median": -0.45901000000000003,
+     "min": -0.492962,
+     "n": 9
+    },
+    "label": "guest: session target -> fork server (s)",
+    "metric": "socket_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.95,
+     "median": 0.95,
+     "min": 0.95,
+     "n": 9
+    },
+    "b": {
+     "max": 0.43,
+     "median": 0.43,
+     "min": 0.43,
+     "n": 10
+    },
+    "b_faster": "9/9",
+    "delta": {
+     "max": -0.52,
+     "median": -0.52,
+     "min": -0.52,
+     "n": 9
+    },
+    "label": "guest: session target -> probe runs (s)",
+    "metric": "probe_after_target_s"
+   },
+   {
+    "a": {
+     "max": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 9
+    },
+    "b": {
+     "max": 0.55,
+     "median": 0.55,
+     "min": 0.55,
+     "n": 10
+    },
+    "b_faster": "0/9",
+    "delta": {
+     "max": 0.55,
+     "median": 0.55,
+     "min": 0.55,
+     "n": 9
+    },
+    "label": "guest: unpause -> autostart done (s)",
+    "metric": "autostart_after_unpause_s"
+   },
+   {
+    "a": {
+     "max": -21.31627,
+     "median": -25.560284,
+     "min": -36.701029,
+     "n": 9
+    },
+    "b": {
+     "max": 0.4,
+     "median": 0.4,
+     "min": 0.4,
+     "n": 10
+    },
+    "b_faster": "0/9",
+    "delta": {
+     "max": 37.101029,
+     "median": 25.960283999999998,
+     "min": 21.716269999999998,
+     "n": 9
+    },
+    "label": "guest: probe runs -> autostart done (s)",
+    "metric": "autostart_end_after_probe_s"
+   },
+   {
+    "a": {
+     "max": -0.047248,
+     "median": -0.095277,
+     "min": -0.151531,
+     "n": 9
+    },
+    "b": {
+     "max": 39.096006,
+     "median": 28.950536999999997,
+     "min": 20.68648,
+     "n": 10
+    },
+    "b_faster": "0/9",
+    "delta": {
+     "max": 39.153442000000005,
+     "median": 28.992774999999998,
+     "min": 20.781757,
+     "n": 9
+    },
+    "label": "guest: first WaitForSession done -> autostart done (s)",
+    "metric": "autostart_end_after_first_wfs_end_s"
+   }
+  ]
+ },
+ "valid": 57,
+ "verdicts": [
+  {
+   "check": "V1 fresh AppVM, first app sooner (app_s)",
+   "detail": "median delta -0.416 s, B faster in 9/9 pairs",
+   "verdict": "PASS"
+  },
+  {
+   "check": "V2 preloaded disposable, first use not slower (first_use_s)",
+   "detail": "regression: median delta +0.264 s, B slower in 9/9 pairs",
+   "verdict": "FAIL"
+  },
+  {
+   "check": "V3 qube start unchanged (start_s)",
+   "detail": "median delta +0.010 s over 9 pairs",
+   "verdict": "PASS"
+  },
+  {
+   "check": "V4 fresh disposable, first app sooner (first_use_s)",
+   "detail": "median delta -0.416 s, B faster in 9/9 pairs",
+   "verdict": "PASS"
+  },
+  {
+   "check": "M1 mechanism: fork server right after the session target only in B",
+   "detail": "A median 0.516 s; B <= 0.10 s in 19/19 runs",
+   "verdict": "PASS"
+  },
+  {
+   "check": "M4 no fork server ignores SIGINT/SIGQUIT",
+   "detail": "0 of 57 valid runs affected",
+   "verdict": "PASS"
+  }
+ ]
+}

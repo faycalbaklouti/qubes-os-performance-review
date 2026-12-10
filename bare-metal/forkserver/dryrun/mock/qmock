@@ -1,0 +1,191 @@
+#!/bin/bash
+# Stand-in for the dom0 tools the kit calls (qvm-*, qubes-prefs, xl, xenpm,
+# pgrep, dnf), dispatched on the name it is called by. State lives in
+# $MOCK_STATE/qubes/<name>/. Qube behaviour is reduced to what the kit's
+# control flow needs; no timing here means anything.
+set -euo pipefail
+shopt -s nullglob
+S=$MOCK_STATE/qubes
+cmd=$(basename "$0")
+
+q() { echo "$S/$1"; }
+exists() { [[ -d $(q "$1") ]]; }
+state() { cat "$(q "$1")/state" 2>/dev/null || echo Halted; }
+set_state() { echo "$2" > "$(q "$1")/state"; }
+mkqube() {
+    mkdir -p "$(q "$1")/features" "$(q "$1")/prefs"
+    echo "$2" > "$(q "$1")/class"
+    echo "${3:-}" > "$(q "$1")/template"
+    : > "$(q "$1")/tags"
+    set_state "$1" "${4:-Halted}"
+}
+feature_get() { cat "$(q "$1")/features/$2" 2>/dev/null; }
+preload_add() {
+    local dvm=$1 name
+    name=disp$((1000 + RANDOM % 9000))
+    mkqube "$name" DispVM "$dvm" Paused
+    echo 1 > "$(q "$name")/features/preload-dispvm-completed"
+    echo "$(feature_get "$dvm" preload-dispvm || true) $name" | xargs > "$(q "$dvm")/features/preload-dispvm"
+}
+arm_of() {
+    local t
+    t=$(cat "$(q "$1")/template" 2>/dev/null || true)
+    case $1 in *-a) echo a; return ;; *-b) echo b; return ;; esac
+    case $t in *-a) echo a ;; *-b) echo b ;; *) echo a ;; esac
+}
+
+case $cmd in
+qvm-check)
+    mode=exists
+    while [[ $1 == -* ]]; do
+        case $1 in --running) mode=Running ;; --paused) mode=Paused ;; esac
+        shift
+    done
+    exists "$1" || exit 1
+    [[ $mode == exists || $(state "$1") == "$mode" ]]
+    ;;
+qvm-clone)
+    mkqube "$2" "$(cat "$(q "$1")/class")" ""
+    ;;
+qvm-create)
+    tpl="" name=""
+    while [[ $# -gt 0 ]]; do
+        case $1 in --class|--label) shift 2 ;; --template) tpl=$2; shift 2 ;; *) name=$1; shift ;; esac
+    done
+    mkqube "$name" AppVM "$tpl"
+    ;;
+qvm-tags)
+    case $2 in add) echo "$3" >> "$(q "$1")/tags" ;; list) cat "$(q "$1")/tags" ;; esac
+    ;;
+qvm-prefs)
+    vm=$1
+    if [[ $# -eq 1 ]]; then
+        echo "klass - $(cat "$(q "$vm")/class")"
+        for f in "$(q "$vm")"/prefs/*; do
+            echo "$(basename "$f") - $(cat "$f")"
+        done
+    elif [[ $# -eq 2 ]]; then
+        if [[ $2 == klass ]]; then cat "$(q "$vm")/class"; else cat "$(q "$vm")/prefs/$2" 2>/dev/null || true; fi
+    else
+        echo "$3" > "$(q "$vm")/prefs/$2"
+    fi
+    ;;
+qvm-features)
+    if [[ $1 == --unset ]]; then
+        rm -f "$(q "$2")/features/$3"
+        if [[ $3 == preload-dispvm-max ]]; then
+            for p in $(feature_get "$2" preload-dispvm || true); do rm -rf "$(q "$p")"; done
+            rm -f "$(q "$2")/features/preload-dispvm"
+        fi
+        exit 0
+    fi
+    [[ $1 == dom0 ]] && exit 0
+    if [[ $# -eq 1 ]]; then
+        for f in "$(q "$1")"/features/*; do
+            echo "$(basename "$f") $(cat "$f")"
+        done
+        exit 0
+    fi
+    echo "$3" > "$(q "$1")/features/$2"
+    if [[ $2 == preload-dispvm-max ]]; then
+        ( sleep 0.5; for _ in $(seq "$3"); do preload_add "$1"; done ) > /dev/null 2>&1 &
+    fi
+    ;;
+qvm-start)
+    sleep 0.2
+    set_state "${*: -1}" Running
+    ;;
+qvm-shutdown)
+    vm=${*: -1}
+    set_state "$vm" Halted
+    ;;
+qvm-kill)
+    exists "$1" || exit 1
+    if [[ $(cat "$(q "$1")/class") == DispVM ]]; then rm -rf "$(q "$1")"; else set_state "$1" Halted; fi
+    ;;
+qvm-remove)
+    rm -rf "$(q "${*: -1}")"
+    ;;
+qvm-ls)
+    if [[ ${1:-} == --raw-list ]]; then
+        ls "$S"
+    elif [[ $* == *NAME,CLASS,TEMPLATE* ]]; then
+        for d in "$S"/*; do echo "$(basename "$d")|$(cat "$d/class")|$(cat "$d/template")"; done
+    else
+        for d in "$S"/*; do echo "$(basename "$d")|$(cat "$d/class")|$(cat "$d/state")"; done
+    fi
+    ;;
+qvm-volume)
+    echo "pool vm-pool"
+    echo "vid qubes_dom0/vm-${2%%:*}-root"
+    echo "revisions_to_keep 0"
+    ;;
+qvm-run)
+    passio=0 service=0 dispvm=""
+    while [[ $# -gt 0 ]]; do
+        case $1 in
+            -p|--pass-io) passio=1; shift ;;
+            --no-gui|--no-autostart) shift ;;
+            -u) shift 2 ;;
+            --service) service=1; shift ;;
+            --dispvm=*) dispvm=${1#--dispvm=}; shift ;;
+            --) shift; break ;;
+            *) break ;;
+        esac
+    done
+    if [[ -n $dispvm ]]; then
+        name=$(feature_get "$dispvm" preload-dispvm | awk '{print $1}' || true)
+        if [[ -n $name ]]; then
+            feature_get "$dispvm" preload-dispvm | xargs -n1 | grep -vx "$name" | xargs > "$(q "$dispvm")/features/preload-dispvm" || true
+            set_state "$name" Running
+            if [[ -n $(feature_get "$dispvm" preload-dispvm-max || true) ]]; then
+                ( sleep 1; preload_add "$dispvm" ) > /dev/null 2>&1 &
+            fi
+        else
+            name=disp$((1000 + RANDOM % 9000))
+            mkqube "$name" DispVM "$dispvm" Running
+        fi
+        ( sleep 0.3; echo "$name" >> "$MOCK_STATE/windows.log" ) &
+        for _ in $(seq 1200); do exists "$name" || exit 0; sleep 0.1; done
+        exit 1
+    fi
+    vm=$1
+    shift
+    command=$*
+    if ((service)); then
+        sleep 0.3
+        ( sleep 0.2; echo "$vm" >> "$MOCK_STATE/windows.log" ) &
+        exit 0
+    fi
+    if ((passio)); then
+        case $command in
+            *install-in-template.sh*) cat > /dev/null; echo "install-in-template: arm $(arm_of "$vm") done (mock)" ;;
+            *MANIFEST*) echo "arm=$(arm_of "$vm")"; echo "overlay=overlay" ;;
+            'python3 -') cat > /dev/null; /usr/bin/python3 "$MOCK_DIR/mock_guest.py" "$vm" "$(arm_of "$vm")" ;;
+            *) cat > /dev/null ;;
+        esac
+    fi
+    ;;
+qubes-prefs)
+    echo "default-dvm"
+    ;;
+xl)
+    if [[ $1 == info ]]; then
+        printf 'nr_cpus                : 8\ntotal_memory           : 32000\nfree_memory            : 20000\n'
+    else
+        now=$(date +%s.%N)
+        echo "Name ID Mem VCPUs State Time(s)"
+        awk -v n="$now" 'BEGIN { printf "Domain-0 0 4096 8 r----- %.1f\n", n * 0.02 - 35990000 }'
+    fi
+    ;;
+xenpm|dnf)
+    exit 1
+    ;;
+pgrep)
+    exit 0
+    ;;
+*)
+    echo "qmock: $cmd not mocked" >&2
+    exit 2
+    ;;
+esac

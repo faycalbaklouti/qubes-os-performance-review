@@ -1,0 +1,8 @@
+#!/bin/bash
+# python3 stand-in for the mock dom0: routes the two helpers that need a real
+# X server or qubesd to their mocks, everything else to the real python3.
+case ${1:-} in
+    */p2f-xwatch.py) shift; exec /usr/bin/python3 "$MOCK_DIR/mock_xwatch.py" "$@" ;;
+    */p2f-qwait.py) shift; exec /usr/bin/python3 "$MOCK_DIR/mock_qwait.py" "$@" ;;
+esac
+exec /usr/bin/python3 "$@"

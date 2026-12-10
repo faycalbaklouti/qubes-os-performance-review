@@ -1,0 +1,47 @@
+appvm_default_bootmode  D  default
+audiovm                 D  dom0
+autostart               D  False
+backup_timestamp        U
+bootmode                D  default
+debug                   D  False
+default_dispvm          D  default-dvm
+default_user            D  user
+devices_denied          D  
+dns                     D  
+gateway                 D  
+gateway6                D  
+guivm                   D  dom0
+icon                    D  templatevm-black
+include_in_backups      D  True
+installed_by_rpm        -  False
+ip                      D  
+ip6                     D  
+kernel                  D  6.18.64-1.fc41
+kernelopts              D  swiotlb=2048
+keyboard_layout         D  us++
+klass                   D  TemplateVM
+label                   -  black
+mac                     D  <mac>
+management_dispvm       D  None
+maxmem                  D  4000
+memory                  D  400
+name                    -  fedora-44-xfce
+netvm                   D  None
+provides_network        D  False
+qid                     -  1
+qrexec_timeout          D  60
+shutdown_timeout        D  60
+start_time              D  
+stubdom_mem             U
+stubdom_uuid            D  
+stubdom_xid             D  -1
+updateable              D  True
+uuid                    -  bcf5400e-db42-4f78-bc4e-8bb4fb0b4702
+vcpus                   D  2
+virt_mode               D  pvh
+visible_gateway         D  
+visible_gateway6        D  
+visible_ip              D  
+visible_ip6             D  
+visible_netmask         D  
+xid                     D  -1

@@ -1,0 +1,168 @@
+start 2026-12-10T16:59:14Z RUN_ID=20261210T165914Z
+== perf2fork preflight 2026-12-10T16:59:18Z on dom0
+== release
+Qubes release 4.3.2 (R4.3)
+== dom0 packages
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+python3-qubesadmin-4.3.36-1.fc41.noarch
+qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64
+qubes-gui-daemon-4.3.20-1.fc41.x86_64
+qubes-desktop-linux-manager-4.3.26-1.fc41.noarch
+qubes-core-dom0-linux-4.3.26-1.fc41.x86_64
+xen-hypervisor-4.19.6-7.fc41.x86_64
+kernel-6.18.51-1.qubes.fc41.x86_64
+kernel-6.18.64-1.qubes.fc41.x86_64
+== xen
+nr_cpus                : 6
+cores_per_socket       : 6
+threads_per_core       : 1
+cpu_mhz                : 3504.030
+total_memory           : 32658
+free_memory            : 28249
+xen_version            : 4.19.6
+xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+== cpufreq (cpu 0)
+scaling_driver       : hwp
+turbo mode           : enabled
+== enabled dom0 repositories
+repo id           repo name
+qubes-dom0-cached Qubes OS Repository for Dom0
+== source template fedora-44-xfce
+os-version                                  44
+template-name                               fedora-44-xfce
+template-epoch                              0
+template-version                            4.3.0
+template-release                            202609140233
+template-buildtime                          2026-09-14 03:00:20
+== existing p2f-* qubes
+(none)
+== preload settings
+(no preload-dispvm* feature on dom0)
+default_dispvm=default-dvm
+== dom0 desktop session and X access
+X ok: DISPLAY=:0 XAUTHORITY=/run/lightdm/root/:0 GUI_USER=user
+== python qubesadmin
+/usr/lib/python3.13/site-packages/qubesadmin/__init__.py
+== memory
+total_memory           : 32658
+free_memory            : 28249
+== running qubes
+dom0|AdminVM|3875
+== load
+0.17 0.08 0.08 1/432 49417
+PREFLIGHT: OK
+preflight log: ./results/preflight-20261210T165914Z.txt
+16:59:25 p2f: cloning fedora-44-xfce to p2f-tpl-a
+p2f-tpl-a: Cloning private volume
+p2f-tpl-a: Cloning root volume
+16:59:29 p2f: installing arm a into p2f-tpl-a
+16:59:38 p2f: cloning fedora-44-xfce to p2f-tpl-b
+p2f-tpl-b: Cloning private volume
+p2f-tpl-b: Cloning root volume
+16:59:43 p2f: installing arm b into p2f-tpl-b
+16:59:52 p2f: creating p2f-app-a
+16:59:54 p2f: creating p2f-dvm-a
+16:59:55 p2f: creating p2f-cold-a
+16:59:57 p2f: creating p2f-app-b
+16:59:58 p2f: creating p2f-dvm-b
+17:00:00 p2f: creating p2f-cold-b
+17:00:01 p2f: warm-up boot of p2f-app-a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:00:12 p2f: warm-up boot of p2f-dvm-a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-dvm-a
+17:00:22 p2f: warm-up boot of p2f-cold-a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-cold-a
+17:00:33 p2f: warm-up boot of p2f-app-b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:00:43 p2f: warm-up boot of p2f-dvm-b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-dvm-b
+17:00:54 p2f: warm-up boot of p2f-cold-b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-cold-b
+17:01:13 p2f: setup done; manifests: /root/perf2fork/setup/manifest-a.txt /root/perf2fork/setup/manifest-b.txt
+setup done; manifests in ./results/setup/
+run id 20261210T165914Z, results in ./results/20261210T165914Z
+17:01:18 appvm round 1/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:01:37 appvm round 1/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:01:56 appvm round 2/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:02:14 appvm round 2/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:02:34 appvm round 3/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:02:52 appvm round 3/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:03:12 appvm round 4/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:03:31 appvm round 4/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:03:50 appvm round 5/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:04:09 appvm round 5/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:04:28 appvm round 6/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:04:47 appvm round 6/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:05:06 appvm round 7/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:05:25 appvm round 7/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:05:43 appvm round 8/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:06:03 appvm round 8/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:06:22 appvm round 9/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:06:41 appvm round 9/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:07:00 appvm round 10/10 arm a
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-a
+17:07:19 appvm round 10/10 arm b
+Running 'qubes.StartApp+perf2fork-probe' on p2f-app-b
+17:07:39 preload round 1/10 arm a
+17:07:59 preload round 1/10 arm b
+17:08:20 preload round 2/10 arm a
+17:08:40 preload round 2/10 arm b
+17:09:00 preload round 3/10 arm a
+17:09:20 preload round 3/10 arm b
+17:09:40 preload round 4/10 arm a
+17:10:00 preload round 4/10 arm b
+17:10:20 preload round 5/10 arm a
+17:10:39 preload round 5/10 arm b
+17:10:59 preload round 6/10 arm a
+17:11:19 preload round 6/10 arm b
+17:11:39 preload round 7/10 arm a
+17:11:59 preload round 7/10 arm b
+17:12:18 preload round 8/10 arm a
+17:12:38 preload round 8/10 arm b
+17:12:58 preload round 9/10 arm a
+17:13:18 preload round 9/10 arm b
+17:13:38 preload round 10/10 arm a
+17:13:58 preload round 10/10 arm b
+17:14:17 cold round 1/10 arm a
+17:14:44 cold round 1/10 arm b
+17:15:11 cold round 2/10 arm a
+17:15:37 cold round 2/10 arm b
+17:16:04 cold round 3/10 arm a
+17:16:31 cold round 3/10 arm b
+17:16:57 cold round 4/10 arm a
+17:17:24 cold round 4/10 arm b
+17:17:50 cold round 5/10 arm a
+17:18:17 cold round 5/10 arm b
+17:18:43 cold round 6/10 arm a
+17:19:10 cold round 6/10 arm b
+17:19:37 cold round 7/10 arm a
+17:20:03 cold round 7/10 arm b
+17:20:30 cold round 8/10 arm a
+17:20:56 cold round 8/10 arm b
+17:21:23 cold round 9/10 arm a
+17:21:49 cold round 9/10 arm b
+17:22:16 cold round 10/10 arm a
+17:22:42 cold round 10/10 arm b
+measurement done: ./results/20261210T165914Z/runs.jsonl
+report: ./results/20261210T165914Z/REPORT.md
+done: read results/20261210T165914Z/REPORT.md, then run: ./kit/90-restore.sh 
+end 2026-12-10T17:23:14Z rc=0

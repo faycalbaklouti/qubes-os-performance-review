@@ -1,0 +1,26 @@
+Running 'qubes.StartApp+perf2fork-probe' on @dispvm:p2f-cold-b
+disp6022: command failed with code: 255
+Traceback (most recent call last):
+  File "/usr/bin/qvm-run", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_run.py", line 466, in main
+    dispvm.cleanup()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/vm/__init__.py", line 545, in cleanup
+    self.kill()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/vm/__init__.py", line 131, in kill
+    self.qubesd_call(self._method_dest, "admin.vm.Kill")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/base.py", line 96, in qubesd_call
+    return self.app.qubesd_call(dest, method, arg, payload,
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        payload_stream)
+        ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/app.py", line 883, in qubesd_call
+    return self._parse_qubesd_response(return_data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/base.py", line 130, in _parse_qubesd_response
+    raise exc_class(format_string, *args)
+qubesadmin.exc.QubesVMNotFoundError: No such domain: 'disp6022'

@@ -1,0 +1,13 @@
+overlay: overlay
+arm=b
+overlay=overlay
+installed_at=2026-12-10T16:59:50Z
+trace=on
+qubes_session_sha256=c5714b0ab912ab786076b6d5eb6b657ba9754a6efafa672f2383e1c57c4b75e1
+forkserver_desktop_sha256=ba54109a3733a129440c6407295981430e97450c6b0e4d373998647005f2bfd6
+probe_exec=xfce4-terminal --disable-server --title=perf2fork-probe
+rpm=qubes-gui-agent-4.3.21-1.fc44.x86_64
+rpm=qubes-core-agent-4.3.48-1.fc44.x86_64
+rpm=qubes-core-qrexec-4.3.15-1.fc44.x86_64
+owner=qubes-gui-agent-4.3.21-1.fc44.x86_64
+install-in-template: arm b done

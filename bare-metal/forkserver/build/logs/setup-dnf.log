@@ -1,0 +1,284 @@
+Updating and loading repositories:
+ Fedora 44 openh264 (From Cisco) - x86_ 100% |   2.4 KiB/s |   5.3 KiB |  00m02s
+ Fedora 44 - x86_64 - Updates           100% |   3.2 MiB/s |  13.6 MiB |  00m04s
+ Fedora 44 - x86_64                     100% |   4.7 MiB/s |  36.4 MiB |  00m08s
+Repositories loaded.
+Package "dnf5-plugins-5.4.9.0-1.fc44.x86_64" is already installed.
+Package "gnupg2-2.4.9-16.fc44.x86_64" is already installed.
+
+Package                            Arch   Version                   Repository      Size
+Installing:
+ cpio                              x86_64 0:2.15-9.fc44             fedora       1.1 MiB
+ diffutils                         x86_64 0:3.12-5.fc44             fedora       1.6 MiB
+ git-core                          x86_64 0:2.56.1-1.fc44           updates     27.7 MiB
+ rpm-build                         x86_64 0:6.0.2-1.fc44            updates    294.6 KiB
+ rpmdevtools                       noarch 0:9.6-14.fc44             fedora     203.4 KiB
+Installing dependencies:
+ R-srpm-macros                     noarch 0:1.3.7-2.fc44            updates      3.5 KiB
+ add-determinism                   x86_64 0:0.7.3-2.fc44            updates      2.2 MiB
+ ansible-srpm-macros               noarch 0:1-20.1.fc44             fedora      35.7 KiB
+ binutils                          x86_64 0:2.46.1-1.fc44           updates     28.2 MiB
+ build-reproducibility-srpm-macros noarch 0:0.7.3-2.fc44            updates      1.2 KiB
+ cmake-srpm-macros                 noarch 0:4.3.0-1.fc44            fedora     524.0   B
+ debugedit                         x86_64 0:5.3-2.fc44              updates    220.8 KiB
+ dwz                               x86_64 0:0.16-3.fc44             fedora     290.9 KiB
+ ed                                x86_64 0:1.22.5-2.fc44           fedora     149.7 KiB
+ efi-srpm-macros                   noarch 0:6-6.fc44                fedora      40.2 KiB
+ elfutils                          x86_64 0:0.197-1.fc44            updates      3.0 MiB
+ elfutils-debuginfod-client        x86_64 0:0.197-1.fc44            updates     83.9 KiB
+ emacs-filesystem                  x86_64 1:30.2-2.fc44             fedora       0.0   B
+ erlang-srpm-macros                noarch 0:0.4.2-1.fc44            updates      2.0 KiB
+ expat                             x86_64 0:2.9.0-1.fc44            updates    349.6 KiB
+ fakeroot                          x86_64 0:1.37.1-4.fc44           fedora     154.5 KiB
+ fakeroot-libs                     x86_64 0:1.37.1-4.fc44           fedora     124.4 KiB
+ file                              x86_64 0:5.48-2.fc44             updates    101.9 KiB
+ filesystem-srpm-macros            noarch 0:3.18-52.fc44            fedora      38.2 KiB
+ fonts-srpm-macros                 noarch 1:5.0.0-2.fc44            fedora      55.8 KiB
+ forge-srpm-macros                 noarch 0:0.4.0-4.fc44            fedora      38.9 KiB
+ fpc-srpm-macros                   noarch 0:1.3-16.fc44             fedora     144.0   B
+ gap-srpm-macros                   noarch 0:2-2.fc44                fedora       2.1 KiB
+ gdb-minimal                       x86_64 0:18.1-1.fc44             updates     14.4 MiB
+ ghc-srpm-macros                   noarch 0:1.10-1.fc44             fedora     792.0   B
+ glibc-gconv-extra                 x86_64 0:2.43-9.fc44             updates      7.4 MiB
+ gnat-srpm-macros                  noarch 0:7-2.fc44                fedora       1.0 KiB
+ gnome-srpm-macros                 noarch 0:1.0-1.fc44              updates      3.5 KiB
+ go-srpm-macros                    noarch 0:3.8.0-2.fc44            fedora      61.9 KiB
+ gpgverify                         noarch 0:2.2-4.fc44              fedora       8.7 KiB
+ jansson                           x86_64 0:2.14-4.fc44             fedora      88.9 KiB
+ java-srpm-macros                  noarch 0:1-8.fc44                fedora     870.0   B
+ kernel-srpm-macros                noarch 0:1.0-28.fc44             fedora       1.9 KiB
+ less                              x86_64 0:710-2.fc44              updates    488.6 KiB
+ libedit                           x86_64 0:3.1-59.20260512cvs.fc44 updates    248.3 KiB
+ libfdisk                          x86_64 0:2.41.6-1.fc44           updates    388.3 KiB
+ liblastlog2                       x86_64 0:2.41.6-1.fc44           updates     41.6 KiB
+ libpfm                            x86_64 0:4.14.1-2.fc44           updates      2.4 MiB
+ libpkgconf                        x86_64 0:2.5.1-1.fc44            fedora      90.1 KiB
+ libselinux-utils                  x86_64 0:3.11-2.fc44             updates    305.8 KiB
+ linkdupes                         x86_64 0:0.7.3-2.fc44            updates    780.9 KiB
+ lua-srpm-macros                   noarch 0:1-17.fc44               fedora       1.3 KiB
+ mpdecimal                         x86_64 0:4.0.1-3.fc44            fedora     217.1 KiB
+ ocaml-srpm-macros                 noarch 0:11-3.fc44               fedora       1.9 KiB
+ openblas-srpm-macros              noarch 0:2-21.fc44               fedora     112.0   B
+ openssh                           x86_64 0:10.2p1-16.fc44          updates      1.4 MiB
+ openssh-clients                   x86_64 0:10.2p1-16.fc44          updates      2.7 MiB
+ package-notes-srpm-macros         noarch 0:0.20-1.fc44             updates      1.6 KiB
+ patch                             x86_64 0:2.8-4.fc44              fedora     226.6 KiB
+ perl-srpm-macros                  noarch 0:1-61.fc44               fedora     861.0   B
+ pkgconf                           x86_64 0:2.5.1-1.fc44            fedora      92.7 KiB
+ pkgconf-m4                        noarch 0:2.5.1-1.fc44            fedora      14.3 KiB
+ pkgconf-pkg-config                x86_64 0:2.5.1-1.fc44            fedora     989.0   B
+ policycoreutils                   x86_64 0:3.11-2.fc44             updates    884.8 KiB
+ pyproject-srpm-macros             noarch 0:1.24.0-1.fc44           updates      3.4 KiB
+ python-pip-wheel                  noarch 0:26.0.1-3.fc44           updates      1.2 MiB
+ python-srpm-macros                noarch 0:3.14-12.fc44            fedora      51.6 KiB
+ python3                           x86_64 0:3.14.10-2.fc44          updates     28.7 KiB
+ python3-argcomplete               noarch 0:3.6.3-4.fc44            fedora     325.2 KiB
+ python3-charset-normalizer        noarch 0:3.4.4-2.fc44            fedora     356.2 KiB
+ python3-idna                      noarch 0:3.18-1.fc44             updates    522.3 KiB
+ python3-libs                      x86_64 0:3.14.10-2.fc44          updates     44.2 MiB
+ python3-progressbar2              noarch 0:4.5.0-6.fc44            fedora     609.9 KiB
+ python3-requests                  noarch 0:2.33.1-1.fc44           updates    477.3 KiB
+ python3-rpm                       x86_64 0:6.0.2-1.fc44            updates    179.2 KiB
+ python3-six                       noarch 0:1.17.0-8.fc44           fedora     118.0 KiB
+ python3-typing-extensions         noarch 0:4.16.0-4.fc44           updates    552.0 KiB
+ python3-urllib3                   noarch 0:2.8.0-3.fc44            updates      1.2 MiB
+ python3-utils                     noarch 0:3.9.1-3.fc44            fedora     243.2 KiB
+ qt5-srpm-macros                   noarch 0:5.15.18-2.fc44          fedora     500.0   B
+ qt6-srpm-macros                   noarch 0:6.11.2-1.fc44           updates    472.0   B
+ redhat-rpm-config                 noarch 0:344-3.fc44              updates    183.7 KiB
+ rpm-plugin-selinux                x86_64 0:6.0.2-1.fc44            updates     11.9 KiB
+ rust-srpm-macros                  noarch 0:28.5-1.fc44             updates      5.5 KiB
+ selinux-policy                    noarch 0:44.13-1.fc44            updates     32.1 KiB
+ selinux-policy-targeted           noarch 0:44.13-1.fc44            updates     18.6 MiB
+ tree-sitter-srpm-macros           noarch 0:0.4.2-2.fc44            fedora       8.3 KiB
+ unzip                             x86_64 0:6.0-69.fc44             fedora     445.8 KiB
+ util-linux                        x86_64 0:2.41.6-1.fc44           updates      3.5 MiB
+ xxhash-libs                       x86_64 0:0.8.4-2.fc44            updates     94.0 KiB
+ zig-srpm-macros                   noarch 0:1-8.fc44                fedora       1.3 KiB
+ zip                               x86_64 0:3.0-45.fc44             fedora     698.0 KiB
+
+Transaction Summary:
+ Installing:        87 packages
+
+Total size of inbound packages is 46 MiB. Need to download 46 MiB.
+After this operation, 172 MiB extra will be used (install 172 MiB, remove 0 B).
+[ 1/87] rpmdevtools-0:9.6-14.fc44.noarc 100% | 250.3 KiB/s |  94.4 KiB |  00m00s
+[ 2/87] emacs-filesystem-1:30.2-2.fc44. 100% |  98.1 KiB/s |   8.0 KiB |  00m00s
+[ 3/87] cpio-0:2.15-9.fc44.x86_64       100% | 473.1 KiB/s | 293.3 KiB |  00m01s
+[ 4/87] diffutils-0:3.12-5.fc44.x86_64  100% | 626.5 KiB/s | 395.3 KiB |  00m01s
+[ 5/87] fakeroot-0:1.37.1-4.fc44.x86_64 100% | 585.4 KiB/s | 100.1 KiB |  00m00s
+[ 6/87] python3-six-0:1.17.0-8.fc44.noa 100% | 217.7 KiB/s |  42.0 KiB |  00m00s
+[ 7/87] python3-argcomplete-0:3.6.3-4.f 100% | 453.4 KiB/s |  98.4 KiB |  00m00s
+[ 8/87] python3-progressbar2-0:4.5.0-6. 100% | 733.4 KiB/s | 153.3 KiB |  00m00s
+[ 9/87] python3-utils-0:3.9.1-3.fc44.no 100% | 846.6 KiB/s |  81.3 KiB |  00m00s
+[10/87] patch-0:2.8-4.fc44.x86_64       100% | 968.5 KiB/s | 115.2 KiB |  00m00s
+[11/87] rpm-build-0:6.0.2-1.fc44.x86_64 100% | 912.0 KiB/s | 136.8 KiB |  00m00s
+[12/87] unzip-0:6.0-69.fc44.x86_64      100% |   1.9 MiB/s | 199.6 KiB |  00m00s
+[13/87] ed-0:1.22.5-2.fc44.x86_64       100% | 711.5 KiB/s |  85.4 KiB |  00m00s
+[14/87] expat-0:2.9.0-1.fc44.x86_64     100% |   1.3 MiB/s | 136.0 KiB |  00m00s
+[15/87] file-0:5.48-2.fc44.x86_64       100% | 556.3 KiB/s |  50.1 KiB |  00m00s
+[16/87] python3-0:3.14.10-2.fc44.x86_64 100% | 330.1 KiB/s |  29.7 KiB |  00m00s
+[17/87] mpdecimal-0:4.0.1-3.fc44.x86_64 100% | 991.3 KiB/s |  99.1 KiB |  00m00s
+[18/87] git-core-0:2.56.1-1.fc44.x86_64 100% |  13.9 MiB/s |   5.7 MiB |  00m00s
+[19/87] python3-requests-0:2.33.1-1.fc4 100% |   1.5 MiB/s | 160.6 KiB |  00m00s
+[20/87] python3-charset-normalizer-0:3. 100% |   1.1 MiB/s | 117.3 KiB |  00m00s
+[21/87] python3-rpm-0:6.0.2-1.fc44.x86_ 100% | 696.5 KiB/s |  69.0 KiB |  00m00s
+[22/87] python3-typing-extensions-0:4.1 100% |   1.2 MiB/s | 114.1 KiB |  00m00s
+[23/87] python3-libs-0:3.14.10-2.fc44.x 100% |  19.3 MiB/s |  10.2 MiB |  00m01s
+[24/87] fakeroot-libs-0:1.37.1-4.fc44.x 100% | 378.6 KiB/s |  39.0 KiB |  00m00s
+[25/87] util-linux-0:2.41.6-1.fc44.x86_ 100% |   4.4 MiB/s |   1.2 MiB |  00m00s
+[26/87] libfdisk-0:2.41.6-1.fc44.x86_64 100% |   1.5 MiB/s | 168.8 KiB |  00m00s
+[27/87] liblastlog2-0:2.41.6-1.fc44.x86 100% | 254.4 KiB/s |  24.4 KiB |  00m00s
+[28/87] jansson-0:2.14-4.fc44.x86_64    100% | 547.8 KiB/s |  47.1 KiB |  00m00s
+[29/87] debugedit-0:5.3-2.fc44.x86_64   100% | 964.4 KiB/s |  87.8 KiB |  00m00s
+[30/87] dwz-0:0.16-3.fc44.x86_64        100% |   1.4 MiB/s | 138.9 KiB |  00m00s
+[31/87] elfutils-0:0.197-1.fc44.x86_64  100% |   5.8 MiB/s | 622.8 KiB |  00m00s
+[32/87] elfutils-debuginfod-client-0:0. 100% | 462.2 KiB/s |  46.7 KiB |  00m00s
+[33/87] redhat-rpm-config-0:344-3.fc44. 100% | 777.6 KiB/s |  77.0 KiB |  00m00s
+[34/87] binutils-0:2.46.1-1.fc44.x86_64 100% |  18.7 MiB/s |   6.2 MiB |  00m00s
+[35/87] gpgverify-0:2.2-4.fc44.noarch   100% | 130.6 KiB/s |  11.2 KiB |  00m00s
+[36/87] gnome-srpm-macros-0:1.0-1.fc44. 100% | 103.1 KiB/s |   8.7 KiB |  00m00s
+[37/87] ansible-srpm-macros-0:1-20.1.fc 100% | 239.3 KiB/s |  20.1 KiB |  00m00s
+[38/87] cmake-srpm-macros-0:4.3.0-1.fc4 100% | 122.8 KiB/s |  10.4 KiB |  00m00s
+[39/87] efi-srpm-macros-0:6-6.fc44.noar 100% | 268.5 KiB/s |  22.6 KiB |  00m00s
+[40/87] filesystem-srpm-macros-0:3.18-5 100% | 320.8 KiB/s |  26.6 KiB |  00m00s
+[41/87] fonts-srpm-macros-1:5.0.0-2.fc4 100% | 329.9 KiB/s |  27.4 KiB |  00m00s
+[42/87] forge-srpm-macros-0:0.4.0-4.fc4 100% | 235.1 KiB/s |  20.0 KiB |  00m00s
+[43/87] fpc-srpm-macros-0:1.3-16.fc44.n 100% |  93.4 KiB/s |   7.9 KiB |  00m00s
+[44/87] gap-srpm-macros-0:2-2.fc44.noar 100% | 110.1 KiB/s |   9.1 KiB |  00m00s
+[45/87] ghc-srpm-macros-0:1.10-1.fc44.n 100% | 108.5 KiB/s |   8.8 KiB |  00m00s
+[46/87] gnat-srpm-macros-0:7-2.fc44.noa 100% | 107.9 KiB/s |   8.7 KiB |  00m00s
+[47/87] go-srpm-macros-0:3.8.0-2.fc44.n 100% | 328.2 KiB/s |  28.2 KiB |  00m00s
+[48/87] java-srpm-macros-0:1-8.fc44.noa 100% |  52.4 KiB/s |   8.1 KiB |  00m00s
+[49/87] kernel-srpm-macros-0:1.0-28.fc4 100% |  65.1 KiB/s |   9.0 KiB |  00m00s
+[50/87] lua-srpm-macros-0:1-17.fc44.noa 100% | 103.2 KiB/s |   8.9 KiB |  00m00s
+[51/87] ocaml-srpm-macros-0:11-3.fc44.n 100% | 114.5 KiB/s |   9.3 KiB |  00m00s
+[52/87] openblas-srpm-macros-0:2-21.fc4 100% |  96.4 KiB/s |   7.8 KiB |  00m00s
+[53/87] perl-srpm-macros-0:1-61.fc44.no 100% | 104.0 KiB/s |   8.4 KiB |  00m00s
+[54/87] python-srpm-macros-0:3.14-12.fc 100% | 273.2 KiB/s |  24.0 KiB |  00m00s
+[55/87] qt5-srpm-macros-0:5.15.18-2.fc4 100% |  97.6 KiB/s |   8.7 KiB |  00m00s
+[56/87] tree-sitter-srpm-macros-0:0.4.2 100% | 144.8 KiB/s |  13.5 KiB |  00m00s
+[57/87] zig-srpm-macros-0:1-8.fc44.noar 100% | 108.8 KiB/s |   8.8 KiB |  00m00s
+[58/87] pkgconf-pkg-config-0:2.5.1-1.fc 100% | 115.5 KiB/s |   9.5 KiB |  00m00s
+[59/87] zip-0:3.0-45.fc44.x86_64        100% |   2.6 MiB/s | 264.4 KiB |  00m00s
+[60/87] pkgconf-0:2.5.1-1.fc44.x86_64   100% | 579.7 KiB/s |  48.7 KiB |  00m00s
+[61/87] pkgconf-m4-0:2.5.1-1.fc44.noarc 100% | 163.7 KiB/s |  13.8 KiB |  00m00s
+[62/87] libpkgconf-0:2.5.1-1.fc44.x86_6 100% | 474.2 KiB/s |  42.7 KiB |  00m00s
+[63/87] R-srpm-macros-0:1.3.7-2.fc44.no 100% | 133.7 KiB/s |  11.0 KiB |  00m00s
+[64/87] build-reproducibility-srpm-macr 100% | 162.8 KiB/s |  13.3 KiB |  00m00s
+[65/87] add-determinism-0:0.7.3-2.fc44. 100% |   7.6 MiB/s | 854.6 KiB |  00m00s
+[66/87] linkdupes-0:0.7.3-2.fc44.x86_64 100% |   3.3 MiB/s | 344.8 KiB |  00m00s
+[67/87] erlang-srpm-macros-0:0.4.2-1.fc 100% | 112.2 KiB/s |  10.0 KiB |  00m00s
+[68/87] package-notes-srpm-macros-0:0.2 100% | 122.0 KiB/s |  10.4 KiB |  00m00s
+[69/87] pyproject-srpm-macros-0:1.24.0- 100% | 186.0 KiB/s |  15.4 KiB |  00m00s
+[70/87] qt6-srpm-macros-0:6.11.2-1.fc44 100% | 110.7 KiB/s |   9.1 KiB |  00m00s
+[71/87] rust-srpm-macros-0:28.5-1.fc44. 100% | 138.2 KiB/s |  11.2 KiB |  00m00s
+[72/87] python3-idna-0:3.18-1.fc44.noar 100% |   1.0 MiB/s | 104.1 KiB |  00m00s
+[73/87] python3-urllib3-0:2.8.0-3.fc44. 100% |   3.0 MiB/s | 310.7 KiB |  00m00s
+[74/87] less-0:710-2.fc44.x86_64        100% |   2.6 MiB/s | 231.6 KiB |  00m00s
+[75/87] openssh-clients-0:10.2p1-16.fc4 100% |   6.8 MiB/s | 778.5 KiB |  00m00s
+[76/87] openssh-0:10.2p1-16.fc44.x86_64 100% |   3.3 MiB/s | 355.9 KiB |  00m00s
+[77/87] libpfm-0:4.14.1-2.fc44.x86_64   100% |   2.7 MiB/s | 277.7 KiB |  00m00s
+[78/87] libedit-0:3.1-59.20260512cvs.fc 100% |   1.1 MiB/s | 110.4 KiB |  00m00s
+[79/87] xxhash-libs-0:0.8.4-2.fc44.x86_ 100% | 448.1 KiB/s |  41.2 KiB |  00m00s
+[80/87] python-pip-wheel-0:26.0.1-3.fc4 100% |   2.3 MiB/s |   1.1 MiB |  00m01s
+[81/87] selinux-policy-0:44.13-1.fc44.n 100% | 318.8 KiB/s |  27.7 KiB |  00m00s
+[82/87] policycoreutils-0:3.11-2.fc44.x 100% |   2.1 MiB/s | 259.0 KiB |  00m00s
+[83/87] libselinux-utils-0:3.11-2.fc44. 100% |   1.2 MiB/s | 119.7 KiB |  00m00s
+[84/87] glibc-gconv-extra-0:2.43-9.fc44 100% |  14.7 MiB/s |   1.6 MiB |  00m00s
+[85/87] rpm-plugin-selinux-0:6.0.2-1.fc 100% | 201.8 KiB/s |  17.0 KiB |  00m00s
+[86/87] selinux-policy-targeted-0:44.13 100% |   5.6 MiB/s |   6.8 MiB |  00m01s
+[87/87] gdb-minimal-0:18.1-1.fc44.x86_6 100% |   3.2 MiB/s |   4.8 MiB |  00m02s
+--------------------------------------------------------------------------------
+[87/87] Total                           100% |   9.0 MiB/s |  45.9 MiB |  00m05s
+Running transaction
+[ 1/89] Verify package files            100% | 142.0   B/s |  87.0   B |  00m01s
+[ 2/89] Prepare transaction             100% | 281.0   B/s |  87.0   B |  00m00s
+[ 3/89] Installing elfutils-debuginfod- 100% | 624.4 KiB/s |  86.2 KiB |  00m00s
+[ 4/89] Installing file-0:5.48-2.fc44.x 100% |   2.0 MiB/s | 103.4 KiB |  00m00s
+[ 5/89] Installing diffutils-0:3.12-5.f 100% |  32.8 MiB/s |   1.6 MiB |  00m00s
+[ 6/89] Installing dwz-0:0.16-3.fc44.x8 100% |  11.0 MiB/s | 292.3 KiB |  00m00s
+[ 7/89] Installing expat-0:2.9.0-1.fc44 100% |  10.1 MiB/s | 351.7 KiB |  00m00s
+[ 8/89] Installing unzip-0:6.0-69.fc44. 100% |   9.8 MiB/s | 449.3 KiB |  00m00s
+[ 9/89] Installing zip-0:3.0-45.fc44.x8 100% |   9.0 MiB/s | 701.9 KiB |  00m00s
+[10/89] Installing libselinux-utils-0:3 100% |   3.4 MiB/s | 320.2 KiB |  00m00s
+[11/89] Installing xxhash-libs-0:0.8.4- 100% |   4.9 MiB/s |  95.4 KiB |  00m00s
+[12/89] Installing gdb-minimal-0:18.1-1 100% |  67.2 MiB/s |  14.4 MiB |  00m00s
+[13/89] Installing libedit-0:3.1-59.202 100% |  15.3 MiB/s | 250.0 KiB |  00m00s
+[14/89] Installing libpfm-0:4.14.1-2.fc 100% |  78.9 MiB/s |   2.4 MiB |  00m00s
+[15/89] Installing elfutils-0:0.197-1.f 100% |  38.2 MiB/s |   3.1 MiB |  00m00s
+[16/89] Installing less-0:710-2.fc44.x8 100% |   7.3 MiB/s | 492.0 KiB |  00m00s
+[17/89] Installing python-pip-wheel-0:2 100% |  26.6 MiB/s |   1.2 MiB |  00m00s
+[18/89] Installing rust-srpm-macros-0:2 100% | 266.3 KiB/s |   6.4 KiB |  00m00s
+[19/89] Installing qt6-srpm-macros-0:6. 100% |   5.3 KiB/s | 748.0   B |  00m00s
+[20/89] Installing package-notes-srpm-m 100% |  31.7 KiB/s |   2.1 KiB |  00m00s
+[21/89] Installing linkdupes-0:0.7.3-2. 100% |   8.8 MiB/s | 782.3 KiB |  00m00s
+[22/89] Installing add-determinism-0:0. 100% |  25.4 MiB/s |   2.2 MiB |  00m00s
+[23/89] Installing libpkgconf-0:2.5.1-1 100% |   2.5 MiB/s |  91.3 KiB |  00m00s
+[24/89] Installing pkgconf-0:2.5.1-1.fc 100% |   1.3 MiB/s |  95.2 KiB |  00m00s
+[25/89] Installing pkgconf-m4-0:2.5.1-1 100% | 640.1 KiB/s |  14.7 KiB |  00m00s
+[26/89] Installing pkgconf-pkg-config-0 100% |  21.4 KiB/s |   1.8 KiB |  00m00s
+[27/89] Installing zig-srpm-macros-0:1- 100% |  49.0 KiB/s |   1.9 KiB |  00m00s
+[28/89] Installing tree-sitter-srpm-mac 100% |   1.0 MiB/s |   9.3 KiB |  00m00s
+[29/89] Installing qt5-srpm-macros-0:5. 100% |  63.2 KiB/s | 776.0   B |  00m00s
+[30/89] Installing perl-srpm-macros-0:1 100% | 139.2 KiB/s |   1.1 KiB |  00m00s
+[31/89] Installing openblas-srpm-macros 100% |  31.9 KiB/s | 392.0   B |  00m00s
+[32/89] Installing ocaml-srpm-macros-0: 100% | 238.3 KiB/s |   2.1 KiB |  00m00s
+[33/89] Installing lua-srpm-macros-0:1- 100% | 172.9 KiB/s |   1.9 KiB |  00m00s
+[34/89] Installing kernel-srpm-macros-0 100% | 232.8 KiB/s |   2.3 KiB |  00m00s
+[35/89] Installing java-srpm-macros-0:1 100% | 140.1 KiB/s |   1.1 KiB |  00m00s
+[36/89] Installing gnat-srpm-macros-0:7 100% | 126.6 KiB/s |   1.3 KiB |  00m00s
+[37/89] Installing ghc-srpm-macros-0:1. 100% | 104.3 KiB/s |   1.0 KiB |  00m00s
+[38/89] Installing gap-srpm-macros-0:2- 100% | 245.4 KiB/s |   2.7 KiB |  00m00s
+[39/89] Installing fpc-srpm-macros-0:1. 100% |  41.0 KiB/s | 420.0   B |  00m00s
+[40/89] Installing filesystem-srpm-macr 100% |   2.4 MiB/s |  38.9 KiB |  00m00s
+[41/89] Installing efi-srpm-macros-0:6- 100% |   3.7 MiB/s |  41.2 KiB |  00m00s
+[42/89] Installing cmake-srpm-macros-0: 100% |  65.4 KiB/s | 804.0   B |  00m00s
+[43/89] Installing ansible-srpm-macros- 100% |   3.5 MiB/s |  36.2 KiB |  00m00s
+[44/89] Installing gnome-srpm-macros-0: 100% | 410.9 KiB/s |   4.1 KiB |  00m00s
+[45/89] Installing gpgverify-0:2.2-4.fc 100% | 554.0 KiB/s |   9.4 KiB |  00m00s
+[46/89] Installing jansson-0:2.14-4.fc4 100% |   4.9 MiB/s |  90.3 KiB |  00m00s
+[47/89] Installing binutils-0:2.46.1-1. 100% |  86.9 MiB/s |  28.3 MiB |  00m00s
+[48/89] Installing debugedit-0:5.3-2.fc 100% |   3.0 MiB/s | 224.0 KiB |  00m00s
+[49/89] Installing liblastlog2-0:2.41.6 100% | 663.7 KiB/s |  43.8 KiB |  00m00s
+[50/89] Installing libfdisk-0:2.41.6-1. 100% |   7.2 MiB/s | 389.4 KiB |  00m00s
+[51/89] Installing util-linux-0:2.41.6- 100% |  16.2 MiB/s |   3.6 MiB |  00m00s
+[52/89] Installing policycoreutils-0:3. 100% |  14.2 MiB/s | 913.0 KiB |  00m00s
+[53/89] Installing selinux-policy-0:44. 100% | 466.7 KiB/s |  34.5 KiB |  00m00s
+[54/89] Installing selinux-policy-targe 100% |  47.2 MiB/s |  14.9 MiB |  00m00s
+[55/89] Installing build-reproducibilit 100% | 137.8 KiB/s |   1.5 KiB |  00m00s
+[56/89] Installing openssh-0:10.2p1-16. 100% |  35.8 MiB/s |   1.4 MiB |  00m00s
+[57/89] Installing openssh-clients-0:10 100% |  34.1 MiB/s |   2.7 MiB |  00m00s
+[58/89] Installing fakeroot-libs-0:1.37 100% |   5.3 MiB/s | 125.7 KiB |  00m00s
+[59/89] Installing fakeroot-0:1.37.1-4. 100% |   1.7 MiB/s | 159.1 KiB |  00m00s
+[60/89] Installing mpdecimal-0:4.0.1-3. 100% |   6.5 MiB/s | 218.6 KiB |  00m00s
+[61/89] Installing python3-libs-0:3.14. 100% |  39.2 MiB/s |  44.6 MiB |  00m01s
+[62/89] Installing python3-0:3.14.10-2. 100% | 533.8 KiB/s |  30.4 KiB |  00m00s
+[63/89] Installing python3-idna-0:3.18- 100% |   7.6 MiB/s | 530.2 KiB |  00m00s
+[64/89] Installing python3-urllib3-0:2. 100% |  38.1 MiB/s |   1.2 MiB |  00m00s
+[65/89] Installing python3-argcomplete- 100% |   4.6 MiB/s | 339.0 KiB |  00m00s
+[66/89] Installing python3-six-0:1.17.0 100% |   4.7 MiB/s | 120.3 KiB |  00m00s
+[67/89] Installing python3-charset-norm 100% |   4.7 MiB/s | 366.4 KiB |  00m00s
+[68/89] Installing python3-requests-0:2 100% |  12.0 MiB/s | 489.5 KiB |  00m00s
+[69/89] Installing python3-rpm-0:6.0.2- 100% |  13.7 MiB/s | 183.0 KiB |  00m00s
+[70/89] Installing python3-typing-exten 100% |  31.8 MiB/s | 554.3 KiB |  00m00s
+[71/89] Installing python3-utils-0:3.9. 100% |  15.5 MiB/s | 253.8 KiB |  00m00s
+[72/89] Installing python3-progressbar2 100% |  14.5 MiB/s | 623.1 KiB |  00m00s
+[73/89] Installing ed-0:1.22.5-2.fc44.x 100% |   4.9 MiB/s | 152.0 KiB |  00m00s
+[74/89] Installing patch-0:2.8-4.fc44.x 100% |   7.2 MiB/s | 228.1 KiB |  00m00s
+[75/89] Installing emacs-filesystem-1:3 100% |  56.6 KiB/s | 812.0   B |  00m00s
+[76/89] Installing cpio-0:2.15-9.fc44.x 100% |  24.0 MiB/s |   1.1 MiB |  00m00s
+[77/89] Installing rpm-build-0:6.0.2-1. 100% |   7.2 MiB/s | 303.5 KiB |  00m00s
+[78/89] Installing erlang-srpm-macros-0 100% | 234.4 KiB/s |   2.6 KiB |  00m00s
+[79/89] Installing pyproject-srpm-macro 100% | 443.6 KiB/s |   4.0 KiB |  00m00s
+[80/89] Installing redhat-rpm-config-0: 100% |   9.8 MiB/s | 189.9 KiB |  00m00s
+[81/89] Installing forge-srpm-macros-0: 100% |   5.6 MiB/s |  40.3 KiB |  00m00s
+[82/89] Installing fonts-srpm-macros-1: 100% |   5.6 MiB/s |  57.0 KiB |  00m00s
+[83/89] Installing go-srpm-macros-0:3.8 100% |   6.8 MiB/s |  63.0 KiB |  00m00s
+[84/89] Installing python-srpm-macros-0 100% |   5.7 MiB/s |  52.9 KiB |  00m00s
+[85/89] Installing R-srpm-macros-0:1.3. 100% | 487.8 KiB/s |   4.4 KiB |  00m00s
+[86/89] Installing rpmdevtools-0:9.6-14 100% |   5.3 MiB/s | 213.3 KiB |  00m00s
+[87/89] Installing git-core-0:2.56.1-1. 100% |  95.0 MiB/s |  27.7 MiB |  00m00s
+[88/89] Installing rpm-plugin-selinux-0 100% | 515.2 KiB/s |  12.9 KiB |  00m00s
+[89/89] Installing glibc-gconv-extra-0: 100% | 551.3 KiB/s |   7.5 MiB |  00m14s
+Complete!
