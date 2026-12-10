@@ -81,7 +81,7 @@ this needs a start. The cause was not traced. Both versions log "Xen free = ... 
 - OVH dedicated server RISE-1 (rbx8): Intel Xeon E-2386G, 6 cores (Xen `smt=off`, so 6 CPUs), 32 GiB DDR4 ECC
   (Xen `total_memory` 32658 MiB), Samsung PM9A1 NVMe. Xen runs directly on the hardware: **REAL HW (bare metal,
   rented server)**. It is a server board: no GPU (dom0 X on the BMC VGA), no S3 suspend.
-- Qubes OS R4.3.2, dom0 updated on 2026-12-10 to current + security-testing (HOST.md): Xen 4.19.6-7.fc41
+- Qubes OS R4.3.2, dom0 updated on 2026-12-10 to current + security-testing (see the bare-metal README): Xen 4.19.6-7.fc41
   (`xl info`: 4.19.6, built "Fri Dec 4 04:44:15 UTC 2026"), dom0 kernel 6.18.64-1.qubes.fc41, qubes-core-dom0
   4.3.53-1.fc41, qubes-core-dom0-linux 4.3.26, qubes-gui-daemon 4.3.20, qubes-utils 4.3.19, python3-xen 4.19.6-7.
   Xen command line: `dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 ...`
@@ -93,7 +93,7 @@ this needs a start. The cause was not traced. Both versions log "Xen free = ... 
   xen-runtime 4.21.2 (guest tools); kernel 6.18.64-1.qubes.fc41 from dom0 (`raw/*-04-qube-setup.txt`).
 - Qubes before the test: dom0, fedora-44-xfce, default-dvm. No sys-net/sys-firewall/sys-usb (the NIC stays in dom0),
   so the qubes have no network.
-- Other lab deviations from a stock install (HOST.md): no disk encryption, NetworkManager and sshd in dom0 with root
+- Other lab deviations from a stock install (see the bare-metal README): no disk encryption, NetworkManager and sshd in dom0 with root
   key login, a generic initramfs, a serial console, and lightdm autologin of `user` (an XFCE session on the BMC VGA).
 
 ## Method (core A/B)
@@ -556,7 +556,7 @@ Setup:
   qmemman could give it without taking a holder below its preferred memory; at level B about 1 GiB of it could not be
   served that way. Level C is the closest this host gets to the model's overcommitted case: almost nothing to spare at
   rest and 1 GiB more in 1 s. A real 8 GiB machine was not
-  tested, because limiting Xen's memory needs GRUB changes, which HOST.md forbids.
+  tested, because limiting Xen's memory needs GRUB changes, which the rules for this shared server did not allow.
 - Each repeat is scored from its start to 10 s after its end (`kit2/s3an.py`, `runs/s3an-all.txt`; spreads per arm
   from `kit2/s3sum.py`, `runs/s3sum.txt`):
   - low-memory path: the daemon's `balance_when_low_on_mem(` lines;
@@ -703,17 +703,17 @@ Setup:
   change after it, or a `xenstore-write` in dom0, would have delivered the new maximum. Neither was tried; the host
   has no NetVM. On `main`, where the PR is aimed, qubesd writes `hotplug-max` as soon as `maxmem` is set on a running
   qube with memory hotplug (`on_property_set_maxmem()`, commit 31a76356 of June 2026), and qmemman uses the new
-  maximum from its next balance. So the case can happen there with a plain `qvm-prefs`, and it is untested on real
-  hardware.
+  maximum from its next balance. So the case can happen there with a plain `qvm-prefs`. It was run later on the same
+  host as scenario 3b, with the new maximum written to xenstore in dom0: see [`s3b/RESULTS-3b.md`](s3b/RESULTS-3b.md).
 
 ## Not run, and why
 
 | # | scenario | why not |
 |---|---|---|
-| 3, two parts | the growth on a real 8 GiB machine; maxmem raised from 1500 to 8000 MiB when a growth starts (the model's second exception) | An 8 GiB limit needs Xen or GRUB changes, which HOST.md forbids, so memory was made short with holding qubes on the 32 GiB host instead (scenario 3). The maxmem case was not produced. On 4.3.53 `qvm-prefs maxmem` alone does not reach qmemman on a running qube, and the two ways that would (a netvm change after it, or a xenstore write in dom0) were not tried. On `main` a plain `qvm-prefs maxmem` does reach it (see scenario 3). |
+| 3, two parts | the growth on a real 8 GiB machine; maxmem raised from 1500 to 8000 MiB when a growth starts (the model's second exception) | An 8 GiB limit needs Xen or GRUB changes, which the rules for this shared server did not allow, so memory was made short with holding qubes on the 32 GiB host instead (scenario 3). The maxmem case was run later as scenario 3b, with the new maximum written to xenstore in dom0 as `main` does on a live `qvm-prefs maxmem`: see [`s3b/RESULTS-3b.md`](s3b/RESULTS-3b.md). |
 | 6 | a start that fails after memory was granted | Not scripted in this test run. It did not need a broken volume: asking qmemmand for memory over `/var/run/qubes/qmemman.sock` and disconnecting without creating a domain takes the same path. With a fake Xen and clock, the unit test `TC_40 test_001_stale_refresh_flag_after_failed_start` covers it: the postponed balance hands the memory out and no timer is left (`TC_30 test_003` and `TC_40 test_002` cover the refresh flag). |
 | 10 | 24 h of normal use with the debug log on | It does not fit a 2.5-hour test run on a host shared with other tests. |
-| 9, suspend part | suspend and resume | The server board has no S3 suspend (HOST.md). The restart part was run. |
+| 9, suspend part | suspend and resume | The server board has no S3 suspend. The restart part was run. |
 | 5, PCI part | a PCI qube without meminfo | No qube with a PCI device exists on this host (no sys-net or sys-usb). |
 
 After checking the code and the unit tests, I think none of these blocks marking PR #1006 ready for review, provided its
@@ -811,7 +811,8 @@ It does not show:
   limit postponed nothing during a growth at levels B and C, and an effect of that size is below what that run
   resolves.
 - The model's second exception: a `maxmem` raise on a running qube at the moment it starts to grow. On `main` such a
-  raise is written to xenstore at once, and qmemman uses it from its next balance. It was not tested.
+  raise is written to xenstore at once, and qmemman uses it from its next balance. It is covered by the separate
+  scenario 3b report, [`s3b/RESULTS-3b.md`](s3b/RESULTS-3b.md).
 - The size of the effect on the workload of issue #11121. The churn is synthetic.
 - Why the idle qubes i4-i7 keep reporting under the stock daemon, and how far behind stock falls at the default WARNING
   log level. The waits were measured at INFO and DEBUG. At WARNING only the qubes' balloon activity was seen, and it

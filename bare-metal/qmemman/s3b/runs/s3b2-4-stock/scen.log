@@ -1,0 +1,49 @@
+scen start epoch=1796926887 mono=24605.757319 name=s3b2-4-stock kind=stock conf=/root/perf2bm-s3b/qmemman-info.conf action=act-s3b.sh 4 start
+stopped perf2bm-qmd-s3b2-3-patched.service
+Running as unit: perf2bm-qmd-s3b2-4-stock.service; invocation ID: 69f4aaad79f141faa17c82f7d7a90ad4
+arm=s3b2-4-stock kind=stock rc=0 pid=87826 active=active stock_service=inactive mono=24606.14
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-s3b/qmemman-info.conf 
+MARK armed mono=24606.169713 wall=1796926887.927579446 
+MARK act_start mono=24606.208630 wall=1796926887.961956 mode=start k=4 grower_domid=147 cap_kib=1536000 raise_kib=8192000 used_kib=839492 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK cap_1 mono=24616.209235 wall=1796926897.962562 hotplug-max=1536000
+MARK settled_1 mono=24616.210306 wall=1796926897.963634 waited_s=0.0 used_kib=839492 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK guest_ready_1 mono=24631.461404 wall=1796926913.214730 line=ready
+MARK pre_1 mono=24634.462268 wall=1796926916.215594 used_kib=839492 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK grow_begin_1 mono=24634.462314 wall=1796926916.217080 
+MARK raise_1 mono=24634.462314 wall=1796926916.217098 write_end_mono=24634.462569 hotplug-max=8192000
+MARK go_1 mono=24634.462583 wall=1796926916.217103 
+MARK started_1 mono=24634.463753 wall=1796926916.217110 guest_started_mono=1831.651245 go_to_ack_s=0.001170 raise_to_ack_s=0.001439
+MARK grow_end_1 mono=24642.840086 wall=1796926924.593412 alloc_3GiB_s=3.000 memavail_before_kB=1054472 memavail_after_kB=1071896 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4583176 memtotal_hold_end_kB=4640648 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK cap_2 mono=24654.841092 wall=1796926936.594418 hotplug-max=1536000
+MARK settled_2 mono=24657.251355 wall=1796926939.004681 waited_s=2.4 used_kib=836864 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK guest_ready_2 mono=24672.518173 wall=1796926954.271499 line=ready
+MARK pre_2 mono=24675.518743 wall=1796926957.272071 used_kib=836864 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK grow_begin_2 mono=24675.518785 wall=1796926957.272527 
+MARK raise_2 mono=24675.518785 wall=1796926957.272546 write_end_mono=24675.518863 hotplug-max=8192000
+MARK go_2 mono=24675.518875 wall=1796926957.272551 
+MARK started_2 mono=24675.519200 wall=1796926957.272559 guest_started_mono=1872.707499 go_to_ack_s=0.000325 raise_to_ack_s=0.000415
+MARK grow_end_2 mono=24683.933544 wall=1796926965.686871 alloc_3GiB_s=3.000 memavail_before_kB=1054288 memavail_after_kB=1114824 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4785952 memtotal_hold_end_kB=4683876 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK cap_3 mono=24695.933937 wall=1796926977.687263 hotplug-max=1536000
+MARK settled_3 mono=24698.144857 wall=1796926979.898184 waited_s=2.2 used_kib=836980 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK guest_ready_3 mono=24713.456984 wall=1796926995.210311 line=ready
+MARK pre_3 mono=24716.457519 wall=1796926998.210845 used_kib=836980 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK grow_begin_3 mono=24716.457545 wall=1796926998.211259 
+MARK raise_3 mono=24716.457545 wall=1796926998.211272 write_end_mono=24716.457636 hotplug-max=8192000
+MARK go_3 mono=24716.457647 wall=1796926998.211277 
+MARK started_3 mono=24716.457932 wall=1796926998.211284 guest_started_mono=1913.646251 go_to_ack_s=0.000285 raise_to_ack_s=0.000387
+MARK grow_end_3 mono=24724.935945 wall=1796927006.689272 alloc_3GiB_s=3.000 memavail_before_kB=1055788 memavail_after_kB=994688 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4707476 memtotal_hold_end_kB=4502884 pswpin=0 pswpout=15464 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK cap_4 mono=24736.936468 wall=1796927018.689795 hotplug-max=1536000
+MARK settled_4 mono=24739.548163 wall=1796927021.301489 waited_s=2.6 used_kib=845240 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK guest_ready_4 mono=24754.798203 wall=1796927036.551529 line=ready
+MARK pre_4 mono=24757.798735 wall=1796927039.552061 used_kib=845240 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK grow_begin_4 mono=24757.798764 wall=1796927039.552544 
+MARK raise_4 mono=24757.798764 wall=1796927039.552557 write_end_mono=24757.798852 hotplug-max=8192000
+MARK go_4 mono=24757.798864 wall=1796927039.552562 
+MARK started_4 mono=24757.799217 wall=1796927039.552568 guest_started_mono=1954.987529 go_to_ack_s=0.000353 raise_to_ack_s=0.000452
+MARK grow_end_4 mono=24766.303561 wall=1796927048.056887 alloc_3GiB_s=3.000 memavail_before_kB=1116872 memavail_after_kB=3885292 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4732876 memtotal_hold_end_kB=7402268 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK cap_final mono=24778.304157 wall=1796927060.057483 hotplug-max=1536000
+MARK settled_0 mono=24780.615936 wall=1796927062.369263 waited_s=2.3 used_kib=836176 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+action rc=0
+MARK action_end mono=24780.690777 wall=1796927062.448751078 cpu: ticks=598 CPUUsageNSec=5994574000
+scen end mono=24781.267393

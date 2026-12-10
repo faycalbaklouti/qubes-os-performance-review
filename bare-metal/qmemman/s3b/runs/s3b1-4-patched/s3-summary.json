@@ -1,0 +1,152 @@
+{
+ "run": "s3b1-4-patched",
+ "repeats": [
+  {
+   "i": 1,
+   "low_mem_lines": 0,
+   "enough_mem_lines": 105,
+   "balances": 5,
+   "target_writes": 55,
+   "warnings": [
+    "dom '148' still holds more memory than assigned (2662539264 > 2298477073)"
+   ],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0.6,
+   "below_demand_max_MiB": 193,
+   "below_demand_MiB_s": 80.5,
+   "below_demand_by_qube": {
+    "g": [
+     0.6,
+     193
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.53,
+   "grower_peak_alloc_MiB": 7984,
+   "grower_peak_demand_MiB": 3899,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "2647",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  },
+  {
+   "i": 2,
+   "low_mem_lines": 0,
+   "enough_mem_lines": 111,
+   "balances": 5,
+   "target_writes": 55,
+   "warnings": [
+    "dom '155' still holds more memory than assigned (2404495360 > 2314217392)"
+   ],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0.5,
+   "below_demand_max_MiB": 174,
+   "below_demand_MiB_s": 70.4,
+   "below_demand_by_qube": {
+    "g": [
+     0.5,
+     174
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.53,
+   "grower_peak_alloc_MiB": 7984,
+   "grower_peak_demand_MiB": 3897,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "0",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  },
+  {
+   "i": 3,
+   "low_mem_lines": 0,
+   "enough_mem_lines": 98,
+   "balances": 5,
+   "target_writes": 50,
+   "warnings": [
+    "dom '149' still holds more memory than assigned (2854752256 > 2399907043)",
+    "dom '150' still holds more memory than assigned (2850082816 > 2430903407)",
+    "dom '147' still holds more memory than assigned (6536880128 > 5139314711)"
+   ],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0.71,
+   "below_demand_max_MiB": 223,
+   "below_demand_MiB_s": 108.1,
+   "below_demand_by_qube": {
+    "g": [
+     0.71,
+     223
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.55,
+   "grower_peak_alloc_MiB": 8002,
+   "grower_peak_demand_MiB": 3898,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "10776",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  },
+  {
+   "i": 4,
+   "low_mem_lines": 0,
+   "enough_mem_lines": 99,
+   "balances": 5,
+   "target_writes": 54,
+   "warnings": [
+    "dom '149' still holds more memory than assigned (2423681024 > 2370554005)",
+    "dom '151' still holds more memory than assigned (2422755328 > 2387415065)",
+    "dom '152' still holds more memory than assigned (2396708864 > 2382643881)",
+    "dom '147' still holds more memory than assigned (6857564160 > 5181160210)"
+   ],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0.5,
+   "below_demand_max_MiB": 196,
+   "below_demand_MiB_s": 68.1,
+   "below_demand_by_qube": {
+    "g": [
+     0.5,
+     196
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.55,
+   "grower_peak_alloc_MiB": 7984,
+   "grower_peak_demand_MiB": 3898,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "0",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  }
+ ],
+ "run_low_mem_lines": 0,
+ "run_balances": 47,
+ "run_target_writes": 477,
+ "run_warnings": [
+  "dom '147' still holds more memory than assigned (3641384960 > 1572864000)",
+  "dom '147' still holds more memory than assigned (3860774912 > 1572864000)",
+  "dom '147' still holds more memory than assigned (4271808512 > 1572864000)",
+  "dom '147' still holds more memory than assigned (6536880128 > 5139314711)",
+  "dom '147' still holds more memory than assigned (6857564160 > 5181160210)",
+  "dom '148' still holds more memory than assigned (2662539264 > 2298477073)",
+  "dom '149' still holds more memory than assigned (2423681024 > 2370554005)",
+  "dom '149' still holds more memory than assigned (2854752256 > 2399907043)",
+  "dom '150' still holds more memory than assigned (2850082816 > 2430903407)",
+  "dom '151' still holds more memory than assigned (2422755328 > 2387415065)",
+  "dom '152' still holds more memory than assigned (2396708864 > 2382643881)",
+  "dom '155' still holds more memory than assigned (2404495360 > 2314217392)"
+ ],
+ "sample_interval_s": 0.101
+}

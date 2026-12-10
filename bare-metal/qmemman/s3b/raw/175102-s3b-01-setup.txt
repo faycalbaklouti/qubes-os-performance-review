@@ -1,0 +1,108 @@
+# 2026-12-10T17:51:02Z d0run s3b-01-setup script_sha256=7dd68eb46beee2128b4886b5dae89ca8b749b1e06179c2474552b1b78dba8ecc
+== overlay sha256
+5e638f387f7d10b8759c38a403edbc3db9eaa8c3b126c28866fe7400200a39dc  qubes/qmemman/systemstate.py
+ba21c619a69f708e3c0b8243ccb73a9d23d55d4b9065dbbc7a2f003047d0edb9  qubes/tools/qmemmand.py
+5047b67a2f78d4dc48c84fe180cec5db9e6d3fc953eaf88dadc1e9a0731f4d2f  qubes/tests/qmemman.py
+== diff -rq installed vs overlay (only the 3 patched files expected)
+Files /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py and /root/perf2bm-s3b/overlay/qubes/qmemman/systemstate.py differ
+Files /usr/lib/python3.13/site-packages/qubes/tests/qmemman.py and /root/perf2bm-s3b/overlay/qubes/tests/qmemman.py differ
+Files /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py and /root/perf2bm-s3b/overlay/qubes/tools/qmemmand.py differ
+== installed files
+2694ab8b837045a038716bbc3dca8ce84f60a12da1cb95104fecd6f153417d2e  /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py
+9c83adc9a93ca0add0b23e26ec15389e7bdb980f6f1f3f28da822ec64096c29f  /usr/lib/python3.13/site-packages/qubes/qmemman/algo.py
+40f62ce8487919270a17f9fb61186e5a146ee2b67332cb2600fc57d0aaf32111  /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py
+bdac04466fc0a4ff46f9153b844128672f267d7471f7efc43fc31c911da5cd94  /usr/bin/qmemmand
+e4c5ac91428e20c528ad91cd81a37e61e0471126628b917e27fd2b2a2e4863df  /etc/qubes/qmemman.conf
+/root/perf2bm-s3b/overlay/qubes/qmemman/systemstate.py 5 300
+/usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py False
+17c17
+< log-level = 30
+---
+> log-level = 20
+282ece3c0ddf5fc5daa5360436d3ddfbf2ba31f536725321ab9b388c899267d1  /root/perf2bm-s3b/qmemman-info.conf
+perf2bm-qm-g memory=400 maxmem=8000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-c1 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-c2 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-c3 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i2 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i3 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i4 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i5 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i6 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i7 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm= kernel=6.18.64-1.fc41
+qvm-start: rc=0 secs=62.957 at 2026-12-10T17:52:25Z
+perf2bm-qm-g 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-c1 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-c2 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-c3 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-i2 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-i3 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-i4 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-i5 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-i6 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-i7 4373535b97af 11ad98d80789 ffcc081db5e8 2fd43a4b8bae qsamp=active
+perf2bm-qm-c1 churn: active
+perf2bm-qm-c2 churn: active
+perf2bm-qm-c3 churn: active
+== grower xenstore memory keys (with permissions)
+static-max = "3113893" . . . . . . . . . . . . . . . . . . .  (n0,r147)
+target = "3097509" . . . . . . . . . . . . . . . . . . . . .  (n0,r147)
+videoram = "0" . . . . . . . . . . . . . . . . . . . . . . .  (n0,r147)
+meminfo = "426352" . . . . . . . . . . . . . . . . . . . . .  (n147)
+hotplug-max = "8192000"  . . . . . . . . . . . . . . . . . .  (n0,r147)
+== grower kernel and guest view
+6.18.64-1.qubes.fc41.x86_64
+systemd.machine_id=00b389e357bc42b6a088181b51842e44 root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 selinux=1 security=selinux
+MemTotal:        2979116 kB
+MemAvailable:    2670920 kB
+SwapTotal:       1396728 kB
+/dev/xvdc1 partition 1024M    0B  -2
+/dev/zram0 partition  340M 69.4M 100
+/sys/devices/system/xen_memory/xen_memory0/target_kb 3039652
+/sys/devices/system/xen_memory/xen_memory0/info/current_kb 3039652
+/sys/devices/system/xen_memory/xen_memory0/info/high_kb 0
+/sys/devices/system/xen_memory/xen_memory0/info/low_kb 5233880
+memory blocks: 64 block_size=8000000 auto_online=online
+guest files naming hotplug-max: 
+active
+OnBootSec=5min
+OnUnitActiveSec=2d
+NEXT                            LEFT LAST                         PASSED UNIT                         ACTIVATES
+Thu 2026-12-10 17:56:24 UTC 3min 43s -                                 - qubes-update-check.timer     qubes-update-check.service
+Thu 2026-12-10 18:06:24 UTC    13min -                                 - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Thu 2026-12-10 23:51:44 UTC 5h 59min Thu 2026-12-10 17:51:44 UTC 55s ago qubes-sync-time.timer        qubes-sync-time.service
+Fri 2026-12-11 00:00:00 UTC       6h Thu 2026-12-10 11:13:50 UTC       - unbound-anchor.timer         unbound-anchor.service
+Fri 2026-12-11 00:14:14 UTC       6h Thu 2026-12-10 11:13:50 UTC       - logrotate.timer              logrotate.service
+Sun 2026-12-13 01:00:00 UTC   2 days Thu 2026-12-10 11:13:50 UTC       - raid-check.timer             raid-check.service
+Mon 2026-12-14 00:29:32 UTC   3 days Thu 2026-12-10 11:13:50 UTC       - fstrim.timer                 fstrim.service
+
+7 timers listed.
+== grower base use: idle used 416 MiB, holding 384 MiB more
+hold=active
+grower used now: 815 MiB
+== cap: hotplug-max before 8192000 KiB (maxmem 8000 gives 8192000)
+target=4737953 static-max=4754337 xl_mem=4656
+write rc=0
+after cap: hotplug-max=1536000 target=1519616 static-max=1536000 xl_mem=1484 qvm-prefs maxmem=8000
+hotplug-max = "1536000"  . . . . . . . . . . . . . . . . . .  (n0,r147)
+dom0 perf2bm-qm-c1 perf2bm-qm-c2 perf2bm-qm-c3 perf2bm-qm-g perf2bm-qm-i2 perf2bm-qm-i3 perf2bm-qm-i4 perf2bm-qm-i5 perf2bm-qm-i6 perf2bm-qm-i7 
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    3378.6
+perf2bm-qm-g                               147  1484     2     -b----      23.7
+perf2bm-qm-c1                              148  2625     2     -b----      21.5
+perf2bm-qm-c2                              149  2585     2     -b----      21.4
+perf2bm-qm-c3                              150  3058     2     -b----      21.8
+perf2bm-qm-i2                              151  2592     2     -b----      15.2
+perf2bm-qm-i3                              152  2627     2     -b----      15.1
+perf2bm-qm-i4                              153  3074     2     -b----      23.5
+perf2bm-qm-i5                              154  3861     2     -b----      20.8
+perf2bm-qm-i6                              155  2658     2     -b----      20.1
+perf2bm-qm-i7                              156  2752     2     -b----      19.5
+total_memory           : 32658
+free_memory            : 561
+== spare memory (stock service)
+22927.640 23757 23630 127 0.01
+22928.652 23746 24124 -378 0.02
+22929.656 23926 23719 207 0.07
+2026-12-10T17:53:32Z
+# rc=0 end=2026-12-10T17:53:33Z

@@ -1,0 +1,16 @@
+#!/bin/bash
+# perf2bm qmemman scenario 3b: run the script on stdin in dom0 as root, keep script + output in s3b/raw/.
+# Copy of qmemman/bin/d0run with the output directory changed. Usage: d0run NAME < script.sh
+R=./s3b
+name=$1
+ts=$(date -u +%H%M%S)
+mkdir -p "$R/raw"
+s="$R/raw/$ts-$name.sh"; o="$R/raw/$ts-$name.txt"
+cat > "$s"
+{
+  echo "# $(date -u +%FT%TZ) d0run $name script_sha256=$(sha256sum < "$s" | cut -c1-64)"
+  ./bin/d0 'f=$(mktemp /root/perf2bm-s3b-script.XXXXXX); cat > "$f"; bash "$f" < /dev/null; rc=$?; rm -f "$f"; exit $rc' < "$s" 2>&1
+  echo "# rc=$? end=$(date -u +%FT%TZ)"
+} | tee "$o"
+rc=$(tail -n 1 "$o" | sed -n 's/^# rc=\([0-9]*\).*/\1/p')
+exit "${rc:-1}"

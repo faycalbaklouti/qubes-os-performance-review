@@ -1,0 +1,76 @@
+== s3b1-1-stock (stock, mode start)
+  repeat 1: pre used 811 MiB target 1500 alloc 1484 | raise->ack 0.75 ms, since prev balance 0.09 s | lift 0.022 s via every report (stock) [] (used seen 811 MiB, +0 since prev balance, reported +34 since pre) -> 4427 MiB | write 0.441 s | target<use 0.00 s, cover 0.441 s, alloc cover 1.719 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 83 writes 913 | peak used 3898 alloc 7984 MemTotal 4571
+  repeat 2: pre used 813 MiB target 1500 alloc 1484 | raise->ack 0.6 ms, since prev balance 0.21 s | lift 0.212 s via every report (stock) [] (used seen 813 MiB, +0 since prev balance, reported +198 since pre) -> 4550 MiB | write 0.521 s | target<use 0.00 s, cover 0.521 s, alloc cover 1.862 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 103 writes 1135 | peak used 3898 alloc 4606 MemTotal 4429
+  repeat 3: pre used 815 MiB target 1500 alloc 1484 | raise->ack 0.37 ms, since prev balance 0.26 s | lift 0.054 s via every report (stock) [] (used seen 815 MiB, +0 since prev balance, reported +70 since pre) -> 4742 MiB | write 0.486 s | target<use 0.00 s, cover 0.486 s, alloc cover 1.829 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 102 writes 1122 | peak used 3899 alloc 6862 MemTotal 4347
+  repeat 4: pre used 813 MiB target 1500 alloc 1484 | raise->ack 0.42 ms, since prev balance 0.09 s | lift 0.127 s via every report (stock) [] (used seen 813 MiB, +0 since prev balance, reported +122 since pre) -> 4492 MiB | write 0.439 s | target<use 0.00 s, cover 0.439 s, alloc cover 1.682 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 98 writes 1082 | peak used 3899 alloc 7984 MemTotal 4568
+== s3b1-2-patched (patched, mode start)
+  repeat 1: pre used 813 MiB target 1500 alloc 1484 | raise->ack 0.86 ms, since prev balance 2.31 s | lift 0.303 s via bypass ['bypass'] (used seen 1140 MiB, +326 since prev balance, reported +326 since pre) -> 6366 MiB | write 0.847 s | target<use 0.14 s, cover 0.847 s, alloc cover 1.997 s | grower below 0.50 s max 76 MiB | swap out 205 MiB in 1 | balances 5 writes 55 | peak used 3898 alloc 8002 MemTotal 7105
+  repeat 2: pre used 815 MiB target 1500 alloc 1484 | raise->ack 1.06 ms, since prev balance 4.71 s | lift 0.296 s via timer ['timer'] (used seen 1077 MiB, +262 since prev balance, reported +262 since pre) -> 5888 MiB | write 0.818 s | target<use 0.17 s, cover 0.818 s, alloc cover 1.894 s | grower below 0.50 s max 171 MiB | swap out 189 MiB in 0 | balances 5 writes 55 | peak used 3899 alloc 8003 MemTotal 7437
+  repeat 3: pre used 815 MiB target 1500 alloc 1484 | raise->ack 1.05 ms, since prev balance 0.5 s | lift 0.288 s via bypass ['bypass'] (used seen 1141 MiB, +326 since prev balance, reported +326 since pre) -> 6183 MiB | write 0.811 s | target<use 0.12 s, cover 0.811 s, alloc cover 1.875 s | grower below 0.40 s max 117 MiB | swap out 3 MiB in 0 | balances 5 writes 53 | peak used 3900 alloc 7984 MemTotal 7570
+  repeat 4: pre used 814 MiB target 1500 alloc 1484 | raise->ack 0.61 ms, since prev balance 0.15 s | lift 0.323 s via urgent ['urgent', 'bypass'] (used seen 1180 MiB, +365 since prev balance, reported +365 since pre) -> 6737 MiB | write 0.84 s | target<use 0.11 s, cover 0.84 s, alloc cover 1.979 s | grower below 0.60 s max 195 MiB | swap out 22 MiB in 0 | balances 5 writes 49 | peak used 3898 alloc 8006 MemTotal 7315
+== s3b1-3-stock (stock, mode start)
+  repeat 1: pre used 814 MiB target 1500 alloc 1484 | raise->ack 0.36 ms, since prev balance 0.24 s | lift 0.073 s via every report (stock) [] (used seen 814 MiB, +0 since prev balance, reported +0 since pre) -> 4682 MiB | write 0.496 s | target<use 0.00 s, cover 0.496 s, alloc cover 1.793 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 93 writes 1018 | peak used 3898 alloc 7984 MemTotal 4722
+  repeat 2: pre used 814 MiB target 1500 alloc 1484 | raise->ack 0.81 ms, since prev balance 0.03 s | lift 0.278 s via every report (stock) [] (used seen 814 MiB, +0 since prev balance, reported +262 since pre) -> 4544 MiB | write 0.708 s | target<use 0.07 s, cover 0.708 s, alloc cover 2.071 s | grower below 0.10 s max 41 MiB | swap out 0 MiB in 0 | balances 100 writes 1102 | peak used 3898 alloc 7984 MemTotal 5402
+  repeat 3: pre used 814 MiB target 1500 alloc 1484 | raise->ack 0.37 ms, since prev balance 0.26 s | lift 0.053 s via every report (stock) [] (used seen 814 MiB, +0 since prev balance, reported +0 since pre) -> 4707 MiB | write 0.485 s | target<use 0.00 s, cover 0.485 s, alloc cover 1.931 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 98 writes 1070 | peak used 3898 alloc 4861 MemTotal 4562
+  repeat 4: pre used 814 MiB target 1500 alloc 1484 | raise->ack 1.08 ms, since prev balance 0.04 s | lift 0.073 s via every report (stock) [] (used seen 814 MiB, +0 since prev balance, reported +0 since pre) -> 4585 MiB | write 0.394 s | target<use 0.00 s, cover 0.394 s, alloc cover 1.628 s | grower below 0.00 s max 0 MiB | swap out 0 MiB in 0 | balances 107 writes 1177 | peak used 3898 alloc 4681 MemTotal 4432
+== s3b1-4-patched (patched, mode start)
+  repeat 1: pre used 816 MiB target 1500 alloc 1484 | raise->ack 1.15 ms, since prev balance 2.67 s | lift 0.326 s via bypass ['bypass'] (used seen 1151 MiB, +335 since prev balance, reported +335 since pre) -> 6250 MiB | write 0.849 s | target<use 0.12 s, cover 0.849 s, alloc cover 1.875 s | grower below 0.60 s max 193 MiB | swap out 10 MiB in 0 | balances 5 writes 55 | peak used 3899 alloc 7984 MemTotal 7359
+  repeat 2: pre used 814 MiB target 1500 alloc 1484 | raise->ack 0.99 ms, since prev balance 0.29 s | lift 0.284 s via bypass ['bypass'] (used seen 1140 MiB, +326 since prev balance, reported +326 since pre) -> 6152 MiB | write 0.808 s | target<use 0.12 s, cover 0.808 s, alloc cover 1.806 s | grower below 0.50 s max 174 MiB | swap out 0 MiB in 0 | balances 5 writes 55 | peak used 3897 alloc 7984 MemTotal 7726
+  repeat 3: pre used 814 MiB target 1500 alloc 1484 | raise->ack 0.54 ms, since prev balance 0.27 s | lift 0.345 s via urgent ['urgent', 'bypass'] (used seen 1187 MiB, +374 since prev balance, reported +374 since pre) -> 6781 MiB | write 0.88 s | target<use 0.23 s, cover 0.88 s, alloc cover 2.014 s | grower below 0.71 s max 223 MiB | swap out 42 MiB in 0 | balances 5 writes 50 | peak used 3898 alloc 8002 MemTotal 7182
+  repeat 4: pre used 815 MiB target 1500 alloc 1484 | raise->ack 0.61 ms, since prev balance 0.02 s | lift 0.265 s via bypass ['bypass'] (used seen 1134 MiB, +320 since prev balance, reported +320 since pre) -> 6428 MiB | write 0.804 s | target<use 0.14 s, cover 0.804 s, alloc cover 1.785 s | grower below 0.50 s max 196 MiB | swap out 0 MiB in 0 | balances 5 writes 54 | peak used 3898 alloc 7984 MemTotal 7849
+== pooled mode start, patched: 8 repeats
+   lift path: {'bypass': 5, 'timer': 1, 'urgent': 2}
+   raise_to_ack_ms              0.54-1.15
+   since_prev_balance_s         0.02-4.71
+   lift_delay_s                 0.265-0.345
+   lift_growth_since_pre_MiB    262-374
+   write_delay_s                0.804-0.88
+   target_below_use_s           0.112-0.233
+   cover_s                      0.804-0.88
+   alloc_cover_s                1.785-2.014
+   grower_below_s               0.4-0.71
+   grower_below_max_MiB         76-223
+   below_demand_qube_s          0.4-0.71
+   below_demand_max_MiB         76-223
+   grower_pswpout_MiB           0-205
+   grower_pswpin_MiB            0-1
+   balances                     5
+   target_writes                49-55
+   peak_used_MiB                3897-3900
+   peak_alloc_MiB               7984-8006
+   memtotal_ramp_end_MiB        7105-7849
+   alloc_3GiB_s                 3.0
+   raise_after_go_s             -
+   raise_trigger_used_MiB       -
+   grower_below_s total         4.31
+   below_demand_qube_s total    4.31
+   grower_pswpout_MiB total     471
+   repeats with grower below    8 of 8
+== pooled mode start, stock: 8 repeats
+   lift path: {'every report (stock)': 8}
+   raise_to_ack_ms              0.36-1.08
+   since_prev_balance_s         0.03-0.26
+   lift_delay_s                 0.022-0.278
+   lift_growth_since_pre_MiB    0-262
+   write_delay_s                0.394-0.708
+   target_below_use_s           0.0-0.066
+   cover_s                      0.394-0.708
+   alloc_cover_s                1.628-2.071
+   grower_below_s               0-0.1
+   grower_below_max_MiB         0-41
+   below_demand_qube_s          0-0.1
+   below_demand_max_MiB         0-41
+   grower_pswpout_MiB           0
+   grower_pswpin_MiB            0
+   balances                     83-107
+   target_writes                913-1177
+   peak_used_MiB                3898-3899
+   peak_alloc_MiB               4606-7984
+   memtotal_ramp_end_MiB        4347-5402
+   alloc_3GiB_s                 3.0-3.031
+   raise_after_go_s             -
+   raise_trigger_used_MiB       -
+   grower_below_s total         0.10
+   below_demand_qube_s total    0.10
+   grower_pswpout_MiB total     0
+   repeats with grower below    1 of 8

@@ -1,0 +1,19 @@
+2026-12-10T18:40:52.336940845Z
+NEXT                             LEFT LAST                           PASSED UNIT                         ACTIVATES
+Thu 2026-12-10 23:52:37 UTC  5h 11min Thu 2026-12-10 17:52:37 UTC 48min ago qubes-sync-time.timer        qubes-sync-time.service
+Fri 2026-12-11 00:00:00 UTC  5h 19min Thu 2026-12-10 11:13:50 UTC         - unbound-anchor.timer         unbound-anchor.service
+Fri 2026-12-11 00:01:33 UTC  5h 20min Thu 2026-12-10 11:13:50 UTC         - logrotate.timer              logrotate.service
+Fri 2026-12-11 18:07:50 UTC       23h Thu 2026-12-10 18:07:50 UTC 33min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sat 2026-12-12 17:57:27 UTC 1 day 23h Thu 2026-12-10 17:57:27 UTC 43min ago qubes-update-check.timer     qubes-update-check.service
+Sun 2026-12-13 01:00:00 UTC    2 days Thu 2026-12-10 11:13:50 UTC         - raid-check.timer             raid-check.service
+Mon 2026-12-14 01:37:27 UTC    3 days Thu 2026-12-10 11:13:50 UTC         - fstrim.timer                 fstrim.service
+
+7 timers listed.
+2026-12-10T17:57:27.676942+00:00 perf2bm-qm-i7 systemd[1]: Starting qubes-update-check.service - Qubes check for VM updates and notify dom0...
+2026-12-10T17:57:28.188981+00:00 perf2bm-qm-i7 upgrades-status-notify[1138]: Failed to download metadata (metalink: "https://mirrors.fedoraproject.org/metalink?repo=updates-released-f44&arch=x86_64") for repository "updates": Download failed: Curl error (6): Could not resolve hostname for https://mirrors.fedoraproject.org/metalink?repo=updates-released-f44&arch=x86_64 [Could not resolve host: mirrors.fedoraproject.org]
+2026-12-10T17:57:28.200062+00:00 perf2bm-qm-i7 systemd[1]: qubes-update-check.service: Deactivated successfully.
+2026-12-10T17:57:28.200368+00:00 perf2bm-qm-i7 systemd[1]: Finished qubes-update-check.service - Qubes check for VM updates and notify dom0.
+2026-12-10T17:57:28.200694+00:00 perf2bm-qm-i7 systemd[1]: qubes-update-check.service: Consumed 285ms CPU time over 523ms wall clock time, 188.5M memory peak.
+2026-12-10T18:07:50.978822+00:00 perf2bm-qm-i7 systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+2026-12-10T18:07:51.057770+00:00 perf2bm-qm-i7 systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+2026-12-10T18:07:51.059193+00:00 perf2bm-qm-i7 systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.

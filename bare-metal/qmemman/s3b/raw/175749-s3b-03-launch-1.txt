@@ -1,0 +1,30 @@
+# 2026-12-10T17:57:49Z d0run s3b-03-launch-1 script_sha256=5d915cdf03c009318cc587820cd610b163358fe35148d74a275be898648003f4
+2026-12-10T17:57:51Z
+== guests: update check (OnBootSec=5min), next timers, churn and hold units
+perf2bm-qm-c1 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:56:36 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=active hold=inactive
+perf2bm-qm-c2 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:56:43 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=active hold=inactive
+perf2bm-qm-c3 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:56:49 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=active hold=inactive
+perf2bm-qm-g Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:56:30 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=active
+perf2bm-qm-i2 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:56:55 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=inactive
+perf2bm-qm-i3 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:57:01 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=inactive
+perf2bm-qm-i4 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:57:07 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=inactive
+perf2bm-qm-i5 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:57:14 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=inactive
+perf2bm-qm-i6 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:57:20 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=inactive
+perf2bm-qm-i7 Result=success ExecMainExitTimestamp=Thu 2026-12-10 17:57:28 UTC qubes-update-check.next= systemd-tmpfiles-clean.next= churn=inactive hold=inactive
+== NotifyUpdates lines in the dom0 journal since 17:50: 0
+spare now (stock service):
+23193.404 23660 23092 568 0.03
+23194.407 22916 23488 -572 0.07
+23195.410 23393 23377 15 0.10
+grower: hotplug-max=1536000 target=1519616 used=830456 xl_mem=1484
+qubes-qmemman=active; running: dom0 perf2bm-qm-c1 perf2bm-qm-c2 perf2bm-qm-c3 perf2bm-qm-g perf2bm-qm-i2 perf2bm-qm-i3 perf2bm-qm-i4 perf2bm-qm-i5 perf2bm-qm-i6 perf2bm-qm-i7 
+Running timer as unit: perf2bm-qm-failsafe.timer
+Will run service as unit: perf2bm-qm-failsafe.service
+NEXT                         LEFT LAST PASSED UNIT                      ACTIVATES
+Thu 2026-12-10 18:27:58 UTC 29min -         - perf2bm-qm-failsafe.timer perf2bm-qm-failsafe.service
+
+Running as unit: perf2bm-s3b-1.service; invocation ID: 4b8b34b6d55d4eb1ab6ceff9bf7cc65a
+active
+== 2026-12-10T17:57:58Z s3b1-1-stock mode=start
+2026-12-10T17:58:01Z
+# rc=0 end=2026-12-10T17:58:01Z

@@ -1,0 +1,48 @@
+== level b1,b2, stock: 4 runs ['s3b1-1-stock', 's3b1-3-stock', 's3b2-2-stock', 's3b2-4-stock'], 16 growth repeats
+   low-memory lines per repeat (min/median/max): 0 / 0 / 0; repeats with none: 16
+   applied balances per repeat: 83 / 98 / 107 | target writes: 913 / 1078 / 1177
+   grower peak allocation MiB: 4606 / 7423 / 7984 | grower peak reported demand MiB: 3898 / 3899 / 3905
+   longest pause between handled events while the grower grew, s: 0.32 / 0.51 / 1.03; repeats with a pause of 0.4 s or more: 14
+   below demand, qube-seconds: 0 / 0 / 0.5 | largest shortfall MiB: 0 / 0 / 303 | MiB-s: 0 / 0 / 84.9
+   below demand, sum over repeats: 0.60 qube-s, 89 MiB-s; repeats with any: 2 of 16; qubes involved: ['g']
+   grower: allocation time s 3 / 3 / 3.03 | pswpout pages 0 / 0 / 15464 (sum 15464 = 60 MiB) | pswpin 0 / 0 / 0 | oom_kill sum 0 | dmesg OOM lines sum 0
+   warnings (other than 'too small to satisfy'): 5; 'too small to satisfy' lines per repeat: 0 / 4 / 14
+   guest counters over s3b1-1-stock (pswpin, pswpout, oom_kill): {'g': [1, 0, 0]}
+   guest counters over s3b1-3-stock (pswpin, pswpout, oom_kill): {'c1': [1, 0, 0], 'g': [1, 0, 0]}
+   guest counters over s3b2-2-stock (pswpin, pswpout, oom_kill): all zero
+   guest counters over s3b2-4-stock (pswpin, pswpout, oom_kill): {'g': [0, 15464, 0]}
+== level b1,b2, patched: 4 runs ['s3b1-2-patched', 's3b1-4-patched', 's3b2-1-patched', 's3b2-3-patched'], 16 growth repeats
+   low-memory lines per repeat (min/median/max): 0 / 0 / 0; repeats with none: 16
+   applied balances per repeat: 5 / 5 / 6 | target writes: 49 / 55 / 65
+   grower peak allocation MiB: 7984 / 7993 / 8009 | grower peak reported demand MiB: 3872 / 3899 / 3901
+   longest pause between handled events while the grower grew, s: 0.52 / 0.53 / 0.55; repeats with a pause of 0.4 s or more: 16
+   below demand, qube-seconds: 0.4 / 0.5 / 0.71 | largest shortfall MiB: 76 / 174.5 / 270 | MiB-s: 27.6 / 66.45 / 128
+   below demand, sum over repeats: 8.51 qube-s, 1087 MiB-s; repeats with any: 16 of 16; qubes involved: ['g']
+   grower: allocation time s 3 / 3 / 3 | pswpout pages 0 / 0 / 52471 (sum 121199 = 473 MiB) | pswpin 0 / 0 / 159 | oom_kill sum 0 | dmesg OOM lines sum 0
+   warnings (other than 'too small to satisfy'): 46; 'too small to satisfy' lines per repeat: 0 / 0 / 1
+   guest counters over s3b1-2-patched (pswpin, pswpout, oom_kill): {'c1': [3, 0, 0], 'c2': [2, 0, 0], 'c3': [3, 0, 0], 'g': [755, 107307, 0], 'i2': [3, 0, 0], 'i3': [3, 0, 0], 'i5': [2, 0, 0]}
+   guest counters over s3b1-4-patched (pswpin, pswpout, oom_kill): {'c2': [1, 0, 0], 'c3': [1, 0, 0], 'g': [0, 13423, 0], 'i2': [1, 0, 0], 'i3': [1, 0, 0], 'i4': [1, 0, 0], 'i5': [1, 0, 0], 'i6': [1, 0, 0]}
+   guest counters over s3b2-1-patched (pswpin, pswpout, oom_kill): {'g': [0, 469, 0]}
+   guest counters over s3b2-3-patched (pswpin, pswpout, oom_kill): all zero
+== level bR, stock: 2 runs ['s3bR-1-stock', 's3bR-3-stock'], 8 growth repeats
+   low-memory lines per repeat (min/median/max): 0 / 0 / 0; repeats with none: 8
+   applied balances per repeat: 88 / 95.5 / 105 | target writes: 968 / 1043 / 1157
+   grower peak allocation MiB: 4743 / 4875 / 7984 | grower peak reported demand MiB: 3900 / 3902 / 3903
+   longest pause between handled events while the grower grew, s: 0.33 / 0.48 / 0.62; repeats with a pause of 0.4 s or more: 7
+   below demand, qube-seconds: 0.91 / 1.77 / 2.01 | largest shortfall MiB: 382 / 667.5 / 774 | MiB-s: 208.5 / 648.4 / 807.8
+   below demand, sum over repeats: 13.30 qube-s, 4643 MiB-s; repeats with any: 8 of 8; qubes involved: ['g']
+   grower: allocation time s 3 / 3 / 3.01 | pswpout pages 26857 / 90122.5 / 121644 (sum 718730 = 2808 MiB) | pswpin 210 / 292.5 / 297 | oom_kill sum 0 | dmesg OOM lines sum 0
+   warnings (other than 'too small to satisfy'): 11; 'too small to satisfy' lines per repeat: 1 / 7.5 / 21
+   guest counters over s3bR-1-stock (pswpin, pswpout, oom_kill): {'g': [3465, 380180, 0]}
+   guest counters over s3bR-3-stock (pswpin, pswpout, oom_kill): {'g': [3563, 338550, 0]}
+== level bR, patched: 2 runs ['s3bR-2-patched', 's3bR-4-patched'], 8 growth repeats
+   low-memory lines per repeat (min/median/max): 0 / 0 / 0; repeats with none: 8
+   applied balances per repeat: 5 / 5 / 6 | target writes: 47 / 55.5 / 73
+   grower peak allocation MiB: 7984 / 7984 / 7987 | grower peak reported demand MiB: 3880 / 3902 / 3905
+   longest pause between handled events while the grower grew, s: 0.53 / 0.55 / 0.83; repeats with a pause of 0.4 s or more: 8
+   below demand, qube-seconds: 1.31 / 1.46 / 1.61 | largest shortfall MiB: 509 / 583.5 / 643 | MiB-s: 445.4 / 558.6 / 643.4
+   below demand, sum over repeats: 11.58 qube-s, 4414 MiB-s; repeats with any: 8 of 8; qubes involved: ['g']
+   grower: allocation time s 3 / 3.01 / 3.01 | pswpout pages 56608 / 82937 / 108220 (sum 654537 = 2557 MiB) | pswpin 192 / 261.5 / 288 | oom_kill sum 0 | dmesg OOM lines sum 0
+   warnings (other than 'too small to satisfy'): 61; 'too small to satisfy' lines per repeat: 0 / 0 / 2
+   guest counters over s3bR-2-patched (pswpin, pswpout, oom_kill): {'g': [3449, 313957, 0]}
+   guest counters over s3bR-4-patched (pswpin, pswpout, oom_kill): {'g': [3159, 340580, 0]}

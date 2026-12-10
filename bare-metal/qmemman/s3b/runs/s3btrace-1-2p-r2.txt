@@ -1,0 +1,80 @@
+== s3b1-2-patched repeat 2 (grower domid 147): times relative to the raise (hotplug-max write)
+   -0.904 daemon balance_when_enough_mem
+   -0.229 daemon balance_when_enough_mem
+   -0.008 daemon balance_when_enough_mem
+   +0.000 mark   grow_begin_2
+   +0.000 mark   go_2
+   +0.000 xs     hotplug-max  8000 MiB
+   +0.001 mark   started_2
+   +0.046 xs     meminfo       884 MiB
+   +0.050 daemon balance_when_enough_mem
+   +0.097 daemon balance_when_enough_mem
+   +0.146 xs     meminfo       998 MiB
+   +0.150 daemon balance_when_enough_mem
+   +0.200 daemon balance_when_enough_mem
+   +0.247 xs     meminfo      1076 MiB
+   +0.251 daemon balance_when_enough_mem
+   +0.295 daemon balance_when_enough_mem
+   +0.296 daemon applied balance: grower act 1500 pref 1399 last_target 1500 MiB; grower request 5887 MiB
+   +0.347 xs     meminfo      1204 MiB
+   +0.449 xs     meminfo      1296 MiB
+   +0.549 xs     meminfo      1397 MiB
+   +0.651 xs     meminfo      1525 MiB
+   +0.751 xs     meminfo      1589 MiB
+   +0.817 daemon mem-set grower 5790 MiB
+   +0.818 xs     target       5774 MiB
+   +0.822 daemon balance_when_enough_mem
+   +0.824 daemon balance_when_enough_mem
+   +0.826 daemon balance_when_enough_mem
+   +0.827 daemon balance_when_enough_mem
+   +0.827 daemon applied balance: grower act 5790 pref 2066 last_target 5790 MiB; grower request 8000 MiB
+   +0.854 xs     meminfo      1718 MiB
+   +0.955 xs     meminfo      1811 MiB
+   +1.055 xs     meminfo      1910 MiB
+   +1.156 xs     meminfo      2038 MiB
+   +1.257 xs     meminfo      2132 MiB
+   +1.349 daemon mem-set grower 8019 MiB
+   +1.349 xs     target       8003 MiB
+   +1.352 daemon balance_when_enough_mem
+   +1.353 daemon balance_when_enough_mem
+   +1.354 daemon balance_when_enough_mem
+   +1.355 daemon balance_when_enough_mem
+   +1.357 daemon balance_when_enough_mem
+   +1.358 xs     meminfo      2231 MiB
+   +1.358 daemon balance_when_enough_mem
+   +1.359 daemon balance_when_enough_mem
+   +1.361 daemon balance_when_enough_mem
+   +1.362 daemon balance_when_enough_mem
+   +1.363 daemon balance_when_enough_mem
+   +1.365 daemon balance_when_enough_mem
+   +1.366 daemon balance_when_enough_mem
+   +1.458 xs     meminfo      2359 MiB
+   +1.459 daemon balance_when_enough_mem
+   +1.558 xs     meminfo      2423 MiB
+   +1.560 daemon balance_when_enough_mem
+   +1.659 xs     meminfo      2551 MiB
+   +1.660 daemon balance_when_enough_mem
+   +1.760 xs     meminfo      2656 MiB
+   +1.761 daemon balance_when_enough_mem
+   +1.774 daemon balance_when_enough_mem
+   +1.860 xs     meminfo      2744 MiB
+   +1.861 daemon balance_when_enough_mem
+   +1.960 xs     meminfo      2872 MiB
+   +1.961 daemon balance_when_enough_mem
+   +1.994 daemon balance_when_enough_mem
+  grower allocation every 0.2 s (MiB) and its last report:
+     -0.93 alloc  1484  reported -
+     -0.73 alloc  1484  reported -
+     -0.53 alloc  1484  reported -
+     -0.32 alloc  1484  reported -
+     -0.12 alloc  1484  reported -
+     +0.08 alloc  1484  reported 884
+     +0.28 alloc  1484  reported 1076
+     +0.49 alloc  1484  reported 1296
+     +0.69 alloc  1484  reported 1525
+     +0.89 alloc  1555  reported 1718
+     +1.09 alloc  1822  reported 1910
+     +1.29 alloc  2312  reported 2132
+     +1.49 alloc  2893  reported 2359
+     +1.69 alloc  3510  reported 2551
+     +1.89 alloc  4146  reported 2744

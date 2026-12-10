@@ -1,0 +1,30 @@
+== s3bD-1-stock (stock, mode start)
+  repeat 1: pre used 816 MiB target 1500 alloc 1484 | raise->ack 1.31 ms, since prev balance 0.22 s | lift 0.091 s via every report (stock) [] (used seen 816 MiB, +0 since prev balance, reported +34 since pre) -> 4766 MiB | write 0.513 s | target<use 0.00 s, cover 0.513 s, alloc cover 1.817 s | grower below 0.00 s max 0 MiB | swap out 1 MiB in 0 | balances 85 writes 935 | peak used 3899 alloc 7929 MemTotal 4577
+== pooled mode start, stock: 1 repeats (min / median / max)
+   lift path: {'every report (stock)': 1}
+   raise_to_ack_ms              1.31 / 1.31 / 1.31
+   since_prev_balance_s         0.22 / 0.22 / 0.22
+   lift_delay_s                 0.091 / 0.091 / 0.091
+   lift_growth_since_pre_MiB    34 / 34 / 34
+   write_delay_s                0.513 / 0.513 / 0.513
+   target_below_use_s           0.0 / 0.0 / 0.0
+   cover_s                      0.513 / 0.513 / 0.513
+   alloc_cover_s                1.817 / 1.817 / 1.817
+   grower_below_s               0 / 0 / 0
+   grower_below_max_MiB         0 / 0 / 0
+   below_demand_qube_s          0 / 0 / 0
+   below_demand_max_MiB         0 / 0 / 0
+   grower_pswpout_MiB           1 / 1 / 1
+   grower_pswpin_MiB            0 / 0 / 0
+   balances                     85 / 85 / 85
+   target_writes                935 / 935 / 935
+   peak_used_MiB                3899 / 3899 / 3899
+   peak_alloc_MiB               7929 / 7929 / 7929
+   memtotal_ramp_end_MiB        4577 / 4577 / 4577
+   alloc_3GiB_s                 3.0 / 3.0 / 3.0
+   raise_after_go_s             -
+   raise_trigger_used_MiB       -
+   grower_below_s total         0.00
+   below_demand_qube_s total    0.00
+   grower_pswpout_MiB total     1
+   repeats with grower below    0 of 1

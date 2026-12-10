@@ -1,0 +1,90 @@
+== s3b1-1-stock repeat 1 (grower domid 147): times relative to the raise (hotplug-max write)
+   -0.740 daemon balance_when_enough_mem
+   -0.739 daemon applied balance: grower act 1500 pref 1054 last_target 1500 MiB; grower request 1500 MiB
+   -0.739 daemon mem-set grower 1500 MiB
+   -0.738 xs     target       1484 MiB
+   -0.628 daemon balance_when_enough_mem
+   -0.627 daemon applied balance: grower act 1500 pref 1054 last_target 1500 MiB; grower request 1500 MiB
+   -0.623 daemon mem-set grower 1500 MiB
+   -0.622 xs     target       1484 MiB
+   -0.514 daemon balance_when_enough_mem
+   -0.513 daemon applied balance: grower act 1500 pref 1054 last_target 1500 MiB; grower request 1500 MiB
+   -0.512 daemon mem-set grower 1500 MiB
+   -0.511 xs     target       1484 MiB
+   -0.097 daemon balance_when_enough_mem
+   -0.096 daemon balance_when_enough_mem
+   -0.095 daemon balance_when_enough_mem
+   -0.093 daemon balance_when_enough_mem
+   -0.093 daemon applied balance: grower act 1500 pref 1054 last_target 1500 MiB; grower request 1500 MiB
+   -0.088 daemon mem-set grower 1500 MiB
+   -0.086 xs     target       1484 MiB
+   +0.000 mark   grow_begin_1
+   +0.000 mark   go_1
+   +0.000 xs     hotplug-max  8000 MiB
+   +0.001 mark   started_1
+   +0.021 xs     meminfo       845 MiB
+   +0.021 daemon balance_when_enough_mem
+   +0.022 daemon applied balance: grower act 1500 pref 1054 last_target 1500 MiB; grower request 4426 MiB
+   +0.122 xs     meminfo       947 MiB
+   +0.223 xs     meminfo      1075 MiB
+   +0.326 xs     meminfo      1191 MiB
+   +0.426 xs     meminfo      1267 MiB
+   +0.441 daemon mem-set grower 4426 MiB
+   +0.441 xs     target       4410 MiB
+   +0.446 daemon balance_when_enough_mem
+   +0.447 daemon applied balance: grower act 4426 pref 1054 last_target 4426 MiB; grower request 4460 MiB
+   +0.449 daemon mem-set grower 4460 MiB
+   +0.450 xs     target       4444 MiB
+   +0.526 xs     meminfo      1356 MiB
+   +0.627 xs     meminfo      1464 MiB
+   +0.657 daemon balance_when_enough_mem
+   +0.657 daemon applied balance: grower act 4460 pref 1054 last_target 4460 MiB; grower request 4597 MiB
+   +0.727 xs     meminfo      1589 MiB
+   +0.765 daemon mem-set grower 4597 MiB
+   +0.766 xs     target       4581 MiB
+   +0.827 xs     meminfo      1717 MiB
+   +0.928 xs     meminfo      1782 MiB
+   +1.028 xs     meminfo      1910 MiB
+   +1.128 xs     meminfo      1980 MiB
+   +1.178 daemon balance_when_enough_mem
+   +1.178 daemon applied balance: grower act 4597 pref 1054 last_target 4597 MiB; grower request 4670 MiB
+   +1.229 xs     meminfo      2102 MiB
+   +1.281 daemon mem-set grower 4670 MiB
+   +1.281 xs     target       4654 MiB
+   +1.331 xs     meminfo      2215 MiB
+   +1.432 xs     meminfo      2295 MiB
+   +1.491 daemon balance_when_enough_mem
+   +1.491 daemon applied balance: grower act 4670 pref 1054 last_target 4670 MiB; grower request 4609 MiB
+   +1.491 daemon mem-set grower 4609 MiB
+   +1.491 xs     target       4593 MiB
+   +1.533 xs     meminfo      2405 MiB
+   +1.601 daemon balance_when_enough_mem
+   +1.602 daemon applied balance: grower act 4609 pref 1054 last_target 4609 MiB; grower request 4619 MiB
+   +1.602 daemon mem-set grower 4619 MiB
+   +1.602 xs     target       4603 MiB
+   +1.635 xs     meminfo      2509 MiB
+   +1.712 daemon balance_when_enough_mem
+   +1.714 daemon balance_when_enough_mem
+   +1.715 daemon balance_when_enough_mem
+   +1.715 daemon applied balance: grower act 4619 pref 1054 last_target 4619 MiB; grower request 4690 MiB
+   +1.735 xs     meminfo      2614 MiB
+   +1.817 daemon mem-set grower 4690 MiB
+   +1.817 xs     target       4674 MiB
+   +1.836 xs     meminfo      2735 MiB
+   +1.936 xs     meminfo      2808 MiB
+  grower allocation every 0.2 s (MiB) and its last report:
+     -0.90 alloc  1484  reported -
+     -0.70 alloc  1484  reported -
+     -0.50 alloc  1484  reported -
+     -0.30 alloc  1484  reported -
+     -0.09 alloc  1484  reported -
+     +0.11 alloc  1484  reported 845
+     +0.31 alloc  1484  reported 1075
+     +0.51 alloc  1534  reported 1267
+     +0.71 alloc  1986  reported 1464
+     +0.91 alloc  2447  reported 1717
+     +1.11 alloc  2819  reported 1910
+     +1.32 alloc  3154  reported 2102
+     +1.52 alloc  3494  reported 2295
+     +1.72 alloc  3926  reported 2509
+     +1.92 alloc  4249  reported 2735

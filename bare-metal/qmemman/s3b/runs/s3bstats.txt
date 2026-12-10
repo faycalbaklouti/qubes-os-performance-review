@@ -1,0 +1,27 @@
+== mode short: PR 8 of 8 repeats below use, stock 8 of 8
+   Fisher exact, one-sided (PR more often): p = 1.00e+00
+   mean time below use: PR 1.448 s, stock 1.662 s; permutation test, two-sided: p = 1.28e-01
+== mode start: PR 16 of 16 repeats below use, stock 2 of 16
+   Fisher exact, one-sided (PR more often): p = 2.55e-07
+   mean time below use: PR 0.532 s, stock 0.037 s; permutation test, two-sided: p = 5.00e-06
+== guests' timer jobs against the runs (guest wall clock corrected by the measured offset)
+   c1 qubes-update-check 17:56:36.002: outside every run
+   c1 systemd-tmpfiles-clean 18:06:36.003: inside the scored window of s3b1-3-stock repeat 4
+   c2 qubes-update-check 17:56:42.788: outside every run
+   c2 systemd-tmpfiles-clean 18:06:49.776: inside run s3b1-4-patched (armed..action_end), outside every scored window
+   c3 qubes-update-check 17:56:48.896: outside every run
+   c3 systemd-tmpfiles-clean 18:07:29.722: inside the scored window of s3b1-4-patched repeat 1
+   g qubes-update-check 17:56:30.486: outside every run
+   g systemd-tmpfiles-clean 18:06:29.716: inside the scored window of s3b1-3-stock repeat 4
+   i2 qubes-update-check 17:56:55.209: outside every run
+   i2 systemd-tmpfiles-clean 18:06:55.249: inside run s3b1-4-patched (armed..action_end), outside every scored window
+   i3 qubes-update-check 17:57:01.393: outside every run
+   i3 systemd-tmpfiles-clean 18:07:16.888: inside the scored window of s3b1-4-patched repeat 1
+   i4 qubes-update-check 17:57:07.512: outside every run
+   i4 systemd-tmpfiles-clean 18:07:19.272: inside the scored window of s3b1-4-patched repeat 1
+   i5 qubes-update-check 17:57:13.940: outside every run
+   i5 systemd-tmpfiles-clean 18:07:48.795: inside run s3b1-4-patched (armed..action_end), outside every scored window
+   i6 qubes-update-check 17:57:20.074: outside every run
+   i6 systemd-tmpfiles-clean 18:07:25.745: inside the scored window of s3b1-4-patched repeat 1
+   i7 qubes-update-check 17:57:27.618: outside every run
+   i7 systemd-tmpfiles-clean 18:07:50.920: inside run s3b1-4-patched (armed..action_end), outside every scored window
