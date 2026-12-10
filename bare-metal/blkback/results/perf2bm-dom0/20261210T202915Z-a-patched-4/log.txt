@@ -1,0 +1,12 @@
+2026-12-10T20:29:20.073Z test idle label=patched-4 module=patched out=/root/bbkit/results/20261210T202915Z-a-patched-4
+2026-12-10T20:29:27.462Z starting 17 kit qubes (1 with 4 vCPUs, the rest with 1)
+2026-12-10T20:29:33.872Z ring threads: 80; per domid: 226:16 227:4 228:4 229:4 230:4 231:4 232:4 233:4 234:4 235:4 236:4 237:4 238:4 239:4 240:4 241:4 242:4 
+2026-12-10T20:29:33.875Z settling 180s: unused persistent grants from boot I/O expire after 60 s
+2026-12-10T20:33:34.125Z window 1/5: rings=80 mean_wakeups_per_s=3.367
+2026-12-10T20:34:34.375Z window 2/5: rings=80 mean_wakeups_per_s=1.555
+2026-12-10T20:35:34.613Z window 3/5: rings=80 mean_wakeups_per_s=0.044
+2026-12-10T20:36:34.842Z window 4/5: rings=80 mean_wakeups_per_s=0.006
+2026-12-10T20:37:35.096Z window 5/5: rings=80 mean_wakeups_per_s=0.011
+RESULT idle label=patched-4 variant=patched rings=80 ring_windows=400 mean_wakeups_per_ring_s=0.997 median=0.000 max=30.027
+2026-12-10T20:37:35.204Z kernel problem lines during the test: 0
+2026-12-10T20:37:35.211Z exit rc=0

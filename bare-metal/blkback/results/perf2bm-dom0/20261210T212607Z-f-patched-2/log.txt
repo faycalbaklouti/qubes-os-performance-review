@@ -1,0 +1,11 @@
+2026-12-10T21:26:12.190Z test mempressure label=patched-2 module=patched out=/root/bbkit/results/20261210T212607Z-f-patched-2
+2026-12-10T21:26:13.413Z settling 90 s so that the boot I/O grants expire and the rings go idle
+2026-12-10T21:27:43.567Z phase 1: drop_caches=2 twice, 6 s apart, rings idle
+RESULT mempressure label=patched-2 variant=patched phase=drop_caches rings=20 ring_wakeups_per_s=3.690 reclaim_memory_calls=64 ring_kicks=20
+2026-12-10T21:27:57.779Z phase 2: allocate 2680 MiB of 3064 MiB available for 30s, with I/O in bbtest-01 bbtest-02
+RESULT mempressure label=patched-2 variant=patched phase=pressure take_mib=2680 io_ok=12 io_bad=0 reclaim_memory_calls=1480 ring_kicks=0 pgscan_kswapd=62834 slabs_scanned=1283 
+2026-12-10T21:28:31.523Z phase 3: 60 s later, 30 s ring sample (expect the idle rate again)
+RESULT mempressure label=patched-2 variant=patched phase=after rings=20 ring_wakeups_per_s=1.032
+2026-12-10T21:30:01.630Z cleanup
+2026-12-10T21:30:01.667Z kernel problem lines during the test: 0
+2026-12-10T21:30:01.673Z exit rc=0

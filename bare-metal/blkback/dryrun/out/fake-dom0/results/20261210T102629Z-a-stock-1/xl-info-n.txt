@@ -1,0 +1,14 @@
+xen_version            : 4.19.6
+xen_commandline        : placeholder dom0_mem=max:4096M
+nr_cpus                : 8
+free_memory            : 30000
+cpu_topology           :
+cpu:    core    socket     node
+  0:       0        0        0
+  1:       1        0        0
+  2:       2        0        0
+  3:       3        0        0
+  4:       4        0        0
+  5:       5        0        0
+  6:       6        0        0
+  7:       7        0        0

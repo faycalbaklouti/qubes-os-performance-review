@@ -1,0 +1,119 @@
+
+In kit/dom0/preflight.sh line 21:
+	(cd "$MODDIR" && sha256sum --quiet -c SHA256SUMS) && pass "kit module checksums" || fail "kit module checksums"
+                                                          ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 24:
+	[ -n "$dv" ] && [ "$dv" = "$kv" ] && pass "vermagic of kit modules = installed module ($dv)" || fail "vermagic mismatch: installed '$dv' kit '$kv'"
+                                          ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 30:
+[ "$se" = N ] && pass "module.sig_enforce=N: unsigned modules load (kernel taints E)" || fail "module.sig_enforce=$se: unsigned kit modules cannot load"
+              ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 33:
+[ "$(cat "$PROC/sys/kernel/modules_disabled" 2> /dev/null || echo 0)" = 0 ] && pass "modules_disabled=0" || fail "kernel.modules_disabled=1"
+                                                                            ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 36:
+	[ "$se_mode" = Enforcing ] && warn "SELinux Enforcing: insmod from $BB may be denied (check ausearch -m avc)" || info "SELinux $se_mode"
+                                   ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 38:
+grep -q 'module.sig_enforce\|lockdown=\|ima_appraise' "$PROC/cmdline" && warn "dom0 cmdline has module policy options: $(cat "$PROC/cmdline")" || true
+                                                                      ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 41:
+[ "$v" = distro ] && pass "xen_blkback loaded is the signed distro module" || warn "xen_blkback loaded is '$v' (run restore before a new A/B)"
+                  ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 60:
+[ "$nc" -ge 4 ] && pass "dom0 has $nc vCPUs (4-vCPU qubes get 4 rings per disk)" || warn "dom0 has $nc vCPUs: blkback max_queues=$nc, so no 4-ring disks"
+                ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 81:
+[ "${xf:-0}" -ge 9000 ] && pass "Xen free memory >= 9000 MiB for 20 x 400 MiB test qubes" || warn "Xen free memory ${xf:-?} MiB: fewer or smaller test qubes may be needed (--qubes, QMEM)"
+                        ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 83:
+[ -n "$dt" ] && pass "default template: $dt" || fail "no default template"
+             ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 84:
+[ -e /var/lib/qubes/vm-kernels/pvgrub2-pvh ] && info "pvgrub2-pvh kernel present (test e hand-over possible if the template has an in-VM kernel)" || info "no pvgrub2-pvh in /var/lib/qubes/vm-kernels (test e runs the HVM/stubdomain part only)"
+                                             ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/preflight.sh line 86:
+[ -z "$left" ] && pass "no leftover kit qubes" || warn "leftover kit qubes: $left (restore removes them)"
+               ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/restore.sh line 74:
+	check "pm_test is none" "$(grep -q '\[none\]' "$SYS/power/pm_test" && echo ok || cat "$SYS/power/pm_test")"
+                                                                           ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/restore.sh line 81:
+lf=$(ls /var/tmp/bbkit-*.img 2> /dev/null | tr '\n' ' ')
+     ^-- SC2012 (info): Use find instead of ls to better handle non-alphanumeric filenames.
+
+
+In kit/dom0/t-a-idle.sh line 40:
+log "ring threads: $(ring_count); per domid: $(list_rings | awk '{ print $2 }' | sort -n | uniq -c | awk '{ printf "%s:%s ", $2, $1 }')"
+                     ^--------^ SC2119 (info): Use ring_count "$@" if function's $1 should mean script's $1.
+
+
+In kit/dom0/t-a-idle.sh line 49:
+result "rings=$(ring_count) $summary"
+                ^--------^ SC2119 (info): Use ring_count "$@" if function's $1 should mean script's $1.
+
+
+In kit/dom0/t-c-resize-param.sh line 38:
+qrun "$Q" 'for c in $(seq 0 $(($(nproc) - 1))); do taskset -c $c dd if=/dev/xvdb of=/dev/null bs=1M count=8 skip=$((c * 16)) iflag=direct status=none; done; echo burst-done'
+          ^-- SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+
+
+In kit/dom0/t-e-hvm-pvgrub.sh line 23:
+test_cleanup() { [ -n "$sampler" ] && kill "$sampler" 2> /dev/null || true; }
+                                   ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/t-f-mempressure.sh line 26:
+	[ -n "$alloc_pid" ] && kill "$alloc_pid" 2> /dev/null || true
+                            ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In kit/dom0/t-h-s3check.sh line 19:
+ipmi=$(ls /dev/ipmi* "$SYS"/class/ipmi 2> /dev/null | head -1 || true)
+       ^-- SC2012 (info): Use find instead of ls to better handle non-alphanumeric filenames.
+
+
+In build/fetch-sources.sh line 32:
+[ -s "$META" ] && grep -q '"kernel-modules"' "$META" && grep -q "\"$vr\"" "$META" ||
+                                                     ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In build/in-container-build.sh line 20:
+[ "$nrpm" = 2 ] && [ "$(grep -c 'digests signatures OK' "$W/rpm-K.txt")" = "$nrpm" ] ||
+                ^-- SC2015 (info): Note that A && B || C is not if-then-else. C may run when A is true.
+
+
+In dryrun/fakedom0/scenario.sh line 15:
+	printf '#!/bin/sh\n[ "$1" = -c ] && shift 2\nexec "$@"\n' > /fake-bin/taskset
+               ^-- SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2012 -- Use find instead of ls to better ...
+  https://www.shellcheck.net/wiki/SC2015 -- Note that A && B || C is not if-t...
+  https://www.shellcheck.net/wiki/SC2016 -- Expressions don't expand in singl...

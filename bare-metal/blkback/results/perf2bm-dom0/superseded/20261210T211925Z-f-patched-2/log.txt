@@ -1,0 +1,10 @@
+2026-12-10T21:19:30.035Z test mempressure label=patched-2 module=patched out=/root/bbkit/results/20261210T211925Z-f-patched-2
+usage: qvm-start [--verbose] [--quiet] [--help] [--version] [--all]
+                 [--exclude EXCLUDE] [--skip-if-running] [--drive DRIVE |
+                 --hddisk IMAGE | --cdrom IMAGE | --install-windows-tools]
+                 [VMNAME ...]
+qvm-start: error: no such domain: 'bbtest-01'
+2026-12-10T21:19:30.114Z FATAL: qvm-start bbtest-01 failed
+2026-12-10T21:19:30.118Z cleanup
+2026-12-10T21:19:30.140Z kernel problem lines during the test: 0
+2026-12-10T21:19:30.149Z exit rc=1

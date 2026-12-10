@@ -1,0 +1,15 @@
+2026-12-10T20:58:22.259Z test resize-param label=stock-1 module=stock out=/root/bbkit/results/20261210T205818Z-c-stock-1
+2026-12-10T20:58:30.468Z bbtest-01 is domid 255; its xvdb rings: 4
+2026-12-10T20:58:30.471Z part 1: grants mapped and rings idle, then persistent_grant_unused_seconds 60 -> 20
+2026-12-10T20:58:30.593Z trace: xen_blkif_kick_all not traceable in this module/kernel (expected for patch-only functions on stock)
+burst-done
+RESULT resize-param label=stock-1 variant=stock part=pgrant pgrant=20 write_s_after_io=6.08 all_ring_wakeups_per_s_before_write=161.981 kick_all_calls=0 unmaps_at_write=0 unmaps_near_io_plus_pgrant=14 unmap_times_s_after_io=15.373,17.149,17.181,17.333,17.341,17.357,17.653,17.661,17.669,17.677,17.725,17.733,17.757,19.261,19.301,19.333,19.365,19.405,19.421,19.805,19.805,19.845,20.013,20.021,20.053,20.061,20.157,20.165,20.325,20.365,20.373,20.453,20.477,21.165,23.973,25.469,25.533,30.309,30.333,30.829
+2026-12-10T20:59:05.063Z part 2: rewrite max_buffer_pages with its own value while idle
+2026-12-10T21:00:15.174Z trace: xen_blkif_ring_kick not traceable in this module/kernel (expected for patch-only functions on stock)
+RESULT resize-param label=stock-1 variant=stock part=param-kick rings=16 ring_kicks=untraced rings_woken_within_2s=16/16
+2026-12-10T21:00:17.346Z part 3: online resize of bbtest-01:private while its rings are idle
+2026-12-10T21:01:28.035Z trace: xen_blkif_ring_kick not traceable in this module/kernel (expected for patch-only functions on stock)
+RESULT resize-param label=stock-1 variant=stock part=resize grow_mib=1024 qvm_volume_rc=0 backend_new_size_after_s=0.193 command_s=0.435 sectors=4194304->6291456 frontend_sectors=4194304->6291456 rw_fs_mib=1946->2954 vbd_resize_log_lines=1 ring_kicks=untraced
+2026-12-10T21:01:32.032Z cleanup
+2026-12-10T21:01:32.066Z kernel problem lines during the test: 0
+2026-12-10T21:01:32.077Z exit rc=0

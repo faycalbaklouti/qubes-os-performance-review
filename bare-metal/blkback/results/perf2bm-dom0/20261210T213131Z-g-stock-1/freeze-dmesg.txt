@@ -1,0 +1,9 @@
+[36134.967641] PM: suspend entry (s2idle)
+[36134.997262] Freezing user space processes
+[36135.000302] Freezing user space processes completed (elapsed 0.003 seconds)
+[36135.000339] Freezing remaining freezable tasks
+[36155.007027] Freezing remaining freezable tasks failed after 20.006 seconds (1 tasks refusing to freeze, wq_busy=0):
+[36155.007396] task:281.xvdi-0      state:S stack:0     pid:181156 tgid:181156 ppid:2      task_flags:0x200040 flags:0x00080000
+[36155.007475]  xen_blkif_schedule+0x3a5/0x5c0 [xen_blkback]
+[36155.007522]  ? __pfx_xen_blkif_schedule+0x10/0x10 [xen_blkback]
+[36155.026087] PM: suspend exit

@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# bbkit <ssh-target> <command> [args]   Drives the dom0 side of the kit over SSH.
+#   push                                 copy dom0/, qube/ and modules/<dom0 uname -r>/ to /root/bbkit
+#   preflight                            read-only checks, ends with READY: yes|no
+#   swap <stock|p1|patched|distro> [s]   detached module swap; confirms it once SSH works again
+#   run <a-h> [test args]                one test, detached in dom0; waits, fetches, prints RESULT lines
+#   restore                              dom0 back to stock, prints the checklist (HOST STOCK: yes|no)
+#   status | fetch | cleanup             cleanup = restore + fetch + remove /root/bbkit and /run/bbkit
+set -euo pipefail
+
+KIT=$(cd "$(dirname "$0")/../.." && pwd)
+T=${1:?usage: bbkit <ssh-target> <command> [args]}
+cmd=${2:?command}
+shift 2
+RB=/root/bbkit
+RESULTS=${RESULTS:-$KIT/results/${T#*@}}
+SSH=(ssh)
+[ -n "${BBKIT_SSH_CONFIG:-}" ] && SSH+=(-F "$BBKIT_SSH_CONFIG")
+SSH+=(-o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$T")
+declare -A TESTS=([a]=t-a-idle [b]=t-b-io [c]=t-c-resize-param [d]=t-d-block [e]=t-e-hvm-pvgrub [f]=t-f-mempressure [g]=t-g-freezer [h]=t-h-s3check)
+declare -A LIMIT=([a]=7200 [b]=2400 [c]=1800 [d]=3600 [e]=3600 [f]=1800 [g]=900 [h]=300)
+mkdir -p "$RESULTS"
+
+log() { printf '%s [bbkit %s] %s\n' "$(date -u +%T)" "${T#*@}" "$*" >&2; }
+die() { log "ERROR: $*"; exit 1; }
+if [ "${BBKIT_TRANSPORT:-ssh}" = local ]; then
+	remote() { bash -c "$*"; }
+else
+	remote() { "${SSH[@]}" "$@"; }
+fi
+stamp() { date -u +%Y%m%dT%H%M%SZ; }
+fetch_one() { remote "tar -C $RB/results -cf - $1" | tar -C "$RESULTS" -xf -; }
+
+wait_line() {
+	local end=$((SECONDS + $3)) line
+	while [ "$SECONDS" -lt "$end" ]; do
+		line=$(remote "grep -m1 -E '$2' $1 2> /dev/null" 2> /dev/null || true)
+		[ -n "$line" ] && { echo "$line"; return 0; }
+		sleep "${POLL:-15}"
+	done
+	return 1
+}
+
+case $cmd in
+push)
+	kver=$(remote uname -r)
+	[ -f "$KIT/modules/$kver/SHA256SUMS" ] || die "no modules for $kver in the kit: run build/rebuild.sh ${kver%.x86_64} on the build host"
+	tar -C "$KIT" -cf - --transform 's,^kit/,,' kit/dom0 kit/qube "modules/$kver" |
+		remote "mkdir -p $RB && tar -C $RB -xf - && chmod +x $RB/dom0/*.sh && cd $RB/modules/$kver && sha256sum --quiet -c SHA256SUMS && echo 'pushed kit and $kver modules (checksums OK)'"
+	;;
+preflight)
+	f=$RESULTS/preflight-$(stamp).txt
+	remote "CLIENT_SSH=\"\$SSH_CONNECTION\" $RB/dom0/preflight.sh" | tee "$f" || true
+	if [ -s "$KIT/versions/repo-kernels-dom0-fc41.txt" ]; then
+		echo "INFO newest dom0 kernels known to the kit (versions/repo-kernels-dom0-fc41.txt, built $(date -r "$KIT/versions/repo-kernels-dom0-fc41.txt" -u +%F)):" | tee -a "$f"
+		grep -E '^== |^  kernel(-latest)? ' "$KIT/versions/repo-kernels-dom0-fc41.txt" | awk '{ print "INFO   " $1, $2, $3, $4 }' | tee -a "$f"
+	fi
+	grep -q '^READY: yes' "$f"
+	;;
+swap)
+	v=${1:?variant: stock, p1, patched or distro}
+	to=${2:-900}
+	ts=$(stamp)
+	remote "mkdir -p $RB/results /run/bbkit && rm -f /run/bbkit/swap.state && systemd-run --unit=bbkit-swap-$ts --collect --quiet /bin/bash -c 'exec $RB/dom0/swap-module.sh $v $to >> $RB/results/swap.log 2>&1'"
+	log "swap to $v started (all qubes shut down and restart; SSH may drop meanwhile)"
+	end=$((SECONDS + to + 1800))
+	while [ "$SECONDS" -lt "$end" ]; do
+		st=$(remote "cat /run/bbkit/swap.state 2> /dev/null" 2> /dev/null || echo unreachable)
+		case $st in
+		"await-confirm $v "*) remote "touch /run/bbkit/confirm-${st##* }" && log "control path works with $v loaded: confirmed" ;;
+		"active $v") log "xen_blkback is now $v"; exit 0 ;;
+		failed* | rolled-back*) die "swap: $st (dom0 $RB/results/swap.log)" ;;
+		esac
+		sleep "${POLL:-10}"
+	done
+	die "swap to $v: no final state; check 'bbkit $T status'"
+	;;
+run)
+	t=${1:?test letter a-h}
+	shift
+	script=${TESTS[$t]:-}
+	[ -n "$script" ] || die "unknown test $t (a-h)"
+	label=run
+	for ((i = 1; i <= $#; i++)); do [ "${!i}" = --label ] && { j=$((i + 1)); label=${!j}; }; done
+	ts=$(stamp)
+	name=$ts-$t-$label
+	out=$RB/results/$name
+	printf 'exec %q %s > %q 2>&1\n' "$RB/dom0/$script.sh" "$(printf '%q ' "$@")" "$out/log.txt" |
+		remote "mkdir -p $out && cat > $out/run.sh"
+	remote "systemd-run --unit=bbkit-$t-$ts --collect --quiet -E OUT=$out -E LABEL=$label -E CLIENT_SSH=\"\$SSH_CONNECTION\" /bin/bash $out/run.sh"
+	log "test $t ($script, label $label) running as bbkit-$t-$ts; results in dom0 $out"
+	st=$(wait_line "$out/STATUS" '^(DONE|FAILED)' "${LIMIT[$t]}") || die "no final status after ${LIMIT[$t]}s; fetch later with: bbkit $T fetch"
+	fetch_one "$name"
+	log "test $t: $st -> $RESULTS/$name"
+	grep '^RESULT' "$RESULTS/$name/log.txt" || true
+	[[ $st == DONE* ]]
+	;;
+restore)
+	ts=$(stamp)
+	out=$RB/results/$ts-restore
+	remote "mkdir -p $out && systemd-run --unit=bbkit-restore-$ts --collect --quiet -E OUT=$out -E SELF_UNIT=bbkit-restore-$ts.service /bin/bash -c 'exec $RB/dom0/restore.sh > /dev/null 2>&1'"
+	log "restore running (may restart all qubes)"
+	line=$(wait_line "$out/log.txt" '^HOST STOCK:' 3600) || die "restore did not finish within 3600 s"
+	fetch_one "$ts-restore"
+	grep -E '^(PASS|FAIL|INFO|HOST)' "$RESULTS/$ts-restore/log.txt"
+	[ "$line" = "HOST STOCK: yes" ]
+	;;
+status)
+	remote "echo \"swap state: \$(cat /run/bbkit/swap.state 2> /dev/null || echo none)\"; echo \"xen_blkback version: \$(cat /sys/module/xen_blkback/version 2> /dev/null || echo '(none: distro module)') taint: '\$(cat /sys/module/xen_blkback/taint)'\"; systemctl list-units --plain --no-legend 'bbkit-*' || true; ls $RB/results 2> /dev/null | tail -20"
+	;;
+fetch)
+	remote "tar -C $RB -cf - results" | tar -C "$RESULTS" --strip-components=1 -xf -
+	log "results in $RESULTS"
+	;;
+cleanup)
+	"$0" "$T" restore
+	"$0" "$T" fetch
+	remote "rm -rf $RB /run/bbkit"
+	log "removed $RB and /run/bbkit from dom0"
+	;;
+*) die "unknown command $cmd" ;;
+esac

@@ -1,0 +1,76 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 64/64   #P:6
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+            bash-174297  [004] ..... 35494.858750: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858752: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858753: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858754: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858755: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858756: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858756: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [004] ..... 35494.858757: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881908: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881909: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881910: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881910: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881911: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881911: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881912: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.881912: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882953: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882954: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882954: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882954: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882955: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882955: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882956: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.882956: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883650: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883651: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883651: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883651: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883651: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883651: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883652: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.883652: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884108: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884108: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884108: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884108: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884108: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884109: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884109: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [005] ..... 35494.884109: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901290: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901293: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901293: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901294: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901296: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901297: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901297: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901298: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901485: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901486: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901486: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901487: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901487: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901488: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901488: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901489: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901556: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901556: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901557: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901557: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901557: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901558: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901558: reclaim_memory <-backend_reclaim_memory
+            bash-174297  [003] ..... 35500.901559: reclaim_memory <-backend_reclaim_memory

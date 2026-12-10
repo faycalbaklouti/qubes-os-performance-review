@@ -1,0 +1,4 @@
+[uf   0.000 up=35.86] device device/vbd/51840 backend dom 0 /local/domain/0/backend/vbd/283/51840
+[uf   0.009 up=35.87] stall: sent 32 write requests (8 pages each) on 2 rings; frontend now stops: no response is read, no event sent, for 20s
+[uf  20.009 up=55.87] stall: backend produced responses: [16, 16] of 16 per ring (never consumed)
+[uf  20.010 up=55.87] stall: exiting WITHOUT closing the device (simulated frontend crash)

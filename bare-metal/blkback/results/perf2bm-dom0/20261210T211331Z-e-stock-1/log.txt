@@ -1,0 +1,13 @@
+2026-12-10T21:13:35.771Z test hvm-pvgrub label=stock-1 module=stock out=/root/bbkit/results/20261210T211331Z-e-stock-1
+2026-12-10T21:13:53.279Z HVM cycle 1: guest dom 259 rings=8, stubdomain dom 260 rings=4, IO-RESULT ok=5 bad=0 cpus=2 mib_per_cpu=16 root_files=300, leftovers after shutdown=0
+2026-12-10T21:14:09.089Z HVM cycle 2: guest dom 261 rings=8, stubdomain dom 262 rings=4, IO-RESULT ok=5 bad=0 cpus=2 mib_per_cpu=16 root_files=300, leftovers after shutdown=0
+2026-12-10T21:14:24.894Z HVM cycle 3: guest dom 263 rings=8, stubdomain dom 264 rings=4, IO-RESULT ok=5 bad=0 cpus=2 mib_per_cpu=16 root_files=300, leftovers after shutdown=0
+RESULT hvm-pvgrub label=stock-1 variant=stock part=hvm-stubdomain cycles=3 good=3 bad=0
+2026-12-10T21:14:40.059Z disposable cycle 1 (from default-dvm): IO-RESULT ok=5 bad=0 cpus=2 mib_per_cpu=8 root_files=300; ring threads before 0, after 0
+2026-12-10T21:14:55.458Z disposable cycle 2 (from default-dvm): IO-RESULT ok=5 bad=0 cpus=2 mib_per_cpu=8 root_files=300; ring threads before 0, after 0
+2026-12-10T21:15:10.833Z disposable cycle 3 (from default-dvm): IO-RESULT ok=5 bad=0 cpus=2 mib_per_cpu=8 root_files=300; ring threads before 0, after 0
+RESULT hvm-pvgrub label=stock-1 variant=stock part=disposable dvm_template=default-dvm cycles=3 good=3 bad=0
+RESULT hvm-pvgrub label=stock-1 variant=stock part=pvgrub status=SKIPPED reason=no-/var/lib/qubes/vm-kernels/pvgrub2-pvh(install grub2-xen-pvh in dom0)
+2026-12-10T21:15:10.853Z cleanup
+2026-12-10T21:15:10.876Z kernel problem lines during the test: 0
+2026-12-10T21:15:10.883Z exit rc=0

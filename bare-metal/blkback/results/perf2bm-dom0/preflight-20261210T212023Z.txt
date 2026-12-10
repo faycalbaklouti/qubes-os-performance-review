@@ -1,0 +1,40 @@
+INFO dom0 kernel 6.18.64-1.qubes.fc41.x86_64; Xen 4.19.6; Xen cmdline: placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+INFO packages: kernel-6.18.51-1.qubes.fc41.x86_64 kernel-6.18.64-1.qubes.fc41.x86_64 package kernel-latest is not installed xen-hypervisor-4.19.6-7.fc41.x86_64 qubes-core-dom0-4.3.53-1.fc41.noarch qubes-core-dom0-linux-4.3.26-1.fc41.x86_64 
+INFO enabled dom0 repos: [qubes-dom0-current] 
+PASS kit module checksums
+PASS vermagic of kit modules = installed module (6.18.64-1.qubes.fc41.x86_64 SMP preempt mod_unload )
+PASS module.sig_enforce=N: unsigned modules load (kernel taints E)
+PASS lockdown: none ([none] integrity confidentiality)
+PASS modules_disabled=0
+INFO SELinux Disabled
+PASS /run/qubes is 2770 root:qubes
+PASS no qube running besides dom0
+PASS xen_blkback loaded is the signed distro module
+INFO xen_blkback parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=6 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO modprobe.d options for xen_blkback: 
+INFO modules-load.d entries: /usr/lib/modules-load.d/xen.conf 
+INFO initramfs has xen-blkback: 2 entries (matters only for the boot-time override, not for the live swap)
+PASS SSH reaches dom0 directly on physical NIC enp3s0f0 (<server-net>): swaps do not cut the control path
+PASS dom0 has 6 vCPUs (4-vCPU qubes get 4 rings per disk)
+PASS xenpm C-state data available: 4 C-states
+PASS ftrace function tracer available (unmap/kick timing in tests c and f)
+PASS pm_test ([none] core processors platform devices freezer) and 'freeze' in /sys/power/state: freezer test (g) possible
+INFO dom0 MemAvailable 2783 MiB; Xen free memory 28249 MiB
+PASS Xen free memory >= 9000 MiB for 20 x 400 MiB test qubes
+PASS default template: fedora-44-xfce
+INFO no pvgrub2-pvh in /var/lib/qubes/vm-kernels (test e runs the HVM/stubdomain part only)
+PASS no leftover kit qubes
+INFO running qubes: 
+INFO blkback ring threads now: 0, total wake-ups/s over 5 s: 0.000
+INFO S3: /sys/power/state=[freeze mem] mem_sleep=[[s2idle]] (details: test h)
+READY: yes
+INFO newest dom0 kernels known to the kit (versions/repo-kernels-dom0-fc41.txt, built 2026-12-10):
+INFO   == current (dom0/fc41, repomd
+INFO   kernel newest 6.18.64-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.5-1.qubes.fc41 all:
+INFO   == current-testing (dom0/fc41, repomd
+INFO   kernel newest 6.18.66-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.7-1.qubes.fc41 all:
+INFO   == security-testing (dom0/fc41, repomd
+INFO   kernel newest - all:
+INFO   kernel-latest newest - all:

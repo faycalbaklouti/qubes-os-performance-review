@@ -1,0 +1,16 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 4/4   #P:6
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+     kworker/5:1-150536  [005] ...1. 34436.367031: xen_blkif_ring_kick <-xen_vbd_size_poll
+     kworker/5:1-150536  [005] ...1. 34436.367038: xen_blkif_ring_kick <-xen_vbd_size_poll
+     kworker/5:1-150536  [005] ...1. 34436.367042: xen_blkif_ring_kick <-xen_vbd_size_poll
+     kworker/5:1-150536  [005] ...1. 34436.367045: xen_blkif_ring_kick <-xen_vbd_size_poll

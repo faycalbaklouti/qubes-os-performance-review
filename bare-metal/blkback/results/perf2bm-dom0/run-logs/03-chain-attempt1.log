@@ -1,0 +1,8 @@
+### 2026-12-10T20:40:36Z START 03-chain: run-host/chain.sh 03-b=kit/run/b-io-checksums.sh perf2bm-dom0 04-c=kit/run/c-resize-param.sh perf2bm-dom0 05-d=kit/run/d-block-attach.sh perf2bm-dom0 06-e=kit/run/e-hvm-stubdom-pvgrub.sh perf2bm-dom0 07-f=kit/run/f-mem-pressure.sh perf2bm-dom0
+### 2026-12-10T20:40:36Z START 03-b: kit/run/b-io-checksums.sh perf2bm-dom0
+### 2026-12-10T20:47:44Z END 03-b rc=1
+RESULT io label=stock-1 variant=stock qubes=3 reported=0 ok=0 bad=0 xvdb_rings_with_io=6/6 tail_wakeups_per_10s=2427,2382,2399,2362,2328,2322,2322,2319,2319,2314,2351,2335
+RESULT io label=patched-2 variant=patched qubes=3 reported=0 ok=0 bad=0 xvdb_rings_with_io=6/6 tail_wakeups_per_10s=127,171,89,71,6,81,27,0,69,69,0,39
+HOST STOCK: yes
+### CHAIN STOPPED at 03-b
+### 2026-12-10T20:47:44Z STEP-EXIT rc=1

@@ -1,0 +1,9 @@
+2026-12-10T10:26:30.575Z test idle label=stock-1 module=stock out=/root/bbkit/results/20261210T102629Z-a-stock-1
+2026-12-10T10:26:37.530Z starting 6 kit qubes (1 with 4 vCPUs, the rest with 1)
+2026-12-10T10:26:40.018Z ring threads: 44; per domid: 2:8 3:16 4:4 5:4 6:4 7:4 8:4 
+2026-12-10T10:26:40.023Z settling 3s: unused persistent grants from boot I/O expire after 60 s
+2026-12-10T10:26:54.299Z window 1/2: rings=44 mean_wakeups_per_s=10.063
+2026-12-10T10:27:04.744Z window 2/2: rings=44 mean_wakeups_per_s=9.586
+RESULT idle label=stock-1 variant=stock rings=44 ring_windows=88 mean_wakeups_per_ring_s=9.824 median=9.678 max=10.065
+2026-12-10T10:27:05.421Z kernel problem lines during the test: 0
+2026-12-10T10:27:05.433Z exit rc=0

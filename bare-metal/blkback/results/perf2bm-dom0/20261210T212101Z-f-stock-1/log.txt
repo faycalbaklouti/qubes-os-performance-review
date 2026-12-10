@@ -1,0 +1,12 @@
+2026-12-10T21:21:05.838Z test mempressure label=stock-1 module=stock out=/root/bbkit/results/20261210T212101Z-f-stock-1
+2026-12-10T21:21:22.406Z settling 90 s so that the boot I/O grants expire and the rings go idle
+2026-12-10T21:22:52.550Z trace: xen_blkif_ring_kick not traceable in this module/kernel (expected for patch-only functions on stock)
+2026-12-10T21:22:52.570Z phase 1: drop_caches=2 twice, 6 s apart, rings idle
+RESULT mempressure label=stock-1 variant=stock phase=drop_caches rings=20 ring_wakeups_per_s=192.626 reclaim_memory_calls=64 ring_kicks=0
+2026-12-10T21:23:06.785Z phase 2: allocate 2490 MiB of 2874 MiB available for 30s, with I/O in bbtest-01 bbtest-02
+RESULT mempressure label=stock-1 variant=stock phase=pressure take_mib=2490 io_ok=12 io_bad=0 reclaim_memory_calls=3222 ring_kicks=0 pgscan_kswapd=454000 slabs_scanned=14132 
+2026-12-10T21:23:40.380Z phase 3: 60 s later, 30 s ring sample (expect the idle rate again)
+RESULT mempressure label=stock-1 variant=stock phase=after rings=20 ring_wakeups_per_s=192.406
+2026-12-10T21:25:10.479Z cleanup
+2026-12-10T21:25:10.523Z kernel problem lines during the test: 0
+2026-12-10T21:25:10.529Z exit rc=0

@@ -1,0 +1,26 @@
+== restore checklist (2026-12-10T21:45:16.600Z)
+PASS xen_blkback is the signed distro module (now: distro, taint '')
+PASS module parameters equal the values before the kit ran
+PASS pm_test is none
+PASS ftrace: current_tracer nop, empty function filter
+PASS no kit qubes (bbtest-*) left
+PASS no kit loop devices or backing files
+PASS no other bbkit systemd units running
+PASS /run/qubes is 2770 root:qubes
+PASS no qube running besides dom0
+PASS on-disk /lib/modules/6.18.64-1.qubes.fc41.x86_64/kernel/drivers/block/xen-blkback/xen-blkback.ko equals the kernel-modules-6.18.64-1.qubes.fc41.x86_64 digest
+INFO rpm -V kernel-modules-6.18.64-1.qubes.fc41.x86_64 (the kit never writes /lib/modules; depmod index files may show mtime-only changes from package installation):
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.builtin.alias.bin
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.builtin.bin
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.devname
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.softdep
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.weakdep
+INFO qvm-ls:
+INFO   NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+INFO   default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+INFO   dom0            Running  AdminVM     black  -               -
+INFO   fedora-44-xfce  Halted   TemplateVM  black  -               -
+INFO xl list: Domain-0(0) 
+INFO xen_blkback: xen_blkback 69632 0 - Live 0xffffffffc028d000 parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=6 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO kernel taint mask 12288; bits 4096 (O, out-of-tree) and 8192 (E, unsigned) stay set until the next reboot once a kit module was loaded: 1/1
+HOST STOCK: yes

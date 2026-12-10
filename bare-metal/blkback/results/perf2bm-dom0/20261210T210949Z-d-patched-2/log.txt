@@ -1,0 +1,16 @@
+2026-12-10T21:09:54.101Z test block label=patched-2 module=patched out=/root/bbkit/results/20261210T210949Z-d-patched-2
+2026-12-10T21:09:59.443Z cycle 1: xvdi attach 0.32s detach 0.11s rings=4 data qube=c1664e0f86ab reread=c1664e0f86ab dom0=c1664e0f86ab rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:04.106Z cycle 2: xvdi attach 0.31s detach 0.11s rings=4 data qube=0b45b0361d4e reread=0b45b0361d4e dom0=0b45b0361d4e rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:08.742Z cycle 3: xvdi attach 0.31s detach 0.12s rings=4 data qube=c5dfc2d546b8 reread=c5dfc2d546b8 dom0=c5dfc2d546b8 rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:13.356Z cycle 4: xvdi attach 0.31s detach 0.11s rings=4 data qube=dcdf26c1c2ab reread=dcdf26c1c2ab dom0=dcdf26c1c2ab rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:17.939Z cycle 5: xvdi attach 0.27s detach 0.11s rings=4 data qube=960998ed2a7b reread=960998ed2a7b dom0=960998ed2a7b rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:22.495Z cycle 6: xvdi attach 0.29s detach 0.11s rings=4 data qube=c54a805c2d69 reread=c54a805c2d69 dom0=c54a805c2d69 rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:27.107Z cycle 7: xvdi attach 0.28s detach 0.11s rings=4 data qube=e08d3a6bf2fe reread=e08d3a6bf2fe dom0=e08d3a6bf2fe rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:31.697Z cycle 8: xvdi attach 0.30s detach 0.11s rings=4 data qube=63c08b8c2e18 reread=63c08b8c2e18 dom0=63c08b8c2e18 rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:36.287Z cycle 9: xvdi attach 0.30s detach 0.11s rings=4 data qube=332d77abeace reread=332d77abeace dom0=332d77abeace rings_left=0 backend_nodes_left=0
+2026-12-10T21:10:38.770Z last cycle: idle 70 s with the disk attached, then a 10 s ring sample
+2026-12-10T21:12:01.024Z cycle 10: xvdi attach 0.31s detach 0.11s rings=4 data qube=8ce605e8037a reread=8ce605e8037a dom0=8ce605e8037a rings_left=0 backend_nodes_left=0
+RESULT block label=patched-2 variant=patched cycles=10 good=10 bad=0 rings_per_attach=4 idle_wakeups_10s_last_attach=0
+2026-12-10T21:12:01.056Z cleanup
+2026-12-10T21:12:01.080Z kernel problem lines during the test: 0
+2026-12-10T21:12:01.086Z exit rc=0

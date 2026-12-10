@@ -1,0 +1,15 @@
+2026-12-10T10:29:28.320Z removing kit qube bbtest-01
+2026-12-10T10:29:28.861Z removing kit qube bbtest-02
+2026-12-10T10:29:29.126Z module is patched, swapping back to the distro module (all qubes restart)
+2026-12-10T10:29:29.198Z shutting down 1 running qubes: sys-firewall 
+2026-12-10T10:29:29.630Z loaded distro: version '' taint ''
+== restore checklist (2026-12-10T10:29:29.955Z)
+PASS xen_blkback is the signed distro module (now: distro, taint '')
+PASS module parameters equal the values before the kit ran
+PASS pm_test is none
+PASS ftrace: current_tracer nop, empty function filter
+PASS no kit qubes (bbtest-*) left
+PASS no kit loop devices or backing files
+PASS no other bbkit systemd units running
+INFO kernel taint mask 12288; bits 4096 (O, out-of-tree) and 8192 (E, unsigned) stay set until the next reboot once a kit module was loaded: 1/1
+HOST STOCK: yes

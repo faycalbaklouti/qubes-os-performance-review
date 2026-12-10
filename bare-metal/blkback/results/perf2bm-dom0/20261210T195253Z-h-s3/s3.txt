@@ -1,0 +1,10 @@
+machine: GIGABYTE MX33-BS1-V1
+/sys/power/state: freeze mem
+/sys/power/mem_sleep: [s2idle]
+kernel ACPI line: not in dmesg
+_S3_ objects in DSDT/SSDT: 0
+Xen boot messages: none
+out-of-band console (IPMI device in dom0): /dev/ipmi0
+
+Firmware offers S3: no. dom0 kernel offers S3 (mem with deep): no.
+Real S3 is NOT possible on this host: the firmware or the dom0 kernel does not offer S3. Condition 2 (real suspend/resume) cannot be tested here.

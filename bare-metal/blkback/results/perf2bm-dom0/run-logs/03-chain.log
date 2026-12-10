@@ -1,0 +1,34 @@
+### 2026-12-10T20:50:24Z START 03-chain: run-host/chain.sh 03-b=kit/run/b-io-checksums.sh perf2bm-dom0 04-c=kit/run/c-resize-param.sh perf2bm-dom0 05-d=kit/run/d-block-attach.sh perf2bm-dom0 06-e=kit/run/e-hvm-stubdom-pvgrub.sh perf2bm-dom0 07-f=kit/run/f-mem-pressure.sh perf2bm-dom0
+### 2026-12-10T20:50:24Z START 03-b: kit/run/b-io-checksums.sh perf2bm-dom0
+### 2026-12-10T20:57:34Z END 03-b rc=0
+RESULT io label=stock-1 variant=stock qubes=3 reported=3 ok=15 bad=0 xvdb_rings_with_io=6/6 tail_wakeups_per_10s=2659,2408,2369,2347,2318,2323,2317,2316,2317,2319,2259,2321
+RESULT io label=patched-2 variant=patched qubes=3 reported=3 ok=15 bad=0 xvdb_rings_with_io=6/6 tail_wakeups_per_10s=279,172,92,55,1,123,25,12,74,18,0,33
+HOST STOCK: yes
+### 2026-12-10T20:57:34Z START 04-c: kit/run/c-resize-param.sh perf2bm-dom0
+### 2026-12-10T21:06:03Z END 04-c rc=0
+RESULT resize-param label=stock-1 variant=stock part=pgrant pgrant=20 write_s_after_io=6.08 all_ring_wakeups_per_s_before_write=161.981 kick_all_calls=0 unmaps_at_write=0 unmaps_near_io_plus_pgrant=14 unmap_times_s_after_io=15.373,17.149,17.181,17.333,17.341,17.357,17.653,17.661,17.669,17.677,17.725,17.733,17.757,19.261,19.301,19.333,19.365,19.405,19.421,19.805,19.805,19.845,20.013,20.021,20.053,20.061,20.157,20.165,20.325,20.365,20.373,20.453,20.477,21.165,23.973,25.469,25.533,30.309,30.333,30.829
+RESULT resize-param label=stock-1 variant=stock part=param-kick rings=16 ring_kicks=untraced rings_woken_within_2s=16/16
+RESULT resize-param label=stock-1 variant=stock part=resize grow_mib=1024 qvm_volume_rc=0 backend_new_size_after_s=0.193 command_s=0.435 sectors=4194304->6291456 frontend_sectors=4194304->6291456 rw_fs_mib=1946->2954 vbd_resize_log_lines=1 ring_kicks=untraced
+RESULT resize-param label=patched-2 variant=patched part=pgrant pgrant=20 write_s_after_io=6.08 all_ring_wakeups_per_s_before_write=5.268 kick_all_calls=2 unmaps_at_write=12 unmaps_near_io_plus_pgrant=8 unmap_times_s_after_io=6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,14.316,14.316,14.423,19.580,19.596,19.948,20.012,20.012,20.036,20.052,20.060,23.652,24.724,25.647,26.724,29.743,29.847
+RESULT resize-param label=patched-2 variant=patched part=param-kick rings=16 ring_kicks=16 rings_woken_within_2s=16/16
+RESULT resize-param label=patched-2 variant=patched part=resize grow_mib=1024 qvm_volume_rc=0 backend_new_size_after_s=0.193 command_s=0.412 sectors=6291456->8388608 frontend_sectors=6291456->8388608 rw_fs_mib=2954->3960 vbd_resize_log_lines=2 ring_kicks=4
+HOST STOCK: yes
+### 2026-12-10T21:06:03Z START 05-d: kit/run/d-block-attach.sh perf2bm-dom0
+### 2026-12-10T21:12:46Z END 05-d rc=0
+RESULT block label=stock-1 variant=stock cycles=10 good=10 bad=0 rings_per_attach=4 idle_wakeups_10s_last_attach=385
+RESULT block label=patched-2 variant=patched cycles=10 good=10 bad=0 rings_per_attach=4 idle_wakeups_10s_last_attach=0
+HOST STOCK: yes
+### 2026-12-10T21:12:46Z START 06-e: kit/run/e-hvm-stubdom-pvgrub.sh perf2bm-dom0
+### 2026-12-10T21:18:08Z END 06-e rc=0
+RESULT hvm-pvgrub label=stock-1 variant=stock part=hvm-stubdomain cycles=3 good=3 bad=0
+RESULT hvm-pvgrub label=stock-1 variant=stock part=disposable dvm_template=default-dvm cycles=3 good=3 bad=0
+RESULT hvm-pvgrub label=stock-1 variant=stock part=pvgrub status=SKIPPED reason=no-/var/lib/qubes/vm-kernels/pvgrub2-pvh(install grub2-xen-pvh in dom0)
+RESULT hvm-pvgrub label=patched-2 variant=patched part=hvm-stubdomain cycles=3 good=3 bad=0
+RESULT hvm-pvgrub label=patched-2 variant=patched part=disposable dvm_template=default-dvm cycles=3 good=3 bad=0
+RESULT hvm-pvgrub label=patched-2 variant=patched part=pvgrub status=SKIPPED reason=no-/var/lib/qubes/vm-kernels/pvgrub2-pvh(install grub2-xen-pvh in dom0)
+HOST STOCK: yes
+### 2026-12-10T21:18:08Z START 07-f: kit/run/f-mem-pressure.sh perf2bm-dom0
+### 2026-12-10T21:20:00Z END 07-f rc=1
+HOST STOCK: yes
+### CHAIN STOPPED at 07-f
+### 2026-12-10T21:20:00Z STEP-EXIT rc=1

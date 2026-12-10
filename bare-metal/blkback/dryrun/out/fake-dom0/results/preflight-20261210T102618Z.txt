@@ -1,0 +1,43 @@
+INFO dom0 kernel 6.18.64-1.qubes.fc41.x86_64; Xen 4.19.6; Xen cmdline: placeholder dom0_mem=max:4096M
+INFO packages: kernel-6.18.64-1.qubes.fc41.x86_64 xen-hypervisor-4.19.6-6.fc41.x86_64 qubes-core-dom0-4.3.40-1.fc41.noarch 
+INFO enabled dom0 repos: 
+PASS kit module checksums
+PASS vermagic of kit modules = installed module (6.18.64-1.qubes.fc41.x86_64 SMP preempt mod_unload )
+PASS module.sig_enforce=N: unsigned modules load (kernel taints E)
+PASS lockdown: none ([none] integrity confidentiality)
+PASS modules_disabled=0
+PASS xen_blkback loaded is the signed distro module
+INFO xen_blkback parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=4 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO modprobe.d options for xen_blkback: 
+INFO modules-load.d entries: 
+PASS dom0 has 4 vCPUs (4-vCPU qubes get 4 rings per disk)
+PASS xenpm C-state data available: 4 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc6
+PASS ftrace function tracer available (unmap/kick timing in tests c and f)
+PASS pm_test ([none] core processors platform devices freezer) and 'freeze' in /sys/power/state: freezer test (g) possible
+INFO dom0 MemAvailable 2441 MiB; Xen free memory 30000 MiB
+PASS Xen free memory >= 9000 MiB for 20 x 400 MiB test qubes
+PASS default template: fedora-42-xfce
+INFO no pvgrub2-pvh in /var/lib/qubes/vm-kernels (test e runs the HVM/stubdomain part only)
+PASS no leftover kit qubes
+INFO running qubes: sys-firewall 
+INFO blkback ring threads now: 8, total wake-ups/s over 5 s: 76.681
+INFO S3: /sys/power/state=[freeze mem] mem_sleep=[s2idle [deep]] (details: test h)
+READY: yes
+INFO newest dom0 kernels known to the kit (versions/repo-kernels-dom0-fc41.txt, built 2026-12-10):
+INFO   == current (dom0/fc41, repomd
+INFO   kernel newest 6.18.64-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.5-1.qubes.fc41 all:
+INFO   == current-testing (dom0/fc41, repomd
+INFO   kernel newest 6.18.66-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.7-1.qubes.fc41 all:
+INFO   == security-testing (dom0/fc41, repomd
+INFO   kernel newest - all:
+INFO   kernel-latest newest - all:

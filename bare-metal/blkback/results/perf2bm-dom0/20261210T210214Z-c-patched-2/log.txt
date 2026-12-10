@@ -1,0 +1,12 @@
+2026-12-10T21:02:19.534Z test resize-param label=patched-2 module=patched out=/root/bbkit/results/20261210T210214Z-c-patched-2
+2026-12-10T21:02:20.222Z bbtest-01 is domid 256; its xvdb rings: 4
+2026-12-10T21:02:20.225Z part 1: grants mapped and rings idle, then persistent_grant_unused_seconds 60 -> 20
+burst-done
+RESULT resize-param label=patched-2 variant=patched part=pgrant pgrant=20 write_s_after_io=6.08 all_ring_wakeups_per_s_before_write=5.268 kick_all_calls=2 unmaps_at_write=12 unmaps_near_io_plus_pgrant=8 unmap_times_s_after_io=6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,14.316,14.316,14.423,19.580,19.596,19.948,20.012,20.012,20.036,20.052,20.060,23.652,24.724,25.647,26.724,29.743,29.847
+2026-12-10T21:02:54.899Z part 2: rewrite max_buffer_pages with its own value while idle
+RESULT resize-param label=patched-2 variant=patched part=param-kick rings=16 ring_kicks=16 rings_woken_within_2s=16/16
+2026-12-10T21:04:07.249Z part 3: online resize of bbtest-01:private while its rings are idle
+RESULT resize-param label=patched-2 variant=patched part=resize grow_mib=1024 qvm_volume_rc=0 backend_new_size_after_s=0.193 command_s=0.412 sectors=6291456->8388608 frontend_sectors=6291456->8388608 rw_fs_mib=2954->3960 vbd_resize_log_lines=2 ring_kicks=4
+2026-12-10T21:05:21.909Z cleanup
+2026-12-10T21:05:21.956Z kernel problem lines during the test: 0
+2026-12-10T21:05:21.966Z exit rc=0

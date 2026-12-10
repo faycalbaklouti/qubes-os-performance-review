@@ -1,0 +1,12 @@
+make: Entering directory '/kit/build/work/6.18.64-1.qubes.fc41.x86_64/kdev/usr/src/kernels/6.18.64-1.qubes.fc41.x86_64'
+make[1]: Entering directory '/kit/build/work/6.18.64-1.qubes.fc41.x86_64/obj-p1'
+  CC [M]  blkback.o
+  CC [M]  xenbus.o
+  CC [M]  bbkit_id.o
+  LD [M]  xen-blkback.o
+  MODPOST Module.symvers
+  CC [M]  xen-blkback.mod.o
+  CC [M]  .module-common.o
+  LD [M]  xen-blkback.ko
+make[1]: Leaving directory '/kit/build/work/6.18.64-1.qubes.fc41.x86_64/obj-p1'
+make: Leaving directory '/kit/build/work/6.18.64-1.qubes.fc41.x86_64/kdev/usr/src/kernels/6.18.64-1.qubes.fc41.x86_64'

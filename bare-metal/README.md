@@ -10,6 +10,7 @@ nested virtualization. They are labelled **REAL HW (bare metal, rented server)**
 | [`gui/`](gui/RESULTS.md) | qubes-gui-agent-linux: the qube's X driver grant-shares only window backing pixmaps ("dummyqbs: grant-share only window backing pixmaps"). Three loads, 3 stock/patched pairs each, in the qube's real GUI session; a rerun of the GTK load with the dom0 screen on; a window check read back in dom0. |
 | [`forkserver/`](forkserver/RESULTS.md) | qubes-gui-agent-linux: start the qrexec fork server before autostart. 10 stock/patched pairs each for a fresh AppVM, a preloaded disposable and a fresh disposable. The change was dropped: the first window did not appear sooner. |
 | [`guid/`](guid/RESULTS.md) | qubes-gui-daemon: ask for vchan read events only on a full ring. dom0's qubes-guid with and without the change, 3 interleaved pairs per load, and 18 functional checks per build. |
+| [`blkback/`](blkback/RESULTS.md) | Linux xen-blkback series (idle rings sleep; a halted ring stays freezable). dom0 as the disk backend, 80 rings from 17 qubes, stock and patched interleaved; functional tests and the halted-ring freezer case. The guest-side reproducer is not published. |
 
 ## The machine
 

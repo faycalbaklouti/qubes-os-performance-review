@@ -1,0 +1,13 @@
+2026-12-10T21:31:35.745Z test freezer label=stock-1 module=stock out=/root/bbkit/results/20261210T213131Z-g-stock-1
+frontend-ready
+2026-12-10T21:31:44.700Z hostile frontend: 100 reconnect cycles
+RESULT freezer label=stock-1 variant=stock part=reconnect CYCLE_RESULT:_100_cycles__good=100_bad=0__slowest_connect_0.018s refused_ring_count=7 vbd_rings_left=0
+2026-12-10T21:31:48.126Z hostile frontend: stops reading responses for 20s, then dies without closing
+RESULT freezer label=stock-1 variant=stock part=stall stall_s=20 problems_so_far=0 stalled_vbd_rings/wakeups_per_s_70s_later=2/19.332
+2026-12-10T21:33:28.437Z frontend bbtest-fz (dom 281) drives vbd 51840 = dom0 /dev/loop1 with ufront.py (bogus index, hold 60s)
+2026-12-10T21:33:36.688Z halted-ring messages: 1; ring threads of dom 281: 281.xvda-0:S:xen_blkif_schedule 281.xvda-1:S:xen_blkif_schedule 281.xvdb-0:S:xen_blkif_schedule 281.xvdb-1:S:xen_blkif_schedule 281.xvdc-0:S:xen_blkif_schedule 281.xvdc-1:S:xen_blkif_schedule 281.xvdd-0:S:xen_blkif_schedule 281.xvdd-1:S:xen_blkif_schedule 281.xvdi-0:S:xen_blkif_schedule 
+2026-12-10T21:33:56.782Z freezer: rc=1 after 20.06s; [36135.000339] Freezing remaining freezable tasks [36155.007027] Freezing remaining freezable tasks failed after 20.006 seconds (1 tasks refusing to freeze, wq_busy=0): 
+RESULT freezer label=stock-1 variant=stock halted=1 freeze_rc=1 freeze_s=20.06 expected=fail got=fail frontend_reconnect_after_thaw_ok=1
+2026-12-10T21:34:29.816Z cleanup
+2026-12-10T21:34:30.171Z kernel problem lines during the test: 1
+2026-12-10T21:34:30.183Z exit rc=0

@@ -1,0 +1,236 @@
+### 2026-12-10T21:20:17Z START 07-f: kit/run/f-mem-pressure.sh perf2bm-dom0
+pushed kit and 6.18.64-1.qubes.fc41.x86_64 modules (checksums OK)
+INFO dom0 kernel 6.18.64-1.qubes.fc41.x86_64; Xen 4.19.6; Xen cmdline: placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+INFO packages: kernel-6.18.51-1.qubes.fc41.x86_64 kernel-6.18.64-1.qubes.fc41.x86_64 package kernel-latest is not installed xen-hypervisor-4.19.6-7.fc41.x86_64 qubes-core-dom0-4.3.53-1.fc41.noarch qubes-core-dom0-linux-4.3.26-1.fc41.x86_64 
+INFO enabled dom0 repos: [qubes-dom0-current] 
+PASS kit module checksums
+PASS vermagic of kit modules = installed module (6.18.64-1.qubes.fc41.x86_64 SMP preempt mod_unload )
+PASS module.sig_enforce=N: unsigned modules load (kernel taints E)
+PASS lockdown: none ([none] integrity confidentiality)
+PASS modules_disabled=0
+INFO SELinux Disabled
+PASS /run/qubes is 2770 root:qubes
+PASS no qube running besides dom0
+PASS xen_blkback loaded is the signed distro module
+INFO xen_blkback parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=6 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO modprobe.d options for xen_blkback: 
+INFO modules-load.d entries: /usr/lib/modules-load.d/xen.conf 
+INFO initramfs has xen-blkback: 2 entries (matters only for the boot-time override, not for the live swap)
+PASS SSH reaches dom0 directly on physical NIC enp3s0f0 (<server-net>): swaps do not cut the control path
+PASS dom0 has 6 vCPUs (4-vCPU qubes get 4 rings per disk)
+PASS xenpm C-state data available: 4 C-states
+PASS ftrace function tracer available (unmap/kick timing in tests c and f)
+PASS pm_test ([none] core processors platform devices freezer) and 'freeze' in /sys/power/state: freezer test (g) possible
+INFO dom0 MemAvailable 2783 MiB; Xen free memory 28249 MiB
+PASS Xen free memory >= 9000 MiB for 20 x 400 MiB test qubes
+PASS default template: fedora-44-xfce
+INFO no pvgrub2-pvh in /var/lib/qubes/vm-kernels (test e runs the HVM/stubdomain part only)
+PASS no leftover kit qubes
+INFO running qubes: 
+INFO blkback ring threads now: 0, total wake-ups/s over 5 s: 0.000
+INFO S3: /sys/power/state=[freeze mem] mem_sleep=[[s2idle]] (details: test h)
+READY: yes
+INFO newest dom0 kernels known to the kit (versions/repo-kernels-dom0-fc41.txt, built 2026-12-10):
+INFO   == current (dom0/fc41, repomd
+INFO   kernel newest 6.18.64-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.5-1.qubes.fc41 all:
+INFO   == current-testing (dom0/fc41, repomd
+INFO   kernel newest 6.18.66-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.7-1.qubes.fc41 all:
+INFO   == security-testing (dom0/fc41, repomd
+INFO   kernel newest - all:
+INFO   kernel-latest newest - all:
+21:20:44 [bbkit perf2bm-dom0] swap to stock started (all qubes shut down and restart; SSH may drop meanwhile)
+21:20:48 [bbkit perf2bm-dom0] control path works with stock loaded: confirmed
+21:21:01 [bbkit perf2bm-dom0] xen_blkback is now stock
+21:21:06 [bbkit perf2bm-dom0] test f (t-f-mempressure, label stock-1) running as bbkit-f-20261210T212101Z; results in dom0 /root/bbkit/results/20261210T212101Z-f-stock-1
+21:25:20 [bbkit perf2bm-dom0] test f: DONE rc=0 -> ./results/perf2bm-dom0/20261210T212101Z-f-stock-1
+RESULT mempressure label=stock-1 variant=stock phase=drop_caches rings=20 ring_wakeups_per_s=192.626 reclaim_memory_calls=64 ring_kicks=0
+RESULT mempressure label=stock-1 variant=stock phase=pressure take_mib=2490 io_ok=12 io_bad=0 reclaim_memory_calls=3222 ring_kicks=0 pgscan_kswapd=454000 slabs_scanned=14132 
+RESULT mempressure label=stock-1 variant=stock phase=after rings=20 ring_wakeups_per_s=192.406
+21:25:23 [bbkit perf2bm-dom0] swap to patched started (all qubes shut down and restart; SSH may drop meanwhile)
+21:25:54 [bbkit perf2bm-dom0] control path works with patched loaded: confirmed
+21:26:07 [bbkit perf2bm-dom0] xen_blkback is now patched
+21:26:12 [bbkit perf2bm-dom0] test f (t-f-mempressure, label patched-2) running as bbkit-f-20261210T212607Z; results in dom0 /root/bbkit/results/20261210T212607Z-f-patched-2
+21:30:07 [bbkit perf2bm-dom0] test f: DONE rc=0 -> ./results/perf2bm-dom0/20261210T212607Z-f-patched-2
+RESULT mempressure label=patched-2 variant=patched phase=drop_caches rings=20 ring_wakeups_per_s=3.690 reclaim_memory_calls=64 ring_kicks=20
+RESULT mempressure label=patched-2 variant=patched phase=pressure take_mib=2680 io_ok=12 io_bad=0 reclaim_memory_calls=1480 ring_kicks=0 pgscan_kswapd=62834 slabs_scanned=1283 
+RESULT mempressure label=patched-2 variant=patched phase=after rings=20 ring_wakeups_per_s=1.032
+# A/B results: perf2bm-dom0
+
+Arms are kit builds of the same source tree: `stock` (no patch), `p1` (patch 1/2 only), `patched` (series v3); `distro` is the signed Qubes module. Wake-ups are voluntary + involuntary context switches of each ring thread per second.
+
+## (a) idle wake-ups and C-states
+
+| arm (label) | module | kernel | status | rings | windows x s | mean wakeups/s per ring | median | p95 | max | all rings wakeups/s | dom0 ctxt/s | C0 % | C1 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | 6.18.64-1.qubes.fc41.x86_64 | DONE | 80 | 5 x 60 | 10.889 | 9.614 | 10.037 | 39.424 | 871.1 | 2367 | 4.34 | 88.12 |
+| patched-2 | patched | 6.18.64-1.qubes.fc41.x86_64 | DONE | 80 | 5 x 60 | 0.999 | 0.000 | 0.400 | 30.296 | 79.9 | 876 | 2.88 | 85.06 |
+| stock-3 | stock | 6.18.64-1.qubes.fc41.x86_64 | DONE | 80 | 5 x 60 | 10.511 | 9.615 | 9.782 | 39.477 | 840.9 | 2215 | 4.25 | 88.25 |
+| patched-4 | patched | 6.18.64-1.qubes.fc41.x86_64 | DONE | 80 | 5 x 60 | 0.997 | 0.000 | 0.399 | 30.027 | 79.7 | 856 | 2.78 | 84.33 |
+
+C-state columns: share of time in each state over the window (xenpm get-cpuidle-states deltas), mean over the physical CPUs, only for states every CPU has; states only some CPUs have are reported per CPU 0 in the table below. PC/CC columns: package/core residency of the first CPU's package as % of wall time (absent when Xen reports none).
+
+Per module variant, all windows of all runs: mean (min-max over windows).
+
+| metric | patched (2 runs, 10 windows, rings 80) | stock (2 runs, 10 windows, rings 80) |
+|---|---|---|
+| wake-ups/s per ring | 0.998 (0.006-3.372) | 10.700 (9.615-12.957) |
+| all rings, wake-ups/s | 80 (0-270) | 856 (769-1037) |
+| % of rings with 0 wake-ups in the window | 84.00 (75.00-93.75) | 0.00 (0.00-0.00) |
+| busiest ring, wake-ups/s | 12.186 (0.100-30.296) | 21.588 (9.629-39.477) |
+| wake-ups/s per ring, 1-vCPU qubes | 1.243 (0.007-4.202) | 10.916 (9.615-13.791) |
+| wake-ups/s per ring, 4-vCPU qubes | 0.019 (0.000-0.055) | 9.838 (9.614-11.813) |
+| dom0 context switches/s | 866 (522-1666) | 2291 (1865-3043) |
+| physical CPU idle entries/s, all CPUs (xenpm transitions) | 1982 (1504-2998) | 3309 (2737-4218) |
+| C0 share of CPU time (mean over CPUs), % | 2.83 (2.35-3.88) | 4.30 (3.76-5.27) |
+| C1 share of CPU time (mean over CPUs), % | 84.70 (83.86-85.52) | 88.18 (87.67-88.47) |
+| CPU 0 C0 share of time, % | 2.73 (1.92-4.40) | 4.27 (3.22-5.57) |
+| CPU 0 C1 share of time, % | 22.44 (16.19-27.51) | 50.61 (46.71-55.91) |
+| CPU 0 C2 share of time, % | 46.57 (43.08-51.12) | 39.99 (31.97-46.58) |
+| CPU 0 C3 share of time, % | 28.25 (21.46-37.26) | 5.13 (0.98-11.35) |
+
+Per disk and qube size: wake-ups/s per ring, mean over rings and windows (min-max over ring-windows), and ring-windows with 0 wake-ups.
+
+| qube vCPUs | disk | patched | stock |
+|---|---|---|---|
+| 1 | xvda | 4.970 (0.000-30.296), 51/160 zero | 14.815 (9.599-39.477), 0/160 zero |
+| 1 | xvdb | 0.000 (0.000-0.000), 160/160 zero | 9.616 (9.611-9.631), 0/160 zero |
+| 1 | xvdc | 0.000 (0.000-0.000), 160/160 zero | 9.616 (9.611-9.647), 0/160 zero |
+| 1 | xvdd | 0.000 (0.000-0.000), 160/160 zero | 9.616 (9.611-9.648), 0/160 zero |
+| 4 | xvda | 0.075 (0.000-0.316), 21/40 zero | 10.502 (9.611-26.161), 0/40 zero |
+| 4 | xvdb | 0.000 (0.000-0.000), 40/40 zero | 9.616 (9.611-9.632), 0/40 zero |
+| 4 | xvdc | 0.000 (0.000-0.000), 40/40 zero | 9.615 (9.611-9.631), 0/40 zero |
+| 4 | xvdd | 0.000 (0.000-0.000), 40/40 zero | 9.617 (9.611-9.632), 0/40 zero |
+
+Interrupts and IPIs per second (dom0 /proc/interrupts):
+
+| line | stock-1 | patched-2 | stock-3 | patched-4 |
+|---|---|---|---|---|
+| 120 xen-percpu -virq timer0 | 202.4 | 83.7 | 199.4 | 85.7 |
+| 121 xen-percpu -ipi spinlock0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 122 xen-percpu -ipi resched0 | 1.7 | 1.7 | 1.7 | 1.7 |
+| 123 xen-percpu -ipi callfunc0 | 0.1 | 0.1 | 0.1 | 0.1 |
+| 124 xen-percpu -ipi callfuncsingle0 | 156.7 | 62.4 | 151.3 | 75.6 |
+| 125 xen-percpu -ipi irqwork0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 126 xen-percpu -virq timer1 | 188.6 | 79.6 | 194.9 | 76.5 |
+| 127 xen-percpu -ipi resched1 | 1.3 | 1.3 | 1.2 | 1.1 |
+| 128 xen-percpu -ipi callfunc1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| 129 xen-percpu -ipi callfuncsingle1 | 150.1 | 47.1 | 119.4 | 60.2 |
+| 130 xen-percpu -ipi irqwork1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 131 xen-percpu -virq timer2 | 194.3 | 80.9 | 201.7 | 82.8 |
+| 132 xen-percpu -ipi resched2 | 1.5 | 1.4 | 1.5 | 1.5 |
+| 133 xen-percpu -ipi callfunc2 | 0.1 | 0.1 | 0.1 | 0.1 |
+| 134 xen-percpu -ipi callfuncsingle2 | 142.1 | 55.3 | 140.2 | 54.4 |
+| 135 xen-percpu -ipi irqwork2 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 136 xen-percpu -virq timer3 | 193.3 | 73.5 | 192.3 | 80.8 |
+| 137 xen-percpu -ipi resched3 | 1.3 | 1.2 | 1.3 | 1.1 |
+| 138 xen-percpu -ipi callfunc3 | 0.1 | 0.1 | 0.1 | 0.1 |
+| 139 xen-percpu -ipi callfuncsingle3 | 138.1 | 51.4 | 128.1 | 32.0 |
+| 140 xen-percpu -ipi irqwork3 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 141 xen-percpu -virq timer4 | 198.3 | 84.2 | 190.3 | 76.8 |
+| 142 xen-percpu -ipi resched4 | 1.6 | 1.7 | 1.5 | 1.4 |
+| 143 xen-percpu -ipi callfunc4 | 0.1 | 0.1 | 0.1 | 0.1 |
+| 144 xen-percpu -ipi callfuncsingle4 | 143.4 | 56.2 | 134.5 | 53.2 |
+| 145 xen-percpu -ipi irqwork4 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 146 xen-percpu -virq timer5 | 198.4 | 87.6 | 178.7 | 76.9 |
+| 147 xen-percpu -ipi resched5 | 1.2 | 1.2 | 1.4 | 1.2 |
+| 148 xen-percpu -ipi callfunc5 | 0.1 | 0.1 | 0.1 | 0.1 |
+| 149 xen-percpu -ipi callfuncsingle5 | 128.7 | 51.4 | 119.4 | 51.8 |
+| 150 xen-percpu -ipi irqwork5 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 151 xen-percpu -ipi spinlock1 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 152 xen-percpu -ipi spinlock2 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 153 xen-percpu -ipi spinlock3 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 154 xen-percpu -ipi spinlock4 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 155 xen-percpu -ipi spinlock5 | 0.0 | 0.0 | 0.0 | 0.0 |
+| CAL Function call interrupts | 859.7 | 324.5 | 793.6 | 327.9 |
+| LOC Local timer interrupts | 0.0 | 0.0 | 0.0 | 0.0 |
+| RES Rescheduling interrupts | 8.6 | 8.5 | 8.5 | 8.1 |
+| THR Threshold APIC interrupts | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## (b) checksummed I/O
+
+| arm (label) | module | status | kernel problem lines | qubes | reported | ok | bad | xvdb_rings_with_io | tail_wakeups_per_10s |
+|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | FAILED | 0 | 3 | 0 | 0 | 0 | 6/6 | 2427,2382,2399,2362,2328,2322,2322,2319,2319,2314,2351,2335 |
+| patched-2 | patched | FAILED | 0 | 3 | 0 | 0 | 0 | 6/6 | 127,171,89,71,6,81,27,0,69,69,0,39 |
+| stock-1 | stock | DONE | 0 | 3 | 3 | 15 | 0 | 6/6 | 2659,2408,2369,2347,2318,2323,2317,2316,2317,2319,2259,2321 |
+| patched-2 | patched | DONE | 0 | 3 | 3 | 15 | 0 | 6/6 | 279,172,92,55,1,123,25,12,74,18,0,33 |
+
+## (c) parameter change and online resize while idle
+
+| arm (label) | module | status | kernel problem lines | part | pgrant | write_s_after_io | all_ring_wakeups_per_s_before_write | kick_all_calls | unmaps_at_write | unmaps_near_io_plus_pgrant | unmap_times_s_after_io | rings | ring_kicks | rings_woken_within_2s | grow_mib | qvm_volume_rc | backend_new_size_after_s | command_s | sectors | frontend_sectors | rw_fs_mib | vbd_resize_log_lines |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | DONE | 0 | pgrant | 20 | 6.08 | 161.981 | 0 | 0 | 14 | 15.373,17.149,17.181,17.333,17.341,17.357,17.653,17.661,17.669,17.677,17.725,17.733,17.757,19.261,19.301,19.333,19.365,19.405,19.421,19.805,19.805,19.845,20.013,20.021,20.053,20.061,20.157,20.165,20.325,20.365,20.373,20.453,20.477,21.165,23.973,25.469,25.533,30.309,30.333,30.829 |  |  |  |  |  |  |  |  |  |  |  |
+| stock-1 | stock | DONE | 0 | param-kick |  |  |  |  |  |  |  | 16 | untraced | 16/16 |  |  |  |  |  |  |  |  |
+| stock-1 | stock | DONE | 0 | resize |  |  |  |  |  |  |  |  | untraced |  | 1024 | 0 | 0.193 | 0.435 | 4194304->6291456 | 4194304->6291456 | 1946->2954 | 1 |
+| patched-2 | patched | DONE | 0 | pgrant | 20 | 6.08 | 5.268 | 2 | 12 | 8 | 6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,6.081,14.316,14.316,14.423,19.580,19.596,19.948,20.012,20.012,20.036,20.052,20.060,23.652,24.724,25.647,26.724,29.743,29.847 |  |  |  |  |  |  |  |  |  |  |  |
+| patched-2 | patched | DONE | 0 | param-kick |  |  |  |  |  |  |  | 16 | 16 | 16/16 |  |  |  |  |  |  |  |  |
+| patched-2 | patched | DONE | 0 | resize |  |  |  |  |  |  |  |  | 4 |  | 1024 | 0 | 0.193 | 0.412 | 6291456->8388608 | 6291456->8388608 | 2954->3960 | 2 |
+
+## (d) qvm-block attach/detach
+
+| arm (label) | module | status | kernel problem lines | cycles | good | bad | rings_per_attach | idle_wakeups_10s_last_attach |
+|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | DONE | 0 | 10 | 10 | 0 | 4 | 385 |
+| patched-2 | patched | DONE | 0 | 10 | 10 | 0 | 4 | 0 |
+
+## (e) HVM stubdomain and pvgrub hand-over
+
+| arm (label) | module | status | kernel problem lines | part | cycles | good | bad | dvm_template | status | reason |
+|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | DONE | 0 | hvm-stubdomain | 3 | 3 | 0 |  |  |  |
+| stock-1 | stock | DONE | 0 | disposable | 3 | 3 | 0 | default-dvm |  |  |
+| stock-1 | stock | DONE | 0 | pvgrub |  |  |  |  | SKIPPED | no-/var/lib/qubes/vm-kernels/pvgrub2-pvh(install |
+| patched-2 | patched | DONE | 0 | hvm-stubdomain | 3 | 3 | 0 |  |  |  |
+| patched-2 | patched | DONE | 0 | disposable | 3 | 3 | 0 | default-dvm |  |  |
+| patched-2 | patched | DONE | 0 | pvgrub |  |  |  |  | SKIPPED | no-/var/lib/qubes/vm-kernels/pvgrub2-pvh(install |
+
+## (f) dom0 memory pressure
+
+| arm (label) | module | status | kernel problem lines | phase | rings | ring_wakeups_per_s | reclaim_memory_calls | ring_kicks | take_mib | io_ok | io_bad | pgscan_kswapd | slabs_scanned |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | FAILED | 0 |  |  |  |  |  |  |  |  |  |  |
+| patched-2 | patched | FAILED | 0 |  |  |  |  |  |  |  |  |  |  |
+| stock-1 | stock | DONE | 0 | drop_caches | 20 | 192.626 | 64 | 0 |  |  |  |  |  |
+| stock-1 | stock | DONE | 0 | pressure |  |  | 3222 | 0 | 2490 | 12 | 0 | 454000 | 14132 |
+| stock-1 | stock | DONE | 0 | after | 20 | 192.406 |  |  |  |  |  |  |  |
+| patched-2 | patched | DONE | 0 | drop_caches | 20 | 3.690 | 64 | 20 |  |  |  |  |  |
+| patched-2 | patched | DONE | 0 | pressure |  |  | 1480 | 0 | 2680 | 12 | 0 | 62834 | 1283 |
+| patched-2 | patched | DONE | 0 | after | 20 | 1.032 |  |  |  |  |  |  |  |
+
+## (h) S3 capability
+
+| arm (label) | module | status | kernel problem lines | firmware_s3 | kernel_s3 | real_s3_run |
+|---|---|---|---|---|---|---|
+| s3 | distro | DONE | 0 | no | no | no |
+
+wrote ./results/perf2bm-dom0/AB-TABLE.md and ./results/perf2bm-dom0/per-ring.csv
+
+21:30:11 [bbkit perf2bm-dom0] restore running (may restart all qubes)
+PASS xen_blkback is the signed distro module (now: distro, taint '')
+PASS module parameters equal the values before the kit ran
+PASS pm_test is none
+PASS ftrace: current_tracer nop, empty function filter
+PASS no kit qubes (bbtest-*) left
+PASS no kit loop devices or backing files
+PASS no other bbkit systemd units running
+PASS /run/qubes is 2770 root:qubes
+PASS no qube running besides dom0
+PASS on-disk /lib/modules/6.18.64-1.qubes.fc41.x86_64/kernel/drivers/block/xen-blkback/xen-blkback.ko equals the kernel-modules-6.18.64-1.qubes.fc41.x86_64 digest
+INFO rpm -V kernel-modules-6.18.64-1.qubes.fc41.x86_64 (the kit never writes /lib/modules; depmod index files may show mtime-only changes from package installation):
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.builtin.alias.bin
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.builtin.bin
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.devname
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.softdep
+INFO   .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.weakdep
+INFO qvm-ls:
+INFO   NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+INFO   default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+INFO   dom0            Running  AdminVM     black  -               -
+INFO   fedora-44-xfce  Halted   TemplateVM  black  -               -
+INFO xl list: Domain-0(0) 
+INFO xen_blkback: xen_blkback 69632 0 - Live 0xffffffffc028d000 parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=6 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO kernel taint mask 12288; bits 4096 (O, out-of-tree) and 8192 (E, unsigned) stay set until the next reboot once a kit module was loaded: 1/1
+HOST STOCK: yes
+### 2026-12-10T21:30:33Z STEP-EXIT rc=0

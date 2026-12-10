@@ -1,0 +1,40 @@
+2026-12-10T20:37:47.663Z removing kit qube bbtest-01
+2026-12-10T20:37:51.147Z removing kit qube bbtest-02
+2026-12-10T20:37:54.955Z removing kit qube bbtest-03
+2026-12-10T20:37:58.540Z removing kit qube bbtest-04
+2026-12-10T20:38:02.243Z removing kit qube bbtest-05
+2026-12-10T20:38:06.044Z removing kit qube bbtest-06
+2026-12-10T20:38:09.469Z removing kit qube bbtest-07
+2026-12-10T20:38:13.201Z removing kit qube bbtest-08
+2026-12-10T20:38:16.781Z removing kit qube bbtest-09
+2026-12-10T20:38:20.552Z removing kit qube bbtest-10
+2026-12-10T20:38:24.174Z removing kit qube bbtest-11
+2026-12-10T20:38:27.377Z removing kit qube bbtest-12
+2026-12-10T20:38:31.132Z removing kit qube bbtest-13
+2026-12-10T20:38:34.553Z removing kit qube bbtest-14
+2026-12-10T20:38:38.103Z removing kit qube bbtest-15
+2026-12-10T20:38:41.544Z removing kit qube bbtest-16
+2026-12-10T20:38:45.167Z removing kit qube bbtest-17
+2026-12-10T20:38:48.817Z module is patched, swapping back to the distro module (all qubes restart)
+2026-12-10T20:38:48.924Z shutting down 0 running qubes: 
+2026-12-10T20:38:49.320Z loaded distro: version '' taint ''
+== restore checklist (2026-12-10T20:38:49.436Z)
+PASS xen_blkback is the signed distro module (now: distro, taint '')
+PASS module parameters equal the values before the kit ran
+PASS pm_test is none
+FAIL ftrace: current_tracer nop, empty function filter: tracer=nop
+PASS no kit qubes (bbtest-*) left
+PASS no kit loop devices or backing files
+PASS no other bbkit systemd units running
+PASS /run/qubes is 2770 root:qubes
+PASS no qube running besides dom0
+FAIL rpm -V kernel-modules-6.18.64-1.qubes.fc41.x86_64: no changed files: 5 lines: .......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.builtin.alias.bin;.......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.builtin.bin;.......T.    /lib/modules/6.18.64-1.qubes.fc41.x86_64/modules.devname;
+INFO qvm-ls:
+INFO   NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+INFO   default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+INFO   dom0            Running  AdminVM     black  -               -
+INFO   fedora-44-xfce  Halted   TemplateVM  black  -               -
+INFO xl list: Domain-0(0) 
+INFO xen_blkback: xen_blkback 69632 0 - Live 0xffffffffc028d000 parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=6 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO kernel taint mask 12288; bits 4096 (O, out-of-tree) and 8192 (E, unsigned) stay set until the next reboot once a kit module was loaded: 1/1
+HOST STOCK: NO (2 checks failed)

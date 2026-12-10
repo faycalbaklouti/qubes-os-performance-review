@@ -1,0 +1,7 @@
+2026-12-10T20:44:55.441Z test io label=patched-2 module=patched out=/root/bbkit/results/20261210T204451Z-b-patched-2
+2026-12-10T20:44:59.419Z I/O: 0 of 3 qubes reported, ok= bad=; xvdb rings with traffic: 6/6
+/root/bbkit/dom0/lib.sh: line 100: /proc/148191/comm: No such file or directory
+2026-12-10T20:47:00.375Z wake-ups of the I/O qubes' rings per 10 s after the I/O: 127,171,89,71,6,81,27,0,69,69,0,39
+RESULT io label=patched-2 variant=patched qubes=3 reported=0 ok=0 bad=0 xvdb_rings_with_io=6/6 tail_wakeups_per_10s=127,171,89,71,6,81,27,0,69,69,0,39
+2026-12-10T20:47:00.408Z kernel problem lines during the test: 0
+2026-12-10T20:47:00.418Z exit rc=1

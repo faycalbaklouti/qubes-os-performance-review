@@ -1,0 +1,61 @@
+Timeout set to 60 seconds
+Start sampling, waiting for CTRL-C or SIGINT or SIGALARM signal ...
+Elapsed time (ms): 60000
+
+CPU0:	Residency(ms)		Avg Res(ms)
+  C0	1904	( 3.17%)	0.10
+  C1	16497	(27.50%)	1.42
+  C2	28742	(47.90%)	4.82
+  C3	12855	(21.43%)	11.42
+
+  Avg freq	2275000	KHz
+
+CPU1:	Residency(ms)		Avg Res(ms)
+
+CPU2:	Residency(ms)		Avg Res(ms)
+  C0	1691	( 2.82%)	0.09
+  C1	58308	(97.18%)	3.19
+
+  Avg freq	2030000	KHz
+
+CPU3:	Residency(ms)		Avg Res(ms)
+
+CPU4:	Residency(ms)		Avg Res(ms)
+  C0	1933	( 3.22%)	0.09
+  C1	58067	(96.78%)	2.60
+
+  Avg freq	2135000	KHz
+
+CPU5:	Residency(ms)		Avg Res(ms)
+
+CPU6:	Residency(ms)		Avg Res(ms)
+  C0	1632	( 2.72%)	0.07
+  C1	58368	(97.28%)	2.48
+
+  Avg freq	2765000	KHz
+
+CPU7:	Residency(ms)		Avg Res(ms)
+
+CPU8:	Residency(ms)		Avg Res(ms)
+  C0	1605	( 2.68%)	0.07
+  C1	58395	(97.32%)	2.48
+
+  Avg freq	2765000	KHz
+
+CPU9:	Residency(ms)		Avg Res(ms)
+
+CPU10:	Residency(ms)		Avg Res(ms)
+  C0	1612	( 2.69%)	0.08
+  C1	58388	(97.31%)	2.72
+
+  Avg freq	2765000	KHz
+
+CPU11:	Residency(ms)		Avg Res(ms)
+
+Socket 0
+	 Core 0 CPU 0
+	 Core 1 CPU 2
+	 Core 2 CPU 4
+	 Core 3 CPU 6
+	 Core 4 CPU 8
+	 Core 5 CPU 10

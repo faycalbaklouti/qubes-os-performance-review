@@ -1,0 +1,96 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 84/84   #P:6
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+            bash-177131  [000] ..... 35785.853721: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853723: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853737: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853743: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853751: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853760: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853761: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853771: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853781: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853788: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853792: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853793: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853798: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853801: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853805: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853806: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853812: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853815: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ...1. 35785.853821: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853826: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853826: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853830: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853831: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853836: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853837: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [000] ..... 35785.853846: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [000] ...1. 35785.853847: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [001] ..... 35785.866716: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866718: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866719: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866719: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866720: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866721: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866721: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.866721: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867709: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867709: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867710: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867710: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867711: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867711: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867711: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.867712: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868110: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868111: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868111: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868111: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868112: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868112: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868112: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [001] ..... 35785.868112: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888550: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ...1. 35791.888552: xen_blkif_ring_kick <-reclaim_memory
+            bash-177131  [002] ..... 35791.888566: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888568: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888569: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888571: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888572: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888572: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.888573: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889502: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889503: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889504: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889505: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889506: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889507: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889507: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889508: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889632: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889632: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889633: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889633: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889634: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889634: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889635: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889635: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889704: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889705: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889705: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889706: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889706: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889707: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889707: reclaim_memory <-backend_reclaim_memory
+            bash-177131  [002] ..... 35791.889707: reclaim_memory <-backend_reclaim_memory

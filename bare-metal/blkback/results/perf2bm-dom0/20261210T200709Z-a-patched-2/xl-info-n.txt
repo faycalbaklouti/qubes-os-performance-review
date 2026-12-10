@@ -1,0 +1,54 @@
+host                   : dom0
+release                : 6.18.64-1.qubes.fc41.x86_64
+version                : #1 SMP PREEMPT_DYNAMIC Tue Nov 24 07:25:54 UTC 2026
+machine                : x86_64
+nr_cpus                : 6
+max_cpu_id             : 11
+nr_nodes               : 1
+cores_per_socket       : 6
+threads_per_core       : 1
+cpu_mhz                : 3504.030
+hw_caps                : bfebfbff:77faf3ff:2c100800:00000121:0000000f:f2bf67ef:00405f4e:00000100
+virt_caps              : pv hvm hvm_directio pv_directio hap iommu_hap_pt_share vmtrace gnttab-v1
+total_memory           : 32658
+free_memory            : 17944
+sharing_freed_memory   : 0
+sharing_used_memory    : 0
+outstanding_claims     : 0
+free_cpus              : 0
+cpu_topology           :
+cpu:    core    socket     node
+  0:       0        0        0
+  1:       0        0        0
+  2:       1        0        0
+  3:       1        0        0
+  4:       2        0        0
+  5:       2        0        0
+  6:       3        0        0
+  7:       3        0        0
+  8:       4        0        0
+  9:       4        0        0
+ 10:       5        0        0
+ 11:       5        0        0
+device topology        :
+device           node
+No device topology data available
+numa_info              :
+node:    memsize    memfree    distances
+   0:     34304      17944      10
+xen_major              : 4
+xen_minor              : 19
+xen_extra              : .6
+xen_version            : 4.19.6
+xen_caps               : xen-3.0-x86_64 hvm-3.0-x86_32 hvm-3.0-x86_32p hvm-3.0-x86_64 
+xen_scheduler          : credit2
+xen_pagesize           : 4096
+platform_params        : virt_start=0xffff800000000000
+xen_changeset          : 
+xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+cc_compiler            : gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+cc_compile_by          : mockbuild
+cc_compile_domain      : [unknown]
+cc_compile_date        : Fri Dec  4 04:44:15 UTC 2026
+build_id               : 0a1946ddbfd092648ea4b98ef1a4d8e6ab115733
+xend_config_format     : 4

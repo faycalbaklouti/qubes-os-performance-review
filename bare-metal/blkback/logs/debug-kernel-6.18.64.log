@@ -1,0 +1,13 @@
+[dbgkernel 10:10:29] base config: 7932 options from kernel-devel-6.18.64-1.qubes.fc41
+[dbgkernel 10:10:50] kernel release: 6.18.64-bbdbg; fragment options not applied: 0 (config-check-bbdbgkasan.txt)
+[dbgkernel 10:11:10] debug-config compile of stock xen-blkback: OK, 0 compiler warnings, KASAN refs 14, lockdep refs 0
+[dbgkernel 10:11:17] debug-config compile of patched xen-blkback: OK, 0 compiler warnings, KASAN refs 14, lockdep refs 0
+[dbgkernel 10:11:17] check mode done
+[dbgkernel 10:11:19] base config: 7932 options from kernel-devel-6.18.64-1.qubes.fc41
+[dbgkernel 10:11:33] kernel release: 6.18.64-1.qubes.fc41.bbdbgkasan.x86_64; fragment options not applied: 0 (config-check-bbdbg.txt)
+[dbgkernel 10:11:55] debug-config compile of stock xen-blkback: OK, 0 compiler warnings, KASAN refs 0, lockdep refs 0
+[dbgkernel 10:12:02] debug-config compile of patched xen-blkback: OK, 0 compiler warnings, KASAN refs 0, lockdep refs 0
+[dbgkernel 10:12:02] building bzImage, -j6
+[dbgkernel 10:31:41] bzImage done in 19 min; bzImage 13955584 bytes
+[dbgkernel 10:31:43] patched xen-blkback relinked against the debug vmlinux exports: OK (vermagic 6.18.64-1.qubes.fc41.bbdbg.x86_64 SMP preempt mod_unload )
+EXIT=0

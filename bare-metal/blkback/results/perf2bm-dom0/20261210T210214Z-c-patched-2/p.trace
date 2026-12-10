@@ -1,0 +1,43 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 31/31   #P:6
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+            bash-158614  [004] ..... 34264.921027: xen_blkif_kick_all <-xen_blkif_set_uint_param
+     kworker/2:3-135540  [002] ..... 34264.921047: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34264.921048: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/1:2-146738  [001] ..... 34264.921062: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/1:2-146738  [001] ..... 34264.921068: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/3:0-135509  [003] ..... 34264.921085: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34264.921097: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/0:1-128247  [000] ..... 34264.921105: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/1:2-146738  [001] ..... 34264.921124: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/3:0-135509  [003] ..... 34264.921137: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/0:1-128247  [000] ..... 34264.921160: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/3:0-135509  [003] ..... 34264.921162: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/4:1-121019  [004] ..... 34264.921486: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/1:2-146738  [001] ..... 34273.156081: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34273.156104: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34273.263090: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34278.420074: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34278.436068: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/0:1-128247  [000] ..... 34278.788104: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/4:0-152565  [004] ..... 34278.852104: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34278.852107: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/4:0-152565  [004] ..... 34278.876154: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34278.892082: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/3:0-135509  [003] ..... 34278.900122: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/3:0-135509  [003] ..... 34282.492069: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/1:2-146738  [001] ..... 34283.564067: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/3:0-135509  [003] ..... 34284.487142: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/5:1-150536  [005] ..... 34285.564069: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/0:1-128247  [000] ..... 34288.583073: xen_blkbk_unmap_purged_grants <-process_one_work
+     kworker/0:1-128247  [000] ..... 34288.687091: xen_blkbk_unmap_purged_grants <-process_one_work
+            bash-158614  [000] ..... 34292.928290: xen_blkif_kick_all <-xen_blkif_set_uint_param

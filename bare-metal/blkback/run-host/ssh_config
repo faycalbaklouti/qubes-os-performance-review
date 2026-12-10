@@ -1,0 +1,7 @@
+Host perf2bm-dom0
+	HostName <server-net>
+	User root
+	IdentityFile <lab-run>/install/secrets/<key>
+	IdentitiesOnly yes
+	UserKnownHostsFile <lab-run>/install/secrets/known_hosts.dom0
+	StrictHostKeyChecking yes

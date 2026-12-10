@@ -1,0 +1,28 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 16/16   #P:6
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+            bash-158614  [000] ...1. 34363.302010: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302013: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302015: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302018: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302020: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302022: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302024: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302026: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302027: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302031: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302035: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302037: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302039: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302040: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302044: xen_blkif_ring_kick <-xen_blkif_kick_all
+            bash-158614  [000] ...1. 34363.302046: xen_blkif_ring_kick <-xen_blkif_kick_all

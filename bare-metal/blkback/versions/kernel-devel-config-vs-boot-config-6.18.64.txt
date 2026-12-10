@@ -1,0 +1,9 @@
+# kernel-6.18.64-1.qubes.fc41 /boot/config (the build config) vs kernel-devel .config
+# kernel RPM sha256 3e8176bf48097bc57485cd0ef6f89c8c55d6920cb846a2252dc6290dcdb6469f
+# kernel-devel RPM sha256 eb62e770e56511c48fcf5ad7535c60ccb8e5c441e99bb56768def61d51e1a1d7
+1035,1036c1035,1036
+< CONFIG_GCC_PLUGINS=y
+< CONFIG_GCC_PLUGIN_LATENT_ENTROPY=y
+---
+> # CONFIG_GCC_PLUGINS is not set
+> # CONFIG_GCC_PLUGIN_LATENT_ENTROPY is not set

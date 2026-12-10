@@ -1,0 +1,361 @@
+[36016.872890] loop0: detected capacity change from 0 to 1486968
+[36017.749107] xen-blkback: backend/vbd/281/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36017.751696] xen-blkback: backend/vbd/281/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36017.754112] xen-blkback: backend/vbd/281/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36017.756652] xen-blkback: backend/vbd/281/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36022.103655] kauditd_printk_skb: 63 callbacks suppressed
+[36022.103658] audit: type=1106 audit(1796938303.833:46158): pid=180379 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[36022.103983] audit: type=1104 audit(1796938303.833:46159): pid=180379 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[36022.693088] loop1: detected capacity change from 0 to 131072
+[36023.137350] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.149506] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.154234] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.167038] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.171628] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.182582] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.187315] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.200942] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.206029] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36023.263921] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.271452] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.287736] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.294659] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.309891] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.317392] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.333432] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.340419] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.355286] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.365139] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36023.423217] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.430096] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.445888] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.453377] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.469932] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.476687] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.491831] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.499312] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.515373] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.524389] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36023.582251] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.590233] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.606738] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.613605] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.628724] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.636120] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.652344] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.658375] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.673878] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.683234] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36023.740714] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.747483] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.762466] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.769538] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.785476] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.792092] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.807124] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.814112] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.830082] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.838536] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36023.896426] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.903903] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.920374] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.927066] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.942719] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.949724] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.966383] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.973095] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36023.988648] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36023.998442] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36024.056871] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.064373] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.079880] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.087271] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.103852] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.110862] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.126552] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.133957] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.149750] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.159215] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36024.217201] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.224519] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.241217] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.248199] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.263827] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.271427] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.291108] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.298090] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.313247] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.322903] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36024.380784] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.387982] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.403918] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.412489] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.427915] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.434540] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.449565] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.456932] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.473615] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.483497] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36024.541456] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.549402] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.565894] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.572927] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.588768] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.596392] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.612784] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.619557] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.635003] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.645044] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36024.702907] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.709692] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.724993] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.732330] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.748574] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.754937] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.770664] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.778018] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.794717] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.804218] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36024.861840] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.869819] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.885876] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.892659] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.908147] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.915741] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.932129] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.938995] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36024.953517] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36024.960504] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.018318] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.024892] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.040134] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.047445] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.063827] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.070708] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.086674] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.094379] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.110827] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.120636] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.178791] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.186589] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.203134] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.210123] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.225373] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.233024] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.249218] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.255647] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.271387] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.281106] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.338813] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.345489] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.360673] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.367909] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.384226] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.390826] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.406168] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.413657] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.430287] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.440076] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.498113] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.505647] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.522486] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.529361] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.545466] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.553286] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.570420] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.577143] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.592776] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.602324] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.660128] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.666981] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.682351] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.690195] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.707070] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.714021] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.729281] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.736803] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.753170] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.763274] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.821568] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.829294] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.845681] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.852077] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.867403] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.874334] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.890435] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.897262] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36025.912190] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.921675] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36025.979111] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36025.985765] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.000879] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.007828] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.024123] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.031532] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.047056] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.054965] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.070953] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.080655] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36026.138215] audit: type=1131 audit(1796938307.868:46160): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36026.139027] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.146468] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.160595] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.160702] audit: type=1131 audit(1796938307.890:46161): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36026.165088] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.176000] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.181128] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.193259] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.198964] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36026.214578] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.224709] vbd vbd-281-51840: -1 guest requested 7 queues, exceeding the maximum of 6.
+[36026.567899] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36026.573138] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[36031.276173] audit: type=2404 audit(1796938313.005:46162): pid=180674 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=180674 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36031.276489] audit: type=2404 audit(1796938313.006:46163): pid=180674 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=180674 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36031.276508] audit: type=2404 audit(1796938313.006:46164): pid=180674 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=180674 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36031.476831] audit: type=2407 audit(1796938313.206:46165): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180674 suid=74 rport=36538 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36031.477222] audit: type=2407 audit(1796938313.206:46166): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180674 suid=74 rport=36538 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36032.577658] audit: type=1100 audit(1796938314.307:46167): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36032.578004] audit: type=2404 audit(1796938314.307:46168): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36032.589060] audit: type=1101 audit(1796938314.318:46169): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36032.589354] audit: type=2404 audit(1796938314.319:46170): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=180674 suid=74 rport=36538 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36032.592445] audit: type=1103 audit(1796938314.322:46171): pid=180673 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36043.634315] kauditd_printk_skb: 120 callbacks suppressed
+[36043.634319] audit: type=1131 audit(1796938325.364:46224): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36043.656529] audit: type=1131 audit(1796938325.386:46225): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36044.909395] audit: type=1131 audit(1796938326.639:46226): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36044.931313] audit: type=1334 audit(1796938326.661:46227): prog-id=6550 op=UNLOAD
+[36048.706411] audit: type=2404 audit(1796938330.436:46228): pid=180758 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=180758 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36048.707002] audit: type=2404 audit(1796938330.436:46229): pid=180758 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=180758 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36048.707031] audit: type=2404 audit(1796938330.436:46230): pid=180758 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=180758 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36048.872442] audit: type=2407 audit(1796938330.602:46231): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180758 suid=74 rport=36686 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36048.872807] audit: type=2407 audit(1796938330.602:46232): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180758 suid=74 rport=36686 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36049.925252] audit: type=1100 audit(1796938331.655:46233): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36049.925599] audit: type=2404 audit(1796938331.655:46234): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36049.937081] audit: type=1101 audit(1796938331.666:46235): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36049.937227] audit: type=2404 audit(1796938331.667:46236): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=180758 suid=74 rport=36686 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36049.938996] audit: type=1103 audit(1796938331.668:46237): pid=180757 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36061.135184] kauditd_printk_skb: 120 callbacks suppressed
+[36061.135190] audit: type=1131 audit(1796938342.864:46290): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36061.162749] audit: type=1131 audit(1796938342.892:46291): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36066.056872] audit: type=2404 audit(1796938347.786:46292): pid=180835 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=180835 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36066.057194] audit: type=2404 audit(1796938347.786:46293): pid=180835 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=180835 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36066.057213] audit: type=2404 audit(1796938347.786:46294): pid=180835 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=180835 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36066.436904] audit: type=2407 audit(1796938348.166:46295): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180835 suid=74 rport=46902 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36066.437576] audit: type=2407 audit(1796938348.167:46296): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180835 suid=74 rport=46902 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36067.543015] audit: type=1100 audit(1796938349.272:46297): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36067.543382] audit: type=2404 audit(1796938349.272:46298): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36067.553808] audit: type=1101 audit(1796938349.283:46299): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36067.554015] audit: type=2404 audit(1796938349.283:46300): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=180835 suid=74 rport=46902 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36067.557131] audit: type=1103 audit(1796938349.286:46301): pid=180834 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36067.557582] audit: type=1006 audit(1796938349.287:46302): pid=180834 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=1379 res=1
+[36067.557609] audit: type=1300 audit(1796938349.287:46302): arch=c000003e syscall=1 success=yes exit=1 a0=5 a1=7ffc6ec96f70 a2=1 a3=0 items=0 ppid=1571 pid=180834 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1379 comm="sshd-session" exe="/usr/libexec/openssh/sshd-session" key=(null)
+[36067.557654] audit: type=1327 audit(1796938349.287:46302): proctitle=737368642D73657373696F6E3A20726F6F74205B707269765D
+[36078.628854] kauditd_printk_skb: 117 callbacks suppressed
+[36078.628860] audit: type=1131 audit(1796938360.358:46354): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36078.657022] audit: type=1131 audit(1796938360.386:46355): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36083.670393] audit: type=2404 audit(1796938365.400:46356): pid=180916 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=180916 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36083.670910] audit: type=2404 audit(1796938365.400:46357): pid=180916 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=180916 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36083.670942] audit: type=2404 audit(1796938365.400:46358): pid=180916 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=180916 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36083.931435] audit: type=2407 audit(1796938365.661:46359): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180916 suid=74 rport=35024 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36083.931799] audit: type=2407 audit(1796938365.661:46360): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180916 suid=74 rport=35024 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36085.171295] audit: type=1100 audit(1796938366.901:46361): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36085.171643] audit: type=2404 audit(1796938366.901:46362): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36085.182566] audit: type=1101 audit(1796938366.912:46363): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36085.182748] audit: type=2404 audit(1796938366.912:46364): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=180916 suid=74 rport=35024 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36085.184368] audit: type=1103 audit(1796938366.914:46365): pid=180915 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36096.376507] kauditd_printk_skb: 120 callbacks suppressed
+[36096.376511] audit: type=1131 audit(1796938378.106:46418): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36096.395202] audit: type=1131 audit(1796938378.125:46419): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36101.575393] audit: type=2404 audit(1796938383.305:46420): pid=180992 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=180992 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36101.575790] audit: type=2404 audit(1796938383.305:46421): pid=180992 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=180992 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36101.575819] audit: type=2404 audit(1796938383.305:46422): pid=180992 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=180992 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36101.734876] audit: type=2407 audit(1796938383.464:46423): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180992 suid=74 rport=39200 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36101.735250] audit: type=2407 audit(1796938383.464:46424): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=180992 suid=74 rport=39200 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36102.753547] audit: type=1100 audit(1796938384.483:46425): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36102.753898] audit: type=2404 audit(1796938384.483:46426): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36102.764473] audit: type=1101 audit(1796938384.494:46427): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36102.764673] audit: type=2404 audit(1796938384.494:46428): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=180992 suid=74 rport=39200 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36102.766279] audit: type=1103 audit(1796938384.496:46429): pid=180991 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36114.385959] kauditd_printk_skb: 120 callbacks suppressed
+[36114.385963] audit: type=1131 audit(1796938396.115:46482): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36114.409241] audit: type=1131 audit(1796938396.139:46483): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36119.327262] audit: type=2404 audit(1796938401.057:46484): pid=181070 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=181070 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36119.327861] audit: type=2404 audit(1796938401.057:46485): pid=181070 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=181070 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36119.327890] audit: type=2404 audit(1796938401.057:46486): pid=181070 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=181070 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36119.490259] audit: type=2407 audit(1796938401.220:46487): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=181070 suid=74 rport=45158 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36119.490624] audit: type=2407 audit(1796938401.220:46488): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=181070 suid=74 rport=45158 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36121.042629] audit: type=1100 audit(1796938402.772:46489): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36121.042871] audit: type=2404 audit(1796938402.772:46490): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36121.050836] audit: type=1101 audit(1796938402.780:46491): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36121.051022] audit: type=2404 audit(1796938402.780:46492): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=181070 suid=74 rport=45158 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36121.052855] audit: type=1103 audit(1796938402.782:46493): pid=181069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36121.052911] audit: type=1006 audit(1796938402.782:46494): pid=181069 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=1385 res=1
+[36121.052920] audit: type=1300 audit(1796938402.782:46494): arch=c000003e syscall=1 success=yes exit=1 a0=5 a1=7ffe2c958ea0 a2=1 a3=0 items=0 ppid=1571 pid=181069 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1385 comm="sshd-session" exe="/usr/libexec/openssh/sshd-session" key=(null)
+[36121.052937] audit: type=1327 audit(1796938402.782:46494): proctitle=737368642D73657373696F6E3A20726F6F74205B707269765D
+[36126.920605] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36126.925305] xen-blkback: backend/vbd/281/51840: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[36126.929561] xen-blkback: Frontend provided bogus ring requests (1002 - 2 = 1000). Halting ring processing on dev=700001
+[36132.138474] kauditd_printk_skb: 117 callbacks suppressed
+[36132.138479] audit: type=1131 audit(1796938413.868:46546): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36132.162937] audit: type=1131 audit(1796938413.892:46547): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36134.967641] PM: suspend entry (s2idle)
+[36134.994778] Filesystems sync: 0.026 seconds
+[36134.997262] Freezing user space processes
+[36135.000302] Freezing user space processes completed (elapsed 0.003 seconds)
+[36135.000328] OOM killer disabled.
+[36135.000339] Freezing remaining freezable tasks
+[36155.007027] Freezing remaining freezable tasks failed after 20.006 seconds (1 tasks refusing to freeze, wq_busy=0):
+[36155.007396] task:281.xvdi-0      state:S stack:0     pid:181156 tgid:181156 ppid:2      task_flags:0x200040 flags:0x00080000
+[36155.007426] Call Trace:
+[36155.007435]  <TASK>
+[36155.007445]  __schedule+0x2d3/0x760
+[36155.007463]  schedule+0x27/0xa0
+[36155.007475]  xen_blkif_schedule+0x3a5/0x5c0 [xen_blkback]
+[36155.007493]  ? __schedule+0x2db/0x760
+[36155.007506]  ? __pfx_autoremove_wake_function+0x10/0x10
+[36155.007522]  ? __pfx_xen_blkif_schedule+0x10/0x10 [xen_blkback]
+[36155.007539]  kthread+0xfc/0x240
+[36155.007554]  ? __pfx_kthread+0x10/0x10
+[36155.007568]  ret_from_fork+0x158/0x170
+[36155.007581]  ? __pfx_kthread+0x10/0x10
+[36155.007594]  ret_from_fork_asm+0x1a/0x30
+[36155.007610]  </TASK>
+[36155.007618] Restarting kernel threads ...
+[36155.007771] Done restarting kernel threads.
+[36155.009388] OOM killer enabled.
+[36155.009400] Restarting tasks: Starting
+[36155.012128] Restarting tasks: Done
+[36155.012174] efivarfs: resyncing variable state
+[36155.022606] audit: type=2404 audit(1796938436.752:46548): pid=181216 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=181216 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36155.022713] audit: type=2404 audit(1796938436.752:46549): pid=181216 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=181216 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36155.022741] audit: type=2404 audit(1796938436.752:46550): pid=181216 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=181216 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36155.023738] audit: type=1112 audit(1796938436.753:46551): pid=181215 uid=0 auid=4294967295 ses=4294967295 msg='op=login acct="(unknown)" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=ssh res=failed'
+[36155.025973] efivarfs: finished resyncing variable state
+[36155.025988] random: crng reseeded on system resumption
+[36155.026087] PM: suspend exit
+[36167.650156] audit: type=2404 audit(1796938449.379:46552): pid=181228 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=181228 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36167.650768] audit: type=2404 audit(1796938449.380:46553): pid=181228 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=181228 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36167.650798] audit: type=2404 audit(1796938449.380:46554): pid=181228 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=181228 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36167.805589] audit: type=2407 audit(1796938449.535:46555): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=181228 suid=74 rport=51092 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36167.805966] audit: type=2407 audit(1796938449.535:46556): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=181228 suid=74 rport=51092 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36168.850047] audit: type=1100 audit(1796938450.579:46557): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36168.850433] audit: type=2404 audit(1796938450.579:46558): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36168.860906] audit: type=1101 audit(1796938450.590:46559): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36168.861086] audit: type=2404 audit(1796938450.590:46560): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=181228 suid=74 rport=51092 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36168.864087] audit: type=1103 audit(1796938450.593:46561): pid=181227 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36179.884250] kauditd_printk_skb: 120 callbacks suppressed
+[36179.884254] audit: type=1131 audit(1796938461.614:46614): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36179.905653] audit: type=1131 audit(1796938461.635:46615): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[36185.067189] audit: type=2404 audit(1796938466.796:46616): pid=181308 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=181308 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36185.067531] audit: type=2404 audit(1796938466.797:46617): pid=181308 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=181308 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36185.067571] audit: type=2404 audit(1796938466.797:46618): pid=181308 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=181308 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36185.228502] audit: type=2407 audit(1796938466.958:46619): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=181308 suid=74 rport=48634 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36185.228873] audit: type=2407 audit(1796938466.958:46620): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=181308 suid=74 rport=48634 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36186.352253] audit: type=1100 audit(1796938468.082:46621): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36186.352558] audit: type=2404 audit(1796938468.082:46622): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36186.362980] audit: type=1101 audit(1796938468.092:46623): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36186.363192] audit: type=2404 audit(1796938468.093:46624): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=181308 suid=74 rport=48634 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[36186.366782] audit: type=1103 audit(1796938468.096:46625): pid=181307 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[36187.939126] xen-blkback: backend/vbd/281/51840: prepare for reconnect
+[36187.947712] xen-blkback: backend/vbd/281/51840: using 2 queues, protocol 1 (x86_64-abi) persistent grants

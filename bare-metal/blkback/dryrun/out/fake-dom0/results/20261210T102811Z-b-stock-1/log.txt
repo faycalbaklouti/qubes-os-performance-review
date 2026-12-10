@@ -1,0 +1,6 @@
+2026-12-10T10:28:12.539Z test io label=stock-1 module=stock out=/root/bbkit/results/20261210T102811Z-b-stock-1
+2026-12-10T10:28:21.705Z I/O: 2 of 2 qubes reported, ok=12 bad=0; xvdb rings with traffic: 5/5
+2026-12-10T10:28:42.102Z wake-ups of the I/O qubes' rings per 10 s after the I/O: 1920,1887
+RESULT io label=stock-1 variant=stock qubes=2 reported=2 ok=12 bad=0 xvdb_rings_with_io=5/5 tail_wakeups_per_10s=1920,1887
+2026-12-10T10:28:42.415Z kernel problem lines during the test: 0
+2026-12-10T10:28:42.424Z exit rc=0

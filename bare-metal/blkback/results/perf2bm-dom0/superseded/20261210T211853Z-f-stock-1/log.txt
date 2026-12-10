@@ -1,0 +1,10 @@
+2026-12-10T21:18:59.221Z test mempressure label=stock-1 module=stock out=/root/bbkit/results/20261210T211853Z-f-stock-1
+usage: qvm-start [--verbose] [--quiet] [--help] [--version] [--all]
+                 [--exclude EXCLUDE] [--skip-if-running] [--drive DRIVE |
+                 --hddisk IMAGE | --cdrom IMAGE | --install-windows-tools]
+                 [VMNAME ...]
+qvm-start: error: no such domain: 'bbtest-01'
+2026-12-10T21:18:59.300Z FATAL: qvm-start bbtest-01 failed
+2026-12-10T21:18:59.303Z cleanup
+2026-12-10T21:18:59.323Z kernel problem lines during the test: 0
+2026-12-10T21:18:59.328Z exit rc=1

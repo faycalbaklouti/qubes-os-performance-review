@@ -1,0 +1,170 @@
+[35069.856787] loop0: detected capacity change from 0 to 1486968
+[35069.994957] loop1: detected capacity change from 0 to 1486968
+[35070.210740] xen-blkback: backend/vbd/269/51712: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35070.213115] xen-blkback: backend/vbd/269/51728: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35070.214853] xen-blkback: backend/vbd/269/51744: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35070.216923] xen-blkback: backend/vbd/269/51760: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35071.307973] kauditd_printk_skb: 38 callbacks suppressed
+[35071.307977] audit: type=1112 audit(1796937353.038:41806): pid=169355 uid=0 auid=0 ses=1231 msg='op=login id=0 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=ssh res=success'
+[35071.308307] audit: type=1105 audit(1796937353.038:41807): pid=169355 uid=0 auid=0 ses=1231 msg='op=login id=0 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=ssh res=success'
+[35071.310223] audit: type=2404 audit(1796937353.040:41808): pid=169457 uid=0 auid=0 ses=1231 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=169457 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35071.518724] audit: type=2404 audit(1796937353.249:41809): pid=169355 uid=0 auid=0 ses=1231 msg='op=destroy kind=session fp=? direction=both spid=169444 suid=0 rport=36500 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35071.520936] audit: type=1106 audit(1796937353.251:41810): pid=169355 uid=0 auid=0 ses=1231 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35071.521128] audit: type=1104 audit(1796937353.251:41811): pid=169355 uid=0 auid=0 ses=1231 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35071.522317] audit: type=1106 audit(1796937353.253:41812): pid=169355 uid=0 auid=0 ses=1231 msg='op=login id=0 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=ssh res=success'
+[35071.522331] audit: type=1113 audit(1796937353.253:41813): pid=169355 uid=0 auid=0 ses=1231 msg='op=login id=0 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=ssh res=success'
+[35073.342557] xen-blkback: backend/vbd/268/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35073.344926] xen-blkback: backend/vbd/268/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35073.347382] xen-blkback: backend/vbd/268/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35073.350985] xen-blkback: backend/vbd/268/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35077.630886] audit: type=1106 audit(1796937359.361:41814): pid=169453 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35077.631229] audit: type=1104 audit(1796937359.361:41815): pid=169453 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35081.213466] xen-backend console-269-0: xenbus: device forcefully removed from xenstore
+[35081.220086] xen-backend console-268-0: xenbus: device forcefully removed from xenstore
+[35081.559839] audit: type=1131 audit(1796937363.290:41816): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[35081.581468] audit: type=1131 audit(1796937363.312:41817): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[35085.691348] loop0: detected capacity change from 0 to 1486968
+[35085.828279] loop1: detected capacity change from 0 to 1486968
+[35086.040587] xen-blkback: backend/vbd/271/51712: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35086.042869] xen-blkback: backend/vbd/271/51728: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35086.045340] xen-blkback: backend/vbd/271/51744: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35086.047152] xen-blkback: backend/vbd/271/51760: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35086.715424] audit: type=1103 audit(1796937368.446:41818): pid=169716 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35086.720947] audit: type=1105 audit(1796937368.451:41819): pid=169716 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35086.727999] audit: type=1106 audit(1796937368.458:41820): pid=169716 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35086.728017] audit: type=1104 audit(1796937368.458:41821): pid=169716 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35086.741967] audit: type=1103 audit(1796937368.472:41822): pid=169719 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35086.747097] audit: type=1105 audit(1796937368.477:41823): pid=169719 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35086.769299] audit: type=2404 audit(1796937368.500:41824): pid=169724 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=169724 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35086.769645] audit: type=2404 audit(1796937368.500:41825): pid=169724 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=169724 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35086.769665] audit: type=2404 audit(1796937368.500:41826): pid=169724 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=169724 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35086.941251] audit: type=2407 audit(1796937368.672:41827): pid=169723 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=169724 suid=74 rport=55178 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35089.129971] xen-blkback: backend/vbd/270/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35089.132444] xen-blkback: backend/vbd/270/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35089.135197] xen-blkback: backend/vbd/270/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35089.137822] xen-blkback: backend/vbd/270/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35093.430988] kauditd_printk_skb: 126 callbacks suppressed
+[35093.430991] audit: type=1106 audit(1796937375.161:41886): pid=169719 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35093.431351] audit: type=1104 audit(1796937375.161:41887): pid=169719 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35097.081410] xen-backend console-271-0: xenbus: device forcefully removed from xenstore
+[35097.089003] xen-backend console-270-0: xenbus: device forcefully removed from xenstore
+[35099.139106] audit: type=1131 audit(1796937380.869:41888): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[35099.160365] audit: type=1131 audit(1796937380.891:41889): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[35101.708027] loop0: detected capacity change from 0 to 1486968
+[35101.847678] loop1: detected capacity change from 0 to 1486968
+[35102.061622] xen-blkback: backend/vbd/273/51712: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35102.063868] xen-blkback: backend/vbd/273/51728: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35102.066005] xen-blkback: backend/vbd/273/51744: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35102.067784] xen-blkback: backend/vbd/273/51760: using 1 queues, protocol 1 (x86_64-abi) persistent grants
+[35102.764560] audit: type=1103 audit(1796937384.495:41890): pid=170019 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35102.769911] audit: type=1105 audit(1796937384.500:41891): pid=170019 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35102.776771] audit: type=1106 audit(1796937384.507:41892): pid=170019 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35102.776789] audit: type=1104 audit(1796937384.507:41893): pid=170019 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35102.789971] audit: type=1103 audit(1796937384.520:41894): pid=170022 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35102.795440] audit: type=1105 audit(1796937384.526:41895): pid=170022 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35104.189324] audit: type=2404 audit(1796937385.920:41896): pid=170028 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=170028 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35104.189646] audit: type=2404 audit(1796937385.920:41897): pid=170028 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=170028 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35104.189665] audit: type=2404 audit(1796937385.920:41898): pid=170028 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=170028 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35104.343936] audit: type=2407 audit(1796937386.074:41899): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=170028 suid=74 rport=41828 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35104.344259] audit: type=2407 audit(1796937386.074:41900): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=170028 suid=74 rport=41828 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35105.181125] xen-blkback: backend/vbd/272/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35105.183795] xen-blkback: backend/vbd/272/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35105.186739] xen-blkback: backend/vbd/272/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35105.189391] xen-blkback: backend/vbd/272/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35105.363450] audit: type=1100 audit(1796937387.094:41901): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35105.363796] audit: type=2404 audit(1796937387.094:41902): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35105.374234] audit: type=1101 audit(1796937387.105:41903): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35105.374449] audit: type=2404 audit(1796937387.105:41904): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=170028 suid=74 rport=41828 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35105.377957] audit: type=1103 audit(1796937387.108:41905): pid=170027 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35109.376733] kauditd_printk_skb: 120 callbacks suppressed
+[35109.376736] audit: type=1106 audit(1796937391.107:41958): pid=170022 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35109.377066] audit: type=1104 audit(1796937391.107:41959): pid=170022 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35112.855768] xen-backend console-273-0: xenbus: device forcefully removed from xenstore
+[35112.862695] xen-backend console-272-0: xenbus: device forcefully removed from xenstore
+[35116.384169] audit: type=1131 audit(1796937398.114:41960): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[35116.413192] audit: type=1131 audit(1796937398.143:41961): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[35117.019835] audit: type=1103 audit(1796937398.750:41962): pid=170253 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35117.021061] audit: type=1103 audit(1796937398.751:41963): pid=170254 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35117.029202] audit: type=1105 audit(1796937398.759:41964): pid=170253 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35117.034369] audit: type=1105 audit(1796937398.765:41965): pid=170254 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35117.044804] audit: type=1334 audit(1796937398.775:41966): prog-id=5772 op=UNLOAD
+[35117.044816] audit: type=1334 audit(1796937398.775:41967): prog-id=5771 op=UNLOAD
+[35117.045640] audit: type=1334 audit(1796937398.776:41968): prog-id=5869 op=LOAD
+[35117.045739] audit: type=1334 audit(1796937398.776:41969): prog-id=5870 op=LOAD
+[35118.595445] loop0: detected capacity change from 0 to 1486968
+[35119.441368] xen-blkback: backend/vbd/274/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35119.444633] xen-blkback: backend/vbd/274/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35119.446602] xen-blkback: backend/vbd/274/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35119.448429] xen-blkback: backend/vbd/274/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35121.489945] kauditd_printk_skb: 12 callbacks suppressed
+[35121.489948] audit: type=2404 audit(1796937403.220:41982): pid=170406 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=170406 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35121.490277] audit: type=2404 audit(1796937403.220:41983): pid=170406 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=170406 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35121.490426] audit: type=2404 audit(1796937403.220:41984): pid=170406 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=170406 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35121.644117] audit: type=2407 audit(1796937403.374:41985): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=170406 suid=74 rport=60390 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35121.644441] audit: type=2407 audit(1796937403.375:41986): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=170406 suid=74 rport=60390 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35122.839753] audit: type=1100 audit(1796937404.570:41987): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35122.840097] audit: type=2404 audit(1796937404.570:41988): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35122.851353] audit: type=1101 audit(1796937404.582:41989): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35122.851508] audit: type=2404 audit(1796937404.582:41990): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=170406 suid=74 rport=60390 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35122.853238] audit: type=1103 audit(1796937404.584:41991): pid=170405 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35126.359377] xen-backend console-274-0: xenbus: device forcefully removed from xenstore
+[35126.923107] kauditd_printk_skb: 122 callbacks suppressed
+[35126.923111] audit: type=1103 audit(1796937408.653:42046): pid=170510 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35126.929362] audit: type=1105 audit(1796937408.660:42047): pid=170510 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35127.168979] audit: type=1106 audit(1796937408.899:42048): pid=170510 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35127.169330] audit: type=1104 audit(1796937408.899:42049): pid=170510 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.353293] audit: type=1103 audit(1796937414.084:42050): pid=170565 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.354939] audit: type=1103 audit(1796937414.085:42051): pid=170566 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.358805] audit: type=1105 audit(1796937414.089:42052): pid=170565 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.361239] audit: type=1105 audit(1796937414.092:42053): pid=170566 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.627710] audit: type=1106 audit(1796937414.358:42054): pid=170565 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.628048] audit: type=1104 audit(1796937414.358:42055): pid=170565 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.628062] audit: type=1106 audit(1796937414.358:42056): pid=170566 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35132.628229] audit: type=1104 audit(1796937414.358:42057): pid=170566 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35133.792960] loop0: detected capacity change from 0 to 1486968
+[35133.811817] audit: type=1103 audit(1796937415.542:42058): pid=170687 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35133.817272] audit: type=1105 audit(1796937415.548:42059): pid=170687 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35134.644558] xen-blkback: backend/vbd/275/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35134.647329] xen-blkback: backend/vbd/275/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35134.649671] xen-blkback: backend/vbd/275/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35134.652349] xen-blkback: backend/vbd/275/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35138.780607] kauditd_printk_skb: 6 callbacks suppressed
+[35138.780610] audit: type=1106 audit(1796937420.511:42066): pid=170702 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35138.780923] audit: type=1104 audit(1796937420.511:42067): pid=170702 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35138.919267] audit: type=2404 audit(1796937420.650:42068): pid=170736 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=170736 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35138.919590] audit: type=2404 audit(1796937420.650:42069): pid=170736 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=170736 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35138.919610] audit: type=2404 audit(1796937420.650:42070): pid=170736 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=170736 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35139.074567] audit: type=2407 audit(1796937420.805:42071): pid=170735 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=170736 suid=74 rport=56240 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35139.074907] audit: type=2407 audit(1796937420.805:42072): pid=170735 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=170736 suid=74 rport=56240 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35140.452822] audit: type=1100 audit(1796937422.183:42073): pid=170735 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35140.453117] audit: type=2404 audit(1796937422.183:42074): pid=170735 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:8d:fb:f5 exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35140.462649] audit: type=1101 audit(1796937422.193:42075): pid=170735 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=<aws-host> addr=<aws-host> terminal=ssh res=success'
+[35141.431191] xen-backend console-275-0: xenbus: device forcefully removed from xenstore
+[35147.482586] kauditd_printk_skb: 126 callbacks suppressed
+[35147.482588] audit: type=1103 audit(1796937429.213:42134): pid=170887 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.483930] audit: type=1103 audit(1796937429.214:42135): pid=170888 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.488442] audit: type=1105 audit(1796937429.219:42136): pid=170887 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.490388] audit: type=1105 audit(1796937429.220:42137): pid=170888 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.757686] audit: type=1106 audit(1796937429.488:42138): pid=170887 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.758003] audit: type=1104 audit(1796937429.488:42139): pid=170887 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.758023] audit: type=1106 audit(1796937429.488:42140): pid=170888 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35147.758041] audit: type=1104 audit(1796937429.488:42141): pid=170888 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35148.938146] loop0: detected capacity change from 0 to 1486968
+[35148.955574] audit: type=1103 audit(1796937430.686:42142): pid=171008 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35148.961622] audit: type=1105 audit(1796937430.692:42143): pid=171008 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35149.942560] xen-blkback: backend/vbd/276/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35149.945223] xen-blkback: backend/vbd/276/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35149.948115] xen-blkback: backend/vbd/276/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35149.950881] xen-blkback: backend/vbd/276/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[35154.195620] kauditd_printk_skb: 6 callbacks suppressed
+[35154.195622] audit: type=1106 audit(1796937435.926:42150): pid=171024 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35154.195939] audit: type=1104 audit(1796937435.926:42151): pid=171024 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35156.727344] audit: type=2404 audit(1796937438.458:42152): pid=171071 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:96:68:24 direction=? spid=171071 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35156.727662] audit: type=2404 audit(1796937438.458:42153): pid=171071 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:a4:ac:ca direction=? spid=171071 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35156.727681] audit: type=2404 audit(1796937438.458:42154): pid=171071 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:<mac>:<mac>:<mac>:33:56:33 direction=? spid=171071 suid=0  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35156.814396] xen-backend console-276-0: xenbus: device forcefully removed from xenstore
+[35156.911884] audit: type=2407 audit(1796937438.642:42155): pid=171070 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=171071 suid=74 rport=58898 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35156.912424] audit: type=2407 audit(1796937438.643:42156): pid=171070 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=<implicit> pfs=curve25519-sha256 spid=171071 suid=74 rport=58898 laddr=<server-net> lport=22  exe="/usr/libexec/openssh/sshd-session" hostname=? addr=<aws-host> terminal=? res=success'
+[35157.386191] audit: type=1103 audit(1796937439.116:42157): pid=171094 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35157.393951] audit: type=1105 audit(1796937439.124:42158): pid=171094 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[35157.662010] audit: type=1106 audit(1796937439.392:42159): pid=171094 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'

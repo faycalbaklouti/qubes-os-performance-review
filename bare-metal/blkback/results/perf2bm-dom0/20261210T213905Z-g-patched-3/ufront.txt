@@ -1,0 +1,10 @@
+[uf   0.000 up=136.21] device device/vbd/51840 backend dom 0 /local/domain/0/backend/vbd/283/51840
+[uf   0.001 up=136.21] bogus: device still connected from the crashed frontend; closing it first
+[uf   0.007 up=136.21] bogus: backend state after close: 6
+[uf   0.017 up=136.22] bogus: connected with 1 ring, verify before: True
+[uf   0.017 up=136.22] bogus: wrote req_prod = +1000 (ring has 32 slots) and notified; holding 60s
+[uf  61.017 up=197.22] bogus: responses after the bogus index: 0 (0 = ring processing halted)
+[uf  61.025 up=197.23] bogus: disconnect: True
+[uf  61.043 up=197.25] bogus: reconnect with 2 rings + verified I/O: True
+[uf  61.051 up=197.26] bogus: final disconnect: True
+rc=0

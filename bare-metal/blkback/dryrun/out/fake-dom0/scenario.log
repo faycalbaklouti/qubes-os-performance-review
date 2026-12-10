@@ -1,0 +1,244 @@
+
+===== A/B (a) idle wake-ups via kit/run/a-idle-wakeups.sh
+pushed kit and 6.18.64-1.qubes.fc41.x86_64 modules (checksums OK)
+INFO dom0 kernel 6.18.64-1.qubes.fc41.x86_64; Xen 4.19.6; Xen cmdline: placeholder dom0_mem=max:4096M
+INFO packages: kernel-6.18.64-1.qubes.fc41.x86_64 xen-hypervisor-4.19.6-6.fc41.x86_64 qubes-core-dom0-4.3.40-1.fc41.noarch 
+INFO enabled dom0 repos: 
+PASS kit module checksums
+PASS vermagic of kit modules = installed module (6.18.64-1.qubes.fc41.x86_64 SMP preempt mod_unload )
+PASS module.sig_enforce=N: unsigned modules load (kernel taints E)
+PASS lockdown: none ([none] integrity confidentiality)
+PASS modules_disabled=0
+PASS xen_blkback loaded is the signed distro module
+INFO xen_blkback parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=4 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO modprobe.d options for xen_blkback: 
+INFO modules-load.d entries: 
+PASS dom0 has 4 vCPUs (4-vCPU qubes get 4 rings per disk)
+PASS xenpm C-state data available: 4 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc6
+PASS ftrace function tracer available (unmap/kick timing in tests c and f)
+PASS pm_test ([none] core processors platform devices freezer) and 'freeze' in /sys/power/state: freezer test (g) possible
+INFO dom0 MemAvailable 2441 MiB; Xen free memory 30000 MiB
+PASS Xen free memory >= 9000 MiB for 20 x 400 MiB test qubes
+PASS default template: fedora-42-xfce
+INFO no pvgrub2-pvh in /var/lib/qubes/vm-kernels (test e runs the HVM/stubdomain part only)
+PASS no leftover kit qubes
+INFO running qubes: sys-firewall 
+INFO blkback ring threads now: 8, total wake-ups/s over 5 s: 76.681
+INFO S3: /sys/power/state=[freeze mem] mem_sleep=[s2idle [deep]] (details: test h)
+READY: yes
+INFO newest dom0 kernels known to the kit (versions/repo-kernels-dom0-fc41.txt, built 2026-12-10):
+INFO   == current (dom0/fc41, repomd
+INFO   kernel newest 6.18.64-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.5-1.qubes.fc41 all:
+INFO   == current-testing (dom0/fc41, repomd
+INFO   kernel newest 6.18.66-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.7-1.qubes.fc41 all:
+INFO   == security-testing (dom0/fc41, repomd
+INFO   kernel newest - all:
+INFO   kernel-latest newest - all:
+10:26:25 [bbkit fake-dom0] swap to stock started (all qubes shut down and restart; SSH may drop meanwhile)
+10:26:27 [bbkit fake-dom0] control path works with stock loaded: confirmed
+10:26:29 [bbkit fake-dom0] xen_blkback is now stock
+10:26:30 [bbkit fake-dom0] test a (t-a-idle, label stock-1) running as bbkit-a-20261210T102629Z; results in dom0 /root/bbkit/results/20261210T102629Z-a-stock-1
+10:27:06 [bbkit fake-dom0] test a: DONE rc=0 -> /out/results/20261210T102629Z-a-stock-1
+RESULT idle label=stock-1 variant=stock rings=44 ring_windows=88 mean_wakeups_per_ring_s=9.824 median=9.678 max=10.065
+10:27:07 [bbkit fake-dom0] swap to patched started (all qubes shut down and restart; SSH may drop meanwhile)
+10:27:11 [bbkit fake-dom0] control path works with patched loaded: confirmed
+10:27:13 [bbkit fake-dom0] xen_blkback is now patched
+10:27:13 [bbkit fake-dom0] test a (t-a-idle, label patched-2) running as bbkit-a-20261210T102713Z; results in dom0 /root/bbkit/results/20261210T102713Z-a-patched-2
+10:27:52 [bbkit fake-dom0] test a: DONE rc=0 -> /out/results/20261210T102713Z-a-patched-2
+RESULT idle label=patched-2 variant=patched rings=44 ring_windows=88 mean_wakeups_per_ring_s=0.000 median=0.000 max=0.000
+# A/B results: results
+
+Arms are kit builds of the same source tree: `stock` (no patch), `p1` (patch 1/2 only), `patched` (series v3); `distro` is the signed Qubes module. Wake-ups are voluntary + involuntary context switches of each ring thread per second.
+
+## (a) idle wake-ups and C-states
+
+| arm (label) | module | kernel | status | rings | windows x s | mean wakeups/s per ring | median | p95 | max | all rings wakeups/s | dom0 ctxt/s | C0 % | C1 % | C2 % | C3 % | PC2 % | PC6 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | 6.18.64-1.qubes.fc41.x86_64 | DONE | 44 | 2 x 10 | 9.824 | 9.869 | 10.064 | 10.065 | 432.3 | 5543 | 2.11 | 17.08 | 11.39 | 69.42 | 87.96 | 55.46 |
+| patched-2 | patched | 6.18.64-1.qubes.fc41.x86_64 | DONE | 44 | 2 x 10 | 0.000 | 0.000 | 0.000 | 0.000 | 0.0 | 5209 | 2.00 | 8.82 | 5.88 | 83.30 | 91.77 | 69.34 |
+
+C-state columns: share of each CPU's idle-state residency over the window (xenpm get-cpuidle-states deltas, mean over CPUs). PC/CC columns: package/core residency of the first CPU's package as % of wall time.
+
+Interrupts and IPIs per second (dom0 /proc/interrupts):
+
+| line | stock-1 | patched-2 |
+|---|---|---|
+| 48 xen-percpu-virq timer0 | 840.6 | 416.7 |
+| 49 xen-percpu-ipi callfuncsingle0 | 420.3 | 208.5 |
+
+
+wrote /out/results/AB-TABLE.md and /out/results/per-ring.csv
+10:27:52 [bbkit fake-dom0] restore running (may restart all qubes)
+PASS xen_blkback is the signed distro module (now: distro, taint '')
+PASS module parameters equal the values before the kit ran
+PASS pm_test is none
+PASS ftrace: current_tracer nop, empty function filter
+PASS no kit qubes (bbtest-*) left
+PASS no kit loop devices or backing files
+PASS no other bbkit systemd units running
+INFO kernel taint mask 12288; bits 4096 (O, out-of-tree) and 8192 (E, unsigned) stay set until the next reboot once a kit module was loaded: 1/1
+HOST STOCK: yes
+
+===== A/B (b) checksummed I/O via kit/run/b-io-checksums.sh
+pushed kit and 6.18.64-1.qubes.fc41.x86_64 modules (checksums OK)
+INFO dom0 kernel 6.18.64-1.qubes.fc41.x86_64; Xen 4.19.6; Xen cmdline: placeholder dom0_mem=max:4096M
+INFO packages: kernel-6.18.64-1.qubes.fc41.x86_64 xen-hypervisor-4.19.6-6.fc41.x86_64 qubes-core-dom0-4.3.40-1.fc41.noarch 
+INFO enabled dom0 repos: 
+PASS kit module checksums
+PASS vermagic of kit modules = installed module (6.18.64-1.qubes.fc41.x86_64 SMP preempt mod_unload )
+PASS module.sig_enforce=N: unsigned modules load (kernel taints E)
+PASS lockdown: none ([none] integrity confidentiality)
+PASS modules_disabled=0
+PASS xen_blkback loaded is the signed distro module
+INFO xen_blkback parameters: max_buffer_pages=1024 max_persistent_grants=1056 persistent_grant_unused_seconds=60 log_stats=0 max_queues=4 max_ring_page_order=4 buffer_squeeze_duration_ms=10 feature_persistent=Y 
+INFO modprobe.d options for xen_blkback: 
+INFO modules-load.d entries: 
+PASS dom0 has 4 vCPUs (4-vCPU qubes get 4 rings per disk)
+PASS xenpm C-state data available: 4 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc64 C-states
+ pc2 pc6
+PASS ftrace function tracer available (unmap/kick timing in tests c and f)
+PASS pm_test ([none] core processors platform devices freezer) and 'freeze' in /sys/power/state: freezer test (g) possible
+INFO dom0 MemAvailable 2441 MiB; Xen free memory 30000 MiB
+PASS Xen free memory >= 9000 MiB for 20 x 400 MiB test qubes
+PASS default template: fedora-42-xfce
+INFO no pvgrub2-pvh in /var/lib/qubes/vm-kernels (test e runs the HVM/stubdomain part only)
+PASS no leftover kit qubes
+INFO running qubes: sys-firewall 
+INFO blkback ring threads now: 8, total wake-ups/s over 5 s: 76.293
+INFO S3: /sys/power/state=[freeze mem] mem_sleep=[s2idle [deep]] (details: test h)
+READY: yes
+INFO newest dom0 kernels known to the kit (versions/repo-kernels-dom0-fc41.txt, built 2026-12-10):
+INFO   == current (dom0/fc41, repomd
+INFO   kernel newest 6.18.64-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.5-1.qubes.fc41 all:
+INFO   == current-testing (dom0/fc41, repomd
+INFO   kernel newest 6.18.66-1.qubes.fc41 all:
+INFO   kernel-latest newest 7.3.7-1.qubes.fc41 all:
+INFO   == security-testing (dom0/fc41, repomd
+INFO   kernel newest - all:
+INFO   kernel-latest newest - all:
+10:28:07 [bbkit fake-dom0] swap to stock started (all qubes shut down and restart; SSH may drop meanwhile)
+10:28:09 [bbkit fake-dom0] control path works with stock loaded: confirmed
+10:28:11 [bbkit fake-dom0] xen_blkback is now stock
+10:28:11 [bbkit fake-dom0] test b (t-b-io, label stock-1) running as bbkit-b-20261210T102811Z; results in dom0 /root/bbkit/results/20261210T102811Z-b-stock-1
+10:28:44 [bbkit fake-dom0] test b: DONE rc=0 -> /out/results/20261210T102811Z-b-stock-1
+RESULT io label=stock-1 variant=stock qubes=2 reported=2 ok=12 bad=0 xvdb_rings_with_io=5/5 tail_wakeups_per_10s=1920,1887
+10:28:44 [bbkit fake-dom0] swap to patched started (all qubes shut down and restart; SSH may drop meanwhile)
+10:28:48 [bbkit fake-dom0] control path works with patched loaded: confirmed
+10:28:50 [bbkit fake-dom0] xen_blkback is now patched
+10:28:50 [bbkit fake-dom0] test b (t-b-io, label patched-2) running as bbkit-b-20261210T102850Z; results in dom0 /root/bbkit/results/20261210T102850Z-b-patched-2
+10:29:27 [bbkit fake-dom0] test b: DONE rc=0 -> /out/results/20261210T102850Z-b-patched-2
+RESULT io label=patched-2 variant=patched qubes=2 reported=2 ok=12 bad=0 xvdb_rings_with_io=0/5 tail_wakeups_per_10s=0,0
+# A/B results: results
+
+Arms are kit builds of the same source tree: `stock` (no patch), `p1` (patch 1/2 only), `patched` (series v3); `distro` is the signed Qubes module. Wake-ups are voluntary + involuntary context switches of each ring thread per second.
+
+## (a) idle wake-ups and C-states
+
+| arm (label) | module | kernel | status | rings | windows x s | mean wakeups/s per ring | median | p95 | max | all rings wakeups/s | dom0 ctxt/s | C0 % | C1 % | C2 % | C3 % | PC2 % | PC6 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | 6.18.64-1.qubes.fc41.x86_64 | DONE | 44 | 2 x 10 | 9.824 | 9.869 | 10.064 | 10.065 | 432.3 | 5543 | 2.11 | 17.08 | 11.39 | 69.42 | 87.96 | 55.46 |
+| patched-2 | patched | 6.18.64-1.qubes.fc41.x86_64 | DONE | 44 | 2 x 10 | 0.000 | 0.000 | 0.000 | 0.000 | 0.0 | 5209 | 2.00 | 8.82 | 5.88 | 83.30 | 91.77 | 69.34 |
+
+C-state columns: share of each CPU's idle-state residency over the window (xenpm get-cpuidle-states deltas, mean over CPUs). PC/CC columns: package/core residency of the first CPU's package as % of wall time.
+
+Interrupts and IPIs per second (dom0 /proc/interrupts):
+
+| line | stock-1 | patched-2 |
+|---|---|---|
+| 48 xen-percpu-virq timer0 | 840.6 | 416.7 |
+| 49 xen-percpu-ipi callfuncsingle0 | 420.3 | 208.5 |
+
+## (b) checksummed I/O
+
+| arm (label) | module | status | kernel problem lines | qubes | reported | ok | bad | xvdb_rings_with_io | tail_wakeups_per_10s |
+|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | DONE | 0 | 2 | 2 | 12 | 0 | 5/5 | 1920,1887 |
+| patched-2 | patched | DONE | 0 | 2 | 2 | 12 | 0 | 0/5 | 0,0 |
+
+
+wrote /out/results/AB-TABLE.md and /out/results/per-ring.csv
+10:29:27 [bbkit fake-dom0] restore running (may restart all qubes)
+PASS xen_blkback is the signed distro module (now: distro, taint '')
+PASS module parameters equal the values before the kit ran
+PASS pm_test is none
+PASS ftrace: current_tracer nop, empty function filter
+PASS no kit qubes (bbtest-*) left
+PASS no kit loop devices or backing files
+PASS no other bbkit systemd units running
+INFO kernel taint mask 12288; bits 4096 (O, out-of-tree) and 8192 (E, unsigned) stay set until the next reboot once a kit module was loaded: 1/1
+HOST STOCK: yes
+
+===== (h) S3 capability via kit/run/h-s3-check.sh
+pushed kit and 6.18.64-1.qubes.fc41.x86_64 modules (checksums OK)
+10:29:32 [bbkit fake-dom0] test h (t-h-s3check, label s3) running as bbkit-h-20261210T102932Z; results in dom0 /root/bbkit/results/20261210T102932Z-h-s3
+RESULT s3check label=s3 variant=distro firmware_s3=yes kernel_s3=yes real_s3_run=no
+10:29:34 [bbkit fake-dom0] test h: DONE rc=0 -> /out/results/20261210T102932Z-h-s3
+
+===== status after everything (expect distro module, no kit qubes)
+swap state: active patched
+xen_blkback version: (none: distro module) taint: ''
+cat: /sys/module/xen_blkback/taint: No such file or directory
+20261210T102629Z-a-stock-1
+20261210T102713Z-a-patched-2
+20261210T102752Z-restore
+20261210T102811Z-b-stock-1
+20261210T102850Z-b-patched-2
+20261210T102927Z-restore
+20261210T102932Z-h-s3
+swap.log
+
+===== analysis
+
+wrote /out/results/AB-TABLE.md and /out/results/per-ring.csv
+# A/B results: results
+
+Arms are kit builds of the same source tree: `stock` (no patch), `p1` (patch 1/2 only), `patched` (series v3); `distro` is the signed Qubes module. Wake-ups are voluntary + involuntary context switches of each ring thread per second.
+
+## (a) idle wake-ups and C-states
+
+| arm (label) | module | kernel | status | rings | windows x s | mean wakeups/s per ring | median | p95 | max | all rings wakeups/s | dom0 ctxt/s | C0 % | C1 % | C2 % | C3 % | PC2 % | PC6 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | 6.18.64-1.qubes.fc41.x86_64 | DONE | 44 | 2 x 10 | 9.824 | 9.869 | 10.064 | 10.065 | 432.3 | 5543 | 2.11 | 17.08 | 11.39 | 69.42 | 87.96 | 55.46 |
+| patched-2 | patched | 6.18.64-1.qubes.fc41.x86_64 | DONE | 44 | 2 x 10 | 0.000 | 0.000 | 0.000 | 0.000 | 0.0 | 5209 | 2.00 | 8.82 | 5.88 | 83.30 | 91.77 | 69.34 |
+
+C-state columns: share of each CPU's idle-state residency over the window (xenpm get-cpuidle-states deltas, mean over CPUs). PC/CC columns: package/core residency of the first CPU's package as % of wall time.
+
+Interrupts and IPIs per second (dom0 /proc/interrupts):
+
+| line | stock-1 | patched-2 |
+|---|---|---|
+| 48 xen-percpu-virq timer0 | 840.6 | 416.7 |
+| 49 xen-percpu-ipi callfuncsingle0 | 420.3 | 208.5 |
+
+## (b) checksummed I/O
+
+| arm (label) | module | status | kernel problem lines | qubes | reported | ok | bad | xvdb_rings_with_io | tail_wakeups_per_10s |
+|---|---|---|---|---|---|---|---|---|---|
+| stock-1 | stock | DONE | 0 | 2 | 2 | 12 | 0 | 5/5 | 1920,1887 |
+| patched-2 | patched | DONE | 0 | 2 | 2 | 12 | 0 | 0/5 | 0,0 |
+
+## (h) S3 capability
+
+| arm (label) | module | status | kernel problem lines | firmware_s3 | kernel_s3 | real_s3_run |
+|---|---|---|---|---|---|---|
+| s3 | distro | DONE | 0 | yes | yes | no |
+
+SCENARIO rc=0
