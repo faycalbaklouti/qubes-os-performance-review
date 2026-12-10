@@ -1,0 +1,12 @@
+== 2026-12-10T13:21:08Z i7 restart: rc=0 secs=2.056 / rc=0 secs=6.748
+meminfo=264768 writer=active
+== 2026-12-10T13:21:37Z s8b-stock stock /root/perf2bm-qm/qmemman-info.conf act-s8.sh
+== 2026-12-10T13:23:38Z end s8b-stock /root/perf2bm-qm/runs/s8b-stock/done
+== 2026-12-10T13:23:38Z i7 restart: rc=0 secs=2.275 / rc=0 secs=6.903
+meminfo=267028 writer=active
+== 2026-12-10T13:24:08Z s8b-patched patched /root/perf2bm-qm/qmemman-info.conf act-s8.sh
+== 2026-12-10T13:26:09Z end s8b-patched /root/perf2bm-qm/runs/s8b-patched/done
+PHASE_C_DONE 2026-12-10T13:26:09Z
+stopped perf2bm-qmd-s8b-patched.service
+restore: qubes-qmemman=active pid=24824
+PHASE_C_EXIT 2026-12-10T13:26:10Z

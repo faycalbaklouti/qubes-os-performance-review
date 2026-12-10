@@ -1,0 +1,20 @@
+== 2026-12-10T12:42:24Z churn stop
+perf2bm-qm-c1 churn: inactive
+perf2bm-qm-c2 churn: inactive
+perf2bm-qm-c3 churn: inactive
+== 2026-12-10T12:42:25Z s1-stock stock /root/perf2bm-qm/qmemman-info.conf act-s1.sh
+== 2026-12-10T12:48:22Z end s1-stock /root/perf2bm-qm/runs/s1-stock/done
+== 2026-12-10T12:48:22Z s1-patched patched /root/perf2bm-qm/qmemman-info.conf act-s1.sh
+== 2026-12-10T12:54:18Z end s1-patched /root/perf2bm-qm/runs/s1-patched/done
+== 2026-12-10T12:54:18Z s8-patched patched /root/perf2bm-qm/qmemman-info.conf act-s8.sh
+== 2026-12-10T12:56:20Z end s8-patched /root/perf2bm-qm/runs/s8-patched/done
+== 2026-12-10T12:56:20Z s8-stock stock /root/perf2bm-qm/qmemman-info.conf act-s8.sh
+== 2026-12-10T12:58:21Z end s8-stock /root/perf2bm-qm/runs/s8-stock/done
+== 2026-12-10T12:58:21Z s4-stock stock /root/perf2bm-qm/qmemman-info.conf act-s4.sh
+== 2026-12-10T13:02:06Z end s4-stock /root/perf2bm-qm/runs/s4-stock/done
+== 2026-12-10T13:02:06Z s4-patched patched /root/perf2bm-qm/qmemman-info.conf act-s4.sh
+== 2026-12-10T13:05:51Z end s4-patched /root/perf2bm-qm/runs/s4-patched/done
+PHASE_B_DONE 2026-12-10T13:05:51Z
+stopped perf2bm-qmd-s4-patched.service
+restore: qubes-qmemman=active pid=22450
+PHASE_B_EXIT 2026-12-10T13:05:52Z

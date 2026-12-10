@@ -1,0 +1,62 @@
+== patch --dry-run (final-v3) on copies of dom0's installed 4.3.53 files
+checking file qubes/qmemman/systemstate.py
+Hunk #1 succeeded at 40 (offset -1 lines).
+Hunk #2 succeeded at 63 (offset -1 lines).
+Hunk #3 succeeded at 98 (offset -1 lines).
+Hunk #4 succeeded at 418 (offset -1 lines).
+Hunk #5 succeeded at 429 (offset -1 lines).
+Hunk #6 succeeded at 439 (offset -1 lines).
+Hunk #7 succeeded at 586 (offset -1 lines).
+Hunk #8 succeeded at 639 (offset -1 lines).
+checking file qubes/tests/qmemman.py
+checking file qubes/tools/qmemmand.py
+Hunk #2 succeeded at 48 (offset -2 lines).
+Hunk #3 succeeded at 178 (offset -2 lines).
+Hunk #4 succeeded at 215 (offset -2 lines).
+Hunk #5 succeeded at 241 (offset -2 lines).
+Hunk #6 succeeded at 252 (offset -2 lines).
+Hunk #7 succeeded at 275 (offset -2 lines).
+rc=0
+== patch (final-v3)
+patching file qubes/qmemman/systemstate.py
+Hunk #1 succeeded at 40 (offset -1 lines).
+Hunk #2 succeeded at 63 (offset -1 lines).
+Hunk #3 succeeded at 98 (offset -1 lines).
+Hunk #4 succeeded at 418 (offset -1 lines).
+Hunk #5 succeeded at 429 (offset -1 lines).
+Hunk #6 succeeded at 439 (offset -1 lines).
+Hunk #7 succeeded at 586 (offset -1 lines).
+Hunk #8 succeeded at 639 (offset -1 lines).
+patching file qubes/tests/qmemman.py
+patching file qubes/tools/qmemmand.py
+Hunk #2 succeeded at 48 (offset -2 lines).
+Hunk #3 succeeded at 178 (offset -2 lines).
+Hunk #4 succeeded at 215 (offset -2 lines).
+Hunk #5 succeeded at 241 (offset -2 lines).
+Hunk #6 succeeded at 252 (offset -2 lines).
+Hunk #7 succeeded at 275 (offset -2 lines).
+rc=0
+== patch (github pull/1006.patch) on a second copy
+patching file qubes/qmemman/systemstate.py
+Hunk #1 succeeded at 40 (offset -1 lines).
+Hunk #2 succeeded at 63 (offset -1 lines).
+Hunk #3 succeeded at 98 (offset -1 lines).
+Hunk #4 succeeded at 418 (offset -1 lines).
+Hunk #5 succeeded at 429 (offset -1 lines).
+Hunk #6 succeeded at 439 (offset -1 lines).
+Hunk #7 succeeded at 586 (offset -1 lines).
+Hunk #8 succeeded at 639 (offset -1 lines).
+patching file qubes/tests/qmemman.py
+patching file qubes/tools/qmemmand.py
+Hunk #2 succeeded at 48 (offset -2 lines).
+Hunk #3 succeeded at 178 (offset -2 lines).
+Hunk #4 succeeded at 215 (offset -2 lines).
+Hunk #5 succeeded at 241 (offset -2 lines).
+Hunk #6 succeeded at 252 (offset -2 lines).
+Hunk #7 succeeded at 275 (offset -2 lines).
+rc=0
+patched/qubes/tools/qmemmand.py.orig
+patched/qubes/qmemman/systemstate.py.orig
+patched-gh/qubes/tools/qmemmand.py.orig
+patched-gh/qubes/qmemman/systemstate.py.orig
+PATCHED_TREES_IDENTICAL

@@ -1,0 +1,18 @@
+scen start epoch=1796906902 mono=4620.487321 name=s1-patched kind=patched conf=/root/perf2bm-qm/qmemman-info.conf action=act-s1.sh 
+stopped perf2bm-qmd-s1-stock.service
+Running as unit: perf2bm-qmd-s1-patched.service; invocation ID: 624247d685be46c6a9011f2267568bd7
+arm=s1-patched kind=patched rc=0 pid=20981 active=active stock_service=inactive mono=4620.95
+environ: PYTHONPATH=/root/perf2bm-qm/overlay
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+MARK armed mono=4620.980708 wall=1796906902.738362317 
+MARK idle_begin mono=4651.015376 wall=1796906932.775049287 
+MARK idle_end mono=4771.054337 wall=1796907052.813519518 
+MARK browser_begin mono=4771.076812 wall=1796907052.834272076 
+started
+qvm-run firefox rc=0
+MARK browser_end mono=4951.530876 wall=1796907233.291759433 ff_procs=1 user_procs_rss_MiB=1657
+0
+MARK browser_closed mono=4956.855296 wall=1796907238.614321175 
+action rc=0
+MARK action_end mono=4976.953632 wall=1796907258.721604110 cpu: ticks=67 CPUUsageNSec=685463000
+scen end mono=4977.168405

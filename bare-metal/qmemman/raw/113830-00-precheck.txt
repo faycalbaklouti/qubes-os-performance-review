@@ -1,0 +1,197 @@
+# 2026-12-10T11:38:30Z d0run 00-precheck script_sha256=eb7693230bb6bf755bc8de180559ecf5f1716874e40a84f1a5ffcfa8fea51986
+2026-12-10T11:38:33Z
+ 11:38:33 up 7 min,  4 users,  load average: 0.16, 0.10, 0.06
+== tplupdate
+inactive
+Unit perf2bm-tplupdate.service could not be found.
+total 256
+drwx------ 2 root root   4096 Dec 10 11:32 .
+dr-xr-x--- 6 root root   4096 Dec 10 11:32 ..
+-rw-r--r-- 1 root root   2155 Dec 10 11:32 lab-updates-proxy.py
+-rw-r--r-- 1 root root    836 Dec 10 11:32 qubes.UpdatesProxy
+-rw-r--r-- 1 root root 233191 Dec 10 11:35 template-update-fedora-44-xfce.log
+-rw-r--r-- 1 root root   1167 Dec 10 11:32 template-update.sh
+-rw-r--r-- 1 root root   1265 Dec 10 11:35 tplupdate.out
+-rw-r--r-- 1 root root   1899 Dec 10 11:32 updproxy.log
+-- tplupdate.out tail
+>>> [RPM] libselinux: type 1: /etc/selinux/targeted/contexts/files/file_contexts.bin:  Regex version mismatch, expected: 10.47 2025-10-21 actual: 10.49 2026-09-28
+>>> [RPM] libselinux: type 1: /etc/selinux/targeted/contexts/files/file_contexts.homedirs.bin:  Regex version mismatch, expected: 10.47 2025-10-21 actual: 10.49 2026-09-28
+Complete!
+qubes-gui-agent-4.3.21-1.fc44.x86_64
+qubes-core-agent-4.3.48-1.fc44.x86_64
+qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64
+kernel-7.2.5-200.fc44.x86_64
+kernel-7.3.8-200.fc44.x86_64
+repo id               repo name
+fedora                Fedora 44 - x86_64
+fedora-cisco-openh264 Fedora 44 openh264 (From Cisco) - x86_64
+qubes-vm-r4.3-current Qubes OS Repository for VM (updates)
+updates               Fedora 44 - x86_64 - Updates
+proxy requests: 36
+TEMPLATE_UPDATE_RC=0
+== qvm-ls
+please wait... ....................
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+== running
+please wait... ........
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----     102.5
+== versions
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-dom0-linux-4.3.26-1.fc41.x86_64
+xen-4.19.6-7.fc41.x86_64
+xen-hypervisor-4.19.6-7.fc41.x86_64
+xen-runtime-4.19.6-7.fc41.x86_64
+python3-xen-4.19.6-7.fc41.x86_64
+qubes-gui-daemon-4.3.20-1.fc41.x86_64
+kernel-6.18.51-1.qubes.fc41.x86_64
+kernel-6.18.64-1.qubes.fc41.x86_64
+package kernel-latest is not installed
+qubes-utils-4.3.19-1.fc41.x86_64
+6.18.64-1.qubes.fc41.x86_64
+egrep: warning: egrep is obsolescent; using grep -E
+host                   : dom0
+release                : 6.18.64-1.qubes.fc41.x86_64
+nr_cpus                : 6
+total_memory           : 32658
+free_memory            : 28249
+xen_extra              : .6
+xen_version            : 4.19.6
+xen_commandline        : placeholder console=com1,vga com1=115200,8n1 dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 gnttab_max_maptrack_frames=4096 no-real-mode edd=off
+cc_compile_date        : Fri Dec  4 04:44:15 UTC 2026
+build_id               : 0a1946ddbfd092648ea4b98ef1a4d8e6ab115733
+== qmemman
+active
+# /usr/lib/systemd/system/qubes-qmemman.service
+[Unit]
+Description=Qubes memory management daemon
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/qmemmand
+StandardOutput=syslog
+
+[Install]
+WantedBy=multi-user.target
+
+# /usr/lib/systemd/system/service.d/10-timeout-abort.conf
+# This file is part of the systemd package.
+# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
+#
+# To facilitate debugging when a service fails to stop cleanly,
+# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
+# the time allotted. This will cause the service to be terminated with SIGABRT
+# and a coredump to be generated.
+#
+# To undo this configuration change, create a mask file:
+#   sudo mkdir -p /etc/systemd/system/service.d
+#   sudo ln -sv /dev/null /etc/systemd/system/service.d/10-timeout-abort.conf
+
+[Service]
+TimeoutStopFailureMode=abort
+
+# /usr/lib/systemd/system/service.d/50-keep-warm.conf
+# Disable freezing of user sessions to work around kernel bugs.
+# See https://bugzilla.redhat.com/show_bug.cgi?id=2321268
+[Service]
+Environment=SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0
+# The only section in this file
+[global]
+# vm-min-mem - give at least this amount of RAM for dynamically managed VM
+#  Default: 200M
+vm-min-mem = 200M
+
+# dom0-mem-boost - additional memory given to dom0 for disk caches etc
+#  Default: 350M
+dom0-mem-boost = 350M
+
+# cache-margin-factor - calculate VM preferred memory as (used memory)*cache-margin-factor
+#  Default: 1.3
+cache-margin-factor = 1.3
+
+# log-level - Warning 30, Info 20, Debug 10
+#  Default: 30
+log-level = 30
+-rwxr-xr-x 1 root root  113 Oct 17 00:00 /usr/bin/qmemmand
+
+/usr/lib/python3.13/site-packages/qubes/qmemman/:
+total 60
+drwxr-xr-x  3 root root  4096 Dec 10 11:15 .
+drwxr-xr-x 10 root root  4096 Dec 10 11:15 ..
+-rw-r--r--  1 root root 10341 Oct 17 00:00 algo.py
+-rw-r--r--  1 root root  1822 Oct 17 00:00 client.py
+-rw-r--r--  1 root root  1900 Oct 17 00:00 domainstate.py
+-rw-r--r--  1 root root   829 Oct 17 00:00 __init__.py
+drwxr-xr-x  2 root root  4096 Dec 10 11:15 __pycache__
+-rw-r--r--  1 root root 22434 Oct 17 00:00 systemstate.py
+9c83adc9a93ca0add0b23e26ec15389e7bdb980f6f1f3f28da822ec64096c29f  /usr/lib/python3.13/site-packages/qubes/qmemman/algo.py
+5f452fd8baf82bd64ea01f78acc3766eac07284df71cffc78614556daad5209a  /usr/lib/python3.13/site-packages/qubes/qmemman/client.py
+5051e970cc5bea1e8263187bd2f3e17b03d0d99bfd1d6a768a98e254af825621  /usr/lib/python3.13/site-packages/qubes/qmemman/domainstate.py
+cfbf7bfde19e8b024be52b588f1bb55169c96368741536c666eefcefb9c4db69  /usr/lib/python3.13/site-packages/qubes/qmemman/__init__.py
+2694ab8b837045a038716bbc3dca8ce84f60a12da1cb95104fecd6f153417d2e  /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py
+40f62ce8487919270a17f9fb61186e5a146ee2b67332cb2600fc57d0aaf32111  /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py
+bdac04466fc0a4ff46f9153b844128672f267d7471f7efc43fc31c911da5cd94  /usr/bin/qmemmand
+e4c5ac91428e20c528ad91cd81a37e61e0471126628b917e27fd2b2a2e4863df  /etc/qubes/qmemman.conf
+.M.......    /var/run/qubes
+rpmV rc=1
+== other activity
+  accounts-daemon.service            loaded active running Accounts Service
+  crond.service                      loaded active running Command Scheduler
+  dbus-broker.service                loaded active running D-Bus System Message Bus
+  dm-event.service                   loaded active running Device-mapper event daemon
+  lightdm.service                    loaded active running Light Display Manager
+  NetworkManager.service             loaded active running Network Manager
+  polkit.service                     loaded active running Authorization Manager
+  qubes-db-dom0.service              loaded active running Qubes DB agent
+  qubes-qmemman.service              loaded active running Qubes memory management daemon
+  qubes-qrexec-policy-daemon.service loaded active running Qubes remote exec policy daemon
+  qubesd.service                     loaded active running Qubes OS daemon
+  rtkit-daemon.service               loaded active running RealtimeKit Scheduling Policy Service
+  serial-getty@hvc0.service          loaded active running Serial Getty on hvc0
+  sshd.service                       loaded active running OpenSSH server daemon
+  systemd-journald.service           loaded active running Journal Service
+  systemd-logind.service             loaded active running User Login Management
+  systemd-udevd.service              loaded active running Rule-based Manager for Device Events and Files
+  systemd-userdbd.service            loaded active running User Database Manager
+  udisks2.service                    loaded active running Disk Manager
+  upower.service                     loaded active running Daemon for power management
+  user@0.service                     loaded active running User Manager for UID 0
+  user@1000.service                  loaded active running User Manager for UID 1000
+  virtxend.service                   loaded active running libvirt Xen daemon
+  xenconsoled.service                loaded active running Xenconsoled - handles logging from guest consoles and hypervisor
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+
+24 loaded units listed.
+egrep: warning: egrep is obsolescent; using grep -E
+egrep: warning: egrep is obsolescent; using grep -E
+   1514       06:53 /usr/bin/python3 /usr/bin/qmemmand
+   1581       06:53 /usr/bin/python3 /usr/bin/qubesd
+   1607       06:53 /usr/bin/python3 /usr/bin/qrexec-policy-daemon
+   2215       06:50 /usr/bin/python3 /usr/lib/qubes/icon-receiver
+   2220       06:50 /usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch
+   2231       06:50 /usr/bin/python3 /usr/bin/qui-devices
+   2243       06:50 /usr/libexec/qubes/watch-screen-layout-changes qvm-start-gui --notify-monitor-layout --all
+   2247       06:50 /usr/bin/python3 /usr/bin/qubes-device-agent
+   2249       06:50 /usr/bin/python3 /usr/bin/qui-domains
+   2258       06:50 /usr/bin/python3 /usr/bin/qubes-app-menu --background
+   2264       06:50 /usr/bin/python3 /usr/bin/qrexec-policy-agent
+   2267       06:50 /usr/bin/python3 /usr/bin/qui-updates
+   2283       06:50 /usr/bin/python3 /usr/bin/qui-clipboard
+   2284       06:50 /usr/bin/python3 /usr/bin/qui-disk-space
+   3704       00:00 grep -E -i perf2|dnf|rpm|qvm-|stress|python
+               total        used        free      shared  buff/cache   available
+Mem:            3875         826        2659           7         451        3049
+Swap:          12082           0       12082
+Filesystem                   Size  Used Avail Use% Mounted on
+/dev/mapper/qubes_dom0-root   40G   12G   26G  32% /
+tmpfs                        2.0G  8.0K  2.0G   1% /tmp
+/dev/mapper/qubes_dom0-root   40G   12G   26G  32% /
+which: no patch in (/root/.local/bin:/root/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin)
+which: no stress-ng in (/root/.local/bin:/root/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin)
+# rc=2 end=2026-12-10T11:38:34Z

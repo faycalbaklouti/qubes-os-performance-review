@@ -1,0 +1,54 @@
+Changes to kit2 during the lane (2026-12-10, UTC), so each run can be matched to the script version it used.
+
+Core A/B (series 1 and 2, 11:48:50-12:16:18) used the first push, checked in dom0 with sha256sum -c:
+  b5e32556430d04bef8616f572ca9d0ecea1659d783fc447689c46732e7088fce  arm.sh
+  8647bfebcf3d4c3f280e31876108c8a291f8bd573dc0d8dcaaf444be6b7a5c8c  driver2.sh
+  fc12e8a7da35f893e51b6f8afb5da3fc1046702d88010a7220311f99a90c4695  rec2.py
+  4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py
+  b4b1f7edea76b37b98a07012e8f7cbc4ff5328426a68504324486701f732c43f  series.sh
+  11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py (= nested-lab churn.py)
+
+12:16 (before the scenarios): arm.sh gained two lines that read optional systemd-run properties from ARM_PROPS:
+    read -r -a props <<< "${ARM_PROPS:-}"
+    systemd-run --unit=perf2bm-qmd-$name -p Type=notify "${props[@]}" "${env[@]}" /usr/bin/qmemmand -c "$conf"
+  With ARM_PROPS unset (series.sh never sets it) the command is the same as in the first version.
+  scen.sh sets ARM_PROPS="-p LogRateLimitIntervalSec=0" for every scenario arm, stock and patched alike.
+12:19 (before phase B ran): act-s4.sh got the 25 s quiet-system availcmp at its start; both scenario 4 arms used it.
+13:20: phaseC.sh added (scenario 8 again after a fresh boot of i7).
+After the data (analysis only): scenan.py takes the scenario number with a regex (so "s8b" is recognised);
+  errcount.py, lag.py (skips reports in the first 3 s after a daemon start or restart), s2-delay.py and
+  scen-checks.py (SSH logins match the sshd-session identifier) were written after their data was seen.
+The current sha256 of every file is in SHA256SUMS; final/bin/ holds the copy that was installed in dom0 at the end.
+
+Review round 1 (after the report; analysis only, on the AWS copies, no new data):
+  scenan.py: the ERR regex was widened from
+      Traceback|ERROR|Exception|exception|failed|below acceptable|too small to satisfy
+    to
+      Traceback|ERROR|Exception|exception|[Ff]ailed|below acceptable|too small to satisfy|slow transfer speed|Second request over qmemman\.sock
+    The daemon's journal lines carry no log level, so warnings have to be matched by their text. The old regex missed
+    the only such WARNING in all 22 daemon journals (s7-patched, 3828.874832, "slow transfer speed of 0MiB/s on the
+    last second", from do_balloon_dom()). All 16 scen-summary.json files were regenerated: only s7-patched's errors
+    list changed (10 -> 11 lines), and every other field of every run is unchanged. The donor-wait warnings ("did not
+    react", "still holds more memory") stay out of ERR; analyze.py counts them for the core windows.
+  lag.py: reads processed after action_end are skipped. scen.sh stops the recorder at action_end while the daemon keeps
+    running, so such a read could only be matched to an older write of the same value. s5-patched's former maximum,
+    50.001 s, was such a read, 0.086 s after action_end. Before -> after: s5-patched 29 of 1024 reads over 1 s, max
+    50.001 s -> 28 of 1023, max 1.952 s; s5-stock 326 of 2312 -> 324 of 2310; s9-stock 89 of 609 -> 89 of 607;
+    s9-patched unchanged. lag.py now also prints how many reads over 1 s waited while a memory request (do_balloon or
+    do_balloon_dom, until the client disconnected) held the daemon's lock: s5-patched 28 of 28, s5-stock 61 of 324.
+    runs/lag-debug-runs.txt was regenerated with this version.
+
+Review round 2 (after the report; analysis only, on the AWS copies, no new data):
+  scenan.py: timer_balances() counted every do_balance() not directly preceded by a refresh_meminfo( or curr= line as
+    a timer run, so the balances the watcher thread runs right after add_domain( and del_domain( lines (qube starts
+    and shutdowns) were counted too. Those are excluded now. s5-patched: 42 timer runs, 15 without an applied
+    balance, longest streak 2 -> 28, 1, 1 (each 5.0 s after the previous applied balance); s5-stock: 4 -> 0 (stock
+    has no timer); s9 unchanged (7 after the restart). All 16 scen-summary.json files were regenerated; only the
+    timer fields of s5-patched and s5-stock changed.
+  backlog.py (new): per-report waits (INFO: the n-th balance_when_* line belongs to the (n - offset)-th meminfo write,
+    with the offset checked against the daemon's stat: lines; DEBUG: per qube, meminfo_changed() lines in order),
+    idle time per core window, the stock daemon's balance rate, time per applied balance and CPU at DEBUG and INFO,
+    and guest balloon ticks per second in given wall-clock periods. Output: runs/backlog.txt.
+  core-extra.py (new): Xen CPU time of the 10 qubes from the xl list snapshots, and applied balances whose written
+    targets differ from the requested ones. Output: runs/core-extra.txt.
+  Both follow the second review's method (its "Addendum a") and were written after the data was seen.

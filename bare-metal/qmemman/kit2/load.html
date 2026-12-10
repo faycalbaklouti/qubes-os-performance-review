@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>perf2bm local load</title></head>
+<body>
+<canvas id="c" width="1200" height="700"></canvas>
+<div id="log"></div>
+<script>
+// perf2bm scenario 1 browser-like load, local only and the same in every run: a seeded
+// sequence of buffer allocations (20-150 MB, at most 4 alive), canvas drawing and DOM churn,
+// one step every 1.5 s for 170 s, then everything is released.
+let seed = 12345;
+function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+const live = [];
+const ctx = document.getElementById("c").getContext("2d");
+const log = document.getElementById("log");
+const t0 = performance.now();
+let step = 0;
+const timer = setInterval(() => {
+  step++;
+  if (performance.now() - t0 > 170000) {
+    clearInterval(timer);
+    live.length = 0;
+    log.textContent = "done " + step;
+    document.title = "perf2bm done";
+    return;
+  }
+  const mb = 20 + Math.floor(rnd() * 130);
+  const buf = new Uint8Array(mb * 1024 * 1024);
+  buf.fill(step & 255);
+  live.push(buf);
+  if (live.length > 4) live.shift();
+  for (let i = 0; i < 400; i++) {
+    ctx.fillStyle = "hsl(" + Math.floor(rnd() * 360) + ",70%,50%)";
+    ctx.fillRect(rnd() * 1200, rnd() * 700, 5 + rnd() * 80, 5 + rnd() * 80);
+  }
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 2000; i++) {
+    const d = document.createElement("span");
+    d.textContent = "x" + i + " ";
+    frag.appendChild(d);
+  }
+  log.replaceChildren(frag);
+  document.title = "perf2bm step " + step + " " + mb + "MB";
+}, 1500);
+</script>
+</body></html>

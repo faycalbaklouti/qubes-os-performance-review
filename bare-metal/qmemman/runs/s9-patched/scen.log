@@ -1,0 +1,13 @@
+scen start epoch=1796905271 mono=2989.643606 name=s9-patched kind=patched conf=/root/perf2bm-qm/qmemman-debug.conf action=act-s9.sh 
+stopped perf2bm-qmd-s9-stock.service
+Running as unit: perf2bm-qmd-s9-patched.service; invocation ID: 9d67a511a92c4156ba5e3c6db8b2c2ad
+arm=s9-patched kind=patched rc=0 pid=11913 active=active stock_service=inactive mono=2990.16
+environ: PYTHONPATH=/root/perf2bm-qm/overlay
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-debug.conf 
+MARK armed mono=2990.183571 wall=1796905271.941322697 
+MARK restart_begin mono=3020.266250 wall=1796905302.031405771 old_pid=11913
+MARK restart_end mono=3020.489469 wall=1796905302.247255913 rc=0 new_pid=11953 active=active
+MARK obs_end mono=3065.623981 wall=1796905347.381825329 qmemmand_processes=1 pids=11953 
+action rc=0
+MARK action_end mono=3065.689796 wall=1796905347.453392616 cpu: ticks=81 CPUUsageNSec=817138000
+scen end mono=3066.118031

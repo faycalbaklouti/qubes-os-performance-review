@@ -1,0 +1,36 @@
+# 2026-12-10T11:47:55Z d0run 04-qube-setup script_sha256=9c972a56fd8e9b8a7cfcec479ff5059cd7c40d58043fc057ea274d8012f47f61
+perf2bm-qm-c1 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=45
+perf2bm-qm-c2 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=46
+perf2bm-qm-c3 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=45
+perf2bm-qm-i1 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=46
+perf2bm-qm-i2 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=46
+perf2bm-qm-i3 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=45
+perf2bm-qm-i4 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=46
+perf2bm-qm-i5 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=45
+perf2bm-qm-i6 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=46
+perf2bm-qm-i7 4373535b97afd2f186414b1138b144aa14038c0f178c00d29334432064fc9564  qsamp.py 11ad98d80789b6436c04debb474334c0eb5a77b965cce8b4aef7d8b935c15792  churn.py balloon_pid=46
+perf2bm-qm-c1 churn active 11:48:05
+perf2bm-qm-c2 churn active 11:48:07
+perf2bm-qm-c3 churn active 11:48:07
+== guest versions (i1)
+6.18.64-1.qubes.fc41.x86_64
+qubes-core-agent-4.3.48-1.fc44.x86_64
+qubes-gui-agent-4.3.21-1.fc44.x86_64
+qubes-utils-4.3.19-1.fc44.x86_64
+qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64
+firefox-162.0-1.fc44.x86_64
+xen-runtime-4.21.2-6.fc44.x86_64
+xen-libs-4.21.2-6.fc44.x86_64
+/usr/bin/xenstore-write
+/usr/bin/xenstore-read
+/usr/bin/firefox
+NAME       TYPE       SIZE  USED PRIO
+/dev/xvdc1 partition 1024M    0B   -2
+/dev/zram0 partition  340M 34.2M  100
+               total        used        free      shared  buff/cache   available
+Mem:            2522         259        2175           0         106        2262
+Swap:           1363          34        1329
+active
+1796903286.258 80.110 2676372 2331972 2413376 1396728 1361740 6500 17191 0 208
+1796903287.258 81.110 2583164 2238740 2320508 1396728 1361740 6500 17191 0 223
+# rc=0 end=2026-12-10T11:48:08Z

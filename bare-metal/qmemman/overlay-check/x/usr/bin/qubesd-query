@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+from qubes.tools.qubesd_query import main
+import sys
+if __name__ == '__main__':
+	sys.exit(main())

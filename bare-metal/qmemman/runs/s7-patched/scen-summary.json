@@ -1,0 +1,131 @@
+{
+ "run": "s7-patched",
+ "errors": [
+  [
+   "3723.631",
+   "Xen free = 237978571 too small to satisfy assignments! assigned_but_unused=225535883, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1392025600, 'domid': '0', 'las"
+  ],
+  [
+   "3744.561",
+   "Xen free = 391286452 too small to satisfy assignments! assigned_but_unused=367231696, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1392025600, 'domid': '0', 'las"
+  ],
+  [
+   "3744.561",
+   "Xen free = 386413407 too small to satisfy assignments! assigned_but_unused=367231696, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1392025600, 'domid': '0', 'las"
+  ],
+  [
+   "3769.894",
+   "Xen free = 845589228 too small to satisfy assignments! assigned_but_unused=833318005, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1392025600, 'domid': '0', 'las"
+  ],
+  [
+   "3769.906",
+   "Xen free = 706839519 too small to satisfy assignments! assigned_but_unused=751291509, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1392025600, 'domid': '0', 'las"
+  ],
+  [
+   "3769.906",
+   "Xen free = 702145301 too small to satisfy assignments! assigned_but_unused=751291509, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1392025600, 'domid': '0', 'las"
+  ],
+  [
+   "3793.015",
+   "Xen free = 742926067 too small to satisfy assignments! assigned_but_unused=723649104, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1454383104, 'domid': '0', 'las"
+  ],
+  [
+   "3803.025",
+   "Xen free = 837928101 too small to satisfy assignments! assigned_but_unused=816326989, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1454383104, 'domid': '0', 'las"
+  ],
+  [
+   "3813.038",
+   "Xen free = 756699838 too small to satisfy assignments! assigned_but_unused=769894337, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423163392, 'domid': '0', 'las"
+  ],
+  [
+   "3813.039",
+   "Xen free = 752184447 too small to satisfy assignments! assigned_but_unused=769894337, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423163392, 'domid': '0', 'las"
+  ],
+  [
+   "3828.875",
+   "slow transfer speed of 0MiB/s on the last second"
+  ]
+ ],
+ "marks": {
+  "preload_full": "t=1 n=2 list=disp6630 disp5196",
+  "use_end": "used-disp6630",
+  "refill_done": "t=3 n=2 list=disp5196 disp2279",
+  "unset_done": "t=1 n=0 list=",
+  "gone": "running_disp=0",
+  "action_end": "cpu: ticks=200 CPUUsageNSec=2010675000"
+ },
+ "preload_full": "t=1 n=2 list=disp6630 disp5196",
+ "use_end": "used-disp6630",
+ "refill_done": "t=3 n=2 list=disp5196 disp2279",
+ "unset_done": "t=1 n=0 list=",
+ "gone": "running_disp=0",
+ "availcmp-0-before": {
+  "n": 60,
+  "file_median_MiB": 24975.0,
+  "recomputed_median_MiB": 24954.0,
+  "absdiff_median_MiB": 16.0,
+  "absdiff_p90_MiB": 92.0,
+  "absdiff_max_MiB": 173,
+  "within_50MiB_frac": 0.883,
+  "file_age_median_s": 0.18,
+  "file_age_max_s": 0.48
+ },
+ "availcmp-1-full": {
+  "n": 79,
+  "file_median_MiB": 24184,
+  "recomputed_median_MiB": 24168,
+  "absdiff_median_MiB": 16,
+  "absdiff_p90_MiB": 57.4,
+  "absdiff_max_MiB": 601,
+  "within_50MiB_frac": 0.899,
+  "file_age_median_s": 0.17,
+  "file_age_max_s": 1.74
+ },
+ "availcmp-2-refilled": {
+  "n": 79,
+  "file_median_MiB": 24157,
+  "recomputed_median_MiB": 24149,
+  "absdiff_median_MiB": 16,
+  "absdiff_p90_MiB": 70.6,
+  "absdiff_max_MiB": 135,
+  "within_50MiB_frac": 0.873,
+  "file_age_median_s": 0.21,
+  "file_age_max_s": 2.9
+ },
+ "qubesd_preload_lines": [
+  "[ 3774.210067] dom0 qubesd[1581]: INFO: vm.default-dvm: Received preload event 'start' because local feature was set to '2'",
+  "[ 3774.210067] dom0 qubesd[1581]: INFO: vm.default-dvm: Preloading '2' qube(s)",
+  "[ 3774.218521] dom0 qubesd[1581]: INFO: vm.disp6630: Marking preloaded qube",
+  "[ 3774.231437] dom0 qubesd[1581]: INFO: vm.disp5196: Marking preloaded qube",
+  "[ 3781.016972] dom0 qubesd[1581]: INFO: vm.disp6630: Preload startup waiting 'qubes.WaitForRunningSystem' with '60' seconds timeout",
+  "[ 3781.503215] dom0 qubesd[1581]: INFO: vm.disp6630: Preload startup completed 'qubes.WaitForRunningSystem'",
+  "[ 3781.625857] dom0 qubesd[1581]: INFO: vm.disp6630: Preloading completed",
+  "[ 3781.626335] dom0 qubesd[1581]: INFO: vm.disp6630: Paused preloaded qube",
+  "[ 3782.679063] dom0 qubesd[1581]: INFO: vm.disp5196: Preload startup waiting 'qubes.WaitForRunningSystem' with '60' seconds timeout",
+  "[ 3782.977862] dom0 qubesd[1581]: INFO: vm.disp5196: Preload startup completed 'qubes.WaitForRunningSystem'",
+  "[ 3785.149781] dom0 qubesd[1581]: INFO: vm.disp5196: Preloading completed",
+  "[ 3785.150078] dom0 qubesd[1581]: INFO: vm.disp5196: Paused preloaded qube",
+  "[ 3815.249522] dom0 qubesd[1581]: INFO: vm.disp6630: Requesting preloaded qube",
+  "[ 3815.251063] dom0 qubesd[1581]: INFO: vm.default-dvm: Removing qube(s) from preloaded list because qube was requested: 'disp6630'",
+  "[ 3815.254806] dom0 qubesd[1581]: INFO: vm.disp6630: Unpaused preloaded qube will be marked as used",
+  "[ 3815.254867] dom0 qubesd[1581]: INFO: vm.disp6630: Using preloaded qube",
+  "[ 3815.278893] dom0 qubesd[1581]: INFO: vm.default-dvm: Received preload event 'used' for dispvm 'disp6630' with a delay of 3.0 second(s)",
+  "[ 3818.280463] dom0 qubesd[1581]: INFO: vm.default-dvm: Preloading '1' qube(s)",
+  "[ 3818.284829] dom0 qubesd[1581]: INFO: vm.disp2279: Marking preloaded qube",
+  "[ 3825.380946] dom0 qubesd[1581]: INFO: vm.disp2279: Preload startup waiting 'qubes.WaitForRunningSystem' with '60' seconds timeout",
+  "[ 3825.788338] dom0 qubesd[1581]: INFO: vm.disp2279: Preload startup completed 'qubes.WaitForRunningSystem'",
+  "[ 3828.917035] dom0 qubesd[1581]: INFO: vm.disp2279: Preloading completed",
+  "[ 3828.917667] dom0 qubesd[1581]: INFO: vm.disp2279: Paused preloaded qube",
+  "[ 3859.379868] dom0 qubesd[1581]: INFO: vm.default-dvm: Removing excess qube(s) from preloaded list because local feature was deleted: 'disp5196, disp2279'"
+ ],
+ "qubesd_not_preloading_lines": 0,
+ "whole_run": {
+  "secs": 131.61,
+  "balances": 30,
+  "balances_per_min": 13.68,
+  "target_writes": 418,
+  "meminfo_reports": 490,
+  "gap_min_s": 0.322,
+  "gap_median_s": 5.003
+ }
+}

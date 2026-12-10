@@ -1,0 +1,100 @@
+{
+ "run": "s2-patched",
+ "errors": [
+  [
+   "4007.168",
+   "Xen free = 802564991 too small to satisfy assignments! assigned_but_unused=791367944, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1350107136, 'domid': '0', 'las"
+  ]
+ ],
+ "marks": {
+  "grow_end_1": "alloc_3GiB_s=3.000 memavail_before_kB=2376556 memavail_after_kB=588880 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0",
+  "grow_end_2": "alloc_3GiB_s=3.000 memavail_before_kB=2308612 memavail_after_kB=590692 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0",
+  "grow_end_3": "alloc_3GiB_s=3.000 memavail_before_kB=2349024 memavail_after_kB=592560 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0",
+  "grow_end_4": "alloc_3GiB_s=3.000 memavail_before_kB=2380184 memavail_after_kB=591164 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0",
+  "grow_end_5": "alloc_3GiB_s=3.000 memavail_before_kB=2379956 memavail_after_kB=590908 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0",
+  "grow_end_6": "alloc_3GiB_s=3.000 memavail_before_kB=2344148 memavail_after_kB=591084 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0",
+  "action_end": "cpu: ticks=280 CPUUsageNSec=2802655000"
+ },
+ "repeats": [
+  {
+   "i": 1,
+   "alloc_3GiB_s": 3.0,
+   "pswpin": 0,
+   "pswpout": 0,
+   "oom_kill": 0,
+   "py_rc": "0",
+   "dmesg_oom_lines": "0",
+   "balances": 3,
+   "i1_target_max_MiB": 3984
+  },
+  {
+   "i": 2,
+   "alloc_3GiB_s": 3.0,
+   "pswpin": 0,
+   "pswpout": 0,
+   "oom_kill": 0,
+   "py_rc": "0",
+   "dmesg_oom_lines": "0",
+   "balances": 2,
+   "i1_target_max_MiB": 3984
+  },
+  {
+   "i": 3,
+   "alloc_3GiB_s": 3.0,
+   "pswpin": 0,
+   "pswpout": 0,
+   "oom_kill": 0,
+   "py_rc": "0",
+   "dmesg_oom_lines": "0",
+   "balances": 2,
+   "i1_target_max_MiB": 3984
+  },
+  {
+   "i": 4,
+   "alloc_3GiB_s": 3.0,
+   "pswpin": 0,
+   "pswpout": 0,
+   "oom_kill": 0,
+   "py_rc": "0",
+   "dmesg_oom_lines": "0",
+   "balances": 2,
+   "i1_target_max_MiB": 3984
+  },
+  {
+   "i": 5,
+   "alloc_3GiB_s": 3.0,
+   "pswpin": 0,
+   "pswpout": 0,
+   "oom_kill": 0,
+   "py_rc": "0",
+   "dmesg_oom_lines": "0",
+   "balances": 2,
+   "i1_target_max_MiB": 3984
+  },
+  {
+   "i": 6,
+   "alloc_3GiB_s": 3.0,
+   "pswpin": 0,
+   "pswpout": 0,
+   "oom_kill": 0,
+   "py_rc": "0",
+   "dmesg_oom_lines": "0",
+   "balances": 2,
+   "i1_target_max_MiB": 3984
+  }
+ ],
+ "pswpout_total": 0,
+ "pswpin_total": 0,
+ "oom_kill_total": 0,
+ "alloc_s_median": 3.0,
+ "alloc_s_max": 3.0,
+ "whole_run": {
+  "secs": 171.3,
+  "balances": 37,
+  "balances_per_min": 12.96,
+  "target_writes": 407,
+  "meminfo_reports": 802,
+  "gap_min_s": 0.316,
+  "gap_median_s": 5.004
+ }
+}

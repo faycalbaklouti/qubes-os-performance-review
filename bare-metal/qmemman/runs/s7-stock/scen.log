@@ -1,0 +1,20 @@
+scen start epoch=1796905849 mono=3567.970954 name=s7-stock kind=stock conf=/root/perf2bm-qm/qmemman-info.conf action=act-s7.sh 
+stopped perf2bm-qmd-s5-stock.service
+Running as unit: perf2bm-qmd-s7-stock.service; invocation ID: 5a3fa6084f7348a4ab909f4ae72ced30
+arm=s7-stock kind=stock rc=0 pid=17688 active=active stock_service=inactive mono=3568.40
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+MARK armed mono=3568.429842 wall=1796905850.187605591 
+MARK preload_set mono=3619.021113 wall=1796905900.782227741 
+MARK preload_full mono=3620.237378 wall=1796905901.996822213 t=1 n=2 list=disp9592 disp6085
+MARK use_begin mono=3660.531436 wall=1796905942.288976401 
+MARK use_end mono=3662.267630 wall=1796905944.028146597 used-disp9592
+rc=0 secs=1.666
+MARK refill_wait_begin mono=3662.290923 wall=1796905944.048549182 
+MARK refill_done mono=3665.712893 wall=1796905947.472144643 t=3 n=2 list=disp6085 disp5155
+MARK unset_begin mono=3706.422829 wall=1796905988.180641171 
+MARK unset_done mono=3707.238259 wall=1796905989.000998224 t=1 n=0 list=
+MARK gone mono=3722.375824 wall=1796906004.134014814 running_disp=0
+action rc=0
+MARK action_end mono=3722.438499 wall=1796906004.199449899 cpu: ticks=584 CPUUsageNSec=5850180000
+scen end mono=3722.980961

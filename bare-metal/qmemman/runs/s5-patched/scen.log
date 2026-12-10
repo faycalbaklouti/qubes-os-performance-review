@@ -1,0 +1,52 @@
+scen start epoch=1796905347 mono=3066.161194 name=s5-patched kind=patched conf=/root/perf2bm-qm/qmemman-debug.conf action=act-s5.sh 4
+stopped perf2bm-qmd-s9-patched.service
+Running as unit: perf2bm-qmd-s5-patched.service; invocation ID: 9935830176a14aaeb185906004e6494d
+arm=s5-patched kind=patched rc=0 pid=12035 active=active stock_service=inactive mono=3066.52
+environ: PYTHONPATH=/root/perf2bm-qm/overlay
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-debug.conf 
+MARK armed mono=3066.550674 wall=1796905348.308269913 
+MARK pvh_start_1 mono=3086.589555 wall=1796905368.349519119 
+MARK pvh_started_1 mono=3093.274621 wall=1796905375.033722186 rc=0 secs=6.631 domid=15
+MARK pvh_halted_1 mono=3098.277739 wall=1796905380.038510914 rc=0 secs=1.937
+MARK pvh_start_2 mono=3101.325021 wall=1796905383.082420315 
+MARK pvh_started_2 mono=3108.007840 wall=1796905389.766816190 rc=0 secs=6.631 domid=16
+MARK pvh_halted_2 mono=3113.269153 wall=1796905395.031218730 rc=0 secs=2.192
+MARK pvh_start_3 mono=3116.303121 wall=1796905398.060552652 
+MARK pvh_started_3 mono=3122.971519 wall=1796905404.731288298 rc=0 secs=6.618 domid=17
+MARK pvh_halted_3 mono=3128.194275 wall=1796905409.954887234 rc=0 secs=2.155
+MARK pvh_start_4 mono=3131.235673 wall=1796905412.995959340 
+MARK pvh_started_4 mono=3137.789918 wall=1796905419.549591552 rc=0 secs=6.496 domid=18
+MARK pvh_halted_4 mono=3142.911410 wall=1796905424.673602459 rc=0 secs=2.057
+MARK pvh_start_5 mono=3145.954062 wall=1796905427.720051600 
+MARK pvh_started_5 mono=3152.621326 wall=1796905434.380357318 rc=0 secs=6.594 domid=19
+MARK pvh_halted_5 mono=3157.798864 wall=1796905439.558669411 rc=0 secs=2.117
+MARK pvh_start_6 mono=3160.841605 wall=1796905442.606066809 
+MARK pvh_started_6 mono=3167.531345 wall=1796905449.290744854 rc=0 secs=6.624 domid=20
+MARK pvh_halted_6 mono=3172.808386 wall=1796905454.569180038 rc=0 secs=2.212
+MARK pvh_start_7 mono=3175.850350 wall=1796905457.607895671 
+MARK pvh_started_7 mono=3182.433174 wall=1796905464.192305220 rc=0 secs=6.531 domid=21
+MARK pvh_halted_7 mono=3187.559609 wall=1796905469.320325441 rc=0 secs=2.061
+MARK pvh_start_8 mono=3190.591944 wall=1796905472.349485386 
+MARK pvh_started_8 mono=3197.122297 wall=1796905478.881067606 rc=0 secs=6.480 domid=22
+MARK pvh_halted_8 mono=3202.344920 wall=1796905484.105549806 rc=0 secs=2.155
+MARK pvh_start_9 mono=3205.374680 wall=1796905487.132146871 
+MARK pvh_started_9 mono=3212.184281 wall=1796905493.942792597 rc=0 secs=6.751 domid=23
+MARK pvh_halted_9 mono=3217.382170 wall=1796905499.139860158 rc=0 secs=2.148
+MARK pvh_start_10 mono=3220.403519 wall=1796905502.160904129 
+MARK pvh_started_10 mono=3227.049531 wall=1796905508.808956422 rc=0 secs=6.595 domid=24
+MARK pvh_halted_10 mono=3232.364681 wall=1796905514.123149525 rc=0 secs=2.264
+MARK hvm_start_1 mono=3235.396956 wall=1796905517.154464165 
+MARK hvm_started_1 mono=3245.908174 wall=1796905527.667532137 rc=0 secs=10.450 domid=25 dm_domid=26
+MARK hvm_halted_1 mono=3251.196417 wall=1796905532.954796569 rc=0 secs=2.229
+MARK hvm_start_2 mono=3254.247826 wall=1796905536.014324486 
+MARK hvm_started_2 mono=3264.840374 wall=1796905546.599462756 rc=0 secs=10.511 domid=27 dm_domid=28
+MARK hvm_halted_2 mono=3270.173485 wall=1796905551.931236825 rc=0 secs=2.283
+MARK hvm_start_3 mono=3273.222657 wall=1796905554.980536816 
+MARK hvm_started_3 mono=3283.801327 wall=1796905565.560458701 rc=0 secs=10.508 domid=29 dm_domid=30
+MARK hvm_halted_3 mono=3289.025542 wall=1796905570.783747401 rc=0 secs=2.160
+MARK hvm_start_4 mono=3292.060541 wall=1796905573.827513934 
+MARK hvm_started_4 mono=3302.768509 wall=1796905584.527472732 rc=0 secs=10.628 domid=31 dm_domid=32
+MARK hvm_halted_4 mono=3308.016281 wall=1796905589.774310382 rc=0 secs=2.194
+action rc=0
+MARK action_end mono=3311.114282 wall=1796905592.880880691 cpu: ticks=319 CPUUsageNSec=3202628000
+scen end mono=3311.816504

@@ -1,0 +1,15 @@
+scen start epoch=1796907380 mono=5098.402514 name=s8-stock kind=stock conf=/root/perf2bm-qm/qmemman-info.conf action=act-s8.sh 
+stopped perf2bm-qmd-s8-patched.service
+Running as unit: perf2bm-qmd-s8-stock.service; invocation ID: 5e5ceecc844e43e09968a6cc2d497548
+arm=s8-stock kind=stock rc=0 pid=21156 active=active stock_service=inactive mono=5098.96
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+MARK armed mono=5098.995265 wall=1796907380.752834124 
+MARK writer_begin mono=5129.029702 wall=1796907410.795614106 
+writes=600 first_kB=185315700 last_kB=370250100 secs=60.00
+active
+MARK writer_end mono=5189.427974 wall=1796907471.188707299 
+MARK obs_end mono=5219.470296 wall=1796907501.228381634 
+action rc=0
+MARK action_end mono=5219.557481 wall=1796907501.325109688 cpu: ticks=182 CPUUsageNSec=1833052000
+scen end mono=5219.764400

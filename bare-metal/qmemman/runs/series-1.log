@@ -1,0 +1,24 @@
+== 2026-12-10T11:48:50Z window s1w1-stock start
+Running as unit: perf2bm-qmd-s1w1-stock.service; invocation ID: 5343750859d44c51a188c3178882e259
+arm=s1w1-stock kind=stock rc=0 pid=8558 active=active stock_service=inactive mono=1049.34
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+== 2026-12-10T11:53:22Z window s1w1-stock end: /root/perf2bm-qm/runs/s1w1-stock/done
+== 2026-12-10T11:53:22Z window s1w2-patched start
+stopped perf2bm-qmd-s1w1-stock.service
+Running as unit: perf2bm-qmd-s1w2-patched.service; invocation ID: 6ce736606bb7475bb202f3a4314ab8f3
+arm=s1w2-patched kind=patched rc=0 pid=8705 active=active stock_service=inactive mono=1320.85
+environ: PYTHONPATH=/root/perf2bm-qm/overlay
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+== 2026-12-10T11:57:53Z window s1w2-patched end: /root/perf2bm-qm/runs/s1w2-patched/done
+== 2026-12-10T11:57:53Z window s1w3-stock start
+stopped perf2bm-qmd-s1w2-patched.service
+Running as unit: perf2bm-qmd-s1w3-stock.service; invocation ID: b02d48523ac243fd8a776af61b72671b
+arm=s1w3-stock kind=stock rc=0 pid=8945 active=active stock_service=inactive mono=1591.79
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+== 2026-12-10T12:02:24Z window s1w3-stock end: /root/perf2bm-qm/runs/s1w3-stock/done
+SERIES_DONE 2026-12-10T12:02:24Z
+stopped perf2bm-qmd-s1w3-stock.service
+restore: qubes-qmemman=active pid=9064
+SERIES_EXIT 2026-12-10T12:02:24Z

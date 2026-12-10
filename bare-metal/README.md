@@ -1,0 +1,35 @@
+# Bare-metal runs (2026-12-10)
+
+These results come from one rented server running Qubes OS R4.3.2 directly on the hardware: Xen on bare metal, no
+nested virtualization. They are labelled **REAL HW (bare metal, rented server)**. Each directory holds one test, its
+`RESULTS.md`, its scripts and its raw logs.
+
+| Directory | What was tested |
+|---|---|
+| [`qmemman/`](qmemman/RESULTS.md) | QubesOS/qubes-core-admin#1006: qmemman rebalances surplus memory at most every 5 s. Stock -> PR -> stock twice, plus 7 of the 10 planned scenarios. |
+
+## The machine
+
+- OVH dedicated server (RISE-1): Intel Xeon E-2386G, 6 cores (Xen runs with the Qubes default `smt=off`), 32 GiB
+  DDR4 ECC, Samsung PM9A1 NVMe, Intel X550 network card, UEFI with VT-d and EPT.
+- It is a server board: no GPU (dom0's X server draws on the management controller's VGA) and no S3 suspend.
+
+## Software
+
+- Qubes OS R4.3.2 installed from the ISO. dom0 was updated on 2026-12-10 to the current and security-testing
+  repositories: Xen 4.19.6-7, dom0 kernel 6.18.64-1, qubes-core-dom0 4.3.53, qubes-gui-daemon 4.3.20.
+- Template fedora-44-xfce, updated the same day (qubes-core-agent 4.3.48, qubes-gui-agent 4.3.21). Qubes run the
+  dom0-provided kernel 6.18.64-1.
+
+## Differences from a normal installation
+
+- No disk encryption.
+- No sys-net, sys-firewall or sys-usb: the network card stays in dom0, so the qubes have no network.
+- NetworkManager and sshd run in dom0 with root login by key, a serial console is enabled, and lightdm logs the user
+  in automatically.
+
+## Notes on the files
+
+- Addresses and names of the server, its management controller and the lab machines that drove the tests are
+  replaced by placeholders such as `<server-net>`, `<bmc>` and `<aws-host>`.
+- Files over 128 KB are in each directory's `raw-large.tar.xz`, at the same paths; `LARGE-FILES.md` lists them.

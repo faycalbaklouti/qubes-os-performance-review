@@ -1,0 +1,31 @@
+# fetch.sh output during the lane: each tarball was made in dom0, its sha256 taken there, copied to AWS and hashed
+# again; "OK" means both hashes were equal (fetch.sh prints SHA_MISMATCH otherwise). Times are UTC.
+# ~12:20 core windows
+s1w1-stock sha256=439945912bc53335f55c23c6a8d2d293f50f2258a6e781430d1a2a3dc67d88df OK
+s1w2-patched sha256=b4b0d6b90a8694d64439b16d02307a70fae54f4c7d5d58e2081234bfb2c816ac OK
+s1w3-stock sha256=a33a1ac65002c916417e3b710cd91f75d6af0a2e59527fdb6fd49319829d2e74 OK
+s2w1-stock sha256=8396fba1a83d88f3627f193bd34b4fa0ced16a50d28869ea303a7807db63b38c OK
+s2w2-patched sha256=7f77734c4339beb62d27c258874728b1e97d267b37bcaedc844e6a66cc06f0b7 OK
+s2w3-stock sha256=01da29183cb961536c18aa5ccc683c27259d7d20a65b1900be78c146b5d6ab3f OK
+guest-core sha256=630bba7274fc2af85b11260cf60a5efb8661c1ef4df916c87d3d4b9985545557 OK
+# ~13:07 phase A and B scenarios
+s9-stock sha256=6a2f1dbfcff95c04a3d2e43908cd00e76699b4bcc7b0508692124a107be96ba2 OK
+s9-patched sha256=b34f3834250973b515d30b907bdaf577cc0e61fd1178ebbd4c3620fb77827f56 OK
+s5-patched sha256=c4d4c40901d67e698ab14ecac8cc27d037c74621ddb764689073dce35a5ebcac OK
+s5-stock sha256=4681a8b43fbc5bed756a6530a355ef52a256c36a7da66e7ea8b52a33d9eb3e96 OK
+s7-stock sha256=2842c04a367d5ca27ab05418fa082e46bd73682709449f588bf039f6bb03d062 OK
+s7-patched sha256=2189f1ea4e3f69a7cdb688116851d70a0e4479068400735f9fd7c25cd1fe28cb OK
+s2-patched sha256=2a808a60ef4ad27a2af99e76154177e899fca664bdc0b087918a3c96ac569bb5 OK
+s2-stock sha256=e2c753922408d3d28cf9fcc369b40a70a6b86e0ae992c5f6eab246fae4647575 OK
+s1-stock sha256=99f5c7eb1e1a147828053dd6770ce92fbfae37ab5ad655569a11a3fcf54dc5a8 OK
+s1-patched sha256=074cb86323ca97e4047f512fe7dcfba0eadd5776595c59081186ffe2c89ecbfe OK
+s8-patched sha256=e285c62f20a3d2495030431cd537eb85baf2d829372b3542bf38366e77d5094b OK
+s8-stock sha256=d2876c3d9c3416e539fb2f0c44e5b2f0a0d9b23828c1c423e2a707c2792b49ec OK
+s4-stock sha256=f19f24cb634f81b992f46041dc1fd94f73a5da20e126a7dbfaa500cfa339bb37 OK
+s4-patched sha256=b775d0151638236ddc50fe036a49575fc8e7b579bdadf5963f16328dfc3a0321 OK
+guest-phaseB sha256=59faa63faed9d88fb45388260045a24bed87da1e2cc09feacff84a8d198a014f OK
+# ~13:27 scenario 8 again
+s8b-stock sha256=c46306fa27cd6d93f5e55108cd6196c3a095bf9b2ae2733c1c89da990f291079 OK
+s8b-patched sha256=a413aa47849f026b23ee7f436082bd0642977c8b1719905c33a506b376acf732 OK
+# ~13:30 final copy of the dom0 lane directory (final-fetch.sh)
+final/dom0-perf2bm-qm-final.tgz sha256=71800d0ca6f93a2ed4715a3f5c7ca6895e604598f6c515f2a5a3a68fe20d93ca OK

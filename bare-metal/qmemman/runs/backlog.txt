@@ -1,0 +1,39 @@
+## 1. stock core windows (INFO), reports written in [T0, T1)
+s1w1-stock    offset 14 (best 3 offset/violations [(14, 0), (13, 897), (2, 1072)]); negative waits 0 | written 2510, handled 2513, still queued at the end 4, handled after the journal ends 0 | wait n=2510 median 3.622 p90 10.671 max 13.300; over 1 s: 2147 | idle 0.6 s of 240.1 s
+s1w3-stock    offset 13 (best 3 offset/violations [(13, 0), (12, 888), (86, 1003)]); negative waits 0 | written 2526, handled 2315, still queued at the end 285, handled after the journal ends 282 | wait n=2244 median 17.049 p90 25.853 max 27.714; over 1 s: 2205 | idle 0.0 s of 240.1 s
+s2w1-stock    offset 13 (best 3 offset/violations [(13, 0), (12, 834), (84, 983)]); negative waits 0 | written 2539, handled 2554, still queued at the end 16, handled after the journal ends 13 | wait n=2526 median 11.950 p90 22.852 max 25.290; over 1 s: 2478 | idle 0.1 s of 240.1 s
+s2w3-stock    offset 13 (best 3 offset/violations [(13, 0), (12, 867), (79, 1022)]); negative waits 0 | written 2533, handled 2458, still queued at the end 127, handled after the journal ends 121 | wait n=2412 median 10.886 p90 18.707 max 20.913; over 1 s: 2379 | idle 0.2 s of 240.1 s
+## 2. patched core windows (INFO): idle time only (the timer adds handled lines, no FIFO match)
+s1w2-patched  idle 220.4 s of 240.1 s (91.8%)
+s2w2-patched  idle 220.7 s of 240.1 s (91.9%)
+## 3. scenario 5 (DEBUG), per qube, reports written in [armed, action_end]
+s5-stock    wait n=2340 median 11.272 p90 33.779 max 41.512; over 1 s: 2244; over 3 s: 2064; over 1 s while a memory request held the lock: 1656 of 2244
+s5-patched  wait n=1032 median 0.000 p90 0.236 max 1.952; over 1 s: 34; over 3 s: 0; over 1 s while a memory request held the lock: 34 of 34
+## 4. scenario 2 stock (INFO), reports written during each grow-and-hold
+s2-stock      offset 13 (best 3 offset/violations [(13, 0), (12, 629), (89, 735)]); negative waits 0 | written 2287, handled 2283, still queued at the end 11, handled after the journal ends 8 | wait n=2279 median 6.557 p90 13.745 max 15.554; over 1 s: 2015 | idle 1.1 s of 193.2 s
+  repeat 1: all reports n=136 median 2.327 p90 3.285 max 3.450; over 1 s: 95 | i1's reports: min 0.65 median 3.10 max 3.39
+  repeat 2: all reports n=137 median 5.695 p90 7.252 max 7.676; over 1 s: 137 | i1's reports: min 4.87 median 6.63 max 7.64
+  repeat 3: all reports n=137 median 9.903 p90 10.439 max 10.785; over 1 s: 137 | i1's reports: min 9.21 median 9.81 max 10.79
+  repeat 4: all reports n=125 median 13.900 p90 15.206 max 15.500; over 1 s: 125 | i1's reports: min 13.71 median 14.25 max 15.48
+  repeat 5: all reports n=132 median 10.000 p90 10.826 max 11.629; over 1 s: 132 | i1's reports: min 9.38 median 10.03 max 11.31
+  repeat 6: all reports n=133 median 0.719 p90 1.671 max 1.823; over 1 s: 47 | i1's reports: min 0.12 median 1.36 max 1.79
+## 5. stock daemon at DEBUG and INFO: applied balances per minute, time per applied balance, CPU
+  s9-stock   DEBUG before restart 20.0 s: 323.3 applied balances per minute, time per applied balance median 0.111 s, CPU 4.4%
+  s9-stock   DEBUG after restart  45.1 s: 303.2 applied balances per minute, time per applied balance median 0.112 s, CPU 4.1%
+  s5-stock   DEBUG run            234.2 s: 299.2 applied balances per minute, time per applied balance median 0.110 s, CPU 3.5%
+  s7-stock   INFO  run            134.0 s: 311.2 applied balances per minute, time per applied balance median 0.112 s, CPU 3.8%
+  s2-stock   INFO  run            173.2 s: 312.4 applied balances per minute, time per applied balance median 0.112 s, CPU 3.8%
+  s1w1-stock INFO  window         240.1 s: 320.7 applied balances per minute, time per applied balance median 0.112 s, CPU 3.7%
+  s1w3-stock INFO  window         240.1 s: 302.2 applied balances per minute, time per applied balance median 0.112 s, CPU 3.7%
+  s2w1-stock INFO  window         240.1 s: 300.7 applied balances per minute, time per applied balance median 0.112 s, CPU 3.7%
+  s2w3-stock INFO  window         240.1 s: 303.2 applied balances per minute, time per applied balance median 0.112 s, CPU 3.6%
+## 6. guest xen-balloon CPU ticks per second, all 10 qubes (runs/guest-phaseB, clock offsets applied)
+  stock service, WARNING, churn: between series 1 and 2       17.0 s:  237.9 ticks/s
+  stock service, WARNING, churn: after series 2, before prep  20.0 s:  226.4 ticks/s
+  stock service, WARNING, churn: after prep, before phase A   57.0 s:  235.5 ticks/s
+  s1w1-stock INFO window                                     240.1 s:  229.8 ticks/s
+  s1w2-patched INFO window                                   240.1 s:   25.4 ticks/s
+  s1w3-stock INFO window                                     240.1 s:  234.6 ticks/s
+  s2w1-stock INFO window                                     240.1 s:  232.9 ticks/s
+  s2w2-patched INFO window                                   240.1 s:   24.8 ticks/s
+  s2w3-stock INFO window                                     240.1 s:  237.8 ticks/s

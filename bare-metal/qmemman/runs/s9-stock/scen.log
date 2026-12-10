@@ -1,0 +1,12 @@
+scen start epoch=1796905194 mono=2913.188315 name=s9-stock kind=stock conf=/root/perf2bm-qm/qmemman-debug.conf action=act-s9.sh 
+Running as unit: perf2bm-qmd-s9-stock.service; invocation ID: 910dbe34afce4ebea78f4789862318c1
+arm=s9-stock kind=stock rc=0 pid=11104 active=active stock_service=inactive mono=2913.57
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-debug.conf 
+MARK armed mono=2913.602774 wall=1796905195.362160058 
+MARK restart_begin mono=2943.648391 wall=1796905225.405863997 old_pid=11104
+MARK restart_end mono=2943.850182 wall=1796905225.608462262 rc=0 new_pid=11392 active=active
+MARK obs_end mono=2988.962184 wall=1796905270.720522220 qmemmand_processes=1 pids=11392 
+action rc=0
+MARK action_end mono=2989.018210 wall=1796905270.776694399 cpu: ticks=185 CPUUsageNSec=1863799000
+scen end mono=2989.592308

@@ -1,0 +1,11 @@
+# 2026-12-10T13:28:54Z d0run 12-probe-i1-i4 script_sha256=346bf3469839163965ed5eca4ff1fcfd1ac4cdd27aa631132c9fde2df23fb978
+== memory-block probe (stock daemon running, churn stopped)
+-- perf2bm-qm-i1 target=2669409 hotplug-max=4096000 static-max=2685793
+block_size=8000000 blocks=32 online=32
+MemTotal: 2608484 kB MemFree: 2278960 kB MemAvailable: 2356292 kB Buffers: 10604 kB Cached: 69884 kB SwapTotal: 1396728 kB SwapFree: 1343652 kB Shmem: 764 kB PageTables: 6272 kB 
+min_free_kbytes=2350 meminfo-writer: { path=/usr/bin/meminfo-writer ; argv[]=/usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid ; ignore_errors=no ; start_time=[Thu 2026-12-10 11:46:50 UTC] ; stop_time=[Thu 2026-12-10 11:46:50 
+-- perf2bm-qm-i4 target=2710869 hotplug-max=4096000 static-max=2727253
+block_size=8000000 blocks=32 online=32
+MemTotal: 2649944 kB MemFree: 2048116 kB MemAvailable: 2326520 kB Buffers: 22072 kB Cached: 284048 kB SwapTotal: 1396728 kB SwapFree: 1371756 kB Shmem: 840 kB PageTables: 6292 kB 
+min_free_kbytes=7737 meminfo-writer: { path=/usr/bin/meminfo-writer ; argv[]=/usr/bin/meminfo-writer 30000 100000 /run/meminfo-writer.pid ; ignore_errors=no ; start_time=[Thu 2026-12-10 11:47:09 UTC] ; stop_time=[Thu 2026-12-10 11:47:09 
+# rc=0 end=2026-12-10T13:28:57Z

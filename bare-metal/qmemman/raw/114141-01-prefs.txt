@@ -1,0 +1,197 @@
+# 2026-12-10T11:41:41Z d0run 01-prefs script_sha256=360a6db82c146cba0a164bea3d97a1de528d887e48c89d884227f78583ce0310
+#!/bin/bash
+set -euo pipefail
+T=${1:-fedora-44-xfce}
+install -d -m 0700 /root/perf2bm
+install -m 0755 /root/perf2bm/qubes.UpdatesProxy /etc/qubes-rpc/qubes.UpdatesProxy
+cat > /etc/qubes/policy.d/10-perf2bm-lab-updates.policy <<'EOF'
+qubes.UpdatesProxy * @type:TemplateVM @default allow target=dom0
+EOF
+systemd-run --unit=perf2bm-updproxy --collect -p StandardOutput=file:/root/perf2bm/updproxy.log -p StandardError=file:/root/perf2bm/updproxy.log python3 /root/perf2bm/lab-updates-proxy.py
+sleep 2
+systemctl is-active perf2bm-updproxy
+rc=0
+qvm-run -u root -p "$T" 'dnf -y --refresh --enablerepo=qubes-vm-r4.3-security-testing upgrade' > /root/perf2bm/template-update-$T.log 2>&1 || rc=$?
+tail -n 8 /root/perf2bm/template-update-$T.log
+qvm-run -u root -p "$T" 'rpm -q qubes-gui-agent qubes-core-agent qubes-core-qrexec-vm kernel 2>/dev/null; dnf -q repolist --enabled 2>/dev/null | head -12' || :
+qvm-shutdown --wait "$T"
+systemctl stop perf2bm-updproxy || :
+rm -f /etc/qubes/policy.d/10-perf2bm-lab-updates.policy /etc/qubes-rpc/qubes.UpdatesProxy
+echo "proxy requests: $(grep -c -E '^(CONNECT|GET)' /root/perf2bm/updproxy.log || true)"
+echo "TEMPLATE_UPDATE_RC=$rc"
+
+15:Upgrading:
+892:Transaction Summary:
+== prefs
+check_updates_vm          D  True
+clockvm                   D  None
+default_audiovm           D  dom0
+default_dispvm            -  default-dvm
+default_guivm             D  dom0
+default_kernel            -  6.18.64-1.fc41
+default_netvm             D  None
+default_pool              -  vm-pool
+default_pool_kernel       -  linux-kernel
+default_pool_private      D  vm-pool
+default_pool_root         D  vm-pool
+default_pool_volatile     D  vm-pool
+default_qrexec_timeout    D  60
+default_shutdown_timeout  D  60
+default_template          -  fedora-44-xfce
+management_dispvm         D  None
+stats_interval            D  3
+updatevm                  D  None
+== default-dvm
+egrep: warning: egrep is obsolescent; using grep -E
+kernel                D  6.18.64-1.fc41
+label                 -  red
+maxmem                D  4000
+memory                D  400
+netvm                 D  None
+template              -  fedora-44-xfce
+template_for_dispvms  -  True
+vcpus                 D  2
+virt_mode             D  pvh
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+== template
+egrep: warning: egrep is obsolescent; using grep -E
+kernel                  D  6.18.64-1.fc41
+maxmem                  D  4000
+memory                  D  400
+vcpus                   D  2
+virt_mode               D  pvh
+default-menu-items                          qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+menu-items                                  qubes-run-terminal.desktop org.mageia.dnfdragora.desktop xfce-settings-manager.desktop
+netvm-menu-items                            qubes-run-terminal.desktop
+selinux                                     1
+qrexec                                      1
+os                                          Linux
+supported-rpc.qubes.RegisterBackupLocation  1
+supported-rpc.qubes.ShowInTerminal          1
+supported-rpc.qubes.WaitForRunningSystem    1
+supported-rpc.qubes.SelectFile              1
+supported-rpc.qubes.SyncAppMenus            1
+supported-rpc.qubes.VMExec                  1
+supported-rpc.qubes.SaltLinuxVM             1
+supported-rpc.qubes.USBAttach               1
+supported-rpc.qubes.ResizeDisk              1
+supported-rpc.qubes.WaitForNetworkUplink    1
+supported-rpc.qubes.RestoreById             1
+supported-rpc.qubes.SuspendPost             1
+supported-rpc.qubes.VMExecGUI               1
+supported-rpc.qubes.SetDateTime             1
+supported-rpc.qubes.DetachPciDevice         1
+supported-rpc.qubes.Filecopy                1
+supported-rpc.qubes.SuspendPre              1
+supported-rpc.qubes.UpdateAppMenusFor       1
+supported-rpc.qubes.TemplateDownload        1
+supported-rpc.qubes.OpenInVM                1
+supported-rpc.qubes.Backup                  1
+supported-rpc.qubes.StartApp                1
+supported-rpc.qubes.PostInstall             1
+supported-rpc.qubes.SelectDirectory         1
+supported-rpc.qubes.RemoveAppMenusFor       1
+supported-rpc.qubes.GetDate                 1
+supported-rpc.qubes.GpgImportKey            1
+supported-rpc.qubes.VMShell                 1
+supported-rpc.qubes.USBDetach               1
+supported-rpc.qubes.PdfConvert              1
+supported-rpc.qubes.SetMonitorLayout        1
+supported-rpc.qubes.TemplateSearch          1
+supported-rpc.qubes.GetAppmenus             1
+supported-rpc.qubes.WaitForSession          1
+supported-rpc.qubes.VMRootExec              1
+supported-rpc.qubes.OpenURL                 1
+supported-rpc.qubes.SuspendPostAll          1
+supported-rpc.qubes.Restore                 1
+supported-rpc.qubes.VMRootShell             1
+supported-rpc.qubes.USB                     1
+supported-rpc.qubes.GetImageRGBA            1
+supported-rpc.qubes.GuiVMSession            1
+supported-rpc.qubes.Gpg                     1
+supported-rpc.qubes.InstallUpdatesGUI       1
+supported-rpc.qubes.SuspendPreAll           1
+supported-service.qubes-update-check        1
+supported-service.network-manager           1
+supported-service.minimal-netvm             1
+supported-service.pipewire                  1
+supported-service.gui-agent-clipboard-wipe  1
+supported-service.guivm-gui-agent           1
+supported-service.cups                      1
+supported-service.qubes-network             1
+supported-service.no-qubesincoming-cleanup  1
+supported-service.clocksync                 1
+supported-service.updates-proxy-setup       1
+supported-service.blueman                   1
+supported-service.minimal-usbvm             1
+supported-service.meminfo-writer            1
+supported-service.qubes-updates-proxy       1
+supported-service.qubes-firewall            1
+supported-service.modem-manager             1
+supported-feature.memory-hotplug            1
+supported-feature.keyboard-layout           1
+os-distribution                             fedora
+os-version                                  44
+os-eol                                      2027-05-19
+qubes-agent-version                         4.3
+gui                                         1
+qubes-firewall                              1
+vmexec                                      1
+template-name                               fedora-44-xfce
+template-epoch                              0
+template-version                            4.3.0
+template-release                            202609140233
+template-reponame                           @commandline
+template-buildtime                          2026-09-14 03:00:20
+template-installtime                        2026-12-10 11:14:02
+template-license                            GPLv3+
+template-url                                http://www.qubes-os.org
+template-summary                            Qubes OS template for fedora-44-xfce
+template-description                        Qubes OS template for fedora-44-xfce.
+updates-available                           
+last-updates-check                          2026-12-10 11:35:06
+== dom0 features
+6.18.51-1.fc41
+6.18.64-1.fc41
+appviewer.lock
+block-slave-cache-dm-0
+block-slave-cache-dm-1
+block-slave-cache-dm-2
+block-slave-cache-dm-3
+block-slave-cache-dm-4
+device-agent.GUI
+empty
+guid-booting.1
+icon-receiver.sock
+policy-agent.sock
+policy.d
+policy.sock
+qmemman-avail-mem
+qmemman.sock
+qubesdb.dom0.pid
+qubesdb.dom0.ro.sock
+qubesdb.dom0.sock
+qubesdb.ro.sock
+qubesdb.sock
+rpc-config
+shm.id.0
+xl-lock
+31932484964
+NAME          DRIVER
+varlibqubes   file
+linux-kernel  linux-kernel
+vm-pool       lvm_thin
+  LV                                        VG         Attr       LSize   Pool      Origin                                    Data%  Meta%  Move Log Cpy%Sync Convert
+  root                                      qubes_dom0 Vwi-aotz--  40.00g root-pool                                           30.95                                  
+  root-pool                                 qubes_dom0 twi-aotz--  40.00g                                                     30.95  15.72                           
+  swap                                      qubes_dom0 -wi-ao----   8.00g                                                                                            
+  vm-default-dvm-private                    qubes_dom0 Vwi-a-tz--   2.00g vm-pool                                             0.00                                   
+  vm-fedora-44-xfce-private                 qubes_dom0 Vwi-a-tz--   2.00g vm-pool   vm-fedora-44-xfce-private-1796902518-back 4.91                                   
+  vm-fedora-44-xfce-private-1796901241-back qubes_dom0 Vwi-a-tz--   2.00g vm-pool                                             0.00                                   
+  vm-fedora-44-xfce-private-1796902518-back qubes_dom0 Vwi-a-tz--   2.00g vm-pool   vm-fedora-44-xfce-private-1796901241-back 4.91                                   
+  vm-fedora-44-xfce-root                    qubes_dom0 Vwi-a-tz--  20.00g vm-pool   vm-fedora-44-xfce-root-1796902518-back    31.38                                  
+  vm-fedora-44-xfce-root-1796901241-back    qubes_dom0 Vwi-a-tz--  20.00g vm-pool                                             27.89                                  
+  vm-fedora-44-xfce-root-1796902518-back    qubes_dom0 Vwi-a-tz--  20.00g vm-pool   vm-fedora-44-xfce-root-1796901241-back    27.94                                  
+  vm-pool                                   qubes_dom0 twi-aotz-- 384.27g                                                     2.44   11.59                           
+# rc=0 end=2026-12-10T11:41:45Z

@@ -1,0 +1,14 @@
+===== s9-stock processed reports 607
+  lag s: median 0.456 p90 1.177 p99 1.922 max 2.535; over 1 s: 89; over 3 s: 0
+===== s9-patched processed reports 244
+  lag s: median 0.001 p90 0.001 p99 0.400 max 0.602; over 1 s: 0; over 3 s: 0
+===== s5-stock processed reports 2310
+  lag s: median 0.449 p90 1.248 p99 4.023 max 23.498; over 1 s: 324; over 3 s: 35
+  memory requests (do_balloon/do_balloon_dom until client disconnect): 14, lock held median 1.327 max 1.710 s; reports over 1 s that waited while one held the lock: 61 of 324
+  pvh: first real meminfo -> first target set by the daemon (s): [None, None, 4.402, None, 0.36, 0.826, None, 3.259, None, None]
+  hvm: first real meminfo -> first target set by the daemon (s): [None, None, None, None]
+===== s5-patched processed reports 1023
+  lag s: median 0.001 p90 0.235 p99 1.367 max 1.952; over 1 s: 28; over 3 s: 0
+  memory requests (do_balloon/do_balloon_dom until client disconnect): 14, lock held median 1.263 max 1.621 s; reports over 1 s that waited while one held the lock: 28 of 28
+  pvh: first real meminfo -> first target set by the daemon (s): [0.215, 0.423, 0.42, 0.421, 0.421, 0.424, 0.311, 0.421, 0.571, 0.415]
+  hvm: first real meminfo -> first target set by the daemon (s): [0.328, 0.431, 0.318, 0.318]

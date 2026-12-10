@@ -1,0 +1,8 @@
+MainPID=9281
+ExecMainStartTimestampMonotonic=2153940772
+Id=perf2bm-qmd-s2w2-patched.service
+ActiveState=active
+SubState=running
+inactive
+PYTHONPATH=/root/perf2bm-qm/overlay
+/usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 

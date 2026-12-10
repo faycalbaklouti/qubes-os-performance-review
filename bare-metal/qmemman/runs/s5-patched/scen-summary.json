@@ -1,0 +1,309 @@
+{
+ "run": "s5-patched",
+ "errors": [
+  [
+   "3088.308",
+   "Xen free = 839143314 too small to satisfy assignments! assigned_but_unused=837534802, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1303289856, 'domid': '0', 'las"
+  ],
+  [
+   "3088.320",
+   "Xen free = 683409071 too small to satisfy assignments! assigned_but_unused=732169298, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1303289856, 'domid': '0', 'las"
+  ],
+  [
+   "3088.321",
+   "Xen free = 677690659 too small to satisfy assignments! assigned_but_unused=732169298, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1303289856, 'domid': '0', 'las"
+  ],
+  [
+   "3133.281",
+   "Xen free = 862963931 too small to satisfy assignments! assigned_but_unused=861914795, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1420713984, 'domid': '0', 'las"
+  ],
+  [
+   "3133.289",
+   "Xen free = 789453694 too small to satisfy assignments! assigned_but_unused=771671723, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1420713984, 'domid': '0', 'las"
+  ],
+  [
+   "3133.290",
+   "Xen free = 786060039 too small to satisfy assignments! assigned_but_unused=771671723, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1420713984, 'domid': '0', 'las"
+  ],
+  [
+   "3177.834",
+   "Xen free = 835131891 too small to satisfy assignments! assigned_but_unused=812747476, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1375150080, 'domid': '0', 'las"
+  ],
+  [
+   "3177.848",
+   "Xen free = 688794213 too small to satisfy assignments! assigned_but_unused=742890196, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1375150080, 'domid': '0', 'las"
+  ],
+  [
+   "3177.848",
+   "Xen free = 683803304 too small to satisfy assignments! assigned_but_unused=742890196, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1375150080, 'domid': '0', 'las"
+  ],
+  [
+   "3251.217",
+   "Xen free = 979819481 too small to satisfy assignments! assigned_but_unused=955895671, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1338753024, 'domid': '0', 'las"
+  ],
+  [
+   "3280.357",
+   "Xen free = 632012462 too small to satisfy assignments! assigned_but_unused=622112907, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1395884032, 'domid': '0', 'las"
+  ]
+ ],
+ "marks": {
+  "pvh_started_1": "rc=0 secs=6.631 domid=15",
+  "pvh_halted_1": "rc=0 secs=1.937",
+  "pvh_started_2": "rc=0 secs=6.631 domid=16",
+  "pvh_halted_2": "rc=0 secs=2.192",
+  "pvh_started_3": "rc=0 secs=6.618 domid=17",
+  "pvh_halted_3": "rc=0 secs=2.155",
+  "pvh_started_4": "rc=0 secs=6.496 domid=18",
+  "pvh_halted_4": "rc=0 secs=2.057",
+  "pvh_started_5": "rc=0 secs=6.594 domid=19",
+  "pvh_halted_5": "rc=0 secs=2.117",
+  "pvh_started_6": "rc=0 secs=6.624 domid=20",
+  "pvh_halted_6": "rc=0 secs=2.212",
+  "pvh_started_7": "rc=0 secs=6.531 domid=21",
+  "pvh_halted_7": "rc=0 secs=2.061",
+  "pvh_started_8": "rc=0 secs=6.480 domid=22",
+  "pvh_halted_8": "rc=0 secs=2.155",
+  "pvh_started_9": "rc=0 secs=6.751 domid=23",
+  "pvh_halted_9": "rc=0 secs=2.148",
+  "pvh_started_10": "rc=0 secs=6.595 domid=24",
+  "pvh_halted_10": "rc=0 secs=2.264",
+  "hvm_started_1": "rc=0 secs=10.450 domid=25 dm_domid=26",
+  "hvm_halted_1": "rc=0 secs=2.229",
+  "hvm_started_2": "rc=0 secs=10.511 domid=27 dm_domid=28",
+  "hvm_halted_2": "rc=0 secs=2.283",
+  "hvm_started_3": "rc=0 secs=10.508 domid=29 dm_domid=30",
+  "hvm_halted_3": "rc=0 secs=2.160",
+  "hvm_started_4": "rc=0 secs=10.628 domid=31 dm_domid=32",
+  "hvm_halted_4": "rc=0 secs=2.194",
+  "action_end": "cpu: ticks=319 CPUUsageNSec=3202628000"
+ },
+ "pvh": {
+  "runs": [
+   {
+    "i": 1,
+    "rc": "0",
+    "secs": 6.631,
+    "domid": "15",
+    "dm_domid": null,
+    "mem_request_s": 1.253,
+    "postponed_lines_during_start": 26,
+    "first_meminfo_to_first_target_s": 5.456,
+    "postponed_between_first_meminfo_and_target": 25,
+    "timer_runs_start_to_10s_after": 1,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=1.937"
+   },
+   {
+    "i": 2,
+    "rc": "0",
+    "secs": 6.631,
+    "domid": "16",
+    "dm_domid": null,
+    "mem_request_s": 1.285,
+    "postponed_lines_during_start": 34,
+    "first_meminfo_to_first_target_s": 5.655,
+    "postponed_between_first_meminfo_and_target": 24,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.192"
+   },
+   {
+    "i": 3,
+    "rc": "0",
+    "secs": 6.618,
+    "domid": "17",
+    "dm_domid": null,
+    "mem_request_s": 1.271,
+    "postponed_lines_during_start": 24,
+    "first_meminfo_to_first_target_s": 5.666,
+    "postponed_between_first_meminfo_and_target": 14,
+    "timer_runs_start_to_10s_after": 3,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.155"
+   },
+   {
+    "i": 4,
+    "rc": "0",
+    "secs": 6.496,
+    "domid": "18",
+    "dm_domid": null,
+    "mem_request_s": 1.253,
+    "postponed_lines_during_start": 25,
+    "first_meminfo_to_first_target_s": 5.505,
+    "postponed_between_first_meminfo_and_target": 15,
+    "timer_runs_start_to_10s_after": 3,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.057"
+   },
+   {
+    "i": 5,
+    "rc": "0",
+    "secs": 6.594,
+    "domid": "19",
+    "dm_domid": null,
+    "mem_request_s": 1.204,
+    "postponed_lines_during_start": 30,
+    "first_meminfo_to_first_target_s": 5.648,
+    "postponed_between_first_meminfo_and_target": 22,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.117"
+   },
+   {
+    "i": 6,
+    "rc": "0",
+    "secs": 6.624,
+    "domid": "20",
+    "dm_domid": null,
+    "mem_request_s": 1.292,
+    "postponed_lines_during_start": 25,
+    "first_meminfo_to_first_target_s": 5.666,
+    "postponed_between_first_meminfo_and_target": 15,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.212"
+   },
+   {
+    "i": 7,
+    "rc": "0",
+    "secs": 6.531,
+    "domid": "21",
+    "dm_domid": null,
+    "mem_request_s": 1.217,
+    "postponed_lines_during_start": 24,
+    "first_meminfo_to_first_target_s": 5.544,
+    "postponed_between_first_meminfo_and_target": 17,
+    "timer_runs_start_to_10s_after": 3,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.061"
+   },
+   {
+    "i": 8,
+    "rc": "0",
+    "secs": 6.48,
+    "domid": "22",
+    "dm_domid": null,
+    "mem_request_s": 1.206,
+    "postponed_lines_during_start": 22,
+    "first_meminfo_to_first_target_s": 5.605,
+    "postponed_between_first_meminfo_and_target": 15,
+    "timer_runs_start_to_10s_after": 3,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.155"
+   },
+   {
+    "i": 9,
+    "rc": "0",
+    "secs": 6.751,
+    "domid": "23",
+    "dm_domid": null,
+    "mem_request_s": 1.186,
+    "postponed_lines_during_start": 26,
+    "first_meminfo_to_first_target_s": 6.073,
+    "postponed_between_first_meminfo_and_target": 17,
+    "timer_runs_start_to_10s_after": 3,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.148"
+   },
+   {
+    "i": 10,
+    "rc": "0",
+    "secs": 6.595,
+    "domid": "24",
+    "dm_domid": null,
+    "mem_request_s": 1.254,
+    "postponed_lines_during_start": 26,
+    "first_meminfo_to_first_target_s": 5.667,
+    "postponed_between_first_meminfo_and_target": 15,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.264"
+   }
+  ],
+  "ok": 10,
+  "n": 10,
+  "secs_median": 6.607,
+  "secs_min": 6.48,
+  "secs_max": 6.751,
+  "mem_request_s_median": 1.253
+ },
+ "hvm": {
+  "runs": [
+   {
+    "i": 1,
+    "rc": "0",
+    "secs": 10.45,
+    "domid": "25",
+    "dm_domid": "26",
+    "mem_request_s": 1.614,
+    "postponed_lines_during_start": 29,
+    "first_meminfo_to_first_target_s": 9.08,
+    "postponed_between_first_meminfo_and_target": 28,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 1,
+    "halt": "rc=0 secs=2.229"
+   },
+   {
+    "i": 2,
+    "rc": "0",
+    "secs": 10.511,
+    "domid": "27",
+    "dm_domid": "28",
+    "mem_request_s": 1.612,
+    "postponed_lines_during_start": 42,
+    "first_meminfo_to_first_target_s": 9.19,
+    "postponed_between_first_meminfo_and_target": 40,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.283"
+   },
+   {
+    "i": 3,
+    "rc": "0",
+    "secs": 10.508,
+    "domid": "29",
+    "dm_domid": "30",
+    "mem_request_s": 1.612,
+    "postponed_lines_during_start": 44,
+    "first_meminfo_to_first_target_s": 9.015,
+    "postponed_between_first_meminfo_and_target": 43,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.160"
+   },
+   {
+    "i": 4,
+    "rc": "0",
+    "secs": 10.628,
+    "domid": "31",
+    "dm_domid": "32",
+    "mem_request_s": 1.621,
+    "postponed_lines_during_start": 48,
+    "first_meminfo_to_first_target_s": 9.191,
+    "postponed_between_first_meminfo_and_target": 46,
+    "timer_runs_start_to_10s_after": 2,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.194"
+   }
+  ],
+  "ok": 4,
+  "n": 4,
+  "secs_median": 10.509,
+  "secs_min": 10.45,
+  "secs_max": 10.628,
+  "mem_request_s_median": 1.613
+ },
+ "whole_run": {
+  "secs": 224.56,
+  "balances": 50,
+  "balances_per_min": 13.36,
+  "target_writes": 718,
+  "meminfo_reports": 998,
+  "gap_min_s": 0.329,
+  "gap_median_s": 5.002
+ },
+ "timer_runs_total": 28,
+ "timer_runs_not_applied": 1,
+ "longest_run_of_timer_runs_without_balance": 1,
+ "postponed_lines_total": 1013
+}

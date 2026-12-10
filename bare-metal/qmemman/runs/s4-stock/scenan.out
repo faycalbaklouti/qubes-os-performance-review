@@ -1,0 +1,75 @@
+{
+ "run": "s4-stock",
+ "errors": [
+  [
+   "5317.288",
+   "Xen free = 1835918881 too small to satisfy assignments! assigned_but_unused=1816901811, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1393807360, 'domid': '0', 'l"
+  ],
+  [
+   "5317.288",
+   "Xen free = 1831639217 too small to satisfy assignments! assigned_but_unused=1816901811, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1393807360, 'domid': '0', 'l"
+  ]
+ ],
+ "marks": {
+  "shutdown_begin_1": "domid=10",
+  "halted_1": "rc=0 secs=2.186",
+  "started_1": "rc=0 secs=6.871 domid=57",
+  "shutdown_begin_2": "domid=57",
+  "halted_2": "rc=0 secs=2.147",
+  "started_2": "rc=0 secs=6.630 domid=58",
+  "shutdown_begin_3": "domid=58",
+  "halted_3": "rc=0 secs=2.217",
+  "started_3": "rc=0 secs=6.890 domid=59",
+  "action_end": "cpu: ticks=47 CPUUsageNSec=473710000"
+ },
+ "shutdowns": [
+  {
+   "i": 1,
+   "shutdown": "rc=0 secs=2.186",
+   "start": "rc=0 secs=6.871 domid=57",
+   "release_events": 2,
+   "xen_free_before_MiB": 263,
+   "xen_free_peak_MiB": 274,
+   "free_back_within_256MiB_s": 0.7,
+   "first_balance_after_release_s": 0.004,
+   "first_target_write_after_release_s": 0.004,
+   "balances_0_10s_after_release": 1,
+   "postponed_lines_0_10s": 0
+  },
+  {
+   "i": 2,
+   "shutdown": "rc=0 secs=2.147",
+   "start": "rc=0 secs=6.630 domid=58",
+   "release_events": 2,
+   "xen_free_before_MiB": 272,
+   "xen_free_peak_MiB": 1673,
+   "free_back_within_256MiB_s": 1.11,
+   "first_balance_after_release_s": 0.003,
+   "first_target_write_after_release_s": 0.003,
+   "balances_0_10s_after_release": 3,
+   "postponed_lines_0_10s": 0
+  },
+  {
+   "i": 3,
+   "shutdown": "rc=0 secs=2.217",
+   "start": "rc=0 secs=6.890 domid=59",
+   "release_events": 2,
+   "xen_free_before_MiB": 270,
+   "xen_free_peak_MiB": 273,
+   "free_back_within_256MiB_s": 0.93,
+   "first_balance_after_release_s": 0.005,
+   "first_target_write_after_release_s": 0.005,
+   "balances_0_10s_after_release": 1,
+   "postponed_lines_0_10s": 0
+  }
+ ],
+ "whole_run": {
+  "secs": 204.3,
+  "balances": 24,
+  "balances_per_min": 7.05,
+  "target_writes": 286,
+  "meminfo_reports": 59,
+  "gap_min_s": 0.094,
+  "gap_median_s": 0.401
+ }
+}

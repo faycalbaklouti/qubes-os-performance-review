@@ -1,0 +1,24 @@
+== s9-stock: ssh logins at armed+[15.8, 18.4, 22.3, 24.4, 27.1, 29.6, 33.1, 35.6, 40.4, 42.6, 45.4, 48.0, 51.5, 53.7, 57.6, 60.1] s; cron: []
+== s9-patched: ssh logins at armed+[] s; cron: []
+== s5-patched: ssh logins at armed+[28.4, 125.0] s; cron: []
+== s5-stock: ssh logins at armed+[] s; cron: []
+== s7-stock: ssh logins at armed+[] s; cron: []
+   use_end: mono=3662.267630 wall=1796905944.028146597 used-disp9592 | rc=0 secs=1.666
+== s7-patched: ssh logins at armed+[] s; cron: []
+   use_end: mono=3816.398712 wall=1796906098.156201419 used-disp6630 | rc=0 secs=1.176
+== s2-patched: ssh logins at armed+[] s; cron: []
+== s2-stock: ssh logins at armed+[] s; cron: []
+== s1-stock: ssh logins at armed+[] s; cron: ["34.8 Job `cron.daily' started", '34.8 (/etc/cron.daily) starting lvm-cleanup', '34.9 (/etc/cron.daily) starting qubes-dom0-updates.cron', "35.1 Job `cron.daily' terminated (produced output)"]
+== s1-patched: ssh logins at armed+[] s; cron: []
+== s8-patched: ssh logins at armed+[] s; cron: []
+== s8-stock: ssh logins at armed+[] s; cron: []
+== s4-stock: ssh logins at armed+[] s; cron: ['98.3 (root) CMD (/usr/bin/qvm-sync-clock > /dev/null 2>&1 || true)', '158.5 (root) CMD (run-parts /etc/cron.hourly)', '158.5 (/etc/cron.hourly) starting 0anacron']
+   shutdown 1: previous balance 1.15 s before release, next balance 0.00 s after it, previous + 5 s = 3.85 s after release
+   shutdown 2: previous balance 1.24 s before release, next balance 0.00 s after it, previous + 5 s = 3.76 s after release
+   shutdown 3: previous balance 1.14 s before release, next balance 0.01 s after it, previous + 5 s = 3.86 s after release
+== s4-patched: ssh logins at armed+[] s; cron: ["53.2 Job `cron.weekly' started", "53.2 Job `cron.weekly' terminated"]
+   shutdown 1: previous balance 1.26 s before release, next balance 3.75 s after it, previous + 5 s = 3.74 s after release
+   shutdown 2: previous balance 1.26 s before release, next balance 3.75 s after it, previous + 5 s = 3.74 s after release
+   shutdown 3: previous balance 1.11 s before release, next balance 3.89 s after it, previous + 5 s = 3.89 s after release
+== s8b-stock: ssh logins at armed+[44.0] s; cron: ["82.7 Job `cron.monthly' started", "82.7 Job `cron.monthly' terminated"]
+== s8b-patched: ssh logins at armed+[] s; cron: []

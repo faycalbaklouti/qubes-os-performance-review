@@ -1,0 +1,24 @@
+# 2026-12-10T11:48:47Z d0run 06-series1-launch script_sha256=13a06a4d9d797b368e8a7558b31234e230325402eab012d39c0cdfec835898dd
+== xenstore memory keys of qube domid 2
+/local/domain/2/memory/static-max = "2503049"
+/local/domain/2/memory/target = "2486665"
+/local/domain/2/memory/videoram = "0"
+/local/domain/2/memory/meminfo = "357124"
+/local/domain/2/memory/hotplug-max = "4096000"
+menu-items         qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+perf2bm-throwaway  1
+4000
+Running timer as unit: perf2bm-qm-failsafe.timer
+Will run service as unit: perf2bm-qm-failsafe.service
+NEXT                         LEFT LAST PASSED UNIT                      ACTIVATES
+Thu 2026-12-10 12:33:50 UTC 44min -         - perf2bm-qm-failsafe.timer perf2bm-qm-failsafe.service
+
+Running as unit: perf2bm-series-1.service; invocation ID: 7308531098fb4724896759e086a5d8b0
+active
+== 2026-12-10T11:48:50Z window s1w1-stock start
+Running as unit: perf2bm-qmd-s1w1-stock.service; invocation ID: 5343750859d44c51a188c3178882e259
+arm=s1w1-stock kind=stock rc=0 pid=8558 active=active stock_service=inactive mono=1049.34
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+2026-12-10T11:48:53Z
+# rc=0 end=2026-12-10T11:48:53Z

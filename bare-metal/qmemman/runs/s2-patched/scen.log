@@ -1,0 +1,22 @@
+scen start epoch=1796906157 mono=3875.303300 name=s2-patched kind=patched conf=/root/perf2bm-qm/qmemman-info.conf action=act-s2.sh 
+stopped perf2bm-qmd-s7-patched.service
+Running as unit: perf2bm-qmd-s2-patched.service; invocation ID: abdd1dfa89774582a95eec4cb6a5d0fa
+arm=s2-patched kind=patched rc=0 pid=20381 active=active stock_service=inactive mono=3875.65
+environ: PYTHONPATH=/root/perf2bm-qm/overlay
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+MARK armed mono=3875.686735 wall=1796906157.447105807 
+MARK grow_begin_1 mono=3895.721872 wall=1796906177.479272716 
+MARK grow_end_1 mono=3904.238700 wall=1796906185.996161950 alloc_3GiB_s=3.000 memavail_before_kB=2376556 memavail_after_kB=588880 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_2 mono=3924.264467 wall=1796906206.022004327 
+MARK grow_end_2 mono=3932.762819 wall=1796906214.520220953 alloc_3GiB_s=3.000 memavail_before_kB=2308612 memavail_after_kB=590692 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_3 mono=3952.788024 wall=1796906234.545457921 
+MARK grow_end_3 mono=3961.280574 wall=1796906243.038352619 alloc_3GiB_s=3.000 memavail_before_kB=2349024 memavail_after_kB=592560 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_4 mono=3981.317828 wall=1796906263.075297826 
+MARK grow_end_4 mono=3989.822825 wall=1796906271.580349949 alloc_3GiB_s=3.000 memavail_before_kB=2380184 memavail_after_kB=591164 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_5 mono=4009.847970 wall=1796906291.605405382 
+MARK grow_end_5 mono=4018.361909 wall=1796906300.119377802 alloc_3GiB_s=3.000 memavail_before_kB=2379956 memavail_after_kB=590908 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_6 mono=4038.391093 wall=1796906320.149526679 
+MARK grow_end_6 mono=4046.919324 wall=1796906328.676699412 alloc_3GiB_s=3.000 memavail_before_kB=2344148 memavail_after_kB=591084 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+action rc=0
+MARK action_end mono=4066.988711 wall=1796906348.746178232 cpu: ticks=280 CPUUsageNSec=2802655000
+scen end mono=4067.177436

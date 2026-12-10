@@ -1,0 +1,877 @@
+{
+ "run": "s5-stock",
+ "errors": [
+  [
+   "3318.006",
+   "Xen free = 622932909 too small to satisfy assignments! assigned_but_unused=599907072, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1352105984, 'domid': '0', 'las"
+  ],
+  [
+   "3329.703",
+   "Xen free = 355972113 too small to satisfy assignments! assigned_but_unused=341946302, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1352105984, 'domid': '0', 'las"
+  ],
+  [
+   "3329.704",
+   "Xen free = 353236868 too small to satisfy assignments! assigned_but_unused=341946302, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1352105984, 'domid': '0', 'las"
+  ],
+  [
+   "3329.704",
+   "Xen free = 349229509 too small to satisfy assignments! assigned_but_unused=325226314, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1352105984, 'domid': '0', 'las"
+  ],
+  [
+   "3332.216",
+   "Xen free = 316065163 too small to satisfy assignments! assigned_but_unused=304023717, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1321312256, 'domid': '0', 'las"
+  ],
+  [
+   "3332.216",
+   "Xen free = 314264696 too small to satisfy assignments! assigned_but_unused=304023717, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1321312256, 'domid': '0', 'las"
+  ],
+  [
+   "3332.217",
+   "Xen free = 309757434 too small to satisfy assignments! assigned_but_unused=287301077, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1321312256, 'domid': '0', 'las"
+  ],
+  [
+   "3351.659",
+   "Xen free = 484475827 too small to satisfy assignments! assigned_but_unused=463705415, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1387823104, 'domid': '0', 'las"
+  ],
+  [
+   "3351.659",
+   "Xen free = 482841996 too small to satisfy assignments! assigned_but_unused=463705415, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1387823104, 'domid': '0', 'las"
+  ],
+  [
+   "3351.660",
+   "Xen free = 480346541 too small to satisfy assignments! assigned_but_unused=463705415, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1387823104, 'domid': '0', 'las"
+  ],
+  [
+   "3358.185",
+   "Xen free = 327189037 too small to satisfy assignments! assigned_but_unused=332033920, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1410838528, 'domid': '0', 'las"
+  ],
+  [
+   "3358.186",
+   "Xen free = 322437919 too small to satisfy assignments! assigned_but_unused=332033920, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1410838528, 'domid': '0', 'las"
+  ],
+  [
+   "3366.235",
+   "Xen free = 590337559 too small to satisfy assignments! assigned_but_unused=573765807, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1464373248, 'domid': '0', 'las"
+  ],
+  [
+   "3366.235",
+   "Xen free = 586135116 too small to satisfy assignments! assigned_but_unused=573765807, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1464373248, 'domid': '0', 'las"
+  ],
+  [
+   "3368.238",
+   "Xen free = 730505694 too small to satisfy assignments! assigned_but_unused=708631321, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1432780800, 'domid': '0', 'las"
+  ],
+  [
+   "3368.239",
+   "Xen free = 727103910 too small to satisfy assignments! assigned_but_unused=708631321, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1432780800, 'domid': '0', 'las"
+  ],
+  [
+   "3370.736",
+   "Xen free = 381666353 too small to satisfy assignments! assigned_but_unused=380843118, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401024512, 'domid': '0', 'las"
+  ],
+  [
+   "3370.737",
+   "Xen free = 378138577 too small to satisfy assignments! assigned_but_unused=380843118, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401024512, 'domid': '0', 'las"
+  ],
+  [
+   "3377.468",
+   "Xen free = 1652194092 too small to satisfy assignments! assigned_but_unused=1643386702, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1435455488, 'domid': '0', 'l"
+  ],
+  [
+   "3377.469",
+   "Xen free = 1648877657 too small to satisfy assignments! assigned_but_unused=1643386702, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1435455488, 'domid': '0', 'l"
+  ],
+  [
+   "3377.469",
+   "Xen free = 1648958942 too small to satisfy assignments! assigned_but_unused=1626666049, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1435455488, 'domid': '0', 'l"
+  ],
+  [
+   "3380.460",
+   "Xen free = 376232440 too small to satisfy assignments! assigned_but_unused=366659381, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1395265536, 'domid': '0', 'las"
+  ],
+  [
+   "3380.461",
+   "Xen free = 373029805 too small to satisfy assignments! assigned_but_unused=366659381, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1395265536, 'domid': '0', 'las"
+  ],
+  [
+   "3380.461",
+   "Xen free = 370270173 too small to satisfy assignments! assigned_but_unused=349936020, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1395265536, 'domid': '0', 'las"
+  ],
+  [
+   "3394.896",
+   "Xen free = 319117420 too small to satisfy assignments! assigned_but_unused=296045467, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1414774784, 'domid': '0', 'las"
+  ],
+  [
+   "3394.897",
+   "Xen free = 316943042 too small to satisfy assignments! assigned_but_unused=296045467, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1414774784, 'domid': '0', 'las"
+  ],
+  [
+   "3397.768",
+   "Xen free = 283030872 too small to satisfy assignments! assigned_but_unused=287777969, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1414774784, 'domid': '0', 'las"
+  ],
+  [
+   "3397.768",
+   "Xen free = 281425490 too small to satisfy assignments! assigned_but_unused=287777969, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1414774784, 'domid': '0', 'las"
+  ],
+  [
+   "3401.701",
+   "Xen free = 1058243406 too small to satisfy assignments! assigned_but_unused=1034258931, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'l"
+  ],
+  [
+   "3401.702",
+   "Xen free = 1052724144 too small to satisfy assignments! assigned_but_unused=1034258931, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'l"
+  ],
+  [
+   "3401.971",
+   "Xen free = 616556088 too small to satisfy assignments! assigned_but_unused=599460163, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3401.971",
+   "Xen free = 614906000 too small to satisfy assignments! assigned_but_unused=599460163, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.074",
+   "Xen free = 219368333 too small to satisfy assignments! assigned_but_unused=200726851, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.178",
+   "Xen free = 219368333 too small to satisfy assignments! assigned_but_unused=200726851, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.282",
+   "Xen free = 219368333 too small to satisfy assignments! assigned_but_unused=200726851, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.385",
+   "Xen free = 219368333 too small to satisfy assignments! assigned_but_unused=200726851, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.488",
+   "Xen free = 219368333 too small to satisfy assignments! assigned_but_unused=200726851, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.960",
+   "Xen free = 390290709 too small to satisfy assignments! assigned_but_unused=387176182, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3402.960",
+   "Xen free = 385271350 too small to satisfy assignments! assigned_but_unused=387176182, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3403.703",
+   "Xen free = 299661817 too small to satisfy assignments! assigned_but_unused=274178308, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'las"
+  ],
+  [
+   "3404.184",
+   "Xen free = 1960959847 too small to satisfy assignments! assigned_but_unused=2071140763, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'l"
+  ],
+  [
+   "3404.184",
+   "Xen free = 1961122417 too small to satisfy assignments! assigned_but_unused=2071140763, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'l"
+  ],
+  [
+   "3404.323",
+   "Xen free = 2571236657 too small to satisfy assignments! assigned_but_unused=2567677385, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'l"
+  ],
+  [
+   "3404.324",
+   "Xen free = 2567375612 too small to satisfy assignments! assigned_but_unused=2567677385, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1401561088, 'domid': '0', 'l"
+  ],
+  [
+   "3406.712",
+   "Xen free = 1343253573 too small to satisfy assignments! assigned_but_unused=1383381665, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1436876800, 'domid': '0', 'l"
+  ],
+  [
+   "3406.713",
+   "Xen free = 1336722310 too small to satisfy assignments! assigned_but_unused=1383381665, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1436876800, 'domid': '0', 'l"
+  ],
+  [
+   "3413.083",
+   "Xen free = 317089356 too small to satisfy assignments! assigned_but_unused=324265236, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1457442816, 'domid': '0', 'las"
+  ],
+  [
+   "3413.083",
+   "Xen free = 314427267 too small to satisfy assignments! assigned_but_unused=324265236, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1457442816, 'domid': '0', 'las"
+  ],
+  [
+   "3413.214",
+   "Xen free = 252670864 too small to satisfy assignments! assigned_but_unused=248401142, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1457442816, 'domid': '0', 'las"
+  ],
+  [
+   "3413.214",
+   "Xen free = 251402816 too small to satisfy assignments! assigned_but_unused=248401142, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1457442816, 'domid': '0', 'las"
+  ],
+  [
+   "3414.108",
+   "Xen free = 286956946 too small to satisfy assignments! assigned_but_unused=267744571, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3414.108",
+   "Xen free = 284323306 too small to satisfy assignments! assigned_but_unused=267744571, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3414.574",
+   "Xen free = 352428080 too small to satisfy assignments! assigned_but_unused=379634279, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3414.574",
+   "Xen free = 350993397 too small to satisfy assignments! assigned_but_unused=379634279, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3415.024",
+   "Xen free = 382914081 too small to satisfy assignments! assigned_but_unused=360379368, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3415.625",
+   "Xen free = 1647841271 too small to satisfy assignments! assigned_but_unused=1656280528, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'l"
+  ],
+  [
+   "3415.626",
+   "Xen free = 1647841271 too small to satisfy assignments! assigned_but_unused=1656280528, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'l"
+  ],
+  [
+   "3415.626",
+   "Xen free = 1647841271 too small to satisfy assignments! assigned_but_unused=1637140300, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'l"
+  ],
+  [
+   "3417.264",
+   "Xen free = 345543227 too small to satisfy assignments! assigned_but_unused=338284010, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3417.265",
+   "Xen free = 341751274 too small to satisfy assignments! assigned_but_unused=338284010, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1418915840, 'domid': '0', 'las"
+  ],
+  [
+   "3419.383",
+   "Xen free = 2433210386 too small to satisfy assignments! assigned_but_unused=2516769218, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'l"
+  ],
+  [
+   "3419.384",
+   "Xen free = 2441013762 too small to satisfy assignments! assigned_but_unused=2516769218, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'l"
+  ],
+  [
+   "3426.072",
+   "Xen free = 286871596 too small to satisfy assignments! assigned_but_unused=261175143, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3426.072",
+   "Xen free = 284311114 too small to satisfy assignments! assigned_but_unused=261175143, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3426.957",
+   "Xen free = 301141207 too small to satisfy assignments! assigned_but_unused=277315653, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3426.958",
+   "Xen free = 299377319 too small to satisfy assignments! assigned_but_unused=277315653, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3428.256",
+   "Xen free = 424987281 too small to satisfy assignments! assigned_but_unused=402395757, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3428.256",
+   "Xen free = 420723874 too small to satisfy assignments! assigned_but_unused=402395757, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3433.017",
+   "Xen free = 538603617 too small to satisfy assignments! assigned_but_unused=521051565, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3433.017",
+   "Xen free = 533181897 too small to satisfy assignments! assigned_but_unused=521051565, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3433.141",
+   "Xen free = 253044776 too small to satisfy assignments! assigned_but_unused=246559800, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3433.141",
+   "Xen free = 251215860 too small to satisfy assignments! assigned_but_unused=246559800, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3433.273",
+   "Xen free = 263201357 too small to satisfy assignments! assigned_but_unused=258578962, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3433.273",
+   "Xen free = 257287861 too small to satisfy assignments! assigned_but_unused=258578962, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3434.456",
+   "Xen free = 735553503 too small to satisfy assignments! assigned_but_unused=755401883, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3434.456",
+   "Xen free = 734261069 too small to satisfy assignments! assigned_but_unused=755401883, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3434.458",
+   "Xen free = 733476667 too small to satisfy assignments! assigned_but_unused=755401883, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1385963520, 'domid': '0', 'las"
+  ],
+  [
+   "3436.140",
+   "Xen free = 655463232 too small to satisfy assignments! assigned_but_unused=651555726, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3436.140",
+   "Xen free = 653166926 too small to satisfy assignments! assigned_but_unused=651555726, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3438.428",
+   "Xen free = 422223585 too small to satisfy assignments! assigned_but_unused=429895927, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3438.429",
+   "Xen free = 418870572 too small to satisfy assignments! assigned_but_unused=429895927, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3438.429",
+   "Xen free = 413477302 too small to satisfy assignments! assigned_but_unused=413175981, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3442.911",
+   "Xen free = 811522616 too small to satisfy assignments! assigned_but_unused=806427168, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3442.911",
+   "Xen free = 808051739 too small to satisfy assignments! assigned_but_unused=806427168, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1383198720, 'domid': '0', 'las"
+  ],
+  [
+   "3444.065",
+   "Xen free = 338304783 too small to satisfy assignments! assigned_but_unused=327321678, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1411534848, 'domid': '0', 'las"
+  ],
+  [
+   "3444.065",
+   "Xen free = 338178791 too small to satisfy assignments! assigned_but_unused=327321678, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1411534848, 'domid': '0', 'las"
+  ],
+  [
+   "3458.885",
+   "Xen free = 300259263 too small to satisfy assignments! assigned_but_unused=295487498, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3458.885",
+   "Xen free = 296125912 too small to satisfy assignments! assigned_but_unused=295487498, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3462.160",
+   "Xen free = 545789226 too small to satisfy assignments! assigned_but_unused=545581288, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3462.160",
+   "Xen free = 539908244 too small to satisfy assignments! assigned_but_unused=545581288, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3462.289",
+   "Xen free = 260961951 too small to satisfy assignments! assigned_but_unused=253846590, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3462.289",
+   "Xen free = 258068199 too small to satisfy assignments! assigned_but_unused=253846590, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3462.412",
+   "Xen free = 324677326 too small to satisfy assignments! assigned_but_unused=309919763, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3462.413",
+   "Xen free = 321324313 too small to satisfy assignments! assigned_but_unused=309919763, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3466.240",
+   "Xen free = 313602222 too small to satisfy assignments! assigned_but_unused=316945460, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3466.241",
+   "Xen free = 310480872 too small to satisfy assignments! assigned_but_unused=316945460, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3467.661",
+   "Xen free = 348489814 too small to satisfy assignments! assigned_but_unused=327644481, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3467.661",
+   "Xen free = 346685283 too small to satisfy assignments! assigned_but_unused=327644481, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1445167104, 'domid': '0', 'las"
+  ],
+  [
+   "3480.964",
+   "Xen free = 356179390 too small to satisfy assignments! assigned_but_unused=338933316, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3480.965",
+   "Xen free = 353013333 too small to satisfy assignments! assigned_but_unused=338933316, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3481.888",
+   "Xen free = 1062543392 too small to satisfy assignments! assigned_but_unused=1059865496, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'l"
+  ],
+  [
+   "3481.888",
+   "Xen free = 1057621575 too small to satisfy assignments! assigned_but_unused=1059865496, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'l"
+  ],
+  [
+   "3482.664",
+   "Xen free = 291130939 too small to satisfy assignments! assigned_but_unused=301834000, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3482.664",
+   "Xen free = 287651934 too small to satisfy assignments! assigned_but_unused=301834000, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3482.665",
+   "Xen free = 283949395 too small to satisfy assignments! assigned_but_unused=285111070, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.214",
+   "Xen free = 469470586 too small to satisfy assignments! assigned_but_unused=510451775, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.215",
+   "Xen free = 466239501 too small to satisfy assignments! assigned_but_unused=510451775, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.216",
+   "Xen free = 462451612 too small to satisfy assignments! assigned_but_unused=477612961, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.681",
+   "Xen free = 402581026 too small to satisfy assignments! assigned_but_unused=404561292, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.681",
+   "Xen free = 401227628 too small to satisfy assignments! assigned_but_unused=404561292, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.785",
+   "Xen free = 207907125 too small to satisfy assignments! assigned_but_unused=183995788, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.888",
+   "Xen free = 207907125 too small to satisfy assignments! assigned_but_unused=183995788, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3483.991",
+   "Xen free = 207907125 too small to satisfy assignments! assigned_but_unused=183995788, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3484.094",
+   "Xen free = 207907125 too small to satisfy assignments! assigned_but_unused=183995788, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3484.197",
+   "Xen free = 207907125 too small to satisfy assignments! assigned_but_unused=183995788, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3491.044",
+   "Xen free = 559233792 too small to satisfy assignments! assigned_but_unused=544232581, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3491.044",
+   "Xen free = 557856008 too small to satisfy assignments! assigned_but_unused=544232581, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3492.912",
+   "Xen free = 719414334 too small to satisfy assignments! assigned_but_unused=699025404, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3492.912",
+   "Xen free = 716150734 too small to satisfy assignments! assigned_but_unused=699025404, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3497.259",
+   "Xen free = 412863599 too small to satisfy assignments! assigned_but_unused=427340808, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3497.260",
+   "Xen free = 409445558 too small to satisfy assignments! assigned_but_unused=427340808, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3497.261",
+   "Xen free = 405100866 too small to satisfy assignments! assigned_but_unused=384907714, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3498.563",
+   "Xen free = 501728603 too small to satisfy assignments! assigned_but_unused=498854412, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3498.564",
+   "Xen free = 498688538 too small to satisfy assignments! assigned_but_unused=498854412, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1390678016, 'domid': '0', 'las"
+  ],
+  [
+   "3514.308",
+   "Xen free = 423893995 too small to satisfy assignments! assigned_but_unused=454656464, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3514.308",
+   "Xen free = 422028501 too small to satisfy assignments! assigned_but_unused=454656464, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3514.310",
+   "Xen free = 415570395 too small to satisfy assignments! assigned_but_unused=437933374, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3522.088",
+   "Xen free = 449592300 too small to satisfy assignments! assigned_but_unused=464934878, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3522.088",
+   "Xen free = 448340508 too small to satisfy assignments! assigned_but_unused=464934878, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3522.088",
+   "Xen free = 447511399 too small to satisfy assignments! assigned_but_unused=446227066, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3529.881",
+   "Xen free = 371070832 too small to satisfy assignments! assigned_but_unused=351677984, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3529.882",
+   "Xen free = 366327843 too small to satisfy assignments! assigned_but_unused=351677984, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3532.576",
+   "Xen free = 568927047 too small to satisfy assignments! assigned_but_unused=544540236, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1423638528, 'domid': '0', 'las"
+  ],
+  [
+   "3538.793",
+   "Xen free = 1144852748 too small to satisfy assignments! assigned_but_unused=1155584880, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1416577024, 'domid': '0', 'l"
+  ],
+  [
+   "3538.793",
+   "Xen free = 1140910417 too small to satisfy assignments! assigned_but_unused=1155584880, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1416577024, 'domid': '0', 'l"
+  ],
+  [
+   "3540.689",
+   "Xen free = 378910786 too small to satisfy assignments! assigned_but_unused=352984197, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1381179392, 'domid': '0', 'las"
+  ],
+  [
+   "3548.834",
+   "Xen free = 308058574 too small to satisfy assignments! assigned_but_unused=318904482, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1417158656, 'domid': '0', 'las"
+  ],
+  [
+   "3548.834",
+   "Xen free = 304051216 too small to satisfy assignments! assigned_but_unused=318904482, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1417158656, 'domid': '0', 'las"
+  ],
+  [
+   "3548.957",
+   "Xen free = 312683700 too small to satisfy assignments! assigned_but_unused=287202575, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1417158656, 'domid': '0', 'las"
+  ],
+  [
+   "3548.957",
+   "Xen free = 309103088 too small to satisfy assignments! assigned_but_unused=287202575, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1417158656, 'domid': '0', 'las"
+  ],
+  [
+   "3554.257",
+   "Xen free = 353757093 too small to satisfy assignments! assigned_but_unused=336934017, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1417158656, 'domid': '0', 'las"
+  ],
+  [
+   "3554.258",
+   "Xen free = 351846891 too small to satisfy assignments! assigned_but_unused=336934017, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1417158656, 'domid': '0', 'las"
+  ],
+  [
+   "3555.224",
+   "Xen free = 371302495 too small to satisfy assignments! assigned_but_unused=347583935, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1430368256, 'domid': '0', 'las"
+  ],
+  [
+   "3555.224",
+   "Xen free = 368989932 too small to satisfy assignments! assigned_but_unused=347583935, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1430368256, 'domid': '0', 'las"
+  ],
+  [
+   "3560.381",
+   "Xen free = 341015643 too small to satisfy assignments! assigned_but_unused=320752574, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1430368256, 'domid': '0', 'las"
+  ],
+  [
+   "3560.382",
+   "Xen free = 337459417 too small to satisfy assignments! assigned_but_unused=320752574, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1430368256, 'domid': '0', 'las"
+  ],
+  [
+   "3564.856",
+   "Xen free = 379853694 too small to satisfy assignments! assigned_but_unused=401699941, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ],
+  [
+   "3564.856",
+   "Xen free = 373407781 too small to satisfy assignments! assigned_but_unused=401699941, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ],
+  [
+   "3565.023",
+   "Xen free = 261774802 too small to satisfy assignments! assigned_but_unused=282978164, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ],
+  [
+   "3565.024",
+   "Xen free = 257222833 too small to satisfy assignments! assigned_but_unused=282978164, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ],
+  [
+   "3565.025",
+   "Xen free = 252240053 too small to satisfy assignments! assigned_but_unused=252664559, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ],
+  [
+   "3565.824",
+   "Xen free = 793485438 too small to satisfy assignments! assigned_but_unused=801899973, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ],
+  [
+   "3565.824",
+   "Xen free = 788693678 too small to satisfy assignments! assigned_but_unused=801899973, dom_dict={'0': {'mem_current': 4278190080, 'mem_actual': 4294967296, 'mem_max': 4294967296, 'mem_used': 1399046144, 'domid': '0', 'las"
+  ]
+ ],
+ "marks": {
+  "pvh_started_1": "rc=0 secs=6.920 domid=33",
+  "pvh_halted_1": "rc=0 secs=2.188",
+  "pvh_started_2": "rc=0 secs=6.752 domid=34",
+  "pvh_halted_2": "rc=0 secs=2.047",
+  "pvh_started_3": "rc=0 secs=6.662 domid=35",
+  "pvh_halted_3": "rc=0 secs=2.470",
+  "pvh_started_4": "rc=0 secs=7.085 domid=36",
+  "pvh_halted_4": "rc=0 secs=2.115",
+  "pvh_started_5": "rc=0 secs=6.581 domid=37",
+  "pvh_halted_5": "rc=0 secs=2.184",
+  "pvh_started_6": "rc=0 secs=6.689 domid=38",
+  "pvh_halted_6": "rc=0 secs=2.477",
+  "pvh_started_7": "rc=0 secs=6.639 domid=39",
+  "pvh_halted_7": "rc=0 secs=2.304",
+  "pvh_started_8": "rc=0 secs=6.727 domid=40",
+  "pvh_halted_8": "rc=0 secs=2.452",
+  "pvh_started_9": "rc=0 secs=7.267 domid=41",
+  "pvh_halted_9": "rc=0 secs=2.148",
+  "pvh_started_10": "rc=0 secs=6.739 domid=42",
+  "pvh_halted_10": "rc=0 secs=2.231",
+  "hvm_started_1": "rc=0 secs=11.462 domid=43 dm_domid=44",
+  "hvm_halted_1": "rc=0 secs=2.556",
+  "hvm_started_2": "rc=0 secs=12.256 domid=45 dm_domid=46",
+  "hvm_halted_2": "rc=0 secs=2.685",
+  "hvm_started_3": "rc=0 secs=12.034 domid=47 dm_domid=48",
+  "hvm_halted_3": "rc=0 secs=2.496",
+  "hvm_started_4": "rc=0 secs=11.619 domid=49 dm_domid=50",
+  "hvm_halted_4": "rc=0 secs=2.401",
+  "action_end": "cpu: ticks=888 CPUUsageNSec=8895118000"
+ },
+ "pvh": {
+  "runs": [
+   {
+    "i": 1,
+    "rc": "0",
+    "secs": 6.92,
+    "domid": "33",
+    "dm_domid": null,
+    "mem_request_s": 1.381,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.188"
+   },
+   {
+    "i": 2,
+    "rc": "0",
+    "secs": 6.752,
+    "domid": "34",
+    "dm_domid": null,
+    "mem_request_s": 1.264,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.047"
+   },
+   {
+    "i": 3,
+    "rc": "0",
+    "secs": 6.662,
+    "domid": "35",
+    "dm_domid": null,
+    "mem_request_s": 1.246,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": 9.633,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.470"
+   },
+   {
+    "i": 4,
+    "rc": "0",
+    "secs": 7.085,
+    "domid": "36",
+    "dm_domid": null,
+    "mem_request_s": 1.301,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.115"
+   },
+   {
+    "i": 5,
+    "rc": "0",
+    "secs": 6.581,
+    "domid": "37",
+    "dm_domid": null,
+    "mem_request_s": 1.309,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": 5.516,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.184"
+   },
+   {
+    "i": 6,
+    "rc": "0",
+    "secs": 6.689,
+    "domid": "38",
+    "dm_domid": null,
+    "mem_request_s": 1.3,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": 6.05,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.477"
+   },
+   {
+    "i": 7,
+    "rc": "0",
+    "secs": 6.639,
+    "domid": "39",
+    "dm_domid": null,
+    "mem_request_s": 1.251,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.304"
+   },
+   {
+    "i": 8,
+    "rc": "0",
+    "secs": 6.727,
+    "domid": "40",
+    "dm_domid": null,
+    "mem_request_s": 1.345,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": 8.537,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.452"
+   },
+   {
+    "i": 9,
+    "rc": "0",
+    "secs": 7.267,
+    "domid": "41",
+    "dm_domid": null,
+    "mem_request_s": 1.361,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.148"
+   },
+   {
+    "i": 10,
+    "rc": "0",
+    "secs": 6.739,
+    "domid": "42",
+    "dm_domid": null,
+    "mem_request_s": 1.27,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.231"
+   }
+  ],
+  "ok": 10,
+  "n": 10,
+  "secs_median": 6.733,
+  "secs_min": 6.581,
+  "secs_max": 7.267,
+  "mem_request_s_median": 1.3
+ },
+ "hvm": {
+  "runs": [
+   {
+    "i": 1,
+    "rc": "0",
+    "secs": 11.462,
+    "domid": "43",
+    "dm_domid": "44",
+    "mem_request_s": 1.518,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.556"
+   },
+   {
+    "i": 2,
+    "rc": "0",
+    "secs": 12.256,
+    "domid": "45",
+    "dm_domid": "46",
+    "mem_request_s": 1.666,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.685"
+   },
+   {
+    "i": 3,
+    "rc": "0",
+    "secs": 12.034,
+    "domid": "47",
+    "dm_domid": "48",
+    "mem_request_s": 1.71,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.496"
+   },
+   {
+    "i": 4,
+    "rc": "0",
+    "secs": 11.619,
+    "domid": "49",
+    "dm_domid": "50",
+    "mem_request_s": 1.578,
+    "postponed_lines_during_start": 0,
+    "first_meminfo_to_first_target_s": null,
+    "postponed_between_first_meminfo_and_target": 0,
+    "timer_runs_start_to_10s_after": 0,
+    "timer_runs_not_applied": 0,
+    "halt": "rc=0 secs=2.401"
+   }
+  ],
+  "ok": 4,
+  "n": 4,
+  "secs_median": 11.826,
+  "secs_min": 11.462,
+  "secs_max": 12.256,
+  "mem_request_s_median": 1.622
+ },
+ "whole_run": {
+  "secs": 234.19,
+  "balances": 1168,
+  "balances_per_min": 299.24,
+  "target_writes": 13007,
+  "meminfo_reports": 2639,
+  "gap_min_s": 0.007,
+  "gap_median_s": 0.119
+ },
+ "timer_runs_total": 0,
+ "timer_runs_not_applied": 0,
+ "longest_run_of_timer_runs_without_balance": 0,
+ "postponed_lines_total": 0
+}

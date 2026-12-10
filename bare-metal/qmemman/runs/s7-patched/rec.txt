@@ -1,0 +1,2062 @@
+# start mono=3723.192195 wall=1796906004.945522 sample_s=1.0
+W 3723.193103 0
+W 3723.193668 2
+W 3723.194297 3
+W 3723.194483 4
+W 3723.195037 5
+W 3723.195106 6
+W 3723.195159 7
+W 3723.195211 8
+W 3723.195264 9
+W 3723.195319 10
+W 3723.195373 11
+S 3723.195692 0=4177920 2=2627668 3=2598356 4=2594816 5=2562512 6=2775336 7=2581148 8=4079672 9=2713776 10=2780656 11=2979668
+X 3723.195692 free_kb=290368 wall=1796906004.949
+E 3723.196015 /local/domain/0/memory 
+E 3723.196140 /local/domain/2/memory 
+D 3723.195692 memavail_kb=2768304 pswpin=0 pswpout=0
+E 3723.196255 /local/domain/3/memory 
+E 3723.196299 /local/domain/4/memory 
+E 3723.196349 /local/domain/5/memory 
+E 3723.196399 /local/domain/6/memory 
+E 3723.196449 /local/domain/7/memory 
+E 3723.196523 /local/domain/8/memory 
+E 3723.196576 /local/domain/9/memory 
+E 3723.196625 /local/domain/10/memory 
+E 3723.196674 /local/domain/11/memory 
+E 3723.196722 @introduceDomain -
+E 3723.196875 @releaseDomain -
+E 3723.201533 /local/domain/10/memory/meminfo 494676
+E 3723.206979 /local/domain/2/memory/meminfo 445360
+E 3723.261133 /local/domain/9/memory/meminfo 460568
+E 3723.398645 /local/domain/0/memory/target 4177920
+E 3723.398790 /local/domain/2/memory/target 2822934
+E 3723.398881 /local/domain/2/memory/static-max 2839318
+E 3723.401274 /local/domain/2/memory/target 2694743
+E 3723.401349 /local/domain/2/memory/static-max 2711127
+E 3723.401440 /local/domain/0/memory/target 4177920
+E 3723.401561 /local/domain/3/memory/target 2704741
+E 3723.401641 /local/domain/3/memory/static-max 2721125
+E 3723.405705 /local/domain/4/memory/target 2404715
+E 3723.405867 /local/domain/4/memory/static-max 2421099
+E 3723.406051 /local/domain/0/memory/target 4177920
+E 3723.434217 /local/domain/3/memory/meminfo 357956
+E 3723.507503 /local/domain/2/memory/target 2775168
+E 3723.507647 /local/domain/2/memory/static-max 2791552
+E 3723.507746 /local/domain/3/memory/target 2786267
+E 3723.507884 /local/domain/3/memory/static-max 2802651
+E 3723.520371 /local/domain/5/memory/target 2406532
+E 3723.520471 /local/domain/5/memory/static-max 2422916
+E 3723.520574 /local/domain/0/memory/target 4177920
+E 3723.615953 /local/domain/4/memory/meminfo 445332
+E 3723.622040 /local/domain/2/memory/target 2831373
+E 3723.622097 /local/domain/2/memory/static-max 2847757
+E 3723.622193 /local/domain/3/memory/target 2843335
+E 3723.622266 /local/domain/3/memory/static-max 2859719
+E 3723.622374 /local/domain/4/memory/target 2432124
+E 3723.622483 /local/domain/4/memory/static-max 2448508
+E 3723.634919 /local/domain/6/memory/target 2607430
+E 3723.635036 /local/domain/6/memory/static-max 2623814
+E 3723.635211 /local/domain/0/memory/target 4177920
+E 3723.736728 /local/domain/2/memory/target 2878886
+E 3723.736855 /local/domain/2/memory/static-max 2895270
+E 3723.736944 /local/domain/3/memory/target 2891559
+E 3723.737034 /local/domain/3/memory/static-max 2907943
+E 3723.737137 /local/domain/4/memory/target 2455945
+E 3723.737185 /local/domain/4/memory/static-max 2472329
+E 3723.737323 /local/domain/5/memory/target 2428834
+E 3723.737377 /local/domain/5/memory/static-max 2445218
+E 3723.748395 /local/domain/7/memory/target 2453510
+E 3723.748558 /local/domain/7/memory/static-max 2469894
+E 3723.749301 /local/domain/0/memory/target 4177920
+E 3723.850987 /local/domain/2/memory/target 2906727
+E 3723.851129 /local/domain/2/memory/static-max 2923111
+E 3723.851243 /local/domain/3/memory/target 2919948
+E 3723.851316 /local/domain/3/memory/static-max 2936332
+E 3723.851433 /local/domain/4/memory/target 2465476
+E 3723.852209 /local/domain/4/memory/static-max 2481860
+E 3723.853022 /local/domain/5/memory/target 2437192
+E 3723.853248 /local/domain/5/memory/static-max 2453576
+E 3723.853342 /local/domain/6/memory/target 2623520
+E 3723.853433 /local/domain/6/memory/static-max 2639904
+E 3723.860598 /local/domain/8/memory/target 3879570
+E 3723.860858 /local/domain/8/memory/static-max 3895954
+E 3723.861418 /local/domain/0/memory/target 4177920
+E 3723.862448 /local/domain/2/memory/target 2951936
+E 3723.862529 /local/domain/2/memory/static-max 2968320
+E 3723.917576 /local/domain/8/memory/meminfo 503656
+E 3723.963819 /local/domain/3/memory/target 2965700
+E 3723.964044 /local/domain/3/memory/static-max 2982084
+E 3723.964280 /local/domain/4/memory/target 2492557
+E 3723.964452 /local/domain/4/memory/static-max 2508941
+E 3723.964577 /local/domain/5/memory/target 2463110
+E 3723.965112 /local/domain/5/memory/static-max 2479494
+E 3723.965334 /local/domain/6/memory/target 2657094
+E 3723.965459 /local/domain/6/memory/static-max 2673478
+E 3723.965577 /local/domain/7/memory/target 2480099
+E 3723.965686 /local/domain/7/memory/static-max 2496483
+E 3723.981512 /local/domain/2/memory/target 2905624
+E 3723.981822 /local/domain/2/memory/static-max 2922008
+E 3723.982133 /local/domain/3/memory/target 2919515
+E 3723.982235 /local/domain/3/memory/static-max 2935899
+E 3723.982604 /local/domain/4/memory/target 2442024
+E 3723.983220 /local/domain/4/memory/static-max 2458408
+E 3723.983490 /local/domain/5/memory/target 2412307
+E 3723.983634 /local/domain/5/memory/static-max 2428691
+E 3723.983710 /local/domain/6/memory/target 2608073
+E 3723.983790 /local/domain/6/memory/static-max 2624457
+E 3723.983967 /local/domain/7/memory/target 2429452
+E 3723.984873 /local/domain/7/memory/static-max 2445836
+E 3723.985031 /local/domain/8/memory/target 3841781
+E 3723.985319 /local/domain/8/memory/static-max 3858165
+E 3723.986059 /local/domain/0/memory/target 4177920
+E 3724.018314 /local/domain/8/memory/meminfo 438708
+E 3724.088428 /local/domain/9/memory/target 2986500
+E 3724.088795 /local/domain/9/memory/static-max 3002884
+E 3724.097187 /local/domain/2/memory/target 2865347
+E 3724.097597 /local/domain/2/memory/static-max 2881731
+E 3724.098054 /local/domain/3/memory/target 2879326
+E 3724.098468 /local/domain/3/memory/static-max 2895710
+E 3724.099003 /local/domain/4/memory/target 2398787
+E 3724.099357 /local/domain/4/memory/static-max 2415171
+E 3724.100236 /local/domain/5/memory/target 2368880
+E 3724.101268 /local/domain/5/memory/static-max 2385264
+E 3724.101493 /local/domain/6/memory/target 2565895
+E 3724.102420 /local/domain/6/memory/static-max 2582279
+E 3724.102744 /local/domain/7/memory/target 2386135
+E 3724.103920 /local/domain/7/memory/static-max 2402519
+E 3724.105436 /local/domain/8/memory/target 3807479
+E 3724.105685 /local/domain/8/memory/static-max 3823863
+E 3724.106060 /local/domain/9/memory/target 2946739
+E 3724.106387 /local/domain/9/memory/static-max 2963123
+E 3724.106570 /local/domain/0/memory/target 4177920
+E 3724.162761 /local/domain/9/memory/meminfo 532900
+S 3724.196377 0=4177920 2=2865400 3=2879380 4=2398840 5=2368936 6=2565948 7=2386188 8=3807532 9=2935676 10=2780656 11=2979668
+X 3724.196377 free_kb=614968 wall=1796906005.950
+D 3724.196377 memavail_kb=2762368 pswpin=0 pswpout=0
+E 3724.205993 /local/domain/10/memory/target 3129283
+E 3724.206175 /local/domain/10/memory/static-max 3145667
+E 3724.209304 /local/domain/11/memory/target 2822435
+E 3724.209404 /local/domain/11/memory/static-max 2838819
+E 3724.209644 /local/domain/0/memory/target 4177920
+E 3724.209849 /local/domain/2/memory/meminfo 356972
+E 3724.210051 /local/domain/2/memory/target 2881540
+E 3724.210433 /local/domain/2/memory/static-max 2897924
+E 3724.210558 /local/domain/3/memory/target 2895804
+E 3724.211065 /local/domain/3/memory/static-max 2912188
+E 3724.303297 /local/domain/10/memory/meminfo 594292
+E 3724.312468 /local/domain/4/memory/target 2405507
+E 3724.312636 /local/domain/4/memory/static-max 2421891
+E 3724.312876 /local/domain/5/memory/target 2374993
+E 3724.313289 /local/domain/5/memory/static-max 2391377
+E 3724.313640 /local/domain/6/memory/target 2576009
+E 3724.314123 /local/domain/6/memory/static-max 2592393
+E 3724.314574 /local/domain/7/memory/target 2392598
+E 3724.315777 /local/domain/7/memory/static-max 2408982
+E 3724.315884 /local/domain/8/memory/target 3842804
+E 3724.315994 /local/domain/8/memory/static-max 3859188
+E 3724.316146 /local/domain/9/memory/target 2964585
+E 3724.316699 /local/domain/9/memory/static-max 2980969
+E 3724.316885 /local/domain/10/memory/target 3150836
+E 3724.316999 /local/domain/10/memory/static-max 3167220
+E 3724.436681 /local/domain/3/memory/meminfo 445944
+E 3724.620430 /local/domain/4/memory/meminfo 358180
+S 3725.196971 0=4177920 2=2881596 3=2895860 4=2405560 5=2375048 6=2576064 7=2392652 8=3842860 9=2964640 10=3150892 11=2822488
+X 3725.196971 free_kb=276112 wall=1796906006.951
+D 3725.196971 memavail_kb=2766380 pswpin=0 pswpout=0
+E 3725.212031 /local/domain/2/memory/meminfo 444172
+E 3725.265089 /local/domain/9/memory/meminfo 501760
+E 3725.438656 /local/domain/3/memory/meminfo 358792
+E 3725.622711 /local/domain/4/memory/meminfo 445320
+S 3726.198297 0=4177920 2=2881596 3=2895860 4=2405560 5=2375048 6=2576064 7=2392652 8=3842860 9=2964640 10=3150892 11=2822488
+X 3726.198297 free_kb=276112 wall=1796906007.952
+D 3726.198297 memavail_kb=2773144 pswpin=0 pswpout=0
+E 3726.214472 /local/domain/2/memory/meminfo 356852
+E 3726.441010 /local/domain/3/memory/meminfo 445932
+E 3726.625076 /local/domain/4/memory/meminfo 358184
+E 3727.024801 /local/domain/8/memory/meminfo 399632
+S 3727.199638 0=4177920 2=2881596 3=2895860 4=2405560 5=2375048 6=2576064 7=2392652 8=3842860 9=2964640 10=3150892 11=2822488
+X 3727.199638 free_kb=276112 wall=1796906008.954
+D 3727.199638 memavail_kb=2776848 pswpin=0 pswpout=0
+E 3727.216577 /local/domain/2/memory/meminfo 444052
+E 3727.443162 /local/domain/3/memory/meminfo 358732
+E 3727.510218 /local/domain/10/memory/meminfo 558472
+E 3727.627471 /local/domain/4/memory/meminfo 445324
+S 3728.200908 0=4177920 2=2881596 3=2895860 4=2405560 5=2375048 6=2576064 7=2392652 8=3842860 9=2964640 10=3150892 11=2822488
+X 3728.200908 free_kb=276112 wall=1796906009.955
+D 3728.200908 memavail_kb=2779656 pswpin=0 pswpout=0
+E 3728.218899 /local/domain/2/memory/meminfo 356972
+E 3728.445043 /local/domain/3/memory/meminfo 445932
+E 3728.629627 /local/domain/4/memory/meminfo 358180
+S 3729.209934 0=4177920 2=2881596 3=2895860 4=2405560 5=2375048 6=2576064 7=2392652 8=3842860 9=2964640 10=3150892 11=2822488
+X 3729.209934 free_kb=276112 wall=1796906010.964
+D 3729.209934 memavail_kb=2782672 pswpin=0 pswpout=0
+E 3729.214970 /local/domain/2/memory/target 2501086
+E 3729.215471 /local/domain/2/memory/static-max 2517470
+E 3729.215921 /local/domain/8/memory/target 2742435
+E 3729.216402 /local/domain/8/memory/static-max 2758819
+E 3729.216836 /local/domain/0/memory/target 4177920
+E 3729.221403 /local/domain/2/memory/meminfo 446100
+E 3729.272649 /local/domain/9/memory/meminfo 469504
+E 3729.318417 /local/domain/3/memory/target 3004378
+E 3729.318562 /local/domain/3/memory/static-max 3020762
+E 3729.318679 /local/domain/4/memory/target 2507920
+E 3729.319484 /local/domain/4/memory/static-max 2524304
+E 3729.319596 /local/domain/5/memory/target 2476329
+E 3729.319667 /local/domain/5/memory/static-max 2492713
+E 3729.420314 /local/domain/6/memory/target 2684593
+E 3729.420545 /local/domain/6/memory/static-max 2700977
+E 3729.420857 /local/domain/7/memory/target 2494568
+E 3729.421035 /local/domain/7/memory/static-max 2510952
+E 3729.447280 /local/domain/3/memory/meminfo 358728
+E 3729.522274 /local/domain/9/memory/target 3320225
+E 3729.522428 /local/domain/9/memory/static-max 3336609
+E 3729.632007 /local/domain/4/memory/meminfo 445332
+E 3729.874936 /local/domain/11/memory/meminfo 404328
+E 3729.927839 /local/domain/10/memory/target 3641073
+E 3729.927943 /local/domain/10/memory/static-max 3657457
+E 3729.928069 /local/domain/11/memory/target 2939905
+E 3729.928167 /local/domain/11/memory/static-max 2956289
+E 3729.975898 /local/domain/11/memory/meminfo 488864
+S 3730.211449 0=4177920 2=2501140 3=3004432 4=2507976 5=2476384 6=2684648 7=2494624 8=2742488 9=3320280 10=3641128 11=2939960
+X 3730.211449 free_kb=270712 wall=1796906011.965
+D 3730.211449 memavail_kb=2784672 pswpin=0 pswpout=0
+E 3730.223585 /local/domain/2/memory/meminfo 356968
+E 3730.449422 /local/domain/3/memory/meminfo 445916
+E 3730.515796 /local/domain/10/memory/meminfo 526532
+E 3730.634215 /local/domain/4/memory/meminfo 358192
+S 3731.212685 0=4177920 2=2501140 3=3004432 4=2507976 5=2476384 6=2684648 7=2494624 8=2742488 9=3320280 10=3641128 11=2939960
+X 3731.212685 free_kb=270712 wall=1796906012.967
+D 3731.212685 memavail_kb=2786640 pswpin=0 pswpout=0
+E 3731.226085 /local/domain/2/memory/meminfo 444068
+E 3731.451675 /local/domain/3/memory/meminfo 358836
+E 3731.636526 /local/domain/4/memory/meminfo 445332
+S 3732.214021 0=4177920 2=2501140 3=3004432 4=2507976 5=2476384 6=2684648 7=2494624 8=2742488 9=3320280 10=3641128 11=2939960
+X 3732.214021 free_kb=270712 wall=1796906013.968
+D 3732.214021 memavail_kb=2788648 pswpin=0 pswpout=0
+E 3732.228180 /local/domain/2/memory/meminfo 356964
+E 3732.378156 /local/domain/9/memory/meminfo 439476
+E 3732.454161 /local/domain/3/memory/meminfo 445916
+E 3732.638700 /local/domain/4/memory/meminfo 358180
+E 3732.881630 /local/domain/11/memory/meminfo 446700
+S 3733.215613 0=4177920 2=2501140 3=3004432 4=2507976 5=2476384 6=2684648 7=2494624 8=2742488 9=3320280 10=3641128 11=2939960
+X 3733.215613 free_kb=270712 wall=1796906014.970
+D 3733.215613 memavail_kb=2791056 pswpin=0 pswpout=0
+E 3733.230430 /local/domain/2/memory/meminfo 444064
+E 3733.456429 /local/domain/3/memory/meminfo 358832
+E 3733.522070 /local/domain/10/memory/meminfo 493228
+E 3733.640942 /local/domain/4/memory/meminfo 445320
+S 3734.216944 0=4177920 2=2501140 3=3004432 4=2507976 5=2476384 6=2684648 7=2494624 8=2742488 9=3320280 10=3641128 11=2939960
+X 3734.216944 free_kb=270712 wall=1796906015.971
+D 3734.216944 memavail_kb=2791324 pswpin=0 pswpout=0
+E 3734.219684 /local/domain/3/memory/target 2526089
+E 3734.220145 /local/domain/3/memory/static-max 2542473
+E 3734.220603 /local/domain/9/memory/target 2984574
+E 3734.221155 /local/domain/9/memory/static-max 3000958
+E 3734.222114 /local/domain/10/memory/target 3290171
+E 3734.222561 /local/domain/10/memory/static-max 3306555
+E 3734.222984 /local/domain/0/memory/target 4177920
+E 3734.232263 /local/domain/2/memory/meminfo 356960
+E 3734.281898 /local/domain/9/memory/meminfo 369296
+E 3734.324366 /local/domain/2/memory/target 3010658
+E 3734.324456 /local/domain/2/memory/static-max 3027042
+E 3734.324534 /local/domain/10/memory/meminfo 413976
+E 3734.458610 /local/domain/3/memory/meminfo 447976
+E 3734.529023 /local/domain/4/memory/target 3017799
+E 3734.529197 /local/domain/4/memory/static-max 3034183
+E 3734.529615 /local/domain/5/memory/target 2490635
+E 3734.529817 /local/domain/5/memory/static-max 2507019
+E 3734.530019 /local/domain/6/memory/target 2699923
+E 3734.530363 /local/domain/6/memory/static-max 2716307
+E 3734.530524 /local/domain/7/memory/target 2508965
+E 3734.531278 /local/domain/7/memory/static-max 2525349
+E 3734.531929 /local/domain/8/memory/target 2758049
+E 3734.532067 /local/domain/8/memory/static-max 2774433
+E 3734.632774 /local/domain/11/memory/target 3025645
+E 3734.632912 /local/domain/11/memory/static-max 3042029
+E 3734.643501 /local/domain/4/memory/meminfo 356464
+S 3735.218205 0=4177920 2=3010712 3=2526144 4=3017852 5=2490688 6=2699976 7=2509020 8=2758104 9=2984628 10=3290224 11=3025700
+X 3735.218205 free_kb=270724 wall=1796906016.972
+D 3735.218205 memavail_kb=2792784 pswpin=0 pswpout=0
+E 3735.235681 /local/domain/2/memory/meminfo 444060
+E 3735.461066 /local/domain/3/memory/meminfo 358828
+E 3735.645819 /local/domain/4/memory/meminfo 445316
+S 3736.219478 0=4177920 2=3010712 3=2526144 4=3017852 5=2490688 6=2699976 7=2509020 8=2758104 9=2984628 10=3290224 11=3025700
+X 3736.219478 free_kb=270724 wall=1796906017.973
+D 3736.219478 memavail_kb=2793152 pswpin=0 pswpout=0
+E 3736.238156 /local/domain/2/memory/meminfo 356956
+E 3736.463330 /local/domain/3/memory/meminfo 445928
+E 3736.648156 /local/domain/4/memory/meminfo 358172
+E 3736.890912 /local/domain/11/memory/meminfo 407960
+S 3737.220775 0=4177920 2=3010712 3=2526144 4=3017852 5=2490688 6=2699976 7=2509020 8=2758104 9=2984628 10=3290224 11=3025700
+X 3737.220775 free_kb=270724 wall=1796906018.975
+D 3737.220775 memavail_kb=2793828 pswpin=0 pswpout=0
+E 3737.240562 /local/domain/2/memory/meminfo 444056
+E 3737.431082 /local/domain/10/memory/meminfo 383620
+E 3737.465681 /local/domain/3/memory/meminfo 358828
+E 3737.650419 /local/domain/4/memory/meminfo 445332
+E 3738.142280 /local/domain/2/memory/meminfo 405408
+S 3738.222174 0=4177920 2=3010712 3=2526144 4=3017852 5=2490688 6=2699976 7=2509020 8=2758104 9=2984628 10=3290224 11=3025700
+X 3738.222174 free_kb=270724 wall=1796906019.976
+D 3738.222174 memavail_kb=2796020 pswpin=0 pswpout=0
+E 3738.243060 /local/domain/2/memory/meminfo 356952
+E 3738.468866 /local/domain/3/memory/meminfo 445932
+E 3738.652502 /local/domain/4/memory/meminfo 358176
+E 3739.145042 /local/domain/2/memory/meminfo 391892
+S 3739.223522 0=4177920 2=3010712 3=2526144 4=3017852 5=2490688 6=2699976 7=2509020 8=2758104 9=2984628 10=3290224 11=3025700
+X 3739.223522 free_kb=270724 wall=1796906020.977
+E 3739.224275 /local/domain/2/memory/target 2869741
+D 3739.223522 memavail_kb=2796140 pswpin=0 pswpout=0
+E 3739.224762 /local/domain/2/memory/static-max 2886125
+E 3739.225252 /local/domain/4/memory/target 2668579
+E 3739.225798 /local/domain/4/memory/static-max 2684963
+E 3739.226741 /local/domain/9/memory/target 2734925
+E 3739.227867 /local/domain/9/memory/static-max 2751309
+E 3739.227966 /local/domain/10/memory/target 2820387
+E 3739.228375 /local/domain/10/memory/static-max 2836771
+E 3739.228984 /local/domain/11/memory/target 2965608
+E 3739.229457 /local/domain/11/memory/static-max 2981992
+E 3739.230110 /local/domain/0/memory/target 4177920
+E 3739.245386 /local/domain/2/memory/meminfo 444080
+E 3739.296436 /local/domain/11/memory/meminfo 373396
+E 3739.331681 /local/domain/3/memory/target 3192163
+E 3739.331910 /local/domain/3/memory/static-max 3208547
+E 3739.371467 /local/domain/3/memory/meminfo 397656
+E 3739.434361 /local/domain/5/memory/target 2635287
+E 3739.434662 /local/domain/5/memory/static-max 2651671
+E 3739.434907 /local/domain/6/memory/target 2854920
+E 3739.435031 /local/domain/6/memory/static-max 2871304
+E 3739.472113 /local/domain/3/memory/meminfo 358832
+E 3739.537024 /local/domain/7/memory/target 2654522
+E 3739.537456 /local/domain/7/memory/static-max 2670906
+E 3739.537812 /local/domain/8/memory/target 2915920
+E 3739.538057 /local/domain/8/memory/static-max 2932304
+E 3739.655213 /local/domain/4/memory/meminfo 445332
+E 3740.147258 /local/domain/2/memory/meminfo 357128
+S 3740.225089 0=4177920 2=2869796 3=3192216 4=2668632 5=2635340 6=2854976 7=2654576 8=2915976 9=2734980 10=2820440 11=2965664
+X 3740.225089 free_kb=271176 wall=1796906021.979
+D 3740.225089 memavail_kb=2796712 pswpin=0 pswpout=0
+E 3740.374392 /local/domain/3/memory/meminfo 394640
+E 3740.474995 /local/domain/3/memory/meminfo 445932
+E 3740.657676 /local/domain/4/memory/meminfo 358172
+E 3741.149269 /local/domain/2/memory/meminfo 414188
+S 3741.226343 0=4177920 2=2869796 3=3192216 4=2668632 5=2635340 6=2854976 7=2654576 8=2915976 9=2734980 10=2820440 11=2965664
+X 3741.226343 free_kb=271176 wall=1796906022.980
+D 3741.226343 memavail_kb=2797228 pswpin=0 pswpout=0
+E 3741.376620 /local/domain/3/memory/meminfo 358992
+E 3741.659788 /local/domain/4/memory/meminfo 445332
+E 3742.151667 /local/domain/2/memory/meminfo 356948
+S 3742.227615 0=4177920 2=2869796 3=3192216 4=2668632 5=2635340 6=2854976 7=2654576 8=2915976 9=2734980 10=2820440 11=2965664
+X 3742.227615 free_kb=271176 wall=1796906023.982
+D 3742.227615 memavail_kb=2798720 pswpin=0 pswpout=0
+E 3742.479901 /local/domain/3/memory/meminfo 445932
+E 3742.662188 /local/domain/4/memory/meminfo 358168
+E 3743.153566 /local/domain/2/memory/meminfo 437024
+S 3743.228904 0=4177920 2=2869796 3=3192216 4=2668632 5=2635340 6=2854976 7=2654576 8=2915976 9=2734980 10=2820440 11=2965664
+X 3743.228904 free_kb=271176 wall=1796906024.983
+D 3743.228904 memavail_kb=2795624 pswpin=0 pswpout=0
+E 3743.381823 /local/domain/3/memory/meminfo 358812
+E 3743.664394 /local/domain/4/memory/meminfo 445332
+E 3744.155890 /local/domain/2/memory/meminfo 356940
+E 3744.228324 /local/domain/2/memory/target 2700994
+E 3744.228742 /local/domain/2/memory/static-max 2717378
+E 3744.229331 /local/domain/3/memory/target 2712307
+E 3744.229704 /local/domain/3/memory/static-max 2728691
+S 3744.230505 0=4177920 2=2868756 3=3192176 4=2668632 5=2635340 6=2854976 7=2654576 8=2915976 9=2734980 10=2820440 11=2965664
+X 3744.230505 free_kb=272780 wall=1796906025.984
+E 3744.230162 /local/domain/11/memory/target 2800438
+E 3744.231319 /local/domain/11/memory/static-max 2816822
+D 3744.230505 memavail_kb=2768536 pswpin=0 pswpout=0
+E 3744.231800 /local/domain/0/memory/target 4177920
+E 3744.334724 /local/domain/4/memory/target 3235149
+E 3744.334879 /local/domain/4/memory/static-max 3251533
+E 3744.385421 /local/domain/3/memory/meminfo 396700
+E 3744.436428 /local/domain/5/memory/target 2674743
+E 3744.436533 /local/domain/5/memory/static-max 2691127
+E 3744.436771 /local/domain/6/memory/target 2897199
+E 3744.436864 /local/domain/6/memory/static-max 2913583
+E 3744.437261 /local/domain/7/memory/target 2694226
+E 3744.437485 /local/domain/7/memory/static-max 2710610
+E 3744.485915 /local/domain/3/memory/meminfo 447976
+E 3744.539547 /local/domain/8/memory/target 2958983
+E 3744.539830 /local/domain/8/memory/static-max 2975367
+E 3744.539962 /local/domain/9/memory/target 2775662
+E 3744.540158 /local/domain/9/memory/static-max 2792046
+E 3744.540460 /local/domain/10/memory/target 2862222
+E 3744.540740 /local/domain/10/memory/static-max 2878606
+E 3744.561482 /local/domain/2/memory/target 2643886
+E 3744.561691 /local/domain/2/memory/static-max 2660270
+E 3744.561848 /local/domain/4/memory/target 3168315
+E 3744.562319 /local/domain/4/memory/static-max 3184699
+E 3744.562787 /local/domain/5/memory/target 2618113
+E 3744.563090 /local/domain/5/memory/static-max 2634497
+E 3744.563294 /local/domain/6/memory/target 2836518
+E 3744.564403 /local/domain/6/memory/static-max 2852902
+E 3744.564833 /local/domain/7/memory/target 2637241
+E 3744.565041 /local/domain/7/memory/static-max 2653625
+E 3744.565505 /local/domain/8/memory/target 2897177
+E 3744.565840 /local/domain/8/memory/static-max 2913561
+E 3744.566168 /local/domain/9/memory/target 2717194
+E 3744.567642 /local/domain/9/memory/static-max 2733578
+E 3744.568074 /local/domain/10/memory/target 2802178
+E 3744.568489 /local/domain/10/memory/static-max 2818562
+E 3744.569406 /local/domain/11/memory/target 2741519
+E 3744.570098 /local/domain/11/memory/static-max 2757903
+E 3744.570666 /local/domain/0/memory/target 4177920
+E 3744.667216 /local/domain/4/memory/meminfo 358172
+E 3744.672092 /local/domain/3/memory/target 3184002
+E 3744.672458 /local/domain/3/memory/static-max 3200386
+E 3745.157512 /local/domain/2/memory/meminfo 408756
+S 3745.232007 0=4177920 2=2643940 3=3184056 4=3168368 5=2618168 6=2836572 7=2637296 8=2897232 9=2717248 10=2802232 11=2741572
+X 3745.232007 free_kb=337088 wall=1796906026.986
+D 3745.232007 memavail_kb=2769204 pswpin=0 pswpout=0
+E 3745.258150 /local/domain/2/memory/meminfo 444068
+E 3745.388130 /local/domain/3/memory/meminfo 358808
+E 3745.669498 /local/domain/4/memory/meminfo 445332
+E 3746.159986 /local/domain/2/memory/meminfo 356936
+S 3746.233294 0=4177920 2=2643940 3=3184056 4=3168368 5=2618168 6=2836572 7=2637296 8=2897232 9=2717248 10=2802232 11=2741572
+X 3746.233294 free_kb=337088 wall=1796906027.987
+D 3746.233294 memavail_kb=2770420 pswpin=0 pswpout=0
+E 3746.390349 /local/domain/3/memory/meminfo 416588
+E 3746.671744 /local/domain/4/memory/meminfo 358172
+E 3747.162103 /local/domain/2/memory/meminfo 444056
+S 3747.234640 0=4177920 2=2643940 3=3184056 4=3168368 5=2618168 6=2836572 7=2637296 8=2897232 9=2717248 10=2802232 11=2741572
+X 3747.234640 free_kb=337088 wall=1796906028.989
+D 3747.234640 memavail_kb=2770976 pswpin=0 pswpout=0
+E 3747.392655 /local/domain/3/memory/meminfo 358804
+E 3747.673781 /local/domain/4/memory/meminfo 445332
+E 3748.164247 /local/domain/2/memory/meminfo 356932
+S 3748.235934 0=4177920 2=2643940 3=3184056 4=3168368 5=2618168 6=2836572 7=2637296 8=2897232 9=2717248 10=2802232 11=2741572
+X 3748.235934 free_kb=337088 wall=1796906029.990
+D 3748.235934 memavail_kb=2771320 pswpin=0 pswpout=0
+E 3748.394755 /local/domain/3/memory/meminfo 438384
+E 3748.575538 /local/domain/4/memory/meminfo 395876
+E 3748.676063 /local/domain/4/memory/meminfo 358164
+E 3749.166287 /local/domain/2/memory/meminfo 444068
+S 3749.237313 0=4177920 2=2643940 3=3184056 4=3168368 5=2618168 6=2836572 7=2637296 8=2897232 9=2717248 10=2802232 11=2741572
+X 3749.237313 free_kb=337088 wall=1796906030.991
+D 3749.237313 memavail_kb=2773992 pswpin=0 pswpout=0
+E 3749.397713 /local/domain/3/memory/meminfo 358716
+E 3749.567361 /local/domain/3/memory/target 2711757
+E 3749.567778 /local/domain/3/memory/static-max 2728141
+E 3749.568635 /local/domain/4/memory/target 2708421
+E 3749.568967 /local/domain/4/memory/static-max 2724805
+E 3749.569511 /local/domain/0/memory/target 4177920
+E 3749.678660 /local/domain/4/memory/meminfo 446892
+E 3749.772203 /local/domain/2/memory/target 3227546
+E 3749.772479 /local/domain/2/memory/static-max 3243930
+E 3749.772650 /local/domain/5/memory/target 2674773
+E 3749.772874 /local/domain/5/memory/static-max 2691157
+E 3749.773028 /local/domain/6/memory/target 2897231
+E 3749.773426 /local/domain/6/memory/static-max 2913615
+E 3749.875254 /local/domain/7/memory/target 2694256
+E 3749.875461 /local/domain/7/memory/static-max 2710640
+E 3749.875844 /local/domain/8/memory/target 2959015
+E 3749.876660 /local/domain/8/memory/static-max 2975399
+E 3749.876860 /local/domain/9/memory/target 2775692
+E 3749.877144 /local/domain/9/memory/static-max 2792076
+E 3749.877394 /local/domain/10/memory/target 2862254
+E 3749.878304 /local/domain/10/memory/static-max 2878638
+E 3749.912916 /local/domain/9/memory/meminfo 406720
+E 3749.955712 /local/domain/10/memory/meminfo 424620
+E 3749.978997 /local/domain/11/memory/target 2800469
+E 3749.979203 /local/domain/11/memory/static-max 2816853
+E 3750.018222 /local/domain/11/memory/meminfo 423844
+E 3750.168591 /local/domain/2/memory/meminfo 356928
+S 3750.238657 0=4177920 2=3227600 3=2711812 4=2708476 5=2674828 6=2897284 7=2694312 8=2959068 9=2775748 10=2862308 11=2800524
+X 3750.238657 free_kb=271812 wall=1796906031.993
+D 3750.238657 memavail_kb=2774924 pswpin=0 pswpout=0
+E 3750.399643 /local/domain/3/memory/meminfo 445916
+E 3750.581302 /local/domain/4/memory/meminfo 389892
+E 3750.681872 /local/domain/4/memory/meminfo 358172
+E 3751.170912 /local/domain/2/memory/meminfo 444068
+S 3751.239978 0=4177920 2=3227600 3=2711812 4=2708476 5=2674828 6=2897284 7=2694312 8=2959068 9=2775748 10=2862308 11=2800524
+X 3751.239978 free_kb=271812 wall=1796906032.994
+D 3751.239978 memavail_kb=2774440 pswpin=0 pswpout=0
+E 3751.402207 /local/domain/3/memory/meminfo 358836
+E 3751.583724 /local/domain/4/memory/meminfo 428708
+E 3752.173591 /local/domain/2/memory/meminfo 356924
+S 3752.241315 0=4177920 2=3227600 3=2711812 4=2708476 5=2674828 6=2897284 7=2694312 8=2959068 9=2775748 10=2862308 11=2800524
+X 3752.241315 free_kb=271812 wall=1796906033.995
+D 3752.241315 memavail_kb=2774824 pswpin=0 pswpout=0
+E 3752.404593 /local/domain/3/memory/meminfo 445916
+E 3752.585816 /local/domain/4/memory/meminfo 358172
+E 3753.175561 /local/domain/2/memory/meminfo 444064
+S 3753.242536 0=4177920 2=3227600 3=2711812 4=2708476 5=2674828 6=2897284 7=2694312 8=2959068 9=2775748 10=2862308 11=2800524
+X 3753.242536 free_kb=271812 wall=1796906034.996
+D 3753.242536 memavail_kb=2775308 pswpin=0 pswpout=0
+E 3753.406999 /local/domain/3/memory/meminfo 358832
+E 3753.587792 /local/domain/4/memory/meminfo 390504
+E 3753.688410 /local/domain/4/memory/meminfo 445332
+E 3754.177741 /local/domain/2/memory/meminfo 356920
+S 3754.243000 0=4177920 2=3227600 3=2711812 4=2708476 5=2674828 6=2897284 7=2694312 8=2959068 9=2775748 10=2862308 11=2800524
+X 3754.243000 free_kb=271812 wall=1796906035.997
+D 3754.243000 memavail_kb=2775736 pswpin=0 pswpout=0
+E 3754.409444 /local/domain/3/memory/meminfo 445932
+E 3754.565158 /local/domain/10/memory/meminfo 393428
+E 3754.570633 /local/domain/2/memory/target 2597238
+E 3754.571150 /local/domain/2/memory/static-max 2613622
+E 3754.571568 /local/domain/5/memory/target 2571972
+E 3754.572071 /local/domain/5/memory/static-max 2588356
+E 3754.573470 /local/domain/6/memory/target 2787077
+E 3754.574507 /local/domain/6/memory/static-max 2803461
+E 3754.574986 /local/domain/7/memory/target 2590811
+E 3754.575864 /local/domain/7/memory/static-max 2607195
+E 3754.576651 /local/domain/8/memory/target 2846819
+E 3754.576940 /local/domain/8/memory/static-max 2863203
+E 3754.577256 /local/domain/10/memory/target 2810567
+E 3754.577390 /local/domain/10/memory/static-max 2826951
+E 3754.577529 /local/domain/0/memory/target 4177920
+E 3754.590414 /local/domain/4/memory/meminfo 358340
+E 3754.678505 /local/domain/3/memory/target 3117366
+E 3754.678643 /local/domain/3/memory/static-max 3133750
+E 3754.780788 /local/domain/4/memory/target 3113860
+E 3754.780958 /local/domain/4/memory/static-max 3130244
+E 3754.882767 /local/domain/9/memory/target 2888237
+E 3754.883015 /local/domain/9/memory/static-max 2904621
+E 3754.984988 /local/domain/11/memory/target 2988298
+E 3754.985257 /local/domain/11/memory/static-max 3004682
+E 3755.180789 /local/domain/2/memory/meminfo 444068
+S 3755.244391 0=4177920 2=2597292 3=3117420 4=3113916 5=2572028 6=2787132 7=2590864 8=2846872 9=2888292 10=2810620 11=2988352
+X 3755.244391 free_kb=270984 wall=1796906036.998
+D 3755.244391 memavail_kb=2776772 pswpin=0 pswpout=0
+E 3755.411441 /local/domain/3/memory/meminfo 358828
+E 3755.592881 /local/domain/4/memory/meminfo 414980
+E 3755.693476 /local/domain/4/memory/meminfo 445332
+E 3756.183238 /local/domain/2/memory/meminfo 356928
+S 3756.245621 0=4177920 2=2597292 3=3117420 4=3113916 5=2572028 6=2787132 7=2590864 8=2846872 9=2888292 10=2810620 11=2988352
+X 3756.245621 free_kb=270984 wall=1796906038.000
+D 3756.245621 memavail_kb=2776344 pswpin=0 pswpout=0
+E 3756.414134 /local/domain/3/memory/meminfo 445928
+E 3756.595476 /local/domain/4/memory/meminfo 358172
+E 3756.832729 /local/domain/11/memory/meminfo 390180
+E 3757.185557 /local/domain/2/memory/meminfo 444068
+S 3757.246893 0=4177920 2=2597292 3=3117420 4=3113916 5=2572028 6=2787132 7=2590864 8=2846872 9=2888292 10=2810620 11=2988352
+X 3757.246893 free_kb=270984 wall=1796906039.001
+D 3757.246893 memavail_kb=2777224 pswpin=0 pswpout=0
+E 3757.416483 /local/domain/3/memory/meminfo 358824
+E 3757.597585 /local/domain/4/memory/meminfo 445332
+E 3758.187853 /local/domain/2/memory/meminfo 356928
+S 3758.248202 0=4177920 2=2597292 3=3117420 4=3113916 5=2572028 6=2787132 7=2590864 8=2846872 9=2888292 10=2810620 11=2988352
+X 3758.248202 free_kb=270984 wall=1796906040.002
+D 3758.248202 memavail_kb=2778812 pswpin=0 pswpout=0
+E 3758.418895 /local/domain/3/memory/meminfo 445924
+E 3758.599836 /local/domain/4/memory/meminfo 358160
+E 3759.190092 /local/domain/2/memory/meminfo 444068
+S 3759.249491 0=4177920 2=2597292 3=3117420 4=3113916 5=2572028 6=2787132 7=2590864 8=2846872 9=2888292 10=2810620 11=2988352
+X 3759.249491 free_kb=270984 wall=1796906041.003
+D 3759.249491 memavail_kb=2778612 pswpin=0 pswpout=0
+E 3759.421338 /local/domain/3/memory/meminfo 358820
+E 3759.574940 /local/domain/3/memory/target 2675545
+E 3759.575398 /local/domain/3/memory/static-max 2691929
+E 3759.576334 /local/domain/4/memory/target 2671603
+E 3759.576744 /local/domain/4/memory/static-max 2687987
+E 3759.577369 /local/domain/11/memory/target 2862838
+E 3759.577795 /local/domain/11/memory/static-max 2879222
+E 3759.578477 /local/domain/0/memory/target 4177920
+E 3759.602569 /local/domain/4/memory/meminfo 416388
+E 3759.638817 /local/domain/11/memory/meminfo 359192
+E 3759.702788 /local/domain/4/memory/meminfo 447372
+E 3759.780975 /local/domain/2/memory/target 3184677
+E 3759.781138 /local/domain/2/memory/static-max 3201061
+E 3759.781342 /local/domain/5/memory/target 2638373
+E 3759.781623 /local/domain/5/memory/static-max 2654757
+E 3759.782078 /local/domain/6/memory/target 2858228
+E 3759.782323 /local/domain/6/memory/static-max 2874612
+E 3759.783047 /local/domain/7/memory/target 2657628
+E 3759.784093 /local/domain/7/memory/static-max 2674012
+E 3759.883676 /local/domain/8/memory/target 2919289
+E 3759.883840 /local/domain/8/memory/static-max 2935673
+E 3759.883974 /local/domain/9/memory/target 2961621
+E 3759.884111 /local/domain/9/memory/static-max 2978005
+E 3759.884290 /local/domain/10/memory/target 2882237
+E 3759.884412 /local/domain/10/memory/static-max 2898621
+E 3759.932635 /local/domain/9/memory/meminfo 374912
+E 3760.191955 /local/domain/2/memory/meminfo 356908
+S 3760.250766 0=4177920 2=3184732 3=2675600 4=2671656 5=2638428 6=2858284 7=2657684 8=2919344 9=2961676 10=2882292 11=2862892
+X 3760.250766 free_kb=271184 wall=1796906042.005
+D 3760.250766 memavail_kb=2779412 pswpin=0 pswpout=0
+E 3760.423940 /local/domain/3/memory/meminfo 445920
+E 3760.604799 /local/domain/4/memory/meminfo 358156
+E 3761.194462 /local/domain/2/memory/meminfo 444068
+S 3761.252138 0=4177920 2=3184732 3=2675600 4=2671656 5=2638428 6=2858284 7=2657684 8=2919344 9=2961676 10=2882292 11=2862892
+X 3761.252138 free_kb=271184 wall=1796906043.006
+D 3761.252138 memavail_kb=2779544 pswpin=0 pswpout=0
+E 3761.426405 /local/domain/3/memory/meminfo 358816
+E 3761.606781 /local/domain/4/memory/meminfo 445316
+E 3762.196854 /local/domain/2/memory/meminfo 356904
+S 3762.253469 0=4177920 2=3184732 3=2675600 4=2671656 5=2638428 6=2858284 7=2657684 8=2919344 9=2961676 10=2882292 11=2862892
+X 3762.253469 free_kb=271184 wall=1796906044.007
+D 3762.253469 memavail_kb=2779980 pswpin=0 pswpout=0
+E 3762.428796 /local/domain/3/memory/meminfo 445932
+E 3762.609159 /local/domain/4/memory/meminfo 358160
+E 3763.199000 /local/domain/2/memory/meminfo 444064
+S 3763.254720 0=4177920 2=3184732 3=2675600 4=2671656 5=2638428 6=2858284 7=2657684 8=2919344 9=2961676 10=2882292 11=2862892
+X 3763.254720 free_kb=271184 wall=1796906045.009
+D 3763.254720 memavail_kb=2780956 pswpin=0 pswpout=0
+E 3763.431279 /local/domain/3/memory/meminfo 358812
+E 3763.611165 /local/domain/4/memory/meminfo 445332
+E 3764.201611 /local/domain/2/memory/meminfo 356900
+S 3764.256080 0=4177920 2=3184732 3=2675600 4=2671656 5=2638428 6=2858284 7=2657684 8=2919344 9=2961676 10=2882292 11=2862892
+X 3764.256080 free_kb=271184 wall=1796906046.010
+D 3764.256080 memavail_kb=2781440 pswpin=0 pswpout=0
+E 3764.433555 /local/domain/3/memory/meminfo 445932
+E 3764.575798 /local/domain/2/memory/target 2650362
+E 3764.575899 /local/domain/2/memory/static-max 2666746
+E 3764.576084 /local/domain/5/memory/target 2624770
+E 3764.576152 /local/domain/5/memory/static-max 2641154
+E 3764.576809 /local/domain/6/memory/target 2843652
+E 3764.577014 /local/domain/6/memory/static-max 2860036
+E 3764.577109 /local/domain/7/memory/target 2643940
+E 3764.577538 /local/domain/7/memory/static-max 2660324
+E 3764.578143 /local/domain/8/memory/target 2904443
+E 3764.578553 /local/domain/8/memory/static-max 2920827
+E 3764.578998 /local/domain/9/memory/target 2757460
+E 3764.579145 /local/domain/9/memory/static-max 2773844
+E 3764.580012 /local/domain/10/memory/target 2867554
+E 3764.580149 /local/domain/10/memory/static-max 2883938
+E 3764.580264 /local/domain/11/memory/target 2663990
+E 3764.580383 /local/domain/11/memory/static-max 2680374
+E 3764.580498 /local/domain/0/memory/target 4177920
+E 3764.613161 /local/domain/4/memory/meminfo 358156
+E 3764.680504 /local/domain/3/memory/target 3179739
+E 3764.680657 /local/domain/3/memory/static-max 3196123
+E 3764.988076 /local/domain/4/memory/target 3176172
+E 3764.988639 /local/domain/4/memory/static-max 3192556
+E 3765.204076 /local/domain/2/memory/meminfo 444068
+S 3765.257311 0=4177920 2=2650416 3=3179792 4=3176228 5=2624824 6=2843708 7=2643996 8=2904496 9=2757516 10=2867608 11=2664044
+X 3765.257311 free_kb=271144 wall=1796906047.011
+D 3765.257311 memavail_kb=2782368 pswpin=0 pswpout=0
+E 3765.435485 /local/domain/3/memory/meminfo 358852
+E 3765.615894 /local/domain/4/memory/meminfo 445332
+E 3766.206227 /local/domain/2/memory/meminfo 356908
+S 3766.258585 0=4177920 2=2650416 3=3179792 4=3176228 5=2624824 6=2843708 7=2643996 8=2904496 9=2757516 10=2867608 11=2664044
+X 3766.258585 free_kb=271144 wall=1796906048.012
+D 3766.258585 memavail_kb=2781532 pswpin=0 pswpout=0
+E 3766.437725 /local/domain/3/memory/meminfo 445932
+E 3766.618081 /local/domain/4/memory/meminfo 358152
+E 3767.208441 /local/domain/2/memory/meminfo 444068
+S 3767.259831 0=4177920 2=2650416 3=3179792 4=3176228 5=2624824 6=2843708 7=2643996 8=2904496 9=2757516 10=2867608 11=2664044
+X 3767.259831 free_kb=271144 wall=1796906049.014
+D 3767.259831 memavail_kb=2782484 pswpin=0 pswpout=0
+E 3767.440089 /local/domain/3/memory/meminfo 358832
+E 3767.620289 /local/domain/4/memory/meminfo 445332
+E 3768.210767 /local/domain/2/memory/meminfo 356892
+S 3768.261101 0=4177920 2=2650416 3=3179792 4=3176228 5=2624824 6=2843708 7=2643996 8=2904496 9=2757516 10=2867608 11=2664044
+X 3768.261101 free_kb=271144 wall=1796906050.015
+D 3768.261101 memavail_kb=2782492 pswpin=0 pswpout=0
+E 3768.442400 /local/domain/3/memory/meminfo 445932
+E 3768.622447 /local/domain/4/memory/meminfo 358156
+E 3769.213184 /local/domain/2/memory/meminfo 444068
+S 3769.262487 0=4177920 2=2650416 3=3179792 4=3176228 5=2624824 6=2843708 7=2643996 8=2904496 9=2757516 10=2867608 11=2664044
+X 3769.262487 free_kb=271144 wall=1796906051.016
+D 3769.262487 memavail_kb=2782840 pswpin=0 pswpout=0
+E 3769.444765 /local/domain/3/memory/meminfo 358832
+E 3769.577450 /local/domain/3/memory/target 2711734
+E 3769.577600 /local/domain/3/memory/static-max 2728118
+E 3769.577767 /local/domain/4/memory/target 2707650
+E 3769.577907 /local/domain/4/memory/static-max 2724034
+E 3769.578049 /local/domain/0/memory/target 4177920
+E 3769.624542 /local/domain/4/memory/meminfo 447368
+E 3769.780711 /local/domain/2/memory/target 3226704
+E 3769.780839 /local/domain/2/memory/static-max 3243088
+E 3769.781187 /local/domain/5/memory/target 2674058
+E 3769.781271 /local/domain/5/memory/static-max 2690442
+E 3769.782584 /local/domain/6/memory/target 2896465
+E 3769.782788 /local/domain/6/memory/static-max 2912849
+E 3769.883213 /local/domain/7/memory/target 2693536
+E 3769.883551 /local/domain/7/memory/static-max 2709920
+E 3769.883952 /local/domain/8/memory/target 2958235
+E 3769.884692 /local/domain/8/memory/static-max 2974619
+E 3769.885741 /local/domain/9/memory/target 2808884
+E 3769.886827 /local/domain/9/memory/static-max 2825268
+E 3769.887249 /local/domain/10/memory/target 2920752
+E 3769.887494 /local/domain/10/memory/static-max 2937136
+E 3769.888719 /local/domain/11/memory/target 2713909
+E 3769.888996 /local/domain/11/memory/static-max 2730293
+E 3769.951284 /local/domain/9/memory/meminfo 411380
+E 3769.958527 /local/domain/11/memory/meminfo 412784
+E 3770.007631 /local/domain/2/memory/target 3152636
+E 3770.007764 /local/domain/2/memory/static-max 3169020
+E 3770.007906 /local/domain/3/memory/target 2648081
+E 3770.007998 /local/domain/3/memory/static-max 2664465
+E 3770.008185 /local/domain/5/memory/target 2611167
+E 3770.008325 /local/domain/5/memory/static-max 2627551
+E 3770.008521 /local/domain/6/memory/target 2829076
+E 3770.008795 /local/domain/6/memory/static-max 2845460
+E 3770.009658 /local/domain/7/memory/target 2630252
+E 3770.009826 /local/domain/7/memory/static-max 2646636
+E 3770.009981 /local/domain/8/memory/target 2889597
+E 3770.010244 /local/domain/8/memory/static-max 2905981
+E 3770.010433 /local/domain/9/memory/target 2743267
+E 3770.010960 /local/domain/9/memory/static-max 2759651
+E 3770.011134 /local/domain/10/memory/target 2852872
+E 3770.011259 /local/domain/10/memory/static-max 2869256
+E 3770.011373 /local/domain/11/memory/target 2650212
+E 3770.011551 /local/domain/11/memory/static-max 2666596
+E 3770.011662 /local/domain/0/memory/target 4177920
+E 3770.051697 /local/domain/9/memory/meminfo 361836
+E 3770.059806 /local/domain/11/memory/meminfo 375336
+E 3770.108646 /local/domain/8/memory/meminfo 368696
+E 3770.115049 /local/domain/4/memory/target 3172170
+E 3770.115512 /local/domain/4/memory/static-max 3188554
+E 3770.214940 /local/domain/2/memory/meminfo 356872
+S 3770.263841 0=4177920 2=3152692 3=2648136 4=3098992 5=2611220 6=2829132 7=2630308 8=2889652 9=2743320 10=2852928 11=2650268
+X 3770.263841 free_kb=476368 wall=1796906052.017
+D 3770.263841 memavail_kb=2783464 pswpin=0 pswpout=0
+E 3770.447494 /local/domain/3/memory/meminfo 445932
+E 3770.626506 /local/domain/4/memory/meminfo 358152
+E 3771.217308 /local/domain/2/memory/meminfo 444068
+S 3771.264444 0=4177920 2=3152692 3=2648136 4=3172224 5=2611220 6=2829132 7=2630308 8=2889652 9=2743320 10=2852928 11=2650268
+X 3771.264444 free_kb=403892 wall=1796906053.018
+D 3771.264444 memavail_kb=2783356 pswpin=0 pswpout=0
+E 3771.449801 /local/domain/3/memory/meminfo 358832
+E 3771.628732 /local/domain/4/memory/meminfo 445332
+E 3772.219764 /local/domain/2/memory/meminfo 356884
+S 3772.265679 0=4177920 2=3152692 3=2648136 4=3172224 5=2611220 6=2829132 7=2630308 8=2889652 9=2743320 10=2852928 11=2650268
+X 3772.265679 free_kb=403892 wall=1796906054.020
+D 3772.265679 memavail_kb=2783356 pswpin=0 pswpout=0
+E 3772.452084 /local/domain/3/memory/meminfo 445932
+E 3772.631110 /local/domain/4/memory/meminfo 358148
+E 3773.221938 /local/domain/2/memory/meminfo 444064
+S 3773.266922 0=4177920 2=3152692 3=2648136 4=3172224 5=2611220 6=2829132 7=2630308 8=2889652 9=2743320 10=2852928 11=2650268
+X 3773.266922 free_kb=403892 wall=1796906055.021
+D 3773.266922 memavail_kb=2783704 pswpin=0 pswpout=0
+E 3773.454423 /local/domain/3/memory/meminfo 358832
+E 3773.633304 /local/domain/4/memory/meminfo 445332
+E 3774.224125 /local/domain/2/memory/meminfo 356884
+S 3774.269831 0=4177920 2=3152692 3=2648136 4=3172224 5=2611220 6=2829132 7=2630308 8=2889652 9=2743320 10=2852928 11=2650268
+X 3774.269831 free_kb=403892 wall=1796906056.023
+D 3774.269831 memavail_kb=2778536 pswpin=0 pswpout=0
+E 3774.458189 /local/domain/3/memory/meminfo 445932
+E 3774.536282 /local/domain/0/memory/meminfo 1423016
+E 3774.635263 /local/domain/4/memory/meminfo 358152
+E 3774.636446 /local/domain/0/memory/meminfo 1488084
+E 3774.736641 /local/domain/0/memory/meminfo 1528748
+E 3774.906803 /local/domain/0/memory/target 4156351
+E 3774.907666 /local/domain/2/memory/target 3121355
+E 3774.907864 /local/domain/2/memory/static-max 3137739
+E 3774.908207 /local/domain/3/memory/target 2623974
+E 3774.908263 /local/domain/3/memory/static-max 2640358
+E 3774.911895 /local/domain/4/memory/target 3140682
+E 3774.912125 /local/domain/4/memory/static-max 3157066
+E 3774.912237 /local/domain/5/memory/target 2586083
+E 3774.912310 /local/domain/5/memory/static-max 2602467
+E 3774.912398 /local/domain/6/memory/target 2802025
+E 3774.912458 /local/domain/6/memory/static-max 2818409
+E 3774.912518 /local/domain/7/memory/target 2604996
+E 3774.912592 /local/domain/7/memory/static-max 2621380
+E 3774.912690 /local/domain/8/memory/target 2861535
+E 3774.912758 /local/domain/8/memory/static-max 2877919
+E 3774.912818 /local/domain/9/memory/target 2716794
+E 3774.912905 /local/domain/9/memory/static-max 2733178
+E 3774.912963 /local/domain/10/memory/target 2825607
+E 3774.915740 /local/domain/10/memory/static-max 2841991
+E 3774.916868 /local/domain/11/memory/target 2625019
+E 3774.917175 /local/domain/11/memory/static-max 2641403
+E 3774.937915 /local/domain/0/memory/meminfo 1480128
+E 3775.226711 /local/domain/2/memory/meminfo 444064
+S 3775.270294 0=4156348 2=3121408 3=2624028 4=3140736 5=2586136 6=2802080 7=2605052 8=2861588 9=2716848 10=2825660 11=2625072
+X 3775.270294 free_kb=696736 wall=1796906057.024
+D 3775.270294 memavail_kb=2636256 pswpin=0 pswpout=0
+E 3775.459961 /local/domain/3/memory/meminfo 358832
+E 3775.637547 /local/domain/4/memory/meminfo 445332
+E 3775.839301 /local/domain/0/memory/meminfo 1514032
+E 3775.939586 /local/domain/0/memory/meminfo 1561848
+E 3776.100060 @introduceDomain -
+W 3776.100358 54
+E 3776.100379 /local/domain/54/memory 
+E 3776.139872 /local/domain/0/memory/meminfo 1485340
+E 3776.167425 /local/domain/2/memory/target 2675931
+E 3776.167565 /local/domain/2/memory/static-max 2692315
+E 3776.168344 /local/domain/4/memory/target 2683361
+E 3776.169496 /local/domain/4/memory/static-max 2699745
+E 3776.169880 /local/domain/8/memory/target 2745140
+E 3776.169995 /local/domain/8/memory/static-max 2761524
+E 3776.170563 /local/domain/9/memory/target 2704946
+E 3776.170845 /local/domain/9/memory/static-max 2721330
+E 3776.170959 /local/domain/0/memory/target 4177920
+E 3776.195548 /local/domain/54/memory/meminfo 
+E 3776.196567 /local/domain/54/memory/meminfo 
+E 3776.197134 /local/domain/54/memory/hotplug-max 4096000
+E 3776.229049 /local/domain/2/memory/meminfo 358912
+S 3776.271198 0=4177920 2=2937956 3=2624028 4=2963600 5=2586136 6=2802080 7=2605052 8=2745196 9=2705000 10=2825660 11=2625072 54=409656
+X 3776.271198 free_kb=720668 wall=1796906058.025
+D 3776.271198 memavail_kb=2627796 pswpin=0 pswpout=0
+E 3776.373425 /local/domain/3/memory/target 3197682
+E 3776.373527 /local/domain/3/memory/static-max 3214066
+E 3776.373691 /local/domain/5/memory/target 2650807
+E 3776.373886 /local/domain/5/memory/static-max 2667191
+E 3776.374156 /local/domain/6/memory/target 2866496
+E 3776.374429 /local/domain/6/memory/static-max 2882880
+E 3776.374551 /local/domain/7/memory/target 2669697
+E 3776.374827 /local/domain/7/memory/static-max 2686081
+E 3776.375024 /local/domain/10/memory/target 2890050
+E 3776.375906 /local/domain/10/memory/static-max 2906434
+E 3776.462521 /local/domain/3/memory/meminfo 445936
+E 3776.477968 /local/domain/11/memory/target 2784045
+E 3776.478171 /local/domain/11/memory/static-max 2800429
+E 3776.481394 /local/domain/0/memory/target 4143946
+E 3776.481700 /local/domain/2/memory/target 2636672
+E 3776.481865 /local/domain/2/memory/static-max 2653056
+E 3776.482986 /local/domain/3/memory/target 3151270
+E 3776.483185 /local/domain/3/memory/static-max 3167654
+E 3776.483795 /local/domain/4/memory/target 2644000
+E 3776.484453 /local/domain/4/memory/static-max 2660384
+E 3776.484912 /local/domain/5/memory/target 2611892
+E 3776.485137 /local/domain/5/memory/static-max 2628276
+E 3776.485315 /local/domain/6/memory/target 2824625
+E 3776.485638 /local/domain/6/memory/static-max 2841009
+E 3776.485728 /local/domain/7/memory/target 2630523
+E 3776.486001 /local/domain/7/memory/static-max 2646907
+E 3776.486158 /local/domain/8/memory/target 2704932
+E 3776.486277 /local/domain/8/memory/static-max 2721316
+E 3776.486391 /local/domain/9/memory/target 2665289
+E 3776.486534 /local/domain/9/memory/static-max 2681673
+E 3776.486652 /local/domain/10/memory/target 2847856
+E 3776.486761 /local/domain/10/memory/static-max 2864240
+E 3776.486870 /local/domain/11/memory/target 2743304
+E 3776.486980 /local/domain/11/memory/static-max 2759688
+E 3776.571866 /local/domain/11/memory/meminfo 417724
+E 3776.639294 /local/domain/4/memory/meminfo 358148
+E 3777.231103 /local/domain/2/memory/meminfo 444060
+S 3777.271674 0=4143944 2=2636728 3=3151324 4=2644056 5=2611948 6=2824680 7=2630576 8=2704988 9=2665344 10=2847912 11=2743360 54=409656 55=0
+X 3777.271674 free_kb=678580 wall=1796906059.025
+D 3777.271674 memavail_kb=2595512 pswpin=0 pswpout=0
+E 3777.441770 /local/domain/0/memory/meminfo 1552400
+E 3777.465538 /local/domain/3/memory/meminfo 358812
+E 3777.640821 /local/domain/4/memory/meminfo 445364
+E 3777.642133 /local/domain/0/memory/meminfo 1496156
+E 3777.643585 @introduceDomain -
+W 3777.643855 55
+E 3777.643869 /local/domain/55/memory 
+E 3777.718680 /local/domain/55/memory/meminfo 
+E 3777.718964 /local/domain/55/memory/meminfo 
+E 3777.719168 /local/domain/55/memory/hotplug-max 4096000
+E 3778.232641 /local/domain/2/memory/meminfo 356880
+S 3778.272253 0=4143944 2=2636728 3=3151324 4=2644056 5=2611948 6=2824680 7=2630576 8=2704988 9=2665344 10=2847912 11=2743360 54=409656 55=409656
+X 3778.272253 free_kb=268920 wall=1796906060.026
+D 3778.272253 memavail_kb=2603428 pswpin=0 pswpout=0
+E 3778.466959 /local/domain/3/memory/meminfo 445932
+E 3778.642330 /local/domain/4/memory/meminfo 358284
+E 3779.234168 /local/domain/2/memory/meminfo 444060
+S 3779.272806 0=4143944 2=2636728 3=3151324 4=2644056 5=2611948 6=2824680 7=2630576 8=2704988 9=2665344 10=2847912 11=2743360 54=409656 55=409656
+X 3779.272806 free_kb=268916 wall=1796906061.026
+D 3779.272806 memavail_kb=2589688 pswpin=0 pswpout=0
+E 3779.368406 /local/domain/3/memory/meminfo 399672
+E 3779.468726 /local/domain/3/memory/meminfo 358812
+E 3779.644159 /local/domain/4/memory/meminfo 445364
+E 3780.235867 /local/domain/2/memory/meminfo 356876
+S 3780.273350 0=4143944 2=2636728 3=3151324 4=2644056 5=2611948 6=2824680 7=2630576 8=2704988 9=2665344 10=2847912 11=2743360 54=409656 55=409656
+X 3780.273350 free_kb=268896 wall=1796906062.027
+D 3780.273350 memavail_kb=2597908 pswpin=0 pswpout=0
+E 3780.370350 /local/domain/3/memory/meminfo 392872
+E 3780.470565 /local/domain/3/memory/meminfo 445932
+E 3780.645717 /local/domain/4/memory/meminfo 358164
+E 3780.878216 /local/domain/11/memory/meminfo 386152
+E 3781.024878 /local/domain/54/memory/meminfo 219056
+E 3781.030939 /local/domain/2/memory/target 2497133
+E 3781.031373 /local/domain/2/memory/static-max 2513517
+E 3781.032470 /local/domain/3/memory/target 2996070
+E 3781.032919 /local/domain/3/memory/static-max 3012454
+E 3781.033589 /local/domain/4/memory/target 2504349
+E 3781.034523 /local/domain/4/memory/static-max 2520733
+E 3781.034656 /local/domain/5/memory/target 2473154
+E 3781.035095 /local/domain/5/memory/static-max 2489538
+E 3781.035871 /local/domain/6/memory/target 2679394
+E 3781.036046 /local/domain/6/memory/static-max 2695778
+E 3781.036230 /local/domain/7/memory/target 2491217
+E 3781.037238 /local/domain/7/memory/static-max 2507601
+E 3781.037537 /local/domain/8/memory/target 2563355
+E 3781.037873 /local/domain/8/memory/static-max 2579739
+E 3781.038560 /local/domain/9/memory/target 2524921
+E 3781.038738 /local/domain/9/memory/static-max 2541305
+E 3781.038944 /local/domain/10/memory/target 2701916
+E 3781.039377 /local/domain/10/memory/static-max 2718300
+E 3781.039550 /local/domain/11/memory/target 2661152
+E 3781.039906 /local/domain/11/memory/static-max 2677536
+E 3781.040061 /local/domain/0/memory/target 4177920
+E 3781.238461 /local/domain/2/memory/meminfo 444056
+E 3781.242804 /local/domain/54/memory/target 1724995
+E 3781.242921 /local/domain/54/memory/static-max 1741379
+S 3781.273894 0=4177920 2=2497188 3=2996124 4=2504404 5=2473208 6=2679448 7=2491272 8=2563408 9=2524976 10=2701972 11=2661208 54=409656 55=409656
+X 3781.273894 free_kb=1602580 wall=1796906063.027
+D 3781.273894 memavail_kb=2637132 pswpin=0 pswpout=0
+E 3781.325487 /local/domain/54/memory/meminfo 252768
+E 3781.375447 /local/domain/3/memory/meminfo 376372
+E 3781.507437 /local/domain/54/memory/target 312214
+E 3781.507620 /local/domain/54/memory/static-max 328598
+E 3781.648174 /local/domain/4/memory/meminfo 445364
+E 3782.240686 /local/domain/2/memory/meminfo 356872
+S 3782.274448 0=4177920 2=2497188 3=2996124 4=2504404 5=2473208 6=2679448 7=2491272 8=2563408 9=2524976 10=2701972 11=2661208 54=359560 55=409656
+X 3782.274448 free_kb=1652656 wall=1796906064.028
+D 3782.274448 memavail_kb=2642448 pswpin=0 pswpout=0
+E 3782.479292 /local/domain/3/memory/meminfo 445916
+E 3782.649856 /local/domain/4/memory/meminfo 358164
+E 3782.684758 /local/domain/55/memory/meminfo 220108
+E 3782.689119 /local/domain/0/memory/target 4177920
+E 3782.689443 /local/domain/2/memory/target 2500124
+E 3782.689707 /local/domain/2/memory/static-max 2516508
+E 3782.689811 /local/domain/3/memory/target 2999513
+E 3782.690075 /local/domain/3/memory/static-max 3015897
+E 3782.690153 /local/domain/4/memory/target 2507370
+E 3782.690222 /local/domain/4/memory/static-max 2523754
+E 3782.690330 /local/domain/5/memory/target 2476143
+E 3782.690546 /local/domain/5/memory/static-max 2492527
+E 3782.690984 /local/domain/6/memory/target 2682597
+E 3782.691242 /local/domain/6/memory/static-max 2698981
+E 3782.692292 /local/domain/7/memory/target 2494224
+E 3782.692513 /local/domain/7/memory/static-max 2510608
+E 3782.692587 /local/domain/8/memory/target 2566437
+E 3782.692853 /local/domain/8/memory/static-max 2582821
+E 3782.693401 /local/domain/9/memory/target 2527964
+E 3782.694472 /local/domain/9/memory/static-max 2544348
+E 3782.694543 /local/domain/10/memory/target 2705143
+E 3782.694637 /local/domain/10/memory/static-max 2721527
+E 3782.694707 /local/domain/11/memory/target 2664336
+E 3782.694797 /local/domain/11/memory/static-max 2680720
+E 3782.694859 /local/domain/55/memory/target 1733105
+E 3782.694973 /local/domain/55/memory/static-max 1749489
+E 3782.885431 /local/domain/55/memory/meminfo 254492
+E 3782.979998 /local/domain/55/memory/target 314455
+E 3782.980146 /local/domain/55/memory/static-max 330839
+E 3783.081824 /local/domain/55/memory/target 314455
+E 3783.082090 /local/domain/55/memory/static-max 330839
+E 3783.183386 /local/domain/55/memory/target 314455
+E 3783.183704 /local/domain/55/memory/static-max 330839
+E 3783.242822 /local/domain/2/memory/meminfo 444072
+S 3783.275628 0=4177920 2=2500180 3=2999568 4=2507424 5=2476196 6=2682652 7=2494280 8=2566492 9=2528020 10=2705196 11=2664392 54=359560 55=382260
+X 3783.275628 free_kb=1648836 wall=1796906065.030
+D 3783.275628 memavail_kb=2656304 pswpin=0 pswpout=0
+E 3783.285110 /local/domain/55/memory/target 314455
+E 3783.285463 /local/domain/55/memory/static-max 330839
+E 3783.381067 /local/domain/3/memory/meminfo 359012
+E 3783.386773 /local/domain/55/memory/target 314455
+E 3783.387049 /local/domain/55/memory/static-max 330839
+E 3783.488704 /local/domain/55/memory/target 314455
+E 3783.488941 /local/domain/55/memory/static-max 330839
+E 3783.589580 /local/domain/55/memory/target 314455
+E 3783.589730 /local/domain/55/memory/static-max 330839
+E 3783.652030 /local/domain/4/memory/meminfo 445364
+E 3783.691188 /local/domain/55/memory/target 314455
+E 3783.691602 /local/domain/55/memory/static-max 330839
+E 3783.793241 /local/domain/55/memory/target 314455
+E 3783.793471 /local/domain/55/memory/static-max 330839
+E 3783.895101 /local/domain/55/memory/target 314455
+E 3783.895403 /local/domain/55/memory/static-max 330839
+E 3783.996994 /local/domain/55/memory/target 314455
+E 3783.997496 /local/domain/55/memory/static-max 330839
+E 3784.098788 /local/domain/55/memory/target 314455
+E 3784.099082 /local/domain/55/memory/static-max 330839
+E 3784.144929 /local/domain/2/memory/meminfo 357052
+E 3784.200485 /local/domain/55/memory/target 314455
+E 3784.200737 /local/domain/55/memory/static-max 330839
+S 3784.276767 0=4177920 2=2500180 3=2999568 4=2507424 5=2476196 6=2682652 7=2494280 8=2566492 9=2528020 10=2705196 11=2664392 54=359560 55=382260
+X 3784.276767 free_kb=1648836 wall=1796906066.031
+D 3784.276767 memavail_kb=2666708 pswpin=0 pswpout=0
+E 3784.302066 /local/domain/55/memory/target 314455
+E 3784.302482 /local/domain/55/memory/static-max 330839
+E 3784.383162 /local/domain/3/memory/meminfo 440736
+E 3784.403592 /local/domain/55/memory/target 314455
+E 3784.403908 /local/domain/55/memory/static-max 330839
+E 3784.505436 /local/domain/55/memory/target 314455
+E 3784.505809 /local/domain/55/memory/static-max 330839
+E 3784.607364 /local/domain/55/memory/target 314455
+E 3784.607817 /local/domain/55/memory/static-max 330839
+E 3784.654489 /local/domain/4/memory/meminfo 358284
+E 3784.709304 /local/domain/55/memory/target 314455
+E 3784.709698 /local/domain/55/memory/static-max 330839
+E 3784.811236 /local/domain/55/memory/target 314455
+E 3784.811562 /local/domain/55/memory/static-max 330839
+E 3784.853972 /local/domain/0/memory/meminfo 1455212
+E 3784.913081 /local/domain/55/memory/target 314455
+E 3784.913437 /local/domain/55/memory/static-max 330839
+E 3785.014877 /local/domain/55/memory/target 314455
+E 3785.015293 /local/domain/55/memory/static-max 330839
+E 3785.146837 /local/domain/2/memory/meminfo 388008
+E 3785.247573 /local/domain/2/memory/meminfo 444068
+S 3785.277994 0=4177920 2=2500180 3=2999568 4=2507424 5=2476196 6=2682652 7=2494280 8=2566492 9=2528020 10=2705196 11=2664392 54=359560 55=353604
+X 3785.277994 free_kb=1677492 wall=1796906067.032
+D 3785.277994 memavail_kb=2679488 pswpin=0 pswpout=0
+E 3785.386758 /local/domain/3/memory/meminfo 359016
+E 3785.656748 /local/domain/4/memory/meminfo 445364
+E 3786.149345 /local/domain/2/memory/meminfo 383192
+S 3786.279364 0=4177920 2=2500180 3=2999568 4=2507424 5=2476196 6=2682652 7=2494280 8=2566492 9=2528020 10=2705196 11=2664392 54=359560 55=353604
+X 3786.279364 free_kb=1677492 wall=1796906068.033
+D 3786.279364 memavail_kb=2689228 pswpin=0 pswpout=0
+E 3786.389342 /local/domain/3/memory/meminfo 427572
+E 3786.658958 /local/domain/4/memory/meminfo 358264
+E 3787.151374 /local/domain/2/memory/meminfo 425824
+S 3787.280726 0=4177920 2=2500180 3=2999568 4=2507424 5=2476196 6=2682652 7=2494280 8=2566492 9=2528020 10=2705196 11=2664392 54=359560 55=353604
+X 3787.280726 free_kb=1677492 wall=1796906069.035
+D 3787.280726 memavail_kb=2698616 pswpin=0 pswpout=0
+E 3787.391599 /local/domain/3/memory/meminfo 358832
+E 3787.661317 /local/domain/4/memory/meminfo 445364
+E 3787.691454 /local/domain/3/memory/target 2608734
+E 3787.691580 /local/domain/3/memory/static-max 2625118
+E 3787.691724 /local/domain/0/memory/target 4177920
+E 3787.691968 /local/domain/2/memory/target 2993169
+E 3787.692079 /local/domain/2/memory/static-max 3009553
+E 3787.692818 /local/domain/4/memory/target 3105299
+E 3787.692908 /local/domain/4/memory/static-max 3121683
+E 3787.693335 /local/domain/5/memory/target 2572949
+E 3787.693734 /local/domain/5/memory/static-max 2589333
+E 3787.694214 /local/domain/6/memory/target 2784195
+E 3787.694330 /local/domain/6/memory/static-max 2800579
+E 3787.694439 /local/domain/7/memory/target 2591450
+E 3787.694548 /local/domain/7/memory/static-max 2607834
+E 3787.797939 /local/domain/8/memory/target 2665339
+E 3787.798064 /local/domain/8/memory/static-max 2681723
+E 3787.798252 /local/domain/9/memory/target 2625973
+E 3787.798482 /local/domain/9/memory/static-max 2642357
+E 3787.900892 /local/domain/10/memory/target 2807264
+E 3787.901267 /local/domain/10/memory/static-max 2823648
+E 3788.003184 /local/domain/11/memory/target 2765510
+E 3788.003357 /local/domain/11/memory/static-max 2781894
+E 3788.153974 /local/domain/2/memory/meminfo 366732
+S 3788.282043 0=4177920 2=2993224 3=2608788 4=3105352 5=2573004 6=2784248 7=2591504 8=2665392 9=2626028 10=2807320 11=2765564 54=359560 55=353604
+X 3788.282043 free_kb=281468 wall=1796906070.036
+D 3788.282043 memavail_kb=2706192 pswpin=0 pswpout=0
+E 3788.393884 /local/domain/3/memory/meminfo 402328
+E 3788.494408 /local/domain/3/memory/meminfo 445932
+E 3788.663549 /local/domain/4/memory/meminfo 358264
+E 3788.862219 /local/domain/0/memory/meminfo 1420296
+E 3789.156189 /local/domain/2/memory/meminfo 427600
+S 3789.283377 0=4177920 2=2993224 3=2608788 4=3105352 5=2573004 6=2784248 7=2591504 8=2665392 9=2626028 10=2807320 11=2765564 54=359560 55=353604
+X 3789.283377 free_kb=281468 wall=1796906071.037
+D 3789.283377 memavail_kb=2714432 pswpin=0 pswpout=0
+E 3789.396584 /local/domain/3/memory/meminfo 358832
+E 3789.665835 /local/domain/4/memory/meminfo 445364
+E 3790.158562 /local/domain/2/memory/meminfo 356872
+S 3790.284729 0=4177920 2=2993224 3=2608788 4=3105352 5=2573004 6=2784248 7=2591504 8=2665392 9=2626028 10=2807320 11=2765564 54=359560 55=353604
+X 3790.284729 free_kb=281468 wall=1796906072.039
+D 3790.284729 memavail_kb=2720112 pswpin=0 pswpout=0
+E 3790.399180 /local/domain/3/memory/meminfo 409164
+E 3790.499690 /local/domain/3/memory/meminfo 445932
+E 3790.669171 /local/domain/4/memory/meminfo 358264
+E 3791.160744 /local/domain/2/memory/meminfo 444056
+S 3791.286205 0=4177920 2=2993224 3=2608788 4=3105352 5=2573004 6=2784248 7=2591504 8=2665392 9=2626028 10=2807320 11=2765564 54=359560 55=353604
+X 3791.286205 free_kb=281468 wall=1796906073.040
+D 3791.286205 memavail_kb=2718024 pswpin=0 pswpout=0
+E 3791.401915 /local/domain/3/memory/meminfo 358832
+E 3791.672085 /local/domain/4/memory/meminfo 445332
+E 3792.163445 /local/domain/2/memory/meminfo 356976
+S 3792.287570 0=4177920 2=2993224 3=2608788 4=3105352 5=2573004 6=2784248 7=2591504 8=2665392 9=2626028 10=2807320 11=2765564 54=359560 55=353604
+X 3792.287570 free_kb=281468 wall=1796906074.041
+D 3792.287570 memavail_kb=2721644 pswpin=0 pswpout=0
+E 3792.404311 /local/domain/3/memory/meminfo 445932
+E 3792.574235 /local/domain/4/memory/meminfo 358412
+E 3792.697488 /local/domain/2/memory/target 2636374
+E 3792.698060 /local/domain/2/memory/static-max 2652758
+E 3792.698465 /local/domain/4/memory/target 2644774
+E 3792.698703 /local/domain/4/memory/static-max 2661158
+E 3792.699364 /local/domain/0/memory/target 4177920
+E 3792.902686 /local/domain/3/memory/target 3156727
+E 3792.902877 /local/domain/3/memory/static-max 3173111
+E 3792.903203 /local/domain/5/memory/target 2610753
+E 3792.903295 /local/domain/5/memory/static-max 2627137
+E 3792.903468 /local/domain/6/memory/target 2826087
+E 3792.903710 /local/domain/6/memory/static-max 2842471
+E 3792.903960 /local/domain/7/memory/target 2629612
+E 3792.904941 /local/domain/7/memory/static-max 2645996
+E 3793.006030 /local/domain/8/memory/target 2704931
+E 3793.006242 /local/domain/8/memory/static-max 2721315
+E 3793.006584 /local/domain/9/memory/target 2664803
+E 3793.007116 /local/domain/9/memory/static-max 2681187
+E 3793.007822 /local/domain/10/memory/target 2849602
+E 3793.008253 /local/domain/10/memory/static-max 2865986
+E 3793.008351 /local/domain/11/memory/target 2807041
+E 3793.008639 /local/domain/11/memory/static-max 2823425
+E 3793.165947 /local/domain/2/memory/meminfo 444072
+S 3793.288785 0=4177920 2=2636428 3=3156780 4=2644828 5=2610808 6=2826140 7=2629668 8=2704984 9=2664856 10=2849656 11=2807096 54=359560 55=353604
+X 3793.288785 free_kb=270648 wall=1796906075.043
+D 3793.288785 memavail_kb=2726212 pswpin=0 pswpout=0
+E 3793.406584 /local/domain/3/memory/meminfo 358816
+E 3793.678176 /local/domain/4/memory/meminfo 445332
+E 3793.804174 /local/domain/11/memory/meminfo 355840
+E 3794.168420 /local/domain/2/memory/meminfo 356972
+S 3794.290062 0=4177920 2=2636428 3=3156780 4=2644828 5=2610808 6=2826140 7=2629668 8=2704984 9=2664856 10=2849656 11=2807096 54=359560 55=353604
+X 3794.290062 free_kb=270648 wall=1796906076.044
+D 3794.290062 memavail_kb=2728060 pswpin=0 pswpout=0
+E 3794.408683 /local/domain/3/memory/meminfo 445916
+E 3794.580736 /local/domain/4/memory/meminfo 358392
+E 3795.170775 /local/domain/2/memory/meminfo 444072
+S 3795.291440 0=4177920 2=2636428 3=3156780 4=2644828 5=2610808 6=2826140 7=2629668 8=2704984 9=2664856 10=2849656 11=2807096 54=359560 55=353604
+X 3795.291440 free_kb=270648 wall=1796906077.045
+D 3795.291440 memavail_kb=2729048 pswpin=0 pswpout=0
+E 3795.411162 /local/domain/3/memory/meminfo 358812
+E 3795.583504 /local/domain/4/memory/meminfo 408816
+E 3795.684178 /local/domain/4/memory/meminfo 445332
+E 3796.173320 /local/domain/2/memory/meminfo 356972
+S 3796.292758 0=4177920 2=2636428 3=3156780 4=2644828 5=2610808 6=2826140 7=2629668 8=2704984 9=2664856 10=2849656 11=2807096 54=359560 55=353604
+X 3796.292758 free_kb=270648 wall=1796906078.047
+D 3796.292758 memavail_kb=2731060 pswpin=0 pswpout=0
+E 3796.413582 /local/domain/3/memory/meminfo 445932
+E 3796.586113 /local/domain/4/memory/meminfo 358212
+E 3797.175265 /local/domain/2/memory/meminfo 444072
+S 3797.294125 0=4177920 2=2636428 3=3156780 4=2644828 5=2610808 6=2826140 7=2629668 8=2704984 9=2664856 10=2849656 11=2807096 54=359560 55=353604
+X 3797.294125 free_kb=270648 wall=1796906079.048
+D 3797.294125 memavail_kb=2732700 pswpin=0 pswpout=0
+E 3797.415810 /local/domain/3/memory/meminfo 358808
+E 3797.588054 /local/domain/4/memory/meminfo 442096
+E 3797.702397 /local/domain/3/memory/target 2617233
+E 3797.702833 /local/domain/3/memory/static-max 2633617
+E 3797.703455 /local/domain/5/memory/target 2581248
+E 3797.704190 /local/domain/5/memory/static-max 2597632
+E 3797.704500 /local/domain/6/memory/target 2794496
+E 3797.704801 /local/domain/6/memory/static-max 2810880
+E 3797.706312 /local/domain/7/memory/target 2599924
+E 3797.706751 /local/domain/7/memory/static-max 2616308
+E 3797.707838 /local/domain/8/memory/target 2674514
+E 3797.708458 /local/domain/8/memory/static-max 2690898
+E 3797.708551 /local/domain/9/memory/target 2634774
+E 3797.708848 /local/domain/9/memory/static-max 2651158
+E 3797.708965 /local/domain/10/memory/target 2817783
+E 3797.709147 /local/domain/10/memory/static-max 2834167
+E 3797.709302 /local/domain/11/memory/target 2600040
+E 3797.709605 /local/domain/11/memory/static-max 2616424
+E 3797.709724 /local/domain/0/memory/target 4177920
+E 3797.812294 /local/domain/2/memory/target 3111158
+E 3797.812444 /local/domain/2/memory/static-max 3127542
+E 3798.120319 /local/domain/4/memory/target 3099712
+E 3798.120784 /local/domain/4/memory/static-max 3116096
+E 3798.177109 /local/domain/2/memory/meminfo 356964
+S 3798.295529 0=4177920 2=3111212 3=2617288 4=3099768 5=2581304 6=2794552 7=2599980 8=2674568 9=2634828 10=2817836 11=2600096 54=359560 55=353604
+X 3798.295529 free_kb=270460 wall=1796906080.050
+D 3798.295529 memavail_kb=2733340 pswpin=0 pswpout=0
+E 3798.418388 /local/domain/3/memory/meminfo 445932
+E 3798.591087 /local/domain/4/memory/meminfo 358212
+E 3799.179600 /local/domain/2/memory/meminfo 444064
+S 3799.296864 0=4177920 2=3111212 3=2617288 4=3099768 5=2581304 6=2794552 7=2599980 8=2674568 9=2634828 10=2817836 11=2600096 54=359560 55=353604
+X 3799.296864 free_kb=270460 wall=1796906081.051
+D 3799.296864 memavail_kb=2734608 pswpin=0 pswpout=0
+E 3799.420882 /local/domain/3/memory/meminfo 358812
+E 3799.592941 /local/domain/4/memory/meminfo 445332
+E 3800.182199 /local/domain/2/memory/meminfo 356960
+S 3800.298232 0=4177920 2=3111212 3=2617288 4=3099768 5=2581304 6=2794552 7=2599980 8=2674568 9=2634828 10=2817836 11=2600096 54=359560 55=353604
+X 3800.298232 free_kb=270460 wall=1796906082.052
+D 3800.298232 memavail_kb=2735804 pswpin=0 pswpout=0
+E 3800.423350 /local/domain/3/memory/meminfo 445932
+E 3800.595261 /local/domain/4/memory/meminfo 358212
+E 3801.184690 /local/domain/2/memory/meminfo 444060
+S 3801.299557 0=4177920 2=3111212 3=2617288 4=3099768 5=2581304 6=2794552 7=2599980 8=2674568 9=2634828 10=2817836 11=2600096 54=359560 55=353604
+X 3801.299557 free_kb=270460 wall=1796906083.054
+D 3801.299557 memavail_kb=2737484 pswpin=0 pswpout=0
+E 3801.425713 /local/domain/3/memory/meminfo 358812
+E 3801.597349 /local/domain/4/memory/meminfo 445332
+E 3802.186987 /local/domain/2/memory/meminfo 356956
+S 3802.300872 0=4177920 2=3111212 3=2617288 4=3099768 5=2581304 6=2794552 7=2599980 8=2674568 9=2634828 10=2817836 11=2600096 54=359560 55=353604
+X 3802.300872 free_kb=270460 wall=1796906084.055
+D 3802.300872 memavail_kb=2739312 pswpin=0 pswpout=0
+E 3802.428132 /local/domain/3/memory/meminfo 445932
+E 3802.599536 /local/domain/4/memory/meminfo 358212
+E 3802.708032 /local/domain/2/memory/target 2653563
+E 3802.708319 /local/domain/2/memory/static-max 2669947
+E 3802.708657 /local/domain/4/memory/target 2660951
+E 3802.709182 /local/domain/4/memory/static-max 2677335
+E 3802.709786 /local/domain/0/memory/target 4177920
+E 3802.913046 /local/domain/3/memory/target 3176964
+E 3802.913277 /local/domain/3/memory/static-max 3193348
+E 3802.913363 /local/domain/5/memory/target 2627915
+E 3802.913582 /local/domain/5/memory/static-max 2644299
+E 3802.913744 /local/domain/6/memory/target 2844462
+E 3802.914511 /local/domain/6/memory/static-max 2860846
+E 3803.016161 /local/domain/7/memory/target 2646880
+E 3803.016396 /local/domain/7/memory/static-max 2663264
+E 3803.016762 /local/domain/8/memory/target 2722623
+E 3803.017027 /local/domain/8/memory/static-max 2739007
+E 3803.017396 /local/domain/9/memory/target 2682269
+E 3803.018308 /local/domain/9/memory/static-max 2698653
+E 3803.019033 /local/domain/10/memory/target 2868109
+E 3803.019307 /local/domain/10/memory/static-max 2884493
+E 3803.020396 /local/domain/11/memory/target 2646998
+E 3803.020810 /local/domain/11/memory/static-max 2663382
+E 3803.121968 /local/domain/11/memory/meminfo 403460
+E 3803.189495 /local/domain/2/memory/meminfo 444072
+S 3803.302253 0=4177920 2=2653616 3=3177020 4=2661004 5=2627968 6=2844516 7=2646936 8=2722676 9=2682324 10=2868164 11=2647052 54=359560 55=353604
+X 3803.302253 free_kb=270616 wall=1796906085.056
+D 3803.302253 memavail_kb=2741764 pswpin=0 pswpout=0
+E 3803.430094 /local/domain/3/memory/meminfo 358796
+E 3803.601975 /local/domain/4/memory/meminfo 445332
+E 3803.891714 /local/domain/0/memory/meminfo 1389808
+E 3804.191762 /local/domain/2/memory/meminfo 356952
+S 3804.303691 0=4177920 2=2653616 3=3177020 4=2661004 5=2627968 6=2844516 7=2646936 8=2722676 9=2682324 10=2868164 11=2647052 54=359560 55=353604
+X 3804.303691 free_kb=270616 wall=1796906086.058
+D 3804.303691 memavail_kb=2746124 pswpin=0 pswpout=0
+E 3804.432640 /local/domain/3/memory/meminfo 445916
+E 3804.604450 /local/domain/4/memory/meminfo 358212
+E 3805.194066 /local/domain/2/memory/meminfo 444072
+S 3805.305009 0=4177920 2=2653616 3=3177020 4=2661004 5=2627968 6=2844516 7=2646936 8=2722676 9=2682324 10=2868164 11=2647052 54=359560 55=353604
+X 3805.305009 free_kb=270616 wall=1796906087.059
+D 3805.305009 memavail_kb=2749596 pswpin=0 pswpout=0
+E 3805.435102 /local/domain/3/memory/meminfo 358792
+E 3805.606634 /local/domain/4/memory/meminfo 445332
+E 3806.196469 /local/domain/2/memory/meminfo 356952
+S 3806.306352 0=4177920 2=2653616 3=3177020 4=2661004 5=2627968 6=2844516 7=2646936 8=2722676 9=2682324 10=2868164 11=2647052 54=359560 55=353604
+X 3806.306352 free_kb=270616 wall=1796906088.060
+D 3806.306352 memavail_kb=2750648 pswpin=0 pswpout=0
+E 3806.437449 /local/domain/3/memory/meminfo 445932
+E 3806.609127 /local/domain/4/memory/meminfo 358192
+E 3807.198829 /local/domain/2/memory/meminfo 444072
+S 3807.307709 0=4177920 2=2653616 3=3177020 4=2661004 5=2627968 6=2844516 7=2646936 8=2722676 9=2682324 10=2868164 11=2647052 54=359560 55=353604
+X 3807.307709 free_kb=270616 wall=1796906089.062
+D 3807.307709 memavail_kb=2751840 pswpin=0 pswpout=0
+E 3807.439831 /local/domain/3/memory/meminfo 358788
+E 3807.611219 /local/domain/4/memory/meminfo 445332
+E 3807.712765 /local/domain/3/memory/target 2588299
+E 3807.713333 /local/domain/3/memory/static-max 2604683
+E 3807.713770 /local/domain/5/memory/target 2552562
+E 3807.714197 /local/domain/5/memory/static-max 2568946
+E 3807.715405 /local/domain/6/memory/target 2765024
+E 3807.716308 /local/domain/6/memory/static-max 2781408
+E 3807.716713 /local/domain/7/memory/target 2571169
+E 3807.717636 /local/domain/7/memory/static-max 2587553
+E 3807.718814 /local/domain/8/memory/target 2645484
+E 3807.718915 /local/domain/8/memory/static-max 2661868
+E 3807.719153 /local/domain/9/memory/target 2605891
+E 3807.719330 /local/domain/9/memory/static-max 2622275
+E 3807.719840 /local/domain/10/memory/target 2788226
+E 3807.721016 /local/domain/10/memory/static-max 2804610
+E 3807.721152 /local/domain/0/memory/target 4177920
+E 3807.820927 /local/domain/2/memory/target 3080521
+E 3807.821079 /local/domain/2/memory/static-max 3096905
+E 3807.922986 /local/domain/4/memory/target 3087793
+E 3807.923166 /local/domain/4/memory/static-max 3104177
+E 3808.126777 /local/domain/11/memory/target 2846126
+E 3808.126871 /local/domain/11/memory/static-max 2862510
+E 3808.200445 /local/domain/2/memory/meminfo 356944
+S 3808.309021 0=4177920 2=3080576 3=2588352 4=3087848 5=2552616 6=2765080 7=2571224 8=2645540 9=2605944 10=2788280 11=2846180 54=359560 55=353604
+X 3808.309021 free_kb=270252 wall=1796906090.063
+D 3808.309021 memavail_kb=2744992 pswpin=0 pswpout=0
+E 3808.442539 /local/domain/3/memory/meminfo 445932
+E 3808.613865 /local/domain/4/memory/meminfo 358192
+E 3809.202734 /local/domain/2/memory/meminfo 444072
+S 3809.310414 0=4177920 2=3080576 3=2588352 4=3087848 5=2552616 6=2765080 7=2571224 8=2645540 9=2605944 10=2788280 11=2846180 54=359560 55=353604
+X 3809.310414 free_kb=270252 wall=1796906091.064
+D 3809.310414 memavail_kb=2745060 pswpin=0 pswpout=0
+E 3809.444964 /local/domain/3/memory/meminfo 358792
+E 3809.616312 /local/domain/4/memory/meminfo 445332
+E 3810.205059 /local/domain/2/memory/meminfo 356940
+S 3810.311832 0=4177920 2=3080576 3=2588352 4=3087848 5=2552616 6=2765080 7=2571224 8=2645540 9=2605944 10=2788280 11=2846180 54=359560 55=353604
+X 3810.311832 free_kb=270252 wall=1796906092.066
+D 3810.311832 memavail_kb=2745204 pswpin=0 pswpout=0
+E 3810.447299 /local/domain/3/memory/meminfo 445932
+E 3810.618658 /local/domain/4/memory/meminfo 358192
+E 3811.207461 /local/domain/2/memory/meminfo 444060
+S 3811.320772 0=4177920 2=3080576 3=2588352 4=3087848 5=2552616 6=2765080 7=2571224 8=2645540 9=2605944 10=2788280 11=2846180 54=359560 55=353604
+X 3811.320772 free_kb=270252 wall=1796906093.075
+D 3811.320772 memavail_kb=2744908 pswpin=0 pswpout=0
+E 3811.450043 /local/domain/3/memory/meminfo 358780
+E 3811.621104 /local/domain/4/memory/meminfo 445332
+E 3812.209733 /local/domain/2/memory/meminfo 356936
+S 3812.322033 0=4177920 2=3080576 3=2588352 4=3087848 5=2552616 6=2765080 7=2571224 8=2645540 9=2605944 10=2788280 11=2846180 54=359560 55=353604
+X 3812.322033 free_kb=270252 wall=1796906094.076
+D 3812.322033 memavail_kb=2745396 pswpin=0 pswpout=0
+E 3812.452512 /local/domain/3/memory/meminfo 445932
+E 3812.623447 /local/domain/4/memory/meminfo 358252
+E 3812.717427 /local/domain/2/memory/target 2625844
+E 3812.717793 /local/domain/2/memory/static-max 2642228
+E 3812.718460 /local/domain/4/memory/target 2633561
+E 3812.718862 /local/domain/4/memory/static-max 2649945
+E 3812.719333 /local/domain/0/memory/target 4177920
+E 3812.922308 /local/domain/3/memory/target 3147713
+E 3812.922497 /local/domain/3/memory/static-max 3164097
+E 3812.922649 /local/domain/5/memory/target 2600395
+E 3812.923023 /local/domain/5/memory/static-max 2616779
+E 3812.923637 /local/domain/6/memory/target 2816259
+E 3812.923838 /local/domain/6/memory/static-max 2832643
+E 3812.923987 /local/domain/7/memory/target 2619300
+E 3812.924174 /local/domain/7/memory/static-max 2635684
+E 3812.941716 /local/domain/11/memory/meminfo 372244
+E 3813.025432 /local/domain/8/memory/target 2694804
+E 3813.025649 /local/domain/8/memory/static-max 2711188
+E 3813.025745 /local/domain/9/memory/target 2654578
+E 3813.025916 /local/domain/9/memory/static-max 2670962
+E 3813.026055 /local/domain/10/memory/target 2839832
+E 3813.026240 /local/domain/10/memory/static-max 2856216
+E 3813.026371 /local/domain/11/memory/target 2898659
+E 3813.026883 /local/domain/11/memory/static-max 2915043
+E 3813.039180 /local/domain/11/memory/target 2723722
+E 3813.039513 /local/domain/11/memory/static-max 2740106
+E 3813.133212 /local/domain/9/memory/meminfo 394220
+E 3813.141353 /local/domain/0/memory/target 4177920
+E 3813.141615 /local/domain/2/memory/target 2633726
+E 3813.141688 /local/domain/2/memory/static-max 2650110
+E 3813.141940 /local/domain/3/memory/target 3156938
+E 3813.142262 /local/domain/3/memory/static-max 3173322
+E 3813.142352 /local/domain/4/memory/target 2641462
+E 3813.142410 /local/domain/4/memory/static-max 2657846
+E 3813.142532 /local/domain/5/memory/target 2608210
+E 3813.142650 /local/domain/5/memory/static-max 2624594
+E 3813.142878 /local/domain/6/memory/target 2824630
+E 3813.142989 /local/domain/6/memory/static-max 2841014
+E 3813.143799 /local/domain/7/memory/target 2627165
+E 3813.144056 /local/domain/7/memory/static-max 2643549
+E 3813.144215 /local/domain/8/memory/target 2702863
+E 3813.145050 /local/domain/8/memory/static-max 2719247
+E 3813.145927 /local/domain/9/memory/target 2662533
+E 3813.146193 /local/domain/9/memory/static-max 2678917
+E 3813.146724 /local/domain/10/memory/target 2848264
+E 3813.147593 /local/domain/10/memory/static-max 2864648
+E 3813.212046 /local/domain/2/memory/meminfo 444056
+S 3813.323430 0=4177920 2=2633780 3=3156992 4=2641516 5=2608264 6=2824684 7=2627220 8=2702916 9=2662588 10=2848320 11=2723776 54=359560 55=353604
+X 3813.323430 free_kb=371836 wall=1796906095.077
+D 3813.323430 memavail_kb=2745360 pswpin=0 pswpout=0
+E 3813.454515 /local/domain/3/memory/meminfo 358776
+E 3813.626291 /local/domain/4/memory/meminfo 445332
+E 3814.214431 /local/domain/2/memory/meminfo 356940
+S 3814.324674 0=4177920 2=2633780 3=3156992 4=2641516 5=2608264 6=2824684 7=2627220 8=2702916 9=2662588 10=2848320 11=2723776 54=359560 55=353604
+X 3814.324674 free_kb=371836 wall=1796906096.079
+D 3814.324674 memavail_kb=2745672 pswpin=0 pswpout=0
+E 3814.457198 /local/domain/3/memory/meminfo 445916
+E 3814.628724 /local/domain/4/memory/meminfo 358232
+E 3815.216345 /local/domain/2/memory/meminfo 444140
+S 3815.326634 0=4177920 2=2633780 3=3156992 4=2641516 5=2608264 6=2824684 7=2627220 8=2702916 9=2662588 10=2848320 11=2723776 54=355840 55=353604
+X 3815.326634 free_kb=375556 wall=1796906097.080
+D 3815.326634 memavail_kb=2744676 pswpin=0 pswpout=0
+E 3815.458960 /local/domain/3/memory/meminfo 358772
+E 3815.614629 /local/domain/0/memory/meminfo 1426124
+E 3815.630291 /local/domain/4/memory/meminfo 445332
+E 3815.712328 /local/domain/54/memory None
+E 3815.714878 /local/domain/0/memory/meminfo 1391292
+E 3815.733690 @releaseDomain -
+E 3815.815120 /local/domain/0/memory/meminfo 1422796
+E 3816.217907 /local/domain/2/memory/meminfo 356936
+S 3816.327331 0=4177920 2=2633780 3=3156992 4=2641516 5=2608264 6=2824684 7=2627220 8=2702916 9=2662588 10=2848320 11=2723776 54=144 55=353604
+X 3816.327331 free_kb=765268 wall=1796906098.081
+D 3816.327331 memavail_kb=2682532 pswpin=0 pswpout=0
+E 3816.460706 /local/domain/3/memory/meminfo 445932
+E 3816.632342 /local/domain/4/memory/meminfo 358232
+E 3817.220359 /local/domain/2/memory/meminfo 444136
+S 3817.327829 0=4177920 2=2633780 3=3156992 4=2641516 5=2608264 6=2824684 7=2627220 8=2702916 9=2662588 10=2848320 11=2723776 54=132 55=353604
+X 3817.327829 free_kb=765280 wall=1796906099.082
+D 3817.327829 memavail_kb=2694588 pswpin=0 pswpout=0
+E 3817.463510 /local/domain/3/memory/meminfo 358768
+E 3817.634251 /local/domain/4/memory/meminfo 445332
+E 3818.044623 /local/domain/3/memory/target 2625391
+E 3818.045084 /local/domain/3/memory/static-max 2641775
+E 3818.045681 /local/domain/5/memory/target 2589556
+E 3818.046338 /local/domain/5/memory/static-max 2605940
+E 3818.046649 /local/domain/6/memory/target 2803289
+E 3818.047250 /local/domain/6/memory/static-max 2819673
+E 3818.047919 /local/domain/7/memory/target 2608275
+E 3818.048472 /local/domain/7/memory/static-max 2624659
+E 3818.048820 /local/domain/8/memory/target 2683034
+E 3818.050210 /local/domain/8/memory/static-max 2699418
+E 3818.050442 /local/domain/10/memory/target 2826629
+E 3818.050617 /local/domain/10/memory/static-max 2843013
+E 3818.050901 /local/domain/11/memory/target 2703634
+E 3818.051985 /local/domain/11/memory/static-max 2720018
+E 3818.052117 /local/domain/0/memory/target 4177920
+E 3818.053275 /local/domain/2/memory/target 3121043
+E 3818.053529 /local/domain/2/memory/static-max 3137427
+E 3818.222361 /local/domain/2/memory/meminfo 356952
+E 3818.254624 /local/domain/4/memory/target 3127987
+E 3818.254766 /local/domain/4/memory/static-max 3144371
+S 3818.330369 0=4177920 2=3121096 3=2728960 4=2764032 5=2589612 6=2803344 7=2608328 8=2683088 9=2662588 10=2826684 11=2703688 54=132 55=353604
+X 3818.330369 free_kb=703836 wall=1796906100.084
+D 3818.330369 memavail_kb=2712040 pswpin=0 pswpout=0
+E 3818.359967 /local/domain/9/memory/target 2831228
+E 3818.360549 /local/domain/9/memory/static-max 2847612
+E 3818.468483 /local/domain/3/memory/meminfo 445916
+E 3818.620678 /local/domain/0/memory/meminfo 1460420
+E 3818.637487 /local/domain/4/memory/meminfo 358232
+E 3818.703338 /local/domain/0/memory/target 4144666
+E 3818.703599 /local/domain/2/memory/target 3075545
+E 3818.704380 /local/domain/2/memory/static-max 3091929
+E 3818.704786 /local/domain/3/memory/target 2590297
+E 3818.705365 /local/domain/3/memory/static-max 2606681
+E 3818.705903 /local/domain/4/memory/target 3082400
+E 3818.706218 /local/domain/4/memory/static-max 3098784
+E 3818.706447 /local/domain/5/memory/target 2553008
+E 3818.707344 /local/domain/5/memory/static-max 2569392
+E 3818.707956 /local/domain/6/memory/target 2763917
+E 3818.708214 /local/domain/6/memory/static-max 2780301
+E 3818.708736 /local/domain/7/memory/target 2571479
+E 3818.709661 /local/domain/7/memory/static-max 2587863
+E 3818.710125 /local/domain/8/memory/target 2645250
+E 3818.710255 /local/domain/8/memory/static-max 2661634
+E 3818.710364 /local/domain/9/memory/target 2791487
+E 3818.710471 /local/domain/9/memory/static-max 2807871
+E 3818.710710 /local/domain/10/memory/target 2786949
+E 3818.710819 /local/domain/10/memory/static-max 2803333
+E 3818.710885 /local/domain/11/memory/target 2665578
+E 3818.710947 /local/domain/11/memory/static-max 2681962
+E 3819.225410 /local/domain/2/memory/meminfo 444140
+S 3819.331048 0=4144664 2=3075600 3=2590352 4=3082456 5=2553064 6=2763972 7=2571532 8=2645304 9=2791540 10=2787004 11=2665632 54=132 55=353604 56=0
+X 3819.331048 free_kb=667836 wall=1796906101.085
+D 3819.331048 memavail_kb=2623180 pswpin=0 pswpout=0
+E 3819.370272 /local/domain/3/memory/meminfo 369792
+E 3819.622177 /local/domain/0/memory/meminfo 1493052
+E 3819.639364 /local/domain/4/memory/meminfo 445332
+E 3819.822633 /local/domain/0/memory/meminfo 1548060
+E 3819.922968 /local/domain/0/memory/meminfo 1583500
+E 3820.003890 @introduceDomain -
+W 3820.004143 56
+E 3820.004160 /local/domain/56/memory 
+E 3820.023164 /local/domain/0/memory/meminfo 1495712
+E 3820.090430 /local/domain/56/memory/meminfo 
+E 3820.090720 /local/domain/56/memory/meminfo 
+E 3820.090889 /local/domain/56/memory/hotplug-max 4096000
+E 3820.226942 /local/domain/2/memory/meminfo 356936
+S 3820.331514 0=4144664 2=3075600 3=2590352 4=3082456 5=2553064 6=2763972 7=2571532 8=2645304 9=2791540 10=2787004 11=2665632 54=132 55=353604 56=409656
+X 3820.331514 free_kb=258176 wall=1796906102.085
+D 3820.331514 memavail_kb=2597224 pswpin=0 pswpout=0
+E 3820.371769 /local/domain/3/memory/meminfo 400264
+E 3820.472074 /local/domain/3/memory/meminfo 445932
+E 3820.640912 /local/domain/4/memory/meminfo 358232
+E 3821.228897 /local/domain/2/memory/meminfo 444136
+S 3821.332065 0=4144664 2=3075600 3=2590352 4=3082456 5=2553064 6=2763972 7=2571532 8=2645304 9=2791540 10=2787004 11=2665632 54=132 55=353604 56=409656
+X 3821.332065 free_kb=258176 wall=1796906103.086
+D 3821.332065 memavail_kb=2599364 pswpin=0 pswpout=0
+E 3821.374060 /local/domain/3/memory/meminfo 411552
+E 3821.474639 /local/domain/3/memory/meminfo 358772
+E 3821.643134 /local/domain/4/memory/meminfo 445332
+E 3822.231162 /local/domain/2/memory/meminfo 356932
+S 3822.333426 0=4144664 2=3075600 3=2590352 4=3082456 5=2553064 6=2763972 7=2571532 8=2645304 9=2791540 10=2787004 11=2665632 54=132 55=353604 56=409656
+X 3822.333426 free_kb=258176 wall=1796906104.087
+D 3822.333426 memavail_kb=2604552 pswpin=0 pswpout=0
+E 3822.476640 /local/domain/3/memory/meminfo 445932
+E 3822.644924 /local/domain/4/memory/meminfo 358232
+E 3823.046250 /local/domain/2/memory/target 2622740
+E 3823.046381 /local/domain/2/memory/static-max 2639124
+E 3823.046609 /local/domain/4/memory/target 2630204
+E 3823.046770 /local/domain/4/memory/static-max 2646588
+E 3823.046853 /local/domain/0/memory/target 4177920
+E 3823.232777 /local/domain/2/memory/meminfo 446168
+E 3823.253052 /local/domain/3/memory/target 3133750
+E 3823.253297 /local/domain/3/memory/static-max 3150134
+E 3823.253805 /local/domain/5/memory/target 2597844
+E 3823.253897 /local/domain/5/memory/static-max 2614228
+E 3823.254105 /local/domain/6/memory/target 2809207
+E 3823.254331 /local/domain/6/memory/static-max 2825591
+E 3823.254510 /local/domain/7/memory/target 2616355
+E 3823.255234 /local/domain/7/memory/static-max 2632739
+E 3823.256423 /local/domain/8/memory/target 2690285
+E 3823.257427 /local/domain/8/memory/static-max 2706669
+S 3823.334700 0=4177920 2=2622796 3=2705040 4=2630260 5=2597900 6=2809260 7=2616408 8=2690340 9=2791540 10=2787004 11=2665632 54=132 55=353604 56=409656
+X 3823.334700 free_kb=834560 wall=1796906105.088
+D 3823.334700 memavail_kb=2653312 pswpin=0 pswpout=0
+E 3823.359346 /local/domain/9/memory/target 2836836
+E 3823.359561 /local/domain/9/memory/static-max 2853220
+E 3823.359722 /local/domain/10/memory/target 2832289
+E 3823.359908 /local/domain/10/memory/static-max 2848673
+E 3823.360076 /local/domain/11/memory/target 2710657
+E 3823.360233 /local/domain/11/memory/static-max 2727041
+E 3823.380241 /local/domain/3/memory/meminfo 358456
+E 3823.460973 /local/domain/11/memory/meminfo 407860
+E 3823.646423 /local/domain/4/memory/meminfo 445332
+E 3824.235364 /local/domain/2/memory/meminfo 356936
+S 3824.335339 0=4177920 2=2622796 3=3133804 4=2630260 5=2597900 6=2809260 7=2616408 8=2690340 9=2836892 10=2832344 11=2710712 54=132 55=353604 56=409656
+X 3824.335339 free_kb=270636 wall=1796906106.089
+D 3824.335339 memavail_kb=2657712 pswpin=0 pswpout=0
+E 3824.482517 /local/domain/3/memory/meminfo 445916
+E 3824.648366 /local/domain/4/memory/meminfo 358212
+E 3825.237520 /local/domain/2/memory/meminfo 444136
+S 3825.336638 0=4177920 2=2622796 3=3133804 4=2630260 5=2597900 6=2809260 7=2616408 8=2690340 9=2836892 10=2832344 11=2710712 54=132 55=353604 56=409656
+X 3825.336638 free_kb=270636 wall=1796906107.090
+D 3825.336638 memavail_kb=2667764 pswpin=0 pswpout=0
+E 3825.385213 /local/domain/3/memory/meminfo 358752
+E 3825.387817 /local/domain/56/memory/meminfo 221032
+E 3825.390847 /local/domain/3/memory/target 2484468
+E 3825.391129 /local/domain/3/memory/static-max 2500852
+E 3825.391473 /local/domain/4/memory/target 2481466
+E 3825.391642 /local/domain/4/memory/static-max 2497850
+E 3825.391970 /local/domain/5/memory/target 2450251
+E 3825.392260 /local/domain/5/memory/static-max 2466635
+E 3825.393599 /local/domain/6/memory/target 2654861
+E 3825.393970 /local/domain/6/memory/static-max 2671245
+E 3825.394123 /local/domain/7/memory/target 2468171
+E 3825.394273 /local/domain/7/memory/static-max 2484555
+E 3825.394703 /local/domain/8/memory/target 2539739
+E 3825.395702 /local/domain/8/memory/static-max 2556123
+E 3825.395833 /local/domain/9/memory/target 2681608
+E 3825.395943 /local/domain/9/memory/static-max 2697992
+E 3825.397074 /local/domain/10/memory/target 2677205
+E 3825.397200 /local/domain/10/memory/static-max 2693589
+E 3825.397397 /local/domain/0/memory/target 4177920
+E 3825.432641 /local/domain/0/memory/meminfo 1457592
+E 3825.503509 /local/domain/2/memory/target 2959053
+E 3825.504767 /local/domain/2/memory/static-max 2975437
+E 3825.505227 /local/domain/11/memory/target 2757422
+E 3825.505934 /local/domain/11/memory/static-max 2773806
+E 3825.650587 /local/domain/4/memory/meminfo 445332
+E 3825.811885 /local/domain/56/memory/target 1718986
+E 3825.812260 /local/domain/56/memory/static-max 1735370
+E 3825.817869 /local/domain/56/memory/target 270957
+E 3825.818134 /local/domain/56/memory/static-max 287341
+E 3825.889401 /local/domain/56/memory/meminfo 265532
+E 3825.919465 /local/domain/56/memory/target 270957
+E 3825.919770 /local/domain/56/memory/static-max 287341
+E 3826.021261 /local/domain/56/memory/target 270957
+E 3826.021672 /local/domain/56/memory/static-max 287341
+E 3826.123296 /local/domain/56/memory/target 270957
+E 3826.123555 /local/domain/56/memory/static-max 287341
+E 3826.140132 /local/domain/2/memory/meminfo 410768
+E 3826.224966 /local/domain/56/memory/target 270957
+E 3826.225401 /local/domain/56/memory/static-max 287341
+E 3826.240695 /local/domain/2/memory/meminfo 356936
+E 3826.327022 /local/domain/56/memory/target 270957
+E 3826.327505 /local/domain/56/memory/static-max 287341
+S 3826.337203 0=4177920 2=2959108 3=2484524 4=2481520 5=2450304 6=2654916 7=2468224 8=2539792 9=2681664 10=2677260 11=2757476 55=353604 56=409656
+X 3826.337203 free_kb=1597020 wall=1796906108.091
+D 3826.337203 memavail_kb=2682148 pswpin=0 pswpout=0
+E 3826.388053 /local/domain/3/memory/meminfo 418852
+E 3826.428846 /local/domain/56/memory/target 270957
+E 3826.429271 /local/domain/56/memory/static-max 287341
+E 3826.530817 /local/domain/56/memory/target 270957
+E 3826.531299 /local/domain/56/memory/static-max 287341
+E 3826.632895 /local/domain/56/memory/target 270957
+E 3826.633300 /local/domain/56/memory/static-max 287341
+E 3826.652983 /local/domain/4/memory/meminfo 358216
+E 3826.734684 /local/domain/56/memory/target 270957
+E 3826.735157 /local/domain/56/memory/static-max 287341
+E 3826.836833 /local/domain/56/memory/target 270957
+E 3826.837332 /local/domain/56/memory/static-max 287341
+E 3826.938682 /local/domain/56/memory/target 270957
+E 3826.939077 /local/domain/56/memory/static-max 287341
+E 3827.040496 /local/domain/56/memory/target 270957
+E 3827.040889 /local/domain/56/memory/static-max 287341
+E 3827.141457 /local/domain/56/memory/target 270957
+E 3827.141548 /local/domain/56/memory/static-max 287341
+E 3827.242852 /local/domain/2/memory/meminfo 444136
+E 3827.243370 /local/domain/56/memory/target 270957
+E 3827.243648 /local/domain/56/memory/static-max 287341
+S 3827.338369 0=4177920 2=2959108 3=2484524 4=2481520 5=2450304 6=2654916 7=2468224 8=2539792 9=2681664 10=2677260 11=2757476 55=353604 56=351780
+X 3827.338369 free_kb=1654856 wall=1796906109.092
+D 3827.338369 memavail_kb=2686752 pswpin=0 pswpout=0
+E 3827.344807 /local/domain/56/memory/target 270957
+E 3827.345307 /local/domain/56/memory/static-max 287341
+E 3827.390384 /local/domain/3/memory/meminfo 358748
+E 3827.446857 /local/domain/56/memory/target 270957
+E 3827.447391 /local/domain/56/memory/static-max 287341
+E 3827.548943 /local/domain/56/memory/target 270957
+E 3827.549383 /local/domain/56/memory/static-max 287341
+E 3827.650983 /local/domain/56/memory/target 270957
+E 3827.651447 /local/domain/56/memory/static-max 287341
+E 3827.655211 /local/domain/4/memory/meminfo 445336
+E 3827.752911 /local/domain/56/memory/target 270957
+E 3827.753346 /local/domain/56/memory/static-max 287341
+E 3827.854934 /local/domain/56/memory/target 270957
+E 3827.855455 /local/domain/56/memory/static-max 287341
+E 3827.956973 /local/domain/56/memory/target 270957
+E 3827.957427 /local/domain/56/memory/static-max 287341
+E 3828.058895 /local/domain/56/memory/target 270957
+E 3828.059293 /local/domain/56/memory/static-max 287341
+E 3828.145189 /local/domain/2/memory/meminfo 395316
+E 3828.160724 /local/domain/56/memory/target 270957
+E 3828.161203 /local/domain/56/memory/static-max 287341
+E 3828.245549 /local/domain/2/memory/meminfo 356940
+E 3828.262719 /local/domain/56/memory/target 270957
+E 3828.263269 /local/domain/56/memory/static-max 287341
+S 3828.339654 0=4177920 2=2959108 3=2484524 4=2481520 5=2450304 6=2654916 7=2468224 8=2539792 9=2681664 10=2677260 11=2757476 55=353604 56=351780
+X 3828.339654 free_kb=1654856 wall=1796906110.094
+D 3828.339654 memavail_kb=2693468 pswpin=0 pswpout=0
+E 3828.364778 /local/domain/56/memory/target 270957
+E 3828.365304 /local/domain/56/memory/static-max 287341
+E 3828.392314 /local/domain/3/memory/meminfo 445928
+E 3828.466839 /local/domain/56/memory/target 270957
+E 3828.467356 /local/domain/56/memory/static-max 287341
+E 3828.568975 /local/domain/56/memory/target 270957
+E 3828.569532 /local/domain/56/memory/static-max 287341
+E 3828.657589 /local/domain/4/memory/meminfo 358256
+E 3828.671004 /local/domain/56/memory/target 270957
+E 3828.671515 /local/domain/56/memory/static-max 287341
+E 3828.773140 /local/domain/56/memory/target 270957
+E 3828.773647 /local/domain/56/memory/static-max 287341
+E 3829.247863 /local/domain/2/memory/meminfo 444140
+S 3829.340997 0=4177920 2=2959108 3=2484524 4=2481520 5=2450304 6=2654916 7=2468224 8=2539792 9=2681664 10=2677260 11=2757476 55=353604 56=351780
+X 3829.340997 free_kb=1654856 wall=1796906111.095
+D 3829.340997 memavail_kb=2704728 pswpin=0 pswpout=0
+E 3829.394995 /local/domain/3/memory/meminfo 358752
+E 3829.659937 /local/domain/4/memory/meminfo 445336
+E 3829.842736 /local/domain/0/memory/meminfo 1424764
+E 3830.150092 /local/domain/2/memory/meminfo 384396
+S 3830.342422 0=4177920 2=2959108 3=2484524 4=2481520 5=2450304 6=2654916 7=2468224 8=2539792 9=2681664 10=2677260 11=2757476 55=353604 56=351780
+X 3830.342422 free_kb=1654856 wall=1796906112.096
+D 3830.342422 memavail_kb=2711004 pswpin=0 pswpout=0
+E 3830.393507 /local/domain/2/memory/target 2749021
+E 3830.393816 /local/domain/2/memory/static-max 2765405
+E 3830.394164 /local/domain/0/memory/target 4177920
+E 3830.394358 /local/domain/3/memory/target 2601351
+E 3830.394605 /local/domain/3/memory/static-max 2617735
+E 3830.394723 /local/domain/4/memory/target 3099943
+E 3830.394855 /local/domain/4/memory/static-max 3116327
+E 3830.395118 /local/domain/5/memory/target 2565902
+E 3830.395228 /local/domain/5/memory/static-max 2582286
+E 3830.395362 /local/domain/6/memory/target 2777883
+E 3830.395493 /local/domain/6/memory/static-max 2794267
+E 3830.396569 /local/domain/7/memory/target 2584467
+E 3830.397510 /local/domain/7/memory/static-max 2600851
+E 3830.397804 /local/domain/3/memory/meminfo 420912
+E 3830.398386 /local/domain/8/memory/target 2658613
+E 3830.398593 /local/domain/8/memory/static-max 2674997
+E 3830.398880 /local/domain/9/memory/target 2805593
+E 3830.399019 /local/domain/9/memory/static-max 2821977
+E 3830.501960 /local/domain/10/memory/target 2801032
+E 3830.502858 /local/domain/10/memory/static-max 2817416
+E 3830.525364 /local/domain/8/memory/meminfo 425840
+E 3830.603611 /local/domain/11/memory/target 2884138
+E 3830.603751 /local/domain/11/memory/static-max 2900522
+E 3830.663272 /local/domain/4/memory/meminfo 358440
+E 3830.876271 /local/domain/11/memory/meminfo 375732
+E 3831.252925 /local/domain/2/memory/meminfo 444144
+S 3831.343797 0=4177920 2=2749076 3=2601404 4=3099996 5=2565956 6=2777936 7=2584520 8=2658668 9=2805648 10=2801088 11=2884192 55=353604 56=351780
+X 3831.343797 free_kb=281160 wall=1796906113.098
+D 3831.343797 memavail_kb=2716500 pswpin=0 pswpout=0
+E 3831.400386 /local/domain/3/memory/meminfo 358896
+E 3831.665681 /local/domain/4/memory/meminfo 445320
+E 3832.154981 /local/domain/2/memory/meminfo 356940
+S 3832.345094 0=4177920 2=2749076 3=2601404 4=3099996 5=2565956 6=2777936 7=2584520 8=2658668 9=2805648 10=2801088 11=2884192 55=353604 56=351780
+X 3832.345094 free_kb=281160 wall=1796906114.099
+D 3832.345094 memavail_kb=2722584 pswpin=0 pswpout=0
+E 3832.402724 /local/domain/3/memory/meminfo 446016
+E 3832.668272 /local/domain/4/memory/meminfo 358236
+E 3833.157156 /local/domain/2/memory/meminfo 444140
+S 3833.346400 0=4177920 2=2749076 3=2601404 4=3099996 5=2565956 6=2777936 7=2584520 8=2658668 9=2805648 10=2801088 11=2884192 55=353604 56=351780
+X 3833.346400 free_kb=281160 wall=1796906115.100
+D 3833.346400 memavail_kb=2726456 pswpin=0 pswpout=0
+E 3833.404996 /local/domain/3/memory/meminfo 358892
+E 3833.670774 /local/domain/4/memory/meminfo 445336
+E 3834.159531 /local/domain/2/memory/meminfo 356940
+S 3834.347728 0=4177920 2=2749076 3=2601404 4=3099996 5=2565956 6=2777936 7=2584520 8=2658668 9=2805648 10=2801088 11=2884192 55=353604 56=351780
+X 3834.347728 free_kb=281160 wall=1796906116.102
+D 3834.347728 memavail_kb=2729768 pswpin=0 pswpout=0
+E 3834.407399 /local/domain/3/memory/meminfo 438532
+E 3834.673143 /local/domain/4/memory/meminfo 358236
+E 3835.161854 /local/domain/2/memory/meminfo 414164
+S 3835.348969 0=4177920 2=2749076 3=2601404 4=3099996 5=2565956 6=2777936 7=2584520 8=2658668 9=2805648 10=2801088 11=2884192 55=353604 56=351780
+X 3835.348969 free_kb=281160 wall=1796906117.103
+D 3835.348969 memavail_kb=2733724 pswpin=0 pswpout=0
+E 3835.399096 /local/domain/4/memory/target 2573603
+E 3835.399695 /local/domain/4/memory/static-max 2589987
+E 3835.400204 /local/domain/5/memory/target 2541390
+E 3835.400489 /local/domain/5/memory/static-max 2557774
+E 3835.401600 /local/domain/6/memory/target 2751641
+E 3835.402041 /local/domain/6/memory/static-max 2768025
+E 3835.402920 /local/domain/7/memory/target 2559804
+E 3835.403657 /local/domain/7/memory/static-max 2576188
+E 3835.404202 /local/domain/9/memory/target 2779124
+E 3835.404773 /local/domain/9/memory/static-max 2795508
+E 3835.406562 /local/domain/10/memory/target 2774601
+E 3835.406875 /local/domain/10/memory/static-max 2790985
+E 3835.407026 /local/domain/11/memory/target 2673531
+E 3835.407576 /local/domain/11/memory/static-max 2689915
+E 3835.407927 /local/domain/0/memory/target 4177920
+E 3835.408923 /local/domain/2/memory/target 2893033
+E 3835.409570 /local/domain/2/memory/static-max 2909417
+E 3835.410183 /local/domain/3/memory/meminfo 358808
+E 3835.475758 /local/domain/9/memory/meminfo 362852
+E 3835.610109 /local/domain/3/memory/target 3032210
+E 3835.610257 /local/domain/3/memory/static-max 3048594
+E 3835.675846 /local/domain/4/memory/meminfo 447368
+E 3835.813914 /local/domain/8/memory/target 2959720
+E 3835.814101 /local/domain/8/memory/static-max 2976104
+E 3835.836183 /local/domain/8/memory/meminfo 394732
+E 3836.164061 /local/domain/2/memory/meminfo 356864
+S 3836.350242 0=4177920 2=2893088 3=3032264 4=2573656 5=2541444 6=2751696 7=2559860 8=2959776 9=2779180 10=2774656 11=2673584 55=353604 56=351780
+X 3836.350242 free_kb=270440 wall=1796906118.104
+D 3836.350242 memavail_kb=2736500 pswpin=0 pswpout=0
+E 3836.412055 /local/domain/3/memory/meminfo 445932
+E 3836.577618 /local/domain/4/memory/meminfo 366356
+E 3837.166111 /local/domain/2/memory/meminfo 444064
+S 3837.351610 0=4177920 2=2893088 3=3032264 4=2573656 5=2541444 6=2751696 7=2559860 8=2959776 9=2779180 10=2774656 11=2673584 55=353604 56=351780
+X 3837.351610 free_kb=270440 wall=1796906119.106
+D 3837.351610 memavail_kb=2738348 pswpin=0 pswpout=0
+E 3837.414543 /local/domain/3/memory/meminfo 358796
+E 3837.681074 /local/domain/4/memory/meminfo 445336
+E 3837.858615 /local/domain/0/memory/meminfo 1393916
+E 3838.168636 /local/domain/2/memory/meminfo 356984
+S 3838.352926 0=4177920 2=2893088 3=3032264 4=2573656 5=2541444 6=2751696 7=2559860 8=2959776 9=2779180 10=2774656 11=2673584 55=353604 56=351780
+X 3838.352926 free_kb=270440 wall=1796906120.107
+D 3838.352926 memavail_kb=2740728 pswpin=0 pswpout=0
+E 3838.416731 /local/domain/3/memory/meminfo 445936
+E 3838.582774 /local/domain/4/memory/meminfo 358236
+E 3839.170794 /local/domain/2/memory/meminfo 444064
+S 3839.354336 0=4177920 2=2893088 3=3032264 4=2573656 5=2541444 6=2751696 7=2559860 8=2959776 9=2779180 10=2774656 11=2673584 55=353604 56=351780
+X 3839.354336 free_kb=270440 wall=1796906121.108
+D 3839.354336 memavail_kb=2741788 pswpin=0 pswpout=0
+E 3839.419149 /local/domain/3/memory/meminfo 358792
+E 3839.585546 /local/domain/4/memory/meminfo 417244
+E 3840.173207 /local/domain/2/memory/meminfo 356864
+S 3840.355656 0=4177920 2=2893088 3=3032264 4=2573656 5=2541444 6=2751696 7=2559860 8=2959776 9=2779180 10=2774656 11=2673584 55=353604 56=351780
+X 3840.355656 free_kb=270440 wall=1796906122.110
+D 3840.355656 memavail_kb=2744212 pswpin=0 pswpout=0
+E 3840.400096 /local/domain/2/memory/target 2642600
+E 3840.400237 /local/domain/2/memory/static-max 2658984
+E 3840.400361 /local/domain/3/memory/target 2653960
+E 3840.400457 /local/domain/3/memory/static-max 2670344
+E 3840.400783 /local/domain/8/memory/target 2865727
+E 3840.401158 /local/domain/8/memory/static-max 2882111
+E 3840.401346 /local/domain/9/memory/target 2677883
+E 3840.401487 /local/domain/9/memory/static-max 2694267
+E 3840.401564 /local/domain/0/memory/target 4177920
+E 3840.421298 /local/domain/3/memory/meminfo 447976
+E 3840.502909 /local/domain/4/memory/target 2998373
+E 3840.503160 /local/domain/4/memory/static-max 3014757
+E 3840.503298 /local/domain/5/memory/target 2617452
+E 3840.503379 /local/domain/5/memory/static-max 2633836
+E 3840.503590 /local/domain/6/memory/target 2834357
+E 3840.503800 /local/domain/6/memory/static-max 2850741
+E 3840.588552 /local/domain/4/memory/meminfo 356752
+E 3840.607082 /local/domain/7/memory/target 2636448
+E 3840.607349 /local/domain/7/memory/static-max 2652832
+E 3840.607710 /local/domain/10/memory/target 2858043
+E 3840.607796 /local/domain/10/memory/static-max 2874427
+E 3840.709282 /local/domain/11/memory/target 2753774
+E 3840.709427 /local/domain/11/memory/static-max 2770158
+E 3840.795609 /local/domain/11/memory/meminfo 436052
+E 3841.175185 /local/domain/2/memory/meminfo 444080
+S 3841.357039 0=4177920 2=2642656 3=2654016 4=2998428 5=2617508 6=2834412 7=2636504 8=2865780 9=2677936 10=2858096 11=2753828 55=353604 56=351780
+X 3841.357039 free_kb=270480 wall=1796906123.111
+D 3841.357039 memavail_kb=2739516 pswpin=0 pswpout=0
+E 3841.424076 /local/domain/3/memory/meminfo 358788
+E 3841.590607 /local/domain/4/memory/meminfo 445336
+E 3842.177780 /local/domain/2/memory/meminfo 356984
+S 3842.358515 0=4177920 2=2642656 3=2654016 4=2998428 5=2617508 6=2834412 7=2636504 8=2865780 9=2677936 10=2858096 11=2753828 55=353604 56=351780
+X 3842.358515 free_kb=270480 wall=1796906124.113
+D 3842.358515 memavail_kb=2739464 pswpin=0 pswpout=0
+E 3842.426679 /local/domain/3/memory/meminfo 445936
+E 3842.592882 /local/domain/4/memory/meminfo 358216
+E 3843.180147 /local/domain/2/memory/meminfo 444064
+S 3843.359870 0=4177920 2=2642656 3=2654016 4=2998428 5=2617508 6=2834412 7=2636504 8=2865780 9=2677936 10=2858096 11=2753828 55=353604 56=351780
+X 3843.359870 free_kb=270480 wall=1796906125.114
+D 3843.359870 memavail_kb=2740308 pswpin=0 pswpout=0
+E 3843.429163 /local/domain/3/memory/meminfo 358784
+E 3843.594745 /local/domain/4/memory/meminfo 445336
+E 3844.182614 /local/domain/2/memory/meminfo 356980
+S 3844.361191 0=4177920 2=2642656 3=2654016 4=2998428 5=2617508 6=2834412 7=2636504 8=2865780 9=2677936 10=2858096 11=2753828 55=353604 56=351780
+X 3844.361191 free_kb=270480 wall=1796906126.115
+D 3844.361191 memavail_kb=2740564 pswpin=0 pswpout=0
+E 3844.431439 /local/domain/3/memory/meminfo 445924
+E 3844.597169 /local/domain/4/memory/meminfo 358212
+E 3845.184763 /local/domain/2/memory/meminfo 444080
+S 3845.362594 0=4177920 2=2642656 3=2654016 4=2998428 5=2617508 6=2834412 7=2636504 8=2865780 9=2677936 10=2858096 11=2753828 55=353604 56=351780
+X 3845.362594 free_kb=270480 wall=1796906127.117
+D 3845.362594 memavail_kb=2741008 pswpin=0 pswpout=0
+E 3845.405901 /local/domain/4/memory/target 2553582
+E 3845.406361 /local/domain/4/memory/static-max 2569966
+E 3845.406981 /local/domain/5/memory/target 2521531
+E 3845.407485 /local/domain/5/memory/static-max 2537915
+E 3845.407858 /local/domain/6/memory/target 2731621
+E 3845.408665 /local/domain/6/memory/static-max 2748005
+E 3845.409349 /local/domain/7/memory/target 2539931
+E 3845.409714 /local/domain/7/memory/static-max 2556315
+E 3845.410267 /local/domain/8/memory/target 2762006
+E 3845.410803 /local/domain/8/memory/static-max 2778390
+E 3845.412120 /local/domain/9/memory/target 2580063
+E 3845.412542 /local/domain/9/memory/static-max 2596447
+E 3845.413417 /local/domain/10/memory/target 2754563
+E 3845.413913 /local/domain/10/memory/static-max 2770947
+E 3845.414235 /local/domain/0/memory/target 4177920
+E 3845.433998 /local/domain/3/memory/meminfo 358784
+E 3845.515393 /local/domain/2/memory/target 3043639
+E 3845.515570 /local/domain/2/memory/static-max 3060023
+E 3845.515670 /local/domain/3/memory/target 3054163
+E 3845.515739 /local/domain/3/memory/static-max 3070547
+E 3845.600323 /local/domain/4/memory/meminfo 401576
+E 3845.700595 /local/domain/4/memory/meminfo 447372
+E 3845.719984 /local/domain/11/memory/target 2997823
+E 3845.720159 /local/domain/11/memory/static-max 3014207
+E 3845.805220 /local/domain/11/memory/meminfo 396096
+E 3846.186884 /local/domain/2/memory/meminfo 356976
+S 3846.363923 0=4177920 2=3043692 3=3054216 4=2553636 5=2521584 6=2731676 7=2539984 8=2762060 9=2580116 10=2754616 11=2997876 55=353604 56=351780
+X 3846.363923 free_kb=270188 wall=1796906128.118
+D 3846.363923 memavail_kb=2742652 pswpin=0 pswpout=0
+E 3846.436265 /local/domain/3/memory/meminfo 445936
+E 3846.602867 /local/domain/4/memory/meminfo 358208
+E 3847.189203 /local/domain/2/memory/meminfo 444080
+S 3847.365287 0=4177920 2=3043692 3=3054216 4=2553636 5=2521584 6=2731676 7=2539984 8=2762060 9=2580116 10=2754616 11=2997876 55=353604 56=351780
+X 3847.365287 free_kb=270188 wall=1796906129.119
+D 3847.365287 memavail_kb=2742236 pswpin=0 pswpout=0
+E 3847.438562 /local/domain/3/memory/meminfo 358776
+E 3847.605186 /local/domain/4/memory/meminfo 445328
+E 3848.191455 /local/domain/2/memory/meminfo 356980
+S 3848.366661 0=4177920 2=3043692 3=3054216 4=2553636 5=2521584 6=2731676 7=2539984 8=2762060 9=2580116 10=2754616 11=2997876 55=353604 56=351780
+X 3848.366661 free_kb=270188 wall=1796906130.121
+D 3848.366661 memavail_kb=2741840 pswpin=0 pswpout=0
+E 3848.440939 /local/domain/3/memory/meminfo 445936
+E 3848.607479 /local/domain/4/memory/meminfo 358204
+E 3849.193757 /local/domain/2/memory/meminfo 444080
+S 3849.368023 0=4177920 2=3043692 3=3054216 4=2553636 5=2521584 6=2731676 7=2539984 8=2762060 9=2580116 10=2754616 11=2997876 55=353604 56=351780
+X 3849.368023 free_kb=270188 wall=1796906131.122
+D 3849.368023 memavail_kb=2742468 pswpin=0 pswpout=0
+E 3849.443348 /local/domain/3/memory/meminfo 358772
+E 3849.609945 /local/domain/4/memory/meminfo 445336
+E 3850.196065 /local/domain/2/memory/meminfo 356976
+S 3850.369432 0=4177920 2=3043692 3=3054216 4=2553636 5=2521584 6=2731676 7=2539984 8=2762060 9=2580116 10=2754616 11=2997876 55=353604 56=351780
+X 3850.369432 free_kb=270188 wall=1796906132.123
+D 3850.369432 memavail_kb=2743120 pswpin=0 pswpout=0
+E 3850.408410 /local/domain/2/memory/target 2615900
+E 3850.408754 /local/domain/2/memory/static-max 2632284
+E 3850.409184 /local/domain/3/memory/target 2626389
+E 3850.409678 /local/domain/3/memory/static-max 2642773
+E 3850.410233 /local/domain/11/memory/target 2844356
+E 3850.410592 /local/domain/11/memory/static-max 2860740
+E 3850.410810 /local/domain/0/memory/target 4177920
+E 3850.445368 /local/domain/3/memory/meminfo 447972
+E 3850.514692 /local/domain/11/memory/meminfo 356472
+E 3850.611912 /local/domain/4/memory/meminfo 358200
+E 3850.615650 /local/domain/4/memory/target 3131911
+E 3850.615769 /local/domain/4/memory/static-max 3148295
+E 3850.615930 /local/domain/5/memory/target 2590322
+E 3850.615991 /local/domain/5/memory/static-max 2606706
+E 3850.616388 /local/domain/6/memory/target 2805299
+E 3850.616661 /local/domain/6/memory/static-max 2821683
+E 3850.616771 /local/domain/7/memory/target 2609149
+E 3850.617297 /local/domain/7/memory/static-max 2625533
+E 3850.617472 /local/domain/8/memory/target 2836390
+E 3850.617606 /local/domain/8/memory/static-max 2852774
+E 3850.618667 /local/domain/9/memory/target 2650215
+E 3850.618792 /local/domain/9/memory/static-max 2666599
+E 3850.719950 /local/domain/10/memory/target 2828775
+E 3850.720262 /local/domain/10/memory/static-max 2845159
+E 3851.198482 /local/domain/2/memory/meminfo 444076
+S 3851.370786 0=4177920 2=2615956 3=2626444 4=3131964 5=2590376 6=2805352 7=2609204 8=2836444 9=2650268 10=2828828 11=2844412 55=353604 56=351780
+X 3851.370786 free_kb=270396 wall=1796906133.125
+D 3851.370786 memavail_kb=2743332 pswpin=0 pswpout=0
+E 3851.447926 /local/domain/3/memory/meminfo 358768
+E 3851.614581 /local/domain/4/memory/meminfo 445336
+E 3852.200819 /local/domain/2/memory/meminfo 356972
+S 3852.372275 0=4177920 2=2615956 3=2626444 4=3131964 5=2590376 6=2805352 7=2609204 8=2836444 9=2650268 10=2828828 11=2844412 55=353604 56=351780
+X 3852.372275 free_kb=270396 wall=1796906134.126
+D 3852.372275 memavail_kb=2742384 pswpin=0 pswpout=0
+E 3852.450266 /local/domain/3/memory/meminfo 445928
+E 3852.617077 /local/domain/4/memory/meminfo 358196
+E 3853.203106 /local/domain/2/memory/meminfo 444072
+S 3853.373636 0=4177920 2=2615956 3=2626444 4=3131964 5=2590376 6=2805352 7=2609204 8=2836444 9=2650268 10=2828828 11=2844412 55=353604 56=351780
+X 3853.373636 free_kb=270396 wall=1796906135.128
+D 3853.373636 memavail_kb=2743160 pswpin=0 pswpout=0
+E 3853.452683 /local/domain/3/memory/meminfo 358764
+E 3853.619642 /local/domain/4/memory/meminfo 445336
+E 3854.205452 /local/domain/2/memory/meminfo 356976
+S 3854.374957 0=4177920 2=2615956 3=2626444 4=3131964 5=2590376 6=2805352 7=2609204 8=2836444 9=2650268 10=2828828 11=2844412 55=353604 56=351780
+X 3854.374957 free_kb=270396 wall=1796906136.129
+D 3854.374957 memavail_kb=2745080 pswpin=0 pswpout=0
+E 3854.455101 /local/domain/3/memory/meminfo 445924
+E 3854.621968 /local/domain/4/memory/meminfo 358192
+E 3855.207925 /local/domain/2/memory/meminfo 444076
+S 3855.376284 0=4177920 2=2615956 3=2626444 4=3131964 5=2590376 6=2805352 7=2609204 8=2836444 9=2650268 10=2828828 11=2844412 55=353604 56=351780
+X 3855.376284 free_kb=270396 wall=1796906137.130
+D 3855.376284 memavail_kb=2746676 pswpin=0 pswpout=0
+E 3855.414069 /local/domain/4/memory/target 2596646
+E 3855.415254 /local/domain/4/memory/static-max 2613030
+E 3855.415603 /local/domain/5/memory/target 2564248
+E 3855.416096 /local/domain/5/memory/static-max 2580632
+E 3855.416527 /local/domain/6/memory/target 2777373
+E 3855.417050 /local/domain/6/memory/static-max 2793757
+E 3855.417705 /local/domain/7/memory/target 2582914
+E 3855.418502 /local/domain/7/memory/static-max 2599298
+E 3855.419778 /local/domain/8/memory/target 2808196
+E 3855.419982 /local/domain/8/memory/static-max 2824580
+E 3855.420133 /local/domain/9/memory/target 2623626
+E 3855.421021 /local/domain/9/memory/static-max 2640010
+E 3855.421251 /local/domain/10/memory/target 2800647
+E 3855.421503 /local/domain/10/memory/static-max 2817031
+E 3855.421798 /local/domain/11/memory/target 2586688
+E 3855.421935 /local/domain/11/memory/static-max 2603072
+E 3855.422062 /local/domain/0/memory/target 4177920
+E 3855.456947 /local/domain/3/memory/meminfo 358760
+E 3855.459953 /local/domain/10/memory/meminfo 362912
+E 3855.523311 /local/domain/2/memory/target 3093875
+E 3855.523424 /local/domain/2/memory/static-max 3110259
+E 3855.624448 /local/domain/4/memory/meminfo 438652
+E 3855.831933 /local/domain/3/memory/target 3104575
+E 3855.832319 /local/domain/3/memory/static-max 3120959
+E 3856.209913 /local/domain/2/memory/meminfo 356972
+S 3856.377645 0=4177920 2=3093928 3=3104628 4=2596700 5=2564304 6=2777428 7=2582968 8=2808252 9=2623680 10=2800700 11=2586744 55=353604 56=351780
+X 3856.377645 free_kb=270312 wall=1796906138.132
+D 3856.377645 memavail_kb=2747276 pswpin=0 pswpout=0
+E 3856.459749 /local/domain/3/memory/meminfo 445920
+E 3856.627581 /local/domain/4/memory/meminfo 358196
+E 3857.212068 /local/domain/2/memory/meminfo 444080
+S 3857.379037 0=4177920 2=3093928 3=3104628 4=2596700 5=2564304 6=2777428 7=2582968 8=2808252 9=2623680 10=2800700 11=2586744 55=353604 56=351780
+X 3857.379037 free_kb=270312 wall=1796906139.133
+D 3857.379037 memavail_kb=2747808 pswpin=0 pswpout=0
+E 3857.462456 /local/domain/3/memory/meminfo 358760
+E 3857.629854 /local/domain/4/memory/meminfo 445336
+E 3858.214685 /local/domain/2/memory/meminfo 356968
+S 3858.380424 0=4177920 2=3093928 3=3104628 4=2596700 5=2564304 6=2777428 7=2582968 8=2808252 9=2623680 10=2800700 11=2586744 55=353604 56=351780
+X 3858.380424 free_kb=270312 wall=1796906140.134
+D 3858.380424 memavail_kb=2748204 pswpin=0 pswpout=0
+E 3858.464690 /local/domain/3/memory/meminfo 445936
+E 3858.631737 /local/domain/4/memory/meminfo 358196
+E 3859.217073 /local/domain/2/memory/meminfo 444080
+S 3859.381084 0=4177920 2=3093928 3=3104628 4=2596700 5=2564304 6=2777428 7=2582968 8=2808252 9=2623680 10=2800700 11=2586744 55=353604 56=351780
+X 3859.381084 free_kb=270312 wall=1796906141.135
+D 3859.381084 memavail_kb=2752236 pswpin=0 pswpout=0
+E 3859.457810 /local/domain/55/memory None
+E 3859.466550 /local/domain/3/memory/meminfo 358752
+E 3859.485443 @releaseDomain -
+E 3859.501462 /local/domain/0/memory/meminfo 1359872
+E 3859.527626 /local/domain/56/memory None
+E 3859.547898 @releaseDomain -
+E 3859.633716 /local/domain/4/memory/meminfo 445336
+E 3859.701830 /local/domain/0/memory/meminfo 1400692
+E 3859.902198 /local/domain/0/memory/meminfo 1447684
+E 3860.002483 /local/domain/0/memory/meminfo 1479616
+E 3860.220040 /local/domain/2/memory/meminfo 356972
+S 3860.381564 0=4177920 2=3093928 3=3104628 4=2596700 5=2564304 6=2777428 7=2582968 8=2808252 9=2623680 10=2800700 11=2586744
+X 3860.381564 free_kb=1044428 wall=1796906142.135
+D 3860.381564 memavail_kb=2632808 pswpin=0 pswpout=0
+E 3860.415088 /local/domain/2/memory/target 2731463
+E 3860.415249 /local/domain/2/memory/static-max 2747847
+E 3860.415414 /local/domain/3/memory/target 2742078
+E 3860.415462 /local/domain/3/memory/static-max 2758462
+E 3860.415726 /local/domain/10/memory/target 2766885
+E 3860.415931 /local/domain/10/memory/static-max 2783269
+E 3860.416388 /local/domain/0/memory/target 4177920
+E 3860.416611 /local/domain/4/memory/target 3258411
+E 3860.416858 /local/domain/4/memory/static-max 3274795
+E 3860.417246 /local/domain/5/memory/target 2705367
+E 3860.417474 /local/domain/5/memory/static-max 2721751
+E 3860.469210 /local/domain/3/memory/meminfo 447968
+E 3860.519020 /local/domain/6/memory/target 2924891
+E 3860.519252 /local/domain/6/memory/static-max 2941275
+E 3860.519622 /local/domain/7/memory/target 2724593
+E 3860.519810 /local/domain/7/memory/static-max 2740977
+E 3860.626476 /local/domain/8/memory/target 2956640
+E 3860.627181 /local/domain/8/memory/static-max 2973024
+E 3860.628123 /local/domain/9/memory/target 2766528
+E 3860.629258 /local/domain/9/memory/static-max 2782912
+E 3860.635519 /local/domain/4/memory/meminfo 358180
+E 3860.730822 /local/domain/11/memory/target 2728481
+E 3860.730889 /local/domain/11/memory/static-max 2744865
+E 3860.834305 /local/domain/11/memory/meminfo 450244
+E 3861.224133 /local/domain/2/memory/meminfo 444072
+E 3861.373082 /local/domain/3/memory/meminfo 410756
+S 3861.382063 0=4177920 2=2731516 3=2742132 4=3258464 5=2705420 6=2924944 7=2724648 8=2956696 9=2766584 10=2766940 11=2728536
+X 3861.382063 free_kb=277880 wall=1796906143.136
+D 3861.382063 memavail_kb=2647248 pswpin=0 pswpout=0
+E 3861.473554 /local/domain/3/memory/meminfo 358756
+E 3861.638260 /local/domain/4/memory/meminfo 445320
+E 3862.226557 /local/domain/2/memory/meminfo 356968
+S 3862.382901 0=4177920 2=2731516 3=2742132 4=3258464 5=2705420 6=2924944 7=2724648 8=2956696 9=2766584 10=2766940 11=2728536
+X 3862.382901 free_kb=277880 wall=1796906144.137
+D 3862.382901 memavail_kb=2653700 pswpin=0 pswpout=0
+E 3862.475837 /local/domain/3/memory/meminfo 445936
+E 3862.640459 /local/domain/4/memory/meminfo 358176
+E 3863.228913 /local/domain/2/memory/meminfo 444068
+E 3863.377966 /local/domain/3/memory/meminfo 393696
+S 3863.383931 0=4177920 2=2731516 3=2742132 4=3258464 5=2705420 6=2924944 7=2724648 8=2956696 9=2766584 10=2766940 11=2728536
+X 3863.383931 free_kb=277880 wall=1796906145.137
+D 3863.383931 memavail_kb=2667928 pswpin=0 pswpout=0
+E 3863.478354 /local/domain/3/memory/meminfo 358744
+E 3863.642708 /local/domain/4/memory/meminfo 445336
+E 3863.910514 /local/domain/0/memory/meminfo 1444968
+E 3864.231466 /local/domain/2/memory/meminfo 356964
+S 3864.384403 0=4177920 2=2731516 3=2742132 4=3258464 5=2705420 6=2924944 7=2724648 8=2956696 9=2766584 10=2766940 11=2728536
+X 3864.384403 free_kb=277880 wall=1796906146.138
+D 3864.384403 memavail_kb=2688728 pswpin=0 pswpout=0
+E 3864.480746 /local/domain/3/memory/meminfo 445924
+E 3864.644914 /local/domain/4/memory/meminfo 358172
+E 3864.942638 /local/domain/11/memory/meminfo 417980
+E 3865.233828 /local/domain/2/memory/meminfo 444064
+E 3865.382774 /local/domain/3/memory/meminfo 361104
+S 3865.385114 0=4177920 2=2731516 3=2742132 4=3258464 5=2705420 6=2924944 7=2724648 8=2956696 9=2766584 10=2766940 11=2728536
+X 3865.385114 free_kb=277880 wall=1796906147.139
+D 3865.385114 memavail_kb=2709560 pswpin=0 pswpout=0
+E 3865.419982 /local/domain/3/memory/target 2719259
+E 3865.420555 /local/domain/3/memory/static-max 2735643
+E 3865.420958 /local/domain/4/memory/target 2701863
+E 3865.421335 /local/domain/4/memory/static-max 2718247
+E 3865.421743 /local/domain/5/memory/target 2668781
+E 3865.422188 /local/domain/5/memory/static-max 2685165
+E 3865.423057 /local/domain/6/memory/target 2887183
+E 3865.423719 /local/domain/6/memory/static-max 2903567
+E 3865.424221 /local/domain/7/memory/target 2687909
+E 3865.424818 /local/domain/7/memory/static-max 2704293
+E 3865.425321 /local/domain/8/memory/target 2918770
+E 3865.425962 /local/domain/8/memory/static-max 2935154
+E 3865.426338 /local/domain/9/memory/target 2729629
+E 3865.426520 /local/domain/9/memory/static-max 2746013
+E 3865.426758 /local/domain/10/memory/target 2729985
+E 3865.427467 /local/domain/10/memory/static-max 2746369
+E 3865.428510 /local/domain/0/memory/target 4177920
+E 3865.629628 /local/domain/2/memory/target 3211452
+E 3865.629771 /local/domain/2/memory/static-max 3227836
+E 3865.647124 /local/domain/4/memory/meminfo 447380
+E 3865.832766 /local/domain/11/memory/target 3056698
+E 3865.832903 /local/domain/11/memory/static-max 3073082
+E 3865.914455 /local/domain/0/memory/meminfo 1410900
+E 3866.235821 /local/domain/2/memory/meminfo 356968
+E 3866.384542 /local/domain/3/memory/meminfo 401388
+S 3866.385540 0=4177920 2=3211508 3=2719312 4=2701916 5=2668836 6=2887236 7=2687964 8=2918824 9=2729684 10=2730040 11=3056752
+X 3866.385540 free_kb=271688 wall=1796906148.139
+D 3866.385540 memavail_kb=2723956 pswpin=0 pswpout=0
+E 3866.485230 /local/domain/3/memory/meminfo 445936
+E 3866.649598 /local/domain/4/memory/meminfo 358176
+E 3867.100393 /local/domain/8/memory/meminfo 363660
+E 3867.238153 /local/domain/2/memory/meminfo 444068
+S 3867.386041 0=4177920 2=3211508 3=2719312 4=2701916 5=2668836 6=2887236 7=2687964 8=2918824 9=2729684 10=2730040 11=3056752
+X 3867.386041 free_kb=271688 wall=1796906149.140
+D 3867.386041 memavail_kb=2732076 pswpin=0 pswpout=0
+E 3867.387292 /local/domain/3/memory/meminfo 358916
+E 3867.651887 /local/domain/4/memory/meminfo 445336
+E 3868.240424 /local/domain/2/memory/meminfo 356964
+S 3868.386933 0=4177920 2=3211508 3=2719312 4=2701916 5=2668836 6=2887236 7=2687964 8=2918824 9=2729684 10=2730040 11=3056752
+X 3868.386933 free_kb=271688 wall=1796906150.140
+D 3868.386933 memavail_kb=2742080 pswpin=0 pswpout=0
+E 3868.389266 /local/domain/3/memory/meminfo 445936
+E 3868.654186 /local/domain/4/memory/meminfo 358176
+E 3869.242642 /local/domain/2/memory/meminfo 444064
+S 3869.387481 0=4177920 2=3211508 3=2719312 4=2701916 5=2668836 6=2887236 7=2687964 8=2918824 9=2729684 10=2730040 11=3056752
+X 3869.387481 free_kb=271688 wall=1796906151.141
+D 3869.387481 memavail_kb=2748912 pswpin=0 pswpout=0
+E 3869.391543 /local/domain/3/memory/meminfo 358736
+E 3869.656302 /local/domain/4/memory/meminfo 445336
+E 3869.822478 /local/domain/0/memory/meminfo 1379440
+E 3870.052677 /local/domain/11/memory/meminfo 384848
+E 3870.144633 /local/domain/2/memory/meminfo 405460
+E 3870.245158 /local/domain/2/memory/meminfo 356960
+S 3870.388714 0=4177920 2=3211508 3=2719312 4=2701916 5=2668836 6=2887236 7=2687964 8=2918824 9=2729684 10=2730040 11=3056752
+X 3870.388714 free_kb=271688 wall=1796906152.143
+D 3870.388714 memavail_kb=2756112 pswpin=0 pswpout=0
+E 3870.394040 /local/domain/3/memory/meminfo 403372
+E 3870.421814 /local/domain/2/memory/target 2705688
+E 3870.422017 /local/domain/2/memory/static-max 2722072
+E 3870.422320 /local/domain/8/memory/target 2746079
+E 3870.422498 /local/domain/8/memory/static-max 2762463
+E 3870.422783 /local/domain/11/memory/target 2873813
+E 3870.423383 /local/domain/11/memory/static-max 2890197
+E 3870.423531 /local/domain/0/memory/target 4177920
+E 3870.494314 /local/domain/3/memory/meminfo 445936
+E 3870.526369 /local/domain/3/memory/target 2985486
+E 3870.526614 /local/domain/3/memory/static-max 3001870
+E 3870.658413 /local/domain/4/memory/meminfo 358176
+E 3870.729812 /local/domain/4/memory/target 3238470
+E 3870.729963 /local/domain/4/memory/static-max 3254854
+E 3870.730133 /local/domain/5/memory/target 2679379
+E 3870.731269 /local/domain/5/memory/static-max 2695763
+E 3870.731436 /local/domain/6/memory/target 2901303
+E 3870.731612 /local/domain/6/memory/static-max 2917687
+E 3870.731722 /local/domain/7/memory/target 2698815
+E 3870.731834 /local/domain/7/memory/static-max 2715199
+E 3870.731949 /local/domain/9/memory/target 2741208
+E 3870.732096 /local/domain/9/memory/static-max 2757592
+E 3870.732208 /local/domain/10/memory/target 2741570
+E 3870.734405 /local/domain/10/memory/static-max 2757954
+E 3871.247489 /local/domain/2/memory/meminfo 444064
+S 3871.390036 0=4177920 2=2705744 3=2985540 4=3238524 5=2679432 6=2901356 7=2698868 8=2746132 9=2741264 10=2741624 11=2873868
+X 3871.390036 free_kb=271408 wall=1796906153.144
+D 3871.390036 memavail_kb=2763160 pswpin=0 pswpout=0
+E 3871.396264 /local/domain/3/memory/meminfo 358736
+E 3871.660916 /local/domain/4/memory/meminfo 445336
+E 3872.149483 /local/domain/2/memory/meminfo 357160
+S 3872.391468 0=4177920 2=2705744 3=2985540 4=3238524 5=2679432 6=2901356 7=2698868 8=2746132 9=2741264 10=2741624 11=2873868
+X 3872.391468 free_kb=271408 wall=1796906154.145
+D 3872.391468 memavail_kb=2767348 pswpin=0 pswpout=0
+E 3872.398429 /local/domain/3/memory/meminfo 422720
+E 3872.663430 /local/domain/4/memory/meminfo 358156
+E 3873.151393 /local/domain/2/memory/meminfo 420704
+S 3873.392524 0=4177920 2=2705744 3=2985540 4=3238524 5=2679432 6=2901356 7=2698868 8=2746132 9=2741264 10=2741624 11=2873868
+X 3873.392524 free_kb=271408 wall=1796906155.147
+D 3873.392524 memavail_kb=2771108 pswpin=0 pswpout=0
+E 3873.400716 /local/domain/3/memory/meminfo 358856
+E 3873.665695 /local/domain/4/memory/meminfo 445336
+E 3874.153681 /local/domain/2/memory/meminfo 356980
+S 3874.393867 0=4177920 2=2705744 3=2985540 4=3238524 5=2679432 6=2901356 7=2698868 8=2746132 9=2741264 10=2741624 11=2873868
+X 3874.393867 free_kb=271408 wall=1796906156.147
+D 3874.393867 memavail_kb=2775060 pswpin=0 pswpout=0
+E 3874.402920 /local/domain/3/memory/meminfo 445936
+E 3874.668229 /local/domain/4/memory/meminfo 358136

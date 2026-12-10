@@ -1,0 +1,39 @@
+# 2026-12-10T11:46:02Z d0run 03-create-qubes script_sha256=c1fd003c8230b9bba0af192c35e3014b472538c369a4fe4d39ff446a5baf2cbb
+perf2bm-qm-c1 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-c2 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-c3 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i1 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i2 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i3 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i4 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i5 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i6 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+perf2bm-qm-i7 400 4000 2 pvh netvm= kernel=6.18.64-1.fc41
+qvm-start rc=0 secs=62.383417279
+please wait... .................................................................NAME           STATE    CLASS    LABEL  TEMPLATE        NETVM
+dom0           Running  AdminVM  black  -               -
+perf2bm-qm-c1  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-c2  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-c3  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i1  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i2  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i3  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i4  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i5  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i6  Running  AppVM    red    fedora-44-xfce  -
+perf2bm-qm-i7  Running  AppVM    red    fedora-44-xfce  -
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----     175.1
+perf2bm-qm-c1                                2  2913     2     -b----       7.7
+perf2bm-qm-c2                                3  2896     2     r-----       7.8
+perf2bm-qm-c3                                4  2865     2     r-----       7.7
+perf2bm-qm-i1                                5  2948     2     ------       7.6
+perf2bm-qm-i2                                6  2929     2     r-----       7.5
+perf2bm-qm-i3                                7  2973     2     ------       7.7
+perf2bm-qm-i4                                8  2893     2     ------       7.4
+perf2bm-qm-i5                                9  2716     2     r-----       6.9
+perf2bm-qm-i6                               10  2699     2     r-----       6.2
+perf2bm-qm-i7                               11   400     2     ------       4.0
+free_memory            : 1757
+...
+# rc=0 end=2026-12-10T11:47:28Z

@@ -1,0 +1,20 @@
+== 2026-12-10T12:19:54Z s9-stock stock /root/perf2bm-qm/qmemman-debug.conf act-s9.sh
+== 2026-12-10T12:21:11Z end s9-stock /root/perf2bm-qm/runs/s9-stock/done
+== 2026-12-10T12:21:11Z s9-patched patched /root/perf2bm-qm/qmemman-debug.conf act-s9.sh
+== 2026-12-10T12:22:27Z end s9-patched /root/perf2bm-qm/runs/s9-patched/done
+== 2026-12-10T12:22:27Z s5-patched patched /root/perf2bm-qm/qmemman-debug.conf act-s5.sh 4
+== 2026-12-10T12:26:33Z end s5-patched /root/perf2bm-qm/runs/s5-patched/done
+== 2026-12-10T12:26:33Z s5-stock stock /root/perf2bm-qm/qmemman-debug.conf act-s5.sh 4
+== 2026-12-10T12:30:49Z end s5-stock /root/perf2bm-qm/runs/s5-stock/done
+== 2026-12-10T12:30:49Z s7-stock stock /root/perf2bm-qm/qmemman-info.conf act-s7.sh
+== 2026-12-10T12:33:24Z end s7-stock /root/perf2bm-qm/runs/s7-stock/done
+== 2026-12-10T12:33:24Z s7-patched patched /root/perf2bm-qm/qmemman-info.conf act-s7.sh
+== 2026-12-10T12:35:57Z end s7-patched /root/perf2bm-qm/runs/s7-patched/done
+== 2026-12-10T12:35:57Z s2-patched patched /root/perf2bm-qm/qmemman-info.conf act-s2.sh
+== 2026-12-10T12:39:08Z end s2-patched /root/perf2bm-qm/runs/s2-patched/done
+== 2026-12-10T12:39:08Z s2-stock stock /root/perf2bm-qm/qmemman-info.conf act-s2.sh
+== 2026-12-10T12:42:23Z end s2-stock /root/perf2bm-qm/runs/s2-stock/done
+PHASE_A_DONE 2026-12-10T12:42:23Z
+stopped perf2bm-qmd-s2-stock.service
+restore: qubes-qmemman=active pid=20818
+PHASE_A_EXIT 2026-12-10T12:42:23Z

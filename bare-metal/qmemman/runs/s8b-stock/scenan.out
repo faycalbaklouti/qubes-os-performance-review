@@ -1,0 +1,37 @@
+{
+ "run": "s8b-stock",
+ "errors": [],
+ "marks": {
+  "action_end": "cpu: ticks=180 CPUUsageNSec=1810148000"
+ },
+ "before": {
+  "secs": 10.05,
+  "balances": 0,
+  "balances_per_min": 0.0,
+  "target_writes": 0,
+  "meminfo_reports": 0,
+  "gap_min_s": null,
+  "gap_median_s": null
+ },
+ "writer": {
+  "secs": 60.54,
+  "balances": 2,
+  "balances_per_min": 1.98,
+  "target_writes": 22,
+  "meminfo_reports": 601,
+  "gap_min_s": 0.805,
+  "gap_median_s": 0.805
+ },
+ "after": {
+  "secs": 30.03,
+  "balances": 0,
+  "balances_per_min": 0.0,
+  "target_writes": 0,
+  "meminfo_reports": 1,
+  "gap_min_s": null,
+  "gap_median_s": null
+ },
+ "writer_output": [
+  "writes=600 first_kB=355160 last_kB=185289560 secs=60.00"
+ ]
+}

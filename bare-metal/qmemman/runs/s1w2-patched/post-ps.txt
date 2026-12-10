@@ -1,0 +1,425 @@
+    PID    PPID                  STARTED COMMAND
+      1       0 Thu Dec 10 11:31:22 2026 /usr/lib/systemd/systemd --switched-root --system --deserialize=49 placeholder
+      2       0 Thu Dec 10 11:31:22 2026 [kthreadd]
+      3       2 Thu Dec 10 11:31:22 2026 [pool_workqueue_release]
+      4       2 Thu Dec 10 11:31:22 2026 [kworker/R-rcu_gp]
+      5       2 Thu Dec 10 11:31:22 2026 [kworker/R-sync_wq]
+      6       2 Thu Dec 10 11:31:22 2026 [kworker/R-kvfree_rcu_reclaim]
+      7       2 Thu Dec 10 11:31:22 2026 [kworker/R-slub_flushwq]
+      8       2 Thu Dec 10 11:31:22 2026 [kworker/R-netns]
+     10       2 Thu Dec 10 11:31:22 2026 [kworker/0:0H-events_highpri]
+     13       2 Thu Dec 10 11:31:22 2026 [kworker/R-mm_percpu_wq]
+     15       2 Thu Dec 10 11:31:22 2026 [ksoftirqd/0]
+     16       2 Thu Dec 10 11:31:22 2026 [rcu_preempt]
+     17       2 Thu Dec 10 11:31:22 2026 [rcu_exp_par_gp_kthread_worker/0]
+     18       2 Thu Dec 10 11:31:22 2026 [rcu_exp_gp_kthread_worker]
+     19       2 Thu Dec 10 11:31:22 2026 [migration/0]
+     20       2 Thu Dec 10 11:31:22 2026 [idle_inject/0]
+     21       2 Thu Dec 10 11:31:22 2026 [cpuhp/0]
+     22       2 Thu Dec 10 11:31:22 2026 [cpuhp/1]
+     23       2 Thu Dec 10 11:31:22 2026 [idle_inject/1]
+     24       2 Thu Dec 10 11:31:22 2026 [migration/1]
+     25       2 Thu Dec 10 11:31:22 2026 [ksoftirqd/1]
+     27       2 Thu Dec 10 11:31:22 2026 [kworker/1:0H-events_highpri]
+     28       2 Thu Dec 10 11:31:22 2026 [cpuhp/2]
+     29       2 Thu Dec 10 11:31:22 2026 [idle_inject/2]
+     30       2 Thu Dec 10 11:31:22 2026 [migration/2]
+     31       2 Thu Dec 10 11:31:22 2026 [ksoftirqd/2]
+     33       2 Thu Dec 10 11:31:22 2026 [kworker/2:0H-events_highpri]
+     34       2 Thu Dec 10 11:31:22 2026 [cpuhp/3]
+     35       2 Thu Dec 10 11:31:22 2026 [idle_inject/3]
+     36       2 Thu Dec 10 11:31:22 2026 [migration/3]
+     37       2 Thu Dec 10 11:31:22 2026 [ksoftirqd/3]
+     39       2 Thu Dec 10 11:31:22 2026 [kworker/3:0H-events_highpri]
+     40       2 Thu Dec 10 11:31:22 2026 [cpuhp/4]
+     41       2 Thu Dec 10 11:31:22 2026 [idle_inject/4]
+     42       2 Thu Dec 10 11:31:22 2026 [migration/4]
+     43       2 Thu Dec 10 11:31:22 2026 [ksoftirqd/4]
+     44       2 Thu Dec 10 11:31:22 2026 [kworker/4:0-cgroup_bpf_destroy]
+     45       2 Thu Dec 10 11:31:22 2026 [kworker/4:0H-events_highpri]
+     46       2 Thu Dec 10 11:31:22 2026 [cpuhp/5]
+     47       2 Thu Dec 10 11:31:22 2026 [idle_inject/5]
+     48       2 Thu Dec 10 11:31:22 2026 [migration/5]
+     49       2 Thu Dec 10 11:31:22 2026 [ksoftirqd/5]
+     51       2 Thu Dec 10 11:31:22 2026 [kworker/5:0H-events_highpri]
+     52       2 Thu Dec 10 11:31:22 2026 [kdevtmpfs]
+     53       2 Thu Dec 10 11:31:22 2026 [kworker/R-inet_frag_wq]
+     54       2 Thu Dec 10 11:31:22 2026 [rcu_tasks_kthread]
+     55       2 Thu Dec 10 11:31:22 2026 [rcu_tasks_rude_kthread]
+     56       2 Thu Dec 10 11:31:22 2026 [rcu_tasks_trace_kthread]
+     57       2 Thu Dec 10 11:31:22 2026 [kauditd]
+     58       2 Thu Dec 10 11:31:22 2026 [xenbus]
+     59       2 Thu Dec 10 11:31:22 2026 [xenwatch]
+     60       2 Thu Dec 10 11:31:22 2026 [oom_reaper]
+     61       2 Thu Dec 10 11:31:22 2026 [kworker/R-writeback]
+     62       2 Thu Dec 10 11:31:22 2026 [kcompactd0]
+     63       2 Thu Dec 10 11:31:22 2026 [ksmd]
+     64       2 Thu Dec 10 11:31:22 2026 [kworker/u24:2-ext4-rsv-conversion]
+     65       2 Thu Dec 10 11:31:22 2026 [kworker/R-kblockd]
+     66       2 Thu Dec 10 11:31:22 2026 [kworker/R-blkcg_punt_bio]
+     67       2 Thu Dec 10 11:31:22 2026 [kworker/R-kintegrityd]
+     69       2 Thu Dec 10 11:31:22 2026 [irq/9-acpi]
+     71       2 Thu Dec 10 11:31:22 2026 [kworker/0:2-cgroup_free]
+     72       2 Thu Dec 10 11:31:22 2026 [xen-balloon]
+     73       2 Thu Dec 10 11:31:22 2026 [kworker/R-tpm_dev_wq]
+     74       2 Thu Dec 10 11:31:22 2026 [kworker/R-ata_sff]
+     75       2 Thu Dec 10 11:31:22 2026 [kworker/R-md_bitmap]
+     76       2 Thu Dec 10 11:31:22 2026 [kworker/R-edac-poller]
+     77       2 Thu Dec 10 11:31:22 2026 [kworker/R-devfreq_wq]
+     78       2 Thu Dec 10 11:31:22 2026 [watchdogd]
+     79       2 Thu Dec 10 11:31:22 2026 [kworker/R-quota_events_unbound]
+     80       2 Thu Dec 10 11:31:22 2026 [kworker/0:1H-kblockd]
+     81       2 Thu Dec 10 11:31:22 2026 [kswapd0]
+     82       2 Thu Dec 10 11:31:22 2026 [kworker/R-cryptd]
+     84       2 Thu Dec 10 11:31:22 2026 [kworker/3:1-mm_percpu_wq]
+     86       2 Thu Dec 10 11:31:22 2026 [kworker/R-kthrotld]
+     87       2 Thu Dec 10 11:31:22 2026 [kworker/R-acpi_thermal_pm]
+     89       2 Thu Dec 10 11:31:22 2026 [khvcd]
+     91       2 Thu Dec 10 11:31:22 2026 [hwrng]
+     92       2 Thu Dec 10 11:31:22 2026 [scsi_eh_0]
+     93       2 Thu Dec 10 11:31:22 2026 [kworker/R-scsi_tmf_0]
+     94       2 Thu Dec 10 11:31:22 2026 [scsi_eh_1]
+     95       2 Thu Dec 10 11:31:22 2026 [kworker/R-scsi_tmf_1]
+     96       2 Thu Dec 10 11:31:22 2026 [scsi_eh_2]
+     97       2 Thu Dec 10 11:31:22 2026 [kworker/R-scsi_tmf_2]
+     98       2 Thu Dec 10 11:31:22 2026 [scsi_eh_3]
+     99       2 Thu Dec 10 11:31:22 2026 [kworker/R-scsi_tmf_3]
+    100       2 Thu Dec 10 11:31:22 2026 [scsi_eh_4]
+    101       2 Thu Dec 10 11:31:22 2026 [kworker/R-scsi_tmf_4]
+    102       2 Thu Dec 10 11:31:22 2026 [scsi_eh_5]
+    103       2 Thu Dec 10 11:31:22 2026 [kworker/R-scsi_tmf_5]
+    105       2 Thu Dec 10 11:31:22 2026 [kworker/u24:4-ixgbe]
+    115       2 Thu Dec 10 11:31:22 2026 [kworker/5:1-events]
+    116       2 Thu Dec 10 11:31:22 2026 [kworker/R-dm_bufio_cache]
+    121       2 Thu Dec 10 11:31:22 2026 [kworker/R-mld]
+    122       2 Thu Dec 10 11:31:22 2026 [kworker/5:1H-kblockd]
+    123       2 Thu Dec 10 11:31:22 2026 [kworker/R-ipv6_addrconf]
+    124       2 Thu Dec 10 11:31:22 2026 [kworker/R-kstrp]
+    129       2 Thu Dec 10 11:31:22 2026 [kworker/u25:0]
+    247       2 Thu Dec 10 11:31:23 2026 [kworker/3:1H-kblockd]
+    252       2 Thu Dec 10 11:31:23 2026 [kworker/2:1H-kblockd]
+    253       2 Thu Dec 10 11:31:23 2026 [kworker/1:1H-kblockd]
+    258       2 Thu Dec 10 11:31:23 2026 [kworker/4:1H-kblockd]
+    261       2 Thu Dec 10 11:31:23 2026 [kworker/R-kaluad]
+    264       2 Thu Dec 10 11:31:23 2026 [kworker/R-kmpath_rdacd]
+    525       2 Thu Dec 10 11:31:24 2026 [kworker/R-nvme-wq]
+    526       2 Thu Dec 10 11:31:24 2026 [kworker/R-nvme-reset-wq]
+    527       2 Thu Dec 10 11:31:24 2026 [kworker/R-nvme-delete-wq]
+    528       2 Thu Dec 10 11:31:24 2026 [kworker/R-nvme-auth-wq]
+    604       2 Thu Dec 10 11:31:35 2026 [kworker/R-kdmflush/252:0]
+    605       2 Thu Dec 10 11:31:35 2026 [kworker/R-kdmflush/252:1]
+    621       2 Thu Dec 10 11:31:36 2026 [kworker/R-kdmflush/252:2]
+    622       2 Thu Dec 10 11:31:36 2026 [kworker/R-kcopyd]
+    623       2 Thu Dec 10 11:31:36 2026 [kworker/R-dm-thin]
+    624       2 Thu Dec 10 11:31:36 2026 [kworker/R-kdmflush/252:3]
+    635       2 Thu Dec 10 11:31:36 2026 [kworker/R-kdmflush/252:4]
+    667       2 Thu Dec 10 11:31:36 2026 [jbd2/dm-3-8]
+    668       2 Thu Dec 10 11:31:36 2026 [kworker/R-ext4-rsv-conversion]
+    703       2 Thu Dec 10 11:31:36 2026 [kworker/2:3-events]
+    750       1 Thu Dec 10 11:31:37 2026 /usr/lib/systemd/systemd-journald
+    776       1 Thu Dec 10 11:31:37 2026 /usr/sbin/dmeventd -f
+    789       1 Thu Dec 10 11:31:37 2026 /usr/lib/systemd/systemd-userdbd
+    795       2 Thu Dec 10 11:31:37 2026 [psimon]
+    803       1 Thu Dec 10 11:31:37 2026 /usr/lib/systemd/systemd-udevd
+    806       2 Thu Dec 10 11:31:37 2026 [psimon]
+    981       2 Thu Dec 10 11:31:38 2026 [kworker/R-ipmi-msghandler-remove-wq]
+   1048       2 Thu Dec 10 11:31:38 2026 [kipmi0]
+   1112       2 Thu Dec 10 11:31:38 2026 [kworker/R-ixgbe]
+   1128       2 Thu Dec 10 11:31:38 2026 [kworker/R-kdmflush/252:5]
+   1129       2 Thu Dec 10 11:31:38 2026 [kworker/R-kdmflush/252:6]
+   1131       2 Thu Dec 10 11:31:38 2026 [kworker/R-kdmflush/252:7]
+   1455       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:8]
+   1456       2 Thu Dec 10 11:31:39 2026 [kworker/R-kcopyd]
+   1457       2 Thu Dec 10 11:31:39 2026 [kworker/R-dm-thin]
+   1458       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:9]
+   1462       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:10]
+   1470       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:12]
+   1474       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:13]
+   1478       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:14]
+   1483       2 Thu Dec 10 11:31:39 2026 [kworker/R-kdmflush/252:15]
+   1492       2 Thu Dec 10 11:31:39 2026 [jbd2/nvme1n1p3-8]
+   1493       2 Thu Dec 10 11:31:39 2026 [kworker/R-ext4-rsv-conversion]
+   1509       1 Thu Dec 10 11:31:39 2026 /usr/bin/dbus-broker-launch --scope system --audit
+   1510    1509 Thu Dec 10 11:31:39 2026 dbus-broker --log 4 --controller 9 --machine-id 4852b0da0ea047a69554675a731e309f --max-bytes 536870912 --max-fds 4096 --max-matches 131072 --audit
+   1511       1 Thu Dec 10 11:31:39 2026 /usr/sbin/NetworkManager --no-daemon
+   1513       1 Thu Dec 10 11:31:39 2026 /usr/bin/qubesdb-daemon 0 dom0
+   1515       1 Thu Dec 10 11:31:39 2026 /usr/lib/systemd/systemd-logind
+   1516       1 Thu Dec 10 11:31:39 2026 /usr/libexec/udisks2/udisksd
+   1517       1 Thu Dec 10 11:31:39 2026 /usr/libexec/upowerd
+   1532       1 Thu Dec 10 11:31:39 2026 /usr/sbin/xenstored --pid-file /var/run/xen/xenstored.pid
+   1544       1 Thu Dec 10 11:31:39 2026 /usr/lib/polkit-1/polkitd --no-debug --log-level=err
+   1551       1 Thu Dec 10 11:31:39 2026 /usr/sbin/xenconsoled -i --log=all --log-dir=/var/log/xen/console --replace-escape --timestamp=all
+   1571       1 Thu Dec 10 11:31:39 2026 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   1581       1 Thu Dec 10 11:31:39 2026 /usr/bin/python3 /usr/bin/qubesd
+   1584       1 Thu Dec 10 11:31:40 2026 /usr/sbin/virtxend --timeout 120
+   1607       1 Thu Dec 10 11:31:40 2026 /usr/bin/python3 /usr/bin/qrexec-policy-daemon
+   1722       1 Thu Dec 10 11:31:40 2026 /usr/bin/meminfo-writer 30000 100000
+   1738       1 Thu Dec 10 11:31:40 2026 /usr/sbin/crond -n
+   1742       1 Thu Dec 10 11:31:40 2026 /usr/sbin/lightdm
+   1782       1 Thu Dec 10 11:31:40 2026 /usr/libexec/accounts-daemon
+   1973    1742 Thu Dec 10 11:31:41 2026 /usr/bin/X -core -noreset :0 -seat seat0 -auth /run/lightdm/root/:0 -nolisten tcp vt1 -novtswitch
+   2008    1742 Thu Dec 10 11:31:41 2026 lightdm --session-child 13 16
+   2009       1 Thu Dec 10 11:31:41 2026 /sbin/agetty -o -p -- \u --keep-baud 115200,57600,38400,9600 - vt220
+   2020       2 Thu Dec 10 11:31:41 2026 [psimon]
+   2022       1 Thu Dec 10 11:31:41 2026 /usr/lib/systemd/systemd --user
+   2025    2022 Thu Dec 10 11:31:41 2026 (sd-pam)
+   2034    2022 Thu Dec 10 11:31:41 2026 /usr/bin/dbus-broker-launch --scope user
+   2035    2034 Thu Dec 10 11:31:41 2026 dbus-broker --log 4 --controller 10 --machine-id 4852b0da0ea047a69554675a731e309f --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000
+   2036    2022 Thu Dec 10 11:31:41 2026 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+   2037    2022 Thu Dec 10 11:31:41 2026 /usr/bin/pipewire
+   2038    2022 Thu Dec 10 11:31:41 2026 /usr/bin/wireplumber
+   2039    2022 Thu Dec 10 11:31:41 2026 /usr/bin/pipewire-pulse
+   2040    2008 Thu Dec 10 11:31:41 2026 xfce4-session
+   2057       1 Thu Dec 10 11:31:41 2026 /usr/libexec/rtkit-daemon
+   2102    2040 Thu Dec 10 11:31:41 2026 /usr/bin/ssh-agent /bin/sh -c exec -l /bin/bash -c "startxfce4"
+   2139    2022 Thu Dec 10 11:31:42 2026 /usr/libexec/at-spi-bus-launcher
+   2145    2139 Thu Dec 10 11:31:42 2026 /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2146    2145 Thu Dec 10 11:31:42 2026 dbus-broker --log 4 --controller 9 --machine-id 4852b0da0ea047a69554675a731e309f --max-bytes 100000000000000 --max-fds 6400000 --max-matches 5000000000
+   2156    2022 Thu Dec 10 11:31:42 2026 /usr/libexec/at-spi2-registryd --use-gnome-session
+   2167    2022 Thu Dec 10 11:31:42 2026 /usr/bin/gpg-agent --supervised
+   2169    2040 Thu Dec 10 11:31:42 2026 xfwm4
+   2170    2040 Thu Dec 10 11:31:42 2026 xfsettingsd
+   2171    2040 Thu Dec 10 11:31:42 2026 xfce4-panel
+   2172    2040 Thu Dec 10 11:31:42 2026 Thunar --daemon
+   2173    2040 Thu Dec 10 11:31:42 2026 xfdesktop
+   2187    2022 Thu Dec 10 11:31:42 2026 /usr/libexec/gvfsd
+   2214    2040 Thu Dec 10 11:31:42 2026 xss-lock xflock4
+   2215    2040 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/lib/qubes/icon-receiver
+   2220    2040 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qvm-start-daemon --all --watch
+   2222    2040 Thu Dec 10 11:31:42 2026 xfce4-screensaver
+   2223    2040 Thu Dec 10 11:31:42 2026 /usr/libexec/xfce-polkit
+   2224    2022 Thu Dec 10 11:31:42 2026 /usr/bin/bash /usr/bin/widget-wrapper qui-devices
+   2226    2022 Thu Dec 10 11:31:42 2026 /usr/lib64/xfce4/notifyd/xfce4-notifyd
+   2231    2224 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qui-devices
+   2232    2040 Thu Dec 10 11:31:42 2026 xfce4-power-manager
+   2237    2171 Thu Dec 10 11:31:42 2026 /usr/lib64/xfce4/panel/wrapper-2.0 /usr/lib64/xfce4/panel/plugins/libpulseaudio-plugin.so 7 12582920 pulseaudio PulseAudio Plugin Adjust the audio volume of the PulseAudio sound system
+   2239    2022 Thu Dec 10 11:31:42 2026 /usr/bin/bash /usr/bin/widget-wrapper qui-domains
+   2242    2171 Thu Dec 10 11:31:42 2026 /usr/lib64/xfce4/panel/wrapper-2.0 /usr/lib64/xfce4/panel/plugins/libxfce4powermanager.so 8 12582921 power-manager-plugin Power Manager Plugin Display the battery levels of your devices and control the brightness of your display
+   2243    2040 Thu Dec 10 11:31:42 2026 /usr/libexec/qubes/watch-screen-layout-changes qvm-start-gui --notify-monitor-layout --all
+   2246    2022 Thu Dec 10 11:31:42 2026 /usr/bin/bash /usr/bin/widget-wrapper qui-updates
+   2247    2040 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qubes-device-agent
+   2248    2171 Thu Dec 10 11:31:42 2026 /usr/lib64/xfce4/panel/wrapper-2.0 /usr/lib64/xfce4/panel/plugins/libsystray.so 6 12582922 systray Status Tray Plugin Provides status notifier items (application indicators) and legacy systray items
+   2249    2239 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qui-domains
+   2253    2171 Thu Dec 10 11:31:42 2026 /usr/lib64/xfce4/panel/wrapper-2.0 /usr/lib64/xfce4/panel/plugins/libactions.so 2 12582923 actions Action Buttons Log out, lock or other system actions
+   2258    2022 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qubes-app-menu --background
+   2264    2040 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qrexec-policy-agent
+   2266    2022 Thu Dec 10 11:31:42 2026 /usr/bin/bash /usr/bin/widget-wrapper qui-disk-space
+   2267    2246 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qui-updates
+   2268    2022 Thu Dec 10 11:31:42 2026 /usr/bin/bash /usr/bin/widget-wrapper qui-clipboard
+   2283    2268 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qui-clipboard
+   2284    2266 Thu Dec 10 11:31:42 2026 /usr/bin/python3 /usr/bin/qui-disk-space
+   2372    2022 Thu Dec 10 11:31:43 2026 /usr/libexec/gvfs-udisks2-volume-monitor
+   2669       2 Thu Dec 10 11:32:22 2026 [kworker/R-kdmflush/252:16]
+   2682       2 Thu Dec 10 11:32:22 2026 [kworker/R-kdmflush/252:17]
+   3728       2 Thu Dec 10 11:38:43 2026 [kworker/1:3-events]
+   3911       2 Thu Dec 10 11:42:11 2026 [kworker/5:0-cgroup_bpf_destroy]
+   4131       2 Thu Dec 10 11:45:39 2026 [kworker/1:2-cgroup_free]
+   4309       2 Thu Dec 10 11:46:04 2026 [kworker/R-kdmflush/252:11]
+   4577       2 Thu Dec 10 11:46:06 2026 [kworker/R-kdmflush/252:18]
+   4841       2 Thu Dec 10 11:46:07 2026 [kworker/R-kdmflush/252:19]
+   5105       2 Thu Dec 10 11:46:09 2026 [kworker/R-kdmflush/252:20]
+   5371       2 Thu Dec 10 11:46:11 2026 [kworker/R-kdmflush/252:21]
+   5636       2 Thu Dec 10 11:46:12 2026 [kworker/R-kdmflush/252:22]
+   5900       2 Thu Dec 10 11:46:14 2026 [kworker/R-kdmflush/252:23]
+   6164       2 Thu Dec 10 11:46:15 2026 [kworker/R-kdmflush/252:24]
+   6429       2 Thu Dec 10 11:46:17 2026 [kworker/R-kdmflush/252:25]
+   6695       2 Thu Dec 10 11:46:18 2026 [kworker/R-kdmflush/252:26]
+   7026       2 Thu Dec 10 11:46:25 2026 [kworker/R-kdmflush/252:27]
+   7041       2 Thu Dec 10 11:46:25 2026 [kworker/R-kdmflush/252:28]
+   7050       2 Thu Dec 10 11:46:25 2026 [kworker/R-kdmflush/252:29]
+   7078       1 Thu Dec 10 11:46:26 2026 /usr/sbin/qubesdb-daemon 2 perf2bm-qm-c1
+   7085       1 Thu Dec 10 11:46:26 2026 /usr/sbin/qrexec-daemon -q -u 8369448e-8c29-4813-9058-96a896c73e45 -- 2 perf2bm-qm-c1 user
+   7087       2 Thu Dec 10 11:46:27 2026 [2.xvda-0]
+   7088       2 Thu Dec 10 11:46:27 2026 [2.xvda-1]
+   7089       2 Thu Dec 10 11:46:27 2026 [2.xvdb-0]
+   7090       2 Thu Dec 10 11:46:27 2026 [2.xvdb-1]
+   7091       2 Thu Dec 10 11:46:27 2026 [2.xvdc-0]
+   7092       2 Thu Dec 10 11:46:27 2026 [2.xvdc-1]
+   7093       2 Thu Dec 10 11:46:27 2026 [2.xvdd-0]
+   7094       2 Thu Dec 10 11:46:27 2026 [2.xvdd-1]
+   7099    2220 Thu Dec 10 11:46:31 2026 /usr/bin/pacat-simple-vchan -l 2 perf2bm-qm-c1
+   7102       1 Thu Dec 10 11:46:31 2026 /usr/bin/qubes-guid -N perf2bm-qm-c1 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.2 -d 2
+   7108       2 Thu Dec 10 11:46:31 2026 [kworker/R-kdmflush/252:30]
+   7123       2 Thu Dec 10 11:46:31 2026 [kworker/R-kdmflush/252:31]
+   7130       2 Thu Dec 10 11:46:32 2026 [kworker/R-kdmflush/252:32]
+   7135    7085 Thu Dec 10 11:46:32 2026 /usr/sbin/qrexec-daemon -q -u 8369448e-8c29-4813-9058-96a896c73e45 -- 2 perf2bm-qm-c1 user
+   7139    7135 Thu Dec 10 11:46:32 2026 /etc/qubes-rpc/qubes.Notifications
+   7163       1 Thu Dec 10 11:46:32 2026 /usr/sbin/qubesdb-daemon 3 perf2bm-qm-c2
+   7180       1 Thu Dec 10 11:46:32 2026 /usr/sbin/qrexec-daemon -q -u d9439430-f160-4dd4-a151-f264864705d9 -- 3 perf2bm-qm-c2 user
+   7190    7085 Thu Dec 10 11:46:33 2026 /usr/sbin/qrexec-daemon -q -u 8369448e-8c29-4813-9058-96a896c73e45 -- 2 perf2bm-qm-c1 user
+   7194       2 Thu Dec 10 11:46:33 2026 [3.xvda-0]
+   7195       2 Thu Dec 10 11:46:33 2026 [3.xvda-1]
+   7196       2 Thu Dec 10 11:46:33 2026 [3.xvdb-0]
+   7197       2 Thu Dec 10 11:46:33 2026 [3.xvdb-1]
+   7198       2 Thu Dec 10 11:46:33 2026 [3.xvdc-0]
+   7199       2 Thu Dec 10 11:46:33 2026 [3.xvdc-1]
+   7200       2 Thu Dec 10 11:46:33 2026 [3.xvdd-0]
+   7201       2 Thu Dec 10 11:46:33 2026 [3.xvdd-1]
+   7206    2220 Thu Dec 10 11:46:38 2026 /usr/bin/pacat-simple-vchan -l 3 perf2bm-qm-c2
+   7208       1 Thu Dec 10 11:46:38 2026 /usr/bin/qubes-guid -N perf2bm-qm-c2 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.3 -d 3
+   7212       2 Thu Dec 10 11:46:38 2026 [kworker/R-kdmflush/252:33]
+   7226       2 Thu Dec 10 11:46:38 2026 [kworker/R-kdmflush/252:34]
+   7236       2 Thu Dec 10 11:46:38 2026 [kworker/R-kdmflush/252:35]
+   7242    7180 Thu Dec 10 11:46:38 2026 /usr/sbin/qrexec-daemon -q -u d9439430-f160-4dd4-a151-f264864705d9 -- 3 perf2bm-qm-c2 user
+   7246    7242 Thu Dec 10 11:46:38 2026 /etc/qubes-rpc/qubes.Notifications
+   7270       1 Thu Dec 10 11:46:39 2026 /usr/sbin/qubesdb-daemon 4 perf2bm-qm-c3
+   7289       1 Thu Dec 10 11:46:39 2026 /usr/sbin/qrexec-daemon -q -u ac01ef40-f85a-482b-9668-b635ddc87893 -- 4 perf2bm-qm-c3 user
+   7297    7180 Thu Dec 10 11:46:39 2026 /usr/sbin/qrexec-daemon -q -u d9439430-f160-4dd4-a151-f264864705d9 -- 3 perf2bm-qm-c2 user
+   7301       2 Thu Dec 10 11:46:40 2026 [4.xvda-0]
+   7302       2 Thu Dec 10 11:46:40 2026 [4.xvda-1]
+   7303       2 Thu Dec 10 11:46:40 2026 [4.xvdb-0]
+   7304       2 Thu Dec 10 11:46:40 2026 [4.xvdb-1]
+   7305       2 Thu Dec 10 11:46:40 2026 [4.xvdc-0]
+   7306       2 Thu Dec 10 11:46:40 2026 [4.xvdc-1]
+   7307       2 Thu Dec 10 11:46:40 2026 [4.xvdd-0]
+   7308       2 Thu Dec 10 11:46:40 2026 [4.xvdd-1]
+   7314    2220 Thu Dec 10 11:46:44 2026 /usr/bin/pacat-simple-vchan -l 4 perf2bm-qm-c3
+   7316       1 Thu Dec 10 11:46:44 2026 /usr/bin/qubes-guid -N perf2bm-qm-c3 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.4 -d 4
+   7326       2 Thu Dec 10 11:46:44 2026 [kworker/R-kdmflush/252:36]
+   7339       2 Thu Dec 10 11:46:44 2026 [kworker/R-kdmflush/252:37]
+   7346       2 Thu Dec 10 11:46:44 2026 [kworker/R-kdmflush/252:38]
+   7352    7289 Thu Dec 10 11:46:44 2026 /usr/sbin/qrexec-daemon -q -u ac01ef40-f85a-482b-9668-b635ddc87893 -- 4 perf2bm-qm-c3 user
+   7355    7352 Thu Dec 10 11:46:44 2026 /etc/qubes-rpc/qubes.Notifications
+   7378       1 Thu Dec 10 11:46:45 2026 /usr/sbin/qubesdb-daemon 5 perf2bm-qm-i1
+   7396       1 Thu Dec 10 11:46:45 2026 /usr/sbin/qrexec-daemon -q -u b97c364f-9c84-42f8-9114-6274f73b9ee2 -- 5 perf2bm-qm-i1 user
+   7406    7289 Thu Dec 10 11:46:45 2026 /usr/sbin/qrexec-daemon -q -u ac01ef40-f85a-482b-9668-b635ddc87893 -- 4 perf2bm-qm-c3 user
+   7410       2 Thu Dec 10 11:46:46 2026 [5.xvda-0]
+   7411       2 Thu Dec 10 11:46:46 2026 [5.xvda-1]
+   7412       2 Thu Dec 10 11:46:46 2026 [5.xvdb-0]
+   7413       2 Thu Dec 10 11:46:46 2026 [5.xvdb-1]
+   7414       2 Thu Dec 10 11:46:46 2026 [5.xvdc-0]
+   7415       2 Thu Dec 10 11:46:46 2026 [5.xvdc-1]
+   7416       2 Thu Dec 10 11:46:46 2026 [5.xvdd-0]
+   7417       2 Thu Dec 10 11:46:46 2026 [5.xvdd-1]
+   7427    2220 Thu Dec 10 11:46:50 2026 /usr/bin/pacat-simple-vchan -l 5 perf2bm-qm-i1
+   7429       1 Thu Dec 10 11:46:50 2026 /usr/bin/qubes-guid -N perf2bm-qm-i1 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.5 -d 5
+   7436       2 Thu Dec 10 11:46:50 2026 [kworker/R-kdmflush/252:39]
+   7452       2 Thu Dec 10 11:46:50 2026 [kworker/R-kdmflush/252:40]
+   7459       2 Thu Dec 10 11:46:50 2026 [kworker/R-kdmflush/252:41]
+   7465    7396 Thu Dec 10 11:46:50 2026 /usr/sbin/qrexec-daemon -q -u b97c364f-9c84-42f8-9114-6274f73b9ee2 -- 5 perf2bm-qm-i1 user
+   7468    7465 Thu Dec 10 11:46:50 2026 /etc/qubes-rpc/qubes.Notifications
+   7492       1 Thu Dec 10 11:46:51 2026 /usr/sbin/qubesdb-daemon 6 perf2bm-qm-i2
+   7508       1 Thu Dec 10 11:46:51 2026 /usr/sbin/qrexec-daemon -q -u c4505266-9ffc-458f-b2c2-531af8d74098 -- 6 perf2bm-qm-i2 user
+   7520    7396 Thu Dec 10 11:46:51 2026 /usr/sbin/qrexec-daemon -q -u b97c364f-9c84-42f8-9114-6274f73b9ee2 -- 5 perf2bm-qm-i1 user
+   7524       2 Thu Dec 10 11:46:52 2026 [6.xvda-0]
+   7525       2 Thu Dec 10 11:46:52 2026 [6.xvda-1]
+   7526       2 Thu Dec 10 11:46:52 2026 [6.xvdb-0]
+   7527       2 Thu Dec 10 11:46:52 2026 [6.xvdb-1]
+   7528       2 Thu Dec 10 11:46:52 2026 [6.xvdc-0]
+   7529       2 Thu Dec 10 11:46:52 2026 [6.xvdc-1]
+   7530       2 Thu Dec 10 11:46:52 2026 [6.xvdd-0]
+   7531       2 Thu Dec 10 11:46:52 2026 [6.xvdd-1]
+   7536    2220 Thu Dec 10 11:46:56 2026 /usr/bin/pacat-simple-vchan -l 6 perf2bm-qm-i2
+   7540       1 Thu Dec 10 11:46:56 2026 /usr/bin/qubes-guid -N perf2bm-qm-i2 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.6 -d 6
+   7545       2 Thu Dec 10 11:46:56 2026 [kworker/R-kdmflush/252:42]
+   7560       2 Thu Dec 10 11:46:56 2026 [kworker/R-kdmflush/252:43]
+   7567       2 Thu Dec 10 11:46:56 2026 [kworker/R-kdmflush/252:44]
+   7573    7508 Thu Dec 10 11:46:56 2026 /usr/sbin/qrexec-daemon -q -u c4505266-9ffc-458f-b2c2-531af8d74098 -- 6 perf2bm-qm-i2 user
+   7576    7573 Thu Dec 10 11:46:56 2026 /etc/qubes-rpc/qubes.Notifications
+   7599       1 Thu Dec 10 11:46:57 2026 /usr/sbin/qubesdb-daemon 7 perf2bm-qm-i3
+   7617       1 Thu Dec 10 11:46:57 2026 /usr/sbin/qrexec-daemon -q -u 6a1c5c09-b1e3-40e9-9a6d-2c2178d84e47 -- 7 perf2bm-qm-i3 user
+   7627    7508 Thu Dec 10 11:46:57 2026 /usr/sbin/qrexec-daemon -q -u c4505266-9ffc-458f-b2c2-531af8d74098 -- 6 perf2bm-qm-i2 user
+   7631       2 Thu Dec 10 11:46:58 2026 [7.xvda-0]
+   7632       2 Thu Dec 10 11:46:58 2026 [7.xvda-1]
+   7633       2 Thu Dec 10 11:46:58 2026 [7.xvdb-0]
+   7634       2 Thu Dec 10 11:46:58 2026 [7.xvdb-1]
+   7635       2 Thu Dec 10 11:46:58 2026 [7.xvdc-0]
+   7636       2 Thu Dec 10 11:46:58 2026 [7.xvdc-1]
+   7637       2 Thu Dec 10 11:46:58 2026 [7.xvdd-0]
+   7638       2 Thu Dec 10 11:46:58 2026 [7.xvdd-1]
+   7646    2220 Thu Dec 10 11:47:02 2026 /usr/bin/pacat-simple-vchan -l 7 perf2bm-qm-i3
+   7648       1 Thu Dec 10 11:47:02 2026 /usr/bin/qubes-guid -N perf2bm-qm-i3 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.7 -d 7
+   7655       2 Thu Dec 10 11:47:02 2026 [kworker/R-kdmflush/252:45]
+   7668       2 Thu Dec 10 11:47:02 2026 [kworker/R-kdmflush/252:46]
+   7677       2 Thu Dec 10 11:47:02 2026 [kworker/R-kdmflush/252:47]
+   7683    7617 Thu Dec 10 11:47:02 2026 /usr/sbin/qrexec-daemon -q -u 6a1c5c09-b1e3-40e9-9a6d-2c2178d84e47 -- 7 perf2bm-qm-i3 user
+   7687    7683 Thu Dec 10 11:47:03 2026 /etc/qubes-rpc/qubes.Notifications
+   7712       1 Thu Dec 10 11:47:03 2026 /usr/sbin/qubesdb-daemon 8 perf2bm-qm-i4
+   7731       1 Thu Dec 10 11:47:03 2026 /usr/sbin/qrexec-daemon -q -u 6e64c92b-7584-46d8-a3b7-3b44451426f8 -- 8 perf2bm-qm-i4 user
+   7741    7617 Thu Dec 10 11:47:04 2026 /usr/sbin/qrexec-daemon -q -u 6a1c5c09-b1e3-40e9-9a6d-2c2178d84e47 -- 7 perf2bm-qm-i3 user
+   7745       2 Thu Dec 10 11:47:04 2026 [8.xvda-0]
+   7746       2 Thu Dec 10 11:47:04 2026 [8.xvda-1]
+   7747       2 Thu Dec 10 11:47:04 2026 [8.xvdb-0]
+   7748       2 Thu Dec 10 11:47:04 2026 [8.xvdb-1]
+   7749       2 Thu Dec 10 11:47:04 2026 [8.xvdc-0]
+   7750       2 Thu Dec 10 11:47:04 2026 [8.xvdc-1]
+   7751       2 Thu Dec 10 11:47:04 2026 [8.xvdd-0]
+   7752       2 Thu Dec 10 11:47:04 2026 [8.xvdd-1]
+   7760    2220 Thu Dec 10 11:47:08 2026 /usr/bin/pacat-simple-vchan -l 8 perf2bm-qm-i4
+   7762       1 Thu Dec 10 11:47:08 2026 /usr/bin/qubes-guid -N perf2bm-qm-i4 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.8 -d 8
+   7766       2 Thu Dec 10 11:47:08 2026 [kworker/R-kdmflush/252:48]
+   7780       2 Thu Dec 10 11:47:09 2026 [kworker/R-kdmflush/252:49]
+   7791       2 Thu Dec 10 11:47:09 2026 [kworker/R-kdmflush/252:50]
+   7797    7731 Thu Dec 10 11:47:09 2026 /usr/sbin/qrexec-daemon -q -u 6e64c92b-7584-46d8-a3b7-3b44451426f8 -- 8 perf2bm-qm-i4 user
+   7801    7797 Thu Dec 10 11:47:09 2026 /etc/qubes-rpc/qubes.Notifications
+   7825       1 Thu Dec 10 11:47:10 2026 /usr/sbin/qubesdb-daemon 9 perf2bm-qm-i5
+   7842       1 Thu Dec 10 11:47:10 2026 /usr/sbin/qrexec-daemon -q -u 433f19f6-1273-413f-8e91-a21ce90e6a17 -- 9 perf2bm-qm-i5 user
+   7852    7731 Thu Dec 10 11:47:10 2026 /usr/sbin/qrexec-daemon -q -u 6e64c92b-7584-46d8-a3b7-3b44451426f8 -- 8 perf2bm-qm-i4 user
+   7856       2 Thu Dec 10 11:47:10 2026 [9.xvda-0]
+   7857       2 Thu Dec 10 11:47:10 2026 [9.xvda-1]
+   7858       2 Thu Dec 10 11:47:10 2026 [9.xvdb-0]
+   7859       2 Thu Dec 10 11:47:10 2026 [9.xvdb-1]
+   7860       2 Thu Dec 10 11:47:10 2026 [9.xvdc-0]
+   7861       2 Thu Dec 10 11:47:10 2026 [9.xvdc-1]
+   7862       2 Thu Dec 10 11:47:10 2026 [9.xvdd-0]
+   7863       2 Thu Dec 10 11:47:10 2026 [9.xvdd-1]
+   7868    2220 Thu Dec 10 11:47:15 2026 /usr/bin/pacat-simple-vchan -l 9 perf2bm-qm-i5
+   7871       1 Thu Dec 10 11:47:15 2026 /usr/bin/qubes-guid -N perf2bm-qm-i5 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.9 -d 9
+   7880       2 Thu Dec 10 11:47:15 2026 [kworker/R-kdmflush/252:51]
+   7891       2 Thu Dec 10 11:47:15 2026 [kworker/R-kdmflush/252:52]
+   7897    7842 Thu Dec 10 11:47:15 2026 /usr/sbin/qrexec-daemon -q -u 433f19f6-1273-413f-8e91-a21ce90e6a17 -- 9 perf2bm-qm-i5 user
+   7900    7897 Thu Dec 10 11:47:15 2026 /etc/qubes-rpc/qubes.Notifications
+   7908       2 Thu Dec 10 11:47:15 2026 [kworker/R-kdmflush/252:53]
+   7936       1 Thu Dec 10 11:47:16 2026 /usr/sbin/qubesdb-daemon 10 perf2bm-qm-i6
+   7956       1 Thu Dec 10 11:47:16 2026 /usr/sbin/qrexec-daemon -q -u a7057a64-1b41-44da-846d-3880ee306d36 -- 10 perf2bm-qm-i6 user
+   7962    7842 Thu Dec 10 11:47:16 2026 /usr/sbin/qrexec-daemon -q -u 433f19f6-1273-413f-8e91-a21ce90e6a17 -- 9 perf2bm-qm-i5 user
+   7966       2 Thu Dec 10 11:47:17 2026 [10.xvda-0]
+   7967       2 Thu Dec 10 11:47:17 2026 [10.xvda-1]
+   7968       2 Thu Dec 10 11:47:17 2026 [10.xvdb-0]
+   7969       2 Thu Dec 10 11:47:17 2026 [10.xvdb-1]
+   7970       2 Thu Dec 10 11:47:17 2026 [10.xvdc-0]
+   7971       2 Thu Dec 10 11:47:17 2026 [10.xvdc-1]
+   7972       2 Thu Dec 10 11:47:17 2026 [10.xvdd-0]
+   7973       2 Thu Dec 10 11:47:17 2026 [10.xvdd-1]
+   7978    2220 Thu Dec 10 11:47:21 2026 /usr/bin/pacat-simple-vchan -l 10 perf2bm-qm-i6
+   7980       1 Thu Dec 10 11:47:21 2026 /usr/bin/qubes-guid -N perf2bm-qm-i6 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.10 -d 10
+   7993       2 Thu Dec 10 11:47:21 2026 [kworker/R-kdmflush/252:54]
+   8006       2 Thu Dec 10 11:47:21 2026 [kworker/R-kdmflush/252:55]
+   8012    7956 Thu Dec 10 11:47:21 2026 /usr/sbin/qrexec-daemon -q -u a7057a64-1b41-44da-846d-3880ee306d36 -- 10 perf2bm-qm-i6 user
+   8016    8012 Thu Dec 10 11:47:21 2026 /etc/qubes-rpc/qubes.Notifications
+   8019       2 Thu Dec 10 11:47:21 2026 [kworker/R-kdmflush/252:56]
+   8046       1 Thu Dec 10 11:47:22 2026 /usr/sbin/qubesdb-daemon 11 perf2bm-qm-i7
+   8068       1 Thu Dec 10 11:47:22 2026 /usr/sbin/qrexec-daemon -q -u 7aa14ced-fa0e-4bbf-8d20-9b22c20e19a3 -- 11 perf2bm-qm-i7 user
+   8073    7956 Thu Dec 10 11:47:22 2026 /usr/sbin/qrexec-daemon -q -u a7057a64-1b41-44da-846d-3880ee306d36 -- 10 perf2bm-qm-i6 user
+   8077       2 Thu Dec 10 11:47:23 2026 [11.xvda-0]
+   8078       2 Thu Dec 10 11:47:23 2026 [11.xvda-1]
+   8079       2 Thu Dec 10 11:47:23 2026 [11.xvdb-0]
+   8080       2 Thu Dec 10 11:47:23 2026 [11.xvdb-1]
+   8081       2 Thu Dec 10 11:47:23 2026 [11.xvdc-0]
+   8082       2 Thu Dec 10 11:47:23 2026 [11.xvdc-1]
+   8083       2 Thu Dec 10 11:47:23 2026 [11.xvdd-0]
+   8084       2 Thu Dec 10 11:47:23 2026 [11.xvdd-1]
+   8094    2220 Thu Dec 10 11:47:27 2026 /usr/bin/pacat-simple-vchan -l 11 perf2bm-qm-i7
+   8096       1 Thu Dec 10 11:47:27 2026 /usr/bin/qubes-guid -N perf2bm-qm-i7 -c 0xcc0000 -i /usr/share/icons/hicolor/128x128/devices/appvm-red.png -l 1 -q -C /var/run/qubes/guid-conf.11 -d 11
+   8108    8068 Thu Dec 10 11:47:28 2026 /usr/sbin/qrexec-daemon -q -u 7aa14ced-fa0e-4bbf-8d20-9b22c20e19a3 -- 11 perf2bm-qm-i7 user
+   8111    8108 Thu Dec 10 11:47:28 2026 /etc/qubes-rpc/qubes.Notifications
+   8122    8068 Thu Dec 10 11:47:29 2026 /usr/sbin/qrexec-daemon -q -u 7aa14ced-fa0e-4bbf-8d20-9b22c20e19a3 -- 11 perf2bm-qm-i7 user
+   8132       2 Thu Dec 10 11:47:33 2026 [kworker/2:0-cgroup_free]
+   8159       2 Thu Dec 10 11:47:53 2026 [kworker/0:0-events]
+   8213       2 Thu Dec 10 11:47:54 2026 [kworker/3:2-cgroup_free]
+   8389       2 Thu Dec 10 11:48:18 2026 [kworker/4:2-mm_percpu_wq]
+   8547       1 Thu Dec 10 11:48:50 2026 /bin/bash /root/perf2bm-qm/bin/series.sh 1 30 240
+   8602       2 Thu Dec 10 11:48:54 2026 [kworker/u24:0-events_unbound]
+   8705       1 Thu Dec 10 11:53:21 2026 /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf
+   8706       2 Thu Dec 10 11:53:21 2026 [kworker/3:0-mm_percpu_wq]
+   8718    8547 Thu Dec 10 11:53:21 2026 /bin/bash /root/perf2bm-qm/bin/driver2.sh s1w2-patched perf2bm-qmd-s1w2-patched 30 240
+   8722    8718 Thu Dec 10 11:53:21 2026 python3 /root/perf2bm-qm/bin/rec2.py /root/perf2bm-qm/runs/s1w2-patched/rec.txt 1
+   8753       2 Thu Dec 10 11:53:41 2026 [kworker/0:1]
+   8760     789 Thu Dec 10 11:53:41 2026 systemd-userwork: waiting...
+   8771       2 Thu Dec 10 11:53:41 2026 [kworker/5:2]
+   8781     789 Thu Dec 10 11:53:41 2026 systemd-userwork: waiting...
+   8837     789 Thu Dec 10 11:53:52 2026 systemd-userwork: waiting...
+   8841       2 Thu Dec 10 11:53:52 2026 [kworker/4:1-cgroup_free]
+   8842       2 Thu Dec 10 11:53:52 2026 [kworker/4:3-cgroup_free]
+   8843       2 Thu Dec 10 11:53:52 2026 [kworker/4:4]
+   8917    8718 Thu Dec 10 11:57:52 2026 ps -eo pid,ppid,lstart,args --sort=pid

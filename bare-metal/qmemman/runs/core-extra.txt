@@ -1,0 +1,14 @@
+## Xen CPU time between the pre and post snapshots
+s1w1-stock    span 270.4 s: 10 qubes 678.2 s (2.51 CPUs), dom0 58.5 s
+s1w2-patched  span 270.4 s: 10 qubes 110.3 s (0.41 CPUs), dom0 36.8 s
+s1w3-stock    span 270.4 s: 10 qubes 681.7 s (2.52 CPUs), dom0 53.8 s
+s2w1-stock    span 270.4 s: 10 qubes 679.4 s (2.51 CPUs), dom0 54.9 s
+s2w2-patched  span 270.4 s: 10 qubes 105.4 s (0.39 CPUs), dom0 35.1 s
+s2w3-stock    span 270.3 s: 10 qubes 691.3 s (2.56 CPUs), dom0 52.7 s
+## applied balances in [T0, T1) whose mem-set lines differ from the requested targets
+s1w1-stock    applied 1283, written as requested 1280, cut short 3
+s1w2-patched  applied 49, written as requested 49, cut short 0
+s1w3-stock    applied 1209, written as requested 1202, cut short 7
+s2w1-stock    applied 1203, written as requested 1200, cut short 3
+s2w2-patched  applied 49, written as requested 49, cut short 0
+s2w3-stock    applied 1213, written as requested 1211, cut short 2

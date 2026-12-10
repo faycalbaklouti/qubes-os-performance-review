@@ -1,0 +1,42 @@
+# 2026-12-10T12:19:25Z d0run 09-suppress-check script_sha256=e2d12635fd9706122b30236b4045adcf1f6c532574f26301415c3873695ff4ab
+2026-12-10T11:31:43+00:00 dom0 kernel: kauditd_printk_skb: 96 callbacks suppressed
+2026-12-10T11:31:51+00:00 dom0 kernel: kauditd_printk_skb: 6 callbacks suppressed
+2026-12-10T11:32:06+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:32:23+00:00 dom0 kernel: kauditd_printk_skb: 169 callbacks suppressed
+2026-12-10T11:32:29+00:00 dom0 kernel: kauditd_printk_skb: 1 callbacks suppressed
+2026-12-10T11:33:31+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:33:43+00:00 dom0 kernel: kauditd_printk_skb: 122 callbacks suppressed
+2026-12-10T11:34:07+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:35:39+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:38:44+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:41:55+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:42:22+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T11:42:37+00:00 dom0 kernel: kauditd_printk_skb: 122 callbacks suppressed
+2026-12-10T11:45:30+00:00 dom0 kernel: kauditd_printk_skb: 141 callbacks suppressed
+2026-12-10T11:45:48+00:00 dom0 kernel: kauditd_printk_skb: 117 callbacks suppressed
+2026-12-10T11:46:09+00:00 dom0 kernel: kauditd_printk_skb: 134 callbacks suppressed
+2026-12-10T11:46:14+00:00 dom0 kernel: kauditd_printk_skb: 18 callbacks suppressed
+2026-12-10T11:46:19+00:00 dom0 kernel: kauditd_printk_skb: 16 callbacks suppressed
+2026-12-10T11:48:08+00:00 dom0 kernel: kauditd_printk_skb: 141 callbacks suppressed
+2026-12-10T11:48:24+00:00 dom0 kernel: kauditd_printk_skb: 114 callbacks suppressed
+2026-12-10T11:48:54+00:00 dom0 kernel: kauditd_printk_skb: 118 callbacks suppressed
+2026-12-10T11:53:53+00:00 dom0 kernel: kauditd_printk_skb: 120 callbacks suppressed
+2026-12-10T12:02:47+00:00 dom0 kernel: kauditd_printk_skb: 118 callbacks suppressed
+2026-12-10T12:16:46+00:00 dom0 kernel: kauditd_printk_skb: 141 callbacks suppressed
+2026-12-10T12:16:53+00:00 dom0 kernel: kauditd_printk_skb: 16 callbacks suppressed
+2026-12-10T12:16:59+00:00 dom0 kernel: kauditd_printk_skb: 12 callbacks suppressed
+== get_feat_preload
+581:    def get_feat_preload(self) -> list[str]:
+582-        """
+583-        Get the ``preload-dispvm`` feature as a list.
+584-
+585-        :rtype: list[str]
+586-        """
+587-        assert isinstance(self, qubes.vm.BaseVM)
+588-        feature = "preload-dispvm"
+589-        value = self.features.get(feature, "")
+590-        return value.split(" ") if value else []
+591-
+592-    def get_feat_global_preload_max(self) -> Optional[int]:
+593-        """
+# rc=0 end=2026-12-10T12:19:29Z

@@ -1,0 +1,70 @@
+series2 wait loops=1
+restore: qubes-qmemman=active pid=9537
+SERIES_EXIT 2026-12-10T12:16:18Z
+KIT_OK
+# 2026-12-10T12:16:46Z d0run 08-prep-scen script_sha256=39989a27d9c02d6f151e4b7c4d64c8332c79b499520fab22a7325fe79f177b85
+waited_loops=1
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+== 2026-12-10T12:16:18Z window s2w3-stock end: /root/perf2bm-qm/runs/s2w3-stock/done
+SERIES_DONE 2026-12-10T12:16:18Z
+stopped perf2bm-qmd-s2w3-stock.service
+restore: qubes-qmemman=active pid=9537
+SERIES_EXIT 2026-12-10T12:16:18Z
+qubes-qmemman=active failsafe: active
+perf2bm-qm-c1 lines=1733
+perf2bm-qm-c2 lines=1732
+perf2bm-qm-c3 lines=1732
+perf2bm-qm-i1 lines=1732
+perf2bm-qm-i2 lines=1731
+perf2bm-qm-i3 lines=1731
+perf2bm-qm-i4 lines=1731
+perf2bm-qm-i5 lines=1730
+perf2bm-qm-i6 lines=1730
+perf2bm-qm-i7 lines=1730
+perf2bm-qm-c1 -0.123 call_s=0.149
+perf2bm-qm-c2 0.043 call_s=0.149
+perf2bm-qm-c3 -0.277 call_s=0.203
+perf2bm-qm-i1 -0.301 call_s=0.153
+perf2bm-qm-i2 -0.123 call_s=0.154
+perf2bm-qm-i3 -0.112 call_s=0.134
+perf2bm-qm-i4 -0.142 call_s=0.133
+perf2bm-qm-i5 -0.125 call_s=0.150
+perf2bm-qm-i6 0.044 call_s=0.129
+perf2bm-qm-i7 0.059 call_s=0.175
+perf2bm-qm-s memory=400 maxmem=4000 virt_mode=pvh kernel=6.18.64-1.fc41
+perf2bm-qm-h memory=400 maxmem=4000 virt_mode=hvm kernel=6.18.64-1.fc41
+warm-up start s: rc=0 secs=7.079
+perf2bm-qm-s                                12   400     2     -b----       4.2
+warm-up stop s: rc=0 secs=2.075
+warm-up start h: rc=0 secs=12.366
+perf2bm-qm-h                                13   383     2     r-----       8.6
+perf2bm-qm-h-dm                             14   144     1     -b----       1.7
+warm-up stop h: rc=0 secs=2.222
+7fef7901ef77de0daf78e29d066c02828a49eaff792a9a04d0a462ee31cf4cce  /home/user/perf2bm/load.html
+2a7064de9836f1b5073cc8a8a70510a4ae87da771d83b1fd413de1421f0f648c  /home/user/perf2bm/ffprof/user.js
+e15cf433477e590a48efdd9e60538ce49bc196dbcf361d3cc541f21f79f3a21d  /home/user/perf2bm/grow3g.py
+337e2f160f3ee449b5c8d7f9f1d5fdbb5e65029867edafa484886d4610db3661  /home/user/perf2bm/risingwriter.py
+active
+== firefox warm-up run (profile creation), 50 s
+started
+qvm-run ff rc=0
+ff_procs=1 user_procs_rss_MiB=2052
+ff_procs=1 user_procs_rss_MiB=1796
+/root/perf2bm-qm-script.tbmhYp: line 33: xwininfo: command not found
+ff_left=0
+== availcmp smoke (stock service)
+2817.630 24728 24538 190 0.03
+2818.633 24493 24658 -166 0.28
+2819.636 24834 24506 327 0.11
+dom0 perf2bm-qm-c1 perf2bm-qm-c2 perf2bm-qm-c3 perf2bm-qm-i1 perf2bm-qm-i2 perf2bm-qm-i3 perf2bm-qm-i4 perf2bm-qm-i5 perf2bm-qm-i6 perf2bm-qm-i7 
+== transient unit restart + LogRateLimitIntervalSec smoke test (dummy sleep unit)
+run rc=0
+Running as unit: perf2bm-restart-test.service; invocation ID: d233320b595f45729bbf3e0c2d87e09e
+restart rc=0 active=active pid_before=10796 pid_after=10800 ratelimit=0
+stop rc=0 state=inactive
+== preload feature names in 4.3.53
+99:                    and qube.features.get("preload-dispvm-completed", False)
+101:                or qube.features.get("preload-dispvm-in-progress", False)
+== journald suppression during the core A/B
+suppress_lines=26
+# rc=0 end=2026-12-10T12:18:23Z

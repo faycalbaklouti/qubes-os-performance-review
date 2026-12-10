@@ -1,0 +1,22 @@
+# 2026-12-10T13:30:51Z d0run 15-feature-error script_sha256=b082c9b30663cdaba4e92a40a62c10f36843a68bf55c8033a3c8b589a99c8f13
+2026-12-10T13:30:27+00:00 dom0 qubesd[1581]: WARNING: permission denied for call b'admin.vm.feature.Remove'+b'preload-dispvm' (b'dom0' → b'default-dvm') with payload of 0 bytes
+== temp scripts left
+1
+anaconda-ks.cfg
+ks-post-lab.log
+original-ks.cfg
+perf2bm
+perf2bm-qm-script.Le3vfw
+perf2bm-upgrade.log
+== qubesd
+active
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py:80:            self.features["preload-dispvm"] = " ".join(clean_preload or [])
+/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py:89:        # "preload-dispvm" list anymore if the following happened: "removed
+/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py:588:        feature = "preload-dispvm"
+/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py:767:            self.features["preload-dispvm"] = " ".join(preload_dispvm or [])
+/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py:792:            self.features["preload-dispvm"] = " ".join(new_preload or [])
+/usr/lib/python3.13/site-packages/qubes/ext/admin.py:32:    "preload-dispvm",
+# rc=0 end=2026-12-10T13:30:54Z

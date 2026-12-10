@@ -1,0 +1,13 @@
+# 2026-12-10T12:19:52Z d0run 10-launch-ab script_sha256=5cee5380a7f376a525b323733b501a7d05ef9fc2bd91bbaf6fe4555a2e48b484
+qubes-qmemman=active; running: dom0 perf2bm-qm-c1 perf2bm-qm-c2 perf2bm-qm-c3 perf2bm-qm-i1 perf2bm-qm-i2 perf2bm-qm-i3 perf2bm-qm-i4 perf2bm-qm-i5 perf2bm-qm-i6 perf2bm-qm-i7 
+NEXT                            LEFT LAST PASSED UNIT                      ACTIVATES
+Thu 2026-12-10 13:34:54 UTC 1h 14min -         - perf2bm-qm-failsafe.timer perf2bm-qm-failsafe.service
+
+Running timer as unit: perf2bm-qm-failsafe.timer
+Will run service as unit: perf2bm-qm-failsafe.service
+Running as unit: perf2bm-phase-a.service; invocation ID: e9dc1afbeb574dffa1460f5b3b96f060
+Running as unit: perf2bm-phase-b.service; invocation ID: 43f972fd402c4f78abb627130173f5a3
+phase-a=active phase-b=active
+== 2026-12-10T12:19:54Z s9-stock stock /root/perf2bm-qm/qmemman-debug.conf act-s9.sh
+2026-12-10T12:19:58Z
+# rc=0 end=2026-12-10T12:19:59Z

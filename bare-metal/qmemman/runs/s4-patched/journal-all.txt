@@ -1,0 +1,807 @@
+[ 5445.263272] dom0 systemd[1]: Stopping perf2bm-qmd-s4-stock.service - /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf...
+[ 5445.269443] dom0 systemd[1]: perf2bm-qmd-s4-stock.service: Deactivated successfully.
+[ 5445.269666] dom0 systemd[1]: Stopped perf2bm-qmd-s4-stock.service - /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf.
+[ 5445.267675] dom0 audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=perf2bm-qmd-s4-stock comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 5445.271034] dom0 kernel: audit: type=1131 audit(1796907727.021:2942): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=perf2bm-qmd-s4-stock comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 5445.290514] dom0 systemd[1]: Starting perf2bm-qmd-s4-patched.service - /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf...
+[ 5445.517582] dom0 qmemman.daemon[21846]: MIN_PREFMEM=200000000 DOM0_MEM_BOOST=350000000 CACHE_FACTOR=1.3
+[ 5445.518146] dom0 systemd[1]: Started perf2bm-qmd-s4-patched.service - /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf.
+[ 5445.516675] dom0 audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=perf2bm-qmd-s4-patched comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 5445.519076] dom0 kernel: audit: type=1130 audit(1796907727.270:2943): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=perf2bm-qmd-s4-patched comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[ 5445.525188] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=230748386, total_mem_pref=0, total_available_mem=230748386)
+[ 5445.528514] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=230748386, total_mem_pref=0, total_available_mem=230748386)
+[ 5445.530209] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=230748386, total_mem_pref=2123653606, total_available_mem=2385284860)
+[ 5445.531990] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=230748386, total_mem_pref=2598945254, total_available_mem=4647259900)
+[ 5445.532055] dom0 qmemman.daemon.algo[21846]: mem_left=1620140477 acceptors_count=1
+[ 5445.532118] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4278190080 pref=2123653606 last_target=4278190080
+[ 5445.532147] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2737266688 pref=475291648 last_target=2737210368
+[ 5445.532173] dom0 qmemman.systemstate[21846]: stat: xenfree=283177186 memset_reqs=[('0', 4294967296), ('2', 2942371511)]
+[ 5445.532219] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5445.532467] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2942371511
+[ 5445.536361] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=6520498, total_mem_pref=3075653298, total_available_mem=6909904567)
+[ 5445.536401] dom0 qmemman.daemon.algo[21846]: mem_left=2592889705 acceptors_count=2
+[ 5445.536455] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2123653606 last_target=4294967296
+[ 5445.536478] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2942371511 pref=475291648 last_target=2942371511
+[ 5445.536497] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2741698560 pref=476708044 last_target=2741643264
+[ 5445.536519] dom0 qmemman.systemstate[21846]: stat: xenfree=58949298 memset_reqs=[('2', 2836709090), ('0', 4294967296), ('3', 2841303028)]
+[ 5445.536557] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2836709090
+[ 5445.537080] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5445.537256] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2841303028
+[ 5445.541547] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=8839605, total_mem_pref=3552680830, total_available_mem=9171836173)
+[ 5445.541585] dom0 qmemman.daemon.algo[21846]: mem_left=3303644919 acceptors_count=3
+[ 5445.542946] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=8932078, total_mem_pref=4030400586, total_available_mem=11439073658)
+[ 5445.542984] dom0 qmemman.daemon.algo[21846]: mem_left=3847884079 acceptors_count=4
+[ 5445.543048] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2123653606 last_target=4294967296
+[ 5445.543064] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2836709090 pref=475291648 last_target=2836709090
+[ 5445.543079] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2841303028 pref=476708044 last_target=2841303028
+[ 5445.543092] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2742697984 pref=477027532 last_target=2742642688
+[ 5445.543103] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2744864768 pref=477719756 last_target=2744809472
+[ 5445.543118] dom0 qmemman.systemstate[21846]: stat: xenfree=61360878 memset_reqs=[('2', 2783448093), ('3', 2788879064), ('0', 4294967296), ('4', 2790104096), ('5', 2792758332)]
+[ 5445.543145] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2783448093
+[ 5445.543417] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2788879064
+[ 5445.543798] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5445.544019] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2790104096
+[ 5445.544397] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2792758332
+[ 5445.548940] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=12157348, total_mem_pref=4545186275, total_available_mem=13777995538)
+[ 5445.548975] dom0 qmemman.daemon.algo[21846]: mem_left=4257636863 acceptors_count=5
+[ 5445.550367] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=20280617, total_mem_pref=5018853859, total_available_mem=16044634775)
+[ 5445.550399] dom0 qmemman.daemon.algo[21846]: mem_left=4608822950 acceptors_count=6
+[ 5445.550443] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2123653606 last_target=4294967296
+[ 5445.550459] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2783448093 pref=475291648 last_target=2783448093
+[ 5445.550475] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2788879064 pref=476708044 last_target=2788879064
+[ 5445.550491] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2790104096 pref=477027532 last_target=2790104096
+[ 5445.550503] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2792758332 pref=477719756 last_target=2792758332
+[ 5445.550515] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2860867584 pref=514785689 last_target=2860810240
+[ 5445.550527] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2732183552 pref=473667584 last_target=2732128256
+[ 5445.550543] dom0 qmemman.systemstate[21846]: stat: xenfree=72709417 memset_reqs=[('2', 2760112624), ('3', 2766051113), ('4', 2767390622), ('5', 2770292893), ('0', 4294967296), ('6', 2925698319), ('7', 2753303451)]
+[ 5445.550572] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2760112624
+[ 5445.550975] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2766051113
+[ 5445.551495] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2767390622
+[ 5445.551796] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2770292893
+[ 5445.552180] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5445.552591] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2925698319
+[ 5445.553253] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2753303451
+[ 5445.560250] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=39196573, total_mem_pref=5522425519, total_available_mem=18381037820)
+[ 5445.560285] dom0 qmemman.daemon.algo[21846]: mem_left=4887938524 acceptors_count=7
+[ 5445.564522] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=42923740, total_mem_pref=6007371029, total_available_mem=20666616773)
+[ 5445.564587] dom0 qmemman.daemon.algo[21846]: mem_left=5125070820 acceptors_count=8
+[ 5445.566458] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=35476242, total_mem_pref=10201675029, total_available_mem=20642449403)
+[ 5445.566490] dom0 qmemman.daemon.algo[21846]: mem_left=10593575209 acceptors_count=8
+[ 5445.566553] dom0 qmemman.systemstate[21846]: dom 11 is below pref, allowing balance
+[ 5445.566589] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2123653606 last_target=4294967296
+[ 5445.566615] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2760112624 pref=475291648 last_target=2760112624
+[ 5445.566644] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2766051113 pref=476708044 last_target=2766051113
+[ 5445.566677] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2767390622 pref=477027532 last_target=2767390622
+[ 5445.566704] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2770292893 pref=477719756 last_target=2770292893
+[ 5445.566732] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2925698319 pref=514785689 last_target=2925698319
+[ 5445.566761] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2753303451 pref=473667584 last_target=2753303451
+[ 5445.566793] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2825768960 pref=503571660 last_target=2825714688
+[ 5445.566818] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2767478784 pref=484945510 last_target=2767423488
+[ 5445.566857] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4177584128 pref=4194304000 last_target=4177526784
+[ 5445.566900] dom0 qmemman.systemstate[21846]: stat: xenfree=87905042 memset_reqs=[('2', 2758450169), ('3', 2762728271), ('4', 2763693257), ('5', 2765784060), ('6', 2877738516), ('0', 4294967296), ('7', 2753544823), ('8', 2843867508), ('9', 2787608827), ('11', 4194304000)]
+[ 5445.566945] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2758450169
+[ 5445.567486] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2762728271
+[ 5445.567752] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2763693257
+[ 5445.568230] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2765784060
+[ 5445.568765] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2877738516
+[ 5445.569446] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5445.569590] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2753544823
+[ 5445.569769] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2843867508
+[ 5445.570222] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2787608827
+[ 5445.571262] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5445.575098] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=40568046, total_mem_pref=10650363976, total_available_mem=22846902189)
+[ 5445.575132] dom0 qmemman.daemon.algo[21846]: mem_left=11361944466 acceptors_count=9
+[ 5475.012662] dom0 NetworkManager[1511]: <info>  [1796907756.7659] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+[ 5475.013347] dom0 NetworkManager[1511]: <warn>  [1796907756.7666] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+[ 5475.013649] dom0 NetworkManager[1511]: <info>  [1796907756.7669] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[ 5475.022171] dom0 NetworkManager[1511]: <info>  [1796907756.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+[ 5475.022205] dom0 NetworkManager[1511]: <info>  [1796907756.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5475.022231] dom0 NetworkManager[1511]: <info>  [1796907756.7755] dhcp4 (enp3s0f1): state changed no lease
+[ 5475.024347] dom0 NetworkManager[1511]: <info>  [1796907756.7776] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5475.024989] dom0 NetworkManager[1511]: <info>  [1796907756.7782] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5475.025184] dom0 NetworkManager[1511]: <info>  [1796907756.7784] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[ 5475.025804] dom0 NetworkManager[1511]: <info>  [1796907756.7790] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[ 5475.027562] dom0 NetworkManager[1511]: <info>  [1796907756.7808] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[ 5475.030081] dom0 NetworkManager[1511]: <info>  [1796907756.7833] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5476.438790] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=36870529, total_mem_pref=10559405742, total_available_mem=22934162906)
+[ 5476.438832] dom0 qmemman.daemon.algo[21846]: mem_left=11530731818 acceptors_count=9
+[ 5476.438883] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2123653606 last_target=4294967296
+[ 5476.438898] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2758450169 pref=475291648 last_target=2758450169
+[ 5476.438912] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2762728271 pref=476708044 last_target=2762728271
+[ 5476.438924] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2763693257 pref=477027532 last_target=2763693257
+[ 5476.438937] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2765784060 pref=477719756 last_target=2765784060
+[ 5476.438949] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2877738516 pref=514785689 last_target=2877738516
+[ 5476.438960] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2753544823 pref=473667584 last_target=2753544823
+[ 5476.438972] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2843867508 pref=503571660 last_target=2843867508
+[ 5476.438983] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2787608827 pref=484945510 last_target=2787608827
+[ 5476.438995] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5476.439029] dom0 qmemman.systemstate[21846]: stat: dom '59' act=2654011392 pref=357730713 last_target=2653955072
+[ 5476.439051] dom0 qmemman.systemstate[21846]: stat: xenfree=89299329 memset_reqs=[('59', 2413469009), ('0', 4294967296), ('2', 2785989756), ('3', 2790477955), ('4', 2791490331), ('5', 2793683813), ('6', 2911136342), ('7', 2780843509), ('8', 2875601932), ('9', 2816580393), ('11', 4194304000)]
+[ 5476.439081] dom0 qmemman.systemstate[21846]: mem-set domain 59 to 2413469009
+[ 5476.439337] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5476.439557] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2785989756
+[ 5476.541111] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2790477955
+[ 5476.541416] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2791490331
+[ 5476.541687] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2793683813
+[ 5476.542038] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2911136342
+[ 5476.542576] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2780843509
+[ 5476.542965] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2875601932
+[ 5476.646967] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2816580393
+[ 5476.647903] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5477.571991] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44831544, total_mem_pref=10201675029, total_available_mem=20878231842)
+[ 5477.572114] dom0 qmemman.daemon.algo[21846]: mem_left=10739450645 acceptors_count=8
+[ 5477.580019] dom0 kernel: xen-backend console-59-0: xenbus: device forcefully removed from xenstore
+[ 5477.698507] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2474289479, total_mem_pref=10201675029, total_available_mem=23307689777)
+[ 5477.698560] dom0 qmemman.daemon.algo[21846]: mem_left=12242523717 acceptors_count=8
+[ 5477.717126] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5477.778616] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2474578041, total_mem_pref=10250577992, total_available_mem=23259075376)
+[ 5477.778654] dom0 qmemman.daemon.algo[21846]: mem_left=12303501519 acceptors_count=8
+[ 5477.865375] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5478.070786] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5478.079478] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2474578041, total_mem_pref=10292947426, total_available_mem=23216705942)
+[ 5478.079533] dom0 qmemman.daemon.algo[21846]: mem_left=12355710786 acceptors_count=8
+[ 5478.120532] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5481.443429] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2474578041, total_mem_pref=10292947426, total_available_mem=23216705942)
+[ 5481.443556] dom0 qmemman.daemon.algo[21846]: mem_left=12355710786 acceptors_count=8
+[ 5481.443725] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2214926003 last_target=4294967296
+[ 5481.443787] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2785989756 pref=475291648 last_target=2785989756
+[ 5481.443838] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2790477955 pref=476708044 last_target=2790477955
+[ 5481.443884] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2791490331 pref=477027532 last_target=2791490331
+[ 5481.443927] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2793683813 pref=477719756 last_target=2793683813
+[ 5481.443968] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2911136342 pref=514785689 last_target=2911136342
+[ 5481.444149] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2780843509 pref=473667584 last_target=2780843509
+[ 5481.444241] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2875601932 pref=503571660 last_target=2875601932
+[ 5481.444293] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2816580393 pref=484945510 last_target=2816580393
+[ 5481.444340] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5481.444399] dom0 qmemman.systemstate[21846]: stat: xenfree=2527006841 memset_reqs=[('0', 4294967296), ('2', 3088728456), ('3', 3093335055), ('4', 3094374138), ('5', 3096625484), ('6', 3217176425), ('7', 3083446451), ('8', 3180704613), ('9', 3120126078), ('11', 4194304000)]
+[ 5481.444503] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5481.445132] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 3088728456
+[ 5481.446175] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 3093335055
+[ 5481.446942] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 3094374138
+[ 5481.447779] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 3096625484
+[ 5481.448621] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 3217176425
+[ 5481.449315] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 3083446451
+[ 5481.449569] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 3180704613
+[ 5481.450809] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 3120126078
+[ 5481.451151] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5481.889791] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64686642, total_mem_pref=10249118997, total_available_mem=23279355641)
+[ 5481.889909] dom0 qmemman.daemon.algo[21846]: mem_left=12313373603 acceptors_count=8
+[ 5488.904264] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64686642, total_mem_pref=10204896533, total_available_mem=23323578105)
+[ 5488.904389] dom0 qmemman.daemon.algo[21846]: mem_left=12258372082 acceptors_count=8
+[ 5498.817058] dom0 anacron[9017]: Job `cron.weekly' started
+[ 5498.838214] dom0 anacron[9017]: Job `cron.weekly' terminated
+[ 5499.826091] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64686642, total_mem_pref=10164406754, total_available_mem=23364067884)
+[ 5499.826219] dom0 qmemman.daemon.algo[21846]: mem_left=12207593371 acceptors_count=8
+[ 5503.602620] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Starting qube perf2bm-qm-i6
+[ 5503.603737] dom0 qmemman.systemstate[21846]: do_balloon(mem_size=459538432)
+[ 5503.604995] dom0 qmemman.systemstate[21846]: xenfree=117115442
+[ 5503.605058] dom0 qmemman.daemon.algo[21846]: balloon: dom 0 has actual memory 4294967296
+[ 5503.605077] dom0 qmemman.daemon.algo[21846]: balloon: dom 2 has actual memory 3088728456
+[ 5503.605091] dom0 qmemman.daemon.algo[21846]: balloon: dom 3 has actual memory 3093335055
+[ 5503.605105] dom0 qmemman.daemon.algo[21846]: balloon: dom 4 has actual memory 3094374138
+[ 5503.605117] dom0 qmemman.daemon.algo[21846]: balloon: dom 5 has actual memory 3096625484
+[ 5503.605130] dom0 qmemman.daemon.algo[21846]: balloon: dom 6 has actual memory 3217176425
+[ 5503.605140] dom0 qmemman.daemon.algo[21846]: balloon: dom 7 has actual memory 3083446451
+[ 5503.605153] dom0 qmemman.daemon.algo[21846]: balloon: dom 8 has actual memory 3180704613
+[ 5503.605164] dom0 qmemman.daemon.algo[21846]: balloon: dom 9 has actual memory 3120126078
+[ 5503.605183] dom0 qmemman.daemon.algo[21846]: req=394851790 avail=23299381242 donors=[('0', 2208581965), ('2', 2613436808), ('3', 2616627011), ('4', 2617346606), ('5', 2618905728), ('6', 2702390736), ('7', 2609778867), ('8', 2677132953), ('9', 2635180568)]
+[ 5503.605199] dom0 qmemman.daemon.algo[21846]: borrow 39299999.422451004 from 0
+[ 5503.605213] dom0 qmemman.daemon.algo[21846]: borrow 46504076.675738044 from 2
+[ 5503.605227] dom0 qmemman.daemon.algo[21846]: borrow 46560843.85850253 from 3
+[ 5503.605248] dom0 qmemman.daemon.algo[21846]: borrow 46573648.49221437 from 4
+[ 5503.605259] dom0 qmemman.daemon.algo[21846]: borrow 46601391.85635958 from 5
+[ 5503.605271] dom0 qmemman.daemon.algo[21846]: borrow 48086942.684075095 from 6
+[ 5503.605283] dom0 qmemman.daemon.algo[21846]: borrow 46438986.458818085 from 7
+[ 5503.605294] dom0 qmemman.daemon.algo[21846]: borrow 47637500.06748088 from 8
+[ 5503.605306] dom0 qmemman.daemon.algo[21846]: borrow 46890989.98436044 from 9
+[ 5503.605324] dom0 qmemman.systemstate[21846]: memset_reqs=[('0', 4255667296), ('2', 3042224379), ('3', 3046774211), ('4', 3047800489), ('5', 3050024092), ('6', 3169089482), ('7', 3037007464), ('8', 3133067112), ('9', 3073235088)]
+[ 5503.605337] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4255667296
+[ 5503.605527] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 3042224379
+[ 5503.605698] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 3046774211
+[ 5503.605924] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 3047800489
+[ 5503.606080] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 3050024092
+[ 5503.606305] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 3169089482
+[ 5503.606504] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 3037007464
+[ 5503.606667] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 3133067112
+[ 5503.607089] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 3073235088
+[ 5503.713188] dom0 qmemman.systemstate[21846]: xenfree=528496851
+[ 5503.757565] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5503.797821] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5503.949903] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5503.974306] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5504.909026] dom0 kernel: loop8: detected capacity change from 0 to 1486968
+[ 5504.919498] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Setting Qubes DB info for the qube
+[ 5504.919498] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Starting Qubes DB
+[ 5504.919364] dom0 qmemman.daemon.reqhandler[21846]: client disconnected, resuming membalance
+[ 5504.922381] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10206238383, total_available_mem=22867959720)
+[ 5504.922422] dom0 qmemman.daemon.algo[21846]: mem_left=11978915962 acceptors_count=8
+[ 5504.924673] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10402803375, total_available_mem=22671394728)
+[ 5504.924714] dom0 qmemman.daemon.algo[21846]: mem_left=12216486460 acceptors_count=8
+[ 5504.926177] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10402803375, total_available_mem=22671394728)
+[ 5504.926207] dom0 qmemman.daemon.algo[21846]: mem_left=12216486460 acceptors_count=8
+[ 5504.924675] dom0 audit[21992]: CRED_ACQ pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.927911] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10402803375, total_available_mem=22671394728)
+[ 5504.927942] dom0 qmemman.daemon.algo[21846]: mem_left=12216486460 acceptors_count=8
+[ 5504.928026] dom0 kernel: audit: type=1103 audit(1796907786.678:2944): pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.930825] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10402803375, total_available_mem=22671394728)
+[ 5504.930859] dom0 qmemman.daemon.algo[21846]: mem_left=12216486460 acceptors_count=8
+[ 5504.932741] dom0 runuser[21992]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+[ 5504.933031] dom0 kernel: audit: type=1105 audit(1796907786.684:2945): pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.930675] dom0 audit[21992]: USER_START pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.934108] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10281930415, total_available_mem=22792267688)
+[ 5504.934143] dom0 qmemman.daemon.algo[21846]: mem_left=12071473593 acceptors_count=8
+[ 5504.939554] dom0 runuser[21992]: pam_unix(runuser:session): session closed for user user
+[ 5504.937675] dom0 audit[21992]: USER_END pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.937675] dom0 audit[21992]: CRED_DISP pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.940022] dom0 kernel: audit: type=1106 audit(1796907786.691:2946): pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.940077] dom0 kernel: audit: type=1104 audit(1796907786.691:2947): pid=21992 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.944959] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Activating qube
+[ 5504.953675] dom0 audit[22007]: CRED_ACQ pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.956022] dom0 kernel: audit: type=1103 audit(1796907786.707:2948): pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.961558] dom0 runuser[22007]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+[ 5504.962355] dom0 kernel: audit: type=1105 audit(1796907786.713:2949): pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5504.959675] dom0 audit[22007]: USER_START pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5505.767057] dom0 kernel: xen-blkback: backend/vbd/60/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5505.770115] dom0 kernel: xen-blkback: backend/vbd/60/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5505.773017] dom0 kernel: xen-blkback: backend/vbd/60/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5505.776041] dom0 kernel: xen-blkback: backend/vbd/60/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5510.140038] dom0 runuser[22007]: pam_unix(runuser:session): session closed for user user
+[ 5510.138675] dom0 audit[22007]: USER_END pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5510.138675] dom0 audit[22007]: CRED_DISP pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5510.141018] dom0 kernel: audit: type=1106 audit(1796907791.892:2950): pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5510.141081] dom0 kernel: audit: type=1104 audit(1796907791.892:2951): pid=22007 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5510.162382] dom0 qubesd[1581]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'perf2bm-qm-i6') with payload of 0 bytes
+[ 5510.187219] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25004490, total_mem_pref=10579735829, total_available_mem=22913950018)
+[ 5510.187256] dom0 qmemman.daemon.algo[21846]: mem_left=11746152314 acceptors_count=9
+[ 5510.187308] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4255667296 pref=2203908992 last_target=4255667296
+[ 5510.187323] dom0 qmemman.systemstate[21846]: stat: dom '2' act=3042224379 pref=475291648 last_target=3042224379
+[ 5510.187337] dom0 qmemman.systemstate[21846]: stat: dom '3' act=3046774211 pref=476708044 last_target=3046774211
+[ 5510.187349] dom0 qmemman.systemstate[21846]: stat: dom '4' act=3047800489 pref=477027532 last_target=3047800489
+[ 5510.187360] dom0 qmemman.systemstate[21846]: stat: dom '5' act=3050024092 pref=477719756 last_target=3050024092
+[ 5510.187371] dom0 qmemman.systemstate[21846]: stat: dom '6' act=3169089482 pref=514785689 last_target=3169089482
+[ 5510.187383] dom0 qmemman.systemstate[21846]: stat: dom '7' act=3037007464 pref=473667584 last_target=3037007464
+[ 5510.187397] dom0 qmemman.systemstate[21846]: stat: dom '8' act=3133067112 pref=503571660 last_target=3133067112
+[ 5510.187408] dom0 qmemman.systemstate[21846]: stat: dom '9' act=3073235088 pref=484945510 last_target=3073235088
+[ 5510.187420] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5510.187430] dom0 qmemman.systemstate[21846]: stat: dom '60' act=419487744 pref=297805414 last_target=419430400
+[ 5510.187448] dom0 qmemman.systemstate[21846]: stat: xenfree=77433290 memset_reqs=[('2', 2807012601), ('3', 2811492191), ('4', 2812502625), ('5', 2814691900), ('6', 2931919141), ('7', 2801876225), ('8', 2896452890), ('9', 2837544561), ('0', 4294967296), ('11', 4194304000), ('60', 2245682564)]
+[ 5510.187477] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2807012601
+[ 5510.189261] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2811492191
+[ 5510.189689] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2812502625
+[ 5510.190021] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2814691900
+[ 5510.190344] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2931919141
+[ 5510.190635] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2801876225
+[ 5510.190956] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2896452890
+[ 5510.191488] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2837544561
+[ 5510.193070] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5510.193397] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5510.502936] dom0 qmemman.systemstate[21846]: mem-set domain 60 to 2245682564
+[ 5510.572780] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.Notifications+: perf2bm-qm-i6 -> @default: allowed to dom0
+[ 5510.588791] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30926941, total_mem_pref=10646418299, total_available_mem=22832954636)
+[ 5510.588827] dom0 qmemman.daemon.algo[21846]: mem_left=11610817269 acceptors_count=9
+[ 5510.643551] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30906619, total_mem_pref=10605720852, total_available_mem=22873631761)
+[ 5510.643593] dom0 qmemman.daemon.algo[21846]: mem_left=11559593098 acceptors_count=9
+[ 5510.890432] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30906619, total_mem_pref=10646769736, total_available_mem=22832582877)
+[ 5510.890499] dom0 qmemman.daemon.algo[21846]: mem_left=11482294205 acceptors_count=9
+[ 5510.989637] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30906619, total_mem_pref=10685635451, total_available_mem=22793717162)
+[ 5510.989673] dom0 qmemman.daemon.algo[21846]: mem_left=11409653774 acceptors_count=9
+[ 5511.290471] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30906619, total_mem_pref=10642030664, total_available_mem=22837321949)
+[ 5511.290509] dom0 qmemman.daemon.algo[21846]: mem_left=11491187873 acceptors_count=9
+[ 5511.390780] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30906619, total_mem_pref=10663218043, total_available_mem=22816134570)
+[ 5511.390822] dom0 qmemman.daemon.algo[21846]: mem_left=11451487517 acceptors_count=9
+[ 5511.491273] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30906619, total_mem_pref=10683239291, total_available_mem=22796113322)
+[ 5511.491323] dom0 qmemman.daemon.algo[21846]: mem_left=11414116934 acceptors_count=9
+[ 5511.766829] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.WindowIconUpdater+: perf2bm-qm-i6 -> dom0: allowed to dom0
+[ 5515.191309] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44929092, total_mem_pref=10683239291, total_available_mem=22810135795)
+[ 5515.191432] dom0 qmemman.daemon.algo[21846]: mem_left=11422453258 acceptors_count=9
+[ 5515.191594] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2163211545 last_target=4294967296
+[ 5515.191645] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2807012601 pref=475291648 last_target=2807012601
+[ 5515.191690] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2811492191 pref=476708044 last_target=2811492191
+[ 5515.191731] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2812502625 pref=477027532 last_target=2812502625
+[ 5515.191770] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2814691900 pref=477719756 last_target=2814691900
+[ 5515.191808] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2931919141 pref=514785689 last_target=2931919141
+[ 5515.191846] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2801876225 pref=473667584 last_target=2801876225
+[ 5515.191883] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2896452890 pref=503571660 last_target=2896452890
+[ 5515.191920] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2837544561 pref=484945510 last_target=2837544561
+[ 5515.191960] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5515.192000] dom0 qmemman.systemstate[21846]: stat: dom '60' act=2245682564 pref=442006323 last_target=2245682564
+[ 5515.192088] dom0 qmemman.systemstate[21846]: stat: xenfree=97357892 memset_reqs=[('2', 2756504695), ('3', 2760940845), ('4', 2761941480), ('5', 2764109524), ('6', 2880199944), ('7', 2751418131), ('8', 2845077630), ('9', 2786740570), ('0', 4294967296), ('11', 4194304000), ('60', 2652255132)]
+[ 5515.192179] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2756504695
+[ 5515.193092] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2760940845
+[ 5515.193999] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2761941480
+[ 5515.194945] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2764109524
+[ 5515.195808] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2880199944
+[ 5515.196520] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2751418131
+[ 5515.196789] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2845077630
+[ 5515.197039] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2786740570
+[ 5515.197810] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5515.198017] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5515.301866] dom0 qmemman.systemstate[21846]: mem-set domain 60 to 2652255132
+[ 5515.427609] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.GetDate+nanoseconds: perf2bm-qm-i6 -> @default: allowed to dom0
+[ 5517.859677] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44915966, total_mem_pref=10642344827, total_available_mem=22851030386)
+[ 5517.859794] dom0 qmemman.daemon.algo[21846]: mem_left=11370392942 acceptors_count=9
+[ 5520.012903] dom0 NetworkManager[1511]: <info>  [1796907801.7661] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+[ 5520.013610] dom0 NetworkManager[1511]: <warn>  [1796907801.7669] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+[ 5520.013926] dom0 NetworkManager[1511]: <info>  [1796907801.7672] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[ 5520.023264] dom0 NetworkManager[1511]: <info>  [1796907801.7765] dhcp4 (enp3s0f1): canceled DHCP transaction
+[ 5520.023299] dom0 NetworkManager[1511]: <info>  [1796907801.7766] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5520.023325] dom0 NetworkManager[1511]: <info>  [1796907801.7766] dhcp4 (enp3s0f1): state changed no lease
+[ 5520.025633] dom0 NetworkManager[1511]: <info>  [1796907801.7789] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5520.026323] dom0 NetworkManager[1511]: <info>  [1796907801.7796] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5520.026493] dom0 NetworkManager[1511]: <info>  [1796907801.7797] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[ 5520.026899] dom0 NetworkManager[1511]: <info>  [1796907801.7801] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[ 5520.028487] dom0 NetworkManager[1511]: <info>  [1796907801.7818] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[ 5520.030149] dom0 NetworkManager[1511]: <info>  [1796907801.7834] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5540.846835] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44915966, total_mem_pref=10566136289, total_available_mem=22927238924)
+[ 5540.846882] dom0 qmemman.daemon.algo[21846]: mem_left=11513631298 acceptors_count=9
+[ 5540.846945] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2122317081 last_target=4294967296
+[ 5540.846966] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2756504695 pref=475291648 last_target=2756504695
+[ 5540.846983] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2760940845 pref=476708044 last_target=2760940845
+[ 5540.846999] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2761941480 pref=477027532 last_target=2761941480
+[ 5540.847036] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2764109524 pref=477719756 last_target=2764109524
+[ 5540.847052] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2880199944 pref=514785689 last_target=2880199944
+[ 5540.847067] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2751418131 pref=473667584 last_target=2751418131
+[ 5540.847081] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2845077630 pref=503571660 last_target=2845077630
+[ 5540.847096] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2786740570 pref=484945510 last_target=2786740570
+[ 5540.847111] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5540.847127] dom0 qmemman.systemstate[21846]: stat: dom '60' act=2652255132 pref=365797785 last_target=2652255132
+[ 5540.847147] dom0 qmemman.systemstate[21846]: stat: xenfree=97344766 memset_reqs=[('60', 2436388314), ('0', 4294967296), ('2', 2783123546), ('3', 2787608860), ('4', 2788620586), ('5', 2790812658), ('6', 2908189692), ('7', 2777980607), ('8', 2872678122), ('9', 2813694520), ('11', 4194304000)]
+[ 5540.847184] dom0 qmemman.systemstate[21846]: mem-set domain 60 to 2436388314
+[ 5540.847523] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5540.847758] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2783123546
+[ 5540.848309] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2787608860
+[ 5540.950014] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2788620586
+[ 5540.950347] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2790812658
+[ 5540.950608] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2908189692
+[ 5540.951073] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2777980607
+[ 5540.951473] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2872678122
+[ 5540.952036] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2813694520
+[ 5540.952810] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5541.979616] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=45006314, total_mem_pref=10200338504, total_available_mem=20856647697)
+[ 5541.979700] dom0 qmemman.daemon.algo[21846]: mem_left=10723722317 acceptors_count=8
+[ 5541.987022] dom0 kernel: xen-backend console-60-0: xenbus: device forcefully removed from xenstore
+[ 5542.107298] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2497494489, total_mem_pref=10200338504, total_available_mem=23309135872)
+[ 5542.107339] dom0 qmemman.daemon.algo[21846]: mem_left=12240921679 acceptors_count=8
+[ 5542.126485] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5542.204379] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2497494489, total_mem_pref=10247063624, total_available_mem=23262410752)
+[ 5542.204414] dom0 qmemman.daemon.algo[21846]: mem_left=12299040545 acceptors_count=8
+[ 5542.261518] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5542.404727] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2497494489, total_mem_pref=10296211528, total_available_mem=23213262848)
+[ 5542.404779] dom0 qmemman.daemon.algo[21846]: mem_left=12359603748 acceptors_count=8
+[ 5542.466911] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5542.514525] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5544.912503] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2497494489, total_mem_pref=10250876181, total_available_mem=23258598195)
+[ 5544.912617] dom0 qmemman.daemon.algo[21846]: mem_left=12303759400 acceptors_count=8
+[ 5545.850752] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2497494489, total_mem_pref=10250876181, total_available_mem=23258598195)
+[ 5545.850874] dom0 qmemman.daemon.algo[21846]: mem_left=12303759400 acceptors_count=8
+[ 5545.851073] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2172854758 last_target=4294967296
+[ 5545.851130] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2783123546 pref=475291648 last_target=2783123546
+[ 5545.851180] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2787608860 pref=476708044 last_target=2787608860
+[ 5545.851224] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2788620586 pref=477027532 last_target=2788620586
+[ 5545.851266] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2790812658 pref=477719756 last_target=2790812658
+[ 5545.851308] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2908189692 pref=514785689 last_target=2908189692
+[ 5545.851348] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2777980607 pref=473667584 last_target=2777980607
+[ 5545.851388] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2872678122 pref=503571660 last_target=2872678122
+[ 5545.851428] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2813694520 pref=484945510 last_target=2813694520
+[ 5545.851469] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5545.851524] dom0 qmemman.systemstate[21846]: stat: xenfree=2549923289 memset_reqs=[('0', 4294967296), ('2', 3088576985), ('3', 3093202465), ('4', 3094245807), ('5', 3096506382), ('6', 3217551437), ('7', 3083273330), ('8', 3180930134), ('9', 3120103300), ('11', 4194304000)]
+[ 5545.851619] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5545.852026] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 3088576985
+[ 5545.852707] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 3093202465
+[ 5545.853261] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 3094245807
+[ 5545.853815] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 3096506382
+[ 5545.854506] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 3217551437
+[ 5545.855206] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 3083273330
+[ 5545.856672] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 3180930134
+[ 5545.857765] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 3120103300
+[ 5545.858127] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5552.828498] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64812550, total_mem_pref=10207564258, total_available_mem=23320909428)
+[ 5552.828634] dom0 qmemman.daemon.algo[21846]: mem_left=12261702972 acceptors_count=8
+[ 5561.845323] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64812550, total_mem_pref=10166020168, total_available_mem=23362453518)
+[ 5561.845451] dom0 qmemman.daemon.algo[21846]: mem_left=12209623922 acceptors_count=8
+[ 5565.007460] dom0 NetworkManager[1511]: <info>  [1796907846.7607] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+[ 5565.008144] dom0 NetworkManager[1511]: <warn>  [1796907846.7614] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+[ 5565.008435] dom0 NetworkManager[1511]: <info>  [1796907846.7617] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[ 5565.018157] dom0 NetworkManager[1511]: <info>  [1796907846.7714] dhcp4 (enp3s0f1): canceled DHCP transaction
+[ 5565.018189] dom0 NetworkManager[1511]: <info>  [1796907846.7714] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5565.018216] dom0 NetworkManager[1511]: <info>  [1796907846.7715] dhcp4 (enp3s0f1): state changed no lease
+[ 5565.020306] dom0 NetworkManager[1511]: <info>  [1796907846.7736] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5565.020972] dom0 NetworkManager[1511]: <info>  [1796907846.7742] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5565.021170] dom0 NetworkManager[1511]: <info>  [1796907846.7744] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[ 5565.021581] dom0 NetworkManager[1511]: <info>  [1796907846.7748] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[ 5565.023295] dom0 NetworkManager[1511]: <info>  [1796907846.7765] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[ 5565.025205] dom0 NetworkManager[1511]: <info>  [1796907846.7785] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5568.082337] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Starting qube perf2bm-qm-i6
+[ 5568.084123] dom0 qmemman.systemstate[21846]: do_balloon(mem_size=459538432)
+[ 5568.085446] dom0 qmemman.systemstate[21846]: xenfree=117241350
+[ 5568.085501] dom0 qmemman.daemon.algo[21846]: balloon: dom 0 has actual memory 4294967296
+[ 5568.085518] dom0 qmemman.daemon.algo[21846]: balloon: dom 2 has actual memory 3088576985
+[ 5568.085532] dom0 qmemman.daemon.algo[21846]: balloon: dom 3 has actual memory 3093202465
+[ 5568.085544] dom0 qmemman.daemon.algo[21846]: balloon: dom 4 has actual memory 3094245807
+[ 5568.085557] dom0 qmemman.daemon.algo[21846]: balloon: dom 5 has actual memory 3096506382
+[ 5568.085568] dom0 qmemman.daemon.algo[21846]: balloon: dom 6 has actual memory 3217551437
+[ 5568.085580] dom0 qmemman.daemon.algo[21846]: balloon: dom 7 has actual memory 3083273330
+[ 5568.085591] dom0 qmemman.daemon.algo[21846]: balloon: dom 8 has actual memory 3180930134
+[ 5568.085603] dom0 qmemman.daemon.algo[21846]: balloon: dom 9 has actual memory 3120103300
+[ 5568.085622] dom0 qmemman.daemon.algo[21846]: req=394725882 avail=23297640968 donors=[('0', 2206968551), ('2', 2613285337), ('3', 2616494421), ('4', 2617218275), ('5', 2618786626), ('6', 2702765748), ('7', 2609605746), ('8', 2677358474), ('9', 2635157790)]
+[ 5568.085639] dom0 qmemman.daemon.algo[21846]: borrow 39261699.907218 from 0
+[ 5568.085652] dom0 qmemman.daemon.algo[21846]: borrow 46490025.70822182 from 2
+[ 5568.085664] dom0 qmemman.daemon.algo[21846]: borrow 46547114.9190889 from 3
+[ 5568.085675] dom0 qmemman.daemon.algo[21846]: borrow 46559992.19299105 from 4
+[ 5568.085687] dom0 qmemman.daemon.algo[21846]: borrow 46587892.96497227 from 5
+[ 5568.085699] dom0 qmemman.daemon.algo[21846]: borrow 48081871.24796215 from 6
+[ 5568.085711] dom0 qmemman.daemon.algo[21846]: borrow 46424566.235517584 from 7
+[ 5568.085722] dom0 qmemman.daemon.algo[21846]: borrow 47629878.95890281 from 8
+[ 5568.085732] dom0 qmemman.daemon.algo[21846]: borrow 46879133.96512545 from 9
+[ 5568.085752] dom0 qmemman.systemstate[21846]: memset_reqs=[('0', 4255705596), ('2', 3042086959), ('3', 3046655350), ('4', 3047685814), ('5', 3049918489), ('6', 3169469565), ('7', 3036848763), ('8', 3133300255), ('9', 3073224166)]
+[ 5568.085766] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4255705596
+[ 5568.085946] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 3042086959
+[ 5568.086455] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 3046655350
+[ 5568.086670] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 3047685814
+[ 5568.086860] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 3049918489
+[ 5568.087289] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 3169469565
+[ 5568.087721] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 3036848763
+[ 5568.088467] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 3133300255
+[ 5568.090538] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 3073224166
+[ 5568.194113] dom0 qmemman.systemstate[21846]: xenfree=528491602
+[ 5568.234947] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5568.259424] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5568.318564] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5568.342121] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5569.355197] dom0 kernel: loop8: detected capacity change from 0 to 1486968
+[ 5569.366767] dom0 qmemman.daemon.reqhandler[21846]: client disconnected, resuming membalance
+[ 5569.367723] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Setting Qubes DB info for the qube
+[ 5569.367984] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Starting Qubes DB
+[ 5569.370533] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=24999241, total_mem_pref=10226802760, total_available_mem=22847395438)
+[ 5569.370569] dom0 qmemman.daemon.algo[21846]: mem_left=12004198078 acceptors_count=8
+[ 5569.372063] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=24999241, total_mem_pref=10299023023, total_available_mem=22775175175)
+[ 5569.372099] dom0 qmemman.daemon.algo[21846]: mem_left=12092186513 acceptors_count=8
+[ 5569.373745] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=24999241, total_mem_pref=10299023023, total_available_mem=22775175175)
+[ 5569.373777] dom0 qmemman.daemon.algo[21846]: mem_left=12092186513 acceptors_count=8
+[ 5569.373675] dom0 audit[22179]: CRED_ACQ pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.375478] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=24999241, total_mem_pref=10299023023, total_available_mem=22775175175)
+[ 5569.375505] dom0 qmemman.daemon.algo[21846]: mem_left=12092186513 acceptors_count=8
+[ 5569.376030] dom0 kernel: audit: type=1103 audit(1796907851.127:2952): pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.377254] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=24999241, total_mem_pref=10299023023, total_available_mem=22775175175)
+[ 5569.377285] dom0 qmemman.daemon.algo[21846]: mem_left=12092186513 acceptors_count=8
+[ 5569.380642] dom0 runuser[22179]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+[ 5569.381489] dom0 kernel: audit: type=1105 audit(1796907851.132:2953): pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.378675] dom0 audit[22179]: USER_START pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.387475] dom0 runuser[22179]: pam_unix(runuser:session): session closed for user user
+[ 5569.385675] dom0 audit[22179]: USER_END pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.385675] dom0 audit[22179]: CRED_DISP pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.388031] dom0 kernel: audit: type=1106 audit(1796907851.139:2954): pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.388083] dom0 kernel: audit: type=1104 audit(1796907851.139:2955): pid=22179 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.392653] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Activating qube
+[ 5569.402675] dom0 audit[22192]: CRED_ACQ pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.405049] dom0 kernel: audit: type=1103 audit(1796907851.156:2956): pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.409683] dom0 runuser[22192]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+[ 5569.410313] dom0 kernel: audit: type=1105 audit(1796907851.161:2957): pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5569.407674] dom0 audit[22192]: USER_START pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5570.222029] dom0 kernel: xen-blkback: backend/vbd/61/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5570.225022] dom0 kernel: xen-blkback: backend/vbd/61/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5570.228029] dom0 kernel: xen-blkback: backend/vbd/61/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5570.230020] dom0 kernel: xen-blkback: backend/vbd/61/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5574.436663] dom0 runuser[22192]: pam_unix(runuser:session): session closed for user user
+[ 5574.434675] dom0 audit[22192]: USER_END pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5574.434674] dom0 audit[22192]: CRED_DISP pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5574.438021] dom0 kernel: audit: type=1106 audit(1796907856.188:2958): pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5574.438080] dom0 kernel: audit: type=1104 audit(1796907856.188:2959): pid=22192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5574.459389] dom0 qubesd[1581]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'perf2bm-qm-i6') with payload of 0 bytes
+[ 5574.486082] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=24999241, total_mem_pref=10597978594, total_available_mem=22895707348)
+[ 5574.486124] dom0 qmemman.daemon.algo[21846]: mem_left=11765285443 acceptors_count=9
+[ 5574.486183] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4255705596 pref=2221001600 last_target=4255705596
+[ 5574.486199] dom0 qmemman.systemstate[21846]: stat: dom '2' act=3042086959 pref=475291648 last_target=3042086959
+[ 5574.486212] dom0 qmemman.systemstate[21846]: stat: dom '3' act=3046655350 pref=476708044 last_target=3046655350
+[ 5574.486224] dom0 qmemman.systemstate[21846]: stat: dom '4' act=3047685814 pref=477027532 last_target=3047685814
+[ 5574.486237] dom0 qmemman.systemstate[21846]: stat: dom '5' act=3049918489 pref=477719756 last_target=3049918489
+[ 5574.486249] dom0 qmemman.systemstate[21846]: stat: dom '6' act=3169469565 pref=514785689 last_target=3169469565
+[ 5574.486261] dom0 qmemman.systemstate[21846]: stat: dom '7' act=3036848763 pref=473667584 last_target=3036848763
+[ 5574.486272] dom0 qmemman.systemstate[21846]: stat: dom '8' act=3133300255 pref=503571660 last_target=3133300255
+[ 5574.486283] dom0 qmemman.systemstate[21846]: stat: dom '9' act=3073224166 pref=484945510 last_target=3073224166
+[ 5574.486301] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5574.486313] dom0 qmemman.systemstate[21846]: stat: dom '61' act=419487744 pref=298955571 last_target=419430400
+[ 5574.486329] dom0 qmemman.systemstate[21846]: stat: xenfree=77428041 memset_reqs=[('2', 2806548877), ('3', 2811020756), ('4', 2812029451), ('5', 2814214957), ('6', 2931240410), ('7', 2801421343), ('8', 2895835209), ('9', 2837028281), ('0', 4294967296), ('11', 4194304000), ('61', 2249816384)]
+[ 5574.486357] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2806548877
+[ 5574.486930] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2811020756
+[ 5574.487350] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2812029451
+[ 5574.487687] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2814214957
+[ 5574.488020] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2931240410
+[ 5574.488466] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2801421343
+[ 5574.489021] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2895835209
+[ 5574.489442] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2837028281
+[ 5574.490064] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5574.490452] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5574.798431] dom0 qmemman.systemstate[21846]: mem-set domain 61 to 2249816384
+[ 5574.864680] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30917880, total_mem_pref=10542792366, total_available_mem=22936552478)
+[ 5574.864719] dom0 qmemman.daemon.algo[21846]: mem_left=11687517707 acceptors_count=9
+[ 5574.886593] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30917880, total_mem_pref=10605875271, total_available_mem=22873469573)
+[ 5574.886632] dom0 qmemman.daemon.algo[21846]: mem_left=11567507766 acceptors_count=9
+[ 5574.894933] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.Notifications+: perf2bm-qm-i6 -> @default: allowed to dom0
+[ 5575.187669] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30897559, total_mem_pref=10647770798, total_available_mem=22831553725)
+[ 5575.187730] dom0 qmemman.daemon.algo[21846]: mem_left=11488578714 acceptors_count=9
+[ 5575.287415] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30897559, total_mem_pref=10677786695, total_available_mem=22801537828)
+[ 5575.287453] dom0 qmemman.daemon.algo[21846]: mem_left=11432419784 acceptors_count=9
+[ 5576.177271] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.WindowIconUpdater+: perf2bm-qm-i6 -> dom0: allowed to dom0
+[ 5579.490145] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44952059, total_mem_pref=10677786695, total_available_mem=22815592328)
+[ 5579.490266] dom0 qmemman.daemon.algo[21846]: mem_left=11440782838 acceptors_count=9
+[ 5579.490431] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2165815372 last_target=4294967296
+[ 5579.490483] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2806548877 pref=475291648 last_target=2806548877
+[ 5579.490527] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2811020756 pref=476708044 last_target=2811020756
+[ 5579.490568] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2812029451 pref=477027532 last_target=2812029451
+[ 5579.490608] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2814214957 pref=477719756 last_target=2814214957
+[ 5579.490646] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2931240410 pref=514785689 last_target=2931240410
+[ 5579.490683] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2801421343 pref=473667584 last_target=2801421343
+[ 5579.490722] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2895835209 pref=503571660 last_target=2895835209
+[ 5579.490760] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2837028281 pref=484945510 last_target=2837028281
+[ 5579.490801] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5579.490839] dom0 qmemman.systemstate[21846]: stat: dom '61' act=2249816384 pref=433949900 last_target=2249816384
+[ 5579.490893] dom0 qmemman.systemstate[21846]: stat: xenfree=97380859 memset_reqs=[('2', 2759299612), ('3', 2763738027), ('4', 2764739174), ('5', 2766908325), ('6', 2883058040), ('7', 2754210449), ('8', 2847917787), ('9', 2789550930), ('0', 4294967296), ('11', 4194304000), ('61', 2629751214)]
+[ 5579.490982] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2759299612
+[ 5579.491889] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2763738027
+[ 5579.492581] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2764739174
+[ 5579.493666] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2766908325
+[ 5579.494757] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2883058040
+[ 5579.495668] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2754210449
+[ 5579.497066] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2847917787
+[ 5579.497479] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2789550930
+[ 5579.498136] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5579.498374] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5579.603249] dom0 qmemman.systemstate[21846]: mem-set domain 61 to 2629751214
+[ 5579.707422] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.GetDate+nanoseconds: perf2bm-qm-i6 -> @default: allowed to dom0
+[ 5586.889641] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44934328, total_mem_pref=10636141435, total_available_mem=22857237747)
+[ 5586.889774] dom0 qmemman.daemon.algo[21846]: mem_left=11387807578 acceptors_count=9
+[ 5605.148349] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44934328, total_mem_pref=10563867925, total_available_mem=22929511257)
+[ 5605.148470] dom0 qmemman.daemon.algo[21846]: mem_left=11523798134 acceptors_count=9
+[ 5605.148633] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2124170112 last_target=4294967296
+[ 5605.148686] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2759299612 pref=475291648 last_target=2759299612
+[ 5605.148728] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2763738027 pref=476708044 last_target=2763738027
+[ 5605.148771] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2764739174 pref=477027532 last_target=2764739174
+[ 5605.148810] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2766908325 pref=477719756 last_target=2766908325
+[ 5605.148848] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2883058040 pref=514785689 last_target=2883058040
+[ 5605.148886] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2754210449 pref=473667584 last_target=2754210449
+[ 5605.148925] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2847917787 pref=503571660 last_target=2847917787
+[ 5605.148962] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2789550930 pref=484945510 last_target=2789550930
+[ 5605.149050] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5605.149101] dom0 qmemman.systemstate[21846]: stat: dom '61' act=2629751214 pref=361676390 last_target=2629751214
+[ 5605.149161] dom0 qmemman.systemstate[21846]: stat: xenfree=97363128 memset_reqs=[('61', 2424711641), ('0', 4294967296), ('2', 2784575432), ('3', 2789061710), ('4', 2790073653), ('5', 2792266197), ('6', 2909668449), ('7', 2779431389), ('8', 2874149249), ('9', 2815152975), ('11', 4194304000)]
+[ 5605.149260] dom0 qmemman.systemstate[21846]: mem-set domain 61 to 2424711641
+[ 5605.150352] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5605.151083] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2784575432
+[ 5605.151989] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2789061710
+[ 5605.254385] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2790073653
+[ 5605.254740] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2792266197
+[ 5605.255351] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2909668449
+[ 5605.255631] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2779431389
+[ 5605.256530] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2874149249
+[ 5605.257010] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2815152975
+[ 5605.258159] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5606.132441] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=45016556, total_mem_pref=10202191535, total_available_mem=20866475371)
+[ 5606.132500] dom0 qmemman.daemon.algo[21846]: mem_left=10733094828 acceptors_count=8
+[ 5606.139021] dom0 kernel: xen-backend console-61-0: xenbus: device forcefully removed from xenstore
+[ 5606.263609] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2485625928, total_mem_pref=10202191535, total_available_mem=23307084743)
+[ 5606.263647] dom0 qmemman.daemon.algo[21846]: mem_left=12243114137 acceptors_count=8
+[ 5606.282451] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5606.321926] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2485914490, total_mem_pref=10248368200, total_available_mem=23261196640)
+[ 5606.321964] dom0 qmemman.daemon.algo[21846]: mem_left=12300711758 acceptors_count=8
+[ 5606.424771] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5606.632493] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5606.725384] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2485914490, total_mem_pref=10307670498, total_available_mem=23201894342)
+[ 5606.725501] dom0 qmemman.daemon.algo[21846]: mem_left=12373697524 acceptors_count=8
+[ 5606.885990] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5608.830101] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2485914490, total_mem_pref=10260343675, total_available_mem=23249221165)
+[ 5608.830228] dom0 qmemman.daemon.algo[21846]: mem_left=12315518449 acceptors_count=8
+[ 5610.004323] dom0 NetworkManager[1511]: <info>  [1796907891.7575] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+[ 5610.004855] dom0 NetworkManager[1511]: <warn>  [1796907891.7581] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+[ 5610.005475] dom0 NetworkManager[1511]: <info>  [1796907891.7587] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[ 5610.013189] dom0 NetworkManager[1511]: <info>  [1796907891.7664] dhcp4 (enp3s0f1): canceled DHCP transaction
+[ 5610.013222] dom0 NetworkManager[1511]: <info>  [1796907891.7665] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5610.013250] dom0 NetworkManager[1511]: <info>  [1796907891.7665] dhcp4 (enp3s0f1): state changed no lease
+[ 5610.015455] dom0 NetworkManager[1511]: <info>  [1796907891.7687] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5610.016183] dom0 NetworkManager[1511]: <info>  [1796907891.7694] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5610.016354] dom0 NetworkManager[1511]: <info>  [1796907891.7696] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[ 5610.016795] dom0 NetworkManager[1511]: <info>  [1796907891.7700] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[ 5610.018595] dom0 NetworkManager[1511]: <info>  [1796907891.7718] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[ 5610.020900] dom0 NetworkManager[1511]: <info>  [1796907891.7742] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5610.152553] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=2485914490, total_mem_pref=10260343675, total_available_mem=23249221165)
+[ 5610.152684] dom0 qmemman.daemon.algo[21846]: mem_left=12315518449 acceptors_count=8
+[ 5610.152855] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2182322252 last_target=4294967296
+[ 5610.152913] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2784575432 pref=475291648 last_target=2784575432
+[ 5610.152961] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2789061710 pref=476708044 last_target=2789061710
+[ 5610.153038] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2790073653 pref=477027532 last_target=2790073653
+[ 5610.153089] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2792266197 pref=477719756 last_target=2792266197
+[ 5610.153133] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2909668449 pref=514785689 last_target=2909668449
+[ 5610.153173] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2779431389 pref=473667584 last_target=2779431389
+[ 5610.153213] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2874149249 pref=503571660 last_target=2874149249
+[ 5610.153251] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2815152975 pref=484945510 last_target=2815152975
+[ 5610.153294] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5610.153349] dom0 qmemman.systemstate[21846]: stat: xenfree=2538343290 memset_reqs=[('0', 4294967296), ('2', 3088617377), ('3', 3093238601), ('4', 3094280983), ('5', 3096539478), ('6', 3217473168), ('7', 3083318602), ('8', 3180885558), ('9', 3120114686), ('11', 4194304000)]
+[ 5610.153449] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5610.154048] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 3088617377
+[ 5610.154882] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 3093238601
+[ 5610.155646] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 3094280983
+[ 5610.156396] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 3096539478
+[ 5610.157521] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 3217473168
+[ 5610.158504] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 3083318602
+[ 5610.158901] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 3180885558
+[ 5610.159363] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 3120114686
+[ 5610.159713] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5614.842285] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64734477, total_mem_pref=10219284143, total_available_mem=23309190083)
+[ 5614.842413] dom0 qmemman.daemon.algo[21846]: mem_left=12276318604 acceptors_count=8
+[ 5622.858487] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=64734477, total_mem_pref=10174859336, total_available_mem=23353614890)
+[ 5622.858614] dom0 qmemman.daemon.algo[21846]: mem_left=12220740521 acceptors_count=8
+[ 5632.598383] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Starting qube perf2bm-qm-i6
+[ 5632.600579] dom0 qmemman.systemstate[21846]: do_balloon(mem_size=459538432)
+[ 5632.602745] dom0 qmemman.systemstate[21846]: xenfree=117163277
+[ 5632.602860] dom0 qmemman.daemon.algo[21846]: balloon: dom 0 has actual memory 4294967296
+[ 5632.602888] dom0 qmemman.daemon.algo[21846]: balloon: dom 2 has actual memory 3088617377
+[ 5632.602911] dom0 qmemman.daemon.algo[21846]: balloon: dom 3 has actual memory 3093238601
+[ 5632.602932] dom0 qmemman.daemon.algo[21846]: balloon: dom 4 has actual memory 3094280983
+[ 5632.602952] dom0 qmemman.daemon.algo[21846]: balloon: dom 5 has actual memory 3096539478
+[ 5632.602972] dom0 qmemman.daemon.algo[21846]: balloon: dom 6 has actual memory 3217473168
+[ 5632.602992] dom0 qmemman.daemon.algo[21846]: balloon: dom 7 has actual memory 3083318602
+[ 5632.603030] dom0 qmemman.daemon.algo[21846]: balloon: dom 8 has actual memory 3180885558
+[ 5632.603052] dom0 qmemman.daemon.algo[21846]: balloon: dom 9 has actual memory 3120114686
+[ 5632.603082] dom0 qmemman.daemon.algo[21846]: req=394803955 avail=23288880413 donors=[('0', 2198129383), ('2', 2613325729), ('3', 2616530557), ('4', 2617253451), ('5', 2618819722), ('6', 2702687479), ('7', 2609651018), ('8', 2677313898), ('9', 2635169176)]
+[ 5632.603109] dom0 qmemman.daemon.algo[21846]: borrow 39126899.47095806 from 0
+[ 5632.603132] dom0 qmemman.daemon.algo[21846]: borrow 46517431.53712767 from 2
+[ 5632.603153] dom0 qmemman.daemon.algo[21846]: borrow 46574477.761952974 from 3
+[ 5632.603172] dom0 qmemman.daemon.algo[21846]: borrow 46587345.33976023 from 4
+[ 5632.603191] dom0 qmemman.daemon.algo[21846]: borrow 46615225.10354267 from 5
+[ 5632.603210] dom0 qmemman.daemon.algo[21846]: borrow 48108078.67366108 from 6
+[ 5632.603231] dom0 qmemman.daemon.algo[21846]: borrow 46452021.35290749 from 7
+[ 5632.603251] dom0 qmemman.daemon.algo[21846]: borrow 47656426.66414641 from 8
+[ 5632.603270] dom0 qmemman.daemon.algo[21846]: borrow 46906246.845943466 from 9
+[ 5632.603300] dom0 qmemman.systemstate[21846]: memset_reqs=[('0', 4255840396), ('2', 3042099945), ('3', 3046664123), ('4', 3047693637), ('5', 3049924252), ('6', 3169365089), ('7', 3036866580), ('8', 3133229131), ('9', 3073208439)]
+[ 5632.603320] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4255840396
+[ 5632.603611] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 3042099945
+[ 5632.603967] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 3046664123
+[ 5632.604289] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 3047693637
+[ 5632.604585] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 3049924252
+[ 5632.605392] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 3169365089
+[ 5632.605708] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 3036866580
+[ 5632.606755] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 3133229131
+[ 5632.607289] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 3073208439
+[ 5632.710683] dom0 qmemman.systemstate[21846]: xenfree=528494936
+[ 5632.862131] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5632.892594] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5632.960401] dom0 dmeventd[776]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5632.988197] dom0 dmeventd[776]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+[ 5633.925043] dom0 kernel: loop8: detected capacity change from 0 to 1486968
+[ 5633.939385] dom0 qmemman.daemon.reqhandler[21846]: client disconnected, resuming membalance
+[ 5633.939838] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Setting Qubes DB info for the qube
+[ 5633.939838] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Starting Qubes DB
+[ 5633.943077] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25002574, total_mem_pref=10232745237, total_available_mem=22841452929)
+[ 5633.943123] dom0 qmemman.daemon.algo[21846]: mem_left=12011484875 acceptors_count=8
+[ 5633.945030] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25002574, total_mem_pref=10243032751, total_available_mem=22831165415)
+[ 5633.945080] dom0 qmemman.daemon.algo[21846]: mem_left=12024079700 acceptors_count=8
+[ 5633.946913] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25002574, total_mem_pref=10243032751, total_available_mem=22831165415)
+[ 5633.946948] dom0 qmemman.daemon.algo[21846]: mem_left=12024079700 acceptors_count=8
+[ 5633.945675] dom0 audit[22364]: CRED_ACQ pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.948025] dom0 kernel: audit: type=1103 audit(1796907915.699:2960): pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.949361] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25002574, total_mem_pref=10243032751, total_available_mem=22831165415)
+[ 5633.949393] dom0 qmemman.daemon.algo[21846]: mem_left=12024079700 acceptors_count=8
+[ 5633.950902] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25002574, total_mem_pref=10243032751, total_available_mem=22831165415)
+[ 5633.950936] dom0 qmemman.daemon.algo[21846]: mem_left=12024079700 acceptors_count=8
+[ 5633.954014] dom0 runuser[22364]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+[ 5633.952675] dom0 audit[22364]: USER_START pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.955056] dom0 kernel: audit: type=1105 audit(1796907915.706:2961): pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.961043] dom0 runuser[22364]: pam_unix(runuser:session): session closed for user user
+[ 5633.959675] dom0 audit[22364]: USER_END pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.959675] dom0 audit[22364]: CRED_DISP pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.962021] dom0 kernel: audit: type=1106 audit(1796907915.713:2962): pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.962059] dom0 kernel: audit: type=1104 audit(1796907915.713:2963): pid=22364 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.966897] dom0 qubesd[1581]: INFO: vm.perf2bm-qm-i6: Activating qube
+[ 5633.975676] dom0 audit[22378]: CRED_ACQ pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.978041] dom0 kernel: audit: type=1103 audit(1796907915.729:2964): pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.982774] dom0 runuser[22378]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+[ 5633.983499] dom0 kernel: audit: type=1105 audit(1796907915.734:2965): pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5633.980674] dom0 audit[22378]: USER_START pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5634.940032] dom0 kernel: xen-blkback: backend/vbd/62/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5634.943016] dom0 kernel: xen-blkback: backend/vbd/62/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5634.946018] dom0 kernel: xen-blkback: backend/vbd/62/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5634.949044] dom0 kernel: xen-blkback: backend/vbd/62/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+[ 5639.294343] dom0 runuser[22378]: pam_unix(runuser:session): session closed for user user
+[ 5639.295244] dom0 kernel: audit: type=1106 audit(1796907921.046:2966): pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5639.295305] dom0 kernel: audit: type=1104 audit(1796907921.046:2967): pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5639.292675] dom0 audit[22378]: USER_END pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5639.292675] dom0 audit[22378]: CRED_DISP pid=22378 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+[ 5639.316551] dom0 qubesd[1581]: WARNING: protocol error for call b'admin.vm.device.webcam.Attached'+b'' (b'dom0' → b'perf2bm-qm-i6') with payload of 0 bytes
+[ 5639.343421] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=25002574, total_mem_pref=10537653935, total_available_mem=22956031975)
+[ 5639.343460] dom0 qmemman.daemon.algo[21846]: mem_left=11703450403 acceptors_count=9
+[ 5639.343511] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4255840396 pref=2165011328 last_target=4255840396
+[ 5639.343527] dom0 qmemman.systemstate[21846]: stat: dom '2' act=3042099945 pref=475291648 last_target=3042099945
+[ 5639.343540] dom0 qmemman.systemstate[21846]: stat: dom '3' act=3046664123 pref=476708044 last_target=3046664123
+[ 5639.343553] dom0 qmemman.systemstate[21846]: stat: dom '4' act=3047693637 pref=477027532 last_target=3047693637
+[ 5639.343565] dom0 qmemman.systemstate[21846]: stat: dom '5' act=3049924252 pref=477719756 last_target=3049924252
+[ 5639.343577] dom0 qmemman.systemstate[21846]: stat: dom '6' act=3169365089 pref=514785689 last_target=3169365089
+[ 5639.343588] dom0 qmemman.systemstate[21846]: stat: dom '7' act=3036866580 pref=473667584 last_target=3036866580
+[ 5639.343600] dom0 qmemman.systemstate[21846]: stat: dom '8' act=3133229131 pref=503571660 last_target=3133229131
+[ 5639.343611] dom0 qmemman.systemstate[21846]: stat: dom '9' act=3073208439 pref=484945510 last_target=3073208439
+[ 5639.343629] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5639.343642] dom0 qmemman.systemstate[21846]: stat: dom '62' act=419487744 pref=294621184 last_target=419430400
+[ 5639.343658] dom0 qmemman.systemstate[21846]: stat: xenfree=77431374 memset_reqs=[('2', 2808275647), ('3', 2812773127), ('4', 2813787596), ('5', 2815985614), ('6', 2933680999), ('7', 2803118760), ('8', 2898073115), ('9', 2838929536), ('0', 4294967296), ('11', 4194304000), ('62', 2234593071)]
+[ 5639.343687] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2808275647
+[ 5639.344116] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2812773127
+[ 5639.344393] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2813787596
+[ 5639.344662] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2815985614
+[ 5639.344899] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2933680999
+[ 5639.345105] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2803118760
+[ 5639.345682] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2898073115
+[ 5639.345955] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2838929536
+[ 5639.346139] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5639.346279] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5639.653562] dom0 qmemman.systemstate[21846]: mem-set domain 62 to 2234593071
+[ 5639.745032] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30974576, total_mem_pref=10608106363, total_available_mem=22871356974)
+[ 5639.745069] dom0 qmemman.daemon.algo[21846]: mem_left=11560825359 acceptors_count=9
+[ 5639.751716] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.Notifications+: perf2bm-qm-i6 -> @default: allowed to dom0
+[ 5640.147964] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=30954254, total_mem_pref=10664575867, total_available_mem=22814867148)
+[ 5640.148084] dom0 qmemman.daemon.algo[21846]: mem_left=11454646909 acceptors_count=9
+[ 5641.029398] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.WindowIconUpdater+: perf2bm-qm-i6 -> dom0: allowed to dom0
+[ 5644.347249] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44890770, total_mem_pref=10664575867, total_available_mem=22828803664)
+[ 5644.347365] dom0 qmemman.daemon.algo[21846]: mem_left=11462948982 acceptors_count=9
+[ 5644.347523] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2165011328 last_target=4294967296
+[ 5644.347575] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2808275647 pref=475291648 last_target=2808275647
+[ 5644.347619] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2812773127 pref=476708044 last_target=2812773127
+[ 5644.347660] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2813787596 pref=477027532 last_target=2813787596
+[ 5644.347699] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2815985614 pref=477719756 last_target=2815985614
+[ 5644.347737] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2933680999 pref=514785689 last_target=2933680999
+[ 5644.347774] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2803118760 pref=473667584 last_target=2803118760
+[ 5644.347812] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2898073115 pref=503571660 last_target=2898073115
+[ 5644.347851] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2838929536 pref=484945510 last_target=2838929536
+[ 5644.347891] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5644.347929] dom0 qmemman.systemstate[21846]: stat: dom '62' act=2234593071 pref=421543116 last_target=2234593071
+[ 5644.347984] dom0 qmemman.systemstate[21846]: stat: xenfree=97319570 memset_reqs=[('2', 2763605049), ('3', 2768048962), ('4', 2769051349), ('5', 2771223188), ('6', 2887516786), ('7', 2758509582), ('8', 2852333002), ('9', 2793893841), ('0', 4294967296), ('11', 4194304000), ('62', 2594970142)]
+[ 5644.348111] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2763605049
+[ 5644.348986] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2768048962
+[ 5644.350418] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2769051349
+[ 5644.351259] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2771223188
+[ 5644.351976] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2887516786
+[ 5644.353168] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2758509582
+[ 5644.353783] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2852333002
+[ 5644.354724] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2793893841
+[ 5644.355112] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5644.355424] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5644.459483] dom0 qmemman.systemstate[21846]: mem-set domain 62 to 2594970142
+[ 5644.538256] dom0 qrexec-policy-daemon[1607]: qrexec: qubes.GetDate+nanoseconds: perf2bm-qm-i6 -> @default: allowed to dom0
+[ 5645.661968] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44955826, total_mem_pref=10708292475, total_available_mem=22785086548)
+[ 5645.662028] dom0 qmemman.daemon.algo[21846]: mem_left=11381493734 acceptors_count=9
+[ 5649.351566] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44955826, total_mem_pref=10708292475, total_available_mem=22785086548)
+[ 5649.351706] dom0 qmemman.daemon.algo[21846]: mem_left=11381493734 acceptors_count=9
+[ 5649.351884] dom0 qmemman.systemstate[21846]: stat: dom '0' act=4294967296 pref=2165011328 last_target=4294967296
+[ 5649.351942] dom0 qmemman.systemstate[21846]: stat: dom '2' act=2763605049 pref=475291648 last_target=2763605049
+[ 5649.351991] dom0 qmemman.systemstate[21846]: stat: dom '3' act=2768048962 pref=476708044 last_target=2768048962
+[ 5649.352080] dom0 qmemman.systemstate[21846]: stat: dom '4' act=2769051349 pref=477027532 last_target=2769051349
+[ 5649.352126] dom0 qmemman.systemstate[21846]: stat: dom '5' act=2771223188 pref=477719756 last_target=2771223188
+[ 5649.352167] dom0 qmemman.systemstate[21846]: stat: dom '6' act=2887516786 pref=514785689 last_target=2887516786
+[ 5649.352225] dom0 qmemman.systemstate[21846]: stat: dom '7' act=2758509582 pref=473667584 last_target=2758509582
+[ 5649.352268] dom0 qmemman.systemstate[21846]: stat: dom '8' act=2852333002 pref=503571660 last_target=2852333002
+[ 5649.352317] dom0 qmemman.systemstate[21846]: stat: dom '9' act=2793893841 pref=484945510 last_target=2793893841
+[ 5649.352364] dom0 qmemman.systemstate[21846]: stat: dom '11' act=4194304000 pref=4194304000 last_target=4194304000
+[ 5649.352408] dom0 qmemman.systemstate[21846]: stat: dom '62' act=2594970142 pref=465259724 last_target=2594970142
+[ 5649.352470] dom0 qmemman.systemstate[21846]: stat: xenfree=97384626 memset_reqs=[('2', 2748475597), ('3', 2752901368), ('4', 2753899662), ('5', 2756062634), ('6', 2871881462), ('7', 2743400932), ('8', 2836841316), ('9', 2778640735), ('0', 4294967296), ('11', 4194304000), ('62', 2717129140)]
+[ 5649.352579] dom0 qmemman.systemstate[21846]: mem-set domain 2 to 2748475597
+[ 5649.354338] dom0 qmemman.systemstate[21846]: mem-set domain 3 to 2752901368
+[ 5649.355301] dom0 qmemman.systemstate[21846]: mem-set domain 4 to 2753899662
+[ 5649.356980] dom0 qmemman.systemstate[21846]: mem-set domain 5 to 2756062634
+[ 5649.357595] dom0 qmemman.systemstate[21846]: mem-set domain 6 to 2871881462
+[ 5649.358262] dom0 qmemman.systemstate[21846]: mem-set domain 7 to 2743400932
+[ 5649.358610] dom0 qmemman.systemstate[21846]: mem-set domain 8 to 2836841316
+[ 5649.358862] dom0 qmemman.systemstate[21846]: mem-set domain 9 to 2778640735
+[ 5649.359235] dom0 qmemman.systemstate[21846]: mem-set domain 0 to 4294967296
+[ 5649.359414] dom0 qmemman.systemstate[21846]: mem-set domain 11 to 4194304000
+[ 5649.359659] dom0 qmemman.systemstate[21846]: mem-set domain 62 to 2717129140
+[ 5653.814386] dom0 qmemman.daemon.algo[21846]: balance_when_enough_mem(xen_free_mem=44875484, total_mem_pref=10668164782, total_available_mem=22825214844)
+[ 5653.814506] dom0 qmemman.daemon.algo[21846]: mem_left=11330379389 acceptors_count=9
+[ 5655.000290] dom0 NetworkManager[1511]: <info>  [1796907936.7535] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+[ 5655.000945] dom0 NetworkManager[1511]: <warn>  [1796907936.7542] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+[ 5655.001296] dom0 NetworkManager[1511]: <info>  [1796907936.7545] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+[ 5655.010153] dom0 NetworkManager[1511]: <info>  [1796907936.7634] dhcp4 (enp3s0f1): canceled DHCP transaction
+[ 5655.010188] dom0 NetworkManager[1511]: <info>  [1796907936.7634] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+[ 5655.010215] dom0 NetworkManager[1511]: <info>  [1796907936.7635] dhcp4 (enp3s0f1): state changed no lease
+[ 5655.012360] dom0 NetworkManager[1511]: <info>  [1796907936.7656] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5655.013064] dom0 NetworkManager[1511]: <info>  [1796907936.7663] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+[ 5655.013243] dom0 NetworkManager[1511]: <info>  [1796907936.7665] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[ 5655.013668] dom0 NetworkManager[1511]: <info>  [1796907936.7669] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+[ 5655.015379] dom0 NetworkManager[1511]: <info>  [1796907936.7686] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[ 5655.017484] dom0 NetworkManager[1511]: <info>  [1796907936.7708] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
