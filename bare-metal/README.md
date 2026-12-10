@@ -6,7 +6,7 @@ nested virtualization. They are labelled **REAL HW (bare metal, rented server)**
 
 | Directory | What was tested |
 |---|---|
-| [`qmemman/`](qmemman/RESULTS.md) | QubesOS/qubes-core-admin#1006: qmemman rebalances surplus memory at most every 5 s. Stock -> PR -> stock twice, plus 7 of the 10 planned scenarios. |
+| [`qmemman/`](qmemman/RESULTS.md) | QubesOS/qubes-core-admin#1006: qmemman rebalances surplus memory at most every 5 s. Stock -> PR -> stock twice, plus 8 of the 10 planned scenarios, one of them with memory made short. |
 | [`gui/`](gui/RESULTS.md) | qubes-gui-agent-linux: the qube's X driver grant-shares only window backing pixmaps ("dummyqbs: grant-share only window backing pixmaps"). Three loads, 3 stock/patched pairs each, in the qube's real GUI session; a rerun of the GTK load with the dom0 screen on; a window check read back in dom0. |
 
 ## The machine

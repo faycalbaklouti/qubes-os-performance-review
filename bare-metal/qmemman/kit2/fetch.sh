@@ -2,7 +2,7 @@
 # perf2bm (AWS): fetch dom0 run directories into the lane's runs/ with sha256 checks.
 # Usage: fetch.sh NAME...   (directories under dom0 /root/perf2bm-qm/runs/)
 set -u
-R=/srv/qubes-lab/runs/perf2-bm-20261210/qmemman
+R=<lab-run>/qmemman
 mkdir -p "$R/runs"
 for n in "$@"; do
   rs=$("$R/bin/d0" "cd /root/perf2bm-qm/runs && tar -czf /root/perf2bm-qm/$n.tgz $n && sha256sum /root/perf2bm-qm/$n.tgz | cut -c1-64" < /dev/null)

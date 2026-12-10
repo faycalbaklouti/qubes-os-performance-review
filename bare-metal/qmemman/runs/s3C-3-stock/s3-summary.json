@@ -1,0 +1,126 @@
+{
+ "run": "s3C-3-stock",
+ "repeats": [
+  {
+   "i": 1,
+   "low_mem_lines": 10,
+   "enough_mem_lines": 3,
+   "balances": 4,
+   "target_writes": 34,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 5.97,
+   "below_demand_max_MiB": 732,
+   "below_demand_MiB_s": 4009.8,
+   "below_demand_by_qube": {
+    "g": [
+     5.97,
+     732
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 660,
+   "grower_peak_demand_MiB": 1392,
+   "grower": {
+    "pswpin": "206",
+    "pswpout": "182636",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "1.000"
+   }
+  },
+  {
+   "i": 2,
+   "low_mem_lines": 9,
+   "enough_mem_lines": 3,
+   "balances": 3,
+   "target_writes": 33,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 5.77,
+   "below_demand_max_MiB": 686,
+   "below_demand_MiB_s": 3711.5,
+   "below_demand_by_qube": {
+    "g": [
+     5.77,
+     686
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 709,
+   "grower_peak_demand_MiB": 1395,
+   "grower": {
+    "pswpin": "121",
+    "pswpout": "168383",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "1.013"
+   }
+  },
+  {
+   "i": 3,
+   "low_mem_lines": 10,
+   "enough_mem_lines": 3,
+   "balances": 4,
+   "target_writes": 34,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 5.77,
+   "below_demand_max_MiB": 720,
+   "below_demand_MiB_s": 3854.1,
+   "below_demand_by_qube": {
+    "g": [
+     5.77,
+     720
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 672,
+   "grower_peak_demand_MiB": 1392,
+   "grower": {
+    "pswpin": "306",
+    "pswpout": "178090",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "1.009"
+   }
+  },
+  {
+   "i": 4,
+   "low_mem_lines": 10,
+   "enough_mem_lines": 3,
+   "balances": 4,
+   "target_writes": 34,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 5.77,
+   "below_demand_max_MiB": 705,
+   "below_demand_MiB_s": 3784.5,
+   "below_demand_by_qube": {
+    "g": [
+     5.77,
+     705
+    ]
+   },
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 688,
+   "grower_peak_demand_MiB": 1393,
+   "grower": {
+    "pswpin": "243",
+    "pswpout": "173237",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "1.000"
+   }
+  }
+ ],
+ "run_low_mem_lines": 39,
+ "run_balances": 15,
+ "run_target_writes": 135,
+ "run_warnings": [],
+ "sample_interval_s": 0.101
+}

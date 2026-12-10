@@ -1,0 +1,56 @@
+# 2026-12-10T16:13:47Z d0run s3-12-restore2-receipt script_sha256=9cbab92c09f625ff85d1f80b207d46f737c635de04b6399037580f13ce3664b3
+== default-dvm: unset the empty preload-dispvm feature that the preload test left behind
+unset rc=1
+== remove the lane directory (overlay, kit, runs) after the verified fetch
+qvm-features: error: Got empty response from qubesd. See journalctl in dom0 for details.
+removed /root/perf2bm-qm
+lane dir absent
+anaconda-ks.cfg
+ks-post-lab.log
+original-ks.cfg
+perf2bm
+perf2bm-qm-script.z3xLod
+perf2bm-upgrade.log
+== restore receipt 2026-12-10T16:13:49Z
+-- qvm-ls
+please wait... ...............NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+.....
+please wait... ........
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    2415.6
+-- qubes-qmemman
+active
+MainPID=42174 cmdline=/usr/bin/python3 /usr/bin/qmemmand 
+PYTHONPATH entries in environ: 0
+-- installed files
+2694ab8b837045a038716bbc3dca8ce84f60a12da1cb95104fecd6f153417d2e  /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py
+40f62ce8487919270a17f9fb61186e5a146ee2b67332cb2600fc57d0aaf32111  /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py
+bdac04466fc0a4ff46f9153b844128672f267d7471f7efc43fc31c911da5cd94  /usr/bin/qmemmand
+e4c5ac91428e20c528ad91cd81a37e61e0471126628b917e27fd2b2a2e4863df  /etc/qubes/qmemman.conf
+0db9458d21fc4b29edf9caa46efe609a72ac35c82327e5faf95577884d8f4142  /usr/lib/systemd/system/qubes-qmemman.service
+-- rpm -V qubes-core-dom0
+.M.......    /var/run/qubes
+rpm -V rc=1
+-- perf2bm units
+0
+0
+-- perf2bm LVs
+0
+-- features
+dom0: 0 entries
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- services
+active active active active active active active 
+-- avail file
+31552324712
+0
+# rc=1 end=2026-12-10T16:13:50Z

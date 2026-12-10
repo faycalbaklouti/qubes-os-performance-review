@@ -1,0 +1,17 @@
+# 2026-12-10T16:01:31Z d0run s3-09-launch-C script_sha256=227b0e596e627ee651347d18cc566ae568dfd471241aa37a228e27e5100d8099
+grow.py in grower: dbdf39dcef42dbbe dom0: dbdf39dcef42dbbe
+spare now (stock service, grower idle):
+16211.911 222 229 -8 0.15
+16212.919 222 229 -8 1.16
+16213.928 222 229 -8 2.16
+qubes-qmemman=active; running: dom0 perf2bm-qm-g perf2bm-qm-h1 perf2bm-qm-h2 perf2bm-qm-h3 perf2bm-qm-h4 perf2bm-qm-h5 perf2bm-qm-h6 perf2bm-qm-h7 perf2bm-qm-h8 perf2bm-qm-h9 
+Running timer as unit: perf2bm-qm-failsafe.timer
+Will run service as unit: perf2bm-qm-failsafe.service
+NEXT                         LEFT LAST PASSED UNIT                      ACTIVATES
+Thu 2026-12-10 16:26:36 UTC 24min -         - perf2bm-qm-failsafe.timer perf2bm-qm-failsafe.service
+
+Running as unit: perf2bm-s3-C.service; invocation ID: a48bbdc7c43f4274a287cd3fd9a2f3a7
+active
+== 2026-12-10T16:01:36Z s3C-1-stock
+2026-12-10T16:01:39Z
+# rc=0 end=2026-12-10T16:01:40Z

@@ -11,7 +11,7 @@ exec > "$D/scen.log" 2>&1
 START_EPOCH=$(date +%s)
 echo "scen start epoch=$START_EPOCH mono=$(mono) name=$NAME kind=$KIND conf=$CONF action=$ACT $*"
 qvm-ls --running > "$D/pre-qvm-ls-running.txt" 2>&1; xl list > "$D/pre-xl-list.txt" 2>&1
-python3 $Q/bin/rec2.py "$D/rec.txt" 1 &
+python3 $Q/bin/rec2.py "$D/rec.txt" "${REC_S:-1}" &
 REC=$!
 ARM_PROPS="-p LogRateLimitIntervalSec=0" $Q/bin/arm.sh start "$NAME" "$KIND" "$CONF"
 mark armed

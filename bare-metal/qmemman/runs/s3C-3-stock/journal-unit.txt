@@ -1,0 +1,441 @@
+[16467.990407] dom0 systemd[1]: Starting perf2bm-qmd-s3C-3-stock.service - /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf...
+[16468.133397] dom0 qmemman.daemon[41979]: MIN_PREFMEM=200000000 DOM0_MEM_BOOST=350000000 CACHE_FACTOR=1.3
+[16468.133674] dom0 systemd[1]: Started perf2bm-qmd-s3C-3-stock.service - /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf.
+[16468.138386] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=217244872, total_mem_pref=0, total_available_mem=217244872)
+[16468.138424] dom0 qmemman.systemstate[41979]: stat: xenfree=269673672 memset_reqs=[]
+[16468.140620] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=217244872, total_mem_pref=0, total_available_mem=217244872)
+[16468.140652] dom0 qmemman.systemstate[41979]: stat: xenfree=269673672 memset_reqs=[]
+[16468.141967] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=217244872, total_mem_pref=2094393830, total_available_mem=215618274)
+[16468.142008] dom0 qmemman.systemstate[41979]: dom 0 is below pref, allowing balance
+[16468.142026] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2092767232 pref=2094393830 last_target=2092767232
+[16468.142044] dom0 qmemman.systemstate[41979]: stat: xenfree=269673672 memset_reqs=[('0', 2307702091)]
+[16468.142070] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2307702091
+[16468.143433] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=245365, total_mem_pref=2583338265, total_available_mem=200367783)
+[16468.143469] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16468.143487] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2307702091 pref=2094393830 last_target=2307702091
+[16468.143501] dom0 qmemman.systemstate[41979]: stat: dom '66' act=475758592 pref=488944435 last_target=475703296
+[16468.143515] dom0 qmemman.systemstate[41979]: stat: xenfree=52674165 memset_reqs=[('0', 2254581474), ('66', 526340867)]
+[16468.143540] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2254581474
+[16468.143724] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 526340867
+[16468.145410] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=-1919162, total_mem_pref=5975017548, total_available_mem=203477215)
+[16468.145450] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2254581474 pref=2094393830 last_target=2254581474
+[16468.145465] dom0 qmemman.systemstate[41979]: stat: dom '66' act=526340867 pref=488944435 last_target=526340867
+[16468.145479] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3399491584 pref=3391679283 last_target=3399437312
+[16468.145493] dom0 qmemman.systemstate[41979]: stat: xenfree=50509638 memset_reqs=[('0', 2163551990), ('66', 505089678), ('67', 3503674599)]
+[16468.145519] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2163551990
+[16468.145647] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 505089678
+[16468.145859] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3503674599
+[16468.148846] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=-4343841, total_mem_pref=9354929023, total_available_mem=200681163)
+[16468.150133] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=6852729, total_mem_pref=12754025752, total_available_mem=219743692)
+[16468.150172] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2163551990 pref=2094393830 last_target=2163551990
+[16468.150188] dom0 qmemman.systemstate[41979]: stat: dom '66' act=505089678 pref=488944435 last_target=505089678
+[16468.150201] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3503674599 pref=3391679283 last_target=3503674599
+[16468.150213] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3387637760 pref=3379911475 last_target=3387583488
+[16468.150225] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3406962688 pref=3399096729 last_target=3406908416
+[16468.150239] dom0 qmemman.systemstate[41979]: stat: xenfree=59281529 memset_reqs=[('0', 2128348414), ('66', 496871265), ('67', 3446665628), ('68', 3434707038), ('69', 3454203326)]
+[16468.150274] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2128348414
+[16468.150477] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 496871265
+[16468.150701] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3446665628
+[16468.151075] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3434707038
+[16468.151455] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3454203326
+[16468.158411] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=271283, total_mem_pref=16146455832, total_available_mem=214860466)
+[16468.160626] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=13894018, total_mem_pref=19543145752, total_available_mem=236331137)
+[16468.162263] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=12090453, total_mem_pref=22965272241, total_available_mem=242559419)
+[16468.162313] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2128348414 pref=2094393830 last_target=2128348414
+[16468.162331] dom0 qmemman.systemstate[41979]: stat: dom '66' act=496871265 pref=488944435 last_target=496871265
+[16468.162346] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3446665628 pref=3391679283 last_target=3446665628
+[16468.162359] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3434707038 pref=3379911475 last_target=3434707038
+[16468.162370] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3454203326 pref=3399096729 last_target=3454203326
+[16468.162381] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3400249344 pref=3392430080 last_target=3400193024
+[16468.162392] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3404537856 pref=3396689920 last_target=3404483584
+[16468.162403] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3430158336 pref=3422126489 last_target=3430104064
+[16468.162418] dom0 qmemman.systemstate[41979]: stat: xenfree=64519253 memset_reqs=[('0', 2114398322), ('66', 493614561), ('67', 3424074728), ('68', 3412194521), ('69', 3431563022), ('70', 3424832697), ('71', 3429133224), ('72', 3454812749)]
+[16468.162444] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2114398322
+[16468.162924] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 493614561
+[16468.163182] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3424074728
+[16468.164243] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3412194521
+[16468.164537] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3431563022
+[16468.164768] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3424832697
+[16468.165260] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3429133224
+[16468.165636] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3454812749
+[16468.174132] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=38817336, total_mem_pref=26396035556, total_available_mem=267586659)
+[16468.175768] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=38422500, total_mem_pref=29790047101, total_available_mem=274032169)
+[16468.177419] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=37149736, total_mem_pref=33219835977, total_available_mem=280517807)
+[16488.616964] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=30596926, total_mem_pref=33244702793, total_available_mem=249098181)
+[16488.617158] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16488.617218] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2114398322 pref=2094393830 last_target=2114398322
+[16488.617264] dom0 qmemman.systemstate[41979]: stat: dom '66' act=493614561 pref=513811251 last_target=493614561
+[16488.617305] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3424074728 pref=3391679283 last_target=3424074728
+[16488.617342] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3412194521 pref=3379911475 last_target=3412194521
+[16488.617378] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3431563022 pref=3399096729 last_target=3431563022
+[16488.617413] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3424832697 pref=3392430080 last_target=3424832697
+[16488.617449] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3429133224 pref=3396689920 last_target=3429133224
+[16488.617482] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3454812749 pref=3422126489 last_target=3454812749
+[16488.617516] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3438858240 pref=3430763315 last_target=3438803968
+[16488.617549] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3401842688 pref=3394011545 last_target=3401786368
+[16488.617583] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3437879296 pref=3429788876 last_target=3437821952
+[16488.617632] dom0 qmemman.systemstate[41979]: stat: xenfree=83025726 memset_reqs=[('0', 2107976760), ('67', 3413675596), ('68', 3401831469), ('69', 3421141147), ('70', 3414431262), ('71', 3418718729), ('72', 3444320264), ('66', 517143509), ('73', 3453013103), ('74', 3416022984), ('75', 3452032344)]
+[16488.617720] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2107976760
+[16488.618188] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3413675596
+[16488.618770] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3401831469
+[16488.619959] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3421141147
+[16488.621546] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3414431262
+[16488.622703] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3418718729
+[16488.623567] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3444320264
+[16488.625283] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 517143509
+[16488.626134] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3453013103
+[16488.627463] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3416022984
+[16488.628349] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3452032344
+[16488.716327] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33082591, total_mem_pref=33405767343, total_available_mem=87622415)
+[16488.716500] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16488.716559] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2107976760 pref=2094393830 last_target=2107976760
+[16488.716607] dom0 qmemman.systemstate[41979]: stat: dom '66' act=517143509 pref=674875801 last_target=517143509
+[16488.716650] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3413675596 pref=3391679283 last_target=3413675596
+[16488.716690] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3401831469 pref=3379911475 last_target=3401831469
+[16488.716730] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3421141147 pref=3399096729 last_target=3421141147
+[16488.716770] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3414431262 pref=3392430080 last_target=3414431262
+[16488.716809] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3418718729 pref=3396689920 last_target=3418718729
+[16488.716848] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3444320264 pref=3422126489 last_target=3444320264
+[16488.716887] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3453013103 pref=3430763315 last_target=3453013103
+[16488.716925] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3416022984 pref=3394011545 last_target=3416022984
+[16488.716963] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3452032344 pref=3429788876 last_target=3452032344
+[16488.717041] dom0 qmemman.systemstate[41979]: stat: xenfree=85511391 memset_reqs=[('0', 2097787480), ('67', 3397174989), ('68', 3385388113), ('69', 3404604454), ('70', 3397927003), ('71', 3402193745), ('72', 3427671530), ('73', 3436322351), ('74', 3399511030), ('75', 3435346333), ('66', 675969335)]
+[16488.717133] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2097787480
+[16488.717627] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3397174989
+[16488.718405] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3385388113
+[16488.719404] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3404604454
+[16488.720428] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3397927003
+[16488.721572] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3402193745
+[16488.722479] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3427671530
+[16488.723816] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3436322351
+[16488.725260] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3399511030
+[16488.725789] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3435346333
+[16488.727094] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 675969335
+[16488.814593] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33490221, total_mem_pref_acceptors=847250227, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16488.814638] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16488.814658] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2097787480 pref=2094393830 last_target=2097787480
+[16488.814674] dom0 qmemman.systemstate[41979]: stat: dom '66' act=675969335 pref=847250227 last_target=675969335
+[16488.814688] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3397174989 pref=3391679283 last_target=3397174989
+[16488.814701] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3385388113 pref=3379911475 last_target=3385388113
+[16488.814714] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3404604454 pref=3399096729 last_target=3404604454
+[16488.814726] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3397927003 pref=3392430080 last_target=3397927003
+[16488.814739] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3402193745 pref=3396689920 last_target=3402193745
+[16488.814754] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3427671530 pref=3422126489 last_target=3427671530
+[16488.814767] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3436322351 pref=3430763315 last_target=3436322351
+[16488.814780] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3399511030 pref=3394011545 last_target=3399511030
+[16488.814791] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3435346333 pref=3429788876 last_target=3435346333
+[16488.814805] dom0 qmemman.systemstate[41979]: stat: xenfree=85919021 memset_reqs=[('66', 708750096)]
+[16488.814833] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 708750096
+[16488.914752] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=936499200, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.016173] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1036669337, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.116080] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1211844608, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.216422] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1348931584, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.316488] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1499607449, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.416770] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1637029888, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.517022] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1783664230, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16489.617757] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1897519104, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16494.630420] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=963490, total_mem_pref_acceptors=1833988915, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16494.732134] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=963490, total_mem_pref=33219457916, total_available_mem=274182698)
+[16494.732288] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2097787480 pref=2094393830 last_target=2097787480
+[16494.732336] dom0 qmemman.systemstate[41979]: stat: dom '66' act=708750096 pref=488566374 last_target=708750096
+[16494.732375] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3397174989 pref=3391679283 last_target=3397174989
+[16494.732411] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3385388113 pref=3379911475 last_target=3385388113
+[16494.732446] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3404604454 pref=3399096729 last_target=3404604454
+[16494.732481] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3397927003 pref=3392430080 last_target=3397927003
+[16494.732516] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3402193745 pref=3396689920 last_target=3402193745
+[16494.732549] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3427671530 pref=3422126489 last_target=3427671530
+[16494.732580] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3436322351 pref=3430763315 last_target=3436322351
+[16494.732611] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3399511030 pref=3394011545 last_target=3399511030
+[16494.732644] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3435346333 pref=3429788876 last_target=3435346333
+[16494.732689] dom0 qmemman.systemstate[41979]: stat: xenfree=53392290 memset_reqs=[('66', 492106244), ('0', 2109568601), ('67', 3416253437), ('68', 3404400366), ('69', 3423724625), ('70', 3417009674), ('71', 3421300378), ('72', 3446921246), ('73', 3455620649), ('74', 3418602597), ('75', 3454639150)]
+[16494.732766] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 492106244
+[16494.733601] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2109568601
+[16494.835134] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3416253437
+[16494.835447] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3404400366
+[16494.835734] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3423724625
+[16494.836014] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3417009674
+[16494.837102] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3421300378
+[16494.837846] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3446921246
+[16494.838073] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3455620649
+[16494.944220] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3418602597
+[16494.945105] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3454639150
+[16515.075153] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33241585, total_mem_pref=33358099734, total_available_mem=135288818)
+[16515.075290] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16515.075337] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2109568601 pref=2094393830 last_target=2109568601
+[16515.075375] dom0 qmemman.systemstate[41979]: stat: dom '66' act=492106244 pref=627208192 last_target=492106244
+[16515.075411] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3416253437 pref=3391679283 last_target=3416253437
+[16515.075442] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3404400366 pref=3379911475 last_target=3404400366
+[16515.075471] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3423724625 pref=3399096729 last_target=3423724625
+[16515.075500] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3417009674 pref=3392430080 last_target=3417009674
+[16515.075530] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3421300378 pref=3396689920 last_target=3421300378
+[16515.075558] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3446921246 pref=3422126489 last_target=3446921246
+[16515.075585] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3455620649 pref=3430763315 last_target=3455620649
+[16515.075615] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3418602597 pref=3394011545 last_target=3418602597
+[16515.075643] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3454639150 pref=3429788876 last_target=3454639150
+[16515.075683] dom0 qmemman.systemstate[41979]: stat: xenfree=85670385 memset_reqs=[('0', 2100785072), ('67', 3402029316), ('68', 3390225597), ('69', 3409469397), ('70', 3402782404), ('71', 3407055243), ('72', 3432569435), ('73', 3441232617), ('74', 3404368695), ('75', 3440255204), ('66', 629122177)]
+[16515.075752] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2100785072
+[16515.076156] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3402029316
+[16515.077323] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3390225597
+[16515.078008] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3409469397
+[16515.078595] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3402782404
+[16515.079083] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3407055243
+[16515.079562] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3432569435
+[16515.080051] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3441232617
+[16515.081110] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3404368695
+[16515.081761] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3440255204
+[16515.082675] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 629122177
+[16515.177075] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33491395, total_mem_pref=33492124950, total_available_mem=1261602)
+[16515.177264] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16515.177328] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2100785072 pref=2094393830 last_target=2100785072
+[16515.177378] dom0 qmemman.systemstate[41979]: stat: dom '66' act=629122177 pref=761233408 last_target=629122177
+[16515.177425] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3402029316 pref=3391679283 last_target=3402029316
+[16515.177470] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3390225597 pref=3379911475 last_target=3390225597
+[16515.177514] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3409469397 pref=3399096729 last_target=3409469397
+[16515.177559] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3402782404 pref=3392430080 last_target=3402782404
+[16515.177600] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3407055243 pref=3396689920 last_target=3407055243
+[16515.177641] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3432569435 pref=3422126489 last_target=3432569435
+[16515.177682] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3441232617 pref=3430763315 last_target=3441232617
+[16515.177722] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3404368695 pref=3394011545 last_target=3404368695
+[16515.177761] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3440255204 pref=3429788876 last_target=3440255204
+[16515.177819] dom0 qmemman.systemstate[41979]: stat: xenfree=85920195 memset_reqs=[('0', 2092378250), ('67', 3388415235), ('68', 3376658752), ('69', 3395825543), ('70', 3389165310), ('71', 3393421050), ('72', 3418833140), ('73', 3427461654), ('74', 3390745253), ('75', 3426488153), ('66', 760500820)]
+[16515.177917] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2092378250
+[16515.178421] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3388415235
+[16515.179715] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3376658752
+[16515.181082] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3395825543
+[16515.181998] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3389165310
+[16515.183306] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3393421050
+[16515.184580] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3418833140
+[16515.186235] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3427461654
+[16515.188115] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3390745253
+[16515.188960] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3426488153
+[16515.191297] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 760500820
+[16515.277520] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=33664962633, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.376557] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=33777363836, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.477390] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=33926735126, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.577696] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=34073609084, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.678915] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=34147921993, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.778781] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=34310765026, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.879763] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=34421100207, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16515.979946] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=34599007100, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16516.083516] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493360, total_mem_pref_acceptors=34632356322, donors=[], acceptors=['0', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75'])
+[16521.090903] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33493360, total_mem_pref=33221050031, total_available_mem=272336489)
+[16521.090963] dom0 qmemman.systemstate[41979]: dom 0 is below pref, allowing balance
+[16521.090983] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2092378250 pref=2094393830 last_target=2092378250
+[16521.091012] dom0 qmemman.systemstate[41979]: stat: dom '66' act=760500820 pref=490158489 last_target=760500820
+[16521.091029] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3388415235 pref=3391679283 last_target=3388415235
+[16521.091044] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3376658752 pref=3379911475 last_target=3376658752
+[16521.091058] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3395825543 pref=3399096729 last_target=3395825543
+[16521.091071] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3389165310 pref=3392430080 last_target=3389165310
+[16521.091084] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3393421050 pref=3396689920 last_target=3393421050
+[16521.091097] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3418833140 pref=3422126489 last_target=3418833140
+[16521.091110] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3427461654 pref=3430763315 last_target=3427461654
+[16521.091124] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3390745253 pref=3394011545 last_target=3390745253
+[16521.091136] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3426488153 pref=3429788876 last_target=3426488153
+[16521.091155] dom0 qmemman.systemstate[41979]: stat: xenfree=85922160 memset_reqs=[('66', 493682488), ('0', 2109451497), ('67', 3416063798), ('68', 3404211385), ('69', 3423534572), ('70', 3416819993), ('71', 3421110459), ('72', 3446729904), ('73', 3455428825), ('74', 3418412828), ('75', 3454447380)]
+[16521.091187] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 493682488
+[16521.091929] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2109451497
+[16521.092118] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3416063798
+[16521.193512] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3404211385
+[16521.193888] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3423534572
+[16521.194224] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3416819993
+[16521.194945] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3421110459
+[16521.195837] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3446729904
+[16521.196048] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3455428825
+[16521.300662] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3418412828
+[16521.301506] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3454447380
+[16541.435619] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33493391, total_mem_pref=33314628066, total_available_mem=178758454)
+[16541.435792] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16541.435853] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2109451497 pref=2094393830 last_target=2109451497
+[16541.435900] dom0 qmemman.systemstate[41979]: stat: dom '66' act=493682488 pref=583736524 last_target=493682488
+[16541.435950] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3416063798 pref=3391679283 last_target=3416063798
+[16541.435994] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3404211385 pref=3379911475 last_target=3404211385
+[16541.436073] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3423534572 pref=3399096729 last_target=3423534572
+[16541.436112] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3416819993 pref=3392430080 last_target=3416819993
+[16541.436148] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3421110459 pref=3396689920 last_target=3421110459
+[16541.436185] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3446729904 pref=3422126489 last_target=3446729904
+[16541.436222] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3455428825 pref=3430763315 last_target=3455428825
+[16541.436258] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3418412828 pref=3394011545 last_target=3418412828
+[16541.436294] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3454447380 pref=3429788876 last_target=3454447380
+[16541.436364] dom0 qmemman.systemstate[41979]: stat: xenfree=85922191 memset_reqs=[('0', 2103526222), ('67', 3406468357), ('68', 3394649237), ('69', 3413918146), ('70', 3407222428), ('71', 3411500842), ('72', 3437048325), ('73', 3445722811), ('74', 3408810789), ('75', 3444744123), ('66', 586281848)]
+[16541.436463] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2103526222
+[16541.437025] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3406468357
+[16541.437716] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3394649237
+[16541.438319] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3413918146
+[16541.439113] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3407222428
+[16541.439771] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3411500842
+[16541.440531] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3437048325
+[16541.441493] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3445722811
+[16541.442237] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3408810789
+[16541.443631] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3444744123
+[16541.445255] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 586281848
+[16541.535376] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33493456, total_mem_pref=33418919599, total_available_mem=74466985)
+[16541.535532] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16541.535589] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2103526222 pref=2094393830 last_target=2103526222
+[16541.535631] dom0 qmemman.systemstate[41979]: stat: dom '66' act=586281848 pref=688028057 last_target=586281848
+[16541.535670] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3406468357 pref=3391679283 last_target=3406468357
+[16541.535706] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3394649237 pref=3379911475 last_target=3394649237
+[16541.535741] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3413918146 pref=3399096729 last_target=3413918146
+[16541.535777] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3407222428 pref=3392430080 last_target=3407222428
+[16541.535812] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3411500842 pref=3396689920 last_target=3411500842
+[16541.535846] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3437048325 pref=3422126489 last_target=3437048325
+[16541.535893] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3445722811 pref=3430763315 last_target=3445722811
+[16541.535924] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3408810789 pref=3394011545 last_target=3408810789
+[16541.535956] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3444744123 pref=3429788876 last_target=3444744123
+[16541.536027] dom0 qmemman.systemstate[41979]: stat: xenfree=85922256 memset_reqs=[('0', 2096961682), ('67', 3395837685), ('68', 3384055449), ('69', 3403264225), ('70', 3396589402), ('71', 3400854465), ('72', 3426322221), ('73', 3434969636), ('74', 3398172806), ('75', 3433994002), ('66', 688871620)]
+[16541.536111] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2096961682
+[16541.536555] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3395837685
+[16541.537312] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3384055449
+[16541.538327] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3403264225
+[16541.538983] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3396589402
+[16541.539698] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3400854465
+[16541.540548] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3426322221
+[16541.541254] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3434969636
+[16541.541816] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3398172806
+[16541.542689] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3433994002
+[16541.543843] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 688871620
+[16541.636463] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493391, total_mem_pref_acceptors=847308800, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16541.636596] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16541.636662] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2096961682 pref=2094393830 last_target=2096961682
+[16541.636714] dom0 qmemman.systemstate[41979]: stat: dom '66' act=688871620 pref=847308800 last_target=688871620
+[16541.636760] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3395837685 pref=3391679283 last_target=3395837685
+[16541.636804] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3384055449 pref=3379911475 last_target=3384055449
+[16541.636846] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3403264225 pref=3399096729 last_target=3403264225
+[16541.636888] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3396589402 pref=3392430080 last_target=3396589402
+[16541.636928] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3400854465 pref=3396689920 last_target=3400854465
+[16541.636967] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3426322221 pref=3422126489 last_target=3426322221
+[16541.637049] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3434969636 pref=3430763315 last_target=3434969636
+[16541.637097] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3398172806 pref=3394011545 last_target=3398172806
+[16541.637136] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3433994002 pref=3429788876 last_target=3433994002
+[16541.637183] dom0 qmemman.systemstate[41979]: stat: xenfree=85922191 memset_reqs=[('66', 721642645)]
+[16541.637278] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 721642645
+[16541.737259] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=945721753, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16541.834469] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1110439116, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16541.936645] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1229810483, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16542.036268] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1341599334, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16542.136389] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1463318937, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16542.236639] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1620368588, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16542.338084] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1775107276, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16542.441542] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1898072883, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16547.450388] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=976332, total_mem_pref_acceptors=1655501619, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16547.550846] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=976332, total_mem_pref=33219862601, total_available_mem=273777949)
+[16547.550948] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2096961682 pref=2094393830 last_target=2096961682
+[16547.550980] dom0 qmemman.systemstate[41979]: stat: dom '66' act=721642645 pref=488971059 last_target=721642645
+[16547.551049] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3395837685 pref=3391679283 last_target=3395837685
+[16547.551079] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3384055449 pref=3379911475 last_target=3384055449
+[16547.551102] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3403264225 pref=3399096729 last_target=3403264225
+[16547.551127] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3396589402 pref=3392430080 last_target=3396589402
+[16547.551151] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3400854465 pref=3396689920 last_target=3400854465
+[16547.551174] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3426322221 pref=3422126489 last_target=3426322221
+[16547.551196] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3434969636 pref=3430763315 last_target=3434969636
+[16547.551220] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3398172806 pref=3394011545 last_target=3398172806
+[16547.551243] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3433994002 pref=3429788876 last_target=3433994002
+[16547.551276] dom0 qmemman.systemstate[41979]: stat: xenfree=53405132 memset_reqs=[('66', 492507860), ('0', 2109542898), ('67', 3416211814), ('68', 3404358887), ('69', 3423682911), ('70', 3416968041), ('71', 3421258693), ('72', 3446879249), ('73', 3455578546), ('74', 3418560945), ('75', 3454597059)]
+[16547.551331] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 492507860
+[16547.551851] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2109542898
+[16547.653447] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3416211814
+[16547.653769] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3404358887
+[16547.654060] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3423682911
+[16547.654734] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3416968041
+[16547.655109] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3421258693
+[16547.655407] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3446879249
+[16547.760419] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3455578546
+[16547.761283] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3418560945
+[16547.762305] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3454597059
+[16567.794121] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33241712, total_mem_pref=33314303254, total_available_mem=179085361)
+[16567.794296] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16567.794357] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2109542898 pref=2094393830 last_target=2109542898
+[16567.794404] dom0 qmemman.systemstate[41979]: stat: dom '66' act=492507860 pref=583411712 last_target=492507860
+[16567.794447] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3416211814 pref=3391679283 last_target=3416211814
+[16567.794487] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3404358887 pref=3379911475 last_target=3404358887
+[16567.794525] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3423682911 pref=3399096729 last_target=3423682911
+[16567.794563] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3416968041 pref=3392430080 last_target=3416968041
+[16567.794601] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3421258693 pref=3396689920 last_target=3421258693
+[16567.794639] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3446879249 pref=3422126489 last_target=3446879249
+[16567.794676] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3455578546 pref=3430763315 last_target=3455578546
+[16567.794714] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3418560945 pref=3394011545 last_target=3418560945
+[16567.794752] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3454597059 pref=3429788876 last_target=3454597059
+[16567.794803] dom0 qmemman.systemstate[41979]: stat: xenfree=85670512 memset_reqs=[('0', 2103546863), ('67', 3406501783), ('68', 3394682547), ('69', 3413951645), ('70', 3407255861), ('71', 3411534318), ('72', 3437082051), ('73', 3445756622), ('74', 3408844238), ('75', 3444777925), ('66', 585961369)]
+[16567.794896] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2103546863
+[16567.795449] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3406501783
+[16567.796467] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3394682547
+[16567.797630] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3413951645
+[16567.798563] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3407255861
+[16567.799544] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3411534318
+[16567.800458] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3437082051
+[16567.802606] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3445756622
+[16567.803343] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3408844238
+[16567.804991] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3444777925
+[16567.805740] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 585961369
+[16567.893303] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=33491393, total_mem_pref=33435266735, total_available_mem=58119880)
+[16567.893461] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16567.893518] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2103546863 pref=2094393830 last_target=2103546863
+[16567.893563] dom0 qmemman.systemstate[41979]: stat: dom '66' act=585961369 pref=704375193 last_target=585961369
+[16567.893602] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3406501783 pref=3391679283 last_target=3406501783
+[16567.893639] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3394682547 pref=3379911475 last_target=3394682547
+[16567.893675] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3413951645 pref=3399096729 last_target=3413951645
+[16567.893710] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3407255861 pref=3392430080 last_target=3407255861
+[16567.893744] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3411534318 pref=3396689920 last_target=3411534318
+[16567.893777] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3437082051 pref=3422126489 last_target=3437082051
+[16567.893811] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3445756622 pref=3430763315 last_target=3445756622
+[16567.893845] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3408844238 pref=3394011545 last_target=3408844238
+[16567.893879] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3444777925 pref=3429788876 last_target=3444777925
+[16567.893929] dom0 qmemman.systemstate[41979]: stat: xenfree=85920193 memset_reqs=[('0', 2095936439), ('67', 3394177398), ('68', 3382400923), ('69', 3401600308), ('70', 3394928748), ('71', 3399191726), ('72', 3424647030), ('73', 3433290217), ('74', 3396511378), ('75', 3432315061), ('66', 704893995)]
+[16567.894036] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2095936439
+[16567.894523] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3394177398
+[16567.896270] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3382400923
+[16567.897215] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3401600308
+[16567.899361] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3394928748
+[16567.900241] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3399191726
+[16567.900766] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3424647030
+[16567.901233] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3433290217
+[16567.901972] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3396511378
+[16567.902456] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3432315061
+[16567.904289] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 704893995
+[16567.995414] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=33493361, total_mem_pref_acceptors=846259814, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16567.995541] dom0 qmemman.systemstate[41979]: dom 66 is below pref, allowing balance
+[16567.995603] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2095936439 pref=2094393830 last_target=2095936439
+[16567.995652] dom0 qmemman.systemstate[41979]: stat: dom '66' act=704893995 pref=846259814 last_target=704893995
+[16567.995698] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3394177398 pref=3391679283 last_target=3394177398
+[16567.995740] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3382400923 pref=3379911475 last_target=3382400923
+[16567.995781] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3401600308 pref=3399096729 last_target=3401600308
+[16567.995822] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3394928748 pref=3392430080 last_target=3394928748
+[16567.995862] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3399191726 pref=3396689920 last_target=3399191726
+[16567.995903] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3424647030 pref=3422126489 last_target=3424647030
+[16567.995944] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3433290217 pref=3430763315 last_target=3433290217
+[16567.995984] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3396511378 pref=3394011545 last_target=3396511378
+[16567.996079] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3432315061 pref=3429788876 last_target=3432315061
+[16567.996126] dom0 qmemman.systemstate[41979]: stat: xenfree=85922161 memset_reqs=[('66', 737648968)]
+[16567.996217] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 737648968
+[16568.096719] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=969252044, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.194859] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1124784128, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.294989] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1285694259, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.395544] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1410315878, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.495727] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1540629708, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.595880] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1695549440, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.696460] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1824771686, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16568.799774] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1898520166, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16573.809914] dom0 qmemman.daemon.algo[41979]: balance_when_low_on_mem(xen_free_mem=992227, total_mem_pref_acceptors=1440523468, donors=['0', '67', '68', '69', '70', '71', '72', '73', '74', '75'], acceptors=['66'])
+[16573.909789] dom0 qmemman.daemon.algo[41979]: balance_when_enough_mem(xen_free_mem=992227, total_mem_pref=33220011695, total_available_mem=273628728)
+[16573.909935] dom0 qmemman.systemstate[41979]: stat: dom '0' act=2095936439 pref=2094393830 last_target=2095936439
+[16573.909981] dom0 qmemman.systemstate[41979]: stat: dom '66' act=737648968 pref=489120153 last_target=737648968
+[16573.910046] dom0 qmemman.systemstate[41979]: stat: dom '67' act=3394177398 pref=3391679283 last_target=3394177398
+[16573.910084] dom0 qmemman.systemstate[41979]: stat: dom '68' act=3382400923 pref=3379911475 last_target=3382400923
+[16573.910119] dom0 qmemman.systemstate[41979]: stat: dom '69' act=3401600308 pref=3399096729 last_target=3401600308
+[16573.910154] dom0 qmemman.systemstate[41979]: stat: dom '70' act=3394928748 pref=3392430080 last_target=3394928748
+[16573.910186] dom0 qmemman.systemstate[41979]: stat: dom '71' act=3399191726 pref=3396689920 last_target=3399191726
+[16573.910218] dom0 qmemman.systemstate[41979]: stat: dom '72' act=3424647030 pref=3422126489 last_target=3424647030
+[16573.910249] dom0 qmemman.systemstate[41979]: stat: dom '73' act=3433290217 pref=3430763315 last_target=3433290217
+[16573.910279] dom0 qmemman.systemstate[41979]: stat: dom '74' act=3396511378 pref=3394011545 last_target=3396511378
+[16573.910308] dom0 qmemman.systemstate[41979]: stat: dom '75' act=3432315061 pref=3429788876 last_target=3432315061
+[16573.910352] dom0 qmemman.systemstate[41979]: stat: xenfree=53421027 memset_reqs=[('66', 492655820), ('0', 2109533422), ('67', 3416196468), ('68', 3404343595), ('69', 3423667532), ('70', 3416952693), ('71', 3421243325), ('72', 3446863766), ('73', 3455563024), ('74', 3418545589), ('75', 3454581541)]
+[16573.910428] dom0 qmemman.systemstate[41979]: mem-set domain 66 to 492655820
+[16573.911121] dom0 qmemman.systemstate[41979]: mem-set domain 0 to 2109533422
+[16574.012666] dom0 qmemman.systemstate[41979]: mem-set domain 67 to 3416196468
+[16574.013016] dom0 qmemman.systemstate[41979]: mem-set domain 68 to 3404343595
+[16574.013231] dom0 qmemman.systemstate[41979]: mem-set domain 69 to 3423667532
+[16574.014043] dom0 qmemman.systemstate[41979]: mem-set domain 70 to 3416952693
+[16574.014293] dom0 qmemman.systemstate[41979]: mem-set domain 71 to 3421243325
+[16574.015615] dom0 qmemman.systemstate[41979]: mem-set domain 72 to 3446863766
+[16574.119672] dom0 qmemman.systemstate[41979]: mem-set domain 73 to 3455563024
+[16574.120666] dom0 qmemman.systemstate[41979]: mem-set domain 74 to 3418545589
+[16574.121727] dom0 qmemman.systemstate[41979]: mem-set domain 75 to 3454581541

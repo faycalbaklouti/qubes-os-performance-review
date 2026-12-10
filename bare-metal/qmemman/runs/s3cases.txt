@@ -1,0 +1,83 @@
+== pauses of 0.4 s or more while the grower grew
+s3A-1-stock repeat 3: pause 0.62 s from +0.77 s; the balance before it was applied (its request shrank 1 qubes and moved 124 MiB; the grower's mem-set came 0.00 s after it); grower reports during the pause: 6
+s3A-3-stock repeat 4: pause 0.51 s from +0.66 s; the balance before it was applied (its request shrank 10 qubes and moved 416 MiB; the grower's mem-set came not in the pause); grower reports during the pause: 5
+s3B-3-stock repeat 1: pause 0.51 s from +0.55 s; the balance before it was applied (its request shrank 10 qubes and moved 401 MiB; the grower's mem-set came not in the pause); grower reports during the pause: 5
+s3C-4-patched repeat 3: pause 17.91 s from +0.55 s; the balance before it applied nothing (its request shrank 0 qubes and moved 0 MiB; the grower's mem-set came not in the pause); grower reports during the pause: 1
+s3C-4-patched repeat 3: pause 1.00 s from +18.46 s; the balance before it applied nothing (its request shrank 0 qubes and moved 0 MiB; the grower's mem-set came not in the pause); grower reports during the pause: 1
+== first low-memory decision per repeat
+level A patched dropped: 5
+level A patched applied: 11
+level A stock   dropped: 4
+level A stock   applied: 12
+level B patched dropped: 2
+level B patched applied: 6
+level B stock   dropped: 3
+level B stock   applied: 5
+level C patched dropped: 2
+level C patched applied: 6
+level C stock   dropped: 2
+level C stock   applied: 6
+s3A-1-stock repeat 1: first low-memory decision applied at +2.59 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-1-stock repeat 2: first low-memory decision applied at +2.69 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-1-stock repeat 3: first low-memory decision applied at +2.56 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-1-stock repeat 4: first low-memory decision dropped at +2.71 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-2-patched repeat 1: first low-memory decision applied at +2.58 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-2-patched repeat 2: first low-memory decision applied at +2.45 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-2-patched repeat 3: first low-memory decision applied at +2.59 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-2-patched repeat 4: first low-memory decision dropped at +2.60 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-3-stock repeat 1: first low-memory decision dropped at +2.77 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-3-stock repeat 2: first low-memory decision applied at +2.54 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-3-stock repeat 3: first low-memory decision applied at +2.61 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-3-stock repeat 4: first low-memory decision applied at +2.67 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-4-patched repeat 1: first low-memory decision applied at +2.71 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-4-patched repeat 2: first low-memory decision dropped at +2.69 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-4-patched repeat 3: first low-memory decision dropped at +2.74 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A-4-patched repeat 4: first low-memory decision dropped at +2.72 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-1-patched repeat 1: first low-memory decision applied at +2.65 s; qubes 10 MiB or more over their preferred memory after the balance before it: 10
+s3A2-1-patched repeat 2: first low-memory decision applied at +2.67 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-1-patched repeat 3: first low-memory decision applied at +2.66 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-1-patched repeat 4: first low-memory decision applied at +2.60 s; qubes 10 MiB or more over their preferred memory after the balance before it: 10
+s3A2-2-stock repeat 1: first low-memory decision applied at +2.71 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-2-stock repeat 2: first low-memory decision applied at +2.68 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-2-stock repeat 3: first low-memory decision dropped at +2.62 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-2-stock repeat 4: first low-memory decision applied at +2.64 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-3-patched repeat 1: first low-memory decision applied at +2.67 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-3-patched repeat 2: first low-memory decision applied at +2.58 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-3-patched repeat 3: first low-memory decision dropped at +2.70 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-3-patched repeat 4: first low-memory decision applied at +2.70 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-4-stock repeat 1: first low-memory decision applied at +2.69 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-4-stock repeat 2: first low-memory decision applied at +2.67 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3A2-4-stock repeat 3: first low-memory decision dropped at +2.52 s; qubes 10 MiB or more over their preferred memory after the balance before it: 10
+s3A2-4-stock repeat 4: first low-memory decision applied at +2.62 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-1-stock repeat 1: first low-memory decision applied at +1.86 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-1-stock repeat 2: first low-memory decision dropped at +1.80 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-1-stock repeat 3: first low-memory decision applied at +1.86 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-1-stock repeat 4: first low-memory decision dropped at +1.91 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-2-patched repeat 1: first low-memory decision applied at +1.82 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-2-patched repeat 2: first low-memory decision applied at +1.79 s; qubes 10 MiB or more over their preferred memory after the balance before it: 9
+s3B-2-patched repeat 3: first low-memory decision applied at +1.90 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-2-patched repeat 4: first low-memory decision applied at +1.85 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-3-stock repeat 1: first low-memory decision applied at +1.86 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-3-stock repeat 2: first low-memory decision dropped at +1.94 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-3-stock repeat 3: first low-memory decision applied at +1.75 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-3-stock repeat 4: first low-memory decision applied at +1.77 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-4-patched repeat 1: first low-memory decision applied at +1.89 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-4-patched repeat 2: first low-memory decision dropped at +1.88 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-4-patched repeat 3: first low-memory decision applied at +1.75 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3B-4-patched repeat 4: first low-memory decision dropped at +1.91 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-1-stock repeat 1: first low-memory decision dropped at +0.51 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-1-stock repeat 2: first low-memory decision applied at +0.50 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-1-stock repeat 3: first low-memory decision applied at +0.52 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-1-stock repeat 4: first low-memory decision applied at +0.49 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-2-patched repeat 1: first low-memory decision applied at +0.51 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-2-patched repeat 2: first low-memory decision applied at +0.39 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-2-patched repeat 3: first low-memory decision dropped at +0.49 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-2-patched repeat 4: first low-memory decision applied at +0.45 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-3-stock repeat 1: first low-memory decision applied at +0.58 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-3-stock repeat 2: first low-memory decision dropped at +0.53 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-3-stock repeat 3: first low-memory decision applied at +0.51 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-3-stock repeat 4: first low-memory decision applied at +0.44 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-4-patched repeat 1: first low-memory decision applied at +0.56 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-4-patched repeat 2: first low-memory decision applied at +0.55 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0
+s3C-4-patched repeat 3: first low-memory decision dropped at +0.45 s; qubes 10 MiB or more over their preferred memory after the balance before it: 3
+s3C-4-patched repeat 4: first low-memory decision applied at +0.61 s; qubes 10 MiB or more over their preferred memory after the balance before it: 0

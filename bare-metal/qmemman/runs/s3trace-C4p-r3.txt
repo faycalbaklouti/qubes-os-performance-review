@@ -1,0 +1,138 @@
+== s3C-4-patched repeat 3 (grower domid 66), window 35.1 s
+  +  0.35 report   459 MiB
+  +  0.35 daemon balance_when_enough_mem(xen_free_mem=33241870, total_mem_pref=33357018
+  +  0.35 daemon stat: xenfree=85670670 memset_reqs=[('0', 2100853148), ('67', 34021395
+  +  0.36 target   582 MiB
+  +  0.45 report   559 MiB
+  +  0.45 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  +  0.55 report   610 MiB
+  +  0.55 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 18.46 report   667 MiB
+  + 18.46 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 19.47 report   703 MiB
+  + 19.47 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 19.57 report   872 MiB
+  + 19.57 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 19.67 report   994 MiB
+  + 19.67 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 19.77 report  1120 MiB
+  + 19.77 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 19.87 report  1246 MiB
+  + 19.87 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 19.97 report  1369 MiB
+  + 19.97 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 20.07 report  1393 MiB
+  + 20.07 daemon balance_when_low_on_mem(xen_free_mem=33491394, total_mem_pref_acceptor
+  + 25.08 report   360 MiB
+  + 25.08 daemon balance_when_enough_mem(xen_free_mem=33491394, total_mem_pref=33222306
+  + 25.08 daemon stat: xenfree=85920194 memset_reqs=[('66', 494929455), ('0', 210937170
+  + 25.08 target   456 MiB
+  + 25.19 daemon Xen free = 275003963 too small to satisfy assignments! assigned_but_un
+  grower allocation every 0.5 s (MiB) and its last report:
+    +  0.0 alloc   455  reported -
+    +  0.5 alloc   583  reported 559
+    +  1.0 alloc   583  reported 610
+    +  1.6 alloc   583  reported 610
+    +  2.1 alloc   583  reported 610
+    +  2.6 alloc   583  reported 610
+    +  3.1 alloc   583  reported 610
+    +  3.6 alloc   583  reported 610
+    +  4.1 alloc   583  reported 610
+    +  4.6 alloc   583  reported 610
+    +  5.1 alloc   583  reported 610
+    +  5.6 alloc   583  reported 610
+    +  6.1 alloc   583  reported 610
+    +  6.6 alloc   583  reported 610
+    +  7.1 alloc   583  reported 610
+    +  7.6 alloc   583  reported 610
+    +  8.1 alloc   583  reported 610
+    +  8.6 alloc   583  reported 610
+    +  9.1 alloc   583  reported 610
+    +  9.6 alloc   583  reported 610
+    + 10.1 alloc   583  reported 610
+    + 10.6 alloc   583  reported 610
+    + 11.1 alloc   583  reported 610
+    + 11.6 alloc   583  reported 610
+    + 12.1 alloc   583  reported 610
+    + 12.6 alloc   583  reported 610
+    + 13.1 alloc   583  reported 610
+    + 13.6 alloc   583  reported 610
+    + 14.1 alloc   583  reported 610
+    + 14.6 alloc   583  reported 610
+    + 15.1 alloc   583  reported 610
+    + 15.6 alloc   583  reported 610
+    + 16.1 alloc   583  reported 610
+    + 16.6 alloc   583  reported 610
+    + 17.1 alloc   583  reported 610
+    + 17.6 alloc   583  reported 610
+    + 18.1 alloc   583  reported 610
+    + 18.6 alloc   583  reported 667
+    + 19.1 alloc   583  reported 667
+    + 19.6 alloc   583  reported 872
+    + 20.1 alloc   583  reported 1393
+    + 20.6 alloc   583  reported 1393
+    + 21.1 alloc   583  reported 1393
+    + 21.7 alloc   583  reported 1393
+    + 22.2 alloc   583  reported 1393
+    + 22.7 alloc   583  reported 1393
+    + 23.2 alloc   583  reported 1393
+    + 23.7 alloc   583  reported 1393
+    + 24.2 alloc   583  reported 1393
+    + 24.7 alloc   583  reported 1393
+    + 25.2 alloc   456  reported 360
+    + 25.7 alloc   456  reported 360
+    + 26.2 alloc   456  reported 360
+    + 26.7 alloc   456  reported 360
+    + 27.2 alloc   456  reported 360
+    + 27.7 alloc   456  reported 360
+    + 28.2 alloc   456  reported 360
+    + 28.7 alloc   456  reported 360
+    + 29.2 alloc   456  reported 360
+    + 29.8 alloc   456  reported 360
+    + 30.3 alloc   456  reported 360
+    + 30.8 alloc   456  reported 360
+    + 31.3 alloc   456  reported 360
+    + 31.8 alloc   456  reported 360
+    + 32.3 alloc   456  reported 360
+    + 32.8 alloc   456  reported 360
+    + 33.3 alloc   456  reported 360
+    + 33.8 alloc   456  reported 360
+    + 34.3 alloc   456  reported 360
+    + 34.8 alloc   456  reported 360
+  guest sampler (s after start: MemFree SwapFree MiB, pswpin pswpout, balloon ticks):
+    + -0.1    129   1286     40338  6856197  14409
+    +  0.9      1   1286     40342  6856197  14414
+    +  1.9      1   1286     40342  6856197  14414
+    +  2.9      1   1286     40342  6856197  14414
+    +  3.9      1   1286     40342  6856197  14414
+    +  4.9      1   1286     40342  6856197  14414
+    +  5.9      1   1286     40342  6856197  14414
+    +  6.9      1   1286     40342  6856197  14414
+    +  7.9      1   1286     40342  6856197  14414
+    +  8.9      1   1286     40342  6856197  14414
+    +  9.9      1   1286     40342  6856197  14414
+    + 10.9      1   1286     40342  6856197  14414
+    + 11.9      1   1286     40342  6856197  14414
+    + 12.9      1   1286     40342  6856197  14414
+    + 13.9      1   1286     40342  6856197  14414
+    + 14.9      1   1286     40342  6856197  14414
+    + 15.9      1   1286     40342  6856197  14414
+    + 16.9      1   1286     40342  6856197  14414
+    + 17.9      1   1286     40342  6856197  14414
+    + 18.9      1   1231     40406  6870271  14414
+    + 19.9      9    610     40532  7029390  14414
+    + 20.9      3    507     40542  7055731  14414
+    + 21.9      3    507     40542  7055731  14414
+    + 22.9      3    507     40542  7055731  14414
+    + 23.9      3    507     40542  7055731  14414
+    + 24.9      3    507     40542  7055731  14414
+    + 25.9    131   1285     41293  7056237  14421
+    + 26.9    131   1285     41293  7056237  14421
+    + 27.9    131   1285     41293  7056237  14421
+    + 28.9    131   1285     41293  7056237  14421
+    + 29.9    131   1285     41293  7056237  14421
+    + 30.9    133   1285     41294  7056237  14421
+    + 31.9    133   1285     41294  7056237  14421
+    + 32.9    133   1285     41294  7056237  14421
+    + 33.9    133   1285     41294  7056237  14421
+    + 34.9    133   1285     41294  7056237  14421

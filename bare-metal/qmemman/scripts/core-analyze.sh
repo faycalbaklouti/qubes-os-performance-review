@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-R=/srv/qubes-lab/runs/perf2-bm-20261210/qmemman
+R=<lab-run>/qmemman
 cd $R
 W="s1w1-stock s1w2-patched s1w3-stock s2w1-stock s2w2-patched s2w3-stock"
 bash kit2/fetch.sh $W guest-core

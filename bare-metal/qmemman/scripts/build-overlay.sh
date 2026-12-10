@@ -1,6 +1,6 @@
 
 set -u
-R=/srv/qubes-lab/runs/perf2-bm-20261210/qmemman
+R=<lab-run>/qmemman
 B=$R/overlay-build; rm -rf "$B"; mkdir -p "$B/installed" "$B/patched"
 cd "$B"
 # copy out dom0's installed package (no __pycache__)

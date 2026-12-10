@@ -1,0 +1,188 @@
+daemon config from the journal: MIN_PREFMEM=200000000 DOM0_MEM_BOOST=350000000 CACHE_FACTOR=1.3
+
+== 1. update-check calls (qubes.NotifyUpdates) in dom0's journal, the qubes' boot times and uptimes
+boot times (dom0 wall clock), s after the first: g +0.0, h1 +6.1, h2 +12.4, h3 +18.4, h4 +24.7, h5 +30.9, h6 +36.9, h7 +43.1, h8 +49.6, h9 +56.2; gaps 6.0-6.6 s
+  g   call at mono 14029.1 (uptime 307 s; s3A-1-stock, 0.9 s after the last scored window): use 358 MiB before, rising from 0.5 s before the call to 513 MiB (+154 MiB; rise began: s3A-1-stock, 0.5 s after the last scored window); first report after the call none within 5 s
+  h1  call at mono 14035.2 (uptime 307 s; s3A-1-stock, 7.0 s after the last scored window): use 2244 MiB before, rising from 0.5 s before the call to 2391 MiB (+147 MiB; rise began: s3A-1-stock, 6.6 s after the last scored window); first report after the call none within 5 s
+  h2  call at mono 14041.6 (uptime 307 s; s3A-2-patched, 17.3 s before repeat 1): use 2242 MiB before, rising from 0.6 s before the call to 2388 MiB (+147 MiB; rise began: s3A-2-patched, 17.9 s before repeat 1); first report after the call none within 5 s
+  h3  call at mono 14047.4 (uptime 307 s; s3A-2-patched, 11.5 s before repeat 1): use 2243 MiB before, rising from 0.6 s before the call to 2401 MiB (+157 MiB; rise began: s3A-2-patched, 12.0 s before repeat 1); first report after the call none within 5 s
+  h4  call at mono 14053.9 (uptime 307 s; s3A-2-patched, 5.0 s before repeat 1): use 2244 MiB before, rising from 0.6 s before the call to 2377 MiB (+132 MiB; rise began: s3A-2-patched, 5.6 s before repeat 1); first report after the call none within 5 s
+  h5  call at mono 14060.0 (uptime 307 s; s3A-2-patched, inside the scored window of repeat 1 (+1.1 s)): use 2246 MiB before, rising from 0.8 s before the call to 2390 MiB (+144 MiB; rise began: s3A-2-patched, inside the scored window of repeat 1 (+0.4 s)); first report after the call 2245 MiB at +0.1 s
+  h6  call at mono 14065.9 (uptime 307 s; s3A-2-patched, inside the scored window of repeat 1 (+7.0 s)): use 2257 MiB before, rising from 0.5 s before the call to 2420 MiB (+163 MiB; rise began: s3A-2-patched, inside the scored window of repeat 1 (+6.6 s)); first report after the call 2406 MiB at +2.1 s
+  h7  call at mono 14072.3 (uptime 307 s; s3A-2-patched, inside the scored window of repeat 1 (+13.4 s)): use 2261 MiB before, rising from 1.1 s before the call to 2455 MiB (+194 MiB; rise began: s3A-2-patched, inside the scored window of repeat 1 (+12.3 s)); first report after the call 2440 MiB at +0.8 s
+  h8  call at mono 14078.7 (uptime 307 s; s3A-2-patched, 9.0 s before repeat 2): use 2272 MiB before, rising from 0.4 s before the call to 2402 MiB (+130 MiB; rise began: s3A-2-patched, 9.4 s before repeat 2); first report after the call none within 5 s
+  h9  call at mono 14086.3 (uptime 308 s; s3A-2-patched, 1.4 s before repeat 2): use 2249 MiB before, rising from 0.6 s before the call to 2402 MiB (+152 MiB; rise began: s3A-2-patched, 2.0 s before repeat 2); first report after the call 2314 MiB at +0.1 s
+call spacing 5.8-7.6 s; uptime at the call 307-308 s; rise 130-194 MiB, beginning 0.4-1.1 s before the call; fall after the call 13-145 MiB
+  s3A-2-patched repeat 2, end of the ramp (+3.00 s): h8 reported 2363 MiB, +90 MiB against its use before the check and +102 MiB against its lowest report in the run
+  s3A-2-patched repeat 2, end of the ramp (+3.00 s): h9 reported 2314 MiB, +64 MiB against its use before the check and +65 MiB against its lowest report in the run
+
+== 2. the daemon's spare memory (total_available_mem of its last enough-memory line) before each growth
+level A: 2902-3224 MiB (line 20.1 s old at most); lowest: 2902 (s3A-2-patched r2); second lowest: 3045 (s3A-1-stock r3)
+level B: 2013-2120 MiB (line 20.0 s old at most); lowest: 2013 (s3B-3-stock r3); second lowest: 2020 (s3B-3-stock r4)
+level C: 259-268 MiB (line 20.1 s old at most); lowest: 259 (s3C-4-patched r4); second lowest: 260 (s3C-4-patched r3)
+before repeat 1 of each level A run: s3A-1-stock 3096, s3A-2-patched 3121, s3A-3-stock 3147, s3A-4-patched 3207, s3A2-1-patched 3157, s3A2-2-stock 3162, s3A2-3-patched 3189, s3A2-4-stock 3131
+series A  stock  : 3045-3163 MiB before its growths
+series A  patched: 2902-3207 MiB before its growths
+series A2 stock  : 3110-3204 MiB before its growths
+series A2 patched: 3149-3224 MiB before its growths
+
+== 3. level A by series: repeats with a qube below demand, time below demand, swap-out
+series A  stock   8 repeats: 2 below demand, 1.30 qube-s, swap-out 886 MiB, deepest 352 MiB
+series A  patched 8 repeats: 1 below demand, 5.47 qube-s, swap-out 277 MiB, deepest 121 MiB
+series A2 stock   8 repeats: 0 below demand, 0.00 qube-s, swap-out 8 MiB, deepest 0 MiB
+series A2 patched 8 repeats: 0 below demand, 0.00 qube-s, swap-out 95 MiB, deepest 0 MiB
+
+== 4. the first low-memory line against the growing qube's shortfall (0.1 s samples)
+  s3A-1-stock r3: first low-memory line +2.56 s; shortfall +1.19 to +1.79 s, up to 352 MiB
+  s3A-2-patched r2: first low-memory line +2.45 s; shortfall +0.44 to +0.54 s, up to 62 MiB; +3.17 to +8.34 s, up to 121 MiB
+  s3A-3-stock r4: first low-memory line +2.67 s; shortfall +1.05 to +1.56 s, up to 314 MiB
+level A patched: shortfall began -2.01--2.01 s after the first low-memory line (repeats with a shortfall: 1); earliest: s3A-2-patched r2 -2.01
+level A stock  : shortfall began -1.62--1.37 s after the first low-memory line (repeats with a shortfall: 2); earliest: s3A-3-stock r4 -1.62, s3A-1-stock r3 -1.37
+level B patched: shortfall began +0.50-+0.64 s after the first low-memory line (repeats with a shortfall: 8); earliest: s3B-2-patched r4 +0.50, s3B-4-patched r4 +0.52
+level B stock  : shortfall began -1.05-+0.58 s after the first low-memory line (repeats with a shortfall: 8); earliest: s3B-3-stock r1 -1.05, s3B-1-stock r2 +0.52
+level C patched: shortfall began +0.11-+0.19 s after the first low-memory line (repeats with a shortfall: 8); earliest: s3C-4-patched r2 +0.11, s3C-4-patched r1 +0.12
+level C stock  : shortfall began -0.09-+0.20 s after the first low-memory line (repeats with a shortfall: 8); earliest: s3C-3-stock r1 -0.09, s3C-3-stock r2 +0.10
+
+== 5. level C: the grower's first two reports, the first balance and the donor line, the first low-memory decision
+  s3C-1-stock r1: grower reports 431.1, 555.4 MiB | first balance (enough, +0.31 s): holders 9 over the line, highest +4008.9 KiB from it | enough-memory lines before the first low one: 2; next spare 5427945 bytes | first low-memory decision +0.51 s dropped | grower's grant in the first applied one -
+  s3C-1-stock r2: grower reports 427.2, 505.3 MiB | first balance (enough, +0.30 s): holders 9 over the line, highest +4513.0 KiB from it | enough-memory lines before the first low one: 2; next spare 73753462 bytes | first low-memory decision +0.50 s applied | grower's grant in the first applied one 31.25 MiB
+  s3C-1-stock r3: grower reports 427.9, 504.1 MiB | first balance (enough, +0.32 s): holders 9 over the line, highest +4415.3 KiB from it | enough-memory lines before the first low one: 2; next spare 75350870 bytes | first low-memory decision +0.52 s applied | grower's grant in the first applied one 31.25 MiB
+  s3C-1-stock r4: grower reports 467.4, 590.2 MiB | first balance (enough, +0.40 s): holders 0 over the line, highest -1013.5 KiB from it | enough-memory lines before the first low one: 1 | first low-memory decision +0.49 s applied | grower's grant in the first applied one 31.30 MiB
+  s3C-2-patched r1: grower reports 394.9, 492.2 MiB | first balance (enough, +0.31 s): holders 9 over the line, highest +9003.9 KiB from it | enough-memory lines before the first low one: 2; next spare 91499059 bytes | first low-memory decision +0.51 s applied | grower's grant in the first applied one 31.27 MiB
+  s3C-2-patched r2: grower reports 379.1, 489.5 MiB | first balance (enough, +0.19 s): holders 9 over the line, highest +11143.8 KiB from it | enough-memory lines before the first low one: 2; next spare 95265654 bytes | first low-memory decision +0.39 s applied | grower's grant in the first applied one 31.27 MiB
+  s3C-2-patched r3: grower reports 429.8, 558.5 MiB | first balance (enough, +0.29 s): holders 9 over the line, highest +4154.5 KiB from it | enough-memory lines before the first low one: 2; next spare 1165819 bytes | first low-memory decision +0.49 s dropped | grower's grant in the first applied one -
+  s3C-2-patched r4: grower reports 400.3, 495.2 MiB | first balance (enough, +0.25 s): holders 9 over the line, highest +8212.9 KiB from it | enough-memory lines before the first low one: 2; next spare 87406185 bytes | first low-memory decision +0.45 s applied | grower's grant in the first applied one 31.27 MiB
+  s3C-3-stock r1: grower reports 376.9, 495.1 MiB | first balance (enough, +0.39 s): holders 9 over the line, highest +11488.3 KiB from it | enough-memory lines before the first low one: 2; next spare 87622415 bytes | first low-memory decision +0.58 s applied | grower's grant in the first applied one 31.26 MiB
+  s3C-3-stock r2: grower reports 460.1, 558.4 MiB | first balance (enough, +0.33 s): holders 0 over the line, highest -16.1 KiB from it | enough-memory lines before the first low one: 2; next spare 1261602 bytes | first low-memory decision +0.53 s dropped | grower's grant in the first applied one -
+  s3C-3-stock r3: grower reports 428.2, 504.7 MiB | first balance (enough, +0.31 s): holders 9 over the line, highest +4368.9 KiB from it | enough-memory lines before the first low one: 2; next spare 74466985 bytes | first low-memory decision +0.51 s applied | grower's grant in the first applied one 31.25 MiB
+  s3C-3-stock r4: grower reports 428.0, 516.7 MiB | first balance (enough, +0.24 s): holders 9 over the line, highest +4401.9 KiB from it | enough-memory lines before the first low one: 2; next spare 58119880 bytes | first low-memory decision +0.44 s applied | grower's grant in the first applied one 31.24 MiB
+  s3C-4-patched r1: grower reports 428.6, 505.4 MiB | first balance (enough, +0.35 s): holders 9 over the line, highest +4361.5 KiB from it | enough-memory lines before the first low one: 2; next spare 73602406 bytes | first low-memory decision +0.56 s applied | grower's grant in the first applied one 31.25 MiB
+  s3C-4-patched r2: grower reports 428.4, 523.9 MiB | first balance (enough, +0.35 s): holders 9 over the line, highest +4344.3 KiB from it | enough-memory lines before the first low one: 2; next spare 48380821 bytes | first low-memory decision +0.55 s applied | grower's grant in the first applied one 31.23 MiB
+  s3C-4-patched r3: grower reports 459.3, 559.7 MiB | first balance (enough, +0.35 s): holders 3 over the line, highest +92.8 KiB from it | enough-memory lines before the first low one: 1 | first low-memory decision +0.45 s dropped | grower's grant in the first applied one -
+  s3C-4-patched r4: grower reports 392.7, 495.4 MiB | first balance (enough, +0.41 s): holders 9 over the line, highest +9274.1 KiB from it | enough-memory lines before the first low one: 2; next spare 87193257 bytes | first low-memory decision +0.61 s applied | grower's grant in the first applied one 31.26 MiB
+grower's grant in the first applied low-memory balance, level C: 31.2-31.3 MiB (12 repeats)
+s3C-4-patched r3: sample at +0.44 s after the balance at +0.35 s: Xen allocation minus target, KiB: dom0 -16386, g -16330, h1 -16330, h2 -16330, h3 -16332, h4 -16329, h5 -16330, h6 -16331, h7 -16332, h8 -16331, h9 -16329
+the same at rest, 0.05 s before the growth (targets of the last balance, 20.0 s earlier), KiB: dom0 -16386, g -16329, h1 -16330, h2 -16332, h3 -16330, h4 -16329, h5 -16331, h6 -16330, h7 -16329, h8 -16328, h9 -16330
+
+== 6. low-memory decisions: stock's rule and the PR's rule on the same input
+(applied decisions: exact, from the logged request; dropped ones: the request rebuilt from the last applied balance, later mem-sets, reports and 0.1 s samples)
+level A patched {'n': 134, 'applied': 17, 'agree': 131, 'pr_only': 3, 'stock_only': 0}
+level A stock   {'n': 126, 'applied': 12, 'agree': 117, 'pr_only': 9, 'stock_only': 0}
+level B patched {'n': 135, 'applied': 10, 'agree': 133, 'pr_only': 2, 'stock_only': 0}
+level B stock   {'n': 141, 'applied': 5, 'agree': 141, 'pr_only': 0, 'stock_only': 0}
+level C patched {'n': 79, 'applied': 6, 'agree': 79, 'pr_only': 0, 'stock_only': 0}
+level C stock   {'n': 77, 'applied': 6, 'agree': 77, 'pr_only': 0, 'stock_only': 0}
+all runs: {'n': 692, 'applied': 56, 'agree': 678, 'pr_only': 14, 'stock_only': 0}; rebuilt decisions where a holder or dom0 reported since the last applied balance: 636
+decisions where the arm's own rule does not give the logged outcome: 0 []
+decisions where the two rules differ:
+  s3A2-1-patched r1 +2.65 s: applied; stock's value 136.2 MiB, PR's value 208.5 MiB (moved 104.3, net -104.3), urgent False; request: h1-11.6 h2-11.5 h3-11.6 h4-11.6 h5-11.6 h6-11.7 h7-11.6 h8-11.6 h9-11.6
+  s3A2-1-patched r1 +2.85 s: applied; stock's value 122.9 MiB, PR's value 184.3 MiB (moved 92.1, net -92.1), urgent False; request: h1-10.2 h2-10.2 h3-10.2 h4-10.2 h5-10.2 h6-10.3 h7-10.2 h8-10.3 h9-10.2
+  s3A2-1-patched r4 +2.60 s: applied; stock's value 122.4 MiB, PR's value 180.9 MiB (moved 90.5, net -90.5), urgent False; request: h1-10.0 h2-10.0 h3-10.0 h4-10.0 h5-10.0 h6-10.1 h7-10.0 h8-10.1 h9-10.1
+  s3A2-4-stock r3 +2.52 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +2.62 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +2.72 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +2.82 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +2.92 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +3.02 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +3.12 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +3.22 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3A2-4-stock r3 +8.23 s: dropped (rebuilt); stock's value 134.0 MiB, PR's value 204.1 MiB (moved 102.1, net -102.1), urgent False; request: h1-11.3 h2-11.3 h3-11.3 h4-11.3 h5-11.3 h6-11.3 h7-11.3 h8-11.4 h9-11.5
+  s3B-2-patched r2 +1.79 s: applied; stock's value 132.0 MiB, PR's value 200.1 MiB (moved 100.1, net -100.1), urgent False; request: h1-11.1 h2-11.1 h3-11.1 h4-11.1 h5-11.1 h6-11.1 h7-11.1 h8-11.2 h9-11.1
+  s3B-2-patched r2 +1.99 s: applied; stock's value 122.9 MiB, PR's value 184.4 MiB (moved 92.2, net -92.2), urgent False; request: h1-10.2 h2-10.2 h3-10.2 h4-10.2 h5-10.2 h6-10.3 h7-10.3 h8-10.3 h9-10.2
+
+== 7. enough-memory decisions of the patched daemon inside the scored windows, levels B and C
+  dropped: s3B-2-patched r1 +9.86 s (after), 1.32 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +9.86 s (after), 1.33 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +9.86 s (after), 1.33 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +9.87 s (after), 1.34 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +9.88 s (after), 1.34 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +13.08 s (after), 4.55 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +14.43 s (after), 0.89 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +15.67 s (after), 2.13 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r1 +15.69 s (after), 2.15 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r2 +9.83 s (after), 1.32 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r2 +9.83 s (after), 1.32 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r2 +9.84 s (after), 1.33 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r2 +9.85 s (after), 1.34 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r2 +13.63 s (after), 0.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r2 +14.55 s (after), 1.04 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r3 +8.83 s (after), 0.32 s after the last applied balance; the grower's report changed -1297 MiB since then
+  dropped: s3B-2-patched r3 +8.84 s (after), 0.32 s after the last applied balance; the grower's report changed -1297 MiB since then
+  dropped: s3B-2-patched r3 +9.96 s (after), 1.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r3 +9.96 s (after), 1.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r3 +9.97 s (after), 1.13 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r3 +10.05 s (after), 1.21 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r3 +15.56 s (after), 1.71 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r3 +17.45 s (after), 3.61 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r4 +8.69 s (after), 0.22 s after the last applied balance; the grower's report changed -1427 MiB since then
+  dropped: s3B-2-patched r4 +8.70 s (after), 0.23 s after the last applied balance; the grower's report changed -1427 MiB since then
+  dropped: s3B-2-patched r4 +14.81 s (after), 1.33 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r4 +14.90 s (after), 1.42 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-2-patched r4 +18.48 s (after), 5.00 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r1 +8.82 s (after), 0.31 s after the last applied balance; the grower's report changed -1191 MiB since then
+  dropped: s3B-4-patched r1 +8.82 s (after), 0.31 s after the last applied balance; the grower's report changed -1191 MiB since then
+  dropped: s3B-4-patched r1 +9.94 s (after), 1.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r1 +9.94 s (after), 1.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r1 +9.95 s (after), 1.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r1 +13.91 s (after), 0.08 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r1 +15.76 s (after), 1.93 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r1 +17.19 s (after), 3.36 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r2 +9.62 s (after), 1.12 s after the last applied balance; the grower's report changed -308 MiB since then
+  dropped: s3B-4-patched r2 +9.62 s (after), 1.12 s after the last applied balance; the grower's report changed -308 MiB since then
+  dropped: s3B-4-patched r2 +9.62 s (after), 1.12 s after the last applied balance; the grower's report changed -308 MiB since then
+  dropped: s3B-4-patched r2 +9.65 s (after), 1.15 s after the last applied balance; the grower's report changed -308 MiB since then
+  dropped: s3B-4-patched r2 +13.16 s (after), 4.66 s after the last applied balance; the grower's report changed -308 MiB since then
+  dropped: s3B-4-patched r2 +13.81 s (after), 0.31 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r2 +14.13 s (after), 0.63 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +8.78 s (after), 0.41 s after the last applied balance; the grower's report changed -1036 MiB since then
+  dropped: s3B-4-patched r3 +9.70 s (after), 0.92 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +9.70 s (after), 0.92 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +9.71 s (after), 0.92 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +9.71 s (after), 0.92 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +13.24 s (after), 4.46 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +13.91 s (after), 0.12 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +13.91 s (after), 0.13 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +13.92 s (after), 0.13 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r3 +16.40 s (after), 2.61 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r4 +0.45 s (ramp), 0.02 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r4 +8.43 s (hold), 6.62 s after the last applied balance; the grower's report changed -4 MiB since then
+  dropped: s3B-4-patched r4 +9.86 s (after), 1.33 s after the last applied balance; the grower's report changed -133 MiB since then
+  dropped: s3B-4-patched r4 +9.86 s (after), 1.34 s after the last applied balance; the grower's report changed -133 MiB since then
+  dropped: s3B-4-patched r4 +9.87 s (after), 1.34 s after the last applied balance; the grower's report changed -133 MiB since then
+  dropped: s3B-4-patched r4 +9.96 s (after), 1.43 s after the last applied balance; the grower's report changed -133 MiB since then
+  dropped: s3B-4-patched r4 +12.79 s (after), 4.26 s after the last applied balance; the grower's report changed -133 MiB since then
+  dropped: s3B-4-patched r4 +13.77 s (after), 0.24 s after the last applied balance; the grower's report changed +0 MiB since then
+  dropped: s3B-4-patched r4 +14.44 s (after), 0.91 s after the last applied balance; the grower's report changed +0 MiB since then
+level B patched: 205 enough-memory decisions in the windows ({'ramp': 124, 'hold': 9, 'after': 72}), 143 applied
+  dropped: s3C-2-patched r3 +6.42 s (after), 0.12 s after the last applied balance; the grower's report changed -98 MiB since then
+level C patched: 25 enough-memory decisions in the windows ({'ramp': 15, 'hold': 4, 'after': 6}), 24 applied
+
+== 8. reports from the other qubes per repeat (scored window), dom0 and the holders
+level A stock  : dom0 and holders 7-16, holders only 7-14
+level A patched: dom0 and holders 8-28, holders only 7-27
+level B stock  : dom0 and holders 4-13, holders only 4-11
+level B patched: dom0 and holders 2-10, holders only 2-10
+level C stock  : dom0 and holders 0-0, holders only 0-0
+level C patched: dom0 and holders 0-0, holders only 0-0
+
+== 9. level B: the holders' preferred memory minus their used memory (preferred / CACHE_FACTOR, which is how pref_mem() computes it for a qube), at the last applied balance before the first low-memory line
+level B: 6314-6337 MiB over 16 repeats; where a holder's last report is in the run (48 cases), preferred / 1.3 differs from it by at most 0 KiB
+
+== 10. s3A2-4-stock r3: low-memory decisions, applied balances, the grower's peak allocation against its use
+low-memory lines at +2.52, +2.62, +2.72, +2.82, +2.92, +3.02, +3.12, +3.22, +8.23 s, applied 0; applied balances between the first one and the end of the hold: 1; end of the hold +8.74 s; summary peak alloc 3466 / peak use 3438 MiB, pswpout 0 pages
+
+== 11. permutation tests on the per-repeat and per-run sums (two-sided, patched minus stock)
+level A time below demand stock 1.30, patched 5.47 | repeats (16+16, 200000 shuffles) p=1.000 | runs (4+4, exact) p=1.000
+level A deepest shortfall stock 666.00, patched 121.00 | repeats (16+16, 200000 shuffles) p=0.483 | runs (4+4, exact) p=0.429
+level A swap-out          stock 893.34, patched 371.64 | repeats (16+16, 200000 shuffles) p=0.471 | runs (4+4, exact) p=0.429
+level A repeats with any shortfall: stock 2 of 16, patched 1 of 16, Fisher p=1.00
+level B time below demand stock 49.51, patched 48.67 | repeats (8+8, exact) p=0.427 | runs (2+2, exact) p=0.667
+level B deepest shortfall stock 7841.00, patched 7713.00 | repeats (8+8, exact) p=0.575 | runs (2+2, exact) p=0.667
+level B swap-out          stock 7892.73, patched 7749.82 | repeats (8+8, exact) p=0.535 | runs (2+2, exact) p=0.667
+level B repeats with any shortfall: stock 8 of 8, patched 8 of 8, Fisher p=1.00
+level C time below demand stock 46.26, patched 65.14 | repeats (8+8, exact) p=0.330 | runs (2+2, exact) p=0.667
+level C deepest shortfall stock 5739.00, patched 5864.00 | repeats (8+8, exact) p=0.372 | runs (2+2, exact) p=0.333
+level C swap-out          stock 5588.81, patched 5665.47 | repeats (8+8, exact) p=0.586 | runs (2+2, exact) p=0.667
+level C repeats with any shortfall: stock 8 of 8, patched 8 of 8, Fisher p=1.00
+level C growths that stalled (allocation over 2 s): stock 0 of 8, patched 1 of 8, Fisher p=1.00
+low-memory lines in all 16 runs: 692

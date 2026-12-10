@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-R=/srv/qubes-lab/runs/perf2-bm-20261210/qmemman
+R=<lab-run>/qmemman
 cd $R
 A="s9-stock s9-patched s5-patched s5-stock s7-stock s7-patched s2-patched s2-stock"
 bash kit2/fetch.sh $A

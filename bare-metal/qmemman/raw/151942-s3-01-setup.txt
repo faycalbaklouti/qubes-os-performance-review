@@ -1,0 +1,51 @@
+# 2026-12-10T15:19:42Z d0run s3-01-setup script_sha256=6eb71d0cf95a88b43ada41404a859a4a2166eec8debdf8db5b7187e12cb9ed77
+== overlay sha256
+5e638f387f7d10b8759c38a403edbc3db9eaa8c3b126c28866fe7400200a39dc  qubes/qmemman/systemstate.py
+ba21c619a69f708e3c0b8243ccb73a9d23d55d4b9065dbbc7a2f003047d0edb9  qubes/tools/qmemmand.py
+5047b67a2f78d4dc48c84fe180cec5db9e6d3fc953eaf88dadc1e9a0731f4d2f  qubes/tests/qmemman.py
+== diff -rq installed vs overlay (only the 3 patched files expected)
+Files /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py and /root/perf2bm-qm/overlay/qubes/qmemman/systemstate.py differ
+Files /usr/lib/python3.13/site-packages/qubes/tests/qmemman.py and /root/perf2bm-qm/overlay/qubes/tests/qmemman.py differ
+Files /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py and /root/perf2bm-qm/overlay/qubes/tools/qmemmand.py differ
+== installed files
+2694ab8b837045a038716bbc3dca8ce84f60a12da1cb95104fecd6f153417d2e  /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py
+40f62ce8487919270a17f9fb61186e5a146ee2b67332cb2600fc57d0aaf32111  /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py
+bdac04466fc0a4ff46f9153b844128672f267d7471f7efc43fc31c911da5cd94  /usr/bin/qmemmand
+e4c5ac91428e20c528ad91cd81a37e61e0471126628b917e27fd2b2a2e4863df  /etc/qubes/qmemman.conf
+/root/perf2bm-qm/overlay/qubes/qmemman/systemstate.py 5
+/usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py False
+17c17
+< log-level = 30
+---
+> log-level = 20
+282ece3c0ddf5fc5daa5360436d3ddfbf2ba31f536725321ab9b388c899267d1  /root/perf2bm-qm/qmemman-info.conf
+perf2bm-qm-g memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h1 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h2 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h3 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h4 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h5 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h6 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h7 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h8 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+perf2bm-qm-h9 memory=400 maxmem=4000 vcpus=2 virt_mode=pvh netvm=
+qvm-start: rc=0 secs=62.835
+perf2bm-qm-g 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h1 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h2 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h3 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h4 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h5 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h6 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h7 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h8 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+perf2bm-qm-h9 4373535b97af e15cf433477e ffcc081db5e8 qsamp=active
+== does qvm-prefs maxmem reach a running qube? (perf2bm-qm-g)
+before: maxmem=4000 hotplug-max=4096000 static-max=2861977
+set rc=0
+after: maxmem=8000 hotplug-max=4096000 static-max=2853814
+reset rc=0 maxmem=4000
+dom0 perf2bm-qm-g perf2bm-qm-h1 perf2bm-qm-h2 perf2bm-qm-h3 perf2bm-qm-h4 perf2bm-qm-h5 perf2bm-qm-h6 perf2bm-qm-h7 perf2bm-qm-h8 perf2bm-qm-h9 
+total_memory           : 32658
+free_memory            : 265
+# rc=0 end=2026-12-10T15:21:19Z

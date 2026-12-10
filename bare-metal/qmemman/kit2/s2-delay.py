@@ -3,7 +3,7 @@
 
 import re
 from pathlib import Path
-R = Path("/srv/qubes-lab/runs/perf2-bm-20261210/qmemman/runs")
+R = Path("./runs")
 MRE = re.compile(r"^MARK (\S+) mono=([\d.]+)")
 for run in ["s2-patched", "s2-stock"]:
     d = R/run

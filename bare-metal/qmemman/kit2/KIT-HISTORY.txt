@@ -52,3 +52,35 @@ Review round 2 (after the report; analysis only, on the AWS copies, no new data)
   core-extra.py (new): Xen CPU time of the 10 qubes from the xl list snapshots, and applied balances whose written
     targets differ from the requested ones. Output: runs/core-extra.txt.
   Both follow the second review's method (its "Addendum a") and were written after the data was seen.
+
+Scenario 3 (follow-up session on the host, 15:19-16:14 UTC, after both review rounds):
+  scen.sh: the recorder's sample interval can be set with REC_S (default 1 s, as before); phaseS3.sh uses 0.1 s.
+  New, written before the runs: hold.py (a holder qube allocates and keeps N MiB), calib.py (sets the held amount for
+    a target spare memory), setup-s3.sh (overlay, 10 qubes, live-maxmem check), act-s3.sh (4 growths of 3 GiB with
+    grow3g.py), phaseS3.sh (one level, the arms in the given order), s3an.py (scores per repeat; checked on s2-stock
+    and s2-patched before the runs), s3sum.py (spreads per level and arm).
+  New for level C, written after levels A and B were seen: grow.py (allocate MIB at RATE MiB/s, hold 5 s), act-s3c.sh
+    (4 growths of 1 GiB); phaseS3.sh takes the action script from ACT.
+  Changed after the data was seen: s3an.py gained grower_peak_alloc_MiB, grower_peak_demand_MiB and
+    longest_pause_in_ramp_s, and reads alloc_s as well as alloc_3GiB_s; s3sum.py pools comma-joined levels, prints
+    those fields, and says "not collected" when the guest logs are missing (it printed "all zero" before).
+  New, written after the data was seen: s3contam.py (logins and cron inside runs), s3cases.py (pauses while the
+    grower grew; the first low-memory decision per repeat), s3detail.py (the domains' state at the switch to the
+    low-memory path), s3trace.py (one repeat's timeline), s3replay.py (one logged low-memory decision through the
+    installed algo.py and both versions' significance checks).
+  s3cases.py, first version: counted the shrunk qubes from mem-set lines within 50 ms of the balance and so missed
+    sets made after a wait inside the balance; it now reads the balance's request list from its stat: line.
+
+Scenario 3 review round (after two reviews of the scenario 3 section; analysis only, no new runs):
+  s3contam.py: also lists qrexec calls from the qubes (such as the guests' update check, qubes.NotifyUpdates), reads
+    each run's journal-all.txt from the run's start instead of only between the armed and action_end marks, and says
+    where each event falls (before the daemon was armed, before a repeat, inside a scored window, after the last one).
+    runs/s3contam.txt was regenerated: it now also shows 10 update-check calls (2 in s3A-1-stock, 8 in s3A-2-patched)
+    and the level A launch login, 1.3 s before the first daemon was armed.
+  s3review.py (new, written after both reviews and the data were seen): independent checks, from the raw files, of
+    the numbers the reviews brought in. Low-memory decisions are scored with both versions' rules, from the logged
+    request when the decision was applied and from a request rebuilt from the last applied balance when it was not.
+    Output: runs/s3review.txt.
+  fs3lib.py, fs3_replay.py (new, taken unchanged from the review of the scenario 3 section): an exact replay of all
+    2591 daemon decisions through the installed algo.py and both versions' systemstate.py. Re-run on the lane's files
+    they give runs/fs3_replay.out and runs/fs3_replay.jsonl, byte for byte the reviewer's outputs.

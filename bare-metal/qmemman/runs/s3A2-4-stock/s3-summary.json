@@ -1,0 +1,106 @@
+{
+ "run": "s3A2-4-stock",
+ "repeats": [
+  {
+   "i": 1,
+   "low_mem_lines": 7,
+   "enough_mem_lines": 38,
+   "balances": 32,
+   "target_writes": 342,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0,
+   "below_demand_max_MiB": 0,
+   "below_demand_MiB_s": 0,
+   "below_demand_by_qube": {},
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 3566,
+   "grower_peak_demand_MiB": 3437,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "0",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  },
+  {
+   "i": 2,
+   "low_mem_lines": 8,
+   "enough_mem_lines": 39,
+   "balances": 35,
+   "target_writes": 375,
+   "warnings": [],
+   "too_small_lines": 2,
+   "below_demand_qube_s": 0,
+   "below_demand_max_MiB": 0,
+   "below_demand_MiB_s": 0,
+   "below_demand_by_qube": {},
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 3572,
+   "grower_peak_demand_MiB": 3438,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "0",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  },
+  {
+   "i": 3,
+   "low_mem_lines": 9,
+   "enough_mem_lines": 36,
+   "balances": 27,
+   "target_writes": 299,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0,
+   "below_demand_max_MiB": 0,
+   "below_demand_MiB_s": 0,
+   "below_demand_by_qube": {},
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 3466,
+   "grower_peak_demand_MiB": 3438,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "0",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  },
+  {
+   "i": 4,
+   "low_mem_lines": 8,
+   "enough_mem_lines": 45,
+   "balances": 34,
+   "target_writes": 364,
+   "warnings": [],
+   "too_small_lines": 0,
+   "below_demand_qube_s": 0,
+   "below_demand_max_MiB": 0,
+   "below_demand_MiB_s": 0,
+   "below_demand_by_qube": {},
+   "longest_pause_in_ramp_s": 0.1,
+   "grower_peak_alloc_MiB": 3565,
+   "grower_peak_demand_MiB": 3438,
+   "grower": {
+    "pswpin": "0",
+    "pswpout": "0",
+    "oom_kill": "0",
+    "py_rc": "0",
+    "dmesg_oom_lines": "0",
+    "alloc_s": "3.000"
+   }
+  }
+ ],
+ "run_low_mem_lines": 32,
+ "run_balances": 133,
+ "run_target_writes": 1433,
+ "run_warnings": [],
+ "sample_interval_s": 0.101
+}

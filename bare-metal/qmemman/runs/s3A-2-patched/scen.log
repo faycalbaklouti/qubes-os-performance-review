@@ -1,0 +1,18 @@
+scen start epoch=1796916320 mono=14038.453702 name=s3A-2-patched kind=patched conf=/root/perf2bm-qm/qmemman-info.conf action=act-s3.sh 4
+stopped perf2bm-qmd-s3A-1-stock.service
+Running as unit: perf2bm-qmd-s3A-2-patched.service; invocation ID: 3ef02049db0e4bf6b7b5718e53602614
+arm=s3A-2-patched kind=patched rc=0 pid=38383 active=active stock_service=inactive mono=14038.83
+environ: PYTHONPATH=/root/perf2bm-qm/overlay
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-qm/qmemman-info.conf 
+MARK armed mono=14038.854266 wall=1796916320.611656184 
+MARK grow_begin_1 mono=14058.901725 wall=1796916340.659127317 
+MARK grow_end_1 mono=14067.676156 wall=1796916349.433785687 alloc_3GiB_s=3.000 memavail_before_kB=197984 memavail_after_kB=91612 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_2 mono=14087.701166 wall=1796916369.458557096 
+MARK grow_end_2 mono=14096.497457 wall=1796916378.255013310 alloc_3GiB_s=3.000 memavail_before_kB=186804 memavail_after_kB=65660 pswpin=219 pswpout=36943 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_3 mono=14116.523271 wall=1796916398.280754316 
+MARK grow_end_3 mono=14125.346105 wall=1796916407.106067806 alloc_3GiB_s=3.000 memavail_before_kB=196536 memavail_after_kB=86492 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+MARK grow_begin_4 mono=14145.385295 wall=1796916427.142802567 
+MARK grow_end_4 mono=14154.158531 wall=1796916435.916249893 alloc_3GiB_s=3.000 memavail_before_kB=193236 memavail_after_kB=152040 pswpin=0 pswpout=797 oom_kill=0 py_rc=0 dmesg_oom_lines=0
+action rc=0
+MARK action_end mono=14174.226081 wall=1796916455.983525592 cpu: ticks=111 CPUUsageNSec=1119672000
+scen end mono=14174.414895

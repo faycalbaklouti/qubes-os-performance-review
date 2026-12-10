@@ -1,0 +1,74 @@
+# 2026-12-10T15:46:16Z d0run s3-05-checks script_sha256=7921c6ed413e0f8ad90f45a030bc1eba4718e7de904bf0865cfd8f41af73297b
+== grower swap
+MemTotal:         451724 kB
+SwapTotal:       1396728 kB
+SwapFree:        1338568 kB
+/dev/xvdc1 partition 1024M  212K  -2
+/dev/zram0 partition  340M 56.6M 100
+== systemstate.py mem_max source
+140:                "", self.get_xs_path(domid, "hotplug-max")
+142:            static_max = self.xs.read("", self.get_xs_path(domid, "static-max"))
+144:                dom.mem_max = int(hotplug_max) * 1024
+147:                dom.mem_max = int(static_max) * 1024
+150:                dom.mem_max = self.all_phys_mem
+152:                #   dom.mem_max = domain['maxmem_kb']*1024
+155:                # the only possible case of nonexisting memory/static-max
+203:                self.get_xs_path(domid, "static-max"),
+== templatevm.py maxmem handler
+        for appvm in getattr(self, "appvms", []):
+            if appvm.property_is_default("bootmode"):
+                appvm.fire_event("property-reset:bootmode", name="bootmode")
+
+    @qubes.events.handler(
+        "property-set:default_user",
+        "property-set:kernel",
+        "property-set:kernelopts",
+        "property-set:vcpus",
+        "property-set:memory",
+        "property-set:maxmem",
+        "property-set:qrexec_timeout",
+        "property-set:shutdown_timeout",
+        "property-set:management_dispvm",
+    )
+    def on_property_set_child(self, _event, name, newvalue, oldvalue=None):
+        """Send event about default value change to child VMs
+        (which use default inherited from the template).
+
+        This handler is supposed to be set for properties using
+        `_default_with_template()` function for the default value.
+        """
+        if newvalue == oldvalue:
+            return
+
+        for vm in self.appvms:
+== qsamp header
+# perf2bm guest sampler (runs in each throwaway qube, read-only).
+# Once a second: wall mono MemTotal MemFree MemAvailable SwapTotal SwapFree (kB)
+# pswpin pswpout oom_kill (vmstat) xen-balloon kthread utime+stime ticks.
+import os
+import time
+
+OUT = "/home/user/perf2bm/qsamp.log"
+
+
+def balloon_pid():
+    for p in os.listdir("/proc"):
+        if p.isdigit():
+== collect-guest.sh
+#!/bin/bash
+# perf2bm (dom0): copy every throwaway qube's guest-sampler log into runs/guest-TAG/
+# and measure each qube's wall-clock offset against dom0 (midpoint of the qvm-run call).
+# Usage: collect-guest.sh TAG
+set -u
+Q=/root/perf2bm-qm; G=$Q/runs/guest-$1
+mkdir -p "$G"; : > "$G/offsets.txt"
+for q in $(qvm-ls --running --raw-list | grep '^perf2bm-qm-' | sort); do
+  b=$(date +%s.%N)
+  gw=$(timeout 60 qvm-run -p "$q" 'date +%s.%N' < /dev/null)
+  e=$(date +%s.%N)
+  echo "$q $(python3 -c "print('%.3f' % ($gw - ($b + $e) / 2))") call_s=$(python3 -c "print('%.3f' % ($e - $b))")" >> "$G/offsets.txt"
+  timeout 120 qvm-run -p "$q" 'cat /home/user/perf2bm/qsamp.log' < /dev/null > "$G/$q.log"
+  echo "$q lines=$(wc -l < "$G/$q.log")"
+done
+cat "$G/offsets.txt"
+# rc=0 end=2026-12-10T15:46:19Z

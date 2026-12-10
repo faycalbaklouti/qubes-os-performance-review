@@ -2,7 +2,8 @@
 
 Evidence tier: **REAL HW (bare metal, rented server)**. PR https://github.com/QubesOS/qubes-core-admin/pull/1006,
 head `221dc04dff9f18a7c0e052ba626e3f596fba3e2a` (the same patch file as the nested-lab run). Run on 2026-12-10,
-11:38-13:31 UTC. Raw files: this directory; paths below are relative to it.
+11:38-13:31 UTC; scenario 3 on the same day, 15:19-16:14 UTC. Raw files: AWS
+`./`; paths below are relative to it.
 
 ## Result in plain words
 
@@ -23,19 +24,31 @@ all, and the qube swapped out 4.9 GiB in total. A newly started qube got its mem
 report with the patched daemon. In 10 of 14 starts, the stock daemon had not set the new qube's target at all before
 the test qube shut down, about 4.5 s after that report.
 
-Every section-10 scenario that was run met its pass rule: restart while balancing, PVH and HVM starts during postponed
-balances, preloaded disposables, fast growth, an idle system and a Firefox session on a local test page, a hostile
-rising meminfo writer, and memory handout after a shutdown. Each ran once per arm. After a shutdown the patched daemon
-ran its next balance 3.7-3.9 s after the qube was released, and Xen free memory was back at its old level at the next
-1 s sample (4.3-4.6 s). The stock daemon balanced 3-5 ms after the release. The 6 s limit is the PR's own 5 s interval
-plus a margin, so meeting it only shows that the timer works.
+Every section-10 scenario of the main run met its pass rule: restart while balancing, PVH and HVM starts during
+postponed balances, preloaded disposables, fast growth, an idle system and a Firefox session on a local test page, a
+hostile rising meminfo writer, and memory handout after a shutdown. Each ran once per arm. After a shutdown the patched
+daemon ran its next balance 3.7-3.9 s after the qube was released, and Xen free memory was back at its old level at the
+next 1 s sample (4.3-4.6 s). The stock daemon balanced 3-5 ms after the release. The 6 s limit is the PR's own 5 s
+interval plus a margin, so meeting it only shows that the timer works.
 
-There was no traceback, no OOM kill and no swap-out with the patched daemon. Apart from the "Xen free ... too small"
-error line that both versions log, its only warnings about memory handling came in scenario 7, for one of three
-preloaded disposables: "slow transfer speed of 0MiB/s on the last second" from qmemmand and "Failed to set memory"
-from qubesd. The stock daemon skipped that step (shrinking a disposable before it is paused) because of its backlog.
-With the PR, one such request held the daemon's lock for 3.06 s. Scenarios 3, 6, 10 and the suspend part of 9 were
-not run (see "Not run"). No run made memory short, so this test only covers a machine with memory to spare.
+In the main run there was no traceback, no OOM kill and no swap-out with the patched daemon. Apart from the
+"Xen free ... too small" error line that both versions log, its only warnings about memory handling came in scenario
+7, for one of three preloaded disposables: "slow transfer speed of 0MiB/s on the last second" from qmemmand and
+"Failed to set memory" from qubesd. The stock daemon skipped that step (shrinking a disposable before it is paused)
+because of its backlog. With the PR, one such request held the daemon's lock for 3.06 s. Scenarios 6, 10 and the
+suspend part of 9 were not run (see "Not run").
+
+Scenario 3 (memory short) was run later, in a separate session. Holding qubes left the daemon about 3, 2 or 0.2 GiB to
+spare, and one qube then grew by 3 GiB (1 GiB at the last level) at 1 GiB/s, in 64 repeats. Both versions ran
+qmemman's low-memory path in every repeat. Where about 1 GiB of the qube's use could not be served, both left it
+equally short. At the mildest level 3 of the 32 growths fell short at all, the three that started with the least
+spare memory: two with stock (0.6-0.7 s, up to 352 MiB, while the daemon waited 0.5-0.6 s inside one balance) and
+one with the PR (5.5 s, up to 121 MiB, right after the guests' update check had raised the use of two other qubes).
+At the tightest level one of the PR's 8 growths stalled for 18 s after a low-memory decision gave the qube 1 MiB
+instead of the usual 31 MiB. Stock's code decides the same on that input, and why the qube's kernel then stalled was
+not traced. None of the four repeats traces to the PR's rate limit or to its changed significance test. The median
+time below demand per growth was the same in both arms at the two milder levels and 0.05 s apart at the tightest,
+and the run is too small to tell the versions apart. A real 8 GiB machine was not tested.
 
 Two observations concern the existing code more than the PR. With the stock daemon, four idle qubes kept reporting
 memory changes one to two times a second each, and the daemon kept balancing 4-5 times a second for the 5.5 minutes
@@ -68,7 +81,7 @@ this needs a start. The cause was not traced. Both versions log "Xen free = ... 
 - OVH dedicated server RISE-1 (rbx8): Intel Xeon E-2386G, 6 cores (Xen `smt=off`, so 6 CPUs), 32 GiB DDR4 ECC
   (Xen `total_memory` 32658 MiB), Samsung PM9A1 NVMe. Xen runs directly on the hardware: **REAL HW (bare metal,
   rented server)**. It is a server board: no GPU (dom0 X on the BMC VGA), no S3 suspend.
-- Qubes OS R4.3.2, dom0 updated on 2026-12-10 to current + security-testing (see `../README.md`): Xen 4.19.6-7.fc41
+- Qubes OS R4.3.2, dom0 updated on 2026-12-10 to current + security-testing (HOST.md): Xen 4.19.6-7.fc41
   (`xl info`: 4.19.6, built "Fri Dec 4 04:44:15 UTC 2026"), dom0 kernel 6.18.64-1.qubes.fc41, qubes-core-dom0
   4.3.53-1.fc41, qubes-core-dom0-linux 4.3.26, qubes-gui-daemon 4.3.20, qubes-utils 4.3.19, python3-xen 4.19.6-7.
   Xen command line: `dom0_mem=min:1024M dom0_mem=max:4096M ucode=scan smt=off gnttab_max_frames=2048 ...`
@@ -78,14 +91,14 @@ this needs a start. The cause was not traced. Both versions log "Xen free = ... 
   `/root/perf2bm/tplupdate.out`, checked before the first qube was created). In the qubes: qubes-core-agent 4.3.48,
   qubes-gui-agent 4.3.21, qubes-core-qrexec-vm 4.3.15, qubes-utils 4.3.19 (ships meminfo-writer), firefox 162.0,
   xen-runtime 4.21.2 (guest tools); kernel 6.18.64-1.qubes.fc41 from dom0 (`raw/*-04-qube-setup.txt`).
-- Qubes before the test run: dom0, fedora-44-xfce, default-dvm. No sys-net/sys-firewall/sys-usb (the NIC stays in dom0),
+- Qubes before the test: dom0, fedora-44-xfce, default-dvm. No sys-net/sys-firewall/sys-usb (the NIC stays in dom0),
   so the qubes have no network.
-- Other lab deviations from a stock install (see `../README.md`): no disk encryption, NetworkManager and sshd in dom0 with root
+- Other lab deviations from a stock install (HOST.md): no disk encryption, NetworkManager and sshd in dom0 with root
   key login, a generic initramfs, a serial console, and lightdm autologin of `user` (an XFCE session on the BMC VGA).
 
 ## Method (core A/B)
 
-The nested-lab method (the nested-lab A/B of 2026-12-09, its "Method" section; not in this repository) was kept, with the
+The nested-lab method ("Method" in the nested lab's `AB-RESULTS.md`) was kept, with the
 changes listed below.
 
 - Qubes: 10 throwaway AppVMs from fedora-44-xfce with the lab's prefs (memory 400 MiB, maxmem 4000 MiB, PVH,
@@ -243,7 +256,8 @@ the scenario units so that DEBUG output could not be rate-limited). The arm that
 scenarios. Scenarios 9, 5, 7 and 2 ran with the churn load still running; it was then stopped for 1, 8 and 4 (the
 "idle system"). Raw: `runs/<scenario>-<arm>/` (`scen.log` with the marks, `rec.txt`, `journal-unit.txt`,
 `journal-all.txt`, `availcmp-*.txt`), summaries `scen-summary.json` (`kit2/scenan.py`), and
-`runs/scen-checks.txt`, `runs/lag-debug-runs.txt`, `runs/backlog.txt`.
+`runs/scen-checks.txt`, `runs/lag-debug-runs.txt`, `runs/backlog.txt`. Scenario 3 was run later, in a separate session
+with its own qubes and several runs per arm; its section is the last one.
 
 | # | scenario | pass rule (section 10) | result |
 |---|---|---|---|
@@ -254,6 +268,7 @@ scenarios. Scenarios 9, 5, 7 and 2 ran with the churn load still running; it was
 | 1 | idle system, then a Firefox session on a local test page in one qube | target writes and `xen-balloon` ticks clearly below stock; no swap that stock does not have | **pass** (one window per arm, not bracketed) |
 | 8 | a qube writes a rising number to `memory/meminfo` 10 times a second | round 3: balance rate equal to scenario 1 | see below |
 | 4 | qube shutdown on a quiet system | its memory is handed out within 6 s | **pass**: next balance 3.7-3.9 s after the release, free memory back by the next 1 s sample at 4.3-4.6 s (stock: balance after 3-5 ms, back by the next sample at 0.7-1.1 s). The rule only shows that the timer works |
+| 3 | memory short: holding qubes leave about 3, 2 or 0.2 GiB to spare, then one qube grows by 3 GiB (1 GiB at the last level) at 1 GiB/s; 64 repeats, run later | not worse than stock beyond noise (the model's one exception) | not distinguishable from stock with this many runs (permutation p = 0.33 or more for every measure). Equal at level B. Level A: 3 of 32 growths fell short, the three that started with the least spare memory: stock twice (0.6-0.7 s, up to 352 MiB) and patched once (5.5 s, 121 MiB, right after the guests' update check); 1.30 against 5.47 qube-s and 893 against 372 MiB swapped out over 16 repeats. **Level C: one patched growth stalled for 18 s** (65.14 against 46.26 qube-s over 8) after a low-memory decision that stock's code makes the same way. None traces to the rate limit or the changed significance test (details below). Low-memory path entered in all 64 repeats |
 
 ### Scenario 9: restart while balancing
 
@@ -435,7 +450,7 @@ after the busy phase A; one window per arm (the plan's stock windows on both sid
   already settled, and it stayed quiet there (scenario 4 stock: 24 balances in 204 s, around the shutdowns and
   starts). Why i4-i7 react and i1-i3 do not was not traced. What was seen: in a stock core window, i4's MemTotal moved
   between 2262 and 3924 MiB and its MemTotal minus MemAvailable between 302 and 662 MiB, while i1 stayed at 252-253 MiB
-  with MemTotal between 2066 and 2478 MiB. At the end of the test run both qubes had all 32 memory blocks (128 MiB each)
+  with MemTotal between 2066 and 2478 MiB. At the end of the test both qubes had all 32 memory blocks (128 MiB each)
   online, so blocks being added and removed is not the explanation; i4 held more page cache (277 MiB against 68 MiB)
   and had a larger `min_free_kbytes` (7737 against 2350) (`raw/*-12-probe-i1-i4.txt`).
 - dom0's `cron.daily` (lvm-cleanup, qubes-dom0-updates) ran 5 s into the stock idle phase; dom0 sent no meminfo
@@ -498,20 +513,212 @@ started again. For the runs below, i7 was booted fresh right before each arm, so
   but neither of the two balances, which came at the 1st and 9th write. dom0's `cron.monthly` started in the same
   window.
 
+### Scenario 3: memory short
+
+Run in a separate session from 15:19 to 16:14 UTC, after the GUI test had restored the host. In short: both versions
+ran qmemman's low-memory path (`balance_when_low_on_mem`) in all 64 growth repeats. At level B, where about 1 GiB of
+the growing qube's use could not be served, they left it equally short. At level A, 3 of the 32 growths fell short at
+all, the three that started with the least spare memory: two with stock (0.6-0.7 s, 314-352 MiB) and one with the PR
+(5.5 s, 121 MiB), right after the guests' update check had raised the use of two holders. Over 16 repeats each that
+is 1.30 against 5.47 qube-seconds, and 893 against 372 MiB swapped out. **At level C one of the 8 patched growths
+stalled for 18 s** (65.14 against 46.26 qube-seconds over 8 repeats). None of the four repeats traces to the PR's rate
+limit or to its changed significance test (details below). Per growth, the median time below demand was the same in
+both arms at levels A and B (0 and 6.08 s) and 0.05 s apart at level C (5.77 and 5.82 s). With 4 runs per arm at
+level A and 2 at levels B and C, none of these differences can be told from chance: permutation tests give p = 0.33
+or more for every measure (`kit2/s3review.py`, `runs/s3review.txt`). The model's exception, an extra 0.6 s at most
+15 MiB over 8 runs, is far below the spread between repeats here, so this run can neither confirm nor rule it out.
+
+Setup:
+- Before the start only dom0 ran, the stock daemon and its files had their original sha256, and `check-upgrade` with
+  security-testing found nothing newer (`raw/151918-s3-00-precheck.txt`). The versions were those in "Machine and
+  versions".
+- Ten new throwaway qubes from fedora-44-xfce: the grower `g` and the holders `h1`-`h9` (PVH, 400 MiB initial memory,
+  maxmem 4000 MiB, 2 vCPUs, no network, guest sampler running). Each has 1364 MiB of swap: 340 MiB of zram, used
+  first, and 1 GiB on disk. The overlay files, the transient-unit method and the INFO log level were those of the main
+  run; there was no churn load (`raw/151942-s3-01-setup.txt`).
+- Memory was made short by holding it. Each holder allocated a fixed amount, touched every page and kept it
+  (`kit2/hold.py`). `kit2/calib.py` chose the amount so that the daemon's spare memory with the grower idle reached a
+  target. Spare memory here is `total_available_mem` as `availcmp.py` recomputes it from the daemon's inputs: what the
+  daemon can hand out before some qube drops below its preferred memory.
+
+| level | held per holder | spare memory before the runs | growth in the grower | runs, in order | repeats per arm |
+|---|---|---|---|---|---|
+| A | 1887 MiB | 3076 MiB before series A, 3139 MiB before series A2 | 3 GiB at 1 GiB/s, held 5 s (`grow3g.py`, as in scenario 2) | series A: stock, patched, stock, patched; then series A2: patched, stock, patched, stock | 16 |
+| B | 1978 MiB | 2008 MiB | the same | stock, patched, stock, patched | 8 |
+| C | 2130 MiB | 188-229 MiB | 1 GiB at 1 GiB/s, held 5 s (`grow.py`) | stock, patched, stock, patched | 8 |
+
+- Before each growth the daemon's own figure (`total_available_mem` in its last enough-memory line) was
+  2902-3224 MiB at level A (2902-3207 MiB in series A, 3110-3224 MiB in series A2), 2013-2120 MiB at level B and
+  259-268 MiB at level C (`runs/s3review.txt`).
+- Each run started the arm's daemon in a transient unit, waited 20 s, and ran 4 growths 20 s apart. The recorder
+  sampled Xen's memory of each qube every 0.1 s and logged every xenstore meminfo and target write (`kit2/phaseS3.sh`,
+  `act-s3.sh`, `act-s3c.sh`, `runs/phaseS3-*.log`). At level A the grower's peak use (3429-3445 MiB) was about what
+  qmemman could give it without taking a holder below its preferred memory; at level B about 1 GiB of it could not be
+  served that way. Level C is the closest this host gets to the model's overcommitted case: almost nothing to spare at
+  rest and 1 GiB more in 1 s. A real 8 GiB machine was not
+  tested, because limiting Xen's memory needs GRUB changes, which HOST.md forbids.
+- Each repeat is scored from its start to 10 s after its end (`kit2/s3an.py`, `runs/s3an-all.txt`; spreads per arm
+  from `kit2/s3sum.py`, `runs/s3sum.txt`):
+  - low-memory path: the daemon's `balance_when_low_on_mem(` lines;
+  - below demand: a qube counts as below demand while the used memory it last reported (meminfo-writer's figure,
+    which includes swap) is above the memory Xen gives it, summed over the 0.1 s samples. This is as close as the logs
+    come to the model's "qube-s with memory < demand". It misses shortfalls under about 50 MiB, the memory a qube's
+    kernel keeps outside its MemTotal;
+  - swap and OOM kills: the grower's `pswpin`, `pswpout` and `oom_kill` from /proc/vmstat around each growth and OOM
+    lines in its dmesg, and every qube's counters over each run from the guest samplers (`runs/guest-s3`);
+  - applied balances (`stat: xenfree=` lines), `memory/target` writes, warnings and tracebacks.
+
+| | A stock | A patched | B stock | B patched | C stock | C patched |
+|---|---|---|---|---|---|---|
+| repeats (runs) | 16 (4) | 16 (4) | 8 (2) | 8 (2) | 8 (2) | 8 (2) |
+| `balance_when_low_on_mem` lines per repeat | 7-9 | 6-15 | 16-19 | 16-18 | 9-10 | 9-10 |
+| applied balances per repeat | 26-35 | 24-28 | 18-23 | 17-22 | 3-4 | 2-4 |
+| `memory/target` writes per repeat | 276-375 | 254-308 | 168-253 | 187-226 | 23-34 | 22-44 |
+| grower's peak allocation (its peak reported use) | 3465-3648 MiB (3429-3439) | 3314-3659 MiB (3434-3445) | 2370-2536 MiB (3443-3446) | 2406-2539 MiB (3439-3445) | 625-709 MiB (1391-1395) | 583-709 MiB (1393-1397) |
+| repeats with a qube below demand | 2 of 16 | 1 of 16 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 |
+| time below demand per repeat (median) | 0-0.70 s (0) | 0-5.47 s (0) | 5.97-6.89 s (6.08) | 5.97-6.17 s (6.08) | 5.67-5.97 s (5.77) | 5.77-24.45 s (5.82) |
+| time below demand, all repeats | 1.30 qube-s | 5.47 qube-s | 49.51 qube-s | 48.67 qube-s | 46.26 qube-s | 65.14 qube-s |
+| largest shortfall per repeat | 0-352 MiB | 0-121 MiB | 908-1074 MiB | 904-1039 MiB | 686-769 MiB | 685-811 MiB |
+| grower's swap-out, all repeats (per repeat) | 893 MiB (0-445) | 372 MiB (0-144) | 7893 MiB (913-1082) | 7750 MiB (900-1046) | 5589 MiB (658-758) | 5665 MiB (660-781) |
+| grower's allocation time | 3.00 s | 3.00 s | 3.00-3.25 s | 3.00-3.06 s | 1.00-1.06 s | 1.00-1.04 s, and 19.72 s once |
+| longest pause between handled reports while the grower grew | 0.10-0.62 s | 0.12 s | 0.10-0.51 s | 0.10-0.13 s | 0.10 s | 0.10 s, and 17.9 s once |
+| OOM kills, tracebacks, warnings | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+| "Xen free ... too small" lines per repeat | 0-7 | 0-2 | 0-10 | 0-1 | 0 | 0-2 |
+
+- **Both versions entered the low-memory path in every repeat**, the path that the main run never reached. At
+  levels B and C they entered it before the growing qube fell short in 30 of 32 repeats, 0.50-0.64 s before at level
+  B and 0.10-0.20 s before at level C. The two exceptions are stock repeats: in s3B-3-stock, repeat 1, the shortfall
+  began 1.05 s earlier, during a 0.51 s wait inside one balance, and in s3C-3-stock, repeat 1, 0.09 s earlier
+  (`runs/s3review.txt`). At level A the two stock shortfalls were over before the path was entered (see below). No
+  qube had an OOM kill, the holders swapped nothing out (guest samplers), and neither daemon logged a traceback or a
+  warning other than the "Xen free ... too small" line both versions have.
+- **Level B: equal.** About 0.9-1.1 GiB of the grower's use could not be served, and both versions left it short by
+  the same amount. The time is the same by design: it is set by the 5 s hold. The memory was on the host: the nine
+  holders' preferred memory, 1.3 times their reported use, was 6.2 GiB above that use. Neither version takes a qube
+  below its preferred memory, so the shortfall comes from that rule, which the PR does not change.
+- **What the code says about the low-memory path.** The rate limit cannot act there: `postpone_balance()` returns
+  False when `total_available_mem <= 0`, and `algo.balance()` takes `balance_when_low_on_mem()` on that same
+  condition. A low-memory request is still applied only if it is urgent or significant, and the PR changed the
+  significance test (`abs(total_mem_change)` in place of `abs(xenfree - XEN_FREE_MEM_LEFT)`). Replayed on the daemon's
+  own state, the two tests agree on 678 of the 692 low-memory decisions of the 16 runs (`runs/s3review.txt`: the 56
+  applied decisions from their logged requests, the 636 dropped ones rebuilt; an independent exact replay written for
+  the review of this section, kept unchanged as `kit2/fs3_replay.py`, gives the same counts in `runs/fs3_replay.out`).
+  In the other 14 the PR's test applies a request that only takes the donors' excess back, and stock's drops it (see
+  level C below). So equal outcomes at levels B and C are a measured result, not something the code guarantees.
+- **Level A: one patched repeat fell short, right after the guests' update check.** In s3A-2-patched, repeat 2, the
+  grower's allocation stopped at 3314 MiB, 121 MiB under its use, for the whole 5 s hold, and it swapped out 144 MiB.
+  The daemon handled every report within 0.12 s while the grower grew. When the daemon switched to the low-memory
+  path, h8 and h9 had reported more used memory than in five other repeats checked (preferred memory 3071 and 3007
+  MiB, against 2910-2944 MiB; their swap was the same), so the other qubes held 170-330 MiB more and the grower's
+  share stopped lower (`kit2/s3detail.py`, `runs/s3detail.txt`). The cause is the template's update check, which runs
+  5 minutes after a qube boots (`qubes-update-check.timer`, `OnBootSec=5min`) and reports to dom0 with a
+  `qubes.NotifyUpdates` call. The ten qubes had been booted 6.0-6.6 s apart, and dom0's journal shows their calls
+  5.8-7.6 s apart, at an uptime of 307-308 s (`runs/s3contam.txt`, `runs/s3review.txt`): g and h1 after the last
+  scored window of s3A-1-stock, h2-h4 before repeat 1 of s3A-2-patched, h5-h7 inside the scored window of its repeat
+  1, and h8 and h9 9.0 and 1.4 s before its repeat 2 began. In the last 0.4-1.1 s before each call the qube's reported
+  use rose by 130-194 MiB. When the daemon switched to the low-memory path in repeat 2, h1-h7 were back within 6 MiB
+  of their use before the check, and h8 and h9 were still 90 and 64 MiB above it. The daemon's spare memory before
+  that repeat was 2902 MiB, the lowest of the 32 level A repeats (the others: 3045-3224 MiB). No other run had such a
+  call. Most of the 5.47 s below demand came in the hold, after the switch to the low-memory path at +2.45 s (+3.17 to
+  +8.34 s, up to 121 MiB); 0.2 s came in the ramp at +0.44 s (up to 62 MiB), while the daemon was handling every
+  report within 0.12 s. So this repeat did not face the same pressure as the others, and its shortfall says nothing
+  about either version.
+- **Level A: two stock repeats fell short, during a wait inside one balance.** In s3A-1-stock, repeat 3, and
+  s3A-3-stock, repeat 4, the stock daemon spent 0.62 and 0.51 s inside one balance, in the loop of `do_balance()` that
+  waits for enough free Xen memory before it sets the next target (tries of 0.1 s), while the grower sent 5-6 reports
+  that had to wait. The grower fell 314-352 MiB behind its use for 0.6-0.7 s and swapped out 401-445 MiB. Stock spent
+  0.5 s or more in that loop during a growth in 3 of its 32 repeats, the patched daemon in none (`kit2/s3cases.py`,
+  `runs/s3cases.txt`). The loop is the same code in both versions. Both shortfalls were over before the daemon entered
+  the low-memory path: +1.19 to +1.79 s and +1.05 to +1.56 s, against the first low-memory line at +2.56 and +2.67 s
+  (`runs/s3review.txt`).
+- **Level A as a whole.** The three repeats that fell short are the three that started with the least spare memory
+  (2902, 3045 and 3089 MiB; the other 29 had 3096-3224 MiB), and all three came in series A, which ran stock first.
+  Series A2, with the PR first, had no shortfall in either arm and swapped out 8 MiB with stock and 95 MiB with the
+  PR over 8 repeats each. By time below demand the PR's arm is behind (5.47 against 1.30 qube-seconds), by the deepest
+  shortfall and by swap-out stock is (352 against 121 MiB, 893 against 372 MiB). None of the three differences can be
+  told from chance (p = 0.43-1.0). The number of applied balances differs as the PR intends: a median of 26 per
+  repeat with the PR against 31.5.
+- **Level C: one patched growth stalled.** The other 7 patched repeats equal stock's 8 (5.77-5.87 s below demand and
+  685-741 MiB short, against 5.67-5.97 s and 686-769 MiB). In s3C-4-patched, repeat 3, the growth stalled: the grower
+  needed 19.7 s instead of about 1 s to allocate its 1 GiB and was below demand for 24.5 s (`kit2/s3trace.py`,
+  `runs/s3trace-C4p-r3.txt`):
+  - At +0.35 s a balance raised the grower to 583 MiB and left three holders 10.07-10.09 MiB above their preferred
+    memory, just over the 10 MiB line at which `balance_when_low_on_mem()` counts a qube as a donor.
+  - At +0.45 and +0.55 s the daemon took the low-memory path. That function takes each donor's excess off the memory
+    it gives to the qubes that need memory (`squeezed_mem -= avail` in `algo.py`), so the grower's share fell from
+    31.3 MiB to 1.1 MiB. A request that small is not applied by either version, and nothing was applied.
+  - The grower then sat at 583 MiB with 1 MiB free for 18 s, sent no memory report and swapped nothing. Then it
+    swapped out about 780 MiB within 2 s and finished. Why its kernel stalled instead of swapping at once was not
+    traced.
+  - Neither the PR's rate limit nor its changed significance test played a part. The balance at +0.35 s was urgent
+    (the grower was below its preferred memory), and stock applies such a balance too. At the next 0.1 s sample every
+    domain's allocation had reached its new target (the recorder's figure is 16 MiB under the target for every
+    domain, as at rest). A replay of the logged state through the installed `algo.py` and both versions' checks
+    (`kit2/s3replay.py`, `runs/s3replay.txt`) rejects the request at +0.45 s in both versions: 63.3 MiB by stock's
+    test and 60.5 MiB by the PR's, against 150 MiB, and not urgent (1.1 MiB for a qube below its preferred memory,
+    against 15 MiB). All ten low-memory decisions of this repeat come out the same in both versions
+    (`runs/s3review.txt`).
+  - In s3C-1-stock, repeat 4, the grower's first report was 467 MiB, 8 MiB more than in the stalled repeat. The first
+    balance left every holder under the line (the highest 1.0 MiB under it), the grower got 31.3 MiB, and the replay
+    accepts that request in both versions.
+  - The first low-memory decision of a growth was dropped equally often in both arms, in 9 of 32 repeats each. Holders
+    were over the donor line at that decision in five repeats (`runs/s3cases.txt`). In three, all patched
+    (s3A2-1-patched repeats 1 and 4, s3B-2-patched repeat 2), all nine holders were over it. The request then only
+    takes their excess back (90-104 MiB), and the patched daemon applied it. Stock's significance test drops such a
+    request (122-136 MiB against its 150 MiB threshold). That happened in s3A2-4-stock, repeat 3: nine holders over
+    the line, and the request dropped nine times in a row, from +2.5 s until the hold ended. The grower's allocation
+    peaked 28 MiB above its use there, and it did not swap. In the stalled repeat three holders were over the line,
+    the request moved 31 MiB, and both tests drop it. Only there did the guest stall.
+  - A stock repeat missed the same state narrowly. In s3C-3-stock, repeat 2, the grower's first two reports were
+    460.1 and 558.4 MiB, against 459.3 and 559.7 MiB in the stalled repeat. The first balance left the highest holder
+    16 KiB under the donor line, and the second report left 1.2 MiB to spare (`total_available_mem=1261602`), so the
+    daemon stayed on the enough-memory path once more.
+  - Whether `balance_when_low_on_mem()` should subtract the donors' excess is a question for upstream; both versions
+    have that code.
+- **The model's exception.** It is an extra 0.6 s at most 15 MiB over 8 runs, on a machine where every qube is below
+  its preferred memory most of the time and the other qubes keep changing their use. In the model the rate limit
+  causes it. Here the holders' own use did not change, apart from the update check in s3A-2-patched. At level C the
+  other qubes sent no report at all. At levels A and B dom0 and the holders sent 2-28 reports per repeat. Repeats of
+  the same arm differ by up to 0.9 s and 170 MiB, and the method misses shortfalls under about 50 MiB. The rate limit
+  also had little to act on. At levels B and C, from the start of each growth to the end of its 5 s hold, the patched
+  daemon applied 150 of its 152 enough-memory decisions; the other two were under the significance threshold, and the
+  rate limit postponed none of the 366 decisions it took in those spans (`runs/s3review.txt`, `runs/fs3_replay.out`).
+  The limit cannot postpone a low-memory decision at all. So an effect of that size can neither be confirmed nor ruled
+  out. While the grower grew, the patched daemon never paused 0.4 s or more between handled reports, except in the
+  stalled repeat, where no reports came.
+- **Contamination.** One of my SSH logins (the check for the end of level B) reached dom0 121 s into s3B-4-patched,
+  inside its repeat 4. That repeat (6.07 s, 904 MiB, 900 MiB swapped out) lies within the other patched repeats;
+  without it level B patched is 5.97-6.17 s and 42.60 qube-s over 7 repeats. No other login and no cron job fell
+  inside any scored window (`kit2/s3contam.py`, `runs/s3contam.txt`); my launch login for level A came 1.3 s before
+  the first daemon was armed. The script now also lists qrexec calls from the qubes. The only ones are the guests'
+  update-check calls: 8 in s3A-2-patched, 3 of them inside the scored window of repeat 1, and 2 after the last window
+  of s3A-1-stock; see level A above. The rise in use that comes with each call starts 0.4-1.1 s before it, so no
+  other scored window was touched.
+- **Not run: the model's second exception** (maxmem raised from 1500 to 8000 MiB when a growth starts). On 4.3.53,
+  `qvm-prefs maxmem` alone does not reach qmemman on a running qube. qmemman reads a qube's maximum from xenstore
+  `memory/hotplug-max` (or `static-max`) at every balance. 4.3.53's qubesd writes `hotplug-max` in
+  `create_qdb_entries()`, which runs when the qube starts and when the netvm of a running qube is set
+  (`on_property_set_netvm()` in `qubes/vm/mix/net.py`). In the setup check, `qvm-prefs perf2bm-qm-g maxmem 8000`
+  returned 0 and the property changed, but `hotplug-max` stayed at 4096000 KiB (`raw/151942-s3-01-setup.txt`). A netvm
+  change after it, or a `xenstore-write` in dom0, would have delivered the new maximum. Neither was tried; the host
+  has no NetVM. On `main`, where the PR is aimed, qubesd writes `hotplug-max` as soon as `maxmem` is set on a running
+  qube with memory hotplug (`on_property_set_maxmem()`, commit 31a76356 of June 2026), and qmemman uses the new
+  maximum from its next balance. So the case can happen there with a plain `qvm-prefs`, and it is untested on real
+  hardware.
+
 ## Not run, and why
 
 | # | scenario | why not |
 |---|---|---|
-| 3 | the same growth on an 8 GiB machine, or with enough qubes to overcommit | Not attempted in the time available. An 8 GiB limit needs Xen or GRUB changes, which the rules for this shared server did not allow. Memory could have been made short with the 10 existing qubes, which can hold up to 4000 MiB each (40 GiB on a 32 GiB host), for example by letting most of them allocate about 3 GiB at once; that was not tried. No run in this test run entered qmemman's low-memory path (`balance_when_low_on_mem`: 0 lines in all 22 daemon journals), so the case where the model found the PR slightly worse than stock (plan section 4.3, 8 GiB and 5 qubes: 1.7 against 1.1 qube-seconds below demand over 8 runs, at most 15 MiB short) is still untested on real hardware. It is the most useful run still missing. |
+| 3, two parts | the growth on a real 8 GiB machine; maxmem raised from 1500 to 8000 MiB when a growth starts (the model's second exception) | An 8 GiB limit needs Xen or GRUB changes, which HOST.md forbids, so memory was made short with holding qubes on the 32 GiB host instead (scenario 3). The maxmem case was not produced. On 4.3.53 `qvm-prefs maxmem` alone does not reach qmemman on a running qube, and the two ways that would (a netvm change after it, or a xenstore write in dom0) were not tried. On `main` a plain `qvm-prefs maxmem` does reach it (see scenario 3). |
 | 6 | a start that fails after memory was granted | Not scripted in this test run. It did not need a broken volume: asking qmemmand for memory over `/var/run/qubes/qmemman.sock` and disconnecting without creating a domain takes the same path. With a fake Xen and clock, the unit test `TC_40 test_001_stale_refresh_flag_after_failed_start` covers it: the postponed balance hands the memory out and no timer is left (`TC_30 test_003` and `TC_40 test_002` cover the refresh flag). |
-| 10 | 24 h of normal use with the debug log on | It does not fit a 2.5-hour test run on a host shared with other test runs. |
-| 9, suspend part | suspend and resume | The server board has no S3 suspend (see `../README.md`). The restart part was run. |
+| 10 | 24 h of normal use with the debug log on | It does not fit a 2.5-hour test run on a host shared with other tests. |
+| 9, suspend part | suspend and resume | The server board has no S3 suspend (HOST.md). The restart part was run. |
 | 5, PCI part | a PCI qube without meminfo | No qube with a PCI device exists on this host (no sys-net or sys-usb). |
 
 After checking the code and the unit tests, I think none of these blocks marking PR #1006 ready for review, provided its
-text lists them as untested on real hardware, says that the bare-metal test only covers a machine with memory to spare,
-and keeps scenario 3, the model's one known exception, visible. Scenario 3 is the run to do next when the host is free;
-it needs no new qubes.
+text lists them as untested on real hardware and quotes scenario 3 as measured, including the two patched repeats that
+came out worse and their causes.
 
 ## Contamination checks
 
@@ -531,8 +738,15 @@ it needs no new qubes.
   - dom0 cron: `cron.daily` 5 s into scenario 1's stock idle phase, the hourly cron in scenario 4 stock,
     `cron.weekly` in scenario 4 patched, and `cron.monthly` in scenario 8 stock.
   - State carried over: i7's fake memory report from scenario 8 into both scenario 4 arms (see scenario 4).
-- Nobody else used the host during the test run: `qvm-ls --running` showed only dom0 before the first qube was created
+- Nobody else used the host during the test: `qvm-ls --running` showed only dom0 before the first qube was created
   (`raw/113830-00-precheck.txt`).
+- Scenario 3 (`runs/s3contam.txt`, which now also lists qrexec calls from the qubes): one SSH login of mine inside
+  s3B-4-patched, repeat 4 (see scenario 3), my launch login for level A 1.3 s before the first daemon was armed, and
+  no other login or cron job inside any of the 16 runs. The 10 qubes' one-time update-check calls to dom0 came 307-308
+  s after each qube's boot: 2 after the last scored window of s3A-1-stock and 8 during s3A-2-patched, 3 of them inside
+  the scored window of its repeat 1 and 2 within 9 s before its repeat 2 (see scenario 3). No other qube made a qrexec
+  call during the runs. Nobody else used the host: `qvm-ls --running` showed only dom0 before that session's qubes
+  were created (`raw/151918-s3-00-precheck.txt`).
 
 ## Host restore
 
@@ -542,13 +756,13 @@ Receipts: `raw/132901-13-restore1.txt`, `raw/133025-14-restore2-receipt.txt`, `r
 - The stock `qubes-qmemman` is active: pid 24824, `/usr/bin/python3 /usr/bin/qmemmand`, no `PYTHONPATH` in its
   environment.
 - The installed `systemstate.py`, `qmemmand.py`, `/usr/bin/qmemmand`, `qmemman.conf` and the unit file have their
-  original sha256. `rpm -V qubes-core-dom0` lists only `/var/run/qubes`, as before the test run.
+  original sha256. `rpm -V qubes-core-dom0` lists only `/var/run/qubes`, as before the test.
 - All 12 throwaway qubes (c1-c3, i1-i7, the start-test PVH and HVM qubes) were shut down and removed (rc 0 each).
   There are no perf2bm LVs, units or timers, and the fail-safe timer was stopped.
 - `/root/perf2bm-qm` (overlay, kit, runs) was removed after a sha256-checked copy reached AWS
   (`final/dom0-perf2bm-qm-final.tgz`, `71800d0c...`). At that point the overlay's three files still had the patched
   sha256 (`final/overlay-sha256.txt`).
-- `qvm-ls` shows default-dvm, dom0 and fedora-44-xfce, the same list as before the test run; only dom0 runs. dom0 has no
+- `qvm-ls` shows default-dvm, dom0 and fedora-44-xfce, the same list as before the test; only dom0 runs. dom0 has no
   features.
 - One leftover: default-dvm now carries an empty `preload-dispvm` feature, written by qubesd during scenario 7.
   qubesd refuses to remove it through the Admin API ("permission denied for call admin.vm.feature.Remove+preload-dispvm";
@@ -557,6 +771,18 @@ Receipts: `raw/132901-13-restore1.txt`, `raw/133025-14-restore2-receipt.txt`, `r
 - Package freshness after the runs: `dnf5 ... --enablerepo=qubes-dom0-security-testing --refresh check-upgrade` in dom0
   returned rc 0 (nothing newer). qubes-core-dom0 4.3.53-1 is still the newest, and Xen 4.19.6-7 is installed. The
   template was updated with security-testing at 11:32-11:35 UTC and was not checked again.
+
+After scenario 3, at 16:13-16:14 UTC (receipts `raw/161323-s3-11-restore1.txt`, `raw/161347-s3-12-restore2-receipt.txt`,
+`raw/161350-s3-13-freshness.txt`):
+- The stock `qubes-qmemman` is active again (pid 42174, `/usr/bin/python3 /usr/bin/qmemmand`, no `PYTHONPATH`). The
+  five installed files have their original sha256, and `rpm -V qubes-core-dom0` lists only `/var/run/qubes`.
+- The 10 scenario 3 qubes were shut down and removed (rc 0 each). There are no perf2bm units, timers or LVs.
+  `/root/perf2bm-qm` was removed after a sha256-checked copy reached AWS (`final/dom0-perf2bm-qm-final-s3.tgz`,
+  `ab6d4a1b...`); at that point the overlay's three files still had the patched sha256.
+- `qvm-ls` shows default-dvm, dom0 and fedora-44-xfce; only dom0 runs. The empty `preload-dispvm` feature on
+  default-dvm is still there (removing it failed again, "Got empty response from qubesd").
+- `check-upgrade` with security-testing returned rc 0 (nothing newer): qubes-core-dom0 4.3.53-1, Xen 4.19.6-7, dom0
+  kernel 6.18.64-1.
 
 ## What this shows and what it does not
 
@@ -567,15 +793,25 @@ It shows, on real Xen and real balloon drivers:
   on this host under this load. Quote the counts with the setup, not the factor.
 - Under the same load the stock daemon falls behind its xenstore events. The patched daemon served a fast-growing qube
   and newly started qubes sooner, not later.
-- All section-10 pass rules that were run are met. The 6 s handout limit after a shutdown is the PR's own interval plus
-  a margin, so meeting it only shows that the timer works.
+- All section-10 pass rules of the main run are met. The 6 s handout limit after a shutdown is the PR's own interval
+  plus a margin, so meeting it only shows that the timer works.
+- When memory was made short (scenario 3), both versions ran the low-memory path in every repeat, and with about 1 GiB
+  missing they left the growing qube equally short. Four single repeats stood out, two with stock and two with the PR,
+  none from the rate limit or the changed significance test. One of the PR's two followed the guests' update check.
+  The other is an 18 s stall after a low-memory decision that stock's code makes the same way.
 
 It does not show:
 - Desktop responsiveness or any user-visible latency. Nothing like that was measured.
 - CPU savings as a claim. qmemmand, balloon and Xen CPU time are reported only.
-- Behaviour on laptops or desktops, with GPUs, with other memory sizes, when memory is short (no run entered qmemman's
-  low-memory path), across suspend, over long runs, with PCI qubes, with a start that fails after memory was granted,
+- Behaviour on laptops or desktops, with GPUs, with other memory sizes (memory was made short on a 32 GiB host, not on
+  an 8 GiB machine), across suspend, over long runs, with PCI qubes, with a start that fails after memory was granted,
   with other templates or kernels, or on `main` (the tested files are 4.3.53 plus the PR's change).
+- The model's exception for machines short of memory (an extra 0.6 s at most 15 MiB over 8 runs, with the other qubes
+  changing their use). In scenario 3 the holders' own use did not change apart from one update check, the rate
+  limit postponed nothing during a growth at levels B and C, and an effect of that size is below what that run
+  resolves.
+- The model's second exception: a `maxmem` raise on a running qube at the moment it starts to grow. On `main` such a
+  raise is written to xenstore at once, and qmemman uses it from its next balance. It was not tested.
 - The size of the effect on the workload of issue #11121. The churn is synthetic.
 - Why the idle qubes i4-i7 keep reporting under the stock daemon, and how far behind stock falls at the default WARNING
   log level. The waits were measured at INFO and DEBUG. At WARNING only the qubes' balloon activity was seen, and it
@@ -583,14 +819,21 @@ It does not show:
 - Cooperating hostile qubes. The model found no bound there, and this was not tested.
 
 Limits of the design:
-- The core A/B has 4 stock and 2 patched windows, so it gives a spread. Each scenario ran once per arm; only its
-  internal repeats (10 starts, 6 allocations, 3 shutdowns) give a spread.
+- The core A/B has 4 stock and 2 patched windows, so it gives a spread. Each main-run scenario ran once per arm; only
+  its internal repeats (10 starts, 6 allocations, 3 shutdowns) give a spread. Scenario 3 ran 2 or 4 runs per arm and
+  level, with 4 growths each; levels B and C ran stock first.
 - The designer, operator and scorer are the same agent. The counts are mechanical, the lab's `analyze.py` was used
   unchanged, `analyze2.py` and `scenan.py` were written before the data they score (`scenan.py`'s error regex was
   widened in the review round, see `KIT-HISTORY.txt`), and all raw files are kept.
 - These scripts were written after their data was seen and should be read as such: `errcount.py`, `lag.py`,
   `s2-delay.py` and `scen-checks.py`, and in the second review round `backlog.py` and `core-extra.py`, which follow
   that review's method (fixes and changes in `KIT-HISTORY.txt`).
+- For scenario 3, level C (its growth script and its spare-memory target) was added after levels A and B had been
+  seen. `s3an.py` was written before the runs and checked on the scenario 2 runs. Its peak-allocation and
+  pause fields, the pooling in `s3sum.py`, and `s3cases.py`, `s3contam.py`, `s3detail.py`, `s3trace.py` and
+  `s3replay.py` were written after the data was seen. So were the review round's `s3review.py` and the extension of
+  `s3contam.py` to qrexec calls. The replay written for that review (`fs3lib.py`, `fs3_replay.py`) is kept unchanged;
+  re-run on this run's files, its output is byte for byte the reviewer's.
 
 ## Files
 
@@ -601,12 +844,14 @@ Limits of the design:
 | `runs/s1w*-*`, `runs/s2w*-*` | the six core windows: `driver.log`, `rec.txt`, `journal-unit.txt`, `journal-all.txt`, snapshots, `summary.json`, `summary2.json` |
 | `runs/guest-core`, `runs/guest-phaseB` | the guest sampler logs of all 10 qubes, with clock offsets |
 | `runs/s9-*`, `s5-*`, `s7-*`, `s2-*`, `s1-*`, `s8-*`, `s8b-*`, `s4-*` | scenario runs: `scen.log` with time marks, recorder, journals, `scen-summary.json` |
+| `runs/s3A-*`, `s3A2-*`, `s3B-*`, `s3C-*`, `runs/guest-s3` | the 16 scenario 3 runs (`scen.log`, `rec.txt` with 0.1 s samples, journals, `s3-summary.json`) and that session's guest sampler logs |
+| `runs/s3an-all.txt`, `s3sum.txt`, `s3cases.txt`, `s3contam.txt`, `s3detail.txt`, `s3replay.txt`, `s3trace-*.txt`, `s3review.txt`, `fs3_replay.out`, `fs3_replay.jsonl`, `phaseS3-*.log`, `FETCH-LOG-s3.txt` | scenario 3: scores per repeat, spreads per arm, the case checks, the review round's checks and replay, runner logs, fetch log |
 | `runs/core-table.md`, `core-aggregate.json`, `core-errcount.txt`, `core-extra.txt`, `backlog.txt`, `lag-debug-runs.txt`, `s2-delay.txt`, `scen-checks.txt` | derived tables |
 | `runs/series-*.log`, `runs/phase*.log` | runner logs |
 | `runs/*.tgz`, `runs/FETCH-LOG.txt` | the tarballs as fetched from dom0, and their sha256 on both ends |
 | `kit/` | the nested-lab kit, unchanged |
 | `kit2/` | the scripts used here, with `SHA256SUMS` and `KIT-HISTORY.txt` |
 | `overlay-build/` | dom0's installed `qubes` package as copied out, the patched files, `patch-apply.log` |
-| `final/` | the last copy of the dom0 work directory before it was deleted |
+| `final/` | the last copies of the dom0 test directory before it was deleted (`dom0-perf2bm-qm-final.tgz`, and `dom0-perf2bm-qm-final-s3.tgz` after scenario 3) |
 | `scripts/` | the AWS-side helper scripts |
 

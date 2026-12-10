@@ -1,0 +1,8 @@
+== s3C-4-patched repeat 3, low-memory line at +0.45 s (balance before it at +0.35 s)
+request: [('72', -10554178), ('73', -10580815), ('75', -10577810), ('66', 1148754)] (change in bytes against last_target)
+stock: significant=False
+patched: significant=False, urgent=False
+== s3C-1-stock repeat 4, low-memory line at +0.49 s (balance before it at +0.40 s)
+request: [('66', 32819037)] (change in bytes against last_target)
+stock: significant=True
+patched: significant=True, urgent=True

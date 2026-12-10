@@ -1,5 +1,5 @@
 #!/bin/bash
 # perf2-bm qmemman lane: run a command in bare-metal dom0 (root) over SSH.
-exec ssh -i /srv/qubes-lab/runs/perf2-bm-20261210/install/secrets/<key> -o IdentitiesOnly=yes \
-  -o UserKnownHostsFile=/srv/qubes-lab/runs/perf2-bm-20261210/install/secrets/known_hosts.dom0 \
+exec ssh -i <lab-run>/install/secrets/<key> -o IdentitiesOnly=yes \
+  -o UserKnownHostsFile=<lab-run>/install/secrets/known_hosts.dom0 \
   -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 root@<server-net> "$@"

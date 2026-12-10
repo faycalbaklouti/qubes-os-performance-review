@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-R=/srv/qubes-lab/runs/perf2-bm-20261210/qmemman
+R=<lab-run>/qmemman
 cd $R
 : already fetched
 : phaseC.log fetched
@@ -10,7 +10,7 @@ for a in s8b-stock s8b-patched; do python3 kit2/scenan.py runs/$a > runs/$a/scen
 python3 - <<'EOF'
 import json, re
 from pathlib import Path
-R = Path("/srv/qubes-lab/runs/perf2-bm-20261210/qmemman/runs")
+R = Path("./runs")
 MRE = re.compile(r"^MARK (\S+) mono=([\d.]+)")
 for n in ["s8b-stock", "s8b-patched", "s8-patched"]:
     s = json.loads((R/n/"scen-summary.json").read_text())

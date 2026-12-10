@@ -1,0 +1,53 @@
+# 2026-12-10T15:19:18Z d0run s3-00-precheck script_sha256=c86a2191ad8b7611fc8501d3de56ceef86512e583a29e70c94263b0f8789fc43
+2026-12-10T15:19:20Z
+ 15:19:20 up  3:47,  4 users,  load average: 0.00, 0.00, 0.00
+== qvm-ls
+NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+== running
+dom0 
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    1821.1
+== versions
+qubes-core-dom0-4.3.53-1.fc41.noarch qubes-core-dom0-linux-4.3.26-1.fc41.x86_64 xen-4.19.6-7.fc41.x86_64 xen-hypervisor-4.19.6-7.fc41.x86_64 python3-xen-4.19.6-7.fc41.x86_64 qubes-gui-daemon-4.3.20-1.fc41.x86_64 qubes-utils-4.3.19-1.fc41.x86_64 kernel-6.18.51-1.qubes.fc41.x86_64 kernel-6.18.64-1.qubes.fc41.x86_64 
+6.18.64-1.qubes.fc41.x86_64
+nr_cpus                : 6
+total_memory           : 32658
+free_memory            : 28249
+xen_extra              : .6
+xen_version            : 4.19.6
+cc_compile_date        : Fri Dec  4 04:44:15 UTC 2026
+== qmemman
+active
+pid=24824 cmd=/usr/bin/python3 /usr/bin/qmemmand  PYTHONPATH_entries=0
+2694ab8b837045a038716bbc3dca8ce84f60a12da1cb95104fecd6f153417d2e  /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py
+40f62ce8487919270a17f9fb61186e5a146ee2b67332cb2600fc57d0aaf32111  /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py
+bdac04466fc0a4ff46f9153b844128672f267d7471f7efc43fc31c911da5cd94  /usr/bin/qmemmand
+e4c5ac91428e20c528ad91cd81a37e61e0471126628b917e27fd2b2a2e4863df  /etc/qubes/qmemman.conf
+0db9458d21fc4b29edf9caa46efe609a72ac35c82327e5faf95577884d8f4142  /usr/lib/systemd/system/qubes-qmemman.service
+.M.......    /var/run/qubes
+rpm -V rc=1
+== leftovers
+units=0 timers=0
+anaconda-ks.cfg
+ks-post-lab.log
+original-ks.cfg
+perf2bm
+perf2bm-qm-script.QRaLwq
+perf2bm-upgrade.log
+ls: cannot access '/tmp/perf2bm*': No such file or directory
+0
+== features
+0
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+== freshness
+check-upgrade rc=0 (0 = nothing newer, 100 = updates)
+               total        used        free      shared  buff/cache   available
+Mem:            3875        1016        1916           8        1032        2859
+Swap:          12082           0       12082
+/dev/mapper/qubes_dom0-root   40G   12G   26G  32% /
+# rc=0 end=2026-12-10T15:19:22Z
