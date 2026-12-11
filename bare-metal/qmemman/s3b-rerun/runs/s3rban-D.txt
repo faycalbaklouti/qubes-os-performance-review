@@ -1,0 +1,30 @@
+== start states (counted: headroom below the old maximum 660-714 MiB, used swap <= 100 MiB, settled at the cap)
+  s3brD-1-stock    r1 stock   used 793 swap 0 memavail 689 headroom 707 (start_state mark) valid | reset 0->0 kB in 0.034 s rc 0 | lift 0.016 s via every report (stock) | write 0.537 s | below 0 s max 0 MiB | swap-out 2 MiB
+  s3brD-2-patched  r1 patched used 792 swap 0 memavail 693 headroom 708 (start_state mark) valid | reset 0->0 kB in 0.031 s rc 0 | lift 0.332 s via bypass | write 0.862 s | below 0.5 s max 164 MiB | swap-out 339 MiB
+  s3brD-3-fix      r1 fix     used 798 swap 0 memavail 692 headroom 702 (start_state mark) valid | reset 0->0 kB in 0.035 s rc 0 | lift 0.102 s via raised-max | write 0.637 s | below 0.2 s max 40 MiB | swap-out 137 MiB
+== mode start
+   repeats: 3, not counted: 0 ()
+   stock: 1 runs, 1 repeats, 1 counted, 1 runs with counted repeats; path {'every report (stock)': 1}
+      lift_delay_s           repeats 0.016 / 0.016 / 0.016        run means 0.016 / 0.016 / 0.016
+      write_delay_s          repeats 0.537 / 0.537 / 0.537        run means 0.537 / 0.537 / 0.537
+      grower_below_s         repeats 0 / 0 / 0                    run means 0 / 0 / 0
+      grower_below_max_MiB   repeats 0 / 0 / 0                    run means 0 / 0 / 0
+      grower_pswpout_MiB     repeats 2 / 2 / 2                    run means 2 / 2 / 2
+      repeats below use      0 of 1
+   patched: 1 runs, 1 repeats, 1 counted, 1 runs with counted repeats; path {'bypass': 1}
+      lift_delay_s           repeats 0.332 / 0.332 / 0.332        run means 0.332 / 0.332 / 0.332
+      write_delay_s          repeats 0.862 / 0.862 / 0.862        run means 0.862 / 0.862 / 0.862
+      grower_below_s         repeats 0.5 / 0.5 / 0.5              run means 0.5 / 0.5 / 0.5
+      grower_below_max_MiB   repeats 164 / 164 / 164              run means 164 / 164 / 164
+      grower_pswpout_MiB     repeats 339 / 339 / 339              run means 339 / 339 / 339
+      repeats below use      1 of 1
+   fix: 1 runs, 1 repeats, 1 counted, 1 runs with counted repeats; path {'raised-max': 1}
+      lift_delay_s           repeats 0.102 / 0.102 / 0.102        run means 0.102 / 0.102 / 0.102
+      write_delay_s          repeats 0.637 / 0.637 / 0.637        run means 0.637 / 0.637 / 0.637
+      grower_below_s         repeats 0.2 / 0.2 / 0.2              run means 0.2 / 0.2 / 0.2
+      grower_below_max_MiB   repeats 40 / 40 / 40                 run means 40 / 40 / 40
+      grower_pswpout_MiB     repeats 137 / 137 / 137              run means 137 / 137 / 137
+      repeats below use      1 of 1
+   stock vs patched: not enough runs with counted repeats (1 and 1)
+   stock vs fix: not enough runs with counted repeats (1 and 1)
+   patched vs fix: not enough runs with counted repeats (1 and 1)

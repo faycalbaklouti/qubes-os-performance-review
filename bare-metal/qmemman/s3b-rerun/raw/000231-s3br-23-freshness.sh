@@ -1,0 +1,2 @@
+timeout 400 dnf5 --setopt=reposdir=/etc/yum.repos.d --enablerepo=qubes-dom0-security-testing --setopt=fedora.skip_if_unavailable=True --setopt=updates.skip_if_unavailable=True --refresh -q check-upgrade > /root/perf2bm-fresh.txt 2>&1; echo "check-upgrade rc=$? (0 = nothing newer, 100 = updates)"; head -20 /root/perf2bm-fresh.txt; rm -f /root/perf2bm-fresh.txt
+rpm -q qubes-core-dom0 xen-hypervisor kernel | tr '\n' ' '; echo; uname -r

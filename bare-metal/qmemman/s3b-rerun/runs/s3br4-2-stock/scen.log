@@ -1,0 +1,69 @@
+scen start epoch=1796945379 mono=43098.149568 name=s3br4-2-stock kind=stock conf=/root/perf2bm-s3br/qmemman-info.conf action=act-s3br.sh 4 start
+stopped perf2bm-qmd-s3br4-1-fix.service
+Running as unit: perf2bm-qmd-s3br4-2-stock.service; invocation ID: 2a0cc05b0695444687eb5808742a418b
+arm=s3br4-2-stock kind=stock rc=0 pid=198261 active=active stock_service=inactive mono=43098.54
+environ: PYTHONPATH unset
+cmdline: /usr/bin/python3 /usr/bin/qmemmand -c /root/perf2bm-s3br/qmemman-info.conf 
+overlay sha256: 5e638f387f7d10b8759c38a403edbc3db9eaa8c3b126c28866fe7400200a39dc  overlay/qubes/qmemman/systemstate.py cf8e8a29db8e0a5863bed2497a15f65133647c8fa8ef3e8594897a55bee746ed  overlay-fix/qubes/qmemman/systemstate.py 
+overlay source: patched: PR #1006 head 221dc04 on qubes-core-dom0 4.3.53, from qmemman/overlay-build/patched, systemstate.py 5e638f387f7d | fix: candidate commit 3 v3 9371b20a6f3aafbb8358d4ac35d3c2549f41ad29 (branch split/pr1006-v3) on PR #1006 on 4.3.53, from pr1006-split/overlay-fix-v3/patched, systemstate.py cf8e8a29db8e; commit 3 v2 (2ca9c03f) not run
+MARK armed mono=43098.589925 wall=1796945380.349376140 
+MARK act_start mono=43098.633150 wall=1796945380.386477 mode=start k=4 grower_domid=284 cap_kib=1536000 raise_kib=8192000 used_kib=895920 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK use_down_1 mono=43108.633539 wall=1796945390.386865 waited_s=0.0 used_kib=864756
+MARK swapreset_1 mono=43108.898467 wall=1796945390.651793 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/xvdc1:-2,/dev/zram0:100, devices_after=/dev/xvdc1:-2,/dev/zram0:100, reset_s=0.022 reset_rc=0 qvm_run_rc=0 call_s=0.26
+MARK cap_1 mono=43108.898600 wall=1796945390.651926 hotplug-max=1536000
+MARK settled_1 mono=43108.899100 wall=1796945390.652425 waited_s=0.0 used_kib=864756 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK gate_wait_1 mono=43213.958627 wall=1796945495.711953 waited_s=90.1 used_kib=864756
+MARK guest_ready_1 mono=43214.231293 wall=1796945495.984618 memtotal_kB=1458692 memavail_kB=631468 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_1 mono=43217.232017 wall=1796945498.985344 used_kib=864756 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK start_state_1 mono=43217.232125 wall=1796945498.985451 used_kib=864756 swap_used_kB=0 memavail_kB=631468 headroom_old_max_kib=671244
+MARK grow_begin_1 mono=43217.232133 wall=1796945498.985977 
+MARK raise_1 mono=43217.232133 wall=1796945498.986001 write_end_mono=43217.232228 hotplug-max=8192000
+MARK go_1 mono=43217.232240 wall=1796945498.986012 
+MARK started_1 mono=43217.232649 wall=1796945498.986025 guest_started_mono=5768.429862 go_to_ack_s=0.000409 raise_to_ack_s=0.000516
+MARK grow_end_1 mono=43225.740063 wall=1796945507.493389 alloc_3GiB_s=3.000 memavail_before_kB=631468 memavail_after_kB=533920 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4587412 memtotal_hold_end_kB=4854144 pswpin=0 pswpout=1896 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_2 mono=43237.740439 wall=1796945519.493765 waited_s=0.0 used_kib=1187648
+MARK swapreset_2 mono=43238.211036 wall=1796945519.964363 swap_used_before_kB=7672 swap_used_after_kB=0 devices_before=/dev/xvdc1:-2,/dev/zram0:100, devices_after=/dev/xvdc1:-2,/dev/zram0:100, reset_s=0.095 reset_rc=0 qvm_run_rc=0 call_s=0.47
+MARK cap_2 mono=43238.211259 wall=1796945519.964585 hotplug-max=1536000
+MARK settled_2 mono=43241.024021 wall=1796945522.777347 waited_s=2.8 used_kib=1041004 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK gate_wait_2 mono=43273.036021 wall=1796945554.789347 waited_s=17.0 used_kib=843648
+MARK guest_ready_2 mono=43273.269224 wall=1796945555.022551 memtotal_kB=1458692 memavail_kB=628340 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_2 mono=43276.269820 wall=1796945558.023147 used_kib=843648 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK start_state_2 mono=43276.269893 wall=1796945558.023218 used_kib=843648 swap_used_kB=0 memavail_kB=628340 headroom_old_max_kib=692352
+MARK grow_begin_2 mono=43276.269902 wall=1796945558.026949 
+MARK raise_2 mono=43276.269902 wall=1796945558.026968 write_end_mono=43276.269989 hotplug-max=8192000
+MARK go_2 mono=43276.270016 wall=1796945558.026985 
+MARK started_2 mono=43276.273621 wall=1796945558.026992 guest_started_mono=5827.467720 go_to_ack_s=0.003605 raise_to_ack_s=0.003719
+MARK grow_end_2 mono=43284.588492 wall=1796945566.341819 alloc_3GiB_s=3.000 memavail_before_kB=628340 memavail_after_kB=3577884 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4726880 memtotal_hold_end_kB=8114692 pswpin=0 pswpout=61012 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_3 mono=43296.588884 wall=1796945578.342211 waited_s=0.0 used_kib=875712
+MARK swapreset_3 mono=43297.462538 wall=1796945579.215864 swap_used_before_kB=244264 swap_used_after_kB=0 devices_before=/dev/xvdc1:-2,/dev/zram0:100, devices_after=/dev/xvdc1:-2,/dev/zram0:100, reset_s=0.338 reset_rc=0 qvm_run_rc=0 call_s=0.87
+MARK cap_3 mono=43297.462770 wall=1796945579.216096 hotplug-max=1536000
+MARK settled_3 mono=43299.775414 wall=1796945581.528741 waited_s=2.3 used_kib=844496 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK gate_wait_3 mono=43314.775741 wall=1796945596.529067 waited_s=0.0 used_kib=844496
+MARK guest_ready_3 mono=43314.990066 wall=1796945596.743392 memtotal_kB=1458692 memavail_kB=625928 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_3 mono=43317.990710 wall=1796945599.744036 used_kib=844496 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK start_state_3 mono=43317.990746 wall=1796945599.744072 used_kib=844496 swap_used_kB=0 memavail_kB=625928 headroom_old_max_kib=691504
+MARK grow_begin_3 mono=43317.990752 wall=1796945599.744500 
+MARK raise_3 mono=43317.990752 wall=1796945599.744514 write_end_mono=43317.990836 hotplug-max=8192000
+MARK go_3 mono=43317.990847 wall=1796945599.744520 
+MARK started_3 mono=43317.991173 wall=1796945599.744526 guest_started_mono=5869.188466 go_to_ack_s=0.000326 raise_to_ack_s=0.000421
+MARK grow_end_3 mono=43326.352394 wall=1796945608.105721 alloc_3GiB_s=3.000 memavail_before_kB=625928 memavail_after_kB=3272160 memtotal_before_kB=1458692 memtotal_ramp_end_kB=6207588 memtotal_hold_end_kB=8114692 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_4 mono=43338.953393 wall=1796945620.706719 waited_s=0.6 used_kib=1203028
+MARK swapreset_4 mono=43339.598997 wall=1796945621.352323 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/xvdc1:-2,/dev/zram0:100, devices_after=/dev/xvdc1:-2,/dev/zram0:100, reset_s=0.059 reset_rc=0 qvm_run_rc=0 call_s=0.65
+MARK cap_4 mono=43339.599185 wall=1796945621.352510 hotplug-max=1536000
+MARK settled_4 mono=43343.418158 wall=1796945625.171484 waited_s=3.8 used_kib=866024 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK gate_wait_4 mono=43448.479694 wall=1796945730.233020 waited_s=90.1 used_kib=866024
+MARK guest_ready_4 mono=43448.756895 wall=1796945730.510221 memtotal_kB=1458692 memavail_kB=630564 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_4 mono=43451.758037 wall=1796945733.511366 used_kib=866024 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+MARK start_state_4 mono=43451.758134 wall=1796945733.511460 used_kib=866024 swap_used_kB=0 memavail_kB=630564 headroom_old_max_kib=669976
+MARK grow_begin_4 mono=43451.758156 wall=1796945733.513238 
+MARK raise_4 mono=43451.758156 wall=1796945733.513291 write_end_mono=43451.758392 hotplug-max=8192000
+MARK go_4 mono=43451.758426 wall=1796945733.513310 
+MARK started_4 mono=43451.759906 wall=1796945733.513357 guest_started_mono=6002.956223 go_to_ack_s=0.001481 raise_to_ack_s=0.001750
+MARK grow_end_4 mono=43460.142627 wall=1796945741.895953 alloc_3GiB_s=3.000 memavail_before_kB=630564 memavail_after_kB=423500 memtotal_before_kB=1458692 memtotal_ramp_end_kB=4673328 memtotal_hold_end_kB=4736104 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_final mono=43472.142958 wall=1796945753.896284 waited_s=0.0 used_kib=1220340
+MARK swapreset_final mono=43472.413597 wall=1796945754.166924 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/xvdc1:-2,/dev/zram0:100, devices_after=/dev/xvdc1:-2,/dev/zram0:100, reset_s=0.052 reset_rc=0 qvm_run_rc=0 call_s=0.27
+MARK cap_final mono=43472.413804 wall=1796945754.167130 hotplug-max=1536000
+MARK settled_final mono=43474.725552 wall=1796945756.478879 waited_s=2.3 used_kib=1118824 target_kib=1519616 mem_kb=1519672 hotplug_max=1536000
+action rc=0
+MARK action_end mono=43474.797338 wall=1796945756.557406409 cpu: ticks=1410 CPUUsageNSec=14107019000
+scen end mono=43475.846401

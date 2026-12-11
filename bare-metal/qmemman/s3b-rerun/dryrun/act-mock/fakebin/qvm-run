@@ -1,0 +1,13 @@
+#!/bin/bash
+cmd="${*: -1}"
+case "$cmd" in
+*swapreset.sh*) bash "./s3b-rerun/dryrun/act-mock/swapreset-fake.sh" ;;
+*grow3gw.py*)
+  echo "ready memtotal_kB=1459000 memavail_kB=690000 swaptotal_kB=1396728 swapfree_kB=1396728"
+  read -r _go
+  echo "started mono=123.456789"
+  sleep 0.2
+  echo "alloc_3GiB_s=3.000 memavail_before_kB=690000 memavail_after_kB=500000 memtotal_before_kB=1459000 memtotal_ramp_end_kB=4500000 memtotal_hold_end_kB=4600000 pswpin=0 pswpout=0 oom_kill=0"
+  echo "py_rc=0"; echo "dmesg_oom_lines=0" ;;
+*) echo "unexpected command: $cmd" >&2; exit 9 ;;
+esac

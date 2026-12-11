@@ -1,0 +1,51 @@
+== start states (counted: headroom below the old maximum 660-714 MiB, used swap <= 100 MiB, settled at the cap)
+  s3br2-1-fix      r1 fix     used 832 swap 0 memavail 619 headroom 668 (start_state mark) valid | reset 0->0 kB in 0.026 s rc 0 | lift 0.051 s via raised-max | write 0.57 s | below 0 s max 0 MiB | swap-out 106 MiB
+  s3br2-1-fix      r2 fix     used 846 swap 0 memavail 609 headroom 654 (start_state mark) INVALID: headroom 654 MiB outside 660-714 | reset 109052->0 kB in 0.084 s rc 0 | lift 0.064 s via raised-max | write 0.59 s | below 0 s max 0 MiB | swap-out 78 MiB
+  s3br2-1-fix      r3 fix     used 856 swap 0 memavail 612 headroom 644 (start_state mark) INVALID: headroom 644 MiB outside 660-714 | reset 80356->0 kB in 0.069 s rc 0 | lift 0.022 s via raised-max | write 0.556 s | below 0 s max 0 MiB | swap-out 153 MiB
+  s3br2-1-fix      r4 fix     used 889 swap 0 memavail 549 headroom 611 (start_state mark) INVALID: headroom 611 MiB outside 660-714 | reset 156428->0 kB in 0.085 s rc 0 | lift 0.114 s via raised-max | write 0.631 s | below 0 s max 0 MiB | swap-out 99 MiB
+  s3br2-2-stock    r1 stock   used 845 swap 0 memavail 600 headroom 655 (start_state mark) INVALID: headroom 655 MiB outside 660-714 | reset 0->0 kB in 0.032 s rc 0 | lift 0.371 s via every report (stock) | write 0.789 s | below 0.3 s max 86 MiB | swap-out 268 MiB
+  s3br2-2-stock    r2 stock   used 867 swap 0 memavail 552 headroom 633 (start_state mark) INVALID: headroom 633 MiB outside 660-714 | reset 274572->0 kB in 0.330 s rc 0 | lift 0.08 s via every report (stock) | write 0.497 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3br2-2-stock    r3 stock   used 900 swap 0 memavail 527 headroom 600 (start_state mark) INVALID: headroom 600 MiB outside 660-714 | reset 0->0 kB in 0.174 s rc 0 | lift 0.078 s via every report (stock) | write 0.496 s | below 0 s max 0 MiB | swap-out 6 MiB
+  s3br2-2-stock    r4 stock   used 824 swap 0 memavail 611 headroom 676 (start_state mark) valid | reset 6400->0 kB in 0.027 s rc 0 | lift 0.193 s via every report (stock) | write 0.716 s | below 0.81 s max 141 MiB | swap-out 271 MiB
+  s3br2-3-patched  r1 patched used 835 swap 0 memavail 613 headroom 665 (start_state mark) valid | reset 0->0 kB in 0.032 s rc 0 | lift 0.316 s via bypass | write 0.855 s | below 0.6 s max 193 MiB | swap-out 326 MiB
+  s3br2-3-patched  r2 patched used 843 swap 0 memavail 614 headroom 657 (start_state mark) INVALID: headroom 657 MiB outside 660-714 | reset 334344->0 kB in 0.173 s rc 0 | lift 0.347 s via urgent | write 0.888 s | below 1.01 s max 301 MiB | swap-out 445 MiB
+  s3br2-3-patched  r3 patched used 898 swap 0 memavail 526 headroom 602 (start_state mark) INVALID: headroom 602 MiB outside 660-714 | reset 308332->0 kB in 0.156 s rc 0 | lift 0.314 s via urgent | write 0.864 s | below 0.6 s max 178 MiB | swap-out 328 MiB
+  s3br2-3-patched  r4 patched used 968 swap 0 memavail 471 headroom 532 (start_state mark) INVALID: headroom 532 MiB outside 660-714 | reset 201452->0 kB in 0.122 s rc 0 | lift 0.226 s via urgent | write 0.779 s | below 0.5 s max 133 MiB | swap-out 261 MiB
+  s3br2-4-stock    r1 stock   used 843 swap 0 memavail 612 headroom 657 (start_state mark) INVALID: headroom 657 MiB outside 660-714 | reset 0->0 kB in 0.030 s rc 0 | lift 0.106 s via every report (stock) | write 0.519 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3br2-4-stock    r2 stock   used 858 swap 0 memavail 603 headroom 642 (start_state mark) INVALID: headroom 642 MiB outside 660-714 | reset 0->0 kB in 0.042 s rc 0 | lift 0.097 s via every report (stock) | write 0.618 s | below 0 s max 0 MiB | swap-out 77 MiB
+  s3br2-4-stock    r3 stock   used 1014 swap 0 memavail 417 headroom 486 (start_state mark) INVALID: headroom 486 MiB outside 660-714 | reset 79072->0 kB in 0.246 s rc 0 | lift 0.013 s via every report (stock) | write 0.528 s | below 0 s max 0 MiB | swap-out 14 MiB
+  s3br2-4-stock    r4 stock   used 843 swap 0 memavail 609 headroom 657 (start_state mark) INVALID: headroom 657 MiB outside 660-714 | reset 14336->0 kB in 0.140 s rc 0 | lift 0.187 s via every report (stock) | write 0.61 s | below 0.1 s max 2 MiB | swap-out 132 MiB
+  s3br2-5-patched  r1 patched used 846 swap 0 memavail 602 headroom 654 (start_state mark) INVALID: headroom 654 MiB outside 660-714 | reset 0->0 kB in 0.030 s rc 0 | lift 0.337 s via urgent | write 0.857 s | below 0.5 s max 175 MiB | swap-out 377 MiB
+  s3br2-5-patched  r2 patched used 912 swap 0 memavail 532 headroom 588 (start_state mark) INVALID: headroom 588 MiB outside 660-714 | reset 150788->0 kB in 0.218 s rc 0 | lift 0.221 s via urgent | write 0.738 s | below 0.4 s max 86 MiB | swap-out 216 MiB
+  s3br2-5-patched  r3 patched used 1012 swap 0 memavail 419 headroom 488 (start_state mark) INVALID: headroom 488 MiB outside 660-714 | reset 221180->0 kB in 0.129 s rc 0 | lift 0.212 s via urgent | write 0.734 s | below 0.2 s max 44 MiB | swap-out 204 MiB
+  s3br2-5-patched  r4 patched used 851 swap 0 memavail 601 headroom 649 (start_state mark) INVALID: headroom 649 MiB outside 660-714 | reset 209044->0 kB in 0.122 s rc 0 | lift 0.357 s via urgent | write 0.876 s | below 0.81 s max 222 MiB | swap-out 360 MiB
+  s3br2-6-fix      r1 fix     used 856 swap 0 memavail 570 headroom 644 (start_state mark) INVALID: headroom 644 MiB outside 660-714 | reset 0->0 kB in 0.058 s rc 0 | lift 0.089 s via raised-max | write 0.61 s | below 0 s max 0 MiB | swap-out 169 MiB
+  s3br2-6-fix      r2 fix     used 1006 swap 0 memavail 431 headroom 494 (start_state mark) INVALID: headroom 494 MiB outside 660-714 | reset 113648->0 kB in 0.106 s rc 0 | lift 0.058 s via raised-max | write 0.582 s | below 0 s max 0 MiB | swap-out 69 MiB
+  s3br2-6-fix      r3 fix     used 951 swap 0 memavail 485 headroom 549 (start_state mark) INVALID: headroom 549 MiB outside 660-714 | reset 70752->0 kB in 0.103 s rc 0 | lift 0.092 s via raised-max | write 0.615 s | below 0.1 s max 20 MiB | swap-out 113 MiB
+  s3br2-6-fix      r4 fix     used 874 swap 0 memavail 564 headroom 626 (start_state mark) INVALID: headroom 626 MiB outside 660-714 | reset 116264->0 kB in 0.073 s rc 0 | lift 0.109 s via raised-max | write 0.532 s | below 0 s max 0 MiB | swap-out 31 MiB
+== mode start
+   repeats: 24, not counted: 21 (headroom 486 MiB outside 660-714; headroom 488 MiB outside 660-714; headroom 494 MiB outside 660-714; headroom 532 MiB outside 660-714; headroom 549 MiB outside 660-714; headroom 588 MiB outside 660-714; headroom 600 MiB outside 660-714; headroom 602 MiB outside 660-714; headroom 611 MiB outside 660-714; headroom 626 MiB outside 660-714; headroom 633 MiB outside 660-714; headroom 642 MiB outside 660-714; headroom 644 MiB outside 660-714; headroom 649 MiB outside 660-714; headroom 654 MiB outside 660-714; headroom 655 MiB outside 660-714; headroom 657 MiB outside 660-714)
+   stock: 2 runs, 8 repeats, 1 counted, 1 runs with counted repeats; path {'every report (stock)': 1}
+      lift_delay_s           repeats 0.193 / 0.193 / 0.193        run means 0.193 / 0.193 / 0.193
+      write_delay_s          repeats 0.716 / 0.716 / 0.716        run means 0.716 / 0.716 / 0.716
+      grower_below_s         repeats 0.81 / 0.81 / 0.81           run means 0.81 / 0.81 / 0.81
+      grower_below_max_MiB   repeats 141 / 141 / 141              run means 141 / 141 / 141
+      grower_pswpout_MiB     repeats 271 / 271 / 271              run means 271 / 271 / 271
+      repeats below use      1 of 1
+   patched: 2 runs, 8 repeats, 1 counted, 1 runs with counted repeats; path {'bypass': 1}
+      lift_delay_s           repeats 0.316 / 0.316 / 0.316        run means 0.316 / 0.316 / 0.316
+      write_delay_s          repeats 0.855 / 0.855 / 0.855        run means 0.855 / 0.855 / 0.855
+      grower_below_s         repeats 0.6 / 0.6 / 0.6              run means 0.6 / 0.6 / 0.6
+      grower_below_max_MiB   repeats 193 / 193 / 193              run means 193 / 193 / 193
+      grower_pswpout_MiB     repeats 326 / 326 / 326              run means 326 / 326 / 326
+      repeats below use      1 of 1
+   fix: 2 runs, 8 repeats, 1 counted, 1 runs with counted repeats; path {'raised-max': 1}
+      lift_delay_s           repeats 0.051 / 0.051 / 0.051        run means 0.051 / 0.051 / 0.051
+      write_delay_s          repeats 0.57 / 0.57 / 0.57           run means 0.57 / 0.57 / 0.57
+      grower_below_s         repeats 0 / 0 / 0                    run means 0 / 0 / 0
+      grower_below_max_MiB   repeats 0 / 0 / 0                    run means 0 / 0 / 0
+      grower_pswpout_MiB     repeats 106 / 106 / 106              run means 106 / 106 / 106
+      repeats below use      0 of 1
+   stock vs patched: not enough runs with counted repeats (1 and 1)
+   stock vs fix: not enough runs with counted repeats (1 and 1)
+   patched vs fix: not enough runs with counted repeats (1 and 1)

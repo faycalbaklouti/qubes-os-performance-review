@@ -1,0 +1,63 @@
+== start states (counted: headroom below the old maximum 660-714 MiB, used swap <= 100 MiB, settled at the cap)
+  s3br4-1-fix      r1 fix     used 821 swap 0 memavail 597 headroom 679 (start_state mark) valid | reset 0->0 kB in 0.032 s rc 0 | lift 0.08 s via raised-max | write 0.613 s | below 0 s max 0 MiB | swap-out 120 MiB
+  s3br4-1-fix      r2 fix     used 826 swap 0 memavail 616 headroom 674 (start_state mark) valid | reset 123472->0 kB in 0.088 s rc 0 | lift 0.153 s via raised-max | write 0.58 s | below 0 s max 0 MiB | swap-out 93 MiB
+  s3br4-1-fix      r3 fix     used 826 swap 0 memavail 609 headroom 674 (start_state mark) valid | reset 95440->0 kB in 0.070 s rc 0 | lift 0.095 s via raised-max | write 0.617 s | below 0 s max 0 MiB | swap-out 78 MiB
+  s3br4-1-fix      r4 fix     used 830 swap 0 memavail 605 headroom 670 (start_state mark) valid | reset 80132->0 kB in 0.063 s rc 0 | lift 0.074 s via raised-max | write 0.593 s | below 0 s max 0 MiB | swap-out 89 MiB
+  s3br4-2-stock    r1 stock   used 844 swap 0 memavail 617 headroom 656 (start_state mark) INVALID: headroom 656 MiB outside 660-714 | reset 0->0 kB in 0.022 s rc 0 | lift 0.148 s via every report (stock) | write 0.48 s | below 0 s max 0 MiB | swap-out 7 MiB
+  s3br4-2-stock    r2 stock   used 824 swap 0 memavail 614 headroom 676 (start_state mark) valid | reset 7672->0 kB in 0.095 s rc 0 | lift 0.454 s via every report (stock) | write 0.788 s | below 0.1 s max 56 MiB | swap-out 238 MiB
+  s3br4-2-stock    r3 stock   used 825 swap 0 memavail 611 headroom 675 (start_state mark) valid | reset 244264->0 kB in 0.338 s rc 0 | lift 0.038 s via every report (stock) | write 0.459 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3br4-2-stock    r4 stock   used 846 swap 0 memavail 616 headroom 654 (start_state mark) INVALID: headroom 654 MiB outside 660-714 | reset 0->0 kB in 0.059 s rc 0 | lift 0.011 s via every report (stock) | write 0.444 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3br4-3-patched  r1 patched used 841 swap 0 memavail 615 headroom 659 (start_state mark) INVALID: headroom 659 MiB outside 660-714 | reset 0->0 kB in 0.025 s rc 0 | lift 0.362 s via urgent | write 0.885 s | below 0.71 s max 279 MiB | swap-out 423 MiB
+  s3br4-3-patched  r2 patched used 831 swap 0 memavail 611 headroom 669 (start_state mark) valid | reset 226144->0 kB in 0.907 s rc 0 | lift 0.276 s via bypass | write 0.806 s | below 0.5 s max 127 MiB | swap-out 290 MiB
+  s3br4-3-patched  r3 patched used 824 swap 0 memavail 608 headroom 676 (start_state mark) valid | reset 297276->0 kB in 0.135 s rc 0 | lift 0.33 s via urgent | write 0.866 s | below 0.5 s max 147 MiB | swap-out 353 MiB
+  s3br4-3-patched  r4 patched used 822 swap 0 memavail 610 headroom 678 (start_state mark) valid | reset 190348->0 kB in 0.208 s rc 0 | lift 0.33 s via urgent | write 0.871 s | below 0.5 s max 223 MiB | swap-out 393 MiB
+  s3br4-4-stock    r1 stock   used 824 swap 0 memavail 618 headroom 676 (start_state mark) valid | reset 0->0 kB in 0.037 s rc 0 | lift 0.317 s via every report (stock) | write 0.731 s | below 0 s max 0 MiB | swap-out 182 MiB
+  s3br4-4-stock    r2 stock   used 834 swap 0 memavail 559 headroom 666 (start_state mark) valid | reset 186820->0 kB in 0.108 s rc 0 | lift 0.091 s via every report (stock) | write 0.525 s | below 0 s max 0 MiB | swap-out 105 MiB
+  s3br4-4-stock    r3 stock   used 825 swap 0 memavail 611 headroom 675 (start_state mark) valid | reset 107432->0 kB in 0.115 s rc 0 | lift 0.163 s via every report (stock) | write 0.691 s | below 0 s max 0 MiB | swap-out 150 MiB
+  s3br4-4-stock    r4 stock   used 843 swap 0 memavail 621 headroom 657 (start_state mark) INVALID: headroom 657 MiB outside 660-714 | reset 153420->0 kB in 0.239 s rc 0 | lift 0.051 s via every report (stock) | write 0.38 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3br4-5-patched  r1 patched used 836 swap 0 memavail 556 headroom 664 (start_state mark) valid | reset 0->0 kB in 0.024 s rc 0 | lift 0.354 s via urgent | write 0.905 s | below 0.6 s max 230 MiB | swap-out 447 MiB
+  s3br4-5-patched  r2 patched used 843 swap 0 memavail 618 headroom 657 (start_state mark) INVALID: headroom 657 MiB outside 660-714 | reset 330000->0 kB in 0.413 s rc 0 | lift 0.383 s via urgent | write 0.932 s | below 0.7 s max 302 MiB | swap-out 522 MiB
+  s3br4-5-patched  r3 patched used 840 swap 0 memavail 573 headroom 660 (start_state mark) INVALID: headroom 660 MiB outside 660-714 | reset 317320->0 kB in 0.963 s rc 0 | lift 0.338 s via urgent | write 0.885 s | below 0.71 s max 233 MiB | swap-out 394 MiB
+  s3br4-5-patched  r4 patched used 829 swap 0 memavail 608 headroom 671 (start_state mark) valid | reset 299148->0 kB in 0.197 s rc 0 | lift 0.345 s via urgent | write 0.871 s | below 0.6 s max 249 MiB | swap-out 359 MiB
+  s3br4-6-fix      r1 fix     used 836 swap 0 memavail 620 headroom 664 (start_state mark) valid | reset 0->0 kB in 0.046 s rc 0 | lift 0.057 s via raised-max | write 0.577 s | below 0 s max 0 MiB | swap-out 75 MiB
+  s3br4-6-fix      r2 fix     used 835 swap 0 memavail 601 headroom 665 (start_state mark) valid | reset 76428->0 kB in 0.064 s rc 0 | lift 0.036 s via raised-max | write 0.572 s | below 0 s max 0 MiB | swap-out 72 MiB
+  s3br4-6-fix      r3 fix     used 828 swap 0 memavail 607 headroom 672 (start_state mark) valid | reset 73484->0 kB in 0.086 s rc 0 | lift 0.036 s via raised-max | write 0.465 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3br4-6-fix      r4 fix     used 816 swap 0 memavail 618 headroom 684 (start_state mark) valid | reset 0->0 kB in 0.042 s rc 0 | lift 0.053 s via raised-max | write 0.566 s | below 0 s max 0 MiB | swap-out 62 MiB
+== mode start
+   repeats: 24, not counted: 6 (headroom 654 MiB outside 660-714; headroom 656 MiB outside 660-714; headroom 657 MiB outside 660-714; headroom 659 MiB outside 660-714; headroom 660 MiB outside 660-714)
+   stock: 2 runs, 8 repeats, 5 counted, 2 runs with counted repeats; path {'every report (stock)': 5}
+      lift_delay_s           repeats 0.038 / 0.163 / 0.454        run means 0.19 / 0.218 / 0.246
+      write_delay_s          repeats 0.459 / 0.691 / 0.788        run means 0.624 / 0.636 / 0.649
+      grower_below_s         repeats 0 / 0 / 0.1                  run means 0 / 0.025 / 0.05
+      grower_below_max_MiB   repeats 0 / 0 / 56                   run means 0 / 14.0 / 28
+      grower_pswpout_MiB     repeats 0 / 150 / 238                run means 119 / 132.333 / 145.667
+      repeats below use      1 of 5
+   patched: 2 runs, 8 repeats, 5 counted, 2 runs with counted repeats; path {'bypass': 1, 'urgent': 4}
+      lift_delay_s           repeats 0.276 / 0.33 / 0.354         run means 0.312 / 0.331 / 0.349
+      write_delay_s          repeats 0.806 / 0.871 / 0.905        run means 0.848 / 0.868 / 0.888
+      grower_below_s         repeats 0.5 / 0.5 / 0.6              run means 0.5 / 0.55 / 0.6
+      grower_below_max_MiB   repeats 127 / 223 / 249              run means 165.667 / 202.583 / 239.5
+      grower_pswpout_MiB     repeats 290 / 359 / 447              run means 345.333 / 374.167 / 403
+      repeats below use      5 of 5
+   fix: 2 runs, 8 repeats, 8 counted, 2 runs with counted repeats; path {'raised-max': 8}
+      lift_delay_s           repeats 0.036 / 0.066 / 0.153        run means 0.045 / 0.073 / 0.101
+      write_delay_s          repeats 0.465 / 0.579 / 0.617        run means 0.545 / 0.573 / 0.601
+      grower_below_s         repeats 0 / 0.0 / 0                  run means 0 / 0.0 / 0
+      grower_below_max_MiB   repeats 0 / 0.0 / 0                  run means 0 / 0.0 / 0
+      grower_pswpout_MiB     repeats 0 / 76.5 / 120               run means 52.25 / 73.625 / 95
+      repeats below use      0 of 8
+   stock vs patched, lift_delay_s           run means 0.218 against 0.331, exact permutation p = 0.333 (6 splits)
+   stock vs patched, write_delay_s          run means 0.636 against 0.868, exact permutation p = 0.333 (6 splits)
+   stock vs patched, grower_below_s         run means 0.025 against 0.550, exact permutation p = 0.333 (6 splits)
+   stock vs patched, grower_below_max_MiB   run means 14.000 against 202.583, exact permutation p = 0.333 (6 splits)
+   stock vs patched, grower_pswpout_MiB     run means 132.333 against 374.167, exact permutation p = 0.333 (6 splits)
+   stock vs fix, lift_delay_s           run means 0.218 against 0.073, exact permutation p = 0.333 (6 splits)
+   stock vs fix, write_delay_s          run means 0.636 against 0.573, exact permutation p = 0.333 (6 splits)
+   stock vs fix, grower_below_s         run means 0.025 against 0.000, exact permutation p = 1.000 (6 splits)
+   stock vs fix, grower_below_max_MiB   run means 14.000 against 0.000, exact permutation p = 1.000 (6 splits)
+   stock vs fix, grower_pswpout_MiB     run means 132.333 against 73.625, exact permutation p = 0.333 (6 splits)
+   patched vs fix, lift_delay_s           run means 0.331 against 0.073, exact permutation p = 0.333 (6 splits)
+   patched vs fix, write_delay_s          run means 0.868 against 0.573, exact permutation p = 0.333 (6 splits)
+   patched vs fix, grower_below_s         run means 0.550 against 0.000, exact permutation p = 0.333 (6 splits)
+   patched vs fix, grower_below_max_MiB   run means 202.583 against 0.000, exact permutation p = 0.333 (6 splits)
+   patched vs fix, grower_pswpout_MiB     run means 374.167 against 73.625, exact permutation p = 0.333 (6 splits)

@@ -1,0 +1,3 @@
+#!/bin/bash
+echo "swapoff $*" >> "./s3b-rerun/dryrun/act-mock/swapcalls.log"
+sed -i 's/^SwapFree:.*/SwapFree:        1396728 kB/' "./s3b-rerun/dryrun/act-mock/meminfo"

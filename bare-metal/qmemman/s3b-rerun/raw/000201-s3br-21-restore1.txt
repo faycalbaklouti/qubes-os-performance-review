@@ -1,0 +1,18 @@
+# 2026-12-11T00:02:01Z d0run s3br-21-restore1 script_sha256=fc6e1699f30870546c18821b7555ecfe034ed793b647d4f0914832ce151818ee
+== stop test units, start stock qubes-qmemman
+restore: qubes-qmemman=active pid=198982
+failsafe off
+throwaway qubes: perf2bm-qm-c1 perf2bm-qm-c2 perf2bm-qm-c3 perf2bm-qm-g perf2bm-qm-i2 perf2bm-qm-i3 perf2bm-qm-i4 perf2bm-qm-i5 perf2bm-qm-i6 perf2bm-qm-i7 
+shutdown rc=0
+remove perf2bm-qm-c1 rc=0
+remove perf2bm-qm-c2 rc=0
+remove perf2bm-qm-c3 rc=0
+remove perf2bm-qm-g rc=0
+remove perf2bm-qm-i2 rc=0
+remove perf2bm-qm-i3 rc=0
+remove perf2bm-qm-i4 rc=0
+remove perf2bm-qm-i5 rc=0
+remove perf2bm-qm-i6 rc=0
+remove perf2bm-qm-i7 rc=0
+dom0 
+# rc=0 end=2026-12-11T00:02:27Z

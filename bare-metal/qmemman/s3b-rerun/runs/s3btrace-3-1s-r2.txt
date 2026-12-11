@@ -1,0 +1,101 @@
+== s3br3-1-stock repeat 2 (grower domid 284): times relative to the raise (hotplug-max write)
+   -0.983 daemon mem-set grower 1500 MiB
+   -0.982 xs     target       1484 MiB
+   -0.980 daemon balance_when_enough_mem
+   -0.980 daemon applied balance: grower act 1500 pref 1111 last_target 1500 MiB; grower request 1500 MiB
+   -0.975 daemon mem-set grower 1500 MiB
+   -0.974 xs     target       1484 MiB
+   -0.867 daemon balance_when_enough_mem
+   -0.866 daemon applied balance: grower act 1500 pref 1111 last_target 1500 MiB; grower request 1500 MiB
+   -0.856 daemon mem-set grower 1500 MiB
+   -0.854 xs     target       1484 MiB
+   -0.752 daemon balance_when_enough_mem
+   -0.752 daemon applied balance: grower act 1500 pref 1111 last_target 1500 MiB; grower request 1500 MiB
+   -0.751 daemon mem-set grower 1500 MiB
+   -0.751 xs     target       1484 MiB
+   -0.540 daemon balance_when_enough_mem
+   -0.539 daemon applied balance: grower act 1500 pref 1111 last_target 1500 MiB; grower request 1500 MiB
+   -0.539 daemon mem-set grower 1500 MiB
+   -0.538 xs     target       1484 MiB
+   -0.330 daemon balance_when_enough_mem
+   -0.330 daemon applied balance: grower act 1500 pref 1111 last_target 1500 MiB; grower request 1500 MiB
+   -0.329 daemon mem-set grower 1500 MiB
+   -0.328 xs     target       1484 MiB
+   +0.000 mark   grow_begin_2
+   +0.000 mark   go_2
+   +0.000 xs     hotplug-max  8000 MiB
+   +0.001 mark   started_2
+   +0.064 xs     meminfo       887 MiB
+   +0.081 daemon balance_when_enough_mem
+   +0.081 daemon applied balance: grower act 1500 pref 1111 last_target 1500 MiB; grower request 4880 MiB
+   +0.164 xs     meminfo      1013 MiB
+   +0.267 xs     meminfo      1139 MiB
+   +0.367 xs     meminfo      1208 MiB
+   +0.468 xs     meminfo      1342 MiB
+   +0.509 daemon mem-set grower 4880 MiB
+   +0.509 xs     target       4864 MiB
+   +0.513 daemon balance_when_enough_mem
+   +0.517 daemon balance_when_enough_mem
+   +0.518 daemon applied balance: grower act 4880 pref 1111 last_target 4880 MiB; grower request 4974 MiB
+   +0.569 xs     meminfo      1410 MiB
+   +0.621 daemon mem-set grower 4974 MiB
+   +0.622 xs     target       4958 MiB
+   +0.669 xs     meminfo      1530 MiB
+   +0.769 xs     meminfo      1665 MiB
+   +0.870 xs     meminfo      1722 MiB
+   +0.932 daemon balance_when_enough_mem
+   +0.935 daemon balance_when_enough_mem
+   +0.938 daemon balance_when_enough_mem
+   +0.940 daemon balance_when_enough_mem
+   +0.941 daemon applied balance: grower act 4974 pref 1111 last_target 4974 MiB; grower request 5050 MiB
+   +0.970 xs     meminfo      1857 MiB
+   +1.043 daemon mem-set grower 5050 MiB
+   +1.043 xs     target       5034 MiB
+   +1.070 xs     meminfo      1957 MiB
+   +1.171 xs     meminfo      2052 MiB
+   +1.255 daemon balance_when_enough_mem
+   +1.255 daemon applied balance: grower act 5050 pref 1111 last_target 5050 MiB; grower request 4988 MiB
+   +1.255 daemon mem-set grower 4988 MiB
+   +1.255 xs     target       4972 MiB
+   +1.273 xs     meminfo      2148 MiB
+   +1.364 daemon balance_when_enough_mem
+   +1.366 daemon balance_when_enough_mem
+   +1.366 daemon applied balance: grower act 4988 pref 1111 last_target 4988 MiB; grower request 4942 MiB
+   +1.366 daemon mem-set grower 4942 MiB
+   +1.366 xs     target       4926 MiB
+   +1.374 xs     meminfo      2238 MiB
+   +1.474 xs     meminfo      2373 MiB
+   +1.481 daemon balance_when_enough_mem
+   +1.487 daemon balance_when_enough_mem
+   +1.488 daemon applied balance: grower act 4942 pref 1111 last_target 4942 MiB; grower request 4979 MiB
+   +1.575 xs     meminfo      2468 MiB
+   +1.590 daemon mem-set grower 4979 MiB
+   +1.590 xs     target       4963 MiB
+   +1.675 xs     meminfo      2559 MiB
+   +1.701 daemon balance_when_enough_mem
+   +1.701 daemon applied balance: grower act 4979 pref 1111 last_target 4979 MiB; grower request 4916 MiB
+   +1.701 daemon mem-set grower 4916 MiB
+   +1.701 xs     target       4900 MiB
+   +1.775 xs     meminfo      2699 MiB
+   +1.809 daemon balance_when_enough_mem
+   +1.809 daemon applied balance: grower act 4916 pref 1111 last_target 4916 MiB; grower request 4967 MiB
+   +1.810 daemon mem-set grower 4967 MiB
+   +1.810 xs     target       4951 MiB
+   +1.876 xs     meminfo      2894 MiB
+   +1.976 xs     meminfo      3023 MiB
+  grower allocation every 0.2 s (MiB) and its last report:
+     -0.95 alloc  1484  reported -
+     -0.75 alloc  1484  reported -
+     -0.55 alloc  1484  reported -
+     -0.35 alloc  1484  reported -
+     -0.15 alloc  1484  reported -
+     +0.06 alloc  1484  reported -
+     +0.26 alloc  1484  reported 1013
+     +0.46 alloc  1484  reported 1208
+     +0.66 alloc  1665  reported 1410
+     +0.86 alloc  2069  reported 1665
+     +1.06 alloc  2538  reported 1857
+     +1.27 alloc  2985  reported 2052
+     +1.47 alloc  3410  reported 2238
+     +1.67 alloc  3744  reported 2468
+     +1.87 alloc  4192  reported 2699

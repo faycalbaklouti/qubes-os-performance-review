@@ -256,8 +256,10 @@ It does not cover:
 
 How large the shortfall is when the grower starts every repeat with its swap empty. Only 6 of the 32 scored repeats
 (4 stock, 2 PR) started with the planned headroom, too few to size it: in those the PR's qube swapped out 205 and
-189 MiB and stock's nothing. A rerun is planned that empties the grower's swap before every repeat, with a fix as a
-third arm.
+189 MiB and stock's nothing. A rerun that empties the grower's swap before every repeat, with the
+raised-maximum rule as a third arm, is in [`../s3b-rerun/RESULTS.md`](../s3b-rerun/RESULTS.md). Over 16 repeats per
+version the qube fell below its reported use 16 times with the PR alone (by 106-307 MiB), once with the rule and
+twice with stock.
 
 ## 4.3.53's own path: `qvm-prefs maxmem`, then a netvm change
 

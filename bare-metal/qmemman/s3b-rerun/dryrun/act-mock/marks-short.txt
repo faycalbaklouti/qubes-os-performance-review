@@ -1,0 +1,17 @@
+MARK act_start mono=685744.414352 wall=1796943120.334989 mode=short k=1 grower_domid=5 cap_kib=1536000 raise_kib=8192000 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK use_down_1 mono=685744.514486 wall=1796943120.435122 waited_s=0.0 used_kib=834000
+MARK swapreset_1 mono=685744.534369 wall=1796943120.455005 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/zram0:100,/dev/xvdc1:-2, devices_after=/dev/zram0:100,/dev/xvdc1:-2, reset_s=0.012 reset_rc=0 qvm_run_rc=0 call_s=0.02
+MARK cap_1 mono=685744.534387 wall=1796943120.455023 hotplug-max=1536000
+MARK settled_1 mono=685744.534404 wall=1796943120.455040 waited_s=0.0 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK gate_wait_1 mono=685745.034501 wall=1796943120.955138 waited_s=0.0 used_kib=834000
+MARK guest_ready_1 mono=685745.036651 wall=1796943120.957287 memtotal_kB=1459000 memavail_kB=690000 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_1 mono=685745.236757 wall=1796943121.157393 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK start_state_1 mono=685745.236797 wall=1796943121.157433 used_kib=834000 swap_used_kB=0 memavail_kB=690000 headroom_old_max_kib=702000
+MARK grow_begin_1 mono=685745.236802 wall=1796943121.157501 
+MARK started_1 mono=685745.236864 wall=1796943121.157506 guest_started_mono=123.456789 go_to_ack_s=0.000062
+MARK raise_1 mono=685760.244757 wall=1796943136.165414 write_end_mono=685760.244768 hotplug-max=8192000 trigger_used_kib=834000 since_go_s=15.008
+MARK grow_end_1 mono=685760.244883 wall=1796943136.165519 alloc_3GiB_s=3.000 memavail_before_kB=690000 memavail_after_kB=500000 memtotal_before_kB=1459000 memtotal_ramp_end_kB=4500000 memtotal_hold_end_kB=4600000 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_final mono=685760.545073 wall=1796943136.465712 waited_s=0.0 used_kib=834000
+MARK swapreset_final mono=685760.567479 wall=1796943136.488116 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/zram0:100,/dev/xvdc1:-2, devices_after=/dev/zram0:100,/dev/xvdc1:-2, reset_s=0.013 reset_rc=0 qvm_run_rc=0 call_s=0.02
+MARK cap_final mono=685760.567502 wall=1796943136.488138 hotplug-max=1536000
+MARK settled_final mono=685760.567522 wall=1796943136.488158 waited_s=0.0 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000

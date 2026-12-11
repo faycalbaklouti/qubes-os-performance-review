@@ -705,6 +705,9 @@ Setup:
   qube with memory hotplug (`on_property_set_maxmem()`, commit 31a76356 of June 2026), and qmemman uses the new
   maximum from its next balance. So the case can happen there with a plain `qvm-prefs`. It was run later on the same
   host as scenario 3b, with the new maximum written to xenstore in dom0: see [`s3b/RESULTS-3b.md`](s3b/RESULTS-3b.md).
+  Its rerun, with the grower's swap emptied before every repeat and the PR's raised-maximum rule as a third arm, is
+  in [`s3b-rerun/RESULTS.md`](s3b-rerun/RESULTS.md). Over 16 repeats per version the qube fell below its reported use
+  16 times with the PR alone, once with the rule and twice with stock.
 
 ## Not run, and why
 
@@ -812,7 +815,8 @@ It does not show:
   resolves.
 - The model's second exception: a `maxmem` raise on a running qube at the moment it starts to grow. On `main` such a
   raise is written to xenstore at once, and qmemman uses it from its next balance. It is covered by the separate
-  scenario 3b report, [`s3b/RESULTS-3b.md`](s3b/RESULTS-3b.md).
+  scenario 3b report, [`s3b/RESULTS-3b.md`](s3b/RESULTS-3b.md), and its rerun with the rule,
+  [`s3b-rerun/RESULTS.md`](s3b-rerun/RESULTS.md).
 - The size of the effect on the workload of issue #11121. The churn is synthetic.
 - Why the idle qubes i4-i7 keep reporting under the stock daemon, and how far behind stock falls at the default WARNING
   log level. The waits were measured at INFO and DEBUG. At WARNING only the qubes' balloon activity was seen, and it

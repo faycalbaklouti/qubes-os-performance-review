@@ -1,0 +1,851 @@
+[37783.925326] dom0 systemd[1]: Starting perf2bm-qmd-s3brD-2-patched.service - /usr/bin/qmemmand -c /root/perf2bm-s3br/qmemman-info.conf...
+[37784.080782] dom0 qmemman.daemon[191805]: MIN_PREFMEM=200000000 DOM0_MEM_BOOST=350000000 CACHE_FACTOR=1.3
+[37784.081129] dom0 systemd[1]: Started perf2bm-qmd-s3brD-2-patched.service - /usr/bin/qmemmand -c /root/perf2bm-s3br/qmemman-info.conf.
+[37784.086222] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=300564212, total_mem_pref=0, total_available_mem=300564212)
+[37784.088928] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=300564212, total_mem_pref=0, total_available_mem=300564212)
+[37784.090220] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=300564212, total_mem_pref=2332891622, total_available_mem=2245862670)
+[37784.091667] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=300564212, total_mem_pref=3412574694, total_available_mem=2722323726)
+[37784.091701] dom0 qmemman.daemon.algo[191805]: mem_left=366176993 acceptors_count=1
+[37784.093121] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=300564212, total_mem_pref=4006417689, total_available_mem=5239437787)
+[37784.093147] dom0 qmemman.daemon.algo[191805]: mem_left=1999700922 acceptors_count=1
+[37784.093186] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4278190080 pref=2332891622 last_target=4278190080
+[37784.093205] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1556144128 pref=1079683072 last_target=1556086784
+[37784.093218] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3110957056 pref=593842995 last_target=3110902784
+[37784.093234] dom0 qmemman.systemstate[191805]: stat: xenfree=352993012 memset_reqs=[('0', 4294967296), ('284', 1572864000), ('285', 3366778622)]
+[37784.093262] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.093454] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.093686] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3366778622
+[37784.096432] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=7796643, total_mem_pref=4602028517, total_available_mem=7758175420)
+[37784.096460] dom0 qmemman.daemon.algo[191805]: mem_left=3288552436 acceptors_count=2
+[37784.096501] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37784.096516] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37784.096529] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3366778622 pref=593842995 last_target=3366778622
+[37784.096541] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3117797376 pref=595610828 last_target=3117740032
+[37784.096555] dom0 qmemman.systemstate[191805]: stat: xenfree=60225443 memset_reqs=[('285', 3235990277), ('0', 4294967296), ('284', 1572864000), ('286', 3240733604)]
+[37784.096581] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3235990277
+[37784.097396] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.097567] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.097873] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3240733604
+[37784.100824] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=13257157, total_mem_pref=5158747006, total_available_mem=9868924144)
+[37784.100857] dom0 qmemman.daemon.algo[191805]: mem_left=4063217302 acceptors_count=3
+[37784.100897] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37784.100913] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37784.100925] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3235990277 pref=593842995 last_target=3235990277
+[37784.100937] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3240733604 pref=595610828 last_target=3240733604
+[37784.100949] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2669858816 pref=556718489 last_target=2669801472
+[37784.100962] dom0 qmemman.systemstate[191805]: stat: xenfree=65685957 memset_reqs=[('285', 3081213869), ('286', 3086358499), ('0', 4294967296), ('284', 1572864000), ('287', 2973176593)]
+[37784.100989] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3081213869
+[37784.101229] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3086358499
+[37784.101518] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.101651] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.203336] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2973176593
+[37784.207038] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=21739224, total_mem_pref=5626078078, total_available_mem=12025931259)
+[37784.207092] dom0 qmemman.daemon.algo[191805]: mem_left=4828529601 acceptors_count=4
+[37784.208971] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=21739214, total_mem_pref=6097173783, total_available_mem=14191086680)
+[37784.209044] dom0 qmemman.daemon.algo[191805]: mem_left=5476107960 acceptors_count=5
+[37784.211018] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=21787974, total_mem_pref=6678796362, total_available_mem=17269563293)
+[37784.211081] dom0 qmemman.daemon.algo[191805]: mem_left=6356503168 acceptors_count=6
+[37784.211150] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37784.211180] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37784.211201] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3081213869 pref=593842995 last_target=3081213869
+[37784.211220] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3086358499 pref=595610828 last_target=3086358499
+[37784.211239] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2973176593 pref=556718489 last_target=2973176593
+[37784.211257] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2621689856 pref=467331072 last_target=2621634560
+[37784.211275] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2636251136 pref=471095705 last_target=2636193792
+[37784.211293] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3660050432 pref=581622579 last_target=3659994112
+[37784.211318] dom0 qmemman.systemstate[191805]: stat: xenfree=74216774 memset_reqs=[('290', 3141813693), ('0', 4294967296), ('284', 1572864000), ('285', 3185588985), ('286', 3191921618), ('287', 3052603653), ('288', 2732405041), ('289', 2745890499)]
+[37784.211359] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3141813693
+[37784.211807] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.211999] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.316060] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3185588985
+[37784.417750] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3191921618
+[37784.418084] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 3052603653
+[37784.519665] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2732405041
+[37784.623224] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2745890499
+[37784.630789] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=31489224, total_mem_pref=7474992406, total_available_mem=19735467315)
+[37784.630888] dom0 qmemman.daemon.algo[191805]: mem_left=6542197167 acceptors_count=7
+[37784.631088] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37784.631151] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37784.631211] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3185588985 pref=593842995 last_target=3185588985
+[37784.631254] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3191921618 pref=595610828 last_target=3191921618
+[37784.631293] dom0 qmemman.systemstate[191805]: stat: dom '287' act=3052603653 pref=556718489 last_target=3052603653
+[37784.631331] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2732405041 pref=467331072 last_target=2732405041
+[37784.631368] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2745890499 pref=471095705 last_target=2745890499
+[37784.631405] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3141813693 pref=581622579 last_target=3141813693
+[37784.631441] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3260915712 pref=796196044 last_target=3260860416
+[37784.631492] dom0 qmemman.systemstate[191805]: stat: xenfree=83918024 memset_reqs=[('285', 3093209952), ('286', 3099638780), ('287', 2958204503), ('288', 2633141907), ('289', 2646832217), ('290', 3048769691), ('0', 4294967296), ('284', 1572864000), ('291', 3829078709)]
+[37784.631578] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3093209952
+[37784.633039] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3099638780
+[37784.633956] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2958204503
+[37784.635376] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2633141907
+[37784.636321] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2646832217
+[37784.637126] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3048769691
+[37784.638075] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.638495] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.742915] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3829078709
+[37784.750708] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=29792088, total_mem_pref=8135310204, total_available_mem=21961596875)
+[37784.750812] dom0 qmemman.daemon.algo[191805]: mem_left=6744500987 acceptors_count=8
+[37784.750965] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37784.751053] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37784.751100] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3093209952 pref=593842995 last_target=3093209952
+[37784.751137] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3099638780 pref=595610828 last_target=3099638780
+[37784.751173] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2958204503 pref=556718489 last_target=2958204503
+[37784.751209] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2633141907 pref=467331072 last_target=2633141907
+[37784.751245] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2646832217 pref=471095705 last_target=2646832217
+[37784.751280] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3048769691 pref=581622579 last_target=3048769691
+[37784.751315] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3829078709 pref=796196044 last_target=3829078709
+[37784.751351] dom0 qmemman.systemstate[191805]: stat: dom '292' act=2890407936 pref=660317798 last_target=2890351616
+[37784.751399] dom0 qmemman.systemstate[191805]: stat: xenfree=82220888 memset_reqs=[('285', 3036968642), ('286', 3043502271), ('287', 2899762383), ('288', 2569400734), ('289', 2583314217), ('290', 2991803931), ('291', 3784833266), ('0', 4294967296), ('284', 1572864000), ('292', 3282648921)]
+[37784.751483] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3036968642
+[37784.752344] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3043502271
+[37784.753764] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2899762383
+[37784.754969] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2569400734
+[37784.756396] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2583314217
+[37784.757604] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 2991803931
+[37784.758444] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3784833266
+[37784.759519] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.760145] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.862207] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3282648921
+[37784.864980] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32624780, total_mem_pref=8677428092, total_available_mem=24772372621)
+[37784.865024] dom0 qmemman.daemon.algo[191805]: mem_left=7273826839 acceptors_count=9
+[37784.865076] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37784.865091] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37784.865105] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3036968642 pref=593842995 last_target=3036968642
+[37784.865116] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3043502271 pref=595610828 last_target=3043502271
+[37784.865129] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2899762383 pref=556718489 last_target=2899762383
+[37784.865141] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2569400734 pref=467331072 last_target=2569400734
+[37784.865153] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2583314217 pref=471095705 last_target=2583314217
+[37784.865166] dom0 qmemman.systemstate[191805]: stat: dom '290' act=2991803931 pref=581622579 last_target=2991803931
+[37784.865177] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3784833266 pref=796196044 last_target=3784833266
+[37784.865188] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3282648921 pref=660317798 last_target=3282648921
+[37784.865199] dom0 qmemman.systemstate[191805]: stat: dom '293' act=3357110272 pref=542117888 last_target=3357054976
+[37784.865215] dom0 qmemman.systemstate[191805]: stat: xenfree=85053580 memset_reqs=[('293', 2895064234), ('0', 4294967296), ('284', 1572864000), ('285', 3094255090), ('286', 3101062928), ('287', 2951290434), ('288', 2607063866), ('289', 2621561283), ('290', 3047194866), ('291', 3873506778), ('292', 3350246303)]
+[37784.865242] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2895064234
+[37784.865447] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37784.865909] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37784.968151] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3094255090
+[37784.968560] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3101062928
+[37784.970253] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2951290434
+[37785.072978] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2607063866
+[37785.073479] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2621561283
+[37785.073904] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3047194866
+[37785.175711] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3873506778
+[37785.176036] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3350246303
+[37785.180730] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=43222736, total_mem_pref=8677438741, total_available_mem=24774861073)
+[37785.180764] dom0 qmemman.daemon.algo[191805]: mem_left=7274792551 acceptors_count=9
+[37785.183096] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40415107, total_mem_pref=8671384443, total_available_mem=24778107742)
+[37785.183128] dom0 qmemman.daemon.algo[191805]: mem_left=7282864813 acceptors_count=9
+[37785.185439] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40504774, total_mem_pref=8555383675, total_available_mem=24894198177)
+[37785.185472] dom0 qmemman.daemon.algo[191805]: mem_left=7461208251 acceptors_count=9
+[37785.187878] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41206998, total_mem_pref=8478317845, total_available_mem=24971966231)
+[37785.187911] dom0 qmemman.daemon.algo[191805]: mem_left=7582648319 acceptors_count=9
+[37785.190127] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41117490, total_mem_pref=8538328341, total_available_mem=24911866227)
+[37785.190158] dom0 qmemman.daemon.algo[191805]: mem_left=7488077688 acceptors_count=9
+[37785.191839] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=44095638, total_mem_pref=8538328341, total_available_mem=24914844375)
+[37785.191871] dom0 qmemman.daemon.algo[191805]: mem_left=7489266795 acceptors_count=9
+[37785.193634] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42890594, total_mem_pref=8538328341, total_available_mem=24913639331)
+[37785.193666] dom0 qmemman.daemon.algo[191805]: mem_left=7488785648 acceptors_count=9
+[37785.382792] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8654323785, total_available_mem=24806122462)
+[37785.382893] dom0 qmemman.daemon.algo[191805]: mem_left=7313104461 acceptors_count=9
+[37785.603696] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8770377801, total_available_mem=24690068446)
+[37785.603797] dom0 qmemman.daemon.algo[191805]: mem_left=7138687741 acceptors_count=9
+[37786.153175] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8654355734, total_available_mem=24806090513)
+[37786.153290] dom0 qmemman.daemon.algo[191805]: mem_left=7313055801 acceptors_count=9
+[37786.385399] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8538376265, total_available_mem=24922069982)
+[37786.385521] dom0 qmemman.daemon.algo[191805]: mem_left=7492095965 acceptors_count=9
+[37786.606398] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8422311599, total_available_mem=25038134648)
+[37786.606511] dom0 qmemman.daemon.algo[191805]: mem_left=7676204031 acceptors_count=9
+[37787.155517] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8538333666, total_available_mem=24922112581)
+[37787.155633] dom0 qmemman.daemon.algo[191805]: mem_left=7492162620 acceptors_count=9
+[37787.387455] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8654307810, total_available_mem=24806138437)
+[37787.387570] dom0 qmemman.daemon.algo[191805]: mem_left=7313128792 acceptors_count=9
+[37787.477408] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8608929865, total_available_mem=24851516382)
+[37787.477523] dom0 qmemman.daemon.algo[191805]: mem_left=7382606055 acceptors_count=9
+[37787.608834] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8724994531, total_available_mem=24735451716)
+[37787.608947] dom0 qmemman.daemon.algo[191805]: mem_left=7206341465 acceptors_count=9
+[37788.157998] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8608993763, total_available_mem=24851452484)
+[37788.158159] dom0 qmemman.daemon.algo[191805]: mem_left=7382507706 acceptors_count=9
+[37788.166306] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8557375152, total_available_mem=24903071095)
+[37788.166418] dom0 qmemman.daemon.algo[191805]: mem_left=7462434563 acceptors_count=9
+[37788.389931] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8441448931, total_available_mem=25018997316)
+[37788.390080] dom0 qmemman.daemon.algo[191805]: mem_left=7645498793 acceptors_count=9
+[37788.611360] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8325378940, total_available_mem=25135067307)
+[37788.611476] dom0 qmemman.daemon.algo[191805]: mem_left=7833897677 acceptors_count=9
+[37789.160667] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8441379708, total_available_mem=25019066539)
+[37789.160787] dom0 qmemman.daemon.algo[191805]: mem_left=7645609608 acceptors_count=9
+[37789.392242] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8557300604, total_available_mem=24903145643)
+[37789.392352] dom0 qmemman.daemon.algo[191805]: mem_left=7462550692 acceptors_count=9
+[37789.481979] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8503626620, total_available_mem=24956819627)
+[37789.482157] dom0 qmemman.daemon.algo[191805]: mem_left=7546690640 acceptors_count=9
+[37789.613805] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8619680636, total_available_mem=24840765611)
+[37789.613931] dom0 qmemman.daemon.algo[191805]: mem_left=7366079640 acceptors_count=9
+[37789.869447] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51369169, total_mem_pref=8619680636, total_available_mem=24840765611)
+[37789.869565] dom0 qmemman.daemon.algo[191805]: mem_left=7366079640 acceptors_count=9
+[37789.869722] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37789.869784] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37789.869830] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3094255090 pref=593853644 last_target=3094255090
+[37789.869889] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3101062928 pref=595594854 last_target=3101062928
+[37789.869931] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2951290434 pref=595690700 last_target=2951290434
+[37789.869973] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2607063866 pref=467331072 last_target=2607063866
+[37789.870057] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2621561283 pref=471095705 last_target=2621561283
+[37789.870105] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3047194866 pref=575568281 last_target=3047194866
+[37789.870149] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3873506778 pref=697144115 last_target=3873506778
+[37789.870194] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3350246303 pref=668709683 last_target=3350246303
+[37789.870236] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2895064234 pref=542117888 last_target=2895064234
+[37789.870294] dom0 qmemman.systemstate[191805]: stat: xenfree=103797969 memset_reqs=[('291', 3521148742), ('0', 4294967296), ('284', 1572864000), ('285', 3120589921), ('286', 3127342306), ('287', 3127713996), ('288', 2629937379), ('289', 2644536567), ('290', 3049679572), ('292', 3410880462), ('293', 2919959474)]
+[37789.870390] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3521148742
+[37789.871391] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37789.872176] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37789.872962] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3120589921
+[37789.873996] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3127342306
+[37789.976032] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 3127713996
+[37789.976294] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2629937379
+[37790.077778] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2644536567
+[37790.078197] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3049679572
+[37790.078546] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3410880462
+[37790.079167] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2919959474
+[37790.089835] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=34453759, total_mem_pref=8518866197, total_available_mem=24935207277)
+[37790.089870] dom0 qmemman.daemon.algo[191805]: mem_left=7520142805 acceptors_count=9
+[37790.162972] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8402924002, total_available_mem=25057603916)
+[37790.163121] dom0 qmemman.daemon.algo[191805]: mem_left=7707486562 acceptors_count=9
+[37790.170518] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8356976303, total_available_mem=25103551615)
+[37790.170639] dom0 qmemman.daemon.algo[191805]: mem_left=7782125354 acceptors_count=9
+[37790.394229] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8241055407, total_available_mem=25219472511)
+[37790.394351] dom0 qmemman.daemon.algo[191805]: mem_left=7974129306 acceptors_count=9
+[37790.616143] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8125017366, total_available_mem=25335510552)
+[37790.616277] dom0 qmemman.daemon.algo[191805]: mem_left=8171814298 acceptors_count=9
+[37791.165421] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8240938262, total_available_mem=25219589656)
+[37791.165539] dom0 qmemman.daemon.algo[191805]: mem_left=7974326070 acceptors_count=9
+[37791.396494] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8356880457, total_available_mem=25103647461)
+[37791.396608] dom0 qmemman.daemon.algo[191805]: mem_left=7782281907 acceptors_count=9
+[37791.618330] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8472913174, total_available_mem=24987614744)
+[37791.618453] dom0 qmemman.daemon.algo[191805]: mem_left=7595349776 acceptors_count=9
+[37792.168328] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8356832534, total_available_mem=25103695384)
+[37792.168456] dom0 qmemman.daemon.algo[191805]: mem_left=7782360184 acceptors_count=9
+[37792.398937] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8240730595, total_available_mem=25219797323)
+[37792.399111] dom0 qmemman.daemon.algo[191805]: mem_left=7974674893 acceptors_count=9
+[37792.620791] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8124671254, total_available_mem=25335856664)
+[37792.620917] dom0 qmemman.daemon.algo[191805]: mem_left=8172412388 acceptors_count=9
+[37793.170760] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8240751894, total_available_mem=25219776024)
+[37793.170888] dom0 qmemman.daemon.algo[191805]: mem_left=7974639116 acceptors_count=9
+[37793.176699] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8192908566, total_available_mem=25267619352)
+[37793.176823] dom0 qmemman.daemon.algo[191805]: mem_left=8055473638 acceptors_count=9
+[37793.401120] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8308989206, total_available_mem=25151538712)
+[37793.401241] dom0 qmemman.daemon.algo[191805]: mem_left=7860958264 acceptors_count=9
+[37793.490074] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8262769942, total_available_mem=25197757976)
+[37793.490205] dom0 qmemman.daemon.algo[191805]: mem_left=7937752674 acceptors_count=9
+[37793.622954] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8378850582, total_available_mem=25081677336)
+[37793.623120] dom0 qmemman.daemon.algo[191805]: mem_left=7746490041 acceptors_count=9
+[37794.173076] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8262929686, total_available_mem=25197598232)
+[37794.173202] dom0 qmemman.daemon.algo[191805]: mem_left=7937485776 acceptors_count=9
+[37794.401412] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8146854371, total_available_mem=25313673547)
+[37794.401475] dom0 qmemman.daemon.algo[191805]: mem_left=8134182128 acceptors_count=9
+[37794.625810] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8030768406, total_available_mem=25429759512)
+[37794.625941] dom0 qmemman.daemon.algo[191805]: mem_left=8336583337 acceptors_count=9
+[37794.873616] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40908203, total_mem_pref=8030768406, total_available_mem=25429759512)
+[37794.873746] dom0 qmemman.daemon.algo[191805]: mem_left=8336583337 acceptors_count=9
+[37794.873922] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37794.873979] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37794.874064] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3120589921 pref=477911449 last_target=3120589921
+[37794.874121] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3127342306 pref=479519539 last_target=3127342306
+[37794.874166] dom0 qmemman.systemstate[191805]: stat: dom '287' act=3127713996 pref=479620710 last_target=3127713996
+[37794.874207] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2629937379 pref=467331072 last_target=2629937379
+[37794.874246] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2644536567 pref=471095705 last_target=2644536567
+[37794.874285] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3049679572 pref=575568281 last_target=3049679572
+[37794.874323] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3521148742 pref=550110412 last_target=3521148742
+[37794.874363] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3410880462 pref=574918656 last_target=3410880462
+[37794.874400] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2919959474 pref=542117888 last_target=2919959474
+[37794.874460] dom0 qmemman.systemstate[191805]: stat: xenfree=93337003 memset_reqs=[('285', 2914607283), ('286', 2921300756), ('287', 2921721868), ('291', 3215126421), ('292', 3318387629), ('0', 4294967296), ('284', 1572864000), ('288', 2870567789), ('289', 2886237602), ('290', 3321091612), ('293', 3181858541)]
+[37794.874557] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 2914607283
+[37794.875569] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 2921300756
+[37794.876509] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2921721868
+[37794.877520] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3215126421
+[37794.878671] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3318387629
+[37794.879943] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37794.880684] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37794.983096] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2870567789
+[37794.983510] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2886237602
+[37794.984407] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3321091612
+[37795.087073] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 3181858541
+[37795.094998] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=-6340390, total_mem_pref=7983265865, total_available_mem=25429124542)
+[37795.095056] dom0 qmemman.daemon.algo[191805]: mem_left=8400546785 acceptors_count=9
+[37795.172793] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38728630, total_mem_pref=8099053641, total_available_mem=25358405786)
+[37795.172830] dom0 qmemman.daemon.algo[191805]: mem_left=8215530580 acceptors_count=9
+[37795.405854] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8215075708, total_available_mem=25245445354)
+[37795.405971] dom0 qmemman.daemon.algo[191805]: mem_left=8017900856 acceptors_count=9
+[37795.627642] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8331156348, total_available_mem=25129364714)
+[37795.627764] dom0 qmemman.daemon.algo[191805]: mem_left=7824426552 acceptors_count=9
+[37796.178318] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8215208828, total_available_mem=25245312234)
+[37796.178442] dom0 qmemman.daemon.algo[191805]: mem_left=8017675851 acceptors_count=9
+[37796.408722] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8099133513, total_available_mem=25361387549)
+[37796.408844] dom0 qmemman.daemon.algo[191805]: mem_left=8216680425 acceptors_count=9
+[37796.630071] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=7983047548, total_available_mem=25477473514)
+[37796.630195] dom0 qmemman.daemon.algo[191805]: mem_left=8421491197 acceptors_count=9
+[37797.180400] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8098995068, total_available_mem=25361525994)
+[37797.180515] dom0 qmemman.daemon.algo[191805]: mem_left=8216921186 acceptors_count=9
+[37797.410928] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8215075708, total_available_mem=25245445354)
+[37797.411073] dom0 qmemman.daemon.algo[191805]: mem_left=8017900856 acceptors_count=9
+[37797.632810] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8331156348, total_available_mem=25129364714)
+[37797.632944] dom0 qmemman.daemon.algo[191805]: mem_left=7824426552 acceptors_count=9
+[37798.182823] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8215203503, total_available_mem=25245317559)
+[37798.182950] dom0 qmemman.daemon.algo[191805]: mem_left=8017684850 acceptors_count=9
+[37798.413607] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8099122863, total_available_mem=25361398199)
+[37798.413739] dom0 qmemman.daemon.algo[191805]: mem_left=8216698944 acceptors_count=9
+[37798.635037] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=7983052873, total_available_mem=25477468189)
+[37798.635158] dom0 qmemman.daemon.algo[191805]: mem_left=8421481665 acceptors_count=9
+[37799.185512] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8099000393, total_available_mem=25361520669)
+[37799.185641] dom0 qmemman.daemon.algo[191805]: mem_left=8216911926 acceptors_count=9
+[37799.370647] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8056173027, total_available_mem=25404348035)
+[37799.370765] dom0 qmemman.daemon.algo[191805]: mem_left=8291787732 acceptors_count=9
+[37799.415807] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8172253667, total_available_mem=25288267395)
+[37799.415932] dom0 qmemman.daemon.algo[191805]: mem_left=8090661127 acceptors_count=9
+[37799.637305] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8288318332, total_available_mem=25172202730)
+[37799.637428] dom0 qmemman.daemon.algo[191805]: mem_left=7895194726 acceptors_count=9
+[37799.877816] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41790265, total_mem_pref=8288318332, total_available_mem=25172202730)
+[37799.877945] dom0 qmemman.daemon.algo[191805]: mem_left=7895194726 acceptors_count=9
+[37799.878153] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37799.878211] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37799.878260] dom0 qmemman.systemstate[191805]: stat: dom '285' act=2914607283 pref=593693900 last_target=2914607283
+[37799.878306] dom0 qmemman.systemstate[191805]: stat: dom '286' act=2921300756 pref=595546931 last_target=2921300756
+[37799.878348] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2921721868 pref=595690700 last_target=2921721868
+[37799.878390] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2870567789 pref=467331072 last_target=2870567789
+[37799.878430] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2886237602 pref=471095705 last_target=2886237602
+[37799.878471] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3321091612 pref=532740915 last_target=3321091612
+[37799.878512] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3215126421 pref=550110412 last_target=3215126421
+[37799.878551] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3318387629 pref=527416115 last_target=3318387629
+[37799.878589] dom0 qmemman.systemstate[191805]: stat: dom '293' act=3181858541 pref=542117888 last_target=3181858541
+[37799.878646] dom0 qmemman.systemstate[191805]: stat: xenfree=94219065 memset_reqs=[('288', 2761128203), ('289', 2776311092), ('290', 3024928252), ('291', 3094980005), ('292', 3003453159), ('293', 3062745893), ('0', 4294967296), ('284', 1572864000), ('285', 3270753646), ('286', 3278226981), ('287', 3278806806)]
+[37799.878744] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2761128203
+[37799.879708] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2776311092
+[37799.880335] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3024928252
+[37799.881325] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3094980005
+[37799.882284] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3003453159
+[37799.883350] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 3062745893
+[37799.884115] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37799.884693] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37799.986566] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3270753646
+[37799.986940] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3278226981
+[37800.089319] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 3278806806
+[37800.095935] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=27052972, total_mem_pref=8246886064, total_available_mem=25199332241)
+[37800.095971] dom0 qmemman.daemon.algo[191805]: mem_left=7958427438 acceptors_count=9
+[37800.097559] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=28465807, total_mem_pref=8192237641, total_available_mem=25255393499)
+[37800.097595] dom0 qmemman.daemon.algo[191805]: mem_left=8051246989 acceptors_count=9
+[37800.185564] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=36783387, total_mem_pref=8076316745, total_available_mem=25379631975)
+[37800.185608] dom0 qmemman.daemon.algo[191805]: mem_left=8254541146 acceptors_count=9
+[37800.317527] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8027616124, total_available_mem=25432908239)
+[37800.317632] dom0 qmemman.daemon.algo[191805]: mem_left=8342159613 acceptors_count=9
+[37800.418075] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7960236105, total_available_mem=25500288258)
+[37800.418205] dom0 qmemman.daemon.algo[191805]: mem_left=8462441153 acceptors_count=9
+[37800.640665] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7844315209, total_available_mem=25616209154)
+[37800.640795] dom0 qmemman.daemon.algo[191805]: mem_left=8674209546 acceptors_count=9
+[37801.191225] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7960241430, total_available_mem=25500282933)
+[37801.191352] dom0 qmemman.daemon.algo[191805]: mem_left=8462431567 acceptors_count=9
+[37801.317039] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8018414870, total_available_mem=25442109493)
+[37801.317072] dom0 qmemman.daemon.algo[191805]: mem_left=8358465796 acceptors_count=9
+[37801.420523] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8076322070, total_available_mem=25384202293)
+[37801.420648] dom0 qmemman.daemon.algo[191805]: mem_left=8256463297 acceptors_count=9
+[37801.642748] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8192258941, total_available_mem=25268265422)
+[37801.642875] dom0 qmemman.daemon.algo[191805]: mem_left=8056576241 acceptors_count=9
+[37802.090039] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8135017341, total_available_mem=25325507022)
+[37802.090081] dom0 qmemman.daemon.algo[191805]: mem_left=8154554565 acceptors_count=9
+[37802.193409] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8076306096, total_available_mem=25384218267)
+[37802.193537] dom0 qmemman.daemon.algo[191805]: mem_left=8256491233 acceptors_count=9
+[37802.320912] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7960619491, total_available_mem=25499904872)
+[37802.320989] dom0 qmemman.daemon.algo[191805]: mem_left=8461751003 acceptors_count=9
+[37802.645200] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7844698595, total_available_mem=25615825768)
+[37802.645324] dom0 qmemman.daemon.algo[191805]: mem_left=8673498847 acceptors_count=9
+[37803.092438] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7890491875, total_available_mem=25570032488)
+[37803.092474] dom0 qmemman.daemon.algo[191805]: mem_left=8589106744 acceptors_count=9
+[37803.195827] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7960646115, total_available_mem=25499878248)
+[37803.195940] dom0 qmemman.daemon.algo[191805]: mem_left=8461703078 acceptors_count=9
+[37803.321780] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8051891888, total_available_mem=25408632475)
+[37803.321814] dom0 qmemman.daemon.algo[191805]: mem_left=8299317708 acceptors_count=9
+[37803.647372] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8167812784, total_available_mem=25292711579)
+[37803.647498] dom0 qmemman.daemon.algo[191805]: mem_left=8098251811 acceptors_count=9
+[37804.095526] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8052110205, total_available_mem=25408414158)
+[37804.095585] dom0 qmemman.daemon.algo[191805]: mem_left=8298933594 acceptors_count=9
+[37804.180717] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=8010182730, total_available_mem=25450341633)
+[37804.180844] dom0 qmemman.daemon.algo[191805]: mem_left=8373086295 acceptors_count=9
+[37804.326180] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7918564221, total_available_mem=25541960142)
+[37804.326283] dom0 qmemman.daemon.algo[191805]: mem_left=8537855008 acceptors_count=9
+[37804.549616] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7867153277, total_available_mem=25593371086)
+[37804.549736] dom0 qmemman.daemon.algo[191805]: mem_left=8631994515 acceptors_count=9
+[37804.649957] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7802616701, total_available_mem=25657907662)
+[37804.650126] dom0 qmemman.daemon.algo[191805]: mem_left=8751924680 acceptors_count=9
+[37804.882364] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41359030, total_mem_pref=7802616701, total_available_mem=25657907662)
+[37804.882493] dom0 qmemman.daemon.algo[191805]: mem_left=8751924680 acceptors_count=9
+[37804.882667] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37804.882723] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37804.882769] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3270753646 pref=477991321 last_target=3270753646
+[37804.882815] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3278226981 pref=479487590 last_target=3278226981
+[37804.882858] dom0 qmemman.systemstate[191805]: stat: dom '287' act=3278806806 pref=479759155 last_target=3278806806
+[37804.882899] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2761128203 pref=467331072 last_target=2761128203
+[37804.882937] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2776311092 pref=471095705 last_target=2776311092
+[37804.882976] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3024928252 pref=490813440 last_target=3024928252
+[37804.883055] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3094980005 pref=508678144 last_target=3094980005
+[37804.883101] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3003453159 pref=527416115 last_target=3003453159
+[37804.883141] dom0 qmemman.systemstate[191805]: stat: dom '293' act=3062745893 pref=487469465 last_target=3062745893
+[37804.883197] dom0 qmemman.systemstate[191805]: stat: xenfree=93787830 memset_reqs=[('285', 3019218515), ('286', 3025628657), ('287', 3026792064), ('293', 3059823679), ('0', 4294967296), ('284', 1572864000), ('288', 2973549115), ('289', 2989677118), ('290', 3074149548), ('291', 3150683437), ('292', 3230958475)]
+[37804.883293] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3019218515
+[37804.884285] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3025628657
+[37804.885129] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 3026792064
+[37804.886252] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 3059823679
+[37804.887386] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37804.887901] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37804.990266] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2973549115
+[37804.990573] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2989677118
+[37804.990874] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3074149548
+[37804.991679] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3150683437
+[37805.094256] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3230958475
+[37805.098414] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=24871899, total_mem_pref=7845124579, total_available_mem=25598059224)
+[37805.098452] dom0 qmemman.daemon.algo[191805]: mem_left=8665173784 acceptors_count=9
+[37805.100035] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32275181, total_mem_pref=7947935818, total_available_mem=25502651267)
+[37805.100071] dom0 qmemman.daemon.algo[191805]: mem_left=8480356329 acceptors_count=9
+[37805.112523] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32402452, total_mem_pref=8001412784, total_available_mem=25449301572)
+[37805.112559] dom0 qmemman.daemon.algo[191805]: mem_left=8384515298 acceptors_count=9
+[37805.327264] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8052323197, total_available_mem=25408194564)
+[37805.327304] dom0 qmemman.daemon.algo[191805]: mem_left=8298556073 acceptors_count=9
+[37805.430400] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8117472125, total_available_mem=25343045636)
+[37805.430526] dom0 qmemman.daemon.algo[191805]: mem_left=8184859970 acceptors_count=9
+[37805.652598] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8233419645, total_available_mem=25227098116)
+[37805.652724] dom0 qmemman.daemon.algo[191805]: mem_left=7986962283 acceptors_count=9
+[37806.102451] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8130363465, total_available_mem=25330154296)
+[37806.102543] dom0 qmemman.daemon.algo[191805]: mem_left=8162578307 acceptors_count=9
+[37806.332357] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8014442569, total_available_mem=25446075192)
+[37806.332463] dom0 qmemman.daemon.algo[191805]: mem_left=8365514149 acceptors_count=9
+[37806.552723] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=7898734665, total_available_mem=25561783096)
+[37806.552817] dom0 qmemman.daemon.algo[191805]: mem_left=8574017238 acceptors_count=9
+[37807.103068] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8014682185, total_available_mem=25445835576)
+[37807.103102] dom0 qmemman.daemon.algo[191805]: mem_left=8365088613 acceptors_count=9
+[37807.331749] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8130603081, total_available_mem=25329914680)
+[37807.331788] dom0 qmemman.daemon.algo[191805]: mem_left=8162164819 acceptors_count=9
+[37807.553601] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8219601788, total_available_mem=25240915973)
+[37807.553641] dom0 qmemman.daemon.algo[191805]: mem_left=8010253383 acceptors_count=9
+[37808.108279] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8103648944, total_available_mem=25356868817)
+[37808.108393] dom0 qmemman.daemon.algo[191805]: mem_left=8208831010 acceptors_count=9
+[37808.337384] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=7987722723, total_available_mem=25472795038)
+[37808.337508] dom0 qmemman.daemon.algo[191805]: mem_left=8413126317 acceptors_count=9
+[37808.557909] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=7898489725, total_available_mem=25562028036)
+[37808.558050] dom0 qmemman.daemon.algo[191805]: mem_left=8574465093 acceptors_count=9
+[37809.107578] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8014437245, total_available_mem=25446080516)
+[37809.107614] dom0 qmemman.daemon.algo[191805]: mem_left=8365523605 acceptors_count=9
+[37809.337067] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8130384765, total_available_mem=25330132996)
+[37809.337122] dom0 qmemman.daemon.algo[191805]: mem_left=8162541550 acceptors_count=9
+[37809.558068] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8246326960, total_available_mem=25214190801)
+[37809.558105] dom0 qmemman.daemon.algo[191805]: mem_left=7965276485 acceptors_count=9
+[37809.886736] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42205857, total_mem_pref=8246326960, total_available_mem=25214190801)
+[37809.886870] dom0 qmemman.daemon.algo[191805]: mem_left=7965276485 acceptors_count=9
+[37809.887106] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37809.887175] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1079683072 last_target=1572864000
+[37809.887223] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3019218515 pref=593688576 last_target=3019218515
+[37809.887268] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3025628657 pref=595568230 last_target=3025628657
+[37809.887310] dom0 qmemman.systemstate[191805]: stat: dom '287' act=3026792064 pref=595706675 last_target=3026792064
+[37809.887352] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2973549115 pref=467331072 last_target=2973549115
+[37809.887394] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2989677118 pref=471095705 last_target=2989677118
+[37809.887435] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3074149548 pref=533321318 last_target=3074149548
+[37809.887474] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3150683437 pref=562155110 last_target=3150683437
+[37809.887514] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3230958475 pref=527416115 last_target=3230958475
+[37809.887554] dom0 qmemman.systemstate[191805]: stat: dom '293' act=3059823679 pref=487469465 last_target=3059823679
+[37809.887610] dom0 qmemman.systemstate[191805]: stat: xenfree=94634657 memset_reqs=[('288', 2778504543), ('289', 2793764744), ('290', 3046000574), ('292', 3022063425), ('293', 2860136913), ('0', 4294967296), ('284', 1572864000), ('285', 3290703434), ('286', 3298322741), ('287', 3298883938), ('291', 3162880346)]
+[37809.887710] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2778504543
+[37809.888740] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2793764744
+[37809.889648] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3046000574
+[37809.890514] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 3022063425
+[37809.892476] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2860136913
+[37809.893575] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37809.893815] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37809.999203] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3290703434
+[37810.000038] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3298322741
+[37810.102338] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 3298883938
+[37810.102674] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 3162880346
+[37810.109319] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=36059146, total_mem_pref=8130390089, total_available_mem=25324761011)
+[37810.109352] dom0 qmemman.daemon.algo[191805]: mem_left=8160282062 acceptors_count=9
+[37810.341235] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8014442569, total_available_mem=25446081255)
+[37810.341355] dom0 qmemman.daemon.algo[191805]: mem_left=8365516728 acceptors_count=9
+[37810.563089] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=7898489724, total_available_mem=25562034100)
+[37810.563204] dom0 qmemman.daemon.algo[191805]: mem_left=8574467712 acceptors_count=9
+[37811.113752] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8014415945, total_available_mem=25446107879)
+[37811.113852] dom0 qmemman.daemon.algo[191805]: mem_left=8365564012 acceptors_count=9
+[37811.341661] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8130358140, total_available_mem=25330165684)
+[37811.341733] dom0 qmemman.daemon.algo[191805]: mem_left=8162590038 acceptors_count=9
+[37811.562190] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8195906428, total_available_mem=25264617396)
+[37811.562232] dom0 qmemman.daemon.algo[191805]: mem_left=8050379131 acceptors_count=9
+[37811.665681] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8246305660, total_available_mem=25214218164)
+[37811.665794] dom0 qmemman.daemon.algo[191805]: mem_left=7965314722 acceptors_count=9
+[37812.116830] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8130384764, total_available_mem=25330139060)
+[37812.116955] dom0 qmemman.daemon.algo[191805]: mem_left=8162544094 acceptors_count=9
+[37812.346063] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8014442569, total_available_mem=25446081255)
+[37812.346196] dom0 qmemman.daemon.algo[191805]: mem_left=8365516728 acceptors_count=9
+[37812.568147] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=7898489724, total_available_mem=25562034100)
+[37812.568271] dom0 qmemman.daemon.algo[191805]: mem_left=8574467712 acceptors_count=9
+[37812.853792] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=7989080546, total_available_mem=25471443278)
+[37812.853840] dom0 qmemman.daemon.algo[191805]: mem_left=5466070344 acceptors_count=10
+[37812.956755] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8080102677, total_available_mem=25380421147)
+[37812.956876] dom0 qmemman.daemon.algo[191805]: mem_left=5356112527 acceptors_count=10
+[37813.056974] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8242913762, total_available_mem=25217610062)
+[37813.057100] dom0 qmemman.daemon.algo[191805]: mem_left=5165487850 acceptors_count=10
+[37813.116135] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8358834658, total_available_mem=25101689166)
+[37813.116178] dom0 qmemman.daemon.algo[191805]: mem_left=5034289605 acceptors_count=10
+[37813.155996] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=41431870, total_mem_pref=8488994069, total_available_mem=24971529755)
+[37813.156093] dom0 qmemman.daemon.algo[191805]: mem_left=4891246675 acceptors_count=10
+[37813.156201] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37813.156242] dom0 qmemman.systemstate[191805]: stat: dom '284' act=1572864000 pref=1554266521 last_target=1572864000
+[37813.156274] dom0 qmemman.systemstate[191805]: stat: dom '285' act=3290703434 pref=593677926 last_target=3290703434
+[37813.156303] dom0 qmemman.systemstate[191805]: stat: dom '286' act=3298322741 pref=479620710 last_target=3298322741
+[37813.156330] dom0 qmemman.systemstate[191805]: stat: dom '287' act=3298883938 pref=479748505 last_target=3298883938
+[37813.156356] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2778504543 pref=467331072 last_target=2778504543
+[37813.156382] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2793764744 pref=471095705 last_target=2793764744
+[37813.156407] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3046000574 pref=533321318 last_target=3046000574
+[37813.156432] dom0 qmemman.systemstate[191805]: stat: dom '291' act=3162880346 pref=562155110 last_target=3162880346
+[37813.156458] dom0 qmemman.systemstate[191805]: stat: dom '292' act=3022063425 pref=527416115 last_target=3022063425
+[37813.156481] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2860136913 pref=487469465 last_target=2860136913
+[37813.156517] dom0 qmemman.systemstate[191805]: stat: xenfree=93860670 memset_reqs=[('285', 2826357709), ('286', 2377235263), ('287', 2377738480), ('288', 2328842426), ('289', 2343666400), ('290', 2588691839), ('291', 2702230497), ('292', 2565438955), ('293', 2408141260), ('0', 4294967296), ('284', 6608861915)]
+[37813.156584] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 2826357709
+[37813.157316] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 2377235263
+[37813.158170] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2377738480
+[37813.158727] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2328842426
+[37813.159160] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2343666400
+[37813.159801] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 2588691839
+[37813.160423] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 2702230497
+[37813.160896] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 2565438955
+[37813.161330] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2408141260
+[37813.161767] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37813.685638] dom0 qmemman.systemstate[191805]: dom '286' still holds more memory than assigned (2535358464 > 2377235263)
+[37813.685667] dom0 qmemman.systemstate[191805]: dom '287' still holds more memory than assigned (2520997888 > 2377738480)
+[37813.685709] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 6314146039
+[37813.689258] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=9973333, total_mem_pref=8415394683, total_available_mem=25010388047)
+[37813.689303] dom0 qmemman.daemon.algo[191805]: mem_left=4961966299 acceptors_count=10
+[37813.691607] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=18680265, total_mem_pref=9136612219, total_available_mem=24289488835)
+[37813.691639] dom0 qmemman.daemon.algo[191805]: mem_left=4231332142 acceptors_count=10
+[37813.691657] dom0 qmemman.daemon.algo[191805]: mem_left=350587190 acceptors_count=9
+[37813.691701] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37813.691726] dom0 qmemman.systemstate[191805]: stat: dom '284' act=6314146039 pref=2275484057 last_target=6314146039
+[37813.691745] dom0 qmemman.systemstate[191805]: stat: dom '285' act=2826357709 pref=593677926 last_target=2826357709
+[37813.691769] dom0 qmemman.systemstate[191805]: stat: dom '286' act=2524528640 pref=479620710 last_target=2377235263 slow_memset_react
+[37813.691796] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2510409728 pref=479748505 last_target=2377738480 slow_memset_react
+[37813.691816] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2328842426 pref=467331072 last_target=2328842426
+[37813.691843] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2343666400 pref=471095705 last_target=2343666400
+[37813.691865] dom0 qmemman.systemstate[191805]: stat: dom '290' act=2588691839 pref=533321318 last_target=2588691839
+[37813.691880] dom0 qmemman.systemstate[191805]: stat: dom '291' act=2702230497 pref=488555724 last_target=2702230497
+[37813.691891] dom0 qmemman.systemstate[191805]: stat: dom '292' act=2565438955 pref=527416115 last_target=2565438955
+[37813.691902] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2408141260 pref=487469465 last_target=2408141260
+[37813.691917] dom0 qmemman.systemstate[191805]: stat: xenfree=71109065 memset_reqs=[('285', 2631411337), ('286', 2214552720), ('287', 2215019787), ('288', 2169636302), ('289', 2183395359), ('290', 2410818787), ('291', 2247208589), ('292', 2389236332), ('293', 2243238508), ('0', 4294967296), ('284', 8388608000)]
+[37813.691942] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 2631411337
+[37813.692712] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 2214552720
+[37813.693037] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2215019787
+[37813.693893] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2169636302
+[37813.694313] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2183395359
+[37813.694580] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 2410818787
+[37813.696028] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 2247208589
+[37813.696922] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 2389236332
+[37813.697355] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2243238508
+[37813.698100] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37814.113559] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 8388608000
+[37814.116233] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22112139, total_mem_pref=9096058542, total_available_mem=24314146614)
+[37814.116266] dom0 qmemman.daemon.algo[191805]: mem_left=4265272828 acceptors_count=10
+[37814.116284] dom0 qmemman.daemon.algo[191805]: mem_left=387083342 acceptors_count=9
+[37814.117636] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22086408, total_mem_pref=9185185044, total_available_mem=24224994381)
+[37814.117664] dom0 qmemman.daemon.algo[191805]: mem_left=4182203819 acceptors_count=10
+[37814.117682] dom0 qmemman.daemon.algo[191805]: mem_left=297759892 acceptors_count=9
+[37814.119024] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=21971107, total_mem_pref=9753463675, total_available_mem=23656600449)
+[37814.119056] dom0 qmemman.daemon.algo[191805]: mem_left=5031095701 acceptors_count=9
+[37814.120352] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22272455, total_mem_pref=9753463675, total_available_mem=23656901797)
+[37814.120384] dom0 qmemman.daemon.algo[191805]: mem_left=5031255481 acceptors_count=9
+[37814.121670] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22140769, total_mem_pref=9753463675, total_available_mem=23656770111)
+[37814.121700] dom0 qmemman.daemon.algo[191805]: mem_left=5031185659 acceptors_count=9
+[37814.122977] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22128058, total_mem_pref=9833175931, total_available_mem=23577045144)
+[37814.123016] dom0 qmemman.daemon.algo[191805]: mem_left=4887574957 acceptors_count=9
+[37814.124288] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22270710, total_mem_pref=9833175931, total_available_mem=23577187796)
+[37814.124320] dom0 qmemman.daemon.algo[191805]: mem_left=4887649981 acceptors_count=9
+[37814.125577] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22461084, total_mem_pref=9833175931, total_available_mem=23577378170)
+[37814.125607] dom0 qmemman.daemon.algo[191805]: mem_left=4887750103 acceptors_count=9
+[37814.126851] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22438721, total_mem_pref=9833175931, total_available_mem=23577355807)
+[37814.126885] dom0 qmemman.daemon.algo[191805]: mem_left=4887738342 acceptors_count=9
+[37814.128114] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=22763820, total_mem_pref=9833175931, total_available_mem=23577680906)
+[37814.128143] dom0 qmemman.daemon.algo[191805]: mem_left=4887909319 acceptors_count=9
+[37814.129393] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=23088950, total_mem_pref=9833175931, total_available_mem=23578006036)
+[37814.129423] dom0 qmemman.daemon.algo[191805]: mem_left=4888080311 acceptors_count=9
+[37814.130674] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=23166160, total_mem_pref=9717249710, total_available_mem=23694009467)
+[37814.130702] dom0 qmemman.daemon.algo[191805]: mem_left=5097750226 acceptors_count=9
+[37814.162765] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=24279523, total_mem_pref=9891998996, total_available_mem=23520373544)
+[37814.162799] dom0 qmemman.daemon.algo[191805]: mem_left=5373875735 acceptors_count=9
+[37814.263052] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=25745884, total_mem_pref=9979490785, total_available_mem=23434348116)
+[37814.263088] dom0 qmemman.daemon.algo[191805]: mem_left=5509000229 acceptors_count=9
+[37814.351727] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=27817983, total_mem_pref=9890369608, total_available_mem=23525541392)
+[37814.351761] dom0 qmemman.daemon.algo[191805]: mem_left=5674070138 acceptors_count=9
+[37814.363261] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=27945056, total_mem_pref=10065166817, total_available_mem=23350871256)
+[37814.363293] dom0 qmemman.daemon.algo[191805]: mem_left=5935070722 acceptors_count=9
+[37814.464277] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=31230548, total_mem_pref=10235395349, total_available_mem=23183928216)
+[37814.464311] dom0 qmemman.daemon.algo[191805]: mem_left=6182470446 acceptors_count=9
+[37814.564564] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32885061, total_mem_pref=10327402568, total_available_mem=23093575510)
+[37814.564601] dom0 qmemman.daemon.algo[191805]: mem_left=6312768831 acceptors_count=9
+[37814.573719] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32908799, total_mem_pref=10247700962, total_available_mem=23173300854)
+[37814.573752] dom0 qmemman.daemon.algo[191805]: mem_left=6460526702 acceptors_count=9
+[37814.664784] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=35899050, total_mem_pref=10422530120, total_available_mem=23001461947)
+[37814.664821] dom0 qmemman.daemon.algo[191805]: mem_left=6701183296 acceptors_count=9
+[37814.766252] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38625570, total_mem_pref=10522418043, total_available_mem=22904300544)
+[37814.766292] dom0 qmemman.daemon.algo[191805]: mem_left=6835730727 acceptors_count=9
+[37814.866473] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=40647755, total_mem_pref=10684867042, total_available_mem=22743873730)
+[37814.866517] dom0 qmemman.daemon.algo[191805]: mem_left=7047859579 acceptors_count=9
+[37814.966750] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=43691547, total_mem_pref=10857848495, total_available_mem=22573936069)
+[37814.966786] dom0 qmemman.daemon.algo[191805]: mem_left=7267361615 acceptors_count=9
+[37815.067014] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=46336294, total_mem_pref=10946154978, total_available_mem=22488274333)
+[37815.067057] dom0 qmemman.daemon.algo[191805]: mem_left=7377433526 acceptors_count=9
+[37815.121125] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=46638669, total_mem_pref=11062081199, total_available_mem=22372650487)
+[37815.121167] dom0 qmemman.daemon.algo[191805]: mem_left=7167381641 acceptors_count=9
+[37815.167273] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=48584463, total_mem_pref=11237874146, total_available_mem=22198803334)
+[37815.167309] dom0 qmemman.daemon.algo[191805]: mem_left=7380515860 acceptors_count=9
+[37815.268297] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=51257311, total_mem_pref=11351345634, total_available_mem=22088004694)
+[37815.268336] dom0 qmemman.daemon.algo[191805]: mem_left=7515472573 acceptors_count=9
+[37815.353282] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=53309070, total_mem_pref=11467426274, total_available_mem=21973975813)
+[37815.353318] dom0 qmemman.daemon.algo[191805]: mem_left=7312231682 acceptors_count=9
+[37815.368491] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=53938910, total_mem_pref=11616217160, total_available_mem=21825814767)
+[37815.368527] dom0 qmemman.daemon.algo[191805]: mem_left=7484406366 acceptors_count=9
+[37815.469206] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=55476435, total_mem_pref=11788101704, total_available_mem=21655467748)
+[37815.469247] dom0 qmemman.daemon.algo[191805]: mem_left=7678406299 acceptors_count=9
+[37815.569486] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=58088876, total_mem_pref=11878500834, total_available_mem=21567681059)
+[37815.569524] dom0 qmemman.daemon.algo[191805]: mem_left=7779305115 acceptors_count=9
+[37815.575159] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=59259142, total_mem_pref=11994448354, total_available_mem=21452903805)
+[37815.575190] dom0 qmemman.daemon.algo[191805]: mem_left=7582204313 acceptors_count=9
+[37815.669785] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=60647156, total_mem_pref=12169208290, total_available_mem=21279531883)
+[37815.669821] dom0 qmemman.daemon.algo[191805]: mem_left=7771871143 acceptors_count=9
+[37815.772200] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=63309478, total_mem_pref=12295347477, total_available_mem=21156055018)
+[37815.772235] dom0 qmemman.daemon.algo[191805]: mem_left=7906466191 acceptors_count=9
+[37815.872503] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=66176776, total_mem_pref=12344080047, total_available_mem=21110189746)
+[37815.872540] dom0 qmemman.daemon.algo[191805]: mem_left=7958878070 acceptors_count=9
+[37816.125280] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12228159151, total_available_mem=21232124450)
+[37816.125386] dom0 qmemman.daemon.algo[191805]: mem_left=8158310970 acceptors_count=9
+[37816.357703] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12111918767, total_available_mem=21348364834)
+[37816.357810] dom0 qmemman.daemon.algo[191805]: mem_left=8358334509 acceptors_count=9
+[37816.579790] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=11995949948, total_available_mem=21464333653)
+[37816.579908] dom0 qmemman.daemon.algo[191805]: mem_left=8561753616 acceptors_count=9
+[37817.127829] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12111870844, total_available_mem=21348412757)
+[37817.127945] dom0 qmemman.daemon.algo[191805]: mem_left=8358417766 acceptors_count=9
+[37817.360397] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12227951484, total_available_mem=21232332117)
+[37817.360515] dom0 qmemman.daemon.algo[191805]: mem_left=8158664927 acceptors_count=9
+[37817.581983] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12343899004, total_available_mem=21116384597)
+[37817.582133] dom0 qmemman.daemon.algo[191805]: mem_left=7962891609 acceptors_count=9
+[37818.130367] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12227978108, total_available_mem=21232305493)
+[37818.130483] dom0 qmemman.daemon.algo[191805]: mem_left=8158619547 acceptors_count=9
+[37818.362492] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=12112057212, total_available_mem=21348226389)
+[37818.362605] dom0 qmemman.daemon.algo[191805]: mem_left=8358093993 acceptors_count=9
+[37818.584694] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=11996104367, total_available_mem=21464179234)
+[37818.584819] dom0 qmemman.daemon.algo[191805]: mem_left=8561480138 acceptors_count=9
+[37818.696099] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=72190584, total_mem_pref=11996104367, total_available_mem=21464179234)
+[37818.696227] dom0 qmemman.daemon.algo[191805]: mem_left=8561480138 acceptors_count=9
+[37818.696400] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37818.696467] dom0 qmemman.systemstate[191805]: stat: dom '284' act=8388608000 pref=5291461427 last_target=8388608000
+[37818.696517] dom0 qmemman.systemstate[191805]: stat: dom '285' act=2631411337 pref=477757030 last_target=2631411337
+[37818.696564] dom0 qmemman.systemstate[191805]: stat: dom '286' act=2214552720 pref=479626035 last_target=2214552720
+[37818.696621] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2215019787 pref=479732531 last_target=2215019787
+[37818.696660] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2169636302 pref=467331072 last_target=2169636302
+[37818.696698] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2183395359 pref=471095705 last_target=2183395359
+[37818.696736] dom0 qmemman.systemstate[191805]: stat: dom '290' act=2410818787 pref=492767641 last_target=2410818787
+[37818.696773] dom0 qmemman.systemstate[191805]: stat: dom '291' act=2247208589 pref=488555724 last_target=2247208589
+[37818.696810] dom0 qmemman.systemstate[191805]: stat: dom '292' act=2389236332 pref=527416115 last_target=2389236332
+[37818.696845] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2243238508 pref=487469465 last_target=2243238508
+[37818.696898] dom0 qmemman.systemstate[191805]: stat: xenfree=124619384 memset_reqs=[('285', 2281581454), ('290', 2323408120), ('0', 4294967296), ('284', 8388608000), ('286', 2286789387), ('287', 2287086135), ('288', 2252529802), ('289', 2263019851), ('291', 2311671726), ('292', 2419955164), ('293', 2308644894)]
+[37818.696987] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 2281581454
+[37818.697932] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 2323408120
+[37818.699096] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37818.699519] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 8388608000
+[37818.700331] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 2286789387
+[37818.802554] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2287086135
+[37818.802850] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2252529802
+[37818.803125] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2263019851
+[37818.904628] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 2311671726
+[37818.904969] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 2419955164
+[37818.905260] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2308644894
+[37818.925501] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=35562166, total_mem_pref=12041290620, total_available_mem=21417371889)
+[37818.925540] dom0 qmemman.daemon.algo[191805]: mem_left=8480730333 acceptors_count=9
+[37818.944514] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12119421411, total_available_mem=21341096033)
+[37818.944563] dom0 qmemman.daemon.algo[191805]: mem_left=8345455277 acceptors_count=9
+[37819.132877] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12212738531, total_available_mem=21247778913)
+[37819.132988] dom0 qmemman.daemon.algo[191805]: mem_left=8184773170 acceptors_count=9
+[37819.364718] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12328664752, total_available_mem=21131852692)
+[37819.364833] dom0 qmemman.daemon.algo[191805]: mem_left=7988548450 acceptors_count=9
+[37819.586695] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12444638896, total_available_mem=21015878548)
+[37819.586811] dom0 qmemman.daemon.algo[191805]: mem_left=7795900687 acceptors_count=9
+[37820.136062] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12351316451, total_available_mem=21109200993)
+[37820.136187] dom0 qmemman.daemon.algo[191805]: mem_left=7950636806 acceptors_count=9
+[37820.367564] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12235384905, total_available_mem=21225132539)
+[37820.367700] dom0 qmemman.daemon.algo[191805]: mem_left=8146148114 acceptors_count=9
+[37820.589378] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=12119405436, total_available_mem=21341112008)
+[37820.589499] dom0 qmemman.daemon.algo[191805]: mem_left=8345482997 acceptors_count=9
+[37820.882358] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=11257160572, total_available_mem=22203356872)
+[37820.882401] dom0 qmemman.daemon.algo[191805]: mem_left=7395855372 acceptors_count=9
+[37820.982650] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=9590918831, total_available_mem=23869598613)
+[37820.982688] dom0 qmemman.daemon.algo[191805]: mem_left=5076956381 acceptors_count=9
+[37821.083040] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=7967195618, total_available_mem=25493321826)
+[37821.083078] dom0 qmemman.daemon.algo[191805]: mem_left=5492880874 acceptors_count=10
+[37821.137689] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8083121839, total_available_mem=25377395605)
+[37821.137808] dom0 qmemman.daemon.algo[191805]: mem_left=5352505871 acceptors_count=10
+[37821.186259] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8031950511, total_available_mem=25428566933)
+[37821.186372] dom0 qmemman.daemon.algo[191805]: mem_left=5413969648 acceptors_count=10
+[37821.369492] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8147898031, total_available_mem=25312619413)
+[37821.369606] dom0 qmemman.daemon.algo[191805]: mem_left=5275807983 acceptors_count=10
+[37821.590558] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8263872175, total_available_mem=25196645269)
+[37821.590672] dom0 qmemman.daemon.algo[191805]: mem_left=5141492925 acceptors_count=10
+[37822.140342] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8147951279, total_available_mem=25312566165)
+[37822.140468] dom0 qmemman.daemon.algo[191805]: mem_left=5275745436 acceptors_count=10
+[37822.371984] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8031998434, total_available_mem=25428519010)
+[37822.372147] dom0 qmemman.daemon.algo[191805]: mem_left=5413911719 acceptors_count=10
+[37822.593718] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=7916018965, total_available_mem=25544498479)
+[37822.593848] dom0 qmemman.daemon.algo[191805]: mem_left=5556158806 acceptors_count=10
+[37823.142575] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8031961160, total_available_mem=25428556284)
+[37823.142699] dom0 qmemman.daemon.algo[191805]: mem_left=5413956776 acceptors_count=10
+[37823.374243] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8147908680, total_available_mem=25312608764)
+[37823.374381] dom0 qmemman.daemon.algo[191805]: mem_left=5275795474 acceptors_count=10
+[37823.595791] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8263882824, total_available_mem=25196634620)
+[37823.595914] dom0 qmemman.daemon.algo[191805]: mem_left=5141480765 acceptors_count=10
+[37823.700395] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=42255615, total_mem_pref=8263882824, total_available_mem=25196634620)
+[37823.700516] dom0 qmemman.daemon.algo[191805]: mem_left=5141480765 acceptors_count=10
+[37823.700684] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37823.700739] dom0 qmemman.systemstate[191805]: stat: dom '284' act=8388608000 pref=1088080281 last_target=8388608000
+[37823.700787] dom0 qmemman.systemstate[191805]: stat: dom '285' act=2281581454 pref=593699225 last_target=2281581454
+[37823.700831] dom0 qmemman.systemstate[191805]: stat: dom '286' act=2286789387 pref=595562905 last_target=2286789387
+[37823.700875] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2287086135 pref=595696025 last_target=2287086135
+[37823.700917] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2252529802 pref=467331072 last_target=2252529802
+[37823.700957] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2263019851 pref=471095705 last_target=2263019851
+[37823.700998] dom0 qmemman.systemstate[191805]: stat: dom '290' act=2323408120 pref=492767641 last_target=2323408120
+[37823.701087] dom0 qmemman.systemstate[191805]: stat: dom '291' act=2311671726 pref=566686515 last_target=2311671726
+[37823.701130] dom0 qmemman.systemstate[191805]: stat: dom '292' act=2419955164 pref=527416115 last_target=2419955164
+[37823.701169] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2308644894 pref=532655718 last_target=2308644894
+[37823.701225] dom0 qmemman.systemstate[191805]: stat: xenfree=94684415 memset_reqs=[('284', 4914872700), ('0', 4294967296), ('285', 2915122213), ('286', 2922660719), ('287', 2923199184), ('288', 2403968372), ('289', 2419196153), ('290', 2506858219), ('291', 2805856942), ('292', 2647009833), ('293', 2668203805)]
+[37823.701321] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 4914872700
+[37823.702365] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37824.107724] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 2915122213
+[37824.411677] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 2922660719
+[37824.817035] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2923199184
+[37824.918918] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2403968372
+[37825.020805] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2419196153
+[37825.224021] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 2506858219
+[37825.528240] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 2805856942
+[37825.631625] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 2647009833
+[37825.834894] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2668203805
+[37825.838301] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=36397486, total_mem_pref=8145933179, total_available_mem=25312379743)
+[37825.838363] dom0 qmemman.daemon.algo[191805]: mem_left=5277485800 acceptors_count=10
+[37825.840351] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=36376561, total_mem_pref=8145927854, total_available_mem=25312364143)
+[37825.840408] dom0 qmemman.daemon.algo[191805]: mem_left=5277486071 acceptors_count=10
+[37825.842263] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=36157441, total_mem_pref=8145922529, total_available_mem=25312150348)
+[37825.842296] dom0 qmemman.daemon.algo[191805]: mem_left=5277429638 acceptors_count=10
+[37825.843579] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32722982, total_mem_pref=8263872174, total_available_mem=25190766244)
+[37825.843607] dom0 qmemman.daemon.algo[191805]: mem_left=5139834936 acceptors_count=10
+[37825.844900] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32667915, total_mem_pref=8377125345, total_available_mem=25077458006)
+[37825.844934] dom0 qmemman.daemon.algo[191805]: mem_left=5012267356 acceptors_count=10
+[37825.846203] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32798786, total_mem_pref=8377125345, total_available_mem=25077588877)
+[37825.846231] dom0 qmemman.daemon.algo[191805]: mem_left=5012303765 acceptors_count=10
+[37825.847503] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32705583, total_mem_pref=8377125345, total_available_mem=25077495674)
+[37825.847530] dom0 qmemman.daemon.algo[191805]: mem_left=5012277835 acceptors_count=10
+[37825.848838] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=32800511, total_mem_pref=8333110548, total_available_mem=25121605399)
+[37825.848868] dom0 qmemman.daemon.algo[191805]: mem_left=5061464479 acceptors_count=10
+[37826.148371] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8217163028, total_available_mem=25243382666)
+[37826.148485] dom0 qmemman.daemon.algo[191805]: mem_left=5195140984 acceptors_count=10
+[37826.380358] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8101210184, total_available_mem=25359335510)
+[37826.380465] dom0 qmemman.daemon.algo[191805]: mem_left=5330973164 acceptors_count=10
+[37826.601094] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=7985230716, total_available_mem=25475314978)
+[37826.601208] dom0 qmemman.daemon.algo[191805]: mem_left=5470782707 acceptors_count=10
+[37827.150804] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8101183561, total_available_mem=25359362133)
+[37827.150919] dom0 qmemman.daemon.algo[191805]: mem_left=5331004798 acceptors_count=10
+[37827.382524] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8217131081, total_available_mem=25243414613)
+[37827.382638] dom0 qmemman.daemon.algo[191805]: mem_left=5195177880 acceptors_count=10
+[37827.603126] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8333105225, total_available_mem=25127440469)
+[37827.603237] dom0 qmemman.daemon.algo[191805]: mem_left=5063100889 acceptors_count=10
+[37828.153105] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8217024585, total_available_mem=25243521109)
+[37828.153221] dom0 qmemman.daemon.algo[191805]: mem_left=5195300876 acceptors_count=10
+[37828.385454] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=8101071740, total_available_mem=25359473954)
+[37828.385576] dom0 qmemman.daemon.algo[191805]: mem_left=5331137668 acceptors_count=10
+[37828.605805] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=7985092271, total_available_mem=25475453423)
+[37828.605920] dom0 qmemman.daemon.algo[191805]: mem_left=5470952025 acceptors_count=10
+[37828.704732] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38630258, total_mem_pref=7985092271, total_available_mem=25475453423)
+[37828.704847] dom0 qmemman.daemon.algo[191805]: mem_left=5470952025 acceptors_count=10
+[37828.705049] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37828.705111] dom0 qmemman.systemstate[191805]: stat: dom '284' act=4914872700 pref=1088080281 last_target=4914872700
+[37828.705160] dom0 qmemman.systemstate[191805]: stat: dom '285' act=2915122213 pref=477623910 last_target=2915122213
+[37828.705206] dom0 qmemman.systemstate[191805]: stat: dom '286' act=2922660719 pref=479599411 last_target=2922660719
+[37828.705250] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2923199184 pref=479705907 last_target=2923199184
+[37828.705290] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2403968372 pref=467331072 last_target=2403968372
+[37828.705331] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2419196153 pref=471095705 last_target=2419196153
+[37828.705372] dom0 qmemman.systemstate[191805]: stat: dom '290' act=2506858219 pref=606020812 last_target=2506858219
+[37828.705412] dom0 qmemman.systemstate[191805]: stat: dom '291' act=2805856942 pref=522671718 last_target=2805856942
+[37828.705451] dom0 qmemman.systemstate[191805]: stat: dom '292' act=2647009833 pref=527416115 last_target=2647009833
+[37828.705490] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2668203805 pref=532655718 last_target=2668203805
+[37828.705545] dom0 qmemman.systemstate[191805]: stat: xenfree=91059058 memset_reqs=[('285', 2545970852), ('286', 2554240667), ('287', 2554686479), ('291', 2734549376), ('0', 4294967296), ('284', 5101455046), ('288', 2502883113), ('289', 2518642568), ('290', 3083464224), ('292', 2754410306), ('293', 2776344261)]
+[37828.705835] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 2545970852
+[37828.706827] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 2554240667
+[37828.707508] dom0 qmemman.systemstate[191805]: mem-set domain 287 to 2554686479
+[37828.708160] dom0 qmemman.systemstate[191805]: mem-set domain 291 to 2734549376
+[37828.708869] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37828.816219] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 5101455046
+[37828.816824] dom0 qmemman.systemstate[191805]: mem-set domain 288 to 2502883113
+[37828.817146] dom0 qmemman.systemstate[191805]: mem-set domain 289 to 2518642568
+[37828.919337] dom0 qmemman.systemstate[191805]: mem-set domain 290 to 3083464224
+[37829.021217] dom0 qmemman.systemstate[191805]: mem-set domain 292 to 2754410306
+[37829.021545] dom0 qmemman.systemstate[191805]: mem-set domain 293 to 2776344261
+[37829.154835] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8101172911, total_available_mem=25359370402)
+[37829.154916] dom0 qmemman.daemon.algo[191805]: mem_left=5331016768 acceptors_count=10
+[37829.387187] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8217136405, total_available_mem=25243406908)
+[37829.387323] dom0 qmemman.daemon.algo[191805]: mem_left=5195171056 acceptors_count=10
+[37829.608439] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8333137173, total_available_mem=25127406140)
+[37829.608558] dom0 qmemman.daemon.algo[191805]: mem_left=5063064345 acceptors_count=10
+[37830.158685] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8217035234, total_available_mem=25243508079)
+[37830.158811] dom0 qmemman.daemon.algo[191805]: mem_left=5195287901 acceptors_count=10
+[37830.389779] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8101066415, total_available_mem=25359476898)
+[37830.389894] dom0 qmemman.daemon.algo[191805]: mem_left=5331143310 acceptors_count=10
+[37830.611216] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=7985060322, total_available_mem=25475482991)
+[37830.611330] dom0 qmemman.daemon.algo[191805]: mem_left=5470990404 acceptors_count=10
+[37831.161424] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8101140962, total_available_mem=25359402351)
+[37831.161556] dom0 qmemman.daemon.algo[191805]: mem_left=5331054730 acceptors_count=10
+[37831.392665] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8217115106, total_available_mem=25243428207)
+[37831.392794] dom0 qmemman.daemon.algo[191805]: mem_left=5195195654 acceptors_count=10
+[37831.613174] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8333115874, total_available_mem=25127427439)
+[37831.613293] dom0 qmemman.daemon.algo[191805]: mem_left=5063088264 acceptors_count=10
+[37832.163419] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8217194978, total_available_mem=25243348335)
+[37832.163554] dom0 qmemman.daemon.algo[191805]: mem_left=5195103409 acceptors_count=10
+[37832.394604] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8101151612, total_available_mem=25359391701)
+[37832.394730] dom0 qmemman.daemon.algo[191805]: mem_left=5331042076 acceptors_count=10
+[37832.615433] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=7985145519, total_available_mem=25475397794)
+[37832.615558] dom0 qmemman.daemon.algo[191805]: mem_left=5470886207 acceptors_count=10
+[37832.653278] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=7944096636, total_available_mem=25516446677)
+[37832.653398] dom0 qmemman.daemon.algo[191805]: mem_left=5521348506 acceptors_count=10
+[37833.162972] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8060017532, total_available_mem=25400525781)
+[37833.163039] dom0 qmemman.daemon.algo[191805]: mem_left=5380168152 acceptors_count=10
+[37833.394442] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8176044924, total_available_mem=25284498389)
+[37833.394485] dom0 qmemman.daemon.algo[191805]: mem_left=5242866958 acceptors_count=10
+[37833.617656] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8292045692, total_available_mem=25168497621)
+[37833.617781] dom0 qmemman.daemon.algo[191805]: mem_left=7922868273 acceptors_count=9
+[37833.709201] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=38929125, total_mem_pref=8292045692, total_available_mem=25168497621)
+[37833.709318] dom0 qmemman.daemon.algo[191805]: mem_left=7922868273 acceptors_count=9
+[37833.709485] dom0 qmemman.systemstate[191805]: stat: dom '0' act=4294967296 pref=2332891622 last_target=4294967296
+[37833.709540] dom0 qmemman.systemstate[191805]: stat: dom '284' act=5101455046 pref=1088080281 last_target=5101455046
+[37833.709588] dom0 qmemman.systemstate[191805]: stat: dom '285' act=2545970852 pref=593683251 last_target=2545970852
+[37833.709633] dom0 qmemman.systemstate[191805]: stat: dom '286' act=2554240667 pref=595552256 last_target=2554240667
+[37833.709676] dom0 qmemman.systemstate[191805]: stat: dom '287' act=2554686479 pref=595696025 last_target=2554686479
+[37833.709717] dom0 qmemman.systemstate[191805]: stat: dom '288' act=2502883113 pref=467331072 last_target=2502883113
+[37833.709758] dom0 qmemman.systemstate[191805]: stat: dom '289' act=2518642568 pref=471095705 last_target=2518642568
+[37833.709799] dom0 qmemman.systemstate[191805]: stat: dom '290' act=3083464224 pref=606020812 last_target=3083464224
+[37833.709840] dom0 qmemman.systemstate[191805]: stat: dom '291' act=2734549376 pref=522671718 last_target=2734549376
+[37833.709882] dom0 qmemman.systemstate[191805]: stat: dom '292' act=2754410306 pref=527416115 last_target=2754410306
+[37833.709921] dom0 qmemman.systemstate[191805]: stat: dom '293' act=2776344261 pref=491606835 last_target=2776344261
+[37833.709977] dom0 qmemman.systemstate[191805]: stat: xenfree=91357925 memset_reqs=[('284', 1572864000), ('0', 4294967296), ('285', 3272707772), ('286', 3280242147), ('287', 3280821712), ('288', 2763354000), ('289', 2778530074), ('290', 3322443228), ('291', 2986444468), ('292', 3005570189), ('293', 2861215007)]
+[37833.710106] dom0 qmemman.systemstate[191805]: mem-set domain 284 to 1572864000
+[37833.710956] dom0 qmemman.systemstate[191805]: mem-set domain 0 to 4294967296
+[37834.116129] dom0 qmemman.systemstate[191805]: mem-set domain 285 to 3272707772
+[37834.625051] dom0 qmemman.systemstate[191805]: dom '284' still holds more memory than assigned (3621224448 > 1572864000)
+[37834.625108] dom0 qmemman.systemstate[191805]: mem-set domain 286 to 3343335527
+[37834.627940] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=2711072, total_mem_pref=8242626224, total_available_mem=25210705658)
+[37834.627974] dom0 qmemman.daemon.algo[191805]: mem_left=8002561757 acceptors_count=9
+[37834.629352] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=5596463, total_mem_pref=8126545584, total_available_mem=25327574537)
+[37834.629385] dom0 qmemman.daemon.algo[191805]: mem_left=8201019753 acceptors_count=9
+[37834.630797] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=8587747, total_mem_pref=8010518192, total_available_mem=25443832509)
+[37834.630832] dom0 qmemman.daemon.algo[191805]: mem_left=8404896714 acceptors_count=9
+[37834.632295] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=11916141, total_mem_pref=7894512099, total_available_mem=25560181012)
+[37834.632327] dom0 qmemman.daemon.algo[191805]: mem_left=8614775881 acceptors_count=9
+[37835.165700] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=907144874, total_mem_pref=8010592739, total_available_mem=25445499985)
+[37835.165737] dom0 qmemman.daemon.algo[191805]: mem_left=8405507089 acceptors_count=9
+[37835.397099] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=1331120155, total_mem_pref=8126625455, total_available_mem=25325521142)
+[37835.397135] dom0 qmemman.daemon.algo[191805]: mem_left=8200051539 acceptors_count=9
+[37835.617872] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=1729803558, total_mem_pref=8242642198, total_available_mem=25206992794)
+[37835.617906] dom0 qmemman.daemon.algo[191805]: mem_left=8001002078 acceptors_count=9
+[37836.167720] dom0 qmemman.daemon.algo[191805]: balance_when_enough_mem(xen_free_mem=2036090602, total_mem_pref=8126721302, total_available_mem=25318224222)
+[37836.167765] dom0 qmemman.daemon.algo[191805]: mem_left=8196857335 acceptors_count=9

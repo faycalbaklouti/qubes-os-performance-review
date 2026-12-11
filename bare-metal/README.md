@@ -1,4 +1,4 @@
-# Bare-metal runs (2026-12-10)
+# Bare-metal runs (2026-12-10 and 2026-12-11)
 
 These results come from one rented server running Qubes OS R4.3.2 directly on the hardware: Xen on bare metal, no
 nested virtualization. They are labelled **REAL HW (bare metal, rented server)**. Each directory holds one test, its
@@ -6,7 +6,7 @@ nested virtualization. They are labelled **REAL HW (bare metal, rented server)**
 
 | Directory | What was tested |
 |---|---|
-| [`qmemman/`](qmemman/RESULTS.md) | QubesOS/qubes-core-admin#1006: qmemman rebalances surplus memory at most every 5 s. Stock -> PR -> stock twice, plus 8 of the 10 planned scenarios, one of them with memory made short. |
+| [`qmemman/`](qmemman/RESULTS.md) | QubesOS/qubes-core-admin#1006: qmemman rebalances surplus memory at most every 5 s. Stock -> PR -> stock twice, plus 8 of the 10 planned scenarios, one of them with memory made short, and a rerun of the raised-maximum case with the fix ([`qmemman/s3b-rerun/`](qmemman/s3b-rerun/RESULTS.md)). |
 | [`gui/`](gui/RESULTS.md) | qubes-gui-agent-linux: the qube's X driver grant-shares only window backing pixmaps ("dummyqbs: grant-share only window backing pixmaps"). Three loads, 3 stock/patched pairs each, in the qube's real GUI session; a rerun of the GTK load with the dom0 screen on; a window check read back in dom0. |
 | [`forkserver/`](forkserver/RESULTS.md) | qubes-gui-agent-linux: start the qrexec fork server before autostart. 10 stock/patched pairs each for a fresh AppVM, a preloaded disposable and a fresh disposable. The change was dropped: the first window did not appear sooner. |
 | [`guid/`](guid/RESULTS.md) | qubes-gui-daemon: ask for vchan read events only on a full ring. dom0's qubes-guid with and without the change, 3 interleaved pairs per load, and 18 functional checks per build. |

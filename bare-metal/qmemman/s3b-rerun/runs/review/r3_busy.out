@@ -1,0 +1,7 @@
+== was the daemon applying a balance when the raise arrived? (a balance lasts from its stat line to its last mem-set line)
+stock   raises 32 | inside a balance: 30 | time left in that balance s 0.005 / 0.095 / 0.451 | that balance took s 0.108 / 0.208 / 0.516 | share of the run time spent applying balances: 0.956 / 0.959 / 0.964
+patched raises 32 | inside a balance: 2 | time left in that balance s 0.015 / 0.054 / 0.094 | that balance took s 0.209 / 0.311 / 0.414 | share of the run time spent applying balances: 0.082 / 0.112 / 0.136
+     s3br1-2-patched r3: 0.094 s left, the balance took 0.414 s, next applied balance 0.297 s after the raise
+     s3br4-5-patched r2: 0.015 s left, the balance took 0.209 s, next applied balance 0.383 s after the raise
+fix     raises 32 | inside a balance: 1 | time left in that balance s 0.149 / 0.149 / 0.149 | that balance took s 0.415 / 0.415 / 0.415 | share of the run time spent applying balances: 0.082 / 0.106 / 0.136
+     s3br4-1-fix r2: 0.149 s left, the balance took 0.415 s, next applied balance 0.153 s after the raise

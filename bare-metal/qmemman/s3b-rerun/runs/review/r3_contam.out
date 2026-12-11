@@ -1,0 +1,797 @@
+== journal lines of dom0 that are not from the memory daemon, inside scored windows (raise to 10 s after the growth ends)
+s3brD-1-stock    repeats 1 | inside scored windows: 4 lines {'CROND': 2, 'run-parts': 2} | in the whole run: 73
+     r1 +18.07 s CROND: (root) CMD (run-parts /etc/cron.hourly)
+     r1 +18.10 s run-parts: (/etc/cron.hourly) starting 0anacron
+     r1 +18.11 s run-parts: (/etc/cron.hourly) finished 0anacron
+     r1 +18.12 s CROND: (root) CMDEND (run-parts /etc/cron.hourly)
+s3brD-2-patched  repeats 1 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 24
+     r1 +18.19 s NetworkManager: <info>  [1796940112.7655] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +18.19 s NetworkManager: <warn>  [1796940112.7661] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +18.19 s NetworkManager: <info>  [1796940112.7665] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7755] dhcp4 (enp3s0f1): state changed no lease
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7776] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7783] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7785] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7789] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +18.20 s NetworkManager: <info>  [1796940112.7806] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +18.21 s NetworkManager: <info>  [1796940112.7827] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3brD-3-fix      repeats 1 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 12
+     r1 +10.63 s NetworkManager: <info>  [1796940157.7605] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +10.63 s NetworkManager: <warn>  [1796940157.7610] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +10.64 s NetworkManager: <info>  [1796940157.7614] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +10.64 s NetworkManager: <info>  [1796940157.7695] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +10.64 s NetworkManager: <info>  [1796940157.7695] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +10.64 s NetworkManager: <info>  [1796940157.7695] dhcp4 (enp3s0f1): state changed no lease
+     r1 +10.65 s NetworkManager: <info>  [1796940157.7716] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +10.65 s NetworkManager: <info>  [1796940157.7723] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +10.65 s NetworkManager: <info>  [1796940157.7725] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +10.65 s NetworkManager: <info>  [1796940157.7729] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +10.65 s NetworkManager: <info>  [1796940157.7746] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +10.65 s NetworkManager: <info>  [1796940157.7771] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br1-1-stock    repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 105
+     r1 +3.84 s NetworkManager: <info>  [1796940382.7667] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +3.84 s NetworkManager: <warn>  [1796940382.7669] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +3.84 s NetworkManager: <info>  [1796940382.7670] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7754] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7754] dhcp4 (enp3s0f1): state changed no lease
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7765] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7769] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7770] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +3.85 s NetworkManager: <info>  [1796940382.7772] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +3.86 s NetworkManager: <info>  [1796940382.7787] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +3.86 s NetworkManager: <info>  [1796940382.7807] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +7.96 s NetworkManager: <info>  [1796940427.7595] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +7.96 s NetworkManager: <warn>  [1796940427.7597] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +7.96 s NetworkManager: <info>  [1796940427.7598] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7693] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7694] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7694] dhcp4 (enp3s0f1): state changed no lease
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7700] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7702] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7702] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7704] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7713] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +7.97 s NetworkManager: <info>  [1796940427.7730] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +11.91 s NetworkManager: <info>  [1796940472.7663] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +11.91 s NetworkManager: <warn>  [1796940472.7666] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +11.91 s NetworkManager: <info>  [1796940472.7667] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7754] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7754] dhcp4 (enp3s0f1): state changed no lease
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7761] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7763] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7764] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7765] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +11.92 s NetworkManager: <info>  [1796940472.7775] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +11.93 s NetworkManager: <info>  [1796940472.7792] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +15.58 s NetworkManager: <info>  [1796940517.7604] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +15.58 s NetworkManager: <warn>  [1796940517.7607] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +15.58 s NetworkManager: <info>  [1796940517.7608] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +15.59 s NetworkManager: <info>  [1796940517.7703] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br1-2-patched  repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +7.58 s NetworkManager: <info>  [1796940562.7662] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +7.58 s NetworkManager: <warn>  [1796940562.7669] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +7.58 s NetworkManager: <info>  [1796940562.7672] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7755] dhcp4 (enp3s0f1): state changed no lease
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7778] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7785] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7787] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +7.59 s NetworkManager: <info>  [1796940562.7791] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +7.60 s NetworkManager: <info>  [1796940562.7808] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +7.60 s NetworkManager: <info>  [1796940562.7833] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.04 s NetworkManager: <info>  [1796940607.7615] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +11.04 s NetworkManager: <warn>  [1796940607.7621] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +11.04 s NetworkManager: <info>  [1796940607.7626] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7705] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7705] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7705] dhcp4 (enp3s0f1): state changed no lease
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7727] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7734] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7735] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +11.05 s NetworkManager: <info>  [1796940607.7740] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +11.06 s NetworkManager: <info>  [1796940607.7758] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +11.06 s NetworkManager: <info>  [1796940607.7785] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.30 s NetworkManager: <info>  [1796940652.7664] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +14.30 s NetworkManager: <warn>  [1796940652.7671] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +14.30 s NetworkManager: <info>  [1796940652.7674] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7755] dhcp4 (enp3s0f1): state changed no lease
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7778] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7785] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7787] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +14.31 s NetworkManager: <info>  [1796940652.7791] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +14.32 s NetworkManager: <info>  [1796940652.7808] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +14.32 s NetworkManager: <info>  [1796940652.7834] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +17.53 s NetworkManager: <info>  [1796940697.7664] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +17.53 s NetworkManager: <warn>  [1796940697.7670] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +17.53 s NetworkManager: <info>  [1796940697.7673] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +17.54 s NetworkManager: <info>  [1796940697.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br1-3-fix      repeats 4 | inside scored windows: 36 lines {'NetworkManager': 36} | in the whole run: 48
+     r1 +9.66 s NetworkManager: <info>  [1796940742.7657] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +9.66 s NetworkManager: <warn>  [1796940742.7664] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +9.66 s NetworkManager: <info>  [1796940742.7667] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7755] dhcp4 (enp3s0f1): state changed no lease
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7778] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7786] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7788] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +9.67 s NetworkManager: <info>  [1796940742.7795] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +9.68 s NetworkManager: <info>  [1796940742.7812] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +9.68 s NetworkManager: <info>  [1796940742.7839] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +12.67 s NetworkManager: <info>  [1796940787.7605] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +12.67 s NetworkManager: <warn>  [1796940787.7611] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +12.67 s NetworkManager: <info>  [1796940787.7616] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7705] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7705] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7705] dhcp4 (enp3s0f1): state changed no lease
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7727] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7733] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7735] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +12.68 s NetworkManager: <info>  [1796940787.7740] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +12.69 s NetworkManager: <info>  [1796940787.7756] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +12.69 s NetworkManager: <info>  [1796940787.7781] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +15.67 s NetworkManager: <info>  [1796940832.7664] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +15.67 s NetworkManager: <warn>  [1796940832.7671] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +15.67 s NetworkManager: <info>  [1796940832.7676] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7755] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7755] dhcp4 (enp3s0f1): state changed no lease
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7778] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7785] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7787] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7791] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +15.68 s NetworkManager: <info>  [1796940832.7809] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +15.69 s NetworkManager: <info>  [1796940832.7834] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br1-4-patched  repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +10.26 s NetworkManager: <info>  [1796940922.7564] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +10.26 s NetworkManager: <warn>  [1796940922.7570] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +10.27 s NetworkManager: <info>  [1796940922.7573] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +10.27 s NetworkManager: <info>  [1796940922.7654] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +10.27 s NetworkManager: <info>  [1796940922.7655] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +10.27 s NetworkManager: <info>  [1796940922.7655] dhcp4 (enp3s0f1): state changed no lease
+     r1 +10.28 s NetworkManager: <info>  [1796940922.7676] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +10.28 s NetworkManager: <info>  [1796940922.7684] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +10.28 s NetworkManager: <info>  [1796940922.7685] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +10.28 s NetworkManager: <info>  [1796940922.7689] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +10.28 s NetworkManager: <info>  [1796940922.7706] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +10.28 s NetworkManager: <info>  [1796940922.7727] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +8.09 s NetworkManager: <info>  [1796940967.7671] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +8.09 s NetworkManager: <warn>  [1796940967.7674] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +8.09 s NetworkManager: <info>  [1796940967.7675] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7783] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7784] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7784] dhcp4 (enp3s0f1): state changed no lease
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7791] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7792] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7793] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7794] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +8.10 s NetworkManager: <info>  [1796940967.7804] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +8.11 s NetworkManager: <info>  [1796940967.7822] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +11.06 s NetworkManager: <info>  [1796941012.7567] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +11.06 s NetworkManager: <warn>  [1796941012.7569] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +11.06 s NetworkManager: <info>  [1796941012.7570] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7674] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7674] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7675] dhcp4 (enp3s0f1): state changed no lease
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7686] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7690] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7691] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7693] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7707] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +11.07 s NetworkManager: <info>  [1796941012.7731] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +14.45 s NetworkManager: <info>  [1796941057.7657] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +14.45 s NetworkManager: <warn>  [1796941057.7664] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +14.45 s NetworkManager: <info>  [1796941057.7667] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +14.46 s NetworkManager: <info>  [1796941057.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br1-5-fix      repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +6.63 s NetworkManager: <info>  [1796941102.7602] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +6.63 s NetworkManager: <warn>  [1796941102.7609] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +6.63 s NetworkManager: <info>  [1796941102.7612] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +6.64 s NetworkManager: <info>  [1796941102.7704] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +6.64 s NetworkManager: <info>  [1796941102.7705] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +6.64 s NetworkManager: <info>  [1796941102.7705] dhcp4 (enp3s0f1): state changed no lease
+     r1 +6.64 s NetworkManager: <info>  [1796941102.7727] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +6.64 s NetworkManager: <info>  [1796941102.7735] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +6.64 s NetworkManager: <info>  [1796941102.7737] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +6.65 s NetworkManager: <info>  [1796941102.7741] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +6.65 s NetworkManager: <info>  [1796941102.7760] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +6.65 s NetworkManager: <info>  [1796941102.7786] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +9.73 s NetworkManager: <info>  [1796941147.7658] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +9.73 s NetworkManager: <warn>  [1796941147.7664] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +9.73 s NetworkManager: <info>  [1796941147.7668] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7755] dhcp4 (enp3s0f1): state changed no lease
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7776] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7782] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7784] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7788] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +9.74 s NetworkManager: <info>  [1796941147.7805] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +9.75 s NetworkManager: <info>  [1796941147.7826] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +12.78 s NetworkManager: <info>  [1796941192.7669] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +12.78 s NetworkManager: <warn>  [1796941192.7675] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +12.78 s NetworkManager: <info>  [1796941192.7678] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7804] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7805] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7805] dhcp4 (enp3s0f1): state changed no lease
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7825] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7832] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7833] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +12.79 s NetworkManager: <info>  [1796941192.7837] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +12.80 s NetworkManager: <info>  [1796941192.7855] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +12.80 s NetworkManager: <info>  [1796941192.7875] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +15.79 s NetworkManager: <info>  [1796941237.7669] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +15.79 s NetworkManager: <warn>  [1796941237.7676] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +15.79 s NetworkManager: <info>  [1796941237.7682] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +15.80 s NetworkManager: <info>  [1796941237.7804] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br1-6-stock    repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +7.67 s NetworkManager: <info>  [1796941282.7668] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +7.67 s NetworkManager: <warn>  [1796941282.7671] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +7.67 s NetworkManager: <info>  [1796941282.7672] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +7.67 s NetworkManager: <info>  [1796941282.7758] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +7.67 s NetworkManager: <info>  [1796941282.7758] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +7.67 s NetworkManager: <info>  [1796941282.7758] dhcp4 (enp3s0f1): state changed no lease
+     r1 +7.68 s NetworkManager: <info>  [1796941282.7766] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +7.68 s NetworkManager: <info>  [1796941282.7768] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +7.68 s NetworkManager: <info>  [1796941282.7775] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +7.68 s NetworkManager: <info>  [1796941282.7776] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +7.68 s NetworkManager: <info>  [1796941282.7790] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +7.68 s NetworkManager: <info>  [1796941282.7808] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.43 s NetworkManager: <info>  [1796941327.7663] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +11.43 s NetworkManager: <warn>  [1796941327.7667] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +11.43 s NetworkManager: <info>  [1796941327.7668] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7749] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7749] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7749] dhcp4 (enp3s0f1): state changed no lease
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7759] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7761] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7762] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7764] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7775] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +11.44 s NetworkManager: <info>  [1796941327.7794] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +12.36 s NetworkManager: <info>  [1796941372.7661] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +12.36 s NetworkManager: <warn>  [1796941372.7663] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +12.36 s NetworkManager: <info>  [1796941372.7664] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7763] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7764] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7764] dhcp4 (enp3s0f1): state changed no lease
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7770] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7772] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7772] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7774] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7784] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +12.37 s NetworkManager: <info>  [1796941372.7808] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +13.35 s NetworkManager: <info>  [1796941417.7665] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +13.35 s NetworkManager: <warn>  [1796941417.7668] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +13.35 s NetworkManager: <info>  [1796941417.7669] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +13.36 s NetworkManager: <info>  [1796941417.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br2-1-fix      repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 105
+     r1 +8.31 s NetworkManager: <info>  [1796941777.7654] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +8.31 s NetworkManager: <warn>  [1796941777.7656] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7657] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7734] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7734] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7734] dhcp4 (enp3s0f1): state changed no lease
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7741] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7744] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7745] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +8.32 s NetworkManager: <info>  [1796941777.7747] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +8.33 s NetworkManager: <info>  [1796941777.7758] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +8.33 s NetworkManager: <info>  [1796941777.7777] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.33 s NetworkManager: <info>  [1796941822.7665] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +11.33 s NetworkManager: <warn>  [1796941822.7669] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +11.33 s NetworkManager: <info>  [1796941822.7670] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7754] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7754] dhcp4 (enp3s0f1): state changed no lease
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7765] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7769] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7770] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7772] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7787] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +11.34 s NetworkManager: <info>  [1796941822.7811] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.39 s NetworkManager: <info>  [1796941867.7593] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +14.39 s NetworkManager: <warn>  [1796941867.7600] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +14.39 s NetworkManager: <info>  [1796941867.7605] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +14.40 s NetworkManager: <info>  [1796941867.7724] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7725] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7725] dhcp4 (enp3s0f1): state changed no lease
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7748] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7756] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7757] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7761] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7781] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +14.41 s NetworkManager: <info>  [1796941867.7806] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +17.55 s NetworkManager: <info>  [1796941912.7605] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +17.55 s NetworkManager: <warn>  [1796941912.7612] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +17.55 s NetworkManager: <info>  [1796941912.7617] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +17.56 s NetworkManager: <info>  [1796941912.7705] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br2-2-stock    repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +9.48 s NetworkManager: <info>  [1796941957.7666] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +9.48 s NetworkManager: <warn>  [1796941957.7672] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +9.48 s NetworkManager: <info>  [1796941957.7675] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7755] dhcp4 (enp3s0f1): state changed no lease
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7778] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7785] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7787] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7791] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +9.49 s NetworkManager: <info>  [1796941957.7809] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +9.50 s NetworkManager: <info>  [1796941957.7837] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.78 s NetworkManager: <info>  [1796942002.7614] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +11.78 s NetworkManager: <warn>  [1796942002.7617] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +11.78 s NetworkManager: <info>  [1796942002.7618] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7734] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7735] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7735] dhcp4 (enp3s0f1): state changed no lease
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7749] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7754] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7756] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +11.79 s NetworkManager: <info>  [1796942002.7759] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +11.80 s NetworkManager: <info>  [1796942002.7773] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +11.80 s NetworkManager: <info>  [1796942002.7796] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.33 s NetworkManager: <info>  [1796942047.7655] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +14.33 s NetworkManager: <warn>  [1796942047.7661] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +14.33 s NetworkManager: <info>  [1796942047.7664] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7726] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7727] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7727] dhcp4 (enp3s0f1): state changed no lease
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7751] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7760] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7762] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7772] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7789] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +14.34 s NetworkManager: <info>  [1796942047.7812] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +18.08 s NetworkManager: <info>  [1796942092.7589] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +18.08 s NetworkManager: <warn>  [1796942092.7591] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +18.08 s NetworkManager: <info>  [1796942092.7592] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +18.09 s NetworkManager: <info>  [1796942092.7673] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br2-3-patched  repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +8.51 s NetworkManager: <info>  [1796942137.7605] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +8.51 s NetworkManager: <warn>  [1796942137.7612] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +8.51 s NetworkManager: <info>  [1796942137.7616] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7704] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7704] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7705] dhcp4 (enp3s0f1): state changed no lease
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7725] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7731] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7733] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7738] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7755] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +8.52 s NetworkManager: <info>  [1796942137.7779] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.73 s NetworkManager: <info>  [1796942182.7534] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +11.73 s NetworkManager: <warn>  [1796942182.7537] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +11.73 s NetworkManager: <info>  [1796942182.7538] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7653] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7654] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7654] dhcp4 (enp3s0f1): state changed no lease
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7664] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7666] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7667] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7668] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7681] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +11.75 s NetworkManager: <info>  [1796942182.7704] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.71 s NetworkManager: <info>  [1796942227.7655] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +14.71 s NetworkManager: <warn>  [1796942227.7661] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +14.71 s NetworkManager: <info>  [1796942227.7665] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7745] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7745] dhcp4 (enp3s0f1): state changed no lease
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7765] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7772] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7774] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7778] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +14.72 s NetworkManager: <info>  [1796942227.7795] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +14.73 s NetworkManager: <info>  [1796942227.7815] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +17.31 s NetworkManager: <info>  [1796942272.7575] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +17.32 s NetworkManager: <warn>  [1796942272.7582] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +17.32 s NetworkManager: <info>  [1796942272.7587] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +17.32 s NetworkManager: <info>  [1796942272.7664] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br2-4-stock    repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +9.39 s NetworkManager: <info>  [1796942317.7655] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +9.39 s NetworkManager: <warn>  [1796942317.7657] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +9.39 s NetworkManager: <info>  [1796942317.7658] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7743] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7744] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7744] dhcp4 (enp3s0f1): state changed no lease
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7753] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7756] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7757] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7759] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7771] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +9.40 s NetworkManager: <info>  [1796942317.7794] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +10.49 s NetworkManager: <info>  [1796942362.7654] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +10.49 s NetworkManager: <warn>  [1796942362.7656] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +10.49 s NetworkManager: <info>  [1796942362.7657] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7744] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7744] dhcp4 (enp3s0f1): state changed no lease
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7752] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7755] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7756] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +10.50 s NetworkManager: <info>  [1796942362.7758] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +10.51 s NetworkManager: <info>  [1796942362.7769] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +10.51 s NetworkManager: <info>  [1796942362.7790] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +10.56 s NetworkManager: <info>  [1796942407.7575] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +10.57 s NetworkManager: <warn>  [1796942407.7579] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +10.57 s NetworkManager: <info>  [1796942407.7581] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +10.57 s NetworkManager: <info>  [1796942407.7674] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +10.57 s NetworkManager: <info>  [1796942407.7674] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +10.57 s NetworkManager: <info>  [1796942407.7674] dhcp4 (enp3s0f1): state changed no lease
+     r3 +10.58 s NetworkManager: <info>  [1796942407.7685] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +10.58 s NetworkManager: <info>  [1796942407.7688] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +10.58 s NetworkManager: <info>  [1796942407.7689] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +10.58 s NetworkManager: <info>  [1796942407.7690] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +10.58 s NetworkManager: <info>  [1796942407.7703] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +10.58 s NetworkManager: <info>  [1796942407.7726] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +11.00 s NetworkManager: <info>  [1796942452.7656] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +11.00 s NetworkManager: <warn>  [1796942452.7659] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +11.00 s NetworkManager: <info>  [1796942452.7659] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +11.01 s NetworkManager: <info>  [1796942452.7743] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br2-5-patched  repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +0.67 s NetworkManager: <info>  [1796942497.7667] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +0.67 s NetworkManager: <warn>  [1796942497.7670] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +0.67 s NetworkManager: <info>  [1796942497.7671] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7756] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7756] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7757] dhcp4 (enp3s0f1): state changed no lease
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7764] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7767] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7767] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +0.68 s NetworkManager: <info>  [1796942497.7771] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +0.69 s NetworkManager: <info>  [1796942497.7787] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +0.69 s NetworkManager: <info>  [1796942497.7806] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +3.76 s NetworkManager: <info>  [1796942542.7575] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +3.76 s NetworkManager: <warn>  [1796942542.7580] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +3.76 s NetworkManager: <info>  [1796942542.7584] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +3.77 s NetworkManager: <info>  [1796942542.7705] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +3.77 s NetworkManager: <info>  [1796942542.7705] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +3.77 s NetworkManager: <info>  [1796942542.7706] dhcp4 (enp3s0f1): state changed no lease
+     r2 +3.77 s NetworkManager: <info>  [1796942542.7726] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +3.77 s NetworkManager: <info>  [1796942542.7732] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +3.77 s NetworkManager: <info>  [1796942542.7734] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +3.78 s NetworkManager: <info>  [1796942542.7738] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +3.78 s NetworkManager: <info>  [1796942542.7754] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +3.78 s NetworkManager: <info>  [1796942542.7774] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +6.96 s NetworkManager: <info>  [1796942587.7656] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +6.96 s NetworkManager: <warn>  [1796942587.7662] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +6.97 s NetworkManager: <info>  [1796942587.7665] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +6.97 s NetworkManager: <info>  [1796942587.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +6.97 s NetworkManager: <info>  [1796942587.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +6.97 s NetworkManager: <info>  [1796942587.7755] dhcp4 (enp3s0f1): state changed no lease
+     r3 +6.98 s NetworkManager: <info>  [1796942587.7775] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +6.98 s NetworkManager: <info>  [1796942587.7782] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +6.98 s NetworkManager: <info>  [1796942587.7784] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +6.98 s NetworkManager: <info>  [1796942587.7788] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +6.98 s NetworkManager: <info>  [1796942587.7807] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +6.98 s NetworkManager: <info>  [1796942587.7832] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +9.81 s NetworkManager: <info>  [1796942632.7598] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +9.81 s NetworkManager: <warn>  [1796942632.7605] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +9.81 s NetworkManager: <info>  [1796942632.7607] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +9.82 s NetworkManager: <info>  [1796942632.7694] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br2-6-fix      repeats 4 | inside scored windows: 48 lines {'NetworkManager': 48} | in the whole run: 48
+     r1 +1.94 s NetworkManager: <info>  [1796942677.7582] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +1.94 s NetworkManager: <warn>  [1796942677.7585] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +1.94 s NetworkManager: <info>  [1796942677.7586] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7674] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7674] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7674] dhcp4 (enp3s0f1): state changed no lease
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7681] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7683] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7684] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7685] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7694] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +1.95 s NetworkManager: <info>  [1796942677.7712] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +4.79 s NetworkManager: <info>  [1796942722.7557] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +4.79 s NetworkManager: <warn>  [1796942722.7562] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +4.79 s NetworkManager: <info>  [1796942722.7565] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +4.80 s NetworkManager: <info>  [1796942722.7664] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +4.80 s NetworkManager: <info>  [1796942722.7664] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +4.80 s NetworkManager: <info>  [1796942722.7665] dhcp4 (enp3s0f1): state changed no lease
+     r2 +4.80 s NetworkManager: <info>  [1796942722.7684] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +4.81 s NetworkManager: <info>  [1796942722.7690] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +4.81 s NetworkManager: <info>  [1796942722.7692] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +4.81 s NetworkManager: <info>  [1796942722.7696] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +4.81 s NetworkManager: <info>  [1796942722.7712] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +4.81 s NetworkManager: <info>  [1796942722.7736] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +7.83 s NetworkManager: <info>  [1796942767.7556] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +7.83 s NetworkManager: <warn>  [1796942767.7563] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +7.83 s NetworkManager: <info>  [1796942767.7567] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7664] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7665] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7665] dhcp4 (enp3s0f1): state changed no lease
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7688] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7695] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7697] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +7.84 s NetworkManager: <info>  [1796942767.7701] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +7.85 s NetworkManager: <info>  [1796942767.7718] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +7.85 s NetworkManager: <info>  [1796942767.7735] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +11.05 s NetworkManager: <info>  [1796942812.7550] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +11.05 s NetworkManager: <warn>  [1796942812.7557] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +11.05 s NetworkManager: <info>  [1796942812.7560] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +11.06 s NetworkManager: <info>  [1796942812.7644] dhcp4 (enp3s0f1): canceled DHCP transaction
+s3br3-1-stock    repeats 4 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 117
+     r3 +5.92 s NetworkManager: <info>  [1796943307.7656] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +5.92 s NetworkManager: <warn>  [1796943307.7658] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +5.92 s NetworkManager: <info>  [1796943307.7659] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7744] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7744] dhcp4 (enp3s0f1): state changed no lease
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7750] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7752] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7753] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7754] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7765] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +5.93 s NetworkManager: <info>  [1796943307.7782] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br3-2-patched  repeats 4 | inside scored windows: 0 lines  | in the whole run: 102
+s3br3-3-fix      repeats 4 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 108
+     r4 +5.49 s NetworkManager: <info>  [1796944117.7662] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +5.49 s NetworkManager: <warn>  [1796944117.7669] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +5.49 s NetworkManager: <info>  [1796944117.7672] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7755] dhcp4 (enp3s0f1): state changed no lease
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7778] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7785] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7786] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7790] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7808] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r4 +5.50 s NetworkManager: <info>  [1796944117.7829] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br3-4-patched  repeats 4 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 48
+     r2 +0.67 s NetworkManager: <info>  [1796944207.7608] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r2 +0.67 s NetworkManager: <warn>  [1796944207.7610] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r2 +0.67 s NetworkManager: <info>  [1796944207.7611] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7704] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7704] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7704] dhcp4 (enp3s0f1): state changed no lease
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7712] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7716] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7717] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7718] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7728] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r2 +0.68 s NetworkManager: <info>  [1796944207.7746] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br3-5-fix      repeats 4 | inside scored windows: 24 lines {'NetworkManager': 24} | in the whole run: 108
+     r1 +16.92 s NetworkManager: <info>  [1796944477.7657] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +16.92 s NetworkManager: <warn>  [1796944477.7663] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +16.92 s NetworkManager: <info>  [1796944477.7667] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7754] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7755] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7755] dhcp4 (enp3s0f1): state changed no lease
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7776] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7783] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7785] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7789] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7806] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +16.93 s NetworkManager: <info>  [1796944477.7829] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +6.01 s NetworkManager: <info>  [1796944657.7660] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +6.01 s NetworkManager: <warn>  [1796944657.7663] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +6.01 s NetworkManager: <info>  [1796944657.7664] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7744] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7744] dhcp4 (enp3s0f1): state changed no lease
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7750] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7752] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7752] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7754] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +6.02 s NetworkManager: <info>  [1796944657.7763] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +6.03 s NetworkManager: <info>  [1796944657.7780] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br3-6-stock    repeats 4 | inside scored windows: 494 lines {'audit': 283, 'kernel': 34, 'sshd-session': 15, 'systemd': 113, 'systemd-logind': 12, '(systemd)': 2, 'dbus-broker-launch': 20, 'gnome-keyring-daemon': 2, 'dbus-broker': 1, 'NetworkManager': 12} | in the whole run: 1320
+     r2 +4.95 s audit: CRYPTO_KEY_USER pid=196862 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:d8:74:be:ee:3d:
+     r2 +4.95 s audit: CRYPTO_KEY_USER pid=196862 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:cd:12:65:2d:c7:
+     r2 +4.95 s audit: CRYPTO_KEY_USER pid=196862 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:<mac>:54:14:48:4a:03:
+     r2 +4.96 s kernel: audit: type=2404 audit(1796944807.351:51352): pid=196862 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:67:
+     r2 +4.96 s kernel: audit: type=2404 audit(1796944807.351:51353): pid=196862 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:fa:
+     r2 +4.96 s kernel: audit: type=2404 audit(1796944807.351:51354): pid=196862 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=server fp=SHA2<mac>:d3:
+     r2 +5.11 s audit: CRYPTO_SESSION pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly1305@openssh.com ksize=512 mac=
+     r2 +5.11 s audit: CRYPTO_SESSION pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly1305@openssh.com ksize=512 mac=
+     r2 +5.11 s kernel: audit: type=2407 audit(1796944807.505:51355): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-server cipher=chacha20-poly
+     r2 +5.11 s kernel: audit: type=2407 audit(1796944807.506:51356): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=start direction=from-client cipher=chacha20-poly
+     r2 +6.29 s audit: USER_AUTH pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/usr/libexec/openssh/sshd-session" ho
+     r2 +6.29 s audit: CRYPTO_KEY_USER pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>:<mac>:6c:1d:80:63
+     r2 +6.29 s kernel: audit: type=1100 audit(1796944808.689:51357): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=pubkey_auth grantors=auth-key acct="root" exe="/
+     r2 +6.29 s kernel: audit: type=2404 audit(1796944808.689:51358): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=negotiate kind=auth-key fp=SHA2<mac>
+     r2 +6.30 s audit: USER_ACCT pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/libexec/openssh/sshd-session"
+     r2 +6.30 s sshd-session: Accepted publickey for root from <aws-host> port 55662 ssh2: ED25519 SHA256:<fingerprint>
+     r2 +6.30 s kernel: audit: type=1101 audit(1796944808.698:51359): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe
+     r2 +6.30 s kernel: audit: type=2404 audit(1796944808.698:51360): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=19
+     r2 +6.30 s audit: CRYPTO_KEY_USER pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=destroy kind=session fp=? direction=both spid=196862 suid=74 rport=55662 laddr
+     r2 +6.30 s audit: CRED_ACQ pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/libexec/openssh/sshd-sess
+     r2 +6.30 s audit: SYSCALL arch=c000003e syscall=1 success=yes exit=1 a0=5 a1=7ffefedb75b0 a2=1 a3=0 items=0 ppid=1571 pid=196861 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=
+     r2 +6.30 s kernel: audit: type=1103 audit(1796944808.700:51361): pid=196861 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root
+     r2 +6.30 s audit: PROCTITLE proctitle=737368642D73657373696F6E3A20726F6F74205B707269765D
+     r2 +6.31 s systemd: Created slice user-0.slice - User Slice of UID 0.
+     r2 +6.32 s systemd: Starting user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+     r2 +6.32 s systemd-logind: New session 1544 of user root.
+     r2 +6.33 s systemd: Finished user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+     r2 +6.33 s audit: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? 
+     r2 +6.33 s systemd: Starting user@0.service - User Manager for UID 0...
+     r2 +6.35 s audit: USER_ACCT pid=196868 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor"
+     r2 +6.35 s audit: CRED_ACQ pid=196868 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=? acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=?
+     r2 +6.35 s audit: SYSCALL arch=c000003e syscall=1 success=yes exit=1 a0=7 a1=7fff823de0d0 a2=1 a3=0 items=0 ppid=1 pid=196868 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 e
+     r2 +6.35 s audit: PROCTITLE proctitle="(systemd)"
+     r2 +6.36 s systemd-logind: New session 1545 of user root.
+     r2 +6.36 s (systemd): pam_unix(systemd-user:session): session opened for user root(uid=0) by root(uid=0)
+     r2 +6.36 s audit: USER_START pid=196868 uid=0 auid=0 ses=1545 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_syste
+     r2 +6.37 s audit: BPF prog-id=7423 op=LOAD
+     r2 +6.37 s audit: SYSCALL arch=c000003e syscall=321 success=yes exit=8 a0=5 a1=7ffebd7a2fa0 a2=98 a3=0 items=0 ppid=1 pid=196868 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=
+     r2 +6.37 s audit: PROCTITLE proctitle="(systemd)"
+     r2 +6.37 s audit: BPF prog-id=7423 op=UNLOAD
+s3br4-1-fix      repeats 4 | inside scored windows: 0 lines  | in the whole run: 117
+s3br4-2-stock    repeats 4 | inside scored windows: 41 lines {'NetworkManager': 37, 'systemd': 2, 'audit': 1, 'kernel': 1} | in the whole run: 104
+     r1 +13.78 s NetworkManager: <info>  [1796945512.7663] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +13.78 s NetworkManager: <warn>  [1796945512.7666] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +13.78 s NetworkManager: <info>  [1796945512.7666] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7744] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7744] dhcp4 (enp3s0f1): state changed no lease
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7752] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7754] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7754] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7757] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7767] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +13.79 s NetworkManager: <info>  [1796945512.7790] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +17.28 s NetworkManager: <info>  [1796945516.2658] dhcp4 (enp3s0f0): state changed new lease, address=<server-net>
+     r1 +17.29 s systemd: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+     r1 +17.31 s audit: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? 
+     r1 +17.31 s systemd: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+     r1 +17.31 s kernel: audit: type=1130 audit(1796945516.296:52104): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/
+     r3 +3.01 s NetworkManager: <info>  [1796945602.7574] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +3.01 s NetworkManager: <warn>  [1796945602.7578] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +3.01 s NetworkManager: <info>  [1796945602.7579] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7664] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7664] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7664] dhcp4 (enp3s0f1): state changed no lease
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7675] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7679] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7680] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +3.02 s NetworkManager: <info>  [1796945602.7682] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +3.03 s NetworkManager: <info>  [1796945602.7695] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +3.03 s NetworkManager: <info>  [1796945602.7721] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +4.26 s NetworkManager: <info>  [1796945737.7670] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +4.26 s NetworkManager: <warn>  [1796945737.7674] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +4.26 s NetworkManager: <info>  [1796945737.7674] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +4.26 s NetworkManager: <info>  [1796945737.7761] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r4 +4.26 s NetworkManager: <info>  [1796945737.7762] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +4.26 s NetworkManager: <info>  [1796945737.7762] dhcp4 (enp3s0f1): state changed no lease
+     r4 +4.27 s NetworkManager: <info>  [1796945737.7776] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +4.27 s NetworkManager: <info>  [1796945737.7779] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +4.27 s NetworkManager: <info>  [1796945737.7779] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r4 +4.27 s NetworkManager: <info>  [1796945737.7782] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r4 +4.27 s NetworkManager: <info>  [1796945737.7796] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+s3br4-3-patched  repeats 4 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 84
+     r4 +15.72 s NetworkManager: <info>  [1796946052.7659] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +15.72 s NetworkManager: <warn>  [1796946052.7666] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +15.72 s NetworkManager: <info>  [1796946052.7670] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7745] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7745] dhcp4 (enp3s0f1): state changed no lease
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7767] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7774] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7776] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7780] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r4 +15.73 s NetworkManager: <info>  [1796946052.7798] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r4 +15.74 s NetworkManager: <info>  [1796946052.7836] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br4-4-stock    repeats 4 | inside scored windows: 12 lines {'NetworkManager': 12} | in the whole run: 72
+     r1 +3.05 s NetworkManager: <info>  [1796946097.7570] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +3.05 s NetworkManager: <warn>  [1796946097.7574] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +3.05 s NetworkManager: <info>  [1796946097.7574] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7674] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7674] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7674] dhcp4 (enp3s0f1): state changed no lease
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7684] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7688] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7689] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7691] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +3.06 s NetworkManager: <info>  [1796946097.7707] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +3.07 s NetworkManager: <info>  [1796946097.7732] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br4-5-patched  repeats 4 | inside scored windows: 24 lines {'NetworkManager': 24} | in the whole run: 108
+     r1 +17.93 s NetworkManager: <info>  [1796946412.7666] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +17.93 s NetworkManager: <warn>  [1796946412.7673] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +17.93 s NetworkManager: <info>  [1796946412.7678] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7805] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7805] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7806] dhcp4 (enp3s0f1): state changed no lease
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7828] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7836] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7838] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +17.94 s NetworkManager: <info>  [1796946412.7845] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +17.95 s NetworkManager: <info>  [1796946412.7865] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +17.95 s NetworkManager: <info>  [1796946412.7892] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +9.70 s NetworkManager: <info>  [1796946727.7662] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +9.70 s NetworkManager: <warn>  [1796946727.7669] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +9.70 s NetworkManager: <info>  [1796946727.7672] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +9.71 s NetworkManager: <info>  [1796946727.7784] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r4 +9.71 s NetworkManager: <info>  [1796946727.7785] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +9.71 s NetworkManager: <info>  [1796946727.7785] dhcp4 (enp3s0f1): state changed no lease
+     r4 +9.71 s NetworkManager: <info>  [1796946727.7810] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +9.71 s NetworkManager: <info>  [1796946727.7818] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +9.72 s NetworkManager: <info>  [1796946727.7820] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r4 +9.72 s NetworkManager: <info>  [1796946727.7825] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r4 +9.72 s NetworkManager: <info>  [1796946727.7843] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r4 +9.72 s NetworkManager: <info>  [1796946727.7871] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+s3br4-6-fix      repeats 4 | inside scored windows: 36 lines {'NetworkManager': 36} | in the whole run: 60
+     r1 +1.89 s NetworkManager: <info>  [1796946772.7657] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r1 +1.89 s NetworkManager: <warn>  [1796946772.7659] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r1 +1.89 s NetworkManager: <info>  [1796946772.7660] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7744] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7744] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7744] dhcp4 (enp3s0f1): state changed no lease
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7750] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7752] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7752] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7754] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7764] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r1 +1.90 s NetworkManager: <info>  [1796946772.7781] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +9.48 s NetworkManager: <info>  [1796946907.7627] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r3 +9.48 s NetworkManager: <warn>  [1796946907.7634] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r3 +9.48 s NetworkManager: <info>  [1796946907.7639] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7794] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7794] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7795] dhcp4 (enp3s0f1): state changed no lease
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7816] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7823] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7825] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7829] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7848] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r3 +9.50 s NetworkManager: <info>  [1796946907.7873] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +12.29 s NetworkManager: <info>  [1796946952.7627] device (enp3s0f1): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+     r4 +12.29 s NetworkManager: <warn>  [1796946952.7634] device (enp3s0f1): Activation: failed for connection 'lab-wired-dhcp'
+     r4 +12.29 s NetworkManager: <info>  [1796946952.7637] device (enp3s0f1): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7805] dhcp4 (enp3s0f1): canceled DHCP transaction
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7805] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7806] dhcp4 (enp3s0f1): state changed no lease
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7827] policy: auto-activating connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7835] device (enp3s0f1): Activation: starting connection 'lab-wired-dhcp' (6f1d2c3b-8a4e-4f5a-9b7c-1d2e3f4a5b6c)
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7837] device (enp3s0f1): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+     r4 +12.31 s NetworkManager: <info>  [1796946952.7841] device (enp3s0f1): state change: prepare -> config (reason 'none', managed-type: 'full')
+     r4 +12.32 s NetworkManager: <info>  [1796946952.7858] device (enp3s0f1): state change: config -> ip-config (reason 'none', managed-type: 'full')
+     r4 +12.32 s NetworkManager: <info>  [1796946952.7883] dhcp4 (enp3s0f1): activation: beginning transaction (timeout in 45 seconds)
+
+totals inside scored windows by program: {'NetworkManager': 781, 'audit': 284, 'systemd': 115, 'kernel': 35, 'dbus-broker-launch': 20, 'sshd-session': 15, 'systemd-logind': 12, 'CROND': 2, 'run-parts': 2, '(systemd)': 2, 'gnome-keyring-daemon': 2, 'dbus-broker': 1}
+totals over whole runs by program: {'NetworkManager': 1609, 'audit': 712, 'systemd': 545, 'kernel': 113, 'dbus-broker-launch': 50, 'sshd-session': 45, 'systemd-logind': 43, 'dbus-broker': 10, 'CROND': 6, '(systemd)': 5, 'gnome-keyring-daemon': 5, 'run-parts': 4}
+
+== the session extract (dom0 qrexec, cron, ssh lines of the last 4 hours)
+lines 918: {'ssh accepted': 626, 'qrexec': 276, 'cron': 16}
+ssh logins accepted: 626 | sources: ['<aws-host>']
+users: ['root'] | key fingerprints: ['SHA256:ukgvz5zk9C0/l']
+   2026-12-10T20:01:46.027129+00:00 dom0 sshd-session[118545]: Accepted publickey for root from <aws-host> port 49910 ssh2: ED25519 SHA256:ukgvz5zk9C0/lvhsHYBjzJzNh8p1XNI
+   2026-12-10T20:01:56.172923+00:00 dom0 sshd-session[118610]: Accepted publickey for root from <aws-host> port 60880 ssh2: ED25519 SHA256:ukgvz5zk9C0/lvhsHYBjzJzNh8p1XNI
+   2026-12-10T20:02:03.439839+00:00 dom0 sshd-session[118652]: Accepted publickey for root from <aws-host> port 54462 ssh2: ED25519 SHA256:ukgvz5zk9C0/lvhsHYBjzJzNh8p1XNI
+   2026-12-11T00:01:00.491307+00:00 dom0 CROND[199627]: (root) CMDEND (run-parts /etc/cron.hourly)
+   2026-12-11T00:01:27.271647+00:00 dom0 sshd-session[199642]: Accepted publickey for root from <aws-host> port 38090 ssh2: ED25519 SHA256:ukgvz5zk9C0/lvhsHYBjzJzNh8p1XNI
+qrexec services named: {'qubes.Notifications+': 96, 'qubes.WindowIconUpdater+': 96, 'qubes.GetDate+nanoseconds': 84}
+qrexec directions: {'bbtest-01 -> @default:': 26, 'bbtest-02 -> @default:': 18, 'bbtest-03 -> @default:': 14, 'bbtest-01 -> dom0:': 13, 'bbtest-02 -> dom0:': 9, 'bbtest-03 -> dom0:': 7, 'bbtest-04 -> @default:': 6, 'bbtest-05 -> @default:': 6, 'bbtest-06 -> @default:': 6, 'bbtest-07 -> @default:': 6, 'bbtest-08 -> @default:': 6, 'bbtest-09 -> @default:': 6}
+
+== guest timers
+perf2bm-qm-c1: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-c2: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-c3: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-g: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-i2: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-i3: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-i4: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-i5: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-i6: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+perf2bm-qm-i7: update-check and tmpfiles-clean timers not scheduled: 2 of 2 | journal of the two services: no entries
+
+== final dom0 tgz
+sha256 2d3bcc7d73d958c32ec0ec56b37735f82c487dc20399a037a5c257f8adb183cb size 18052638
+members 321 | top: ['.', 'bin', 'overlay-sha256-s3br.txt', 'overlay-sums.txt', 'qmemman-info.conf', 'runs']
+   overlay/qubes/qmemman/systemstate.py: not in the archive
+   overlay-fix/qubes/qmemman/systemstate.py: not in the archive
+   overlay/qubes/tools/qmemmand.py: not in the archive
+   overlay-fix/qubes/tools/qmemmand.py: not in the archive
+   overlay/SOURCE: not in the archive
+   overlay-fix/SOURCE: not in the archive
+   ./bin/arm.sh: sha256 835f0ab9af9ecc8f
+   ./bin/act_s3br.py: sha256 63abef16bdae2273
+   ./bin/swapreset.sh: sha256 11d9571dc1df8f41
+   overlay-fix python files in the archive: 0; overlay: 0

@@ -1,0 +1,10 @@
+# 2026-12-10T22:28:17Z d0run s3br-03b-inspect script_sha256=a1bc0c2c0bbd1d7411d65dedc27fc2376a4e0db99e0dfb0debae0f0ffc922fc4
+xenstore: used=832 MiB target=1519616 hotplug-max=1536000 xl_mem=1484
+MemTotal: 1458692 kB MemFree: 625304 kB MemAvailable: 630696 kB Buffers: 4488 kB Cached: 46196 kB SwapCached: 0 kB Unevictable: 0 kB Mlocked: 0 kB SwapTotal: 1396728 kB SwapFree: 1396728 kB AnonPages: 523356 kB Shmem: 924 kB Slab: 57344 kB SReclaimable: 17292 kB SUnreclaim: 40052 kB KernelStack: 3008 kB PageTables: 7104 kB Percpu: 1080 kB 
+zram mm_stat:     4096       79    12288        0 25227264        0     1192        0      657
+ RSS COMMAND;417644 python3;21748 icon-sender;17320 xfsettingsd;16720 Xorg;14968 systemd;
+formula used (MemTotal-MemFree-Buffers-Cached+swap) = 764 MiB
+active
+active
+no grow3gw process
+# rc=0 end=2026-12-10T22:28:21Z

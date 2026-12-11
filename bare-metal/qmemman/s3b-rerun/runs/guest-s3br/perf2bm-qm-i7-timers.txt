@@ -1,0 +1,12 @@
+2026-12-11T00:01:34.808267152Z
+NEXT                            LEFT LAST                             PASSED UNIT                         ACTIVATES
+Fri 2026-12-11 00:05:17 UTC 3min 42s Thu 2026-12-10 11:13:50 UTC           - logrotate.timer              logrotate.service
+Fri 2026-12-11 03:56:47 UTC 3h 55min Thu 2026-12-10 21:56:47 UTC 2h 4min ago qubes-sync-time.timer        qubes-sync-time.service
+Sun 2026-12-13 01:00:00 UTC   2 days Thu 2026-12-10 11:13:50 UTC           - raid-check.timer             raid-check.service
+Mon 2026-12-14 00:28:50 UTC   3 days Thu 2026-12-10 11:13:50 UTC           - fstrim.timer                 fstrim.service
+-                                  - -                                     - qubes-update-check.timer     qubes-update-check.service
+-                                  - -                                     - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+-                                  - Fri 2026-12-11 00:01:31 UTC      3s ago unbound-anchor.timer         unbound-anchor.service
+
+7 timers listed.
+-- No entries --

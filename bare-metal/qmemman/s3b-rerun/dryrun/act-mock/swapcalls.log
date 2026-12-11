@@ -1,0 +1,20 @@
+swapoff /dev/zram0
+swapon -p 100 /dev/zram0
+swapoff /dev/xvdc1
+swapon /dev/xvdc1
+swapoff /dev/zram0
+swapon -p 100 /dev/zram0
+swapoff /dev/xvdc1
+swapon /dev/xvdc1
+swapoff /dev/zram0
+swapon -p 100 /dev/zram0
+swapoff /dev/xvdc1
+swapon /dev/xvdc1
+swapoff /dev/zram0
+swapon -p 100 /dev/zram0
+swapoff /dev/xvdc1
+swapon /dev/xvdc1
+swapoff /dev/zram0
+swapon -p 100 /dev/zram0
+swapoff /dev/xvdc1
+swapon /dev/xvdc1

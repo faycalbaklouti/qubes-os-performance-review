@@ -1,0 +1,41 @@
+# 2026-12-10T22:05:40Z d0run s3br-03-launch-1 script_sha256=af1d3b8e73c1717cb80b40b9b7a0995f0fa9c4bd152894844ec8b4033dcaa395
+2026-12-10T22:05:42Z
+== overlays against the pushed files
+qubes/qmemman/systemstate.py: OK
+qubes/tools/qmemmand.py: OK
+qubes/tests/qmemman.py: OK
+qubes/qmemman/systemstate.py: OK
+qubes/tools/qmemmand.py: OK
+qubes/tests/qmemman.py: OK
+5e638f387f7d10b8759c38a403edbc3db9eaa8c3b126c28866fe7400200a39dc  overlay/qubes/qmemman/systemstate.py
+ba21c619a69f708e3c0b8243ccb73a9d23d55d4b9065dbbc7a2f003047d0edb9  overlay/qubes/tools/qmemmand.py
+cf8e8a29db8e0a5863bed2497a15f65133647c8fa8ef3e8594897a55bee746ed  overlay-fix/qubes/qmemman/systemstate.py
+ba21c619a69f708e3c0b8243ccb73a9d23d55d4b9065dbbc7a2f003047d0edb9  overlay-fix/qubes/tools/qmemmand.py
+== guests: timers, churn and hold units, used swap
+perf2bm-qm-c1 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=active hold=inactive SwapTotal: 1396728 kB SwapFree: 1362700 kB 
+perf2bm-qm-c2 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=active hold=inactive SwapTotal: 1396728 kB SwapFree: 1360204 kB 
+perf2bm-qm-c3 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=active hold=inactive SwapTotal: 1396728 kB SwapFree: 1359196 kB 
+perf2bm-qm-g update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=active SwapTotal: 1396728 kB SwapFree: 1396728 kB 
+perf2bm-qm-i2 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=inactive SwapTotal: 1396728 kB SwapFree: 1360256 kB 
+perf2bm-qm-i3 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=inactive SwapTotal: 1396728 kB SwapFree: 1366664 kB 
+perf2bm-qm-i4 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=inactive SwapTotal: 1396728 kB SwapFree: 1377316 kB 
+perf2bm-qm-i5 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=inactive SwapTotal: 1396728 kB SwapFree: 1376048 kB 
+perf2bm-qm-i6 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=inactive SwapTotal: 1396728 kB SwapFree: 1359596 kB 
+perf2bm-qm-i7 update-check.timer=inactive tmpfiles-clean.timer=inactive churn=inactive hold=inactive SwapTotal: 1396728 kB SwapFree: 1396728 kB 
+== NotifyUpdates lines in the dom0 journal in the last 2 hours: 0
+spare now (stock service):
+38064.917 23671 23888 -217 0.03
+38065.920 23211 23570 -360 0.08
+38066.925 23754 23772 -19 0.02
+grower: hotplug-max=1536000 target=1519616 used=812896 xl_mem=1484
+qubes-qmemman=active; running: dom0 perf2bm-qm-c1 perf2bm-qm-c2 perf2bm-qm-c3 perf2bm-qm-g perf2bm-qm-i2 perf2bm-qm-i3 perf2bm-qm-i4 perf2bm-qm-i5 perf2bm-qm-i6 perf2bm-qm-i7 
+NEXT                         LEFT LAST PASSED UNIT                      ACTIVATES
+Thu 2026-12-10 22:40:49 UTC 34min -         - perf2bm-qm-failsafe.timer perf2bm-qm-failsafe.service
+
+Running timer as unit: perf2bm-qm-failsafe.timer
+Will run service as unit: perf2bm-qm-failsafe.service
+Running as unit: perf2bm-s3br-1.service; invocation ID: 645bede2e291456e953719aa33599b13
+active
+== 2026-12-10T22:05:49Z s3br1-1-stock mode=start
+2026-12-10T22:05:52Z
+# rc=0 end=2026-12-10T22:05:53Z

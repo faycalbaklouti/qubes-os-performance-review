@@ -1,0 +1,31 @@
+MARK act_start mono=685741.812131 wall=1796943117.732768 mode=start k=2 grower_domid=5 cap_kib=1536000 raise_kib=8192000 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK use_down_1 mono=685741.912266 wall=1796943117.832903 waited_s=0.0 used_kib=834000
+MARK swapreset_1 mono=685741.937508 wall=1796943117.858144 swap_used_before_kB=70656 swap_used_after_kB=0 devices_before=/dev/zram0:100,/dev/xvdc1:-2, devices_after=/dev/zram0:100,/dev/xvdc1:-2, reset_s=0.015 reset_rc=0 qvm_run_rc=0 call_s=0.03
+MARK cap_1 mono=685741.937529 wall=1796943117.858165 hotplug-max=1536000
+MARK settled_1 mono=685741.937547 wall=1796943117.858183 waited_s=0.0 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK gate_wait_1 mono=685742.437641 wall=1796943118.358277 waited_s=0.0 used_kib=834000
+MARK guest_ready_1 mono=685742.439810 wall=1796943118.360446 memtotal_kB=1459000 memavail_kB=690000 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_1 mono=685742.639925 wall=1796943118.560561 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK start_state_1 mono=685742.639971 wall=1796943118.560607 used_kib=834000 swap_used_kB=0 memavail_kB=690000 headroom_old_max_kib=702000
+MARK grow_begin_1 mono=685742.639976 wall=1796943118.560701 
+MARK raise_1 mono=685742.639976 wall=1796943118.560708 write_end_mono=685742.639979 hotplug-max=8192000
+MARK go_1 mono=685742.639988 wall=1796943118.560711 
+MARK started_1 mono=685742.640064 wall=1796943118.560717 guest_started_mono=123.456789 go_to_ack_s=0.000075 raise_to_ack_s=0.000088
+MARK grow_end_1 mono=685742.841657 wall=1796943118.762294 alloc_3GiB_s=3.000 memavail_before_kB=690000 memavail_after_kB=500000 memtotal_before_kB=1459000 memtotal_ramp_end_kB=4500000 memtotal_hold_end_kB=4600000 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_2 mono=685743.141820 wall=1796943119.062456 waited_s=0.0 used_kib=834000
+MARK swapreset_2 mono=685743.162452 wall=1796943119.083088 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/zram0:100,/dev/xvdc1:-2, devices_after=/dev/zram0:100,/dev/xvdc1:-2, reset_s=0.012 reset_rc=0 qvm_run_rc=0 call_s=0.02
+MARK cap_2 mono=685743.162473 wall=1796943119.083109 hotplug-max=1536000
+MARK settled_2 mono=685743.162492 wall=1796943119.083128 waited_s=0.0 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK gate_wait_2 mono=685743.662593 wall=1796943119.583230 waited_s=0.0 used_kib=834000
+MARK guest_ready_2 mono=685743.664629 wall=1796943119.585265 memtotal_kB=1459000 memavail_kB=690000 swaptotal_kB=1396728 swapfree_kB=1396728
+MARK pre_2 mono=685743.864736 wall=1796943119.785373 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000
+MARK start_state_2 mono=685743.864779 wall=1796943119.785415 used_kib=834000 swap_used_kB=0 memavail_kB=690000 headroom_old_max_kib=702000
+MARK grow_begin_2 mono=685743.864783 wall=1796943119.785483 
+MARK raise_2 mono=685743.864783 wall=1796943119.785488 write_end_mono=685743.864786 hotplug-max=8192000
+MARK go_2 mono=685743.864794 wall=1796943119.785491 
+MARK started_2 mono=685743.864846 wall=1796943119.785496 guest_started_mono=123.456789 go_to_ack_s=0.000053 raise_to_ack_s=0.000063
+MARK grow_end_2 mono=685744.066324 wall=1796943119.986961 alloc_3GiB_s=3.000 memavail_before_kB=690000 memavail_after_kB=500000 memtotal_before_kB=1459000 memtotal_ramp_end_kB=4500000 memtotal_hold_end_kB=4600000 pswpin=0 pswpout=0 oom_kill=0 py_rc=0 dmesg_oom_lines=0 qvm_run_rc=0
+MARK use_down_final mono=685744.366484 wall=1796943120.287120 waited_s=0.0 used_kib=834000
+MARK swapreset_final mono=685744.386420 wall=1796943120.307057 swap_used_before_kB=0 swap_used_after_kB=0 devices_before=/dev/zram0:100,/dev/xvdc1:-2, devices_after=/dev/zram0:100,/dev/xvdc1:-2, reset_s=0.012 reset_rc=0 qvm_run_rc=0 call_s=0.02
+MARK cap_final mono=685744.386443 wall=1796943120.307080 hotplug-max=1536000
+MARK settled_final mono=685744.386464 wall=1796943120.307100 waited_s=0.0 used_kib=834000 target_kib=1519616 mem_kb=1519616 hotplug_max=1536000

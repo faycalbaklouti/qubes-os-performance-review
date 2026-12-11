@@ -1,0 +1,58 @@
+# 2026-12-11T00:02:27Z d0run s3br-22-restore2-receipt script_sha256=abfce727883768b40a019fa1a26f635748cbaa56b611c3409e1f023064bfbc6c
+== remove the s3b rerun work directory (overlay, kit, runs) after the verified fetch
+removed /root/perf2bm-s3br
+s3br dir absent
+anaconda-ks.cfg
+ks-post-lab.log
+original-ks.cfg
+perf2bm
+perf2bm-s3br-script.bO4pNv
+perf2bm-upgrade.log
+== restore receipt 2026-12-11T00:02:29Z
+-- qvm-ls
+please wait... ...........NAME            STATE    CLASS       LABEL  TEMPLATE        NETVM
+default-dvm     Halted   AppVM       red    fedora-44-xfce  -
+dom0            Running  AdminVM     black  -               -
+fedora-44-xfce  Halted   TemplateVM  black  -               -
+-- qvm-ls --running
+.........
+please wait... ........
+NAME  STATE    CLASS    LABEL  TEMPLATE  NETVM
+dom0  Running  AdminVM  black  -         -
+-- xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080     6     r-----    7594.0
+-- qubes-qmemman
+active
+MainPID=198982 cmdline=/usr/bin/python3 /usr/bin/qmemmand 
+PYTHONPATH entries in environ: 0
+-- installed files
+2694ab8b837045a038716bbc3dca8ce84f60a12da1cb95104fecd6f153417d2e  /usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py
+9c83adc9a93ca0add0b23e26ec15389e7bdb980f6f1f3f28da822ec64096c29f  /usr/lib/python3.13/site-packages/qubes/qmemman/algo.py
+40f62ce8487919270a17f9fb61186e5a146ee2b67332cb2600fc57d0aaf32111  /usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py
+bdac04466fc0a4ff46f9153b844128672f267d7471f7efc43fc31c911da5cd94  /usr/bin/qmemmand
+e4c5ac91428e20c528ad91cd81a37e61e0471126628b917e27fd2b2a2e4863df  /etc/qubes/qmemman.conf
+0db9458d21fc4b29edf9caa46efe609a72ac35c82327e5faf95577884d8f4142  /usr/lib/systemd/system/qubes-qmemman.service
+-- rpm -V qubes-core-dom0
+.M.......    /var/run/qubes
+rpm -V rc=1
+-- perf2bm units
+0
+0
+-- perf2bm LVs
+0
+-- features
+dom0: 0 entries
+menu-items       qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop
+appmenus-dispvm  1
+preload-dispvm   
+-- services
+active active active active active active active 
+-- avail file
+31356494237
+0
+-- kernel taint (12288 = O + E, from the blkback lane, expected until the next reboot): 12288, up since 2026-12-10 11:31:21
+-- leftover temp files
+ls: cannot access '/tmp/perf2bm*': No such file or directory
+/root/perf2bm-s3br-script.bO4pNv
+# rc=0 end=2026-12-11T00:02:31Z

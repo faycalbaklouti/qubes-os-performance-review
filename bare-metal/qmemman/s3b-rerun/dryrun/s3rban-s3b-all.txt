@@ -1,0 +1,93 @@
+== start states (counted: headroom below the old maximum 660-714 MiB, used swap <= 100 MiB, settled at the cap; --all: every repeat counted)
+  s3b1-1-stock     r1 stock   used 811 swap 69 memavail 739 headroom 689 (guest sampler) valid | reset - | lift 0.022 s via every report (stock) | write 0.441 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-1-stock     r2 stock   used 813 swap 69 memavail 739 headroom 687 (guest sampler) valid | reset - | lift 0.212 s via every report (stock) | write 0.521 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-1-stock     r3 stock   used 815 swap 69 memavail 737 headroom 685 (guest sampler) valid | reset - | lift 0.054 s via every report (stock) | write 0.486 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-1-stock     r4 stock   used 813 swap 69 memavail 739 headroom 687 (guest sampler) valid | reset - | lift 0.127 s via every report (stock) | write 0.439 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-2-patched   r1 patched used 813 swap 69 memavail 739 headroom 687 (guest sampler) valid | reset - | lift 0.303 s via bypass | write 0.847 s | below 0.5 s max 76 MiB | swap-out 205 MiB
+  s3b1-2-patched   r2 patched used 815 swap 97 memavail 764 headroom 685 (guest sampler) valid | reset - | lift 0.296 s via timer | write 0.818 s | below 0.5 s max 171 MiB | swap-out 189 MiB
+  s3b1-2-patched   r3 patched used 815 swap 286 memavail 953 headroom 685 (guest sampler) INVALID: swap 286 MiB over 100 | reset - | lift 0.288 s via bypass | write 0.811 s | below 0.4 s max 117 MiB | swap-out 3 MiB
+  s3b1-2-patched   r4 patched used 814 swap 288 memavail 956 headroom 686 (guest sampler) INVALID: swap 288 MiB over 100 | reset - | lift 0.323 s via urgent | write 0.84 s | below 0.6 s max 195 MiB | swap-out 22 MiB
+  s3b1-3-stock     r1 stock   used 814 swap 311 memavail 978 headroom 686 (guest sampler) INVALID: swap 311 MiB over 100 | reset - | lift 0.073 s via every report (stock) | write 0.496 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-3-stock     r2 stock   used 814 swap 311 memavail 978 headroom 686 (guest sampler) INVALID: swap 311 MiB over 100 | reset - | lift 0.278 s via every report (stock) | write 0.708 s | below 0.1 s max 41 MiB | swap-out 0 MiB
+  s3b1-3-stock     r3 stock   used 814 swap 311 memavail 978 headroom 686 (guest sampler) INVALID: swap 311 MiB over 100 | reset - | lift 0.053 s via every report (stock) | write 0.485 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-3-stock     r4 stock   used 814 swap 311 memavail 978 headroom 686 (guest sampler) INVALID: swap 311 MiB over 100 | reset - | lift 0.073 s via every report (stock) | write 0.394 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b1-4-patched   r1 patched used 816 swap 311 memavail 979 headroom 684 (guest sampler) INVALID: swap 311 MiB over 100 | reset - | lift 0.326 s via bypass | write 0.849 s | below 0.6 s max 193 MiB | swap-out 10 MiB
+  s3b1-4-patched   r2 patched used 814 swap 321 memavail 990 headroom 686 (guest sampler) INVALID: swap 321 MiB over 100 | reset - | lift 0.284 s via bypass | write 0.808 s | below 0.5 s max 174 MiB | swap-out 0 MiB
+  s3b1-4-patched   r3 patched used 814 swap 321 memavail 990 headroom 686 (guest sampler) INVALID: swap 321 MiB over 100 | reset - | lift 0.345 s via urgent | write 0.88 s | below 0.71 s max 223 MiB | swap-out 42 MiB
+  s3b1-4-patched   r4 patched used 815 swap 363 memavail 1031 headroom 685 (guest sampler) INVALID: swap 363 MiB over 100 | reset - | lift 0.265 s via bypass | write 0.804 s | below 0.5 s max 196 MiB | swap-out 0 MiB
+  s3b2-1-patched   r1 patched used 814 swap 363 memavail 1031 headroom 686 (guest sampler) INVALID: swap 363 MiB over 100 | reset - | lift 0.376 s via urgent | write 0.892 s | below 0.6 s max 242 MiB | swap-out 0 MiB
+  s3b2-1-patched   r2 patched used 819 swap 363 memavail 1030 headroom 681 (guest sampler) INVALID: swap 363 MiB over 100 | reset - | lift 0.331 s via urgent | write 0.847 s | below 0.5 s max 161 MiB | swap-out 0 MiB
+  s3b2-1-patched   r3 patched used 816 swap 363 memavail 1029 headroom 684 (guest sampler) INVALID: swap 363 MiB over 100 | reset - | lift 0.378 s via urgent | write 0.896 s | below 0.7 s max 270 MiB | swap-out 2 MiB
+  s3b2-1-patched   r4 patched used 817 swap 365 memavail 1030 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.318 s via bypass | write 0.839 s | below 0.4 s max 143 MiB | swap-out 0 MiB
+  s3b2-2-stock     r1 stock   used 817 swap 365 memavail 1030 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.142 s via every report (stock) | write 0.557 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b2-2-stock     r2 stock   used 817 swap 365 memavail 1030 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.108 s via every report (stock) | write 0.531 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b2-2-stock     r3 stock   used 817 swap 365 memavail 1030 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.181 s via every report (stock) | write 0.595 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b2-2-stock     r4 stock   used 817 swap 365 memavail 1032 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.045 s via every report (stock) | write 0.363 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b2-3-patched   r1 patched used 815 swap 365 memavail 1032 headroom 685 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.307 s via bypass | write 0.828 s | below 0.6 s max 208 MiB | swap-out 0 MiB
+  s3b2-3-patched   r2 patched used 823 swap 365 memavail 1032 headroom 677 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.352 s via urgent | write 0.877 s | below 0.6 s max 175 MiB | swap-out 0 MiB
+  s3b2-3-patched   r3 patched used 821 swap 365 memavail 1031 headroom 679 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.274 s via bypass | write 0.792 s | below 0.4 s max 151 MiB | swap-out 0 MiB
+  s3b2-3-patched   r4 patched used 816 swap 365 memavail 1031 headroom 684 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.293 s via bypass | write 0.809 s | below 0.4 s max 119 MiB | swap-out 0 MiB
+  s3b2-4-stock     r1 stock   used 820 swap 365 memavail 1030 headroom 680 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.098 s via every report (stock) | write 0.514 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b2-4-stock     r2 stock   used 817 swap 365 memavail 1030 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.301 s via every report (stock) | write 0.619 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3b2-4-stock     r3 stock   used 817 swap 365 memavail 1031 headroom 683 (guest sampler) INVALID: swap 365 MiB over 100 | reset - | lift 0.466 s via every report (stock) | write 0.982 s | below 0.5 s max 303 MiB | swap-out 60 MiB
+  s3b2-4-stock     r4 stock   used 825 swap 425 memavail 1091 headroom 675 (guest sampler) INVALID: swap 425 MiB over 100 | reset - | lift 0.068 s via every report (stock) | write 0.499 s | below 0 s max 0 MiB | swap-out 0 MiB
+  s3bR-1-stock     r1 stock   used 817 swap 425 memavail 1091 headroom 683 (guest sampler) INVALID: swap 425 MiB over 100 | reset - | lift 0.15 s via every report (stock) | write 0.672 s | below 1.81 s max 668 MiB | swap-out 475 MiB
+  s3bR-1-stock     r2 stock   used 816 swap 442 memavail 1108 headroom 684 (guest sampler) INVALID: swap 442 MiB over 100 | reset - | lift 0.021 s via every report (stock) | write 0.345 s | below 0.91 s max 382 MiB | swap-out 105 MiB
+  s3bR-1-stock     r3 stock   used 825 swap 442 memavail 1107 headroom 675 (guest sampler) INVALID: swap 442 MiB over 100 | reset - | lift 0.198 s via every report (stock) | write 0.632 s | below 1.91 s max 645 MiB | swap-out 457 MiB
+  s3bR-1-stock     r4 stock   used 825 swap 442 memavail 1107 headroom 675 (guest sampler) INVALID: swap 442 MiB over 100 | reset - | lift 0.261 s via every report (stock) | write 0.693 s | below 2.01 s max 774 MiB | swap-out 448 MiB
+  s3bR-2-patched   r1 patched used 816 swap 443 memavail 1109 headroom 684 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.099 s via urgent | write 0.663 s | below 1.51 s max 626 MiB | swap-out 423 MiB
+  s3bR-2-patched   r2 patched used 818 swap 443 memavail 1109 headroom 682 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.096 s via urgent | write 0.631 s | below 1.51 s max 604 MiB | swap-out 300 MiB
+  s3bR-2-patched   r3 patched used 817 swap 443 memavail 1108 headroom 683 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.038 s via urgent | write 0.592 s | below 1.31 s max 509 MiB | swap-out 282 MiB
+  s3bR-2-patched   r4 patched used 819 swap 443 memavail 1108 headroom 681 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.068 s via urgent | write 0.612 s | below 1.41 s max 528 MiB | swap-out 221 MiB
+  s3bR-3-stock     r1 stock   used 816 swap 443 memavail 1110 headroom 684 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.009 s via every report (stock) | write 0.529 s | below 1.41 s max 642 MiB | swap-out 309 MiB
+  s3bR-3-stock     r2 stock   used 819 swap 443 memavail 1109 headroom 681 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.029 s via every report (stock) | write 0.451 s | below 1.61 s max 667 MiB | swap-out 310 MiB
+  s3bR-3-stock     r3 stock   used 819 swap 443 memavail 1109 headroom 681 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.107 s via every report (stock) | write 0.533 s | below 1.72 s max 736 MiB | swap-out 363 MiB
+  s3bR-3-stock     r4 stock   used 824 swap 443 memavail 1108 headroom 676 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.098 s via every report (stock) | write 0.525 s | below 1.92 s max 692 MiB | swap-out 341 MiB
+  s3bR-4-patched   r1 patched used 817 swap 443 memavail 1108 headroom 683 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.098 s via urgent | write 0.634 s | below 1.61 s max 602 MiB | swap-out 364 MiB
+  s3bR-4-patched   r2 patched used 823 swap 443 memavail 1109 headroom 677 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.007 s via urgent | write 0.528 s | below 1.31 s max 564 MiB | swap-out 249 MiB
+  s3bR-4-patched   r3 patched used 824 swap 443 memavail 1110 headroom 676 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.099 s via urgent | write 0.624 s | below 1.41 s max 565 MiB | swap-out 370 MiB
+  s3bR-4-patched   r4 patched used 820 swap 443 memavail 1108 headroom 680 (guest sampler) INVALID: swap 443 MiB over 100 | reset - | lift 0.007 s via urgent | write 0.544 s | below 1.51 s max 643 MiB | swap-out 348 MiB
+== mode short
+   repeats: 16, not counted: 0
+   stock: 2 runs, 8 repeats, 8 counted, 2 runs with counted repeats; path {'every report (stock)': 8}
+      lift_delay_s           repeats 0.009 / 0.103 / 0.261        run means 0.061 / 0.109 / 0.158
+      write_delay_s          repeats 0.345 / 0.531 / 0.693        run means 0.51 / 0.548 / 0.586
+      grower_below_s         repeats 0.91 / 1.765 / 2.01          run means 1.66 / 1.663 / 1.665
+      grower_below_max_MiB   repeats 382 / 667.5 / 774            run means 617.25 / 650.75 / 684.25
+      grower_pswpout_MiB     repeats 105 / 352.0 / 475            run means 330.75 / 351.0 / 371.25
+      repeats below use      8 of 8
+   patched: 2 runs, 8 repeats, 8 counted, 2 runs with counted repeats; path {'urgent': 8}
+      lift_delay_s           repeats 0.007 / 0.082 / 0.099        run means 0.053 / 0.064 / 0.075
+      write_delay_s          repeats 0.528 / 0.618 / 0.663        run means 0.583 / 0.604 / 0.625
+      grower_below_s         repeats 1.31 / 1.46 / 1.61           run means 1.435 / 1.448 / 1.46
+      grower_below_max_MiB   repeats 509 / 583.5 / 643            run means 566.75 / 580.125 / 593.5
+      grower_pswpout_MiB     repeats 221 / 324.0 / 423            run means 306.5 / 319.625 / 332.75
+      repeats below use      8 of 8
+   fix: no runs
+   stock vs patched, lift_delay_s           run means 0.109 against 0.064, exact permutation p = 0.667 (6 splits)
+   stock vs patched, write_delay_s          run means 0.548 against 0.604, exact permutation p = 0.667 (6 splits)
+   stock vs patched, grower_below_s         run means 1.663 against 1.448, exact permutation p = 0.333 (6 splits)
+   stock vs patched, grower_below_max_MiB   run means 650.750 against 580.125, exact permutation p = 0.333 (6 splits)
+   stock vs patched, grower_pswpout_MiB     run means 351.000 against 319.625, exact permutation p = 0.667 (6 splits)
+== mode start
+   repeats: 32, not counted: 0
+   stock: 4 runs, 16 repeats, 16 counted, 4 runs with counted repeats; path {'every report (stock)': 16}
+      lift_delay_s           repeats 0.022 / 0.103 / 0.466        run means 0.104 / 0.119 / 0.233
+      write_delay_s          repeats 0.363 / 0.506 / 0.982        run means 0.472 / 0.516 / 0.653
+      grower_below_s         repeats 0 / 0.0 / 0.5                run means 0 / 0.013 / 0.125
+      grower_below_max_MiB   repeats 0 / 0.0 / 303                run means 0 / 5.125 / 75.75
+      grower_pswpout_MiB     repeats 0 / 0.0 / 60                 run means 0 / 0.0 / 15
+      repeats below use      2 of 16
+   patched: 4 runs, 16 repeats, 16 counted, 4 runs with counted repeats; path {'bypass': 9, 'timer': 1, 'urgent': 6}
+      lift_delay_s           repeats 0.265 / 0.312 / 0.378        run means 0.302 / 0.306 / 0.351
+      write_delay_s          repeats 0.792 / 0.839 / 0.896        run means 0.827 / 0.832 / 0.869
+      grower_below_s         repeats 0.4 / 0.5 / 0.71             run means 0.5 / 0.525 / 0.578
+      grower_below_max_MiB   repeats 76 / 174.5 / 270             run means 139.75 / 179.875 / 204
+      grower_pswpout_MiB     repeats 0 / 0.0 / 205                run means 0 / 6.75 / 104.75
+      repeats below use      16 of 16
+   fix: no runs
+   stock vs patched, lift_delay_s           run means 0.144 against 0.316, exact permutation p = 0.029 (70 splits)
+   stock vs patched, write_delay_s          run means 0.539 against 0.840, exact permutation p = 0.029 (70 splits)
+   stock vs patched, grower_below_s         run means 0.037 against 0.532, exact permutation p = 0.029 (70 splits)
+   stock vs patched, grower_below_max_MiB   run means 21.500 against 175.875, exact permutation p = 0.029 (70 splits)
+   stock vs patched, grower_pswpout_MiB     run means 3.750 against 29.562, exact permutation p = 0.543 (70 splits)

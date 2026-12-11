@@ -1,0 +1,9 @@
+# 2026-12-10T22:50:26Z d0run s3br-04b-inspect script_sha256=b9541908021457307315389731b4431d426d17efe26459cd2b09181fffe4b52f
+xenstore: used=834 MiB target=1519616 xl_mem=1484
+MemTotal: 1458692 kB MemFree: 628344 kB MemAvailable: 631212 kB Buffers: 5376 kB Cached: 42948 kB Unevictable: 0 kB SwapTotal: 1396728 kB SwapFree: 1396728 kB AnonPages: 523668 kB Shmem: 884 kB Slab: 57012 kB SReclaimable: 16900 kB SUnreclaim: 40112 kB KernelStack: 2976 kB PageTables: 7176 kB Percpu: 1104 kB AnonHugePages: 0 kB 
+zram mm_stat:     4096       79    12288        0 25227264        0     1192        0     1062
+ RSS ELAPSED COMMAND;417576 2727 python3;21296 3291 icon-sender;16024 3292 Xorg;15992 3291 xfsettingsd;14564 3297 systemd;12732 3294 systemd-journal;10188 3292 wireplumber;
+processes: 143
+nr_free_pages 157016 nr_zspages 3 nr_unaccepted 0 nr_anon_pages 130888 nr_file_pages 12255 nr_shmem 221 nr_kernel_stack 2944 nr_page_table_pages 1765 nr_balloon_pages 1721344 
+1519228 6885376 0 
+# rc=0 end=2026-12-10T22:50:28Z

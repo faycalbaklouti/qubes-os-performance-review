@@ -1,0 +1,24 @@
+== daemon log lines inside scored windows, by kind (all four series, 32 repeats per arm)
+stock   {'Xen free too small to satisfy assignments': 203, 'domain below pref, allowing balance': 14, 'domain still holds more than assigned': 8} | whole-run lines with the word Traceback or ERROR: 0
+patched {'domain still holds more than assigned': 66, 'domain below pref, allowing balance': 25, 'Xen free too small to satisfy assignments': 5} | whole-run lines with the word Traceback or ERROR: 0
+fix     {'domain still holds more than assigned': 19, 'Xen free too small to satisfy assignments': 1} | whole-run lines with the word Traceback or ERROR: 0
+
+== NetworkManager DHCP retries in dom0 (every 45 s) inside scored windows: per arm, and those within 1.5 s after a raise
+stock   22, within 1.5 s after a raise: 0
+patched 20, within 1.5 s after a raise: 2
+fix     21, within 1.5 s after a raise: 0
+
+== whose report was the first after the raise (recorder)
+stock   {'another qube': 17, 'the grower': 15}
+patched {'the grower': 22, 'another qube': 10}
+fix     {'the grower': 23, 'another qube': 9}
+
+== after the target write: time until the allocation is 256 MiB higher, and the rise rate after that (GiB/s)
+stock   time s 0.121 / 0.196 / 0.348 | rate GiB/s 1.73 / 2.02 / 2.32 | n 32
+patched time s 0.23 / 0.298 / 0.482 | rate GiB/s 1.62 / 2.83 / 3.15 | n 32
+fix     time s 0.156 / 0.324 / 0.468 | rate GiB/s 1.88 / 2.52 / 2.92 | n 32
+
+== largest used swap inside the scored window (guest sampler, 1 s): repeats above the 340 MiB zram device
+stock   MiB 0.0 / 6.0 / 272.0 | above 340 MiB: 0 of 32
+patched MiB 204.0 / 350.0 / 523.0 | above 340 MiB: 20 of 32
+fix     MiB 0.0 / 96.0 / 225.0 | above 340 MiB: 0 of 32

@@ -1,0 +1,7 @@
+states 200000, seed 20261211 | versions: ['c2', 'v3', 'v4']
+outcomes (c2, v3, v4): {'applied / applied / applied': 154666, 'not applied / not applied / not applied': 25409, 'not applied / applied / applied': 10794, 'error / error / error': 9131}
+states with a maximum above the recorded one: 153249 (a paused domain among them: 22018) | states in which the applied request gives a domain more than its recorded maximum: 99717 | requests above a domain's current maximum: 2732
+c2 against v3: states with any difference (applied or not, the request, the deferred time, the balance time, the recorded maxima): 165460
+c2 against v4: states with any difference (applied or not, the request, the deferred time, the balance time, the recorded maxima): 165460
+v3 against v4: states with any difference (applied or not, the request, the deferred time, the balance time, the recorded maxima): 0
+errors: {'c2': 9131, 'v3': 9131, 'v4': 9131}

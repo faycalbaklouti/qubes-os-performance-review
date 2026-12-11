@@ -1,0 +1,2 @@
+#!/bin/bash
+echo "swapon $*" >> "./s3b-rerun/dryrun/act-mock/swapcalls.log"
