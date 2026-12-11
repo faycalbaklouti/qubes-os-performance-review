@@ -57,8 +57,8 @@ On #707 and #709 `codecov/project` is red (-0.40%) although neither PR adds meas
 not affected); #701, another author's PR on the same base, shows the same -0.40%.
 
 Earlier PRs from the same review line, still open: QubesOS/qubes-core-qrexec#257, QubesOS/qubes-core-agent-linux#706,
-QubesOS/qubes-vmm-xen#224 (CI green; the libxenvchan fix in it is not on xen-devel: Xen needs the author's real
-name in `Signed-off-by`, and the account contributes anonymously). Withdrawn on 2026-12-09:
+QubesOS/qubes-vmm-xen#224 (CI green; its libxenvchan fix went to xen-devel on 2026-12-11 as an anonymous RFC
+without `Signed-off-by`, [message](https://lore.kernel.org/all/179697601127.1478221.11641778781224378619@proton.me/)). Withdrawn on 2026-12-09:
 QubesOS/qubes-core-qrexec#258 (maintainers ran the openQA qrexec perf test; on real hardware the exec data tests got
 slower, so it cannot become ready for review).
 
@@ -107,7 +107,7 @@ status" above.
 
 | Repo | Patch | Status / what is missing |
 |---|---|---|
-| Linux (dom0) | series `patches/platform-linux-xen-blkback-series-v3-1of2-halted-ring-freezable.patch` + `...-2of2-idle-wakeups.patch` (tag `blkback-series-v3`) | 2/2: idle blkback rings wake 0×/s instead of 10×/s (W=1 -Werror clean; lab two-qube tests pass — v2: hostile frontend, resize, freezer; v3: I/O, grant release within 100 ms of expiry as stock, idle). 1/2: a ring halted by a bogus request index no longer blocks the freezer (lab, qube as backend: stock `pm_test=freezer` EBUSY after 20 s; patched rc=0, ring stays halted). Bare metal, dom0 as backend ([`bare-metal/blkback/`](bare-metal/blkback/RESULTS.md)): idle wake-ups per ring 9.62 → 0.020/s (80 rings, 17 qubes) plus about 10/s for the shared resize poll; all functional tests pass; 1/2's freezer failure reproduced with the stock module and fixed. A send kit for the Linux lists is ready (patch 1's `Fixes:` names a6e7af1288ee; refreshed on mainline on 2026-12-11, applies and compiles at W=1); as the account contributes anonymously, the author can send it only as an RFC without Signed-off-by. Not tested: real S3, KASAN/lockdep, a run on mainline or 7.3.x. |
+| Linux (dom0) | series `patches/platform-linux-xen-blkback-series-v3-1of2-halted-ring-freezable.patch` + `...-2of2-idle-wakeups.patch` (tag `blkback-series-v3`) | 2/2: idle blkback rings wake 0×/s instead of 10×/s (W=1 -Werror clean; lab two-qube tests pass — v2: hostile frontend, resize, freezer; v3: I/O, grant release within 100 ms of expiry as stock, idle). 1/2: a ring halted by a bogus request index no longer blocks the freezer (lab, qube as backend: stock `pm_test=freezer` EBUSY after 20 s; patched rc=0, ring stays halted). Bare metal, dom0 as backend ([`bare-metal/blkback/`](bare-metal/blkback/RESULTS.md)): idle wake-ups per ring 9.62 → 0.020/s (80 rings, 17 qubes) plus about 10/s for the shared resize poll; all functional tests pass; 1/2's freezer failure reproduced with the stock module and fixed. Sent to the Linux block and Xen lists on 2026-12-11 as an anonymous RFC without Signed-off-by ([thread](https://lore.kernel.org/all/179697602708.1478284.8174483922264450108@proton.me/T/)); patch 1's `Fixes:` names a6e7af1288ee, and the series applies to mainline and compiles there at W=1. Not tested: real S3, KASAN/lockdep, a run on mainline or 7.3.x. |
 | qubes-linux-kernel / qubes-vmm-xen-stubdom-linux | `patches/qubes-linux-kernel/0001-Skip-PIT-based...`, `patches/qubes-vmm-xen-stubdom-linux/...`, `patches/linux/v*/` | removes ~67 ms PIT calibration per PVH boot (+ stubdomain); applies (dry run) to 7.3.7 / 6.18.62 / 6.6.44; never built or booted. |
 
 | qubes-gui-agent-linux | `audio/patches/qubes-gui-agent-linux/0001-pipewire-rate-limit...` | xrun log rate limit; tested 1000 → 1; add expiry test + reset on stream pause. |

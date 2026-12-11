@@ -71,13 +71,13 @@ See [`PATCHES-INDEX.md`](PATCHES-INDEX.md) for every patch, its tests, review ve
    and the fork-server change are done on bare metal, including a rerun of fix 1's raised-maximum case with its
    fix. Not run there: laptops, suspend, PCI qubes and the other patches.
 2. blkback: tested on bare metal with dom0 as backend and 80 rings ([`bare-metal/blkback/`](bare-metal/blkback/RESULTS.md)); still open: a real S3 suspend,
-   a lockdep/KASAN kernel and a run on mainline or 7.3.x. The series applies to mainline and compiles there at W=1
-   (2026-12-11). The account contributes anonymously, so the series can go to the Linux lists only as an RFC
-   without Signed-off-by, sent by the author.
+   a lockdep/KASAN kernel and a run on mainline or 7.3.x. The series applies to mainline and compiles there at W=1.
+   It went to the Linux block and Xen lists on 2026-12-11 as an anonymous RFC without Signed-off-by
+   ([thread](https://lore.kernel.org/all/179697602708.1478284.8174483922264450108@proton.me/T/)), for a maintainer to take over.
 3. Fork-server-early change: tested on bare metal and dropped (no earlier first window on 4.3; `main` not tested).
 4. Kernel calibration one-liner: build and boot.
-5. The libxenvchan fix of QubesOS/qubes-vmm-xen#224 is not on xen-devel: Xen needs the author's real name in
-   `Signed-off-by`, and the account contributes anonymously.
+5. The libxenvchan fix of QubesOS/qubes-vmm-xen#224 went to xen-devel on 2026-12-11 as an anonymous RFC without
+   `Signed-off-by` ([message](https://lore.kernel.org/all/179697601127.1478221.11641778781224378619@proton.me/)), for a maintainer to take over.
    Upstream PR texts keep the evidence tiers exactly as stated here.
 
 From 2026-12-09 to 2026-12-11 sixteen PRs went upstream with signed commits. The memory-balancing change
