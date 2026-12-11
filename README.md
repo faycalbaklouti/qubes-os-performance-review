@@ -73,7 +73,7 @@ See [`PATCHES-INDEX.md`](PATCHES-INDEX.md) for every patch, its tests, review ve
 2. blkback: tested on bare metal with dom0 as backend and 80 rings ([`bare-metal/blkback/`](bare-metal/blkback/RESULTS.md)); still open: a real S3 suspend,
    a lockdep/KASAN kernel and a run on mainline or 7.3.x. The series applies to mainline and compiles there at W=1.
    It went to the Linux block and Xen lists on 2026-12-11 as an anonymous RFC without Signed-off-by
-   ([thread](https://lore.kernel.org/all/179697602708.1478284.8174483922264450108@proton.me/T/)), for a maintainer to take over. The mail provider held back the cover letter, which is in
+   ([thread](https://lore.kernel.org/all/179697602708.1478284.8174483922264450108@proton.me/T/)), for a maintainer to take over. The mail provider held back the cover letter; its text reached xen-devel later as a reply in the thread and is in
    [`patches/platform-linux-xen-blkback-series-v3-0of2-cover-letter.txt`](patches/platform-linux-xen-blkback-series-v3-0of2-cover-letter.txt). Roger Pau Monné replied that they can't take a patch without a Signed-off-by.
 3. Fork-server-early change: tested on bare metal and dropped (no earlier first window on 4.3; `main` not tested).
 4. Kernel calibration one-liner: build and boot.
