@@ -1,0 +1,88 @@
+[14:33:27] === core-admin-client#540 e2e; lock held by pid 1306854
+[14:33:27] boot_id: 2b9452b8-8c8e-474c-81a2-e988c10e27da; hostname: dom0
+[14:33:27] KSM in dom0: run=0 pages_shared=0 full_scans=0; Xen: 4.19.6; dom0 6.18.64-1.qubes.fc41.x86_64; Qubes release 4.3.2 (R4.3);  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+[14:33:27] packages: qubes-core-dom0-4.3.53-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-desktop-linux-common-4.3.1-1.fc41.noarch qubes-menus-4.3.1-1.fc41.noarch qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 
+[14:33:27] running domains: 10; load: 0.28 0.75 0.79
+[14:33:33] template rpm: 1592163907 bytes, sha256 39da8f836e1ee0766c6ad45622abf0fdb5a1f5e1475f30ff89081d1fbcd8ac8d;  digests signatures OK
+[14:33:33] rpm -Uvh --nodeps /root/e2e/PX2/rpms/px2base1007/qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch.rpm /root/e2e/PX2/rpms/px2base540/python3-qubesadmin-4.4.3-1.px2base540.fc41.noarch.rpm /root/e2e/PX2/rpms/px2base540/qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch.rpm
+basename: unrecognized option '--nodeps'
+Try 'basename --help' for more information.
+Cleaning up / removing...
+qubes-core-admin-client-4.3.36-1.fc41 ########################################
+python3-qubesadmin-4.3.36-1.fc41      ########################################
+qubes-core-dom0-4.3.53-1.fc41         ########################################
+[14:33:37] dmsetup: no suspended devices
+[14:33:38] dmsetup: no suspended devices
+[14:33:38] qubesd=active qmemman=active
+[14:33:38] ##### ARM before: px2base540 (qubes-core-admin-client 9bd168a0688eb48ff711a45994b393adcb1d9945 9bd168a0688eb48ff711a45994b393adcb1d9945)
+[14:33:38] [before] now: qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch python3-qubesadmin-4.4.3-1.px2base540.fc41.noarch qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch 
+      1db0058226f6f4828a79cc2118e3fd324b7d72ad211c37e7680d59df10ead02b /usr/lib/python3.13/site-packages/qubesadmin/tests/tools/qvm_template.py
+      09c8a3940ecd83cc713ab9a0df20cdafd6e08f345b53a1c22a4965872956446a /usr/lib/python3.13/site-packages/qubesadmin/tests/tools/qvm_template_postprocess.py
+      d0c265549cfdf4dff726918010ad31fe6ecc3ce4f58f3e57c22a9436986b69ee /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+      a5b94433749b05ed4b61b2766470377612c1c6eaba9193130209dda54287c580 /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+      Installing template 'e2e-px2-d13x'...
+      e2e-px2-d13x: Importing data
+[14:37:44] [before] qvm-template install exit=0; 246.30 s wall; qvm-template and children: 285.71 s user + 117.00 s sys
+[14:37:44] [before] rpm2archive and tar calls (PATH shim, CPU per process):
+      rpm2archive user=77.94 sys=0.80 wall=81.12 exit=0 | /usr/bin/rpm2archive -
+      tar user=30.90 sys=12.08 wall=81.12 exit=0 | /usr/bin/tar xz -C /var/tmp/tmpwjwv9b8q ./var/lib/qubes/vm-templates/debian-13-xfce/ --exclude=root.img.part.?[!0] --exclude=root.img.part.[!0]0
+      Command exited with non-zero status 2
+      tar user=0.00 sys=0.00 wall=0.01 exit=2 | /usr/bin/tar tvf /var/tmp/tmpwjwv9b8q/var/lib/qubes/vm-templates/debian-13-xfce/root.img.part.00
+      rpm2archive user=78.67 sys=0.86 wall=138.02 exit=0 | /usr/bin/rpm2archive -
+      tar user=31.46 sys=13.15 wall=138.02 exit=0 | /usr/bin/tar xzSOf - --wildcards */root.img.part.*
+      tar user=31.41 sys=44.74 wall=138.02 exit=0 | /usr/bin/tar xSOf -
+[14:37:44] [before] CPU of rpm2archive + tar: 322.0 s (user 250.4 + sys 71.6)
+[14:37:44] [before] template: e2e-px2-d13x|TemplateVM|Halted|-; features qrexec=1
+[14:38:05] [before] root volume qubes_dom0/vm-e2e-px2-d13x-root: sha256 6c2ef5142c5ac016de9dd53ff96344eeaff17006cb72dd895fe1b8c3d540f1b9
+[14:38:19] [before] start + qvm-run: rc=0 'e2e-px2-d13x debian 13.7' (13.8 s)
+[14:38:22] [before] shutdown: Halted
+[14:38:22] [before] qvm-template remove exit=2; exists now: qvm-check: e2e-px2-d13x: exists
+[14:38:28] ##### ARM before done
+[14:38:28] ##### ARM after: px2pr540 (qubes-core-admin-client acd747bd6d81476fd20a16b6a8fea409363ffb0e acd747bd6d81476fd20a16b6a8fea409363ffb0e)
+[14:38:28] rpm -Uvh --nodeps /root/e2e/PX2/rpms/px2pr540/python3-qubesadmin-4.4.3-1.px2pr540.fc41.noarch.rpm /root/e2e/PX2/rpms/px2pr540/qubes-core-admin-client-4.4.3-1.px2pr540.fc41.noarch.rpm
+basename: unrecognized option '--nodeps'
+Try 'basename --help' for more information.
+qubes-core-admin-client-4.4.3-1.px2pr5########################################
+Cleaning up / removing...
+qubes-core-admin-client-4.4.3-1.px2bas########################################
+python3-qubesadmin-4.4.3-1.px2base540.########################################
+[14:38:29] [after] now: qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch python3-qubesadmin-4.4.3-1.px2pr540.fc41.noarch qubes-core-admin-client-4.4.3-1.px2pr540.fc41.noarch 
+      5ce39002160f0a987fb53ce7d81c0d7e393bc5d9b3e931baca25b4e450ad1e53 /usr/lib/python3.13/site-packages/qubesadmin/tests/tools/qvm_template.py
+      e97e604e15759e842f80d3d079153b3335d8fb4437e8878d4f6adf81f21520fa /usr/lib/python3.13/site-packages/qubesadmin/tests/tools/qvm_template_postprocess.py
+      087d4a60930b1486aefc980552ed1f0a244d0a0abfaff04168251bdd1b0417af /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+      92d13490047947ec62f7ffe7441bad68ee7348553f402cede39a6a0670ea24b0 /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+      Installing template 'e2e-px2-d13x'...
+      e2e-px2-d13x: Importing data
+[14:40:21] [after] qvm-template install exit=0; 112.71 s wall; qvm-template and children: 80.14 s user + 100.10 s sys
+[14:40:21] [after] rpm2archive and tar calls (PATH shim, CPU per process):
+      tar user=0.55 sys=1.71 wall=7.08 exit=0 | /usr/bin/tar x -C /var/tmp/tmpr71mrpnu ./var/lib/qubes/vm-templates/debian-13-xfce/ --exclude=root.img.part.?[!0] --exclude=root.img.part.[!0]0
+      rpm2archive user=5.24 sys=1.37 wall=7.09 exit=0 | /usr/bin/rpm2archive -n -
+      Command exited with non-zero status 2
+      tar user=0.00 sys=0.00 wall=0.00 exit=2 | /usr/bin/tar tvf /var/tmp/tmpr71mrpnu/var/lib/qubes/vm-templates/debian-13-xfce/root.img.part.00
+      tar user=1.05 sys=4.39 wall=78.51 exit=0 | /usr/bin/tar xSOf - --wildcards */root.img.part.*
+      tar user=31.30 sys=44.40 wall=78.51 exit=0 | /usr/bin/tar xSOf -
+      rpm2archive user=5.79 sys=2.51 wall=78.51 exit=0 | /usr/bin/rpm2archive -n -
+[14:40:21] [after] CPU of rpm2archive + tar: 98.3 s (user 43.9 + sys 54.4)
+[14:40:21] [after] template: e2e-px2-d13x|TemplateVM|Halted|-; features qrexec=1
+[14:40:42] [after] root volume qubes_dom0/vm-e2e-px2-d13x-root: sha256 0cb7c64341a0c7105560b4c020fce63b17a17770e18a4fb0ad6a85c56accafa0
+[14:40:56] [after] start + qvm-run: rc=0 'e2e-px2-d13x debian 13.7' (13.9 s)
+[14:41:00] [after] shutdown: Halted
+[14:41:00] [after] qvm-template remove exit=2; exists now: qvm-check: e2e-px2-d13x: exists
+[14:41:06] ##### ARM after done
+[14:41:06] --- restore stock packages (trap)
+[14:41:06] rpm -Uvh --nodeps /root/e2e/L1/pkgs/stock/python3-qubesadmin-4.3.36-1.fc41.noarch.rpm /root/e2e/L1/pkgs/stock/qubes-core-admin-client-4.3.36-1.fc41.noarch.rpm /root/e2e/L1/pkgs/stock/qubes-core-dom0-4.3.53-1.fc41.noarch.rpm
+basename: unrecognized option '--nodeps'
+Try 'basename --help' for more information.
+Cleaning up / removing...
+qubes-core-admin-client-4.4.3-1.px2pr5########################################
+python3-qubesadmin-4.4.3-1.px2pr540.fc########################################
+qubes-core-dom0-4.4.1-1.px2base1007.fc########################################
+[14:41:11] dmsetup: no suspended devices
+[14:41:13] dmsetup: no suspended devices
+[14:41:13] qubesd=active qmemman=active
+[14:41:13] rpm -V qubes-core-dom0 python3-qubesadmin qubes-core-admin-client: clean (only the pre-existing /var/run/qubes mode note)
+[14:41:13] dependency check (rpm -U --test --replacepkgs of the stock packages, no --nodeps): (empty = no dependency problems)
+[14:41:13] boot_id: 2b9452b8-8c8e-474c-81a2-e988c10e27da; hostname: dom0
+[14:41:13] KSM in dom0: run=0 pages_shared=0 full_scans=0; Xen: 4.19.6; dom0 6.18.64-1.qubes.fc41.x86_64; Qubes release 4.3.2 (R4.3);  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+[14:41:13] packages: qubes-core-dom0-4.3.53-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-desktop-linux-common-4.3.1-1.fc41.noarch qubes-menus-4.3.1-1.fc41.noarch qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 
+[14:41:13] running domains: 10; load: 1.32 1.34 1.09

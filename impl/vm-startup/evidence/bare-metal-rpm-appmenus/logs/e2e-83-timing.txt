@@ -1,0 +1,3 @@
+qvm-run -p --dispvm=e2e-px2-dvm -- hostname (start, run, shutdown), seconds, 8 runs per arm after one warm-up
+before  (main 992d022c) median 9.405 min 9.28 max 10.37 all [10.37, 9.53, 9.42, 9.36, 9.34, 9.52, 9.28, 9.39]
+after   (PR 9428ee94) median 9.155 min 8.86 max 11.34 all [9.25, 8.86, 9.24, 9.01, 9.11, 9.2, 11.34, 9.0]

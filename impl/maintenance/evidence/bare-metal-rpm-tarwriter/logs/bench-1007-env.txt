@@ -1,0 +1,13 @@
+# start 2026-12-12T12:34:17Z
+# host:  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz; dom0 vcpus=6; dom0 kernel 6.18.64-1.qubes.fc41.x86_64; xen 4.19.6; Python 3.13.9; Qubes release 4.3.2 (R4.3)
+# KSM in dom0: run=0 pages_shared=0 full_scans=0
+# stock (main e27c86b6)   404d7f77a6586c0f3a621c0ee460a3c4b3a4957423e29bcc5038e8f4aead1e22  /root/e2e/PX2/trees/px2base1007/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+# patched (PR 5ba01b24)   6d653d80ece04d767a83db33e29c9ecc736517c3ac7416b524ad1b0c2a24f780  /root/e2e/PX2/trees/px2pr1007/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+# running domains: 17; uptime:  12:34:17 up 2 days,  1:02, 23 users,  load average: 1.31, 1.67, 1.71
+# image /dev/qubes_dom0/vm-fedora-44-xfce-root size=21474836480
+# image /dev/qubes_dom0/vm-e2e-px2-empty-private size=21474836480
+# image /var/tmp/e2e-px2/rand2g.img size=2147483648
+# image /var/tmp/e2e-px2/worst1g.img size=1073561600
+# KSM in dom0 at end: run=0 pages_shared=0
+# end 2026-12-12T12:39:53Z; running domains: 16; uptime:  12:39:53 up 2 days,  1:08, 23 users,  load average: 1.67, 2.10, 1.95
+DONE

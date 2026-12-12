@@ -1,0 +1,299 @@
+warning: line 47: It's not recommended to have unversioned Obsoletes: Obsoletes: redhat-menus
+Building target platforms: noarch
+Building for target noarch
+warning: line 47: It's not recommended to have unversioned Obsoletes: Obsoletes: redhat-menus
+warning: %source_date_epoch_from_changelog is set, but %changelog has no entries to take a date from
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.AkXh5J
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.yCm4NY
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ cd /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ rm -rf qubes-desktop-linux-common-4.4.0
++ /usr/lib/rpm/rpmuncompress -x /root/rpmbuild/SOURCES/qubes-desktop-linux-common-4.4.0.tar.gz
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd qubes-desktop-linux-common-4.4.0
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.3lsVnB
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-desktop-linux-common-4.4.0
++ make PYTHON=/usr/bin/python3
+/usr/bin/python3 setup.py build
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/qubesappmenus
+copying qubesappmenus/__init__.py -> build/lib/qubesappmenus
+copying qubesappmenus/tests_integ.py -> build/lib/qubesappmenus
+copying qubesappmenus/receive.py -> build/lib/qubesappmenus
+copying qubesappmenus/tests.py -> build/lib/qubesappmenus
+creating build/lib/qubesappmenusext
+copying qubesappmenusext/__init__.py -> build/lib/qubesappmenusext
+creating build/lib/qubesappmenus/test-data
+copying qubesappmenus/test-data/xterm.desktop -> build/lib/qubesappmenus/test-data
+copying qubesappmenus/test-data/appmenus.input -> build/lib/qubesappmenus/test-data
+copying qubesappmenus/test-data/evince.desktop -> build/lib/qubesappmenus/test-data
+copying qubesappmenus/test-data/xterm.desktop.template -> build/lib/qubesappmenus/test-data
+copying qubesappmenus/test-data/evince.desktop.template -> build/lib/qubesappmenus/test-data
+copying qubesappmenus/qubes-dispvm.directory.template -> build/lib/qubesappmenus
+copying qubesappmenus/qubes-start.desktop.template -> build/lib/qubesappmenus
+copying qubesappmenus/qubes-templatevm.directory.template -> build/lib/qubesappmenus
+copying qubesappmenus/qubes-vm-settings.desktop.template -> build/lib/qubesappmenus
+copying qubesappmenus/qubes-vm.directory.template -> build/lib/qubesappmenus
+copying qubesappmenus/qubes-servicevm.directory.template -> build/lib/qubesappmenus
+copying qubesappmenus/qubes-templatedispvm.directory.template -> build/lib/qubesappmenus
++ make -C doc manpages PYTHON=/usr/bin/python3
+make: Entering directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/doc'
+pandoc -s -f rst -t man tools/qvm-appmenus.rst > tools/qvm-appmenus.1
+gzip -f tools/qvm-appmenus.1
+pandoc -s -f rst -t man tools/qvm-xkill.rst > tools/qvm-xkill.1
+gzip -f tools/qvm-xkill.1
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/doc'
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.xyMosZ
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ '[' /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT '!=' / ']'
++ rm -rf /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT
+++ dirname /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT
++ mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ mkdir /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-desktop-linux-common-4.4.0
++ make DESTDIR=/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT MANDIR=/usr/share/man PYTHON=/usr/bin/python3 install
+## Tools
+install -D -m755 tools/qvm-xkill /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/bin/qvm-xkill
+### Icons
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/qubes/icons
+for icon in icons/*.png; do \
+	gm convert -resize 48 $icon /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/qubes/$icon; \
+done
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/icons/hicolor/scalable/apps
+cp icons/*.svg /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/icons/hicolor/scalable/apps/
+### Appmenus
+# force /usr/bin before /bin to have /usr/bin/python instead of /bin/python
+PATH="/usr/bin:$PATH" /usr/bin/python3 setup.py install  -O1 --skip-build --root /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT
+running install
+/usr/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:66: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        Follow the current Python packaging guidelines when building
+        Python RPM packages.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html
+        and https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/ for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+running install_lib
+creating /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib
+creating /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13
+creating /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages
+creating /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/__init__.py -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/qubes-dispvm.directory.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/qubes-start.desktop.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/tests_integ.py -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/receive.py -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/qubes-templatevm.directory.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/qubes-vm-settings.desktop.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/qubes-vm.directory.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/qubes-servicevm.directory.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+copying build/lib/qubesappmenus/tests.py -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+creating /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/test-data
+copying build/lib/qubesappmenus/test-data/xterm.desktop -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/test-data
+copying build/lib/qubesappmenus/test-data/appmenus.input -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/test-data
+copying build/lib/qubesappmenus/test-data/evince.desktop -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/test-data
+copying build/lib/qubesappmenus/test-data/xterm.desktop.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/test-data
+copying build/lib/qubesappmenus/test-data/evince.desktop.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/test-data
+copying build/lib/qubesappmenus/qubes-templatedispvm.directory.template -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus
+creating /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenusext
+copying build/lib/qubesappmenusext/__init__.py -> /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenusext
+byte-compiling /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/tests_integ.py to tests_integ.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/receive.py to receive.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/tests.py to tests.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py to __init__.cpython-313.pyc
+writing byte-compilation script '/tmp/tmpj5wv31y0.py'
+/usr/bin/python3 /tmp/tmpj5wv31y0.py
+removing /tmp/tmpj5wv31y0.py
+running install_egg_info
+running egg_info
+creating qubesdesktop.egg-info
+writing qubesdesktop.egg-info/PKG-INFO
+writing dependency_links to qubesdesktop.egg-info/dependency_links.txt
+writing entry points to qubesdesktop.egg-info/entry_points.txt
+writing top-level names to qubesdesktop.egg-info/top_level.txt
+writing manifest file 'qubesdesktop.egg-info/SOURCES.txt'
+reading manifest file 'qubesdesktop.egg-info/SOURCES.txt'
+writing manifest file 'qubesdesktop.egg-info/SOURCES.txt'
+Copying qubesdesktop.egg-info to /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesdesktop-4.4.0-py3.13.egg-info
+running install_scripts
+Installing qvm-appmenus script to /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/bin
+Installing qvm-sync-appmenus script to /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/bin
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/qubes-rpc/policy
+install -m 0755 qubesappmenus/qubes.SyncAppMenus /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/qubes-rpc/
+install -m 0755 qubesappmenus/qubes.UpdateAppMenusFor /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/qubes-rpc/
+install -m 0755 qubesappmenus/qubes.RemoveAppMenusFor /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/qubes-rpc/
+make -C qubes-menus install
+make[1]: Entering directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/qubes-menus'
+install -d /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus
+install -m 644 menus/*.menu /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus/
+install -d /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/desktop-directories
+install -m 644 directory-files/*.directory /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/desktop-directories/
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus/applications-merged ||:
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus/preferences-merged ||:
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus/preferences-post-merged ||:
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus/settings-merged ||:
+# create the settings-merged to prevent gamin from looking for it
+# in a loop
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/etc/xdg/menus/settings-merged ||:
+make[1]: Leaving directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/qubes-menus'
++ make -C doc DESTDIR=/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT MANDIR=/usr/share/man PYTHON=/usr/bin/python3 install
+make: Entering directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/doc'
+mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/man/man1
+install -m644 tools/qvm-appmenus.1.gz tools/qvm-xkill.1.gz /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/man/man1
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/doc'
++ make -C wayland-config DESTDIR=/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT install
+make: Entering directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/wayland-config'
+install -D -m0644 lightdm-10-qubes-wayland-off.conf \
+	/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/lightdm/lightdm.conf.d/10-qubes-wayland-off.conf
+install -D -m0644 lightdm-15-qubes-wayland-on.conf \
+	/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/lightdm/lightdm.conf.d/15-qubes-wayland-on.conf
+install -D -m0644 sddm-10-qubes-wayland-off.conf \
+	/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/sddm/sddm.conf.d/10-qubes-wayland-off.conf
+install -D -m0644 sddm-15-qubes-wayland-on.conf \
+	/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/sddm/sddm.conf.d/15-qubes-wayland-on.conf
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/wayland-config'
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/brp-strip /usr/bin/strip
++ /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
+mangling shebang in /etc/qubes-rpc/qubes.SyncAppMenus from /bin/sh to #!/usr/bin/sh
+mangling shebang in /etc/qubes-rpc/qubes.RemoveAppMenusFor from /bin/sh to #!/usr/bin/sh
+mangling shebang in /etc/qubes-rpc/qubes.UpdateAppMenusFor from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/bin/qvm-xkill from /bin/sh to #!/usr/bin/sh
++ /usr/lib/rpm/brp-remove-la-files
++ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16
+Bytecompiling .py files below /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13 using python3.13
+Not clamping source mtimes, $SOURCE_DATE_EPOCH not set
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-determinism --brp -j16 /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/tests.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/tests.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/receive.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/tests_integ.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/tests_integ.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesappmenus/__pycache__/receive.cpython-313.pyc: replacing with normalized version
+Scanned 35 directories and 98 files,
+               processed 9 inodes,
+               9 modified (8 replaced + 1 rewritten),
+               0 unsupported format, 0 errors
+Processing files: qubes-desktop-linux-common-4.4.0-1.px2pr83.fc41.noarch
+Provides: python3.13dist(qubesdesktop) = 4.4 python3dist(qubesdesktop) = 4.4 qubes-desktop-linux-common = 4.4.0-1.px2pr83.fc41
+Requires(interp): /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): /bin/sh
+Requires(preun): /bin/sh
+Requires: /usr/bin/python3 /usr/bin/sh python(abi) = 3.13
+Processing files: qubes-menus-4.4.0-1.px2pr83.fc41.noarch
+Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.wqVghs
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ cd qubes-desktop-linux-common-4.4.0
++ DOCDIR=/root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/doc/qubes-menus
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export DOCDIR
++ /usr/bin/mkdir -p /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/doc/qubes-menus
++ cp -pr /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/qubes-desktop-linux-common-4.4.0/qubes-menus/README /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT/usr/share/doc/qubes-menus
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Provides: config(qubes-menus) = 4.4.0-1.px2pr83.fc41 qubes-menus = 4.4.0-1.px2pr83.fc41 redhat-menus
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(post): desktop-file-utils >= 0.9
+Requires(postun): desktop-file-utils >= 0.9
+Conflicts: evolution <= 2.4.1-5 nautilus <= 2.0.3-1 redhat-artwork < 0.35
+Obsoletes: redhat-menus
+Processing files: qubes-desktop-linux-common-wayland-4.4.0-1.px2pr83.fc41.noarch
+Provides: qubes-desktop-linux-common-wayland = 4.4.0-1.px2pr83.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build/BUILDROOT
+Wrote: /root/rpmbuild/RPMS/noarch/qubes-desktop-linux-common-wayland-4.4.0-1.px2pr83.fc41.noarch.rpm
+Wrote: /root/rpmbuild/RPMS/noarch/qubes-desktop-linux-common-4.4.0-1.px2pr83.fc41.noarch.rpm
+Wrote: /root/rpmbuild/RPMS/noarch/qubes-menus-4.4.0-1.px2pr83.fc41.noarch.rpm
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.0a5Wcr
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ test -d /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ rm -rf /root/rpmbuild/BUILD/qubes-desktop-linux-common-4.4.0-build
++ RPM_EC=0
+++ jobs -p
++ exit 0
+
+RPM build warnings:
+    line 47: It's not recommended to have unversioned Obsoletes: Obsoletes: redhat-menus
+    line 47: It's not recommended to have unversioned Obsoletes: Obsoletes: redhat-menus
+    %source_date_epoch_from_changelog is set, but %changelog has no entries to take a date from

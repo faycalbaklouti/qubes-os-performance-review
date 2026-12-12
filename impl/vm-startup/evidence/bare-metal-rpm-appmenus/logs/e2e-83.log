@@ -1,0 +1,64 @@
+[13:30:35] === desktop-linux-common#83 e2e; lock held by pid 1215169
+[13:30:35] KSM in dom0: run=0 pages_shared=0 full_scans=0; Xen: 4.19.6; dom0 6.18.64-1.qubes.fc41.x86_64; Qubes release 4.3.2 (R4.3);  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+[13:30:35] packages: qubes-core-dom0-4.3.53-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-desktop-linux-common-4.3.1-1.fc41.noarch qubes-menus-4.3.1-1.fc41.noarch qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 
+[13:30:35] running domains: 11; load: 0.73 1.05 1.66
+[13:30:35] e2e-px2-dvm: template_for_dispvms=True template=fedora-44-xfce memory=400 maxmem=4000 guivm=dom0; menu-items='qubes-run-terminal.desktop thunar.desktop org.mozilla.firefox.desktop xfce-settings-manager.desktop'
+[13:30:35] ##### ARM before: px2base83 (qubes-desktop-linux-common 992d022cd39bc4523d67d62d52f2f4374b6ff0e1 992d022cd39bc4523d67d62d52f2f4374b6ff0e1)
+[13:30:35] rpm -Uvh /root/e2e/PX2/rpms/px2base83/qubes-desktop-linux-common-4.4.0-1.px2base83.fc41.noarch.rpm /root/e2e/PX2/rpms/px2base83/qubes-menus-4.4.0-1.px2base83.fc41.noarch.rpm
+qubes-desktop-linux-common-4.4.0-1.px2########################################
+Cleaning up / removing...
+qubes-menus-4.3.1-1.fc41              ########################################
+qubes-desktop-linux-common-4.3.1-1.fc4########################################
+[13:30:37] dmsetup: no suspended devices
+[13:30:39] dmsetup: no suspended devices
+[13:30:39] qubesd=active qmemman=active
+[13:30:39] [before] now: qubes-desktop-linux-common-4.4.0-1.px2base83.fc41.noarch qubes-menus-4.4.0-1.px2base83.fc41.noarch 
+      563ecfdd1d08e47a430a6057adc706a3239df38fd7d2ed3fe702b381bc484c76 /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+[13:30:50] [before] warm-up disposable (not counted): disp429
+[13:31:08] [before] run 1: qvm-run --dispvm rc=0 in 10.37 s (start, run, shutdown), disposable disp9455: updates=2 removals=1
+[13:31:25] [before] run 2: qvm-run --dispvm rc=0 in 9.53 s (start, run, shutdown), disposable disp2421: updates=2 removals=1
+[13:31:41] [before] run 3: qvm-run --dispvm rc=0 in 9.42 s (start, run, shutdown), disposable disp421: updates=2 removals=1
+[13:31:58] [before] run 4: qvm-run --dispvm rc=0 in 9.36 s (start, run, shutdown), disposable disp496: updates=2 removals=1
+[13:32:14] [before] run 5: qvm-run --dispvm rc=0 in 9.34 s (start, run, shutdown), disposable disp9298: updates=2 removals=1
+[13:32:31] [before] run 6: qvm-run --dispvm rc=0 in 9.52 s (start, run, shutdown), disposable disp6121: updates=2 removals=1
+[13:32:47] [before] run 7: qvm-run --dispvm rc=0 in 9.28 s (start, run, shutdown), disposable disp9524: updates=2 removals=1
+[13:33:03] [before] run 8: qvm-run --dispvm rc=0 in 9.39 s (start, run, shutdown), disposable disp5192: updates=2 removals=1
+[13:33:24] [before] named disposable e2e-px2-nd83 (create, start, stop, remove): updates=2 removals=1; exists now: qvm-check: e2e-px2-nd83: non-existent!
+[13:33:24] [before] qubesd tracebacks during this arm: 2
+[13:33:24] ##### ARM before done
+[13:33:24] ##### ARM after: px2pr83 (qubes-desktop-linux-common 9428ee94454517e6479777f2d3780efd2c2e42fa 9428ee94454517e6479777f2d3780efd2c2e42fa)
+[13:33:24] rpm -Uvh /root/e2e/PX2/rpms/px2pr83/qubes-desktop-linux-common-4.4.0-1.px2pr83.fc41.noarch.rpm /root/e2e/PX2/rpms/px2pr83/qubes-menus-4.4.0-1.px2pr83.fc41.noarch.rpm
+qubes-desktop-linux-common-4.4.0-1.px2########################################
+Cleaning up / removing...
+qubes-menus-4.4.0-1.px2base83.fc41    ########################################
+qubes-desktop-linux-common-4.4.0-1.px2########################################
+[13:33:26] dmsetup: no suspended devices
+[13:33:27] dmsetup: no suspended devices
+[13:33:27] qubesd=active qmemman=active
+[13:33:27] [after] now: qubes-desktop-linux-common-4.4.0-1.px2pr83.fc41.noarch qubes-menus-4.4.0-1.px2pr83.fc41.noarch 
+      82c875eb9169e06f9ec108dbc0e4e6fcd5b7ace330a80d8ee4b0f6aa7b5bcfbc /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+[13:33:37] [after] warm-up disposable (not counted): disp7524
+[13:33:54] [after] run 1: qvm-run --dispvm rc=0 in 9.25 s (start, run, shutdown), disposable disp6369: updates=0 removals=1
+[13:34:10] [after] run 2: qvm-run --dispvm rc=0 in 8.86 s (start, run, shutdown), disposable disp5248: updates=0 removals=1
+[13:34:26] [after] run 3: qvm-run --dispvm rc=0 in 9.24 s (start, run, shutdown), disposable disp572: updates=0 removals=1
+[13:34:42] [after] run 4: qvm-run --dispvm rc=0 in 9.01 s (start, run, shutdown), disposable disp8120: updates=0 removals=1
+[13:34:59] [after] run 5: qvm-run --dispvm rc=0 in 9.11 s (start, run, shutdown), disposable disp4393: updates=0 removals=1
+[13:35:15] [after] run 6: qvm-run --dispvm rc=0 in 9.20 s (start, run, shutdown), disposable disp9972: updates=0 removals=1
+[13:35:33] [after] run 7: qvm-run --dispvm rc=0 in 11.34 s (start, run, shutdown), disposable disp1580: updates=0 removals=1
+[13:35:49] [after] run 8: qvm-run --dispvm rc=0 in 9.00 s (start, run, shutdown), disposable disp4245: updates=0 removals=1
+[13:36:09] [after] named disposable e2e-px2-nd83 (create, start, stop, remove): updates=2 removals=1; exists now: qvm-check: e2e-px2-nd83: non-existent!
+[13:36:09] [after] qubesd tracebacks during this arm: 0
+[13:36:09] ##### ARM after done
+[13:36:09] --- restore stock packages (trap)
+[13:36:09] rpm -Uvh /root/e2e/L1/pkgs/stock/qubes-desktop-linux-common-4.3.1-1.fc41.noarch.rpm /root/e2e/L1/pkgs/stock/qubes-menus-4.3.1-1.fc41.noarch.rpm
+qubes-desktop-linux-common-4.3.1-1.fc4########################################
+Cleaning up / removing...
+qubes-menus-4.4.0-1.px2pr83.fc41      ########################################
+qubes-desktop-linux-common-4.4.0-1.px2########################################
+[13:36:12] dmsetup: no suspended devices
+[13:36:14] dmsetup: no suspended devices
+[13:36:14] qubesd=active qmemman=active
+[13:36:14] rpm -V qubes-desktop-linux-common qubes-menus: clean
+[13:36:14] KSM in dom0: run=0 pages_shared=0 full_scans=0; Xen: 4.19.6; dom0 6.18.64-1.qubes.fc41.x86_64; Qubes release 4.3.2 (R4.3);  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+[13:36:14] packages: qubes-core-dom0-4.3.53-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-desktop-linux-common-4.3.1-1.fc41.noarch qubes-menus-4.3.1-1.fc41.noarch qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 
+[13:36:14] running domains: 11; load: 0.66 0.76 1.34

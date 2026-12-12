@@ -1,0 +1,61 @@
+[14:23:52] === core-admin#1007 e2e; lock held by pid 1272637
+[14:23:52] boot_id: 2b9452b8-8c8e-474c-81a2-e988c10e27da; hostname: dom0
+[14:23:52] KSM in dom0: run=0 pages_shared=0 full_scans=0; Xen: 4.19.6; dom0 6.18.64-1.qubes.fc41.x86_64; Qubes release 4.3.2 (R4.3);  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+[14:23:52] packages: qubes-core-dom0-4.3.53-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-desktop-linux-common-4.3.1-1.fc41.noarch qubes-menus-4.3.1-1.fc41.noarch qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 
+[14:23:52] running domains: 10; load: 1.31 1.11 0.75
+[14:23:53] stock tarwriter: d47c52aad5dfdbaab8af66a34d95689f7d9f3d94248464e79e6313b05e59fd62 /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+[14:23:55] private volume of e2e-px2-a: sha256 157a206da5f1410f85d1b2c9246938e1cf892ecef0873659f48d59f370f5577e (qube halted for the whole run)
+[14:23:55] ##### ARM before: px2base1007 (qubes-core-admin e27c86b604addabc59b89ebac42cfe50f3fe2908 e27c86b604addabc59b89ebac42cfe50f3fe2908)
+[14:23:55] rpm -Uvh /root/e2e/PX2/rpms/px2base1007/qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch.rpm
+Updating / installing...
+qubes-core-dom0-4.4.1-1.px2base1007.fc########################################
+Cleaning up / removing...
+qubes-core-dom0-4.3.53-1.fc41         ########################################
+[14:23:59] dmsetup: no suspended devices
+[14:24:00] dmsetup: no suspended devices
+[14:24:00] qubesd=active qmemman=active
+[14:24:00] [before] now: qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch; installed tarwriter: 404d7f77a6586c0f3a621c0ee460a3c4b3a4957423e29bcc5038e8f4aead1e22  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+[14:24:01] [before] tarwriter stream 1 of vm-e2e-px2-a-private: 5fb7a54206a3c790d157728b96ed89731905880836c7ada56ebb795ab92a4a66 347763712 bytes; -rw-r--r-- 0/0      2147483648 1970-01-01 00:00 private.img
+[14:24:03] [before] tarwriter stream 2 of vm-e2e-px2-a-private: 5fb7a54206a3c790d157728b96ed89731905880836c7ada56ebb795ab92a4a66 347763712 bytes; -rw-r--r-- 0/0      2147483648 1970-01-01 00:00 private.img
+              e2e-px2-a |           VM |    438.5 MiB |
+            Total size: |                   438.5 MiB |
+[14:24:18] [before] qvm-backup rc=0 in 15.0 s: 256245760 bytes /var/tmp/e2e-px2/bk1007/bk/qubes-2026-12-12T142405
+      qubesadmin.backup: -> Verifying e2e-px2-a...
+      qubesadmin.backup: -> Done.
+[14:24:30] [before] qvm-backup-restore --verify-only rc=0
+[14:24:30] [before] qvm-backup-restore rc=2, restored as ''
+[14:24:31] ##### ARM before done
+[14:24:31] ##### ARM after: px2pr1007 (qubes-core-admin 5ba01b24ab92f134361ab7dab3862e8048f7c83d 5ba01b24ab92f134361ab7dab3862e8048f7c83d)
+[14:24:31] rpm -Uvh /root/e2e/PX2/rpms/px2pr1007/qubes-core-dom0-4.4.1-1.px2pr1007.fc41.noarch.rpm
+Updating / installing...
+qubes-core-dom0-4.4.1-1.px2pr1007.fc41########################################
+Cleaning up / removing...
+qubes-core-dom0-4.4.1-1.px2base1007.fc########################################
+[14:24:35] dmsetup: no suspended devices
+[14:24:36] dmsetup: no suspended devices
+[14:24:36] qubesd=active qmemman=active
+[14:24:36] [after] now: qubes-core-dom0-4.4.1-1.px2pr1007.fc41.noarch; installed tarwriter: 6d653d80ece04d767a83db33e29c9ecc736517c3ac7416b524ad1b0c2a24f780  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+[14:24:37] [after] tarwriter stream 1 of vm-e2e-px2-a-private: 5fb7a54206a3c790d157728b96ed89731905880836c7ada56ebb795ab92a4a66 347763712 bytes; -rw-r--r-- 0/0      2147483648 1970-01-01 00:00 private.img
+[14:24:38] [after] tarwriter stream 2 of vm-e2e-px2-a-private: 5fb7a54206a3c790d157728b96ed89731905880836c7ada56ebb795ab92a4a66 347763712 bytes; -rw-r--r-- 0/0      2147483648 1970-01-01 00:00 private.img
+              e2e-px2-a |           VM |    438.5 MiB |
+            Total size: |                   438.5 MiB |
+[14:24:54] [after] qvm-backup rc=0 in 15.4 s: 256245760 bytes /var/tmp/e2e-px2/bk1007/bk/qubes-2026-12-12T142441
+      qubesadmin.backup: -> Verifying e2e-px2-a...
+      qubesadmin.backup: -> Done.
+[14:25:05] [after] qvm-backup-restore --verify-only rc=0
+[14:25:05] [after] qvm-backup-restore rc=2, restored as ''
+[14:25:05] ##### ARM after done
+[14:25:05] --- restore stock qubes-core-dom0 (trap)
+[14:25:05] rpm -Uvh /root/e2e/L1/pkgs/stock/qubes-core-dom0-4.3.53-1.fc41.noarch.rpm
+Updating / installing...
+qubes-core-dom0-4.3.53-1.fc41         ########################################
+Cleaning up / removing...
+qubes-core-dom0-4.4.1-1.px2pr1007.fc41########################################
+[14:25:10] dmsetup: no suspended devices
+[14:25:12] dmsetup: no suspended devices
+[14:25:12] qubesd=active qmemman=active
+[14:25:12] rpm -V qubes-core-dom0: clean (only the pre-existing /var/run/qubes mode note)
+[14:25:12] boot_id: 2b9452b8-8c8e-474c-81a2-e988c10e27da; hostname: dom0
+[14:25:12] KSM in dom0: run=0 pages_shared=0 full_scans=0; Xen: 4.19.6; dom0 6.18.64-1.qubes.fc41.x86_64; Qubes release 4.3.2 (R4.3);  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+[14:25:12] packages: qubes-core-dom0-4.3.53-1.fc41.noarch python3-qubesadmin-4.3.36-1.fc41.noarch qubes-core-admin-client-4.3.36-1.fc41.noarch qubes-desktop-linux-common-4.3.1-1.fc41.noarch qubes-menus-4.3.1-1.fc41.noarch qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64 rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 
+[14:25:12] running domains: 10; load: 1.61 1.25 0.83

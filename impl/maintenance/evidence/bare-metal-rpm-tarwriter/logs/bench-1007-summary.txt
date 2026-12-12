@@ -1,0 +1,8 @@
+vm-fedora-44-xfce-root     stock    n= 7 cpu 7.969 (7.647-8.470)  wall 11.146 (10.531-12.440)  blocks=41943040 map=d94e8c079752 entries=223853 data=6082797568 maps_equal=True load=2.27-3.53
+vm-fedora-44-xfce-root     patched  n= 7 cpu 4.482 (4.215-4.746)  wall 7.433 (5.846-8.689)  blocks=13579040 map=d94e8c079752 entries=223853 data=6082797568 maps_equal=True load=2.31-3.64
+vm-e2e-px2-empty-private   stock    n= 7 cpu 7.447 (7.312-8.107)  wall 8.222 (7.897-8.891)  blocks=41943040 map=1c16037d75db entries=1 data=0 maps_equal=True load=1.98-2.58
+vm-e2e-px2-empty-private   patched  n= 7 cpu 2.302 (2.089-2.452)  wall 2.849 (2.408-3.197)  blocks=640 map=1c16037d75db entries=1 data=0 maps_equal=True load=2.06-2.58
+rand2g.img                 stock    n= 7 cpu 0.863 (0.809-0.995)  wall 1.226 (1.082-1.348)  blocks=4194304 map=e593c50b052f entries=1 data=2147483648 maps_equal=True load=1.95-2.14
+rand2g.img                 patched  n= 7 cpu 0.892 (0.836-0.964)  wall 1.251 (1.206-1.339)  blocks=4194304 map=e593c50b052f entries=1 data=2147483648 maps_equal=True load=1.88-2.12
+worst1g.img                stock    n=21 cpu 0.516 (0.435-0.569)  wall 0.593 (0.457-0.667)  blocks=2096800 map=f7f7aa40dd91 entries=2621 data=1341952 maps_equal=True load=1.67-1.88
+worst1g.img                patched  n=21 cpu 0.526 (0.460-0.592)  wall 0.614 (0.500-0.701)  blocks=2096800 map=f7f7aa40dd91 entries=2621 data=1341952 maps_equal=True load=1.67-1.88

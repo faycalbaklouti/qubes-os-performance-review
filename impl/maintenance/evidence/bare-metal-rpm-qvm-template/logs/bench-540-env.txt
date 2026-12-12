@@ -1,0 +1,15 @@
+# start 2026-12-12T12:40:11Z
+# host:  Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz; dom0 vcpus=6; dom0 kernel 6.18.64-1.qubes.fc41.x86_64; xen 4.19.6; Python 3.13.9; Qubes release 4.3.2 (R4.3)
+# KSM in dom0: run=0 pages_shared=0 full_scans=0
+# rpm-4.20.1-1.fc41.x86_64 tar-1.35-4.fc41.x86_64 zlib-ng-compat-2.2.3-2.fc41.x86_64 libzstd-1.5.7-1.fc41.x86_64 python3-3.13.9-1.fc41.x86_64 
+# rpm: 1592163907 bytes, 39da8f836e1ee0766c6ad45622abf0fdb5a1f5e1475f30ff89081d1fbcd8ac8d
+# /var/tmp/e2e-px2/d13x.rpm: digests signatures OK
+# a5b94433749b05ed4b61b2766470377612c1c6eaba9193130209dda54287c580  /root/e2e/PX2/trees/px2base540/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+# d0c265549cfdf4dff726918010ad31fe6ecc3ce4f58f3e57c22a9436986b69ee  /root/e2e/PX2/trees/px2base540/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+# 92d13490047947ec62f7ffe7441bad68ee7348553f402cede39a6a0670ea24b0  /root/e2e/PX2/trees/px2pr540/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+# 087d4a60930b1486aefc980552ed1f0a244d0a0abfaff04168251bdd1b0417af  /root/e2e/PX2/trees/px2pr540/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+# running domains: 16; uptime:  12:40:18 up 2 days,  1:08, 22 users,  load average: 1.33, 1.98, 1.91
+{"arm": "stock", "mode": "extract", "rep": 0, "ok": true, "wall_s": 94.44, "child_user_s": 118.974, "child_sys_s": 14.156, "self_user_s": 0.001, "self_sys_s": 0.0, "loadavg_1m_end": 1.94921875, "module_sha256": {"qvm_template.py": "d0c265549cfdf4df", "qvm_template_postprocess.py": "a5b94433749b05ed"}, "tree_sha256": "78b28c10e4ee1db8a035d6f228b53275b74d3c28b6189036bc29c4fb5ca63ba0", "tree_entries": 15}
+# KSM in dom0 at end: run=0 pages_shared=0
+# end 2026-12-12T13:12:38Z; running domains: 23; uptime:  13:12:38 up 2 days,  1:41, 17 users,  load average: 3.48, 2.79, 2.68
+DONE

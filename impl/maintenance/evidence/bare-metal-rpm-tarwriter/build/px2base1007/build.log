@@ -1,0 +1,972 @@
+Building target platforms: noarch
+Building for target noarch
+warning: %source_date_epoch_from_changelog is set, but %changelog has no entries to take a date from
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.c3i1R0
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.mOReHt
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ cd /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ rm -rf qubes-core-dom0-4.4.1
++ /usr/lib/rpm/rpmuncompress -x /root/rpmbuild/SOURCES/qubes-core-dom0-4.4.1.tar.gz
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd qubes-core-dom0-4.4.1
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.3i6FVv
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-core-dom0-4.4.1
++ make all
+python3 setup.py build
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/qubes
+copying qubes/__init__.py -> build/lib/qubes
+copying qubes/config.py -> build/lib/qubes
+copying qubes/device_protocol.py -> build/lib/qubes
+copying qubes/log.py -> build/lib/qubes
+copying qubes/features.py -> build/lib/qubes
+copying qubes/backup.py -> build/lib/qubes
+copying qubes/firewall.py -> build/lib/qubes
+copying qubes/devices.py -> build/lib/qubes
+copying qubes/events.py -> build/lib/qubes
+copying qubes/app.py -> build/lib/qubes
+copying qubes/exc.py -> build/lib/qubes
+copying qubes/utils.py -> build/lib/qubes
+copying qubes/rngdoc.py -> build/lib/qubes
+copying qubes/tarwriter.py -> build/lib/qubes
+copying qubes/dochelpers.py -> build/lib/qubes
+creating build/lib/qubes/vm
+copying qubes/vm/__init__.py -> build/lib/qubes/vm
+copying qubes/vm/templatevm.py -> build/lib/qubes/vm
+copying qubes/vm/appvm.py -> build/lib/qubes/vm
+copying qubes/vm/dispvm.py -> build/lib/qubes/vm
+copying qubes/vm/qubesvm.py -> build/lib/qubes/vm
+copying qubes/vm/remotevm.py -> build/lib/qubes/vm
+copying qubes/vm/standalonevm.py -> build/lib/qubes/vm
+copying qubes/vm/adminvm.py -> build/lib/qubes/vm
+creating build/lib/qubes/tools
+copying qubes/tools/__init__.py -> build/lib/qubes/tools
+copying qubes/tools/qubes_create.py -> build/lib/qubes/tools
+copying qubes/tools/qubesd_query.py -> build/lib/qubes/tools
+copying qubes/tools/qubesd.py -> build/lib/qubes/tools
+copying qubes/tools/qmemmand.py -> build/lib/qubes/tools
+creating build/lib/qubes/tests
+copying qubes/tests/__init__.py -> build/lib/qubes/tests
+copying qubes/tests/ext_core_features.py -> build/lib/qubes/tests
+copying qubes/tests/run.py -> build/lib/qubes/tests
+copying qubes/tests/ext_audio.py -> build/lib/qubes/tests
+copying qubes/tests/storage_lvm.py -> build/lib/qubes/tests
+copying qubes/tests/api.py -> build/lib/qubes/tests
+copying qubes/tests/ext_supported_features.py -> build/lib/qubes/tests
+copying qubes/tests/storage_kernels.py -> build/lib/qubes/tests
+copying qubes/tests/backup.py -> build/lib/qubes/tests
+copying qubes/tests/storage_zfs.py -> build/lib/qubes/tests
+copying qubes/tests/api_internal.py -> build/lib/qubes/tests
+copying qubes/tests/ext_gui.py -> build/lib/qubes/tests
+copying qubes/tests/init.py -> build/lib/qubes/tests
+copying qubes/tests/firewall.py -> build/lib/qubes/tests
+copying qubes/tests/api_admin.py -> build/lib/qubes/tests
+copying qubes/tests/ext_admin.py -> build/lib/qubes/tests
+copying qubes/tests/ext_vm_config.py -> build/lib/qubes/tests
+copying qubes/tests/devices.py -> build/lib/qubes/tests
+copying qubes/tests/storage_callback.py -> build/lib/qubes/tests
+copying qubes/tests/storage_file.py -> build/lib/qubes/tests
+copying qubes/tests/rpc_import.py -> build/lib/qubes/tests
+copying qubes/tests/ext_custom_persist.py -> build/lib/qubes/tests
+copying qubes/tests/qmemman.py -> build/lib/qubes/tests
+copying qubes/tests/selftest.py -> build/lib/qubes/tests
+copying qubes/tests/events.py -> build/lib/qubes/tests
+copying qubes/tests/app.py -> build/lib/qubes/tests
+copying qubes/tests/ext_windows.py -> build/lib/qubes/tests
+copying qubes/tests/never_awaited.py -> build/lib/qubes/tests
+copying qubes/tests/devices_block.py -> build/lib/qubes/tests
+copying qubes/tests/devices_pci.py -> build/lib/qubes/tests
+copying qubes/tests/storage_reflink.py -> build/lib/qubes/tests
+copying qubes/tests/storage.py -> build/lib/qubes/tests
+copying qubes/tests/extra.py -> build/lib/qubes/tests
+copying qubes/tests/tarwriter.py -> build/lib/qubes/tests
+copying qubes/tests/api_misc.py -> build/lib/qubes/tests
+copying qubes/tests/ext_services.py -> build/lib/qubes/tests
+creating build/lib/qubes/qmemman
+copying qubes/qmemman/__init__.py -> build/lib/qubes/qmemman
+copying qubes/qmemman/systemstate.py -> build/lib/qubes/qmemman
+copying qubes/qmemman/domainstate.py -> build/lib/qubes/qmemman
+copying qubes/qmemman/algo.py -> build/lib/qubes/qmemman
+copying qubes/qmemman/client.py -> build/lib/qubes/qmemman
+creating build/lib/qubes/api
+copying qubes/api/__init__.py -> build/lib/qubes/api
+copying qubes/api/admin.py -> build/lib/qubes/api
+copying qubes/api/misc.py -> build/lib/qubes/api
+copying qubes/api/internal.py -> build/lib/qubes/api
+creating build/lib/qubes/storage
+copying qubes/storage/__init__.py -> build/lib/qubes/storage
+copying qubes/storage/callback.py -> build/lib/qubes/storage
+copying qubes/storage/reflink.py -> build/lib/qubes/storage
+copying qubes/storage/lvm.py -> build/lib/qubes/storage
+copying qubes/storage/zfs.py -> build/lib/qubes/storage
+copying qubes/storage/kernels.py -> build/lib/qubes/storage
+copying qubes/storage/file.py -> build/lib/qubes/storage
+creating build/lib/qubes/ext
+copying qubes/ext/__init__.py -> build/lib/qubes/ext
+copying qubes/ext/supported_features.py -> build/lib/qubes/ext
+copying qubes/ext/backup_restore.py -> build/lib/qubes/ext
+copying qubes/ext/vm_config.py -> build/lib/qubes/ext
+copying qubes/ext/block.py -> build/lib/qubes/ext
+copying qubes/ext/relay.py -> build/lib/qubes/ext
+copying qubes/ext/admin.py -> build/lib/qubes/ext
+copying qubes/ext/gui.py -> build/lib/qubes/ext
+copying qubes/ext/services.py -> build/lib/qubes/ext
+copying qubes/ext/audio.py -> build/lib/qubes/ext
+copying qubes/ext/core_features.py -> build/lib/qubes/ext
+copying qubes/ext/windows.py -> build/lib/qubes/ext
+copying qubes/ext/pci.py -> build/lib/qubes/ext
+copying qubes/ext/utils.py -> build/lib/qubes/ext
+copying qubes/ext/r3compatibility.py -> build/lib/qubes/ext
+copying qubes/ext/custom_persist.py -> build/lib/qubes/ext
+creating build/lib/qubes/vm/mix
+copying qubes/vm/mix/__init__.py -> build/lib/qubes/vm/mix
+copying qubes/vm/mix/net.py -> build/lib/qubes/vm/mix
+copying qubes/vm/mix/dvmtemplate.py -> build/lib/qubes/vm/mix
+creating build/lib/qubes/tests/vm
+copying qubes/tests/vm/__init__.py -> build/lib/qubes/tests/vm
+copying qubes/tests/vm/init.py -> build/lib/qubes/tests/vm
+copying qubes/tests/vm/appvm.py -> build/lib/qubes/tests/vm
+copying qubes/tests/vm/dispvm.py -> build/lib/qubes/tests/vm
+copying qubes/tests/vm/qubesvm.py -> build/lib/qubes/tests/vm
+copying qubes/tests/vm/adminvm.py -> build/lib/qubes/tests/vm
+creating build/lib/qubes/tests/integ
+copying qubes/tests/integ/__init__.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/grub.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/network.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/dom0_update.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/backup.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/basic.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/network_ipv6.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/storage_perf.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/dispvm.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/vm_qrexec_gui.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/dispvm_perf.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/misc.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/audio.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/backupcompatibility.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/qrexec_perf.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/devices_block.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/qrexec.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/salt.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/vm_update.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/backupdispvm.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/devices_pci.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/storage.py -> build/lib/qubes/tests/integ
+copying qubes/tests/integ/mime.py -> build/lib/qubes/tests/integ
+creating build/lib/qubes/tests/vm/mix
+copying qubes/tests/vm/mix/__init__.py -> build/lib/qubes/tests/vm/mix
+copying qubes/tests/vm/mix/net.py -> build/lib/qubes/tests/vm/mix
+copying qubes/tests/vm/mix/dvmtemplate.py -> build/lib/qubes/tests/vm/mix
+creating build/lib/qubes/tests/integ/tools
+copying qubes/tests/integ/tools/__init__.py -> build/lib/qubes/tests/integ/tools
+copying qubes/tests/integ/tools/qubes_create.py -> build/lib/qubes/tests/integ/tools
+# Currently supported only on xen
++ make -C doc PYTHON=/usr/bin/python3 SPHINXBUILD=sphinx-build-3.13 man
+make: Entering directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/doc'
+/usr/bin/python3 ../qubes/rngdoc.py ../relaxng/qubes.rng example.xml > autoxml.rst
+sphinx-build-3.13 -b man -d _build/doctrees   . _build/man
+Running Sphinx v7.3.7
+fatal: not a git repository (or any parent up to mount point /root)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+making output directory... done
+[autosummary] generating autosummary for: autoxml.rst, index.rst, libvirt.rst, manpages/index.rst, manpages/qubes-create.rst, manpages/qubesd-query.rst, qubes-api.rst, qubes-backup.rst, qubes-devices.rst, qubes-dochelpers.rst, ..., qubes-tools/index.rst, qubes-tools/qmemmand.rst, qubes-vm/adminvm.rst, qubes-vm/appvm.rst, qubes-vm/dispvm.rst, qubes-vm/index.rst, qubes-vm/qubesvm.rst, qubes-vm/remotevm.rst, qubes-vm/templatevm.rst, qubes.rst
+loading intersphinx inventory from http://docs.python.org/objects.inv...
+loading intersphinx inventory from https://doc.qubes-os.org/en/latest/objects.inv...
+loading intersphinx inventory from https://doc.qubes-os.org/projects/core-admin-client/en/latest/objects.inv...
+loading intersphinx inventory from https://doc.qubes-os.org/projects/core-qrexec/en/stable/objects.inv...
+intersphinx inventory has moved: http://docs.python.org/objects.inv -> https://docs.python.org/3/objects.inv
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [man]: all manpages
+updating environment: [new config] 27 added, 0 changed, 0 removed
+reading sources... [  4%] autoxml
+reading sources... [  7%] index
+reading sources... [ 11%] libvirt
+reading sources... [ 15%] manpages/index
+reading sources... [ 19%] manpages/qubes-create
+reading sources... [ 22%] manpages/qubesd-query
+reading sources... [ 26%] qubes
+reading sources... [ 30%] qubes-api
+reading sources... [ 33%] qubes-backup
+reading sources... [ 37%] qubes-devices
+reading sources... [ 41%] qubes-dochelpers
+reading sources... [ 44%] qubes-events
+reading sources... [ 48%] qubes-exc
+reading sources... [ 52%] qubes-ext
+reading sources... [ 56%] qubes-features
+reading sources... [ 59%] qubes-log
+reading sources... [ 63%] qubes-storage
+reading sources... [ 67%] qubes-tests
+reading sources... [ 70%] qubes-tools/index
+reading sources... [ 74%] qubes-tools/qmemmand
+reading sources... [ 78%] qubes-vm/adminvm
+reading sources... [ 81%] qubes-vm/appvm
+reading sources... [ 85%] qubes-vm/dispvm
+reading sources... [ 89%] qubes-vm/index
+reading sources... [ 93%] qubes-vm/qubesvm
+reading sources... [ 96%] qubes-vm/remotevm
+reading sources... [100%] qubes-vm/templatevm
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+writing... qubesd-query.1 { } Checking arguments for 'qubesd-query'
+done
+build succeeded.
+
+The manual pages are in _build/man.
+for file in _build/man/*.[12345678]; do \
+	gzip -f $file; \
+done
+
+Build finished. The manual pages are in _build/man.
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/doc'
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.kO8aFQ
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ '[' /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT '!=' / ']'
++ rm -rf /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT
+++ dirname /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT
++ mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ mkdir /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-core-dom0-4.4.1
++ make install DESTDIR=/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT BACKEND_VMM=xen UNITDIR=/usr/lib/systemd/system PYTHON_SITEPATH=/usr/lib/python3.13/site-packages SYSCONFDIR=/etc
+make install -C linux/systemd
+make[1]: Entering directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/linux/systemd'
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system
+cp qubes-core.service /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system
+cp qubes-vm@.service /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system
+cp qubes-qmemman.service /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system
+cp qubesd.service /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system
+cp qubes-preload-dispvm.service /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system
+install -d /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system/lvm2-pvscan@.service.d
+install -m 0644 lvm2-pvscan@.service.d_30_qubes.conf \
+	/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system/lvm2-pvscan@.service.d/30_qubes.conf
+for unit in libvirtd virtxend virtnodedevd; do \
+	install -D -m 0644 libvirt.service.d_30_qubes.conf \
+		/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/systemd/system/$unit.service.d/30_qubes.conf || exit 1; \
+done
+make[1]: Leaving directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/linux/systemd'
+make install -C linux/aux-tools
+make[1]: Entering directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/linux/aux-tools'
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes
+cp preload-dispvm /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes/
+cp cleanup-dispvms /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes/
+cp startup-misc.sh /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes/
+cp fix-dir-perms.sh /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes/
+make[1]: Leaving directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/linux/aux-tools'
+make install -C linux/system-config
+make[1]: Entering directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/linux/system-config'
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/xen/scripts /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes
+install -m 0755 create-snapshot destroy-snapshot /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes
+install -m 0644 -D tmpfiles-qubes.conf /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/tmpfiles.d/qubes.conf
+make[1]: Leaving directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/linux/system-config'
+python3 setup.py install -O1 --skip-build --root /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT
+running install
+/usr/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:66: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        Follow the current Python packaging guidelines when building
+        Python RPM packages.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html
+        and https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/ for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+running install_lib
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/config.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/device_protocol.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/templatevm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix
+copying build/lib/qubes/vm/mix/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix
+copying build/lib/qubes/vm/mix/net.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix
+copying build/lib/qubes/vm/mix/dvmtemplate.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix
+copying build/lib/qubes/vm/appvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/dispvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/qubesvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/remotevm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/standalonevm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/vm/adminvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm
+copying build/lib/qubes/log.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/features.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/backup.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/firewall.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/devices.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools
+copying build/lib/qubes/tools/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools
+copying build/lib/qubes/tools/qubes_create.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools
+copying build/lib/qubes/tools/qubesd_query.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools
+copying build/lib/qubes/tools/qubesd.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools
+copying build/lib/qubes/tools/qmemmand.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_core_features.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/run.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_audio.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage_lvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+copying build/lib/qubes/tests/vm/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix
+copying build/lib/qubes/tests/vm/mix/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix
+copying build/lib/qubes/tests/vm/mix/net.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix
+copying build/lib/qubes/tests/vm/mix/dvmtemplate.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix
+copying build/lib/qubes/tests/vm/init.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+copying build/lib/qubes/tests/vm/appvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+copying build/lib/qubes/tests/vm/dispvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+copying build/lib/qubes/tests/vm/qubesvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+copying build/lib/qubes/tests/vm/adminvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm
+copying build/lib/qubes/tests/api.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_supported_features.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage_kernels.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/backup.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage_zfs.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/api_internal.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_gui.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/init.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/firewall.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/api_admin.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_admin.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_vm_config.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/devices.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage_callback.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage_file.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/grub.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/network.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/dom0_update.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/backup.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/basic.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/network_ipv6.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/storage_perf.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/dispvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools
+copying build/lib/qubes/tests/integ/tools/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools
+copying build/lib/qubes/tests/integ/tools/qubes_create.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools
+copying build/lib/qubes/tests/integ/vm_qrexec_gui.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/dispvm_perf.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/misc.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/audio.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/backupcompatibility.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/qrexec_perf.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/devices_block.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/qrexec.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/salt.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/vm_update.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/backupdispvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/devices_pci.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/storage.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/integ/mime.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ
+copying build/lib/qubes/tests/rpc_import.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_custom_persist.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/qmemman.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/selftest.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/events.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/app.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_windows.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/never_awaited.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/devices_block.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/devices_pci.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage_reflink.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/storage.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/extra.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/tarwriter.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/api_misc.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/tests/ext_services.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests
+copying build/lib/qubes/events.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/app.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/exc.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/utils.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/rngdoc.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman
+copying build/lib/qubes/qmemman/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman
+copying build/lib/qubes/qmemman/systemstate.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman
+copying build/lib/qubes/qmemman/domainstate.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman
+copying build/lib/qubes/qmemman/algo.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman
+copying build/lib/qubes/qmemman/client.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api
+copying build/lib/qubes/api/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api
+copying build/lib/qubes/api/admin.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api
+copying build/lib/qubes/api/misc.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api
+copying build/lib/qubes/api/internal.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/callback.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/reflink.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/lvm.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/zfs.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/kernels.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+copying build/lib/qubes/storage/file.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage
+creating /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/__init__.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/supported_features.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/backup_restore.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/vm_config.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/block.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/relay.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/admin.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/gui.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/services.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/audio.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/core_features.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/windows.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/pci.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/utils.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/r3compatibility.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/ext/custom_persist.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext
+copying build/lib/qubes/tarwriter.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+copying build/lib/qubes/dochelpers.py -> /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/config.py to config.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/device_protocol.py to device_protocol.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/templatevm.py to templatevm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/net.py to net.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/dvmtemplate.py to dvmtemplate.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/appvm.py to appvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/dispvm.py to dispvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/qubesvm.py to qubesvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/remotevm.py to remotevm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/standalonevm.py to standalonevm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/adminvm.py to adminvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/log.py to log.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/features.py to features.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/backup.py to backup.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/firewall.py to firewall.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/devices.py to devices.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/qubes_create.py to qubes_create.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/qubesd_query.py to qubesd_query.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/qubesd.py to qubesd.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/qmemmand.py to qmemmand.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_core_features.py to ext_core_features.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/run.py to run.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_audio.py to ext_audio.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage_lvm.py to storage_lvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix/net.py to net.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix/dvmtemplate.py to dvmtemplate.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/init.py to init.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/appvm.py to appvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/dispvm.py to dispvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/qubesvm.py to qubesvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/adminvm.py to adminvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/api.py to api.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_supported_features.py to ext_supported_features.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage_kernels.py to storage_kernels.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/backup.py to backup.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage_zfs.py to storage_zfs.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/api_internal.py to api_internal.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_gui.py to ext_gui.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/init.py to init.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/firewall.py to firewall.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/api_admin.py to api_admin.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_admin.py to ext_admin.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_vm_config.py to ext_vm_config.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/devices.py to devices.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage_callback.py to storage_callback.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage_file.py to storage_file.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/grub.py to grub.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/network.py to network.cpython-313.pyc
+/usr/lib/python3.13/site-packages/qubes/tests/integ/grub.py:116: SyntaxWarning: invalid escape sequence '\.'
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/dom0_update.py to dom0_update.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/backup.py to backup.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/basic.py to basic.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/network_ipv6.py to network_ipv6.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/storage_perf.py to storage_perf.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/dispvm.py to dispvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools/qubes_create.py to qubes_create.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/vm_qrexec_gui.py to vm_qrexec_gui.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/dispvm_perf.py to dispvm_perf.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/misc.py to misc.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/audio.py to audio.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/backupcompatibility.py to backupcompatibility.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/qrexec_perf.py to qrexec_perf.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/devices_block.py to devices_block.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/qrexec.py to qrexec.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/salt.py to salt.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/vm_update.py to vm_update.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/backupdispvm.py to backupdispvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/devices_pci.py to devices_pci.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/storage.py to storage.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/mime.py to mime.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/rpc_import.py to rpc_import.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_custom_persist.py to ext_custom_persist.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/qmemman.py to qmemman.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/selftest.py to selftest.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/events.py to events.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/app.py to app.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_windows.py to ext_windows.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/never_awaited.py to never_awaited.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/devices_block.py to devices_block.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/devices_pci.py to devices_pci.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage_reflink.py to storage_reflink.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/storage.py to storage.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/extra.py to extra.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/tarwriter.py to tarwriter.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/api_misc.py to api_misc.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/ext_services.py to ext_services.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/events.py to events.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/app.py to app.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/exc.py to exc.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/utils.py to utils.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/rngdoc.py to rngdoc.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/systemstate.py to systemstate.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/domainstate.py to domainstate.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/algo.py to algo.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/client.py to client.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/admin.py to admin.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/misc.py to misc.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/internal.py to internal.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/callback.py to callback.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/reflink.py to reflink.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/lvm.py to lvm.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/zfs.py to zfs.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/kernels.py to kernels.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/file.py to file.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__init__.py to __init__.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/supported_features.py to supported_features.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/backup_restore.py to backup_restore.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/vm_config.py to vm_config.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/block.py to block.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/relay.py to relay.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/admin.py to admin.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/gui.py to gui.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/services.py to services.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/audio.py to audio.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/core_features.py to core_features.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/windows.py to windows.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/pci.py to pci.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/utils.py to utils.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/r3compatibility.py to r3compatibility.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/custom_persist.py to custom_persist.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tarwriter.py to tarwriter.cpython-313.pyc
+byte-compiling /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/dochelpers.py to dochelpers.cpython-313.pyc
+writing byte-compilation script '/tmp/tmp07b4r9v1.py'
+/usr/bin/python3 /tmp/tmp07b4r9v1.py
+/usr/lib/python3.13/site-packages/qubes/tests/integ/grub.py:116: SyntaxWarning: invalid escape sequence '\.'
+removing /tmp/tmp07b4r9v1.py
+running install_egg_info
+running egg_info
+creating qubes.egg-info
+writing qubes.egg-info/PKG-INFO
+writing dependency_links to qubes.egg-info/dependency_links.txt
+writing entry points to qubes.egg-info/entry_points.txt
+writing top-level names to qubes.egg-info/top_level.txt
+writing manifest file 'qubes.egg-info/SOURCES.txt'
+reading manifest file 'qubes.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'qubes.egg-info/SOURCES.txt'
+Copying qubes.egg-info to /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes-4.4.1-py3.13.egg-info
+running install_scripts
+make install -C relaxng
+make[1]: Entering directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/relaxng'
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/doc/qubes/relaxng
+cp *.rng /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/doc/qubes/relaxng
+make[1]: Leaving directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/relaxng'
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes
+# Currently supported only on xen
+cp etc/qmemman.conf /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/libexec/qubes
+install -m 0644 qubes-rpc-policy/90-default.policy \
+	/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d/90-default.policy
+install -m 0644 qubes-rpc-policy/91-admin-default-deny.policy \
+	/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d/91-admin-default-deny.policy
+install -m 0644 qubes-rpc-policy/85-admin-backup-restore.policy \
+	/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d/85-admin-backup-restore.policy
+cp qubes-rpc/qubes.FeaturesRequest /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+cp qubes-rpc/qubes.GetDate /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+cp qubes-rpc/qubes.GetRandomizedTime /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+cp qubes-rpc/qubes.NotifyTools /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+cp qubes-rpc/qubes.NotifyUpdates /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+cp qubes-rpc/qubes.ConnectTCP /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+install -m 0755 qvm-tools/qubes-bug-report /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/bin/qubes-bug-report
+install -m 0755 qvm-tools/qubes-hcl-report /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/bin/qubes-hcl-report
+install -m 0755 qvm-tools/qvm-sync-clock /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/bin/qvm-sync-clock
+install -m 0755 qvm-tools/qvm-console-dispvm /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/bin/qvm-console-dispvm
+for method in admin.deviceclass.List admin.vmclass.List admin.Events admin.backup.Execute admin.backup.Info admin.backup.Dom0HomeSize admin.backup.Cancel admin.label.Create admin.label.Get admin.label.List admin.label.Index admin.label.Remove admin.pool.Add admin.pool.Info admin.pool.UsageDetails admin.pool.List admin.pool.ListDrivers admin.pool.Remove admin.pool.Set.ephemeral_volatile admin.pool.Set.revisions_to_keep admin.pool.volume.List admin.property.Get admin.property.GetAll admin.property.GetDefault admin.property.Help admin.property.HelpRst admin.property.List admin.property.Reset admin.property.Set admin.vm.Create.AppVM admin.vm.Create.DispVM admin.vm.Create.StandaloneVM admin.vm.Create.TemplateVM admin.vm.CreateInPool.AppVM admin.vm.CreateInPool.DispVM admin.vm.CreateInPool.StandaloneVM admin.vm.CreateInPool.TemplateVM admin.vm.CreateDisposable admin.vm.Kill admin.vm.List admin.vm.Pause admin.vm.Remove admin.vm.Resume admin.vm.Shutdown admin.vm.Start admin.vm.Suspend admin.vm.Unpause admin.vm.device.pci.Assign admin.vm.device.pci.Assigned admin.vm.device.pci.Attach admin.vm.device.pci.Attached admin.vm.device.pci.Available admin.vm.device.pci.Detach admin.vm.device.pci.Set.assignment admin.vm.device.pci.Unassign admin.vm.device.block.Assign admin.vm.device.block.Assigned admin.vm.device.block.Attach admin.vm.device.block.Attached admin.vm.device.block.Available admin.vm.device.block.Detach admin.vm.device.block.Set.assignment admin.vm.device.block.Unassign admin.vm.device.usb.Assign admin.vm.device.usb.Assigned admin.vm.device.usb.Attach admin.vm.device.usb.Attached admin.vm.device.usb.Available admin.vm.device.usb.Detach admin.vm.device.usb.Set.assignment admin.vm.device.usb.Unassign admin.vm.device.mic.Assign admin.vm.device.mic.Assigned admin.vm.device.mic.Attach admin.vm.device.mic.Attached admin.vm.device.mic.Available admin.vm.device.mic.Detach admin.vm.device.mic.Set.assignment admin.vm.device.mic.Unassign admin.vm.device.denied.List admin.vm.device.denied.Add admin.vm.device.denied.Remove admin.vm.feature.CheckWithNetvm admin.vm.feature.CheckWithTemplate admin.vm.feature.CheckWithAdminVM admin.vm.feature.CheckWithTemplateAndAdminVM admin.vm.feature.Get admin.vm.feature.List admin.vm.feature.Remove admin.vm.feature.Set admin.vm.firewall.Flush admin.vm.firewall.Get admin.vm.firewall.Set admin.vm.firewall.GetPolicy admin.vm.firewall.SetPolicy admin.vm.firewall.Reload admin.vm.notes.Get admin.vm.notes.Set admin.vm.property.Get admin.vm.property.GetAll admin.vm.property.GetDefault admin.vm.property.Help admin.vm.property.HelpRst admin.vm.property.List admin.vm.property.Reset admin.vm.property.Set admin.vm.tag.Get admin.vm.tag.List admin.vm.tag.Remove admin.vm.tag.Set admin.vm.volume.Clear admin.vm.volume.CloneFrom admin.vm.volume.CloneTo admin.vm.volume.Info admin.vm.volume.List admin.vm.volume.ListSnapshots admin.vm.volume.Resize admin.vm.volume.Revert admin.vm.volume.Set.ephemeral admin.vm.volume.Set.revisions_to_keep admin.vm.volume.Set.rw admin.vm.Stats admin.vm.CurrentState ; do \
+	ln -sf ../../var/run/qubesd.sock \
+		/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/$method || exit 1; \
+done
+install qubes-rpc/admin.vm.volume.Import /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+ln -sf admin.vm.volume.Import /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/admin.vm.volume.ImportWithSize
+install qubes-rpc/admin.vm.Console /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes-rpc/
+PYTHONPATH=.:test-packages qubes-rpc-policy/generate-admin-policy \
+	--dest=/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d/90-admin-default.policy \
+	--header=qubes-rpc-policy/90-admin-default.policy.header \
+	--exclude admin.vm.Create.AdminVM \
+			  admin.vm.CreateInPool.AdminVM \
+	          admin.vm.device.testclass.Attach \
+			  admin.vm.device.testclass.Detach \
+			  admin.vm.device.testclass.Assign \
+			  admin.vm.device.testclass.Unassign \
+			  admin.vm.device.testclass.Attached \
+			  admin.vm.device.testclass.Assigned \
+			  admin.vm.device.testclass.Set.assignment \
+			  admin.vm.device.testclass.Available
+install -d /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d/include
+install -m 0644 qubes-rpc-policy/admin-local-ro \
+	qubes-rpc-policy/admin-local-rwx \
+	qubes-rpc-policy/admin-global-ro \
+	qubes-rpc-policy/admin-global-rwx \
+	/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/policy.d/include/
+mkdir -p "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/qubes"
+cp -r templates "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/qubes/templates"
+cp -r tests-data "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/qubes/tests-data"
+mkdir -p "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes"
+cp -r tests "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/qubes/"
+rm -f "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/qubes/templates/README"
+mkdir -p "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/doc/qubes"
+cp qubes/storage/callback.json.example "/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/doc/qubes/qubes_callback.json.example"
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/lib/qubes
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/lib/qubes/vm-templates
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/lib/qubes/appvms
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/lib/qubes/vm-kernels
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/lib/qubes/backup
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/run/qubes
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/var/log/qubes
++ make -C doc DESTDIR=/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT PYTHON=/usr/bin/python3 SPHINXBUILD=sphinx-build-3.13 install
+make: Entering directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/doc'
+sphinx-build-3.13 -b man -d _build/doctrees   . _build/man
+Running Sphinx v7.3.7
+fatal: not a git repository (or any parent up to mount point /root)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+loading pickled environment... done
+[autosummary] generating autosummary for: autoxml.rst, index.rst, libvirt.rst, manpages/index.rst, manpages/qubes-create.rst, manpages/qubesd-query.rst, qubes-api.rst, qubes-backup.rst, qubes-devices.rst, qubes-dochelpers.rst, ..., qubes-tools/index.rst, qubes-tools/qmemmand.rst, qubes-vm/adminvm.rst, qubes-vm/appvm.rst, qubes-vm/dispvm.rst, qubes-vm/index.rst, qubes-vm/qubesvm.rst, qubes-vm/remotevm.rst, qubes-vm/templatevm.rst, qubes.rst
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [man]: all manpages
+updating environment: 0 added, 0 changed, 0 removed
+reading sources... 
+looking for now-outdated files... none found
+writing... qubesd-query.1 { } Checking arguments for 'qubesd-query'
+done
+build succeeded.
+
+The manual pages are in _build/man.
+for file in _build/man/*.[12345678]; do \
+	gzip -f $file; \
+done
+
+Build finished. The manual pages are in _build/man.
+mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/man/man1
+rm -rf _build/man/_static
+cp _build/man/* /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/share/man/man1/
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/qubes-core-dom0-4.4.1/doc'
++ mkdir -p /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/etc/qubes/backup
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/brp-strip /usr/bin/strip
++ /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
+mangling shebang in /etc/qubes-rpc/qubes.NotifyTools from /bin/sh to #!/usr/bin/sh
+mangling shebang in /etc/qubes-rpc/qubes.GetRandomizedTime from /bin/bash to #!/usr/bin/bash
+mangling shebang in /etc/qubes-rpc/qubes.FeaturesRequest from /bin/sh to #!/usr/bin/sh
+mangling shebang in /etc/qubes-rpc/qubes.ConnectTCP from /bin/bash to #!/usr/bin/bash
+mangling shebang in /etc/qubes-rpc/admin.vm.Console from /bin/bash -- to #!/usr/bin/bash --
+mangling shebang in /etc/qubes-rpc/admin.vm.volume.Import from /bin/bash -- to #!/usr/bin/bash --
+mangling shebang in /etc/qubes-rpc/qubes.NotifyUpdates from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/bin/qubes-hcl-report from /bin/bash -- to #!/usr/bin/bash --
+mangling shebang in /usr/bin/qvm-console-dispvm from /bin/bash -- to #!/usr/bin/bash --
+mangling shebang in /usr/bin/qubes-bug-report from /usr/bin/env python3 to #!/usr/bin/python3
+mangling shebang in /usr/lib/qubes/preload-dispvm from /usr/bin/env python3 to #!/usr/bin/python3
+mangling shebang in /usr/lib/qubes/destroy-snapshot from /bin/bash to #!/usr/bin/bash
+mangling shebang in /usr/lib/qubes/tests/dispvm_perf_reader.py from /usr/bin/env python3 to #!/usr/bin/python3
+mangling shebang in /usr/lib/qubes/startup-misc.sh from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/lib/qubes/create-snapshot from /bin/bash to #!/usr/bin/bash
+mangling shebang in /usr/lib/qubes/fix-dir-perms.sh from /bin/sh to #!/usr/bin/sh
++ /usr/lib/rpm/brp-remove-la-files
++ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16
+Bytecompiling .py files below /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13 using python3.13
+Not clamping source mtimes, $SOURCE_DATE_EPOCH not set
+/usr/lib/python3.13/site-packages/qubes/tests/integ/grub.py:116: SyntaxWarning: invalid escape sequence '\.'
+/usr/lib/python3.13/site-packages/qubes/tests/integ/grub.py:116: SyntaxWarning: invalid escape sequence '\.'
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-determinism --brp -j16 /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/dispvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/__pycache__/dvmtemplate.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/appvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/adminvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/dochelpers.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/firewall.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/rngdoc.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/appvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/backup.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/remotevm.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/templatevm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/__pycache__/net.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/mix/__pycache__/dvmtemplate.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/adminvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/templatevm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/dispvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/standalonevm.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/qubesvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/vm/__pycache__/qubesvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/features.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/device_protocol.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/utils.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/log.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/device_protocol.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/events.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/__pycache__/qubesd.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/__pycache__/qubesd_query.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/__pycache__/qubes_create.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tools/__pycache__/qmemmand.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix/__pycache__/net.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix/__pycache__/dvmtemplate.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/mix/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/app.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/dispvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/init.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/features.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/firewall.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/adminvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/adminvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/appvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/appvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_gui.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/dispvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/firewall.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/init.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_callback.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_zfs.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/qubesvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/vm/__pycache__/qubesvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_reflink.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/api_misc.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_admin.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_services.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/backup.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/extra.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/never_awaited.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/devices_pci.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/backup.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/api_internal.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/qmemman.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/devices_pci.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/tarwriter.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/devices_block.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/events.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_windows.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/selftest.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_core_features.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_file.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/run.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_lvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_audio.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/rpc_import.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/devices.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_kernels.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/app.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/api.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_callback.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_vm_config.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_zfs.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_custom_persist.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/mime.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/qrexec_perf.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/qrexec.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/grub.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/network.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/devices_pci.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_file.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/api_admin.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/storage_lvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/dom0_update.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/vm_qrexec_gui.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/audio.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/exc.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/devices.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/ext_supported_features.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/__pycache__/app.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/app.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/dispvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/utils.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/devices_block.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/backup.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/backup.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/network_ipv6.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/dochelpers.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/devices.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/tools/__pycache__/qubes_create.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/systemstate.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/grub.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/audio.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/__pycache__/config.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/basic.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/devices_pci.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/storage.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/salt.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/storage_perf.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/backupcompatibility.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/misc.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/domainstate.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/vm_update.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/reflink.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/client.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/backupdispvm.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/callback.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/dispvm_perf.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/systemstate.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/tests/integ/__pycache__/dispvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/__pycache__/internal.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/kernels.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/__pycache__/admin.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/__pycache__/misc.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/algo.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/block.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/api/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/qmemman/__pycache__/client.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/file.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/zfs.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/file.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/audio.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/pci.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/core_features.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/custom_persist.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/services.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/backup_restore.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/windows.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/block.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/callback.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/reflink.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/zfs.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/supported_features.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/admin.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/utils.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/vm_config.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/lvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/r3compatibility.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/pci.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/kernels.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/lvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/storage/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/gui.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT/usr/lib/python3.13/site-packages/qubes/ext/__pycache__/relay.cpython-313.opt-1.pyc: rewriting with normalized contents
+Scanned 87 directories and 608 files,
+               processed 177 inodes,
+               177 modified (88 replaced + 89 rewritten),
+               0 unsupported format, 0 errors
+Processing files: qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch
+Provides: config(qubes-core-dom0) = 4.4.1-1.px2base1007.fc41 python3.13dist(qubes) = 4.4.1 python3dist(qubes) = 4.4.1 qubes-core-dom0 = 4.4.1-1.px2base1007.fc41
+Requires(interp): /bin/sh /bin/sh /bin/sh /bin/sh /bin/sh /bin/sh
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires(pre): /bin/sh
+Requires(post): /bin/sh systemd systemd-units
+Requires(preun): /bin/sh systemd systemd-units
+Requires(postun): /bin/sh systemd systemd-units
+Requires(posttrans): /bin/sh
+Conflicts: python3-qubesadmin < 4.3.7 qubes-audio-dom0 < 4.3.5 qubes-usb-proxy-dom0 < 4.3.0
+Recommends: qubes-core-admin-addon-kicksecure
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build/BUILDROOT
+Wrote: /root/rpmbuild/RPMS/noarch/qubes-core-dom0-4.4.1-1.px2base1007.fc41.noarch.rpm
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.cOk43w
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ test -d /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ rm -rf /root/rpmbuild/BUILD/qubes-core-dom0-4.4.1-build
++ RPM_EC=0
+++ jobs -p
++ exit 0
+
+RPM build warnings:
+    %source_date_epoch_from_changelog is set, but %changelog has no entries to take a date from

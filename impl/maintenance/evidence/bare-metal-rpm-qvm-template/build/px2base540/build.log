@@ -1,0 +1,1015 @@
+Building target platforms: noarch
+Building for target noarch
+warning: %source_date_epoch_from_changelog is set, but %changelog has no entries to take a date from
+Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.5tpqWI
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.RyJlEd
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ cd /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ rm -rf qubes-core-admin-client-4.4.3
++ /usr/lib/rpm/rpmuncompress -x /root/rpmbuild/SOURCES/qubes-core-admin-client-4.4.3.tar.gz
++ STATUS=0
++ '[' 0 -ne 0 ']'
++ cd qubes-core-admin-client-4.4.3
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%build): /bin/sh -e /var/tmp/rpm-tmp.JcPt3D
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-core-admin-client-4.4.3
++ make -C doc PYTHON=/usr/bin/python3 SPHINXBUILD=sphinx-build-3.13 man
+make: Entering directory '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3/doc'
+sphinx-build-3.13 -b man -d _build/doctrees   . _build/man
+Running Sphinx v7.3.7
+fatal: not a git repository (or any parent up to mount point /root)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+making output directory... done
+loading intersphinx inventory from https://docs.python.org/objects.inv...
+loading intersphinx inventory from https://doc.qubes-os.org/en/latest/objects.inv...
+loading intersphinx inventory from https://doc.qubes-os.org/projects/core-admin/en/latest/objects.inv...
+loading intersphinx inventory from https://doc.qubes-os.org/projects/core-qrexec/en/latest/objects.inv...
+intersphinx inventory has moved: https://docs.python.org/objects.inv -> https://docs.python.org/3/objects.inv
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [man]: all manpages
+updating environment: [new config] 38 added, 0 changed, 0 removed
+reading sources... [  3%] index
+reading sources... [  5%] manpages/index
+reading sources... [  8%] manpages/qubes-prefs
+reading sources... [ 11%] manpages/qvm-backup
+reading sources... [ 13%] manpages/qvm-backup-restore
+reading sources... [ 16%] manpages/qvm-check
+reading sources... [ 18%] manpages/qvm-clone
+reading sources... [ 21%] manpages/qvm-create
+reading sources... [ 24%] manpages/qvm-device
+reading sources... [ 26%] manpages/qvm-features
+reading sources... [ 29%] manpages/qvm-firewall
+reading sources... [ 32%] manpages/qvm-kill
+reading sources... [ 34%] manpages/qvm-ls
+reading sources... [ 37%] manpages/qvm-notes
+reading sources... [ 39%] manpages/qvm-pause
+reading sources... [ 42%] manpages/qvm-pool
+reading sources... [ 45%] manpages/qvm-prefs
+reading sources... [ 47%] manpages/qvm-remove
+reading sources... [ 50%] manpages/qvm-run
+reading sources... [ 53%] manpages/qvm-service
+reading sources... [ 55%] manpages/qvm-shutdown
+reading sources... [ 58%] manpages/qvm-start
+reading sources... [ 61%] manpages/qvm-start-daemon
+reading sources... [ 63%] manpages/qvm-start-gui
+reading sources... [ 66%] manpages/qvm-tags
+reading sources... [ 68%] manpages/qvm-template
+reading sources... [ 71%] manpages/qvm-unpause
+reading sources... [ 74%] manpages/qvm-volume
+reading sources... [ 76%] modules
+reading sources... [ 79%] qubesadmin
+reading sources... [ 82%] qubesadmin.backup
+reading sources... [ 84%] qubesadmin.events
+reading sources... [ 87%] qubesadmin.tests
+reading sources... [ 89%] qubesadmin.tests.backup
+reading sources... [ 92%] qubesadmin.tests.tools
+reading sources... [ 95%] qubesadmin.tests.vm
+reading sources... [ 97%] qubesadmin.tools
+reading sources... [100%] qubesadmin.vm
+
+WARNING: autodoc: failed to import module 'qvm_backup' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_backup_restore' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_check' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_clone' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_create' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_features' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_firewall' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_kill' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_pause' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_remove' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_run' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_service' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_shutdown' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_start' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_start_daemon' from module 'qubesadmin.tests.tools'; the following exception was raised:
+No module named 'Xlib'
+WARNING: autodoc: failed to import module 'qvm_template_postprocess' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_unpause' from module 'qubesadmin.tests.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_backup' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_backup_restore' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_check' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_clone' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_create' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_features' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_firewall' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_kill' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_pause' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_remove' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_run' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_service' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_shutdown' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_start' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_start_daemon' from module 'qubesadmin.tools'; the following exception was raised:
+No module named 'Xlib'
+WARNING: autodoc: failed to import module 'qvm_template' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_template_postprocess' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+WARNING: autodoc: failed to import module 'qvm_unpause' from module 'qubesadmin.tools'; the following exception was raised:
+qubesadmin
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+writing... qvm-backup-restore.1 { } Checking arguments for 'qvm-backup-restore'
+WARNING: cannot import module for command 'qvm-backup-restore'
+qvm-backup.1 { } Checking arguments for 'qvm-backup'
+WARNING: cannot import module for command 'qvm-backup'
+qvm-check.1 { } Checking arguments for 'qvm-check'
+WARNING: cannot import module for command 'qvm-check'
+qvm-clone.1 { } Checking arguments for 'qvm-clone'
+WARNING: cannot import module for command 'qvm-clone'
+qvm-create.1 { } Checking arguments for 'qvm-create'
+WARNING: cannot import module for command 'qvm-create'
+qvm-device.1 { } Checking arguments for 'qvm-device'
+WARNING: cannot import module for command 'qvm-device'
+qvm-features.1 { } Checking arguments for 'qvm-features'
+WARNING: cannot import module for command 'qvm-features'
+qvm-firewall.1 { } Checking arguments for 'qvm-firewall'
+WARNING: cannot import module for command 'qvm-firewall'
+qvm-kill.1 { } Checking arguments for 'qvm-kill'
+WARNING: cannot import module for command 'qvm-kill'
+qvm-ls.1 { } Checking arguments for 'qvm-ls'
+WARNING: cannot import module for command 'qvm-ls'
+qvm-notes.1 { } Checking arguments for 'qvm-notes'
+WARNING: cannot import module for command 'qvm-notes'
+qvm-pause.1 { } Checking arguments for 'qvm-pause'
+WARNING: cannot import module for command 'qvm-pause'
+qvm-pool.1 { } Checking arguments for 'qvm-pool'
+WARNING: cannot import module for command 'qvm-pool'
+qvm-prefs.1 { } Checking arguments for 'qvm-prefs'
+WARNING: cannot import module for command 'qvm-prefs'
+qvm-remove.1 { } Checking arguments for 'qvm-remove'
+WARNING: cannot import module for command 'qvm-remove'
+qvm-run.1 { } Checking arguments for 'qvm-run'
+WARNING: cannot import module for command 'qvm-run'
+qvm-service.1 { } Checking arguments for 'qvm-service'
+WARNING: cannot import module for command 'qvm-service'
+qvm-shutdown.1 { } Checking arguments for 'qvm-shutdown'
+WARNING: cannot import module for command 'qvm-shutdown'
+qvm-start-daemon.1 { } Checking arguments for 'qvm-start-daemon'
+WARNING: cannot import module for command 'qvm-start-daemon'
+qvm-start.1 { } Checking arguments for 'qvm-start'
+WARNING: cannot import module for command 'qvm-start'
+qvm-tags.1 { } Checking arguments for 'qvm-tags'
+WARNING: cannot import module for command 'qvm-tags'
+qvm-template.1 { } Checking arguments for 'qvm-template'
+WARNING: cannot import module for command 'qvm-template'
+qvm-unpause.1 { } Checking arguments for 'qvm-unpause'
+WARNING: cannot import module for command 'qvm-unpause'
+qvm-volume.1 { } Checking arguments for 'qvm-volume'
+WARNING: cannot import module for command 'qvm-volume'
+qubes-prefs.1 { } Checking arguments for 'qubes-prefs'
+WARNING: cannot import module for command 'qubes-prefs'
+done
+build succeeded, 60 warnings.
+
+The manual pages are in _build/man.
+
+Build finished. The manual pages are in _build/man.
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3/doc'
++ mkdir -p /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ VALAFLAGS=-g
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ CC=gcc
++ CXX=g++
++ TMPDIR=/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir
++ /usr/bin/python3 -Bs /usr/lib/rpm/redhat/pyproject_wheel.py /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/pyproject-wheeldir
+Processing /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  running dist_info
+  creating /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info
+  writing /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/PKG-INFO
+  writing dependency_links to /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/dependency_links.txt
+  writing entry points to /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/entry_points.txt
+  writing requirements to /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/requires.txt
+  writing top-level names to /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/top_level.txt
+  writing manifest file '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/SOURCES.txt'
+  reading manifest file '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/SOURCES.txt'
+  adding license file 'LICENSE'
+  writing manifest file '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin.egg-info/SOURCES.txt'
+  creating '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-modern-metadata-s5bphujy/qubesadmin-4.4.3.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: qubesadmin
+  Building wheel for qubesadmin (pyproject.toml): started
+  Running command Building wheel for qubesadmin (pyproject.toml)
+  running bdist_wheel
+  running build
+  running build_py
+  creating build
+  creating build/lib
+  creating build/lib/qubesadmin
+  copying qubesadmin/__init__.py -> build/lib/qubesadmin
+  copying qubesadmin/tags.py -> build/lib/qubesadmin
+  copying qubesadmin/config.py -> build/lib/qubesadmin
+  copying qubesadmin/device_protocol.py -> build/lib/qubesadmin
+  copying qubesadmin/log.py -> build/lib/qubesadmin
+  copying qubesadmin/features.py -> build/lib/qubesadmin
+  copying qubesadmin/label.py -> build/lib/qubesadmin
+  copying qubesadmin/firewall.py -> build/lib/qubesadmin
+  copying qubesadmin/devices.py -> build/lib/qubesadmin
+  copying qubesadmin/spinner.py -> build/lib/qubesadmin
+  copying qubesadmin/app.py -> build/lib/qubesadmin
+  copying qubesadmin/exc.py -> build/lib/qubesadmin
+  copying qubesadmin/base.py -> build/lib/qubesadmin
+  copying qubesadmin/storage.py -> build/lib/qubesadmin
+  creating build/lib/qubesadmin/backup
+  copying qubesadmin/backup/__init__.py -> build/lib/qubesadmin/backup
+  copying qubesadmin/backup/core3.py -> build/lib/qubesadmin/backup
+  copying qubesadmin/backup/core2.py -> build/lib/qubesadmin/backup
+  copying qubesadmin/backup/dispvm.py -> build/lib/qubesadmin/backup
+  copying qubesadmin/backup/restore.py -> build/lib/qubesadmin/backup
+  creating build/lib/qubesadmin/vm
+  copying qubesadmin/vm/__init__.py -> build/lib/qubesadmin/vm
+  creating build/lib/qubesadmin/events
+  copying qubesadmin/events/__init__.py -> build/lib/qubesadmin/events
+  copying qubesadmin/events/utils.py -> build/lib/qubesadmin/events
+  creating build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_run.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/__init__.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_volume.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_create.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_start_daemon.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_template_postprocess.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_pool_legacy.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_remove.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_features.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_pause.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_start.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_kill.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_ls.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_notes.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_prefs.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_service.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_clone.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_check.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_firewall.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_backup.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_backup_restore.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_tags.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_unpause.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_pool.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_shutdown.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qubes_prefs.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_template.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/xcffibhelpers.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/qvm_device.py -> build/lib/qubesadmin/tools
+  copying qubesadmin/tools/dochelpers.py -> build/lib/qubesadmin/tools
+  creating build/lib/qubesadmin/utils
+  copying qubesadmin/utils/__init__.py -> build/lib/qubesadmin/utils
+  creating build/lib/qubesadmin/tests
+  copying qubesadmin/tests/__init__.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/tags.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/features.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/label.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/firewall.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/mock_app.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/devices.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/events.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/app.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/utils.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/errors.py -> build/lib/qubesadmin/tests
+  copying qubesadmin/tests/storage.py -> build/lib/qubesadmin/tests
+  creating build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/__init__.py -> build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/dispvm.py -> build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/backupcompatibility.py -> build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/restore.py -> build/lib/qubesadmin/tests/backup
+  creating build/lib/qubesadmin/tests/vm
+  copying qubesadmin/tests/vm/__init__.py -> build/lib/qubesadmin/tests/vm
+  copying qubesadmin/tests/vm/properties.py -> build/lib/qubesadmin/tests/vm
+  copying qubesadmin/tests/vm/dispvm.py -> build/lib/qubesadmin/tests/vm
+  copying qubesadmin/tests/vm/actions.py -> build/lib/qubesadmin/tests/vm
+  copying qubesadmin/tests/vm/storage.py -> build/lib/qubesadmin/tests/vm
+  creating build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_run.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/__init__.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_volume.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_create.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_start_daemon.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_template_postprocess.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_pool_legacy.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_remove.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_features.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/init.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_pause.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_start.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_kill.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_ls.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_notes.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_prefs.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_service.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_clone.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_check.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_firewall.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_backup.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_backup_restore.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_tags.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_unpause.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_pool.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_shutdown.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qubes_prefs.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_template.py -> build/lib/qubesadmin/tests/tools
+  copying qubesadmin/tests/tools/qvm_device.py -> build/lib/qubesadmin/tests/tools
+  running egg_info
+  creating qubesadmin.egg-info
+  writing qubesadmin.egg-info/PKG-INFO
+  writing dependency_links to qubesadmin.egg-info/dependency_links.txt
+  writing entry points to qubesadmin.egg-info/entry_points.txt
+  writing requirements to qubesadmin.egg-info/requires.txt
+  writing top-level names to qubesadmin.egg-info/top_level.txt
+  writing manifest file 'qubesadmin.egg-info/SOURCES.txt'
+  reading manifest file 'qubesadmin.egg-info/SOURCES.txt'
+  adding license file 'LICENSE'
+  writing manifest file 'qubesadmin.egg-info/SOURCES.txt'
+  copying qubesadmin/tests/backup/v3-qubes.xml -> build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/v3-firewall.xml -> build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/v4-qubes.xml -> build/lib/qubesadmin/tests/backup
+  copying qubesadmin/tests/backup/v4-firewall.xml -> build/lib/qubesadmin/tests/backup
+  installing to build/bdist.linux-x86_64/wheel
+  running install
+  running install_lib
+  creating build/bdist.linux-x86_64
+  creating build/bdist.linux-x86_64/wheel
+  creating build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/backup
+  copying build/lib/qubesadmin/backup/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/backup
+  copying build/lib/qubesadmin/backup/core3.py -> build/bdist.linux-x86_64/wheel/qubesadmin/backup
+  copying build/lib/qubesadmin/backup/core2.py -> build/bdist.linux-x86_64/wheel/qubesadmin/backup
+  copying build/lib/qubesadmin/backup/dispvm.py -> build/bdist.linux-x86_64/wheel/qubesadmin/backup
+  copying build/lib/qubesadmin/backup/restore.py -> build/bdist.linux-x86_64/wheel/qubesadmin/backup
+  copying build/lib/qubesadmin/tags.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/config.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/device_protocol.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/vm
+  copying build/lib/qubesadmin/vm/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/vm
+  copying build/lib/qubesadmin/log.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/features.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/events
+  copying build/lib/qubesadmin/events/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/events
+  copying build/lib/qubesadmin/events/utils.py -> build/bdist.linux-x86_64/wheel/qubesadmin/events
+  copying build/lib/qubesadmin/label.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/firewall.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/devices.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/spinner.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_run.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_volume.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_create.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_start_daemon.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_template_postprocess.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_pool_legacy.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_remove.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_features.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_pause.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_start.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_kill.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_ls.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_notes.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_prefs.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_service.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_clone.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_check.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_firewall.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_backup.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_backup_restore.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_tags.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_unpause.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_pool.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_shutdown.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qubes_prefs.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_template.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/xcffibhelpers.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/qvm_device.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  copying build/lib/qubesadmin/tools/dochelpers.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tools
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/utils
+  copying build/lib/qubesadmin/utils/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/utils
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/v3-qubes.xml -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/v3-firewall.xml -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/v4-qubes.xml -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/dispvm.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/v4-firewall.xml -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/backupcompatibility.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/backup/restore.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/backup
+  copying build/lib/qubesadmin/tests/tags.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/tests/vm
+  copying build/lib/qubesadmin/tests/vm/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/vm
+  copying build/lib/qubesadmin/tests/vm/properties.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/vm
+  copying build/lib/qubesadmin/tests/vm/dispvm.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/vm
+  copying build/lib/qubesadmin/tests/vm/actions.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/vm
+  copying build/lib/qubesadmin/tests/vm/storage.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/vm
+  copying build/lib/qubesadmin/tests/features.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/label.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/firewall.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/mock_app.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/devices.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  creating build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_run.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/__init__.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_volume.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_create.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_start_daemon.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_template_postprocess.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_pool_legacy.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_remove.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_features.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/init.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_pause.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_start.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_kill.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_ls.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_notes.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_prefs.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_service.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_clone.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_check.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_firewall.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_backup.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_backup_restore.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_tags.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_unpause.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_pool.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_shutdown.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qubes_prefs.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_template.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/tools/qvm_device.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests/tools
+  copying build/lib/qubesadmin/tests/events.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/app.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/utils.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/errors.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/tests/storage.py -> build/bdist.linux-x86_64/wheel/qubesadmin/tests
+  copying build/lib/qubesadmin/app.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/exc.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/base.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  copying build/lib/qubesadmin/storage.py -> build/bdist.linux-x86_64/wheel/qubesadmin
+  running install_egg_info
+  Copying qubesadmin.egg-info to build/bdist.linux-x86_64/wheel/qubesadmin-4.4.3-py3.13.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/qubesadmin-4.4.3.dist-info/WHEEL
+  creating '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir/pip-wheel-iqcz_zp8/.tmp-g51sdmnt/qubesadmin-4.4.3-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'qubesadmin/__init__.py'
+  adding 'qubesadmin/app.py'
+  adding 'qubesadmin/base.py'
+  adding 'qubesadmin/config.py'
+  adding 'qubesadmin/device_protocol.py'
+  adding 'qubesadmin/devices.py'
+  adding 'qubesadmin/exc.py'
+  adding 'qubesadmin/features.py'
+  adding 'qubesadmin/firewall.py'
+  adding 'qubesadmin/label.py'
+  adding 'qubesadmin/log.py'
+  adding 'qubesadmin/spinner.py'
+  adding 'qubesadmin/storage.py'
+  adding 'qubesadmin/tags.py'
+  adding 'qubesadmin/backup/__init__.py'
+  adding 'qubesadmin/backup/core2.py'
+  adding 'qubesadmin/backup/core3.py'
+  adding 'qubesadmin/backup/dispvm.py'
+  adding 'qubesadmin/backup/restore.py'
+  adding 'qubesadmin/events/__init__.py'
+  adding 'qubesadmin/events/utils.py'
+  adding 'qubesadmin/tests/__init__.py'
+  adding 'qubesadmin/tests/app.py'
+  adding 'qubesadmin/tests/devices.py'
+  adding 'qubesadmin/tests/errors.py'
+  adding 'qubesadmin/tests/events.py'
+  adding 'qubesadmin/tests/features.py'
+  adding 'qubesadmin/tests/firewall.py'
+  adding 'qubesadmin/tests/label.py'
+  adding 'qubesadmin/tests/mock_app.py'
+  adding 'qubesadmin/tests/storage.py'
+  adding 'qubesadmin/tests/tags.py'
+  adding 'qubesadmin/tests/utils.py'
+  adding 'qubesadmin/tests/backup/__init__.py'
+  adding 'qubesadmin/tests/backup/backupcompatibility.py'
+  adding 'qubesadmin/tests/backup/dispvm.py'
+  adding 'qubesadmin/tests/backup/restore.py'
+  adding 'qubesadmin/tests/backup/v3-firewall.xml'
+  adding 'qubesadmin/tests/backup/v3-qubes.xml'
+  adding 'qubesadmin/tests/backup/v4-firewall.xml'
+  adding 'qubesadmin/tests/backup/v4-qubes.xml'
+  adding 'qubesadmin/tests/tools/__init__.py'
+  adding 'qubesadmin/tests/tools/init.py'
+  adding 'qubesadmin/tests/tools/qubes_prefs.py'
+  adding 'qubesadmin/tests/tools/qvm_backup.py'
+  adding 'qubesadmin/tests/tools/qvm_backup_restore.py'
+  adding 'qubesadmin/tests/tools/qvm_check.py'
+  adding 'qubesadmin/tests/tools/qvm_clone.py'
+  adding 'qubesadmin/tests/tools/qvm_create.py'
+  adding 'qubesadmin/tests/tools/qvm_device.py'
+  adding 'qubesadmin/tests/tools/qvm_features.py'
+  adding 'qubesadmin/tests/tools/qvm_firewall.py'
+  adding 'qubesadmin/tests/tools/qvm_kill.py'
+  adding 'qubesadmin/tests/tools/qvm_ls.py'
+  adding 'qubesadmin/tests/tools/qvm_notes.py'
+  adding 'qubesadmin/tests/tools/qvm_pause.py'
+  adding 'qubesadmin/tests/tools/qvm_pool.py'
+  adding 'qubesadmin/tests/tools/qvm_pool_legacy.py'
+  adding 'qubesadmin/tests/tools/qvm_prefs.py'
+  adding 'qubesadmin/tests/tools/qvm_remove.py'
+  adding 'qubesadmin/tests/tools/qvm_run.py'
+  adding 'qubesadmin/tests/tools/qvm_service.py'
+  adding 'qubesadmin/tests/tools/qvm_shutdown.py'
+  adding 'qubesadmin/tests/tools/qvm_start.py'
+  adding 'qubesadmin/tests/tools/qvm_start_daemon.py'
+  adding 'qubesadmin/tests/tools/qvm_tags.py'
+  adding 'qubesadmin/tests/tools/qvm_template.py'
+  adding 'qubesadmin/tests/tools/qvm_template_postprocess.py'
+  adding 'qubesadmin/tests/tools/qvm_unpause.py'
+  adding 'qubesadmin/tests/tools/qvm_volume.py'
+  adding 'qubesadmin/tests/vm/__init__.py'
+  adding 'qubesadmin/tests/vm/actions.py'
+  adding 'qubesadmin/tests/vm/dispvm.py'
+  adding 'qubesadmin/tests/vm/properties.py'
+  adding 'qubesadmin/tests/vm/storage.py'
+  adding 'qubesadmin/tools/__init__.py'
+  adding 'qubesadmin/tools/dochelpers.py'
+  adding 'qubesadmin/tools/qubes_prefs.py'
+  adding 'qubesadmin/tools/qvm_backup.py'
+  adding 'qubesadmin/tools/qvm_backup_restore.py'
+  adding 'qubesadmin/tools/qvm_check.py'
+  adding 'qubesadmin/tools/qvm_clone.py'
+  adding 'qubesadmin/tools/qvm_create.py'
+  adding 'qubesadmin/tools/qvm_device.py'
+  adding 'qubesadmin/tools/qvm_features.py'
+  adding 'qubesadmin/tools/qvm_firewall.py'
+  adding 'qubesadmin/tools/qvm_kill.py'
+  adding 'qubesadmin/tools/qvm_ls.py'
+  adding 'qubesadmin/tools/qvm_notes.py'
+  adding 'qubesadmin/tools/qvm_pause.py'
+  adding 'qubesadmin/tools/qvm_pool.py'
+  adding 'qubesadmin/tools/qvm_pool_legacy.py'
+  adding 'qubesadmin/tools/qvm_prefs.py'
+  adding 'qubesadmin/tools/qvm_remove.py'
+  adding 'qubesadmin/tools/qvm_run.py'
+  adding 'qubesadmin/tools/qvm_service.py'
+  adding 'qubesadmin/tools/qvm_shutdown.py'
+  adding 'qubesadmin/tools/qvm_start.py'
+  adding 'qubesadmin/tools/qvm_start_daemon.py'
+  adding 'qubesadmin/tools/qvm_tags.py'
+  adding 'qubesadmin/tools/qvm_template.py'
+  adding 'qubesadmin/tools/qvm_template_postprocess.py'
+  adding 'qubesadmin/tools/qvm_unpause.py'
+  adding 'qubesadmin/tools/qvm_volume.py'
+  adding 'qubesadmin/tools/xcffibhelpers.py'
+  adding 'qubesadmin/utils/__init__.py'
+  adding 'qubesadmin/vm/__init__.py'
+  adding 'qubesadmin-4.4.3.dist-info/LICENSE'
+  adding 'qubesadmin-4.4.3.dist-info/METADATA'
+  adding 'qubesadmin-4.4.3.dist-info/WHEEL'
+  adding 'qubesadmin-4.4.3.dist-info/entry_points.txt'
+  adding 'qubesadmin-4.4.3.dist-info/top_level.txt'
+  adding 'qubesadmin-4.4.3.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for qubesadmin (pyproject.toml): finished with status 'done'
+  Created wheel for qubesadmin: filename=qubesadmin-4.4.3-py3-none-any.whl size=385789 sha256=1faf18c763d73f236570e80334433c9f86423876d829552040c73d4896eb96e0
+  Stored in directory: /root/.cache/pip/wheels/66/89/1d/c97c73ea44859e995474ed05dfa78f8cfe03022ebe8546521a
+Successfully built qubesadmin
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.qvukp6
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ '[' /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT '!=' / ']'
++ rm -rf /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT
+++ dirname /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT
++ mkdir -p /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ mkdir /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT
++ CFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CFLAGS
++ CXXFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer '
++ export CXXFLAGS
++ FFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FFLAGS
++ FCFLAGS='-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -I/usr/lib/gfortran/modules '
++ export FCFLAGS
++ VALAFLAGS=-g
++ export VALAFLAGS
++ RUSTFLAGS='-Copt-level=3 -Cdebuginfo=2 -Ccodegen-units=1 -Cstrip=none -Cforce-frame-pointers=yes --cap-lints=warn'
++ export RUSTFLAGS
++ LDFLAGS='-Wl,-z,relro -Wl,--as-needed   -Wl,-z,now -specs=/usr/lib/rpm/redhat/redhat-hardened-ld -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -Wl,--build-id=sha1  '
++ export LDFLAGS
++ LT_SYS_LIBRARY_PATH=/usr/lib:
++ export LT_SYS_LIBRARY_PATH
++ CC=gcc
++ export CC
++ CXX=g++
++ export CXX
++ cd qubes-core-admin-client-4.4.3
+++ xargs basename --multiple
+++ ls /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/pyproject-wheeldir/qubesadmin-4.4.3-py3-none-any.whl
+++ sed -E 's/([^-]+)-([^-]+)-.+\.whl/\1==\2/'
++ specifier=qubesadmin==4.4.3
++ '[' -z qubesadmin==4.4.3 ']'
++ TMPDIR=/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/.pyproject-builddir
++ /usr/bin/python3 -m pip install --root /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT --prefix /usr --no-deps --disable-pip-version-check --progress-bar off --verbose --ignore-installed --no-warn-script-location --no-index --no-cache-dir --find-links /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/pyproject-wheeldir qubesadmin==4.4.3
+Using pip 24.2 from /usr/lib/python3.13/site-packages/pip (python 3.13)
+Looking in links: /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/pyproject-wheeldir
+Processing /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/pyproject-wheeldir/qubesadmin-4.4.3-py3-none-any.whl
+Installing collected packages: qubesadmin
+  Creating /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qubes-prefs to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-backup to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-backup-restore to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-check to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-clone to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-create to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-device to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-features to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-firewall to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-kill to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-ls to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-notes to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pause to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pool to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pool-legacy to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-prefs to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-remove to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-run to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-service to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-shutdown to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start-daemon to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-tags to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-template to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-template-postprocess to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-unpause to 755
+  changing mode of /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-volume to 755
+Successfully installed qubesadmin-4.4.3
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ '[' -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin ']'
++ '[' -z sP ']'
++ shebang_flags=-kasP
++ /usr/bin/python3 -B /usr/lib/rpm/redhat/pathfix.py -pni /usr/bin/python3 -kasP /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qubes-prefs /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-backup /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-backup-restore /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-check /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-clone /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-create /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-device /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-features /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-firewall /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-kill /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-ls /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-notes /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pause /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pool /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pool-legacy /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-prefs /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-remove /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-run /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-service /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-shutdown /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start-daemon /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-tags /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-template /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-template-postprocess /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-unpause /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-volume
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qubes-prefs: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-backup: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-backup-restore: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-check: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-clone: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-create: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-device: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-features: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-firewall: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-kill: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-ls: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-notes: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pause: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pool: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-pool-legacy: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-prefs: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-remove: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-run: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-service: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-shutdown: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start-daemon: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-tags: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-template: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-template-postprocess: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-unpause: updating
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-volume: updating
++ rm -rfv /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/__pycache__
++ rm -f /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch-pyproject-ghost-distinfo
++ site_dirs=()
++ '[' -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages ']'
++ site_dirs+=("/usr/lib/python3.13/site-packages")
++ '[' /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib64/python3.13/site-packages '!=' /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages ']'
++ '[' -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib64/python3.13/site-packages ']'
++ for site_dir in ${site_dirs[@]}
++ for distinfo in /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT$site_dir/*.dist-info
++ echo '%ghost %dir /usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info'
++ sed -i s/pip/rpm/ /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info/INSTALLER
++ PYTHONPATH=/usr/lib/rpm/redhat
++ /usr/bin/python3 -B /usr/lib/rpm/redhat/pyproject_preprocess_record.py --buildroot /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT --record /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info/RECORD --output /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch-pyproject-record
++ rm -fv /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info/RECORD
+removed '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info/RECORD'
++ rm -fv /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info/REQUESTED
+removed '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin-4.4.3.dist-info/REQUESTED'
+++ wc -l /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch-pyproject-ghost-distinfo
+++ cut -f1 '-d '
++ lines=1
++ '[' 1 -ne 1 ']'
++ make install-misc DESTDIR=/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT
+install -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/etc/xdg/autostart
+install -m 0644 etc/qvm-start-daemon.desktop /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/etc/xdg/autostart/
+install -m 0644 etc/qvm-start-daemon-kde.desktop /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/etc/xdg/autostart/
+install -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin
+ln -sf qvm-start-daemon /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-start-gui
+for i in block usb pci; do ln -sf qvm-device /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/"qvm-$i"; done
+install -m 0755 scripts/qubes-guivm-session /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/
+install -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/etc/qubes/post-install.d
+install -m 0755 scripts/30-keyboard-layout-service.sh \
+	/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/etc/qubes/post-install.d/30-keyboard-layout-service.sh
+install -D scripts/qvm-console /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/bin/qvm-console
++ make -C doc DESTDIR=/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT PYTHON=/usr/bin/python3 SPHINXBUILD=sphinx-build-3.13 install
+make: Entering directory '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3/doc'
+sphinx-build-3.13 -b man -d _build/doctrees   . _build/man
+Running Sphinx v7.3.7
+fatal: not a git repository (or any parent up to mount point /root)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+loading pickled environment... done
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [man]: all manpages
+updating environment: 0 added, 2 changed, 0 removed
+reading sources... [ 50%] qubesadmin.tests.tools
+reading sources... [100%] qubesadmin.tools
+
+looking for now-outdated files... none found
+pickling environment... WARNING: autodoc: failed to import module 'qvm_start_daemon' from module 'qubesadmin.tests.tools'; the following exception was raised:
+No module named 'Xlib'
+WARNING: autodoc: failed to import module 'qvm_start_daemon' from module 'qubesadmin.tools'; the following exception was raised:
+No module named 'Xlib'
+done
+checking consistency... done
+writing... qvm-backup-restore.1 { } Checking arguments for 'qvm-backup-restore'
+qvm-backup.1 { } Checking arguments for 'qvm-backup'
+qvm-check.1 { } Checking arguments for 'qvm-check'
+qvm-clone.1 { } Checking arguments for 'qvm-clone'
+qvm-create.1 { } Checking arguments for 'qvm-create'
+qvm-device.1 { } Checking arguments for 'qvm-device'
+qvm-features.1 { } Checking arguments for 'qvm-features'
+qvm-firewall.1 { } Checking arguments for 'qvm-firewall'
+qvm-kill.1 { } Checking arguments for 'qvm-kill'
+qvm-ls.1 { } Checking arguments for 'qvm-ls'
+qvm-notes.1 { } Checking arguments for 'qvm-notes'
+qvm-pause.1 { } Checking arguments for 'qvm-pause'
+qvm-pool.1 { } Checking arguments for 'qvm-pool'
+qvm-prefs.1 { } Checking arguments for 'qvm-prefs'
+qvm-remove.1 { } Checking arguments for 'qvm-remove'
+qvm-run.1 { } Checking arguments for 'qvm-run'
+qvm-service.1 { } Checking arguments for 'qvm-service'
+qvm-shutdown.1 { } Checking arguments for 'qvm-shutdown'
+qvm-start-daemon.1 { } Checking arguments for 'qvm-start-daemon'
+WARNING: cannot import module for command 'qvm-start-daemon'
+qvm-start.1 { } Checking arguments for 'qvm-start'
+qvm-tags.1 { } Checking arguments for 'qvm-tags'
+qvm-template.1 { } Checking arguments for 'qvm-template'
+qvm-unpause.1 { } Checking arguments for 'qvm-unpause'
+qvm-volume.1 { } Checking arguments for 'qvm-volume'
+qubes-prefs.1 { } Checking arguments for 'qubes-prefs'
+done
+build succeeded, 3 warnings.
+
+The manual pages are in _build/man.
+
+Build finished. The manual pages are in _build/man.
+mkdir -p /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/share/man/man1
+cp _build/man/* /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/share/man/man1/
+for i in block usb pci; do ln -sf -- qvm-device.1 /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/"usr/share/man/man1/qvm-$i.1"; done
+make: Leaving directory '/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3/doc'
++ /usr/lib/rpm/check-buildroot
++ /usr/lib/rpm/redhat/brp-ldconfig
++ /usr/lib/rpm/brp-compress
++ /usr/lib/rpm/brp-strip /usr/bin/strip
++ /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
++ /usr/lib/rpm/redhat/brp-strip-lto /usr/bin/strip
++ /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
++ /usr/lib/rpm/check-rpaths
++ /usr/lib/rpm/redhat/brp-mangle-shebangs
+mangling shebang in /etc/qubes/post-install.d/30-keyboard-layout-service.sh from /bin/sh to #!/usr/bin/sh
+mangling shebang in /usr/bin/qvm-console from /bin/bash to #!/usr/bin/bash
+mangling shebang in /usr/bin/qubes-guivm-session from /bin/bash -e to #!/usr/bin/bash -e
++ /usr/lib/rpm/brp-remove-la-files
++ env /usr/lib/rpm/redhat/brp-python-bytecompile '' 1 0 -j16
+Bytecompiling .py files below /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13 using python3.13
+Not clamping source mtimes, $SOURCE_DATE_EPOCH not set
++ /usr/lib/rpm/redhat/brp-python-hardlink
++ /usr/bin/add-determinism --brp -j16 /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/restore.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/dispvm.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/core2.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/core3.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/dispvm.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/core2.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/vm/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/vm/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/events/__pycache__/utils.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/events/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/events/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/firewall.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/tags.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/device_protocol.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/features.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/log.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/app.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/storage.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/storage.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/exc.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/devices.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/spinner.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/base.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/label.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/device_protocol.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/app.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_device.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/config.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/xcffibhelpers.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_service.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_template_postprocess.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_backup_restore.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_backup.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_features.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_clone.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_check.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_pause.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_kill.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_tags.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_run.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_firewall.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_prefs.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_volume.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_run.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_start_daemon.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_start_daemon.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_create.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_start.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_shutdown.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_ls.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_remove.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_pool.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_pool_legacy.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qubes_prefs.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_template.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_template.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_unpause.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/dochelpers.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_check.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_backup_restore.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/utils/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/utils/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/backup/__pycache__/restore.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/backup/__pycache__/dispvm.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/qvm_notes.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/backup/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/backup/__pycache__/backupcompatibility.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/backup/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/vm/__pycache__/actions.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/vm/__pycache__/storage.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/vm/__pycache__/dispvm.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/vm/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/vm/__pycache__/properties.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/firewall.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/tags.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/features.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/utils.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/app.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/storage.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/events.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/errors.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/mock_app.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/__init__.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/__pycache__/base.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/devices.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/label.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/__pycache__/__init__.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/init.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_service.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_backup_restore.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_template_postprocess.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_backup.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_features.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_clone.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_check.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_pause.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_tags.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_kill.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_firewall.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_prefs.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_run.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_volume.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/__init__.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_start.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_ls.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_pool.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_pool_legacy.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_shutdown.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qubes_prefs.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_notes.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_unpause.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_remove.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_start_daemon.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_template_postprocess.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/core3.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_device.cpython-313.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/backup/__pycache__/backupcompatibility.cpython-313.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tools/__pycache__/dochelpers.cpython-313.opt-1.pyc: replacing with normalized version
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_template.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/tests/tools/__pycache__/qvm_create.cpython-313.opt-1.pyc: rewriting with normalized contents
+/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/lib/python3.13/site-packages/qubesadmin/backup/__pycache__/restore.cpython-313.pyc: replacing with normalized version
+Scanned 35 directories and 383 files,
+               processed 125 inodes,
+               125 modified (44 replaced + 81 rewritten),
+               0 unsupported format, 0 errors
+Processing files: qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch
+Executing(%doc): /bin/sh -e /var/tmp/rpm-tmp.8fZzsa
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ cd qubes-core-admin-client-4.4.3
++ DOCDIR=/root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/share/doc/qubes-core-admin-client
++ export LC_ALL=C.UTF-8
++ LC_ALL=C.UTF-8
++ export DOCDIR
++ /usr/bin/mkdir -p /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/share/doc/qubes-core-admin-client
++ cp -pr /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/qubes-core-admin-client-4.4.3/LICENSE /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT/usr/share/doc/qubes-core-admin-client
++ RPM_EC=0
+++ jobs -p
++ exit 0
+Provides: config(qubes-core-admin-client) = 4.4.3-1.px2base540.fc41 qubes-core-admin-client = 4.4.3-1.px2base540.fc41
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /usr/bin/bash /usr/bin/python3
+Conflicts: qubes-core-agent < 4.1.9 qubes-gui-daemon < 4.1.7
+Processing files: python3-qubesadmin-4.4.3-1.px2base540.fc41.noarch
+Provides: python-qubesadmin = 4.4.3-1.px2base540.fc41 python3-qubesadmin = 4.4.3-1.px2base540.fc41 python3.13-qubesadmin = 4.4.3-1.px2base540.fc41 python3.13dist(qubesadmin) = 4.4.3 python3dist(qubesadmin) = 4.4.3
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /usr/bin/sh python(abi) = 3.13 python3.13dist(lxml) >= 5.3 python3.13dist(python-xlib) >= 0.33 python3.13dist(pyxdg) >= 0.27 python3.13dist(pyyaml) >= 6 python3.13dist(rpm) >= 0.4 python3.13dist(tqdm) >= 4.67 python3.13dist(xcffib) >= 1.5
+Conflicts: qubes-core-dom0 < 4.4.1 qubes-manager < 4.3.7
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build/BUILDROOT
+Wrote: /root/rpmbuild/RPMS/noarch/qubes-core-admin-client-4.4.3-1.px2base540.fc41.noarch.rpm
+Wrote: /root/rpmbuild/RPMS/noarch/python3-qubesadmin-4.4.3-1.px2base540.fc41.noarch.rpm
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.LizaHd
++ umask 022
++ cd /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ test -d /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ rm -rf /root/rpmbuild/BUILD/qubes-core-admin-client-4.4.3-build
++ RPM_EC=0
+++ jobs -p
++ exit 0
+
+RPM build warnings:
+    %source_date_epoch_from_changelog is set, but %changelog has no entries to take a date from
