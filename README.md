@@ -5,6 +5,8 @@ memory, disk writes and time — dom0 daemons and tray widgets, memory balancing
 file copy, qube and disposable start-up, network qubes (sys-net, sys-firewall, sys-whonix), Xen/kernel/storage,
 updates and backups — plus tested patches for the issues that held up.
 
+Mirrored on Radicle as `rad:z2Cyy9U6DyAZXiftzJ2iU27uij2MA` ([ops/radicle.md](ops/radicle.md)).
+
 **The rule for every proposal:** no change to any security guarantee or to the Qubes security model. dom0 keeps
 treating everything from qubes as untrusted, no new parsing of qube data in dom0, no new channel between qubes
 (including cache/timing channels), and no security feature is switched off (SMT off, mitigations, page scrubbing,
