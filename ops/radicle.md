@@ -13,6 +13,10 @@ Clone:
     rad clone rad:z2Cyy9U6DyAZXiftzJ2iU27uij2MA
     git clone https://iris.radicle.network/z2Cyy9U6DyAZXiftzJ2iU27uij2MA.git      # plain git, no Radicle tools
 
+The same plain `git clone` path also works on seed.radicle.at, seed.cielago.xyz, seed.heptapod.dev, radicle.jarg.io,
+radicle.jobby.work and seed.pipapo.org. Seeds pick up new commits at their own pace, so one of them can be a push
+behind the others for a while; `git ls-remote <url> refs/heads/main` shows which commit a seed serves.
+
 Web view: https://radicle.network/nodes/iris.radicle.network/rad:z2Cyy9U6DyAZXiftzJ2iU27uij2MA
 
 Seeds holding it on 12 December 2026, 11:40 UTC (`rad sync status`, in sync with the node's signed refs):
@@ -24,5 +28,5 @@ the HTTP APIs of seven of these seeds reported the same head commit.
 Updates: `sync-perf-review.sh` on the lab host, next to the audit mirror's `sync-tracker.sh`, fetches GitHub `main`
 into a dedicated clone whose push URL for GitHub is disabled, refuses anything that is not a fast-forward, pushes it to
 Radicle and announces it. It takes the Radicle key's passphrase on stdin and is run
-after each push to this repository. The node itself, its key backup and how to restart it are described in the
+after each push to this repository and every 2 hours. The node itself, its key backup and how to restart it are described in the
 security audit's [ops/radicle.md](https://github.com/faycalbaklouti/qubes-os-security-lab/blob/main/ops/radicle.md).
