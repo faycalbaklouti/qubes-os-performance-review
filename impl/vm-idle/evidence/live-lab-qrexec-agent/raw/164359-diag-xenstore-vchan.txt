@@ -1,0 +1,24 @@
+### host_utc_start=2026-12-09T16:43:59.057Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle diag-xenstore-vchan
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+D=$(xl domid perf2b2-agentidle); echo "domid=$D"
+echo "vchan dirs under the qube (server side):"; xenstore-list /local/domain/$D/data/vchan 2>&1 | tr '\n' ' '; echo
+for peer in $(xenstore-list /local/domain/$D/data/vchan 2>/dev/null); do echo "peer $peer ports: $(xenstore-list /local/domain/$D/data/vchan/$peer 2>/dev/null | wc -l) -> $(xenstore-list /local/domain/$D/data/vchan/$peer 2>/dev/null | sort -n | tr '\n' ' ' | cut -c1-300)"; done
+echo "dom0-side vchan dirs for this qube:"; xenstore-list /local/domain/0/data/vchan/$D 2>&1 | sort -n | tr '\n' ' ' | cut -c1-300; echo
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'echo "qrexec-client-vm processes: $(pgrep -c qrexec-client-v)"; ps -eo pid,etimes,args | grep -E "[q]rexec-client-vm" | head -5' </dev/null
+### output:
+domid=35
+vchan dirs under the qube (server side):
+0 
+peer 0 ports: 7 -> 513 514 515 522 523 529 6000 
+dom0-side vchan dirs for this qube:
+xenstore-list: could not list path /local/domain/0/data/vchan/35 
+
+qrexec-client-vm processes: 0
+
+### rc=0 host_utc_end=2026-12-09T16:44:02.261Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

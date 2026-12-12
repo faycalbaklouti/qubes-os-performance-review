@@ -1,0 +1,14 @@
+### host_utc_start=2026-12-09T14:17:34.687Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac W1-after-qvmls
+date -u +%FT%T.%3NZ; qvm-ls --running 2>/dev/null | cat
+### output:
+2026-12-09T14:17:37.031Z
+NAME          STATE    CLASS    LABEL  TEMPLATE           NETVM
+dom0          Running  AdminVM  black  -                  -
+sys-firewall  Running  DispVM   green  default-dvm        sys-net
+sys-net       Running  AppVM    red    fedora-44-xfce     -
+sys-usb       Running  DispVM   red    default-dvm        -
+sys-whonix    Running  AppVM    black  whonix-gateway-18  sys-firewall
+
+### rc=0 host_utc_end=2026-12-09T14:17:37.204Z

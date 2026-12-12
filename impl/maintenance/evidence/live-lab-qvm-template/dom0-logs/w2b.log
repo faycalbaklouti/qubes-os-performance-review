@@ -1,0 +1,35 @@
+== W2b start 2026-12-09T14:30:43Z as user
+please wait... ........
+NAME               STATE    CLASS       LABEL  TEMPLATE  NETVM
+perf2b2-ac-d13min  Running  TemplateVM  black  -         -
+== features before
+default-menu-items    debian-xterm.desktop
+menu-items            debian-xterm.desktop
+netvm-menu-items      debian-xterm.desktop
+template-name         debian-13-minimal
+template-epoch        0
+template-version      4.3.0
+template-release      202607181310
+template-reponame     @commandline
+template-buildtime    2026-07-18 15:22:04
+template-installtime  2026-12-09 14:26:59
+template-license      GPLv3+
+template-url          http://www.qubes-os.org
+template-summary      Qubes OS template for debian-13-minimal
+template-description  Qubes OS template for debian-13-minimal.
+features rc=0
+== shutdown
+shutdown rc=0
+please wait... ........
+NAME               STATE   CLASS       LABEL  TEMPLATE  NETVM
+perf2b2-ac-d13min  Halted  TemplateVM  black  -         -
+== qvm-features perf2b2-ac-d13min qrexec 1
+features rc=0
+== request's start+print line, same qube
+13.6
+start+run rc=0
+shutdown rc=0
+please wait... ........
+NAME               STATE   CLASS       LABEL  TEMPLATE  NETVM
+perf2b2-ac-d13min  Halted  TemplateVM  black  -         -
+== W2b end 2026-12-09T14:31:17Z

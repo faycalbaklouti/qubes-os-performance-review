@@ -1,0 +1,42 @@
+### host_utc_start=2026-12-09T16:17:47.277Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle build-tools-check
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'tail -c 600 /root/build.log | tr "\r" "\n" | grep -v "^$" | tail -6; echo ---; rpm -q gcc make pkgconf-pkg-config patch git-core pam pam-devel qubes-libvchan-xen qubes-libvchan-xen-devel xz tar glibc-devel 2>&1; gcc --version | head -1; ls /usr/include/security/pam_appl.h /usr/include/vchan-xen/libvchan.h /usr/lib64/pkgconfig/vchan-xen.pc 2>&1; rpm -qa gpg-pubkey --qf "%{version}-%{release} %{summary}\n"; echo ---; systemctl show -p ActiveState,SubState,Result qubes-update-check.service; ip -o -4 addr show eth0 | cut -c1-80' </dev/null
+### output:
+[7/7] pam-devel-0:1.7.2-2.fc44.x86_64     0% |   0.0   B/s |  -1.0   B |  ?     
+>>> Interrupted
+--------------------------------------------------------------------------------
+[7/7] Total                             100% |   0.0   B/s |   0.0   B |  06m00s
+Failed to download packages
+ Librepo error: Curl error (28): Timeout was reached for https://mirrors.fedoraproject.org/metalink?repo=updates-released-f44&arch=x86_64 [Connection timed out after 30001 milliseconds]
+---
+gcc-16.2.1-3.fc44.x86_64
+make-4.4.1-12.fc44.x86_64
+pkgconf-pkg-config-2.5.1-1.fc44.x86_64
+package patch is not installed
+package git-core is not installed
+pam-1.7.2-2.fc44.x86_64
+package pam-devel is not installed
+qubes-libvchan-xen-4.2.8-1.fc44.x86_64
+package qubes-libvchan-xen-devel is not installed
+xz-5.8.2-2.fc44.x86_64
+tar-1.35-9.fc44.x86_64
+glibc-devel-2.43-9.fc44.x86_64
+gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)
+ls: cannot access '/usr/include/security/pam_appl.h': No such file or directory
+ls: cannot access '/usr/include/vchan-xen/libvchan.h': No such file or directory
+ls: cannot access '/usr/lib64/pkgconfig/vchan-xen.pc': No such file or directory
+36f612dcf27f7d1a48a835e4dbfcf71c6d9f90a6-6786af3b Fedora (44) <fedora-44-primary@fedoraproject.org> public key
+f3fa3f99d6281f7b3a3e5e871c3d9b627f3fada4-6616f727 Qubes OS Release 4.3 Signing Key public key
+07b41f5571113294e2bed3a44baabfdb9baef944-680c1fb3 Qubes OS Release 4.3 Unstable Signing Key public key
+---
+ActiveState=inactive
+SubState=dead
+Result=success
+2: eth0    inet 10.137.0.18/32 scope global eth0\       valid_lft forever prefer
+
+### rc=0 host_utc_end=2026-12-09T16:17:51.929Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

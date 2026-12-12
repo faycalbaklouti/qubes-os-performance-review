@@ -1,0 +1,14 @@
+### host_utc_start=2026-12-09T14:04:55.196Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac fresh-launch
+D=/tmp/perf2b2-ac; command rm -f $D/fresh.done
+setsid -f bash -c "bash $D/fresh.sh > $D/fresh.log 2>&1; echo STEPRC=\$? > $D/fresh.done" < /dev/null > /dev/null 2>&1
+sleep 1; pgrep -af "fresh.sh|qubes-dom0-update" | head -5; echo LAUNCHED fresh
+### output:
+106297 bash -c bash /tmp/perf2b2-ac/fresh.sh > /tmp/perf2b2-ac/fresh.log 2>&1; echo STEPRC=$? > /tmp/perf2b2-ac/fresh.done
+106299 bash /tmp/perf2b2-ac/fresh.sh
+106301 timeout 900 qubes-dom0-update --check-only
+106302 /usr/bin/bash /usr/bin/qubes-dom0-update --check-only
+LAUNCHED fresh
+
+### rc=0 host_utc_end=2026-12-09T14:04:58.568Z

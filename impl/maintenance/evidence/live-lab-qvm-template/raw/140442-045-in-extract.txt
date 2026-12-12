@@ -1,0 +1,23 @@
+### host_utc_start=2026-12-09T14:04:42.046Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac in-extract
+cd /tmp/perf2b2-ac && base64 -d dom0-in.b64 > dom0-in.tgz && sha256sum dom0-in.tgz && tar --no-same-owner -xzf dom0-in.tgz && chmod 0755 /tmp/perf2b2-ac && command ls -la --color=never /tmp/perf2b2-ac && sha256sum -c overlay-4.3.patch.sha256
+### output:
+59e3eb04ce3f7991caf8c233436bf54f678b77266213fd9c95e6b000833861f2  dom0-in.tgz
+total 44
+drwxr-xr-x  2 user user  260 Dec  9 14:04 .
+drwxrwxrwt 12 root root  260 Dec  9 14:04 ..
+-rwxrwxr-x  1 root root  347 Dec  9 14:04 dl.sh
+-rw-r--r--  1 root root 3494 Dec  9 14:04 dom0-in.b64
+-rw-r--r--  1 root root 2585 Dec  9 14:04 dom0-in.tgz
+-rwxrwxr-x  1 root root  365 Dec  9 14:04 fresh.sh
+-rw-rw-r--  1 root root 2213 Dec  9 14:04 overlay-4.3.patch
+-rw-rw-r--  1 root root   84 Dec  9 14:04 overlay-4.3.patch.sha256
+-rwxrwxr-x  1 root root 1783 Dec  9 14:04 prep.sh
+-rwxrwxr-x  1 root root  484 Dec  9 14:04 restore.sh
+-rwxrwxr-x  1 root root  311 Dec  9 14:04 rm1.sh
+-rwxrwxr-x  1 root root 1035 Dec  9 14:04 w1.sh
+-rwxrwxr-x  1 root root 1272 Dec  9 14:04 w2.sh
+overlay-4.3.patch: OK
+
+### rc=0 host_utc_end=2026-12-09T14:04:44.407Z

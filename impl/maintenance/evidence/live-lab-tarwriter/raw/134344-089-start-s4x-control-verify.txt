@@ -1,0 +1,9 @@
+### host_utc_start=2026-12-09T13:43:44.090Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setsid -f setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user LOGNAME=user PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin LANG=C.UTF-8 bash -c 'cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s4x-control-verify.start; bash -x ./s4x-control-verify.sh > logs/s4x-control-verify.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s4x-control-verify.rc; }' </dev/null >/dev/null 2>&1; sleep 1; cat /home/user/tw-live/logs/s4x-control-verify.start; pgrep -u user -af "s4x-control-verify.sh" | head -3
+### output:
+start=2026-12-09T13:43:46.449Z
+77198 bash -c cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s4x-control-verify.start; bash -x ./s4x-control-verify.sh > logs/s4x-control-verify.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s4x-control-verify.rc; }
+77201 bash -x ./s4x-control-verify.sh
+
+### rc=0 host_utc_end=2026-12-09T13:43:47.478Z

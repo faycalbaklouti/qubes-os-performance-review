@@ -1,0 +1,55 @@
+### host_utc_start=2026-12-09T14:36:05.866Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac stage-qube-logs
+mkdir -p /tmp/perf2b2-ac/qube-logs && command cp -f /var/log/qubes/qrexec.perf2b2-ac-d13min.log /var/log/qubes/qubesdb.perf2b2-ac-d13min.log /var/log/xen/console/guest-perf2b2-ac-d13min.log /tmp/perf2b2-ac/qube-logs/ && sha256sum /var/log/qubes/qrexec.perf2b2-ac-d13min.log /var/log/qubes/qubesdb.perf2b2-ac-d13min.log /var/log/xen/console/guest-perf2b2-ac-d13min.log /tmp/perf2b2-ac/qube-logs/*
+echo "== user-dir items naming my qube"; find /home/user/.local /home/user/.config /home/user/.cache -name '*perf2b2*ac*' -o -name '*perf2b2_dac*' 2>/dev/null | head -20; echo "count=$(find /home/user/.local /home/user/.config /home/user/.cache \( -name '*perf2b2*ac*' -o -name '*perf2b2_dac*' \) 2>/dev/null | wc -l)"
+du -sh /tmp/perf2b2-ac; command ls -la --color=never /tmp/perf2b2-ac | head -40
+### output:
+1d2a17b22105aa4f95e0f9cc37d84daab11ee6916f2672fa3f61bb7f5a0e8a9d  /var/log/qubes/qrexec.perf2b2-ac-d13min.log
+a40b64ba77b4281cce8f4a4c90cfab9db98a7312c011037b5ad0f9ee973667bf  /var/log/qubes/qubesdb.perf2b2-ac-d13min.log
+276b152d91bba9db37dfd97358f547a528508616fbe29a8166d6eca921ebc5a9  /var/log/xen/console/guest-perf2b2-ac-d13min.log
+276b152d91bba9db37dfd97358f547a528508616fbe29a8166d6eca921ebc5a9  /tmp/perf2b2-ac/qube-logs/guest-perf2b2-ac-d13min.log
+1d2a17b22105aa4f95e0f9cc37d84daab11ee6916f2672fa3f61bb7f5a0e8a9d  /tmp/perf2b2-ac/qube-logs/qrexec.perf2b2-ac-d13min.log
+a40b64ba77b4281cce8f4a4c90cfab9db98a7312c011037b5ad0f9ee973667bf  /tmp/perf2b2-ac/qube-logs/qubesdb.perf2b2-ac-d13min.log
+== user-dir items naming my qube
+/home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dac_dd13min.menu
+count=1
+428K	/tmp/perf2b2-ac
+total 200
+drwxr-xr-x  3 user user   700 Dec  9 14:36 .
+drwxrwxrwt 12 root root   260 Dec  9 14:35 ..
+-rw-r--r--  1 user user     9 Dec  9 14:13 dl.done
+-rw-r--r--  1 user user 24674 Dec  9 14:13 dl.log
+-rwxrwxr-x  1 root root   347 Dec  9 14:04 dl.sh
+-rw-r--r--  1 root root  3494 Dec  9 14:04 dom0-in.b64
+-rw-r--r--  1 root root  2585 Dec  9 14:04 dom0-in.tgz
+-rw-r--r--  1 root root     9 Dec  9 14:10 fresh.done
+-rw-r--r--  1 root root  1050 Dec  9 14:10 fresh.log
+-rwxrwxr-x  1 root root   365 Dec  9 14:04 fresh.sh
+-rw-rw-r--  1 root root  2213 Dec  9 14:04 overlay-4.3.patch
+-rw-rw-r--  1 root root    84 Dec  9 14:04 overlay-4.3.patch.sha256
+-rw-r--r--  1 root root 32101 Dec  9 14:06 overlay-patched.b64
+-rw-r--r--  1 root root 23762 Dec  9 14:06 overlay-patched.tgz
+-rw-r--r--  1 user user  1439 Dec  9 14:05 prep.log
+-rwxrwxr-x  1 root root  1783 Dec  9 14:04 prep.sh
+drwxr-xr-x  2 root root   100 Dec  9 14:36 qube-logs
+-rw-r--r--  1 user user   400 Dec  9 14:35 restore.log
+-rwxrwxr-x  1 root root   484 Dec  9 14:04 restore.sh
+-rw-r--r--  1 user user   147 Dec  9 14:18 rm1.log
+-rwxrwxr-x  1 root root   311 Dec  9 14:04 rm1.sh
+-rw-r--r--  1 user user   147 Dec  9 14:32 rm2.log
+-rw-r--r--  1 user user     9 Dec  9 14:17 w1.done
+-rw-r--r--  1 user user   680 Dec  9 14:17 w1.log
+-rw-r--r--  1 user user     9 Dec  9 14:34 w1r.done
+-rw-r--r--  1 user user   680 Dec  9 14:34 w1r.log
+-rwxr-xr-x  1 root root  1035 Dec  9 14:32 w1r.sh
+-rwxrwxr-x  1 root root  1035 Dec  9 14:04 w1.sh
+-rw-r--r--  1 root root  1277 Dec  9 14:30 w2b.b64
+-rw-r--r--  1 user user     9 Dec  9 14:31 w2b.done
+-rw-r--r--  1 user user  1274 Dec  9 14:31 w2b.log
+-rw-r--r--  1 root root   945 Dec  9 14:30 w2b.sh
+-rw-r--r--  1 user user     9 Dec  9 14:28 w2.done
+-rw-r--r--  1 user user  1111 Dec  9 14:28 w2.log
+-rwxrwxr-x  1 root root  1272 Dec  9 14:04 w2.sh
+
+### rc=0 host_utc_end=2026-12-09T14:36:08.323Z

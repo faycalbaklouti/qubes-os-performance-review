@@ -1,0 +1,22 @@
++ : begin s3x
++ date -u +%FT%T.%3NZ
+2026-12-09T13:41:46.693Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ RUN='import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")'
++ sudo python3 -c 'import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")' /home/user/tw-live/tarwriter.py.stock --override-name=private.img /dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ wc -c
+210125312
++ sudo python3 -c 'import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")' /home/user/tw-live/tarwriter.py --override-name=private.img /dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ wc -c
+210125312
++ sudo python3 -c 'import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")' /home/user/tw-live/tarwriter.py --override-name=private.img /dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ tar -tvvf -
+-rw-r--r-- 0/0      2147483648 1970-01-01 00:00 private.img
++ echo 'pipestatus=0 0'
+pipestatus=0 0
++ : end s3x
++ date -u +%FT%T.%3NZ
+2026-12-09T13:41:49.978Z

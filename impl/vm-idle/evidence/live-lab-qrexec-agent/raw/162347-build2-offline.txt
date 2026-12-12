@@ -1,0 +1,109 @@
+### host_utc_start=2026-12-09T16:23:47.857Z timeout=500 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle build2-offline
+timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io -u root perf2b2-agentidle 'cat > /root/build2.sh' <<'BEOF'
+set -eux
+date -u +%FT%TZ
+rm -rf /root/b /root/q
+mkdir /root/b /root/q
+cd /root/b
+sha256sum /home/user/bundle.b64
+base64 -d /home/user/bundle.b64 > bundle.tar
+sha256sum bundle.tar
+tar -xf bundle.tar
+sha256sum -c SHA256SUMS
+rpm -K pam-devel-1.7.2-2.fc44.x86_64.rpm qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64.rpm
+rpm -ivh pam-devel-1.7.2-2.fc44.x86_64.rpm qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64.rpm
+rpm -q pam-devel qubes-libvchan-xen-devel gcc make
+tar -xJf agentidle-src.tar.xz -C /root/q
+cd /root/q
+sha256sum -c --quiet FILES.sha256
+echo SRC_MANIFEST_OK
+sha256sum agent/qrexec-agent.c agent/qrexec-agent-data.c
+grep -c sigterm_pending agent/qrexec-agent.c
+cat version
+make -C libqrexec all > /root/make-libqrexec.log 2>&1
+make -C agent qrexec-agent > /root/make-agent.log 2>&1
+grep -c 'warning:' /root/make-libqrexec.log /root/make-agent.log || true
+install -m 755 agent/qrexec-agent /root/qrexec-agent.patched
+if selinuxenabled 2>/dev/null; then chcon --reference=/usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched; fi
+ls -Z /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
+sha256sum /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
+ldd /root/qrexec-agent.patched
+getenforce
+date -u +%FT%TZ
+echo BUILD_OK
+BEOF
+echo "write-rc=$?"
+timeout 400 qvm-run --no-color-output --no-color-stderr --pass-io -u root perf2b2-agentidle 'sha256sum /root/build2.sh; bash /root/build2.sh > /root/build2.log 2>&1; echo "build2 rc=$?"; cat /root/build2.log | tail -60' </dev/null; echo "qvm-run rc=$?"
+### output:
+write-rc=0
+dbee461357ac5cc6715a824920d9cc2d95b1ac502158eb34cd07994318da7489  /root/build2.sh
+build2 rc=0
+pam-devel-1.7.2-2.fc44                ########################################
++ rpm -q pam-devel qubes-libvchan-xen-devel gcc make
+pam-devel-1.7.2-2.fc44.x86_64
+qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64
+gcc-16.2.1-3.fc44.x86_64
+make-4.4.1-12.fc44.x86_64
++ tar -xJf agentidle-src.tar.xz -C /root/q
++ cd /root/q
++ sha256sum -c --quiet FILES.sha256
++ echo SRC_MANIFEST_OK
+SRC_MANIFEST_OK
++ sha256sum agent/qrexec-agent.c agent/qrexec-agent-data.c
+bd642e4a88cf1d60d73a07cf28b0cf5335add0f63a3328e44519d9520f1ee596  agent/qrexec-agent.c
+847c49cbdbf0e897cd897b362305d13efd56b44f9dffdd78166a92371747c4c6  agent/qrexec-agent-data.c
++ grep -c sigterm_pending agent/qrexec-agent.c
+2
++ cat version
+4.3.15
++ make -C libqrexec all
++ make -C agent qrexec-agent
++ grep -c warning: /root/make-libqrexec.log /root/make-agent.log
+/root/make-libqrexec.log:0
+/root/make-agent.log:0
++ true
++ install -m 755 agent/qrexec-agent /root/qrexec-agent.patched
++ selinuxenabled
++ chcon --reference=/usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
++ ls -Z /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
+system_u:object_r:qubes_qrexec_agent_exec_t:s0 /root/qrexec-agent.patched
+system_u:object_r:qubes_qrexec_agent_exec_t:s0 /usr/lib/qubes/qrexec-agent
++ sha256sum /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
+f99fd87a97fe0806a7a700775ebc688916da154c22144fcdfbcfee13f5fb4236  /usr/lib/qubes/qrexec-agent
+251ba3fa7c4e3f190d5628c7d9aac5eef9c6f49fcef20d36c8ad2783766ad0c9  /root/qrexec-agent.patched
++ ldd /root/qrexec-agent.patched
+	linux-vdso.so.1 (0x0000709a3af61000)
+	libqrexec-utils.so.4 => /lib64/libqrexec-utils.so.4 (0x0000709a3af29000)
+	libvchan-xen.so.1 => /lib64/libvchan-xen.so.1 (0x0000709a3af23000)
+	libpam.so.0 => /lib64/libpam.so.0 (0x0000709a3af11000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000709a3ad18000)
+	libxenvchan.so.4.21 => /lib64/libxenvchan.so.4.21 (0x0000709a3ad12000)
+	libxenctrl.so.4.21 => /lib64/libxenctrl.so.4.21 (0x0000709a3ace2000)
+	libxenstore.so.4 => /lib64/libxenstore.so.4 (0x0000709a3acd6000)
+	libaudit.so.1 => /lib64/libaudit.so.1 (0x0000709a3ac9d000)
+	libeconf.so.0 => /lib64/libeconf.so.0 (0x0000709a3ac8f000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000709a3af63000)
+	libxentoollog.so.1 => /lib64/libxentoollog.so.1 (0x0000709a3ac8b000)
+	libxengnttab.so.1 => /lib64/libxengnttab.so.1 (0x0000709a3ac85000)
+	libxenevtchn.so.1 => /lib64/libxenevtchn.so.1 (0x0000709a3ac81000)
+	libxencall.so.1 => /lib64/libxencall.so.1 (0x0000709a3ac79000)
+	libxenforeignmemory.so.1 => /lib64/libxenforeignmemory.so.1 (0x0000709a3ac74000)
+	libxendevicemodel.so.1 => /lib64/libxendevicemodel.so.1 (0x0000709a3ac6e000)
+	libxentoolcore.so.1 => /lib64/libxentoolcore.so.1 (0x0000709a3ac6a000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x0000709a3ac3d000)
+	libcap-ng.so.0 => /lib64/libcap-ng.so.0 (0x0000709a3ac33000)
++ getenforce
+Enforcing
++ date -u +%FT%TZ
+2026-12-09T16:24:01Z
++ echo BUILD_OK
+BUILD_OK
+qvm-run rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:24:01.845Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

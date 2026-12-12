@@ -1,0 +1,124 @@
++ : begin s5
++ date -u +%FT%T.%3NZ
+2026-12-09T13:44:30.267Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
+++ dirname /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ C=/usr/lib/python3.13/site-packages/qubes/__pycache__
++ : extra, not in the request: module and bytecode state before the overlay, and a copy of the bytecode for an exact restore
++ stat -c '%n size=%s mode=%a owner=%U:%G mtime=%Y inode=%i links=%h' /usr/lib/python3.13/site-packages/qubes/tarwriter.py /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py size=6924 mode=644 owner=root:root mtime=1792195200 inode=972848 links=1
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=2
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=2
++ sha256sum /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
++ sudo cp -p /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc /home/user/tw-live/orig-tarwriter.cpython-313.opt-1.pyc
++ sudo cp /home/user/tw-live/tarwriter.py /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ sha256sum /usr/lib/python3.13/site-packages/qubes/tarwriter.py /home/user/tw-live/tarwriter.py
+158a1f9e32ef7081a2a194ed4d0b47f2358a03e5cb6b6d79d618dc8caa4d0f43  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+158a1f9e32ef7081a2a194ed4d0b47f2358a03e5cb6b6d79d618dc8caa4d0f43  /home/user/tw-live/tarwriter.py
++ echo tw-live-passphrase
++ mkdir -p /home/user/tw-live/backup
++ qvm-backup --yes -p /home/user/tw-live/pass /home/user/tw-live/backup perf2b2-tw-live-test
+Making a backup... 0.00%Making a backup... 0.02%Making a backup... 2.39%Making a backup... 12.94%Making a backup... 23.00%Making a backup... 33.14%Making a backup... 43.27%Making a backup... 52.66%Making a backup... 64.47%Making a backup... 100.02%------------------+--------------+--------------+
+               VM |         type |         size |
+------------------+--------------+--------------+
+perf2b2-tw-live-test |           VM |    298.4 MiB |
+------------------+--------------+--------------+
+      Total size: |                   298.4 MiB |
+------------------+--------------+--------------+
+VMs not selected for backup:
+ - anon-whonix
+ - debian-13-xfce
+ - default-dvm
+ - default-mgmt-dvm
+ - dom0
+ - fedora-44-xfce
+ - personal
+ - qdb-test
+ - qrx-dst
+ - qrx-src
+ - sys-firewall
+ - sys-net
+ - sys-usb
+ - sys-whonix
+ - untrusted
+ - vault
+ - whonix-gateway-18
+ - whonix-workstation-18
+ - whonix-workstation-18-dvm
+ - work
+
+
+
++ echo 'backup rc=0'
+backup rc=0
++ qvm-backup-restore --verify-only -p /home/user/tw-live/pass '/home/user/tw-live/backup/qubes-backup-*'
+app: Checking backup content...
+Traceback (most recent call last):
+  File "/usr/bin/qvm-backup-restore", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_backup_restore.py", line 271, in main
+    backup = BackupRestore(args.app, args.backup_location,
+        appvm, passphrase, location_is_service=args.location_is_service,
+        force_compression_filter=args.compression)
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 999, in __init__
+    self.header_data = self._retrieve_backup_header()
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 1310, in _retrieve_backup_header
+    header_files = self._retrieve_backup_header_files(
+        ['backup-header', 'backup-header.hmac'], allow_none=True)
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 1247, in _retrieve_backup_header_files
+    self._start_retrieval_process(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        files, len(files), 1024 * 1024)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 1056, in _start_retrieval_process
+    backup_stdin = open(self.backup_location, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/tw-live/backup/qubes-backup-*'
++ echo 'verify rc=1'
+verify rc=1
++ : extra, not in the request: the glob above matched no file in the stock control s4 '(qvm-backup' names the file 'qubes-DATE-TIME)'
++ the same verify on the file qvm-backup created:
+./s5-check2.sh: line 13: the: command not found
++ ls -la /home/user/tw-live/backup/
+total 204920
+drwxr-xr-x 2 user user      4096 Dec  9 13:44 .
+drwxr-xr-x 5 user user      4096 Dec  9 13:44 ..
+-rw-r--r-- 1 root root 209827840 Dec  9 13:44 qubes-2026-12-09T134430
++ qvm-backup-restore --verify-only -p /home/user/tw-live/pass /home/user/tw-live/backup/qubes-2026-12-09T134430
+app: Checking backup content...
+app: The above VM archive(s) will be verified.
+app: Existing VMs will NOT be removed or altered.
+qubesadmin.backup: -> Verifying perf2b2-tw-live-test...
+qubesadmin.backup: Extracting data: 298.4 MiB to restore
+The following VMs are included in the backup:
+
+----------------------+-------+----------------+-----------+-------+
+                 name |  type |       template |     netvm | label |
+----------------------+-------+----------------+-----------+-------+
+ perf2b2-tw-live-test | AppVM | fedora-44-xfce | (default) |   red |
+
+qubesadmin.backup: -> Done.
++ echo 'verify rc=0'
+verify rc=0
++ : extra, not in the request: the installed file is still the patched one at the end, and the bytecode state
++ sha256sum /usr/lib/python3.13/site-packages/qubes/tarwriter.py /home/user/tw-live/tarwriter.py
+158a1f9e32ef7081a2a194ed4d0b47f2358a03e5cb6b6d79d618dc8caa4d0f43  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+158a1f9e32ef7081a2a194ed4d0b47f2358a03e5cb6b6d79d618dc8caa4d0f43  /home/user/tw-live/tarwriter.py
++ stat -c '%n size=%s mode=%a owner=%U:%G mtime=%Y inode=%i links=%h' /usr/lib/python3.13/site-packages/qubes/tarwriter.py /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py size=7322 mode=644 owner=root:root mtime=1796823870 inode=972848 links=1
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc size=9178 mode=644 owner=root:root mtime=1796823876 inode=970244 links=1
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=1
++ ls -la /home/user/tw-live/backup
+total 204924
+drwxr-xr-x 2 user user      4096 Dec  9 13:44 .
+drwxr-xr-x 5 user user      4096 Dec  9 13:44 ..
+-rw-r--r-- 1 root root 209827840 Dec  9 13:44 qubes-2026-12-09T134430
++ : end s5
++ date -u +%FT%T.%3NZ
+2026-12-09T13:45:00.814Z

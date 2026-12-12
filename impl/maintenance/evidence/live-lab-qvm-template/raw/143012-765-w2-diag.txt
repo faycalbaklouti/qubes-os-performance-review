@@ -1,0 +1,69 @@
+### host_utc_start=2026-12-09T14:30:12.766Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac w2-diag
+N=perf2b2-ac-d13min; qvm-ls $N 2>/dev/null | cat; echo "== qvm-features"; qvm-features $N; echo "== qvm-prefs (subset)"; for p in virt_mode kernel memory maxmem qrexec_timeout netvm; do echo "$p=$(qvm-prefs $N $p)"; done
+echo "== console log tail"; tail -n 25 /var/log/xen/console/guest-$N.log 2>&1 | tr -d '\r' | cut -c1-200
+echo "== qubesd journal"; journalctl -u qubesd --since "2026-12-09 14:25:00" --no-pager -o short-iso 2>&1 | grep -i "$N" | tail -n 20 | cut -c1-250
+### output:
+NAME               STATE    CLASS       LABEL  TEMPLATE  NETVM
+perf2b2-ac-d13min  Running  TemplateVM  black  -         -
+== qvm-features
+default-menu-items    debian-xterm.desktop
+menu-items            debian-xterm.desktop
+netvm-menu-items      debian-xterm.desktop
+template-name         debian-13-minimal
+template-epoch        0
+template-version      4.3.0
+template-release      202607181310
+template-reponame     @commandline
+template-buildtime    2026-07-18 15:22:04
+template-installtime  2026-12-09 14:26:59
+template-license      GPLv3+
+template-url          http://www.qubes-os.org
+template-summary      Qubes OS template for debian-13-minimal
+template-description  Qubes OS template for debian-13-minimal.
+== qvm-prefs (subset)
+virt_mode=pvh
+kernel=6.18.64-1.fc41
+memory=400
+maxmem=4000
+qrexec_timeout=120
+netvm=
+== console log tail
+[2026-12-09 14:27:48]          Starting .[0;1;39mqubes-sync-time.service.[0m - Update time from ClockVM...
+[2026-12-09 14:27:48] [   24.893756] systemd[1]: Starting qubes-sync-time.service - Update time from ClockVM...
+[2026-12-09 14:27:48] [   24.899610] systemd[1]: Started qubes-gui-agent.service - Qubes GUI Agent.
+[2026-12-09 14:27:48] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-gui-agent.service.[0m - Qubes GUI Agent.
+[2026-12-09 14:27:48] [   25.622982] Fallback order for Node 0: 0 
+[2026-12-09 14:27:48] [   25.622985] Built 1 zonelists, mobility grouping on.  Total pages: 86308
+[2026-12-09 14:27:48] [   25.014958] xen[467]: Starting Xen daemons: xenfs.
+[2026-12-09 14:27:48] [   25.632120] Policy zone: Normal
+[2026-12-09 14:27:48] [.[0;32m  OK  .[0m] Started .[0;1;39mxen.service.[0m - Xen daemons.
+[2026-12-09 14:27:48] [   25.031753] systemd[1]: Started xen.service - Xen daemons.
+[2026-12-09 14:27:48]          Starting .[0;1;39mxendomains.service.[0m - Start/stop secondary xen domains...
+[2026-12-09 14:27:48] [   25.057650] systemd[1]: Starting xendomains.service - Start/stop secondary xen domains...
+[2026-12-09 14:27:49] [   25.378941] systemd[1]: Started xendomains.service - Start/stop secondary xen domains.
+[2026-12-09 14:27:49] [.[0;32m  OK  .[0m] Started .[0;1;39mxendomains.service.[0m - Start/stop secondary xen domains.[2026-12-09 14:27:49] 
+[2026-12-09 14:27:49] [   25.388861] systemd[1]: Reached target multi-user.target - Multi-User System.
+[2026-12-09 14:27:49] [.[0;32m  OK  .[0m] Reached target .[0;1;39mmulti-user.target.[0m - Multi-User System.
+[2026-12-09 14:27:50] [   26.293689] systemd[1]: qubes-sync-time.service: Deactivated successfully.
+[2026-12-09 14:27:50] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-sync-time.service.[0m - Update time from ClockVM.
+[2026-12-09 14:27:50] [   26.298398] systemd[1]: Finished qubes-sync-time.service - Update time from ClockVM.
+[2026-12-09 14:27:50] .[!p.]104.[?7h.[6n.[32766;32766H.[6n[   26.305520] systemd[1]: Startup finished in 18.782s (kernel) + 7.520s (userspace) = 26.303s.
+[2026-12-09 14:27:50] .[!p.]104.[?7h.[6n.[32766;32766H.[6n[   27.358274] fbcon: Taking over console
+[2026-12-09 14:27:51] 
+[2026-12-09 14:27:51] Debian GNU/Linux 13 perf2b2-ac-d13min hvc0
+[2026-12-09 14:27:51] 
+[2026-12-09 14:27:51] perf2b2-ac-d13min login: 
+== qubesd journal
+2026-12-09T14:25:42+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-ac-d13min: Creating directory: /var/lib/qubes/vm-templates/perf2b2-ac-d13min
+2026-12-09T14:25:42+00:00 dom0 qubesd[3411]: INFO: Updating appmenus for 'perf2b2-ac-d13min' in 'dom0'
+2026-12-09T14:26:58+00:00 dom0 qubesd[3411]: INFO: Updating appmenus for 'perf2b2-ac-d13min' in 'dom0'
+2026-12-09T14:26:59+00:00 dom0 qubesd[3411]: INFO: Updating appmenus for 'perf2b2-ac-d13min' in 'dom0'
+2026-12-09T14:26:59+00:00 dom0 qubes.UpdateAppMenusFor+perf2b2-ac-d13min-dom0[158260]: Removing appmenu '/home/user/.local/share/qubes-appmenus/perf2b2-ac-d13min/apps/org.qubes-os.vm._perf2b2_dac_dd13min.qubes-start.desktop'
+2026-12-09T14:27:20+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-ac-d13min: Starting qube perf2b2-ac-d13min
+2026-12-09T14:27:22+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-ac-d13min: Setting Qubes DB info for the qube
+2026-12-09T14:27:22+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-ac-d13min: Starting Qubes DB
+2026-12-09T14:27:22+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-ac-d13min: Activating qube
+
+### rc=0 host_utc_end=2026-12-09T14:30:16.449Z

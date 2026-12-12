@@ -1,0 +1,33 @@
+### host_utc_start=2026-12-09T13:40:30.719Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; date -u +%FT%T.%3NZ; qvm-ls --running | cat; journalctl --since "2026-12-09 13:38:57 UTC" -o short-iso-precise --no-pager > /home/user/tw-live/logs/W1-journal.txt; echo "journal lines: $(wc -l < /home/user/tw-live/logs/W1-journal.txt)"; echo "== journal lines with sshd/sudo/qvm-/qubesd not naming tw-live or perf2b2:"; grep -E "sshd|sudo|qvm-|qubesd" /home/user/tw-live/logs/W1-journal.txt | grep -v -e tw-live -e perf2b2 -e "pam_unix(sudo:session)" | tail -n 40
+### output:
+2026-12-09T13:40:33.051Z
+please wait... -\|/-\|/-\|/-\|/-._.-^-._.-^-\|/                NAME          STATE    CLASS    LABEL  TEMPLATE           NETVM
+dom0          Running  AdminVM  black  -                  -
+sys-firewall  Running  DispVM   green  default-dvm        sys-net
+sys-net       Running  AppVM    red    fedora-44-xfce     -
+sys-usb       Running  DispVM   red    default-dvm        -
+sys-whonix    Running  AppVM    black  whonix-gateway-18  sys-firewall
+journal lines: 103
+== journal lines with sshd/sudo/qvm-/qubesd not naming tw-live or perf2b2:
+2026-12-09T13:40:03.402000+00:00 dom0 audit[72153]: USER_ACCT pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.502638+00:00 dom0 kernel: audit: type=1101 audit(1796823603.402:342): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.502712+00:00 dom0 kernel: audit: type=1110 audit(1796823603.404:344): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.502738+00:00 dom0 kernel: audit: type=1105 audit(1796823603.417:345): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.404000+00:00 dom0 audit[72153]: CRED_REFR pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.417000+00:00 dom0 audit[72153]: USER_START pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.542000+00:00 dom0 audit[72153]: USER_END pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.542000+00:00 dom0 audit[72153]: CRED_DISP pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.587693+00:00 dom0 kernel: audit: type=1106 audit(1796823603.542:346): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.587766+00:00 dom0 kernel: audit: type=1104 audit(1796823603.542:347): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.718000+00:00 dom0 audit[72167]: USER_ACCT pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.810477+00:00 dom0 kernel: audit: type=1101 audit(1796823603.718:348): pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.810562+00:00 dom0 kernel: audit: type=1110 audit(1796823603.720:350): pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.810589+00:00 dom0 kernel: audit: type=1105 audit(1796823603.731:351): pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.720000+00:00 dom0 audit[72167]: CRED_REFR pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.731000+00:00 dom0 audit[72167]: USER_START pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.845000+00:00 dom0 audit[72167]: USER_END pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.846000+00:00 dom0 audit[72167]: CRED_DISP pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+
+### rc=0 host_utc_end=2026-12-09T13:40:33.239Z

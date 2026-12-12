@@ -1,0 +1,26 @@
++ : begin s3
++ date -u +%FT%T.%3NZ
+2026-12-09T13:41:03.464Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ RUN='import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")'
++ sudo python3 -c 'import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")' /home/user/tw-live/tarwriter.py.stock --override-name=private.img /dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ sha256sum
++ tee stock.sha
+613fcea0d717b85a8cef298444d0246f528ec25b879ecd0c414e07a69fc5d0cb  -
++ echo 'pipestatus=0 0 0'
+pipestatus=0 0 0
++ sudo python3 -c 'import os, runpy, sys; os.getpid = lambda: 4242; f = sys.argv.pop(1); sys.argv[0] = f; runpy.run_path(f, run_name="__main__")' /home/user/tw-live/tarwriter.py --override-name=private.img /dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ sha256sum
++ tee patched.sha
+613fcea0d717b85a8cef298444d0246f528ec25b879ecd0c414e07a69fc5d0cb  -
++ echo 'pipestatus=0 0 0'
+pipestatus=0 0 0
++ cmp -s stock.sha patched.sha
++ echo CHECK1_PASS
+CHECK1_PASS
++ : end s3
++ date -u +%FT%T.%3NZ
+2026-12-09T13:41:06.188Z

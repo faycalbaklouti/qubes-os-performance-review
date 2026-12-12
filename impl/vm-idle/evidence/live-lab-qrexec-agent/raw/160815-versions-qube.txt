@@ -1,0 +1,90 @@
+### host_utc_start=2026-12-09T16:08:15.512Z timeout=180 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle versions-qube
+Q=perf2b2-agentidle
+timeout 120 qvm-run -u root --pass-io $Q 'rpm -q qubes-core-qrexec-vm qubes-core-qrexec-libs qubes-core-qrexec qubes-core-agent qubes-libvchan-xen qubes-gui-agent 2>&1; echo "getenforce=$(getenforce)"; sestatus 2>&1 | head -6; uname -r; cat /etc/fedora-release; p=$(systemctl show -p MainPID --value qubes-qrexec-agent); systemctl show -p MainPID,ExecMainStartTimestamp,NRestarts,ActiveState,SubState qubes-qrexec-agent; ls -lZ /usr/lib/qubes/qrexec-agent; sha256sum /usr/lib/qubes/qrexec-agent /proc/$p/exe; echo "context=$(cat /proc/$p/attr/current)"; grep -E "^(State|Threads|SigBlk|SigCgt|voluntary_ctxt|nonvoluntary_ctxt)" /proc/$p/status; echo "wchan=$(cat /proc/$p/wchan)"; rpm -qf /usr/lib/qubes/qrexec-agent; rpm -V qubes-core-qrexec-vm && echo RPMV_QREXEC_VM_OK; systemctl cat qubes-qrexec-agent | grep -vE "^#"; systemctl list-timers --all | cat; ps -eo pid,ppid,user,etimes,comm --sort=start_time | tail -15' </dev/null; echo "qvm-run rc=$?"
+### output:
+[0;31m[0;31mqubes-core-qrexec-vm-4.3.15-1.fc44.x86_64
+qubes-core-qrexec-libs-4.3.15-1.fc44.x86_64
+qubes-core-qrexec-4.3.15-1.fc44.x86_64
+qubes-core-agent-4.3.48-1.fc44.x86_64
+qubes-libvchan-xen-4.2.8-1.fc44.x86_64
+qubes-gui-agent-4.3.21-1.fc44.x86_64
+getenforce=Enforcing
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+6.18.64-1.qubes.fc41.x86_64
+Fedora release 44 (Forty Four)
+ActiveState=active
+SubState=running
+MainPID=659
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-09 16:06:46 UTC
+-rwxr-xr-x. 1 root root system_u:object_r:qubes_qrexec_agent_exec_t:s0 40776 Sep 19 00:00 /usr/lib/qubes/qrexec-agent
+f99fd87a97fe0806a7a700775ebc688916da154c22144fcdfbcfee13f5fb4236  /usr/lib/qubes/qrexec-agent
+f99fd87a97fe0806a7a700775ebc688916da154c22144fcdfbcfee13f5fb4236  /proc/659/exe
+/bin/bash: line 1: warning: command substitution: ignored null byte in input
+context=system_u:system_r:local_login_t:s0-s0:c0.c1023
+State:	S (sleeping)
+Threads:	1
+SigBlk:	0000000000000000
+SigCgt:	0000000000014000
+voluntary_ctxt_switches:	129
+nonvoluntary_ctxt_switches:	13
+wchan=poll_schedule_timeout.constprop.0
+qubes-core-qrexec-vm-4.3.15-1.fc44.x86_64
+RPMV_QREXEC_VM_OK
+[Unit]
+Description=Qubes remote exec agent
+After=xendriverdomain.service systemd-user-sessions.service
+
+[Service]
+Type=notify
+ExecStartPre=+/bin/sh -c '[ -e /dev/xen/evtchn ] || modprobe xen_evtchn'
+ExecStart=/usr/lib/qubes/qrexec-agent
+KillMode=process
+SELinuxContext=system_u:system_r:local_login_t:s0-s0:c0.c1023
+
+[Install]
+WantedBy=multi-user.target
+Alias=qubes-core-agent.service
+
+
+[Service]
+TimeoutStopFailureMode=abort
+NEXT                            LEFT LAST                              PASSED UNIT                         ACTIVATES
+Wed 2026-12-09 16:11:12 UTC 2min 49s -                                      - qubes-update-check.timer     qubes-update-check.service
+Wed 2026-12-09 16:21:12 UTC    12min -                                      - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Wed 2026-12-09 16:26:02 UTC    17min Thu 2026-12-03 01:03:42 UTC            - logrotate.timer              logrotate.service
+Wed 2026-12-09 16:51:16 UTC    42min Thu 2026-12-03 01:03:42 UTC            - fstrim.timer                 fstrim.service
+Wed 2026-12-09 22:06:46 UTC 5h 58min Wed 2026-12-09 16:06:42 UTC 1min 39s ago qubes-sync-time.timer        qubes-sync-time.service
+Thu 2026-12-10 00:00:00 UTC       7h Wed 2026-12-09 12:37:41 UTC            - unbound-anchor.timer         unbound-anchor.service
+Sun 2026-12-13 01:00:00 UTC   3 days Tue 2026-12-08 04:06:44 UTC            - raid-check.timer             raid-check.service
+
+7 timers listed.
+    580       1 root          97 abrt-dump-journ
+    587       1 root          97 abrt-dump-journ
+    588       1 root          97 abrt-dump-journ
+    655       1 root          96 agetty
+    658       1 root          96 agetty
+    659       1 root          96 qrexec-agent
+    667       1 root          95 qubes-gui
+    675     659 root           4 qrexec-agent
+    677     675 root           4 qrexec-agent
+    678     675 root           4 logger
+    681       2 root           3 kworker/0:4
+    682     677 root           3 bash
+    686       1 root           3 systemd-hostnam
+    729     682 root           0 ps
+    730     682 root           0 tail
+[0m[0mqvm-run rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:08:22.374Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

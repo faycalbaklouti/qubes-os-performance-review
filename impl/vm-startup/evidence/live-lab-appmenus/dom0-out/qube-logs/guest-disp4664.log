@@ -1,0 +1,1412 @@
+[2026-12-09 17:19:01] Logfile Opened
+[2026-12-09 17:19:27] [    0.000000] Linux version 6.18.64-1.qubes.fc41.x86_64 (mockbuild@e8c05f52d30e4161be87e2ee2d41e722) (gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4), GNU ld version 2.43.1-14.fc41) #1 SMP PREEMPT_DYNAMIC Tue Nov 24 07:25:54 UTC 2026
+[2026-12-09 17:19:27] [    0.000000] Command line: systemd.machine_id=d776788bc73f4910a6b7cd3273be60cb root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 seli[2026-12-09 17:19:27] nux=1 security=selinux
+[2026-12-09 17:19:27] [    0.000000] BIOS-provided physical RAM map:
+[2026-12-09 17:19:27] [    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable
+[2026-12-09 17:19:27] [    0.000000] BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff] reserved
+[2026-12-09 17:19:27] [    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000018ffffff] usable
+[2026-12-09 17:19:27] [    0.000000] BIOS-e820: [mem 0x00000000fc000000-0x00000000fc00603f] ACPI data
+[2026-12-09 17:19:27] [    0.000000] BIOS-e820: [mem 0x00000000feff8000-0x00000000feffffff] reserved
+[2026-12-09 17:19:27] [    0.000000] NX (Execute Disable) protection: active
+[2026-12-09 17:19:27] [    0.000000] APIC: Static calls initialized
+[2026-12-09 17:19:27] [    0.000000] DMI not present or invalid.
+[2026-12-09 17:19:27] [    0.000000] Hypervisor detected: Xen HVM
+[2026-12-09 17:19:27] [    0.000000] Xen version 4.19.
+[2026-12-09 17:19:27] [   24.735958] tsc: Fast TSC calibration failed
+[2026-12-09 17:19:27] [   24.735964] tsc: Detected 2699.976 MHz processor
+[2026-12-09 17:19:27] [   24.736943] last_pfn = 0xfc006 max_arch_pfn = 0x400000000
+[2026-12-09 17:19:27] [   24.750902] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+[2026-12-09 17:19:27] [   24.750916] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[2026-12-09 17:19:27] [   24.789764] Using GB pages for direct mapping
+[2026-12-09 17:19:27] [   24.790079] RAMDISK: [mem 0x04001000-0x04722fff]
+[2026-12-09 17:19:27] [   24.790083] ACPI: Early table checksum verification disabled
+[2026-12-09 17:19:27] [   24.790154] ACPI: RSDP 0x00000000FC006000 000024 (v02 Xen   )
+[2026-12-09 17:19:27] [   24.790182] ACPI: XSDT 0x00000000FC0058E0 000034 (v01 Xen    HVM      00000000 HVML 00000000)
+[2026-12-09 17:19:27] [   24.790188] ACPI: FACP 0x00000000FC0056E0 00010C (v05 Xen    HVM      00000000 HVML 00000000)
+[2026-12-09 17:19:27] [   24.790217] ACPI: DSDT 0x00000000FC001040 004619 (v05 Xen    HVM      00000000 INTL 20240322)
+[2026-12-09 17:19:27] [   24.790220] ACPI: FACS 0x00000000FC001000 000040
+[2026-12-09 17:19:27] [   24.790222] ACPI: FACS 0x00000000FC001000 000040
+[2026-12-09 17:19:27] [   24.790225] ACPI: APIC 0x00000000FC0057F0 00003C (v02 Xen    HVM      00000000 HVML 00000000)
+[2026-12-09 17:19:27] [   24.790227] ACPI: Reserving FACP table memory at [mem 0xfc0056e0-0xfc0057eb]
+[2026-12-09 17:19:27] [   24.790228] ACPI: Reserving DSDT table memory at [mem 0xfc001040-0xfc005658]
+[2026-12-09 17:19:27] [   24.790229] ACPI: Reserving FACS table memory at [mem 0xfc001000-0xfc00103f]
+[2026-12-09 17:19:27] [   24.790230] ACPI: Reserving FACS table memory at [mem 0xfc001000-0xfc00103f]
+[2026-12-09 17:19:27] [   24.790230] ACPI: Reserving APIC table memory at [mem 0xfc0057f0-0xfc00582b]
+[2026-12-09 17:19:27] [   24.802255] No NUMA configuration found
+[2026-12-09 17:19:27] [   24.802257] Faking a node at [mem 0x0000000000000000-0x00000000fc005fff]
+[2026-12-09 17:19:27] [   24.802273] NODE_DATA(0) allocated [mem 0x18fd5280-0x18ffffff]
+[2026-12-09 17:19:27] [   24.802504] Zone ranges:
+[2026-12-09 17:19:27] [   24.802505]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[2026-12-09 17:19:27] [   24.802506]   DMA32    [mem 0x0000000001000000-0x00000000fc005fff]
+[2026-12-09 17:19:27] [   24.802507]   Normal   empty
+[2026-12-09 17:19:27] [   24.802508]   Device   empty
+[2026-12-09 17:19:27] [   24.802509] Movable zone start for each node
+[2026-12-09 17:19:27] [   24.802510] Early memory node ranges
+[2026-12-09 17:19:27] [   24.802511]   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+[2026-12-09 17:19:27] [   24.802512]   node   0: [mem 0x0000000000100000-0x0000000018ffffff]
+[2026-12-09 17:19:27] [   24.802513] Initmem setup node 0 [mem 0x0000000000001000-0x0000000018ffffff]
+[2026-12-09 17:19:27] [   24.802537] On node 0, zone DMA: 1 pages in unavailable ranges
+[2026-12-09 17:19:27] [   24.802559] On node 0, zone DMA: 96 pages in unavailable ranges
+[2026-12-09 17:19:27] [   24.803510] On node 0, zone DMA32: 28672 pages in unavailable ranges
+[2026-12-09 17:19:27] [   24.815057] ACPI: No IOAPIC entries present
+[2026-12-09 17:19:27] [   24.815060] ACPI: Using ACPI for processor (LAPIC) configuration information
+[2026-12-09 17:19:27] [   24.815062] TSC deadline timer available
+[2026-12-09 17:19:27] [   24.815067] CPU topo: Max. logical packages:   1
+[2026-12-09 17:19:27] [   24.815068] CPU topo: Max. logical dies:       1
+[2026-12-09 17:19:27] [   24.815069] CPU topo: Max. dies per package:   1
+[2026-12-09 17:19:27] [   24.815073] CPU topo: Max. threads per core:   1
+[2026-12-09 17:19:27] [   24.815074] CPU topo: Num. cores per package:     2
+[2026-12-09 17:19:27] [   24.815074] CPU topo: Num. threads per package:   2
+[2026-12-09 17:19:27] [   24.815075] CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[2026-12-09 17:19:27] [   24.815084] [mem 0x19000000-0xfbffffff] available for PCI devices
+[2026-12-09 17:19:27] [   24.815558] Booting kernel on Xen PVH
+[2026-12-09 17:19:27] [   24.815559] Xen version: 4.19.6
+[2026-12-09 17:19:27] [   24.815562] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[2026-12-09 17:19:27] [   24.836707] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[2026-12-09 17:19:27] [   24.836951] percpu: Embedded 84 pages/cpu s221184 r8192 d114688 u1048576
+[2026-12-09 17:19:27] [   24.838669] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[2026-12-09 17:19:27] [   24.838673] Kernel command line: systemd.machine_id=d776788bc73f4910a6b7cd3273be60cb root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 selinux=1 security=selinux
+[2026-12-09 17:19:27] [   24.838752] Booted with the nomodeset parameter. Only the system framebuffer will be available
+[2026-12-09 17:19:27] [   24.838936] Unknown kernel command line parameters "rd_NO_PLYMOUTH", will be passed to user space.
+[2026-12-09 17:19:27] [   24.838985] random: crng init done
+[2026-12-09 17:19:27] [   24.838986] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[2026-12-09 17:19:27] [   24.839034] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[2026-12-09 17:19:27] [   24.839059] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[2026-12-09 17:19:27] [   24.844528] Fallback order for Node 0: 0 
+[2026-12-09 17:19:27] [   24.844532] Built 1 zonelists, mobility grouping on.  Total pages: 102303
+[2026-12-09 17:19:27] [   24.844534] Policy zone: DMA32
+[2026-12-09 17:19:27] [   24.844782] mem auto-init: stack:all(zero), heap alloc:on, heap free:on
+[2026-12-09 17:19:27] [   24.844784] mem auto-init: clearing system memory may take some time...
+[2026-12-09 17:19:27] [   24.942038] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[2026-12-09 17:19:27] [   25.031843] ftrace: allocating 62028 entries in 244 pages
+[2026-12-09 17:19:27] [   25.031845] ftrace: allocated 244 pages with 5 groups
+[2026-12-09 17:19:27] [   25.031919] Dynamic Preempt: full
+[2026-12-09 17:19:27] [   25.031968] rcu: Preemptible hierarchical RCU implementation.
+[2026-12-09 17:19:27] [   25.031969] rcu: 	RCU event tracing is enabled.
+[2026-12-09 17:19:27] [   25.031969] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=2.
+[2026-12-09 17:19:27] [   25.031971] 	Trampoline variant of Tasks RCU enabled.
+[2026-12-09 17:19:27] [   25.031971] 	Rude variant of Tasks RCU enabled.
+[2026-12-09 17:19:27] [   25.031972] 	Tracing variant of Tasks RCU enabled.
+[2026-12-09 17:19:27] [   25.031973] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[2026-12-09 17:19:27] [   25.031974] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[2026-12-09 17:19:27] [   25.031983] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-09 17:19:27] [   25.031986] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-09 17:19:27] [   25.031987] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[2026-12-09 17:19:27] [   25.037684] NR_IRQS: 524544, nr_irqs: 48, preallocated irqs: 16
+[2026-12-09 17:19:27] [   25.037947] xen:events: Using FIFO-based ABI
+[2026-12-09 17:19:27] [   25.043815] xen:events: Xen HVM callback vector for event delivery is enabled
+[2026-12-09 17:19:27] [   25.051647] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[2026-12-09 17:19:27] [   25.051653] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[2026-12-09 17:19:27] [   25.051781] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[2026-12-09 17:19:27] [   25.052048] Console: colour dummy device 80x25
+[2026-12-09 17:19:27] [   25.055602] printk: legacy console [hvc0] enabled
+[2026-12-09 17:19:27] [   25.646459] ACPI: Core revision 20250807
+[2026-12-09 17:19:27] [   25.647559] ACPI: setting ELCR to 0200 (from ffff)
+[2026-12-09 17:19:27] [   25.649506] APIC: Switch to symmetric I/O mode setup
+[2026-12-09 17:19:27] [   25.651527] x2apic enabled
+[2026-12-09 17:19:27] [   25.652256] APIC: Switched APIC routing to: physical x2apic
+[2026-12-09 17:19:27] [   25.655734] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x26eb27ae197, max_idle_ns: 440795243774 ns
+[2026-12-09 17:19:27] [   25.659138] Calibrating delay loop (skipped), value calculated using timer frequency.. 5399.95 BogoMIPS (lpj=2699976)
+[2026-12-09 17:19:28] [   25.660131] x86/cpu: User Mode Instruction Prevention (UMIP) [2026-12-09 17:19:28] activated
+[2026-12-09 17:19:28] [   25.660131] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[2026-12-09 17:19:28] [   25.660131] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[2026-12-09 17:19:28] [   25.660131] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[2026-12-09 17:19:28] [   25.660131] Speculative Store Bypass: Vulnerable
+[2026-12-09 17:19:28] [   25.660131] Spectre V2 : Mitigation: Retpolines
+[2026-12-09 17:19:28] [   25.660131] RETBleed: Vulnerable
+[2026-12-09 17:19:28] [   25.660131] ITS: Mitigation: Aligned branch/return thunks
+[2026-12-09 17:19:28] [   25.660131] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[2026-12-09 17:19:28] [   25.660131] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[2026-12-09 17:19:28] [   25.660131] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[2026-12-09 17:19:28] [   25.660131] active return thunk: its_return_thunk
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[2026-12-09 17:19:28] [   25.660131] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[2026-12-09 17:19:28] [   25.660131] Freeing SMP alternatives memory: 60K
+[2026-12-09 17:19:28] [   25.660131] pid_max: default: 32768 minimum: 301
+[2026-12-09 17:19:28] [   25.660131] LSM: initializing lsm=lockdown,capability,landlock,yama,selinux,ima,evm
+[2026-12-09 17:19:28] [   25.660131] landlock: Up and running.
+[2026-12-09 17:19:28] [   25.660131] Yama: becoming mindful.
+[2026-12-09 17:19:28] [   25.660131] SELinux:  Initializing.
+[2026-12-09 17:19:28] [   25.660131] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[2026-12-09 17:19:28] [   25.660131] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[2026-12-09 17:19:28] [   25.660131] clocksource: xen: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[2026-12-09 17:19:28] [   25.660131] installing Xen timer for CPU 0
+[2026-12-09 17:19:28] [   25.660131] smpboot: CPU0: Intel(R) Xeon(R) 6[2026-12-09 17:19:28] 975P-C (family: 0x6, model: 0xad, stepping: 0x1)
+[2026-12-09 17:19:28] [   25.661897] cpu 0 spinlock event irq 20
+[2026-12-09 17:19:28] [   25.662738] Performance Events: unsupported CPU family 6 model 173 no PMU driver, software events only.
+[2026-12-09 17:19:28] [   25.663413] signal: max sigframe size: 3632
+[2026-12-09 17:19:28] [   25.664355] rcu: Hierarchical SRCU implementation.
+[2026-12-09 17:19:28] [   25.665490] rcu: 	Max phase no-delay instances is 400.
+[2026-12-09 17:19:28] [   25.666370] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[2026-12-09 17:19:28] [   25.673452] NMI watchdog: Perf NMI watchdog permanently disabled
+[2026-12-09 17:19:28] [   25.674392] smp: Bringing up secondary CPUs ...
+[2026-12-09 17:19:28] [   25.675776] installing Xen timer for CPU 1
+[2026-12-09 17:19:28] [   25.678327] smpboot: x86: Booting SMP configuration:
+[2026-12-09 17:19:28] [   25.679081] .... node  #0, CPUs:      #1
+[2026-12-09 17:19:28] [   25.703416] cpu 1 spinlock event irq 25
+[2026-12-09 17:19:28] [   25.705002] smp: Brought up 1 node, 2 CPUs
+[2026-12-09 17:19:28] [   25.705279] smpboot: Total of 2 processors activated (10799.90 BogoMIPS)
+[2026-12-09 17:19:28] [   25.711531] Memory: 325624K/409212K available (21755K kernel code, 4470K rwdata, 11092K rodata, 5668K init, 5184K bss, 77504K reserved, 0K cma-reserved)
+[2026-12-09 17:19:28] [   25.712409] devtmpfs: initialized
+[2026-12-09 17:19:28] [   25.712705] x86/mm: Memory block size: 128MB
+[2026-12-09 17:19:28] [   25.717527] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-09 17:19:28] [   25.718128] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[2026-12-09 17:19:28] [   25.719132] pinctrl core: initialized pinctrl subsystem
+[2026-12-09 17:19:28] [   25.720294] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[2026-12-09 17:19:28] [   25.721417] xen:grant_table: Grant tables using version 1 layout
+[2026-12-09 17:19:28] [   25.722759] Grant table initialized
+[2026-12-09 17:19:28] [   25.723419] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[2026-12-09 17:19:28] [   25.724315] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[2026-12-09 17:19:28] [   25.725122] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[2026-12-09 17:19:28] [   25.725272] audit: initializing netlink subsys (disabled)
+[2026-12-09 17:19:28] [   25.726759] thermal_sys: Registered thermal governor 'fair_share'
+[2026-12-09 17:19:28] [   25.726761] thermal_sys: Registered thermal governor 'bang_bang'
+[2026-12-09 17:19:28] [   25.727290] thermal_sys: Registered thermal governor 'step_wise'
+[2026-12-09 17:19:28] [   25.728307] audit: type=2000 audit(1796836768.247:1): state=initialized audit_enabled=0 res=1
+[2026-12-09 17:19:28] [   25.738403] thermal_sys: Registered thermal governor 'user_space'
+[2026-12-09 17:19:28] [   25.740505] cpuidle: using governor menu
+[2026-12-09 17:19:28] [   25.748319] PCI: Fatal: No config space access function found
+[2026-12-09 17:19:28] [   25.752334] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[2026-12-09 17:19:28] [   25.761321] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[2026-12-09 17:19:28] [   25.763307] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[2026-12-09 17:19:28] [   25.764131] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[2026-12-09 17:19:28] [   25.766274] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[2026-12-09 17:19:28] [   25.812327] raid6: skipped pq benchmark and selected avx512x4
+[2026-12-09 17:19:28] [   25.813131] raid6: using avx512x2 recovery algorithm
+[2026-12-09 17:19:28] [   25.813131] ACPI: Added _OSI(Module Device)
+[2026-12-09 17:19:28] [   25.813131] ACPI: Added _OSI(Processor Device)
+[2026-12-09 17:19:28] [   25.814321] ACPI: Added _OSI(Processor Aggregator Device)
+[2026-12-09 17:19:28] [   25.819750] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[2026-12-09 17:19:28] [   25.823519] ACPI: OSL: SCI (ACPI GSI 9) not registered
+[2026-12-09 17:19:28] [   25.829575] ACPI: Interpreter enabled
+[2026-12-09 17:19:28] [   25.830037] ACPI: PM: (supports S0)
+[2026-12-09 17:19:28] [   25.830274] ACPI: Using platform specific model for interrupt routing
+[2026-12-09 17:19:28] [   25.831131] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[2026-12-09 17:19:28] [   25.831131] PCI: Using E820 reservations for host bridge windows
+[2026-12-09 17:19:28] [   25.838302] xen:balloon: Initialising balloon driver
+[2026-12-09 17:19:28] [   25.840307] iommu: Default domain type: Translated
+[2026-12-09 17:19:28] [   25.841005] iommu: DMA domain TLB invalidation policy: lazy mode
+[2026-12-09 17:19:28] [   25.842377] SCSI subsystem initialized
+[2026-12-09 17:19:28] [   25.843355] ACPI: bus type USB registered
+[2026-12-09 17:19:28] [   25.843898] usbcore: registered new interface driver usbfs
+[2026-12-09 17:19:28] [   25.844131] usbcore: registered new interface driver hub
+[2026-12-09 17:19:28] [   25.844131] usbcore: registered new device driver usb
+[2026-12-09 17:19:28] [   25.844131] pps_core: LinuxPPS API ver. 1 registered
+[2026-12-09 17:19:28] [   25.845398] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[2026-12-09 17:19:28] [   25.846298] PTP clock support registered
+[2026-12-09 17:19:28] [   25.847520] EDAC MC: Ver: 3.0.0
+[2026-12-09 17:19:28] [   25.849847] NetLabel: Initializing
+[2026-12-09 17:19:28] [   25.850334] NetLabel:  domain hash size = 128
+[2026-12-09 17:19:28] [   25.851005] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[2026-12-09 17:19:28] [   25.851314] NetLabel:  unlabeled traffic allowed by default
+[2026-12-09 17:19:28] [   25.851990] mctp: management component transport protocol core
+[2026-12-09 17:19:28] [   25.853305] NET: Registered PF_MCTP protocol family
+[2026-12-09 17:19:28] [   25.853960] PCI: Using ACPI for IRQ routing
+[2026-12-09 17:19:28] [   25.854295] PCI: System does not support PCI
+[2026-12-09 17:19:28] [   25.855016] vgaarb: loaded
+[2026-12-09 17:19:28] [   25.856293] clocksource: Switched to clocksource tsc-early
+[2026-12-09 17:19:28] [   25.857769] VFS: Disk quotas dquot_6.6.0
+[2026-12-09 17:19:28] [   25.858838] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[2026-12-09 17:19:28] [   25.862871] pnp: PnP ACPI init
+[2026-12-09 17:19:28] [   25.863405] pnp: PnP ACPI: found 0 devices
+[2026-12-09 17:19:28] [   25.865921] NET: Registered PF_INET protocol family
+[2026-12-09 17:19:28] [   25.867058] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[2026-12-09 17:19:28] [   25.869849] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[2026-12-09 17:19:28] [   25.871841] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[2026-12-09 17:19:28] [   25.873434] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-09 17:19:28] [   25.874867] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[2026-12-09 17:19:28] [   25.876095] TCP: Hash tables configured (established 4096 bind 4096)
+[2026-12-09 17:19:28] [   25.877965] MPTCP token hash table entries: 512 (order: 2, 12288 bytes, linear)
+[2026-12-09 17:19:28] [   25.879400] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[2026-12-09 17:19:28] [   25.880678] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[2026-12-09 17:19:28] [   25.881932] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[2026-12-09 17:19:28] [   25.884217] NET: Registered PF_XDP protocol family
+[2026-12-09 17:19:28] [   25.885127] PCI: CLS 0 bytes, default 64
+[2026-12-09 17:19:28] [   25.886073] Trying to unpack rootfs image as initramfs...
+[2026-12-09 17:19:28] [   25.890095] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x26eb27ae197, max_idle_ns: 440795243774 ns
+[2026-12-09 17:19:28] [   25.892357] clocksource: Switched to clocksource tsc
+[2026-12-09 17:19:28] [   25.899995] Initialise system trusted keyrings
+[2026-12-09 17:19:28] [   26.093369] Key type blacklist registered
+[2026-12-09 17:19:28] [   26.108478] workingset: timestamp_bits=36 max_order=17 bucket_order=0
+[2026-12-09 17:19:28] [   26.126230] integrity: Platform Keyring initialized
+[2026-12-09 17:19:28] [   26.127185] integrity: Machine keyring initialized
+[2026-12-09 17:19:28] [   26.128243] cryptd: max_cpu_qlen set to 1000
+[2026-12-09 17:19:28] [   26.148292] NET: Registered PF_ALG protocol family
+[2026-12-09 17:19:28] [   26.149302] xor: automatically using best checksumming function   avx       
+[2026-12-09 17:19:28] [   26.151992] Key type asymmetric registered
+[2026-12-09 17:19:28] [   26.153055] Asymmetric key parser 'x509' registered
+[2026-12-09 17:19:28] [   26.240870] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[2026-12-09 17:19:28] [   26.248238] io scheduler mq-deadline registered
+[2026-12-09 17:19:28] [   26.250072] io scheduler kyber registered
+[2026-12-09 17:19:28] [   26.250690] io scheduler bfq registered
+[2026-12-09 17:19:28] [   26.253985] atomic64_test: passed for x86-64 platform with CX8 and with SSE
+[2026-12-09 17:19:29] [   26.294249] Freeing initrd memory: 7304K
+[2026-12-09 17:19:29] [   26.299176] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[2026-12-09 17:19:29] [   26.307233] Non-volatile memory driver v1.3
+[2026-12-09 17:19:29] [   26.308031] Linux agpgart interface v0.103
+[2026-12-09 17:19:29] [   26.308944] ACPI: bus type drm_connector registered
+[2026-12-09 17:19:29] [   26.312418] usbcore: registered new interface driver usbserial_generic
+[2026-12-09 17:19:29] [   26.313743] usbserial: USB Serial support registered for generic
+[2026-12-09 17:19:29] [   26.314476] i8042: PNP: No PS/2 controller found.
+[2026-12-09 17:19:29] [   26.315796] mousedev: PS/2 mouse device common for all mice
+[2026-12-09 17:19:29] [   26.316963] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[2026-12-09 17:19:29] [   26.319041] device-mapper: uevent: version 1.0.3
+[2026-12-09 17:19:29] [   26.320093] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[2026-12-09 17:19:29] [   26.322778] intel_pstate: CPU model not supported
+[2026-12-09 17:19:29] [   26.323393] hid: raw HID events driver (C) Jiri Kosina
+[2026-12-09 17:19:29] [   26.324180] usbcore: registered new interface driver usbhid
+[2026-12-09 17:19:29] [   26.325008] usbhid: USB HID core driver
+[2026-12-09 17:19:29] [   26.325927] drop_monitor: Initializing network drop monitor service
+[2026-12-09 17:19:29] [   26.333146] Initializing XFRM netlink socket
+[2026-12-09 17:19:29] [   26.333999] NET: Registered PF_INET6 protocol family
+[2026-12-09 17:19:29] [   26.339376] Segment Routing with IPv6
+[2026-12-09 17:19:29] [   26.340299] RPL Segment Routing with IPv6
+[2026-12-09 17:19:29] [   26.341466] In-situ OAM (IOAM) with IPv6
+[2026-12-09 17:19:29] [   26.342154] mip6: Mobile IPv6
+[2026-12-09 17:19:29] [   26.343812] NET: Registered PF_PACKET protocol family
+[2026-12-09 17:19:29] [   26.347966] IPI shorthand broadcast: enabled
+[2026-12-09 17:19:29] [   26.354086] sched_clock: Marking stable (25746182030, 607480138)->(26761670537, -408008369)
+[2026-12-09 17:19:29] [   26.356908] registered taskstats version 1
+[2026-12-09 17:19:29] [   26.360888] Loading compiled-in X.509 certificates
+[2026-12-09 17:19:29] [   26.375047] Loaded X.509 cert 'Build time autogenerated kernel key: 7088d8032e6d93521bf7986fcce8c5984341e4ec'
+[2026-12-09 17:19:29] [   26.382112] Demotion targets for Node 0: null
+[2026-12-09 17:19:29] [   26.382845] page_owner is disabled
+[2026-12-09 17:19:29] [   26.385851] Key type .fscrypt registered
+[2026-12-09 17:19:29] [   26.386342] Key type fscrypt-provisioning registered
+[2026-12-09 17:19:29] [   26.388801] Btrfs loaded, zoned=yes, fsverity=yes
+[2026-12-09 17:19:29] [   26.389769] Key type big_key registered
+[2026-12-09 17:19:29] [   26.391050] Key type encrypted registered
+[2026-12-09 17:19:29] [   26.391948] ima: No TPM chip found, activating TPM-bypass!
+[2026-12-09 17:19:29] [   26.392894] Loading compiled-in module X.509 certificates
+[2026-12-09 17:19:29] [   26.444348] Loaded X.509 cert 'Build time autogenerated kernel key: 7088d8032e6d93521bf7986fcce8c5984341e4ec'
+[2026-12-09 17:19:29] [   26.451883] ima: Allocated hash algorithm: sha256
+[2026-12-09 17:19:29] [   26.453938] ima: No architecture policies found
+[2026-12-09 17:19:29] [   26.455171] evm: Initialising EVM extended attributes:
+[2026-12-09 17:19:29] [   26.456101] evm: security.selinux
+[2026-12-09 17:19:29] [   26.456740] evm: security.SMACK64 (disabled)
+[2026-12-09 17:19:29] [   26.457320] evm: security.SMA[2026-12-09 17:19:29] CK64EXEC (disabled)
+[2026-12-09 17:19:29] [   26.459930] evm: security.SMACK64TRANSMUTE (disabled)
+[2026-12-09 17:19:29] [   26.464908] evm: security.SMACK64MMAP (disabled)
+[2026-12-09 17:19:29] [   26.468957] evm: security.apparmor
+[2026-12-09 17:19:29] [   26.469399] evm: security.ima
+[2026-12-09 17:19:29] [   26.469968] evm: security.capability
+[2026-12-09 17:19:29] [   26.470389] evm: HMAC attrs: 0x1
+[2026-12-09 17:19:29] [   26.504965] alg: No test for 842 (842-scomp)
+[2026-12-09 17:19:29] [   26.781443] xenbus_probe_frontend: Device with no driver: device/vbd/51712
+[2026-12-09 17:19:29] [   26.782952] xenbus_probe_frontend: Device with no driver: device/vbd/51728
+[2026-12-09 17:19:29] [   26.784165] xenbus_probe_frontend: Device with no driver: device/vbd/51744
+[2026-12-09 17:19:29] [   26.785410] xenbus_probe_frontend: Device with no driver: device/vbd/51760
+[2026-12-09 17:19:29] [   26.786502] xenbus_probe_frontend: Device with no driver: device/vif/0
+[2026-12-09 17:19:29] [   26.787768] RAS: Correctable Errors collector initialized.
+[2026-12-09 17:19:29] [   26.789036] clk: Disabling unused clocks
+[2026-12-09 17:19:29] [   26.789998] PM: genpd: Disabling unused power domains
+[2026-12-09 17:19:29] [   26.848930] Freeing unused decrypted memory: 2028K
+[2026-12-09 17:19:29] [   26.854184] Freeing unused kernel image (initmem) memory: 5668K
+[2026-12-09 17:19:29] [   26.855230] Write protecting the kernel read-only data: 34816k
+[2026-12-09 17:19:29] [   26.865968] Freeing unused kernel image (text/rodata gap) memory: 772K
+[2026-12-09 17:19:29] [   26.867993] Freeing unused kernel image (rodata/data gap) memory: 1196K
+[2026-12-09 17:19:29] [   26.869052] Failed to set sysctl parameter 'vm.mem_profiling=1': parameter not found
+[2026-12-09 17:19:29] [   26.928222] Run /init as init process
+[2026-12-09 17:19:29] Qubes initramfs script here:
+[2026-12-09 17:19:29] [   26.943179] Invalid max_queues (4), will use default max: 2.
+[2026-12-09 17:19:30] [   27.441813] blkfront: xvda: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-09 17:19:30] [   27.485446]  xvda: xvda1 xvda2 xvda3
+[2026-12-09 17:19:30] [   27.619895] blkfront: xvdb: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-09 17:19:30] [   27.727324] blkfront: xvdc: flush diskcache: enabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-09 17:19:30] [   27.933060] blkfront: xvdd: barrier or flush: disabled; persistent grants: enabled; indirect descriptors: enabled; bounce buffer: enabled
+[2026-12-09 17:19:30] Waiting for /dev/xvda* devices...
+[2026-12-09 17:19:30] Qubes: Doing R/W setup for TemplateVM...
+[2026-12-09 17:19:31] [   28.742000]  xvdc: xvdc1 xvdc3
+[2026-12-09 17:19:31] Setting up swapspace version 1, size = 1073737728 bytes
+[2026-12-09 17:19:31] UUID=82bf9269-b158-4ee2-a611-52abea7dd33f
+[2026-12-09 17:19:31] Qubes: done.
+[2026-12-09 17:19:34] [   31.535915] EXT4-fs (xvda3): mounted filesystem 699eaaeb-3a2b-4014-8a25-26bb762f15e5 r/w with ordered data mode. Quota mode: none.
+[2026-12-09 17:19:34] Waiting for /dev/xvdd device...
+[2026-12-09 17:19:34] [   31.600354] EXT4-fs (xvdd): mounting ext3 file system using the ext4 subsystem
+[2026-12-09 17:19:34] [   31.636929] EXT4-fs (xvdd): mounted filesystem 229718ce-ac80-4f08-a12b-88f4997dd834 ro with ordered data mode. Quota mode: none.
+[2026-12-09 17:19:34] mount: can't read '/proc/mounts': No such file or directory
+[2026-12-09 17:19:35] [   32.754753] audit: type=1404 audit(1796836775.274:2): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[2026-12-09 17:19:35] [   33.000910] SELinux:  Permission firmware_load in class system not defined in policy.
+[2026-12-09 17:19:35] [   33.023762] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[2026-12-09 17:19:35] [   33.028776] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[2026-12-09 17:19:35] [   33.032858] SELinux:  Permission policy_load in class system not defined in policy.
+[2026-12-09 17:19:35] [   33.034186] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[2026-12-09 17:19:35] [   33.037812] SELinux:  Permission allowed in class io_uring not defined in policy.
+[2026-12-09 17:19:35] [   33.039025] SELinux: the above unknown classes and permissions will be allowed
+[2026-12-09 17:19:35] [   33.047296] SELinux:  policy capability network_peer_controls=1
+[2026-12-09 17:19:35] [   33.049100] SELinux:  policy capability open_perms=1
+[2026-12-09 17:19:35] [   33.050052] SELinux:  policy capability extended_socket_class=1
+[2026-12-09 17:19:35] [   33.051857] SELinux:  policy capability always_check_network=0
+[2026-12-09 17:19:35] [   33.055059] SELinux:  policy capability cgroup_seclabel=1
+[2026-12-09 17:19:35] [   33.056079] SELinux:  policy capability nnp_nosuid_transition=1
+[2026-12-09 17:19:35] [   33.057246] SELinux:  policy capability genfs_seclabel_symlinks=1
+[2026-12-09 17:19:35] [   33.058219] SELinux:  policy capability ioctl_skip_cloexec=0
+[2026-12-09 17:19:35] [   33.059171] SELinux:  policy capability userspace_initial_context=0
+[2026-12-09 17:19:35] [   33.060008] SELinux:  policy capability netlink_xperm=0
+[2026-12-09 17:19:35] [   33.060864] SELinux:  policy capability netif_wildcard=0
+[2026-12-09 17:19:35] [   33.061432] SELinux:  policy capability genfs_seclabel_wildcard=0
+[2026-12-09 17:19:35] [   33.062302] SELinux:  policy capability functionfs_seclabel=0
+[2026-12-09 17:19:35] [   33.188683] audit: type=1403 audit(1796836775.708:3): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[2026-12-09 17:19:35] [   33.195884] systemd[1]: Successfully loaded SELinux policy in 443.898ms.
+[2026-12-09 17:19:36] .P+q6E616D65.\[   33.934217] systemd[1]: Relabeled /dev/, /dev/shm/, /run/ in 6.252ms.
+[2026-12-09 17:19:36] .[6n.[32766;32766H.[6n.[!p.]104.\.[0m.[?7h.[1G.[0J[   34.302302] systemd[1]: systemd 259.10-1.fc44 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +SYSVINIT +LIBARCHIVE)
+[2026-12-09 17:19:37] [   34.314827] systemd[1]: Detected virtualization xen.
+[2026-12-09 17:19:37] [   34.322255] systemd[1]: Detected architecture x86-64.
+[2026-12-09 17:19:37] 
+[2026-12-09 17:19:37] .[0;1;39mWelcome to .[0m.[0;38;2;60;110;180mFedora Linux 44 (Forty Four).[0m.[0;1;39m!.[0m
+[2026-12-09 17:19:37] 
+[2026-12-09 17:19:37] [   34.450122] systemd[1]: No hostname configured, using default hostname.
+[2026-12-09 17:19:37] [   34.452850] systemd[1]: Hostname set to <fedora>.
+[2026-12-09 17:19:37] .]3008;start=0e2e94064455468dae8915779c6d2674;user=root;hostname=fedora;machineid=d776788bc73f4910a6b7cd3273be60cb;bootid=8fed10fa5a2346eb8859232070a9849f;pid=1;pidfdid=2;comm=systemd;type=boot.\[   34.678149] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[2026-12-09 17:19:38] [   35.407112] zram: Added device: zram0
+[2026-12-09 17:19:39] [   36.574102] systemd[1]: /usr/lib/systemd/system/qubes-gui-agent.service:15: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether.
+[2026-12-09 17:19:40] [   37.588889] systemd[1]: Queued start job for default target multi-user.target.
+[2026-12-09 17:19:40] [   37.630314] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Created slice .[0;1;39msystem-getty.slice.[0m - Slice /system/getty.
+[2026-12-09 17:19:40] [   37.634263] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Created slice .[0;1;39msystem-modprobe.slice.[0m - Slice /system/modprobe.
+[2026-12-09 17:19:40] [   37.638217] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Created slice .[0;1;39msystem-serial\x2dget…slice.[0m - Slice /system/serial-getty.
+[2026-12-09 17:19:40] [   37.642123] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Created slice .[0;1;39msystem-systemd\x2dfs…slice.[0m - Slice /system/systemd-fsck.
+[2026-12-09 17:19:40] [   37.645333] systemd[1]: Created slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Created slice .[0;1;39msystem-systemd\x2dzr….[0m- Slice /system/systemd-zram-setup.
+[2026-12-09 17:19:40] [   37.652439] systemd[1]: Created slice user.slice - User and Session Slice.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Created slice .[0;1;39muser.slice.[0m - User and Session Slice.
+[2026-12-09 17:19:40] [   37.654304] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-ask-password-conso….[0mequests to Console Directory Watch.
+[2026-12-09 17:19:40] [   37.658114] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-ask-password-wall.….[0md Requests to Wall Directory Watch.
+[2026-12-09 17:19:40] [   37.663382] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Set up automount .[0;1;39mproc-sys-fs-binfm….[0mormats File System Automount Point.
+[2026-12-09 17:19:40] [   37.675945] systemd[1]: Expecting device dev-hvc0.device - /dev/hvc0...
+[2026-12-09 17:19:40]          Expecting device .[0;1;39mdev-hvc0.device.[0m - /dev/hvc0...
+[2026-12-09 17:19:40] [   37.737779] systemd[1]: Expecting device dev-xvdb.device - /dev/xvdb...
+[2026-12-09 17:19:40]          Expecting device .[0;1;39mdev-xvdb.device.[0m - /dev/xvdb...
+[2026-12-09 17:19:40] [   37.742935] systemd[1]: Expecting device dev-xvdc1.device - /dev/xvdc1...
+[2026-12-09 17:19:40]          Expecting device .[0;1;39mdev-xvdc1.device.[0m - /dev/xvdc1...
+[2026-12-09 17:19:40] [   37.747882] systemd[1]: Expecting device dev-zram0.device - /dev/zram0...
+[2026-12-09 17:19:40]          Expecting device .[0;1;39mdev-zram0.device.[0m - /dev/zram0...
+[2026-12-09 17:19:40] [   37.749784] systemd[1]: Reached target imports.target - Image Downloads.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mimports.target.[0m - Image Downloads.
+[2026-12-09 17:19:40] [   37.790055] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mintegritysetup.targ….[0m Local Integrity Protected Volumes.
+[2026-12-09 17:19:40] [   37.792820] systemd[1]: Reached target remote-cryptsetup.target - Remote Encrypted Volumes.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mremote-cryptsetup.target.[0m - Remote Encrypted Volumes.
+[2026-12-09 17:19:40] [   37.795049] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mremote-fs.target.[0m - Remote File Systems.
+[2026-12-09 17:19:40] [   37.797784] systemd[1]: Reached target remote-veritysetup.target - Remote Verity Protected Volumes.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mremote-veritysetup.….[0m - Remote Verity Protected Volumes.
+[2026-12-09 17:19:40] [   37.800354] systemd[1]: Reached target slices.target - Slice Units.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mslices.target.[0m - Slice Units.
+[2026-12-09 17:19:40] [   37.802222] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Reached target .[0;1;39mveritysetup.target.[0m - Local Verity Protected Volumes.
+[2026-12-09 17:19:40] [   37.807933] systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-ask-password.….[0m User Interactively for a Password.
+[2026-12-09 17:19:40] [   37.816313] systemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-coredump.socket.[0m - Process Core Dump Socket.
+[2026-12-09 17:19:40] [   37.837930] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-creds.socket.[0m - Credential Encryption/Decryption.
+[2026-12-09 17:19:40] [   37.853002] systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-factory-reset.socket.[0m - Factory Reset Management.
+[2026-12-09 17:19:40] [   37.871047] systemd[1]: Listening on systemd-journald-audit.socket - Journal Audit Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-journald-audit.socket.[0m - Journal Audit Socket.
+[2026-12-09 17:19:40] [   37.874409] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-journald-dev-…socket.[0m - Journal Socket (/dev/log).
+[2026-12-09 17:19:40] [   37.877387] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-journald.socket.[0m - Journal Sockets.
+[2026-12-09 17:19:40] [   37.887404] systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-mute-console.….[0mnsole Output Muting Service Socket.
+[2026-12-09 17:19:40] [   37.994256] systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-oomd.socket.[0m -… Out-Of-Memory (OOM) Killer Socket.
+[2026-12-09 17:19:40] [   37.998336] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:40] [   38.000073] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:40] [   38.005005] systemd[1]: Listening on systemd-repart.socket - Disk Repartitioning Service Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-repart.socket.[0m…Disk Repartitioning Service Socket.
+[2026-12-09 17:19:40] [   38.007978] systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-resolved-moni…t.[0m - Resolve Monitor Varlink Socket.
+[2026-12-09 17:19:40] [   38.010054] systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-resolved-varl…t.[0m - Resolve Service Varlink Socket.
+[2026-12-09 17:19:40] [   38.013177] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-udevd-control.socket.[0m - udev Control Socket.
+[2026-12-09 17:19:40] [   38.016084] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-udevd-kernel.socket.[0m - udev Kernel Socket.
+[2026-12-09 17:19:40] [   38.018375] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[2026-12-09 17:19:40] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-udevd-varlink.socket.[0m - udev Varlink Socket.
+[2026-12-09 17:19:40] [   38.024972] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[2026-12-09 17:19:40]          Mounting .[0;1;39mdev-hugepages.mount.[0m - Huge Pages File System...
+[2026-12-09 17:19:40] [   38.027969] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[2026-12-09 17:19:40]          Mounting .[0;1;39mdev-mqueue.mount.[0m - POSIX Message Queue File System...
+[2026-12-09 17:19:40] [   38.034752] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[2026-12-09 17:19:40]          Mounting .[0;1;39msys-kernel-debug.mount.[0m - Kernel Debug File System...
+[2026-12-09 17:19:40] [   38.040948] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[2026-12-09 17:19:40]          Mounting .[0;1;39msys-kernel-tracing.mount.[0m - Kernel Trace File System...
+[2026-12-09 17:19:40] [   38.050362] systemd[1]: Starting dev-xvdc1-swap.service - Enable swap on /dev/xvdc1 early...
+[2026-12-09 17:19:40]          Starting .[0;1;39mdev-xvdc1-swap.service.[0m - Enable swap on /dev/xvdc1 early...
+[2026-12-09 17:19:40] [   38.193090] systemd[1]: fips-crypto-policy-overlay.service - Bind-mount FIPS crypto-policy in FIPS mode skipped, unmet condition check ConditionKernelCommandLine=fips=1
+[2026-12-09 17:19:41] [   38.295278] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[2026-12-09 17:19:41]          Starting .[0;1;39mkmod-static-nodes.service.[0m…eate List of Static Device Nodes...
+[2026-12-09 17:19:41] [   38.299322] systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[2026-12-09 17:19:41] [   38.305952] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[2026-12-09 17:19:41]          Mounting .[0;1;39msys-kernel-config.mount.[0m - Kernel Configuration File System...
+[2026-12-09 17:19:41] [   38.308122] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[2026-12-09 17:19:41] [   38.309718] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[2026-12-09 17:19:41] [   38.313842] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[2026-12-09 17:19:41]          Starting .[0;1;39mmodprobe@fuse.service.[0m - Load Kernel Module fuse...
+[2026-12-09 17:19:41] [   38.320336] systemd[1]: systemd-boot-clear-sysfail.service - Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+[2026-12-09 17:19:41] [   38.324868] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[2026-12-09 17:19:41] [   38.392928] systemd[1]: Starting systemd-journald.service - Journal Service...
+[2026-12-09 17:19:41]          Starting .[0;1;39msystemd-journald.service.[0m - Journal Service...
+[2026-12-09 17:19:41] [   38.407880] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[2026-12-09 17:19:41]          Starting .[0;1;39msystemd-modules-load.service.[0m - Load Kernel Modules...
+[2026-12-09 17:19:41] [   38.433977] systemd[1]: Starting systemd-network-generator.service - Generate Network Units from Kernel Command Line...
+[2026-12-09 17:19:41]          Starting .[0;1;39msystemd-network-generator….[0mk Units from Kernel Command Line...
+[2026-12-09 17:19:41] [   38.519395] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:41] [   38.533774] Adding 1048572k swap on /dev/xvdc1.  Priority:-2 extents:1 across:1048572k SS
+[2026-12-09 17:19:41] [   38.534000] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:41] [   38.591478] systemd-journald[224]: Collecting audit messages is enabled.
+[2026-12-09 17:19:41] [   38.720034] fuse: init (API version 7.45)
+[2026-12-09 17:19:41] [   38.726250] i2c_dev: i2c /dev entries driver
+[2026-12-09 17:19:41] [   38.121514] systemd-modules-load[225]: Using 2 probe threads
+[2026-12-09 17:19:41] [   38.124539] systemd-modules-load[225]: Module 'msr' is built in
+[2026-12-09 17:19:41] [   38.126335] systemd-modules-load[225]: Inserted module 'i2c_dev'
+[2026-12-09 17:19:41] [   38.743061] systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[2026-12-09 17:19:41] [   38.750262] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Reached target .[0;1;39mcryptsetup.target.[0m - Local Encrypted Volumes.
+[2026-12-09 17:19:41] [   38.756241] systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:41] [   38.158989] systemd-modules-load[225]: Inserted module 'xen_blkback'
+[2026-12-09 17:19:41] [   38.820395] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[2026-12-09 17:19:41]          Starting .[0;1;39msystemd-udev-load-credent….[0mLoad udev Rules from Credentials...
+[2026-12-09 17:19:41] [   38.222683] systemd-modules-load[225]: Inserted module 'xen_gntalloc'
+[2026-12-09 17:19:41] [   38.831797] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[2026-12-09 17:19:41]          Starting .[0;1;39msystemd-udev-trigger.service.[0m - Coldplug All udev Devices...
+[2026-12-09 17:19:41] [   38.840179] xen:xen_evtchn: Event-channel device installed
+[2026-12-09 17:19:41] [   38.239873] systemd-modules-load[225]: Inserted module 'xen_evtchn'
+[2026-12-09 17:19:41] [   38.858252] systemd[1]: Condition check resulted in dev-xvdc1.swap - /dev/xvdc1 being skipped.
+[2026-12-09 17:19:41] [   38.879289] systemd[1]: Unnecessary job was r[2026-12-09 17:19:41] emoved for dev-xvdc1.device - /dev/xvdc1.
+[2026-12-09 17:19:41] [   38.896361] systemd[1]: Started systemd-journald.service - Journal Service.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-journald.service.[0m - Journal Service.
+[2026-12-09 17:19:41] [   38.901398] audit: type=1130 audit(1796836781.421:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41] [   38.299496] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Mounted .[0;1;39mdev-hugepages.mount.[0m - Huge Pages File System.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Mounted .[0;1;39mdev-mqueue.mount.[0m - POSIX Message Queue File System.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Mounted .[0;1;39msys-kernel-debug.mount.[0m - Kernel Debug File System.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Mounted .[0;1;39msys-kernel-tracing.mount.[0m - Kernel Trace File System.
+[2026-12-09 17:19:41] [   38.306472] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[2026-12-09 17:19:41] [   38.311660] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[2026-12-09 17:19:41] [   38.312910] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Finished .[0;1;39mdev-xvdc1-swap.service.[0m - Enable swap on /dev/xvdc1 early.
+[2026-12-09 17:19:41] [   38.317570] systemd[1]: dev-xvdc1-swap.service: Deactivated successfully.[   38.925943] audit: type=1130 audit(1796836781.444:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=dev-xvdc1-swap comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41] 
+[2026-12-09 17:19:41] [   38.324323] systemd[1]: Finished dev-xvdc1-swap.service - Enable swap on /dev/xvdc1 early.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Finished .[0;1;39mkmod-static-nodes.service.[0m…Create List of Static Device Nodes.
+[2026-12-09 17:19:41] [   38.933826] audit: type=1131 audit(1796836781.444:6): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=dev-xvdc1-swap comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41] [   38.445434] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[2026-12-09 17:19:41] [   38.445962] systemd-modules-load[225]: Inserted module 'xen_privcmd'
+[2026-12-09 17:19:41] [   38.446459] systemd-modules-load[225]: Inserted module 'xen_gntdev'
+[2026-12-09 17:19:41] [   38.453881] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Mounted .[0;1;39msys-kernel-config.mount.[0m - Kernel Configuration File System.
+[2026-12-09 17:19:41] [   38.475935] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Finished .[0;1;39mmodprobe@fuse.service.[0m - Load Kernel Module fuse.
+[2026-12-09 17:19:41] [   38.477738] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[2026-12-09 17:19:41] [   39.094387] audit: type=1130 audit(1796836781.453:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=kmod-static-nodes comm="systemd" exe="/usr/lib/systemd/systemd" h[2026-12-09 17:19:41] ostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41] [   39.109744] audit: type=1130 audit(1796836781.606:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=modprobe@fuse comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41] [   38.505513] systemd-modules-load[225]: Inserted module 'xen_netback'
+[2026-12-09 17:19:41] [   39.115162] audit: type=1131 audit(1796836781.606:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=modprobe@fuse comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-network-generator….[0mork Units from Kernel Command Line.
+[2026-12-09 17:19:41] [   38.514548] systemd[1]: Finished systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[2026-12-09 17:19:41] [   39.135221] audit: type=1130 audit(1796836781.640:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-network-generator comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:41]          Mounting .[0;1;39msys-fs-fuse-connections.mount.[0m - FUSE Control File System...
+[2026-12-09 17:19:41] [   38.532753] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[2026-12-09 17:19:41] [   38.555523] systemd-modules-load[225]: .[0;1;39mFailed to insert module 'xen_pciback': No such device.[0m
+[2026-12-09 17:19:42] [   38.693919] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[2026-12-09 17:19:42] [   38.695926] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[2026-12-09 17:19:42]          Starting .[0;1;39msystemd-remount-fs.servic….[0munt Root and Kernel File Systems...
+[2026-12-09 17:19:42] [   38.770734] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[2026-12-09 17:19:42]          Starting .[0;1;39msystemd-tmpfiles-setup-de….[0m Device Nodes in /dev gracefully...
+[2026-12-09 17:19:42] [   38.817552] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[2026-12-09 17:19:42] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-udev-load-credent….[0m- Load udev Rules from Credentials.
+[2026-12-09 17:19:42] [   39.437262] audit: type=1130 audit(1796836781.954:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:42] [   38.863616] systemd-modules-load[225]: .[0;1;39mFailed to insert module 'xen_acpi_processor': No such device.[0m
+[2026-12-09 17:19:42] [.[0;32m  OK  .[0m] Mounted .[0;1;39msys-fs-fuse-connections.mount.[0m - FUSE Control File System.
+[2026-12-09 17:19:42] [   38.928985] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[2026-12-09 17:19:42] [   39.070954] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[2026-12-09 17:19:42] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-udev-trigger.service.[0m - Coldplug All udev Devices.
+[2026-12-09 17:19:42] [   39.689465] audit: type=1130 audit(1796836782.208:12): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udev-trigger comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:42] [   39.746309] Rounding down aligned max_sectors from 4294967295 to 4294967288
+[2026-12-09 17:19:42] [   39.833303] db_root: cannot open: /etc/target
+[2026-12-09 17:19:42] [   39.834325] EXT4-fs (xvda3): re-mounted 699eaaeb-3a2b-4014-8a25-26bb762f15e5.
+[2026-12-09 17:19:42] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-remount-fs.servic….[0mmount Root and Kernel File Systems.
+[2026-12-09 17:19:42] [   39.325364] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[2026-12-09 17:19:42] [   39.947990] audit: type=1130 audit(1796836782.466:13): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-remount-fs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:42] [   39.347588] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[2026-12-09 17:19:42] [   39.358812] systemd-modules-load[225]: Inserted module 'xen_scsiback'
+[2026-12-09 17:19:42] [   39.359997] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[2026-12-09 17:19:42]          Starting .[0;1;39msystemd-journal-flush.ser….[0msh Journal to Persistent Storage...
+[2026-12-09 17:19:42] [   39.362979] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[2026-12-09 17:19:42] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-modules-load.service.[0m - Load Kernel Modules.
+[2026-12-09 17:19:42] [   39.367344] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:42] [   39.370960] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[2026-12-09 17:19:42] [   39.378503] systemd[1]: Starting qubes-db.service - Qubes DB agent...
+[2026-12-09 17:19:42]          Starting .[0;1;39mqubes-db.service.[0m - Qubes DB agent...
+[2026-12-09 17:19:42]          Starting .[0;1;39msystemd-sysctl.service.[0m - Apply Kernel Variables...
+[2026-12-09 17:19:42] [   39.392942] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[2026-12-09 17:19:42] [   40.077003] systemd-journald[224]: Received client request to flush runtime journal.
+[2026-12-09 17:19:42] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-journal-flush.ser….[0mlush Journal to Persistent Storage.
+[2026-12-09 17:19:42] [   39.589962] systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[2026-12-09 17:19:43] [   39.700402] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-sysctl.service.[0m - Apply Kernel Variables.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-db.service.[0m - Qubes DB agent.
+[2026-12-09 17:19:43] [   39.859612] systemd[1]: Started qubes-db.service - Qubes DB agent.
+[2026-12-09 17:19:43]          Starting .[0;1;39mqubes-sysinit.service.[0m - Init Qubes Services settings...
+[2026-12-09 17:19:43] [   39.865905] systemd[1]: Starting qubes-sysinit.service - Init Qubes Services settings...
+[2026-12-09 17:19:43] [   39.873916] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[2026-12-09 17:19:43]          Starting .[0;1;39msystemd-random-seed.service.[0m - Load/Save OS Random Seed...
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-tmpfiles-setup-de….[0mic Device Nodes in /dev gracefully.
+[2026-12-09 17:19:43] [   40.037575] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[2026-12-09 17:19:43] [   40.038413] systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[2026-12-09 17:19:43]          Starting .[0;1;39msystemd-resolved.service.[0m - Network Name Resolution...
+[2026-12-09 17:19:43]          Starting .[0;1;39msystemd-tmpfiles-setup-de….[0meate Static Device Nodes in /dev...
+[2026-12-09 17:19:43] [   40.047619] systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+[2026-12-09 17:19:43] [   40.070296] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[2026-12-09 17:19:43] [   40.431439] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-random-seed.service.[0m - Load/Save OS Random Seed.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-tmpfiles-setup-de….[0mCreate Static Device Nodes in /dev.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Reached target .[0;1;39mlocal-fs-pre.target.[0m…Preparation for Local File Systems.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Set up automount .[0;1;39mefi.automount.[0m - EFI System Partition Automount.
+[2026-12-09 17:19:43] [   40.510860] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[2026-12-09 17:19:43] [   40.513511] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[2026-12-09 17:19:43] [   40.516621] systemd[1]: Set up automount efi.automount - EFI System Partition Automount.
+[2026-12-09 17:19:43] [   40.519847] systemd[1]: systemd-repart.service - Repartition Root Disk skipped, no trigger condition checks were met.
+[2026-12-09 17:19:43]          Starting .[0;1;39msystemd-udevd.service.[0m - R…ager for Device Events and Files...
+[2026-12-09 17:19:43] [   40.569337] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[2026-12-09 17:19:43] [   40.652358] systemd[1]: Finished qubes-sysinit.service - Init Qubes Services settings.
+[2026-12-09 17:19:43] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-sysinit.service.[0m - Init Qubes Services settings.
+[2026-12-09 17:19:43] [   40.656475] systemd[1]: qubes-relabel-root.service - Relabel / skipped, unmet condition check ConditionPathExists=/run/qubes/persistent-full
+[2026-12-09 17:19:44] [   40.680550] systemd-resolved[274]: Positive Trust Anchors:
+[2026-12-09 17:19:44] [   40.681630] systemd-resolved[274]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[2026-12-09 17:19:44] [   40.682295] systemd-resolved[274]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[2026-12-09 17:19:44] [   40.685882] systemd-resolved[274]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+[2026-12-09 17:19:44] [   40.747846] systemd[1]: Starting qubes-rootfs-resize.service - Adjust root filesystem size...
+[2026-12-09 17:19:44]          Starting .[0;1;39mqubes-rootfs-resize.service.[0m - Adjust root filesystem size...
+[2026-12-09 17:19:44] [   40.763793] systemd[1]: qubes-setup-minimal-vm.service - Apply minimal vm runtime configuration skipped, no trigger condition checks were met.
+[2026-12-09 17:19:44] [.[0;32m  OK  .[0m] Reached target .[0;1;39mtime-set.target.[0m - System Time Set.
+[2026-12-09 17:19:44] [   40.768685] systemd[1]: systemd-timesyncd.service - Network Time Synchronization skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/clocksync
+[2026-12-09 17:19:44] [   40.770681] systemd[1]: Reached target time-set.target - System Time Set.
+[2026-12-09 17:19:44] [   40.783935] systemd-udevd[290]: Using default interface naming scheme 'v259'.
+[2026-12-09 17:19:44] [   41.116469] resize-rootfs-if-needed.sh[299]: dumpe2fs 1.47.3 (8-Jul-2025)
+[2026-12-09 17:19:44] [   41.135409] systemd-resolved[274]: Using system hostname 'fedora'.
+[2026-12-09 17:19:44] [   41.261466] systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+[2026-12-09 17:19:44] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-resolved.service.[0m - Network Name Resolution.
+[2026-12-09 17:19:44] [   41.262837] systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[2026-12-09 17:19:44] [.[0;32m  OK  .[0m] Reached target .[0;1;39mnss-lookup.target.[0m - Host and Network Name Lookups.
+[2026-12-09 17:19:44] [   41.349331] resize-rootfs-if-needed.sh[305]: dumpe2fs 1.47.3 (8-Jul-2025)
+[2026-12-09 17:19:44] [   41.414812] resize-rootfs-if-needed.sh[295]: root filesystem already at 41525248 blocks
+[2026-12-09 17:19:44] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-rootfs-resize.service.[0m - Adjust root filesystem size.
+[2026-12-09 17:19:44] [   41.417571] systemd[1]: Finished qubes-rootfs-resize.service - Adjust root filesystem size.
+[2026-12-09 17:19:45] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-udevd.service.[0m - Ru…anager for Device Events and Files.
+[2026-12-09 17:19:45] [   41.727792] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[2026-12-09 17:19:45] [.[0;32m  OK  .[0m] Found device .[0;1;39mdev-hvc0.device.[0m - /dev/hvc0.
+[2026-12-09 17:19:45] [   41.954833] systemd[1]: Found device dev-hvc0.device - /dev/hvc0.
+[2026-12-09 17:19:45] [.[0;32m  OK  .[0m] Found device .[0;1;39mdev-zram0.device.[0m - /dev/zram0.
+[2026-12-09 17:19:45] [   41.957488] systemd[1]: Found device dev-zram0.device - /dev/zram0.
+[2026-12-09 17:19:45]          Starting .[0;1;39msystemd-zram-setup@zram0.…vice.[0m - Create swap on /dev/zram0...
+[2026-12-09 17:19:45] [   41.979905] systemd[1]: Starting systemd-zram-setup@zram0.service - Create swap on /dev/zram0...
+[2026-12-09 17:19:45] [   42.860791] zram0: detected capacity change from 0 to 696320
+[2026-12-09 17:19:45] [   42.426646] systemd-makefs[331]: /dev/zram0 successfully formatted as swap (label "zram0", uuid 798b5f74-2685-4df4-8679-43c7c4b86fff)
+[2026-12-09 17:19:45] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-zram-setup@zram0.service.[0m - Create swap on /dev/zram0.
+[2026-12-09 17:19:45] [   42.436578] systemd[1]: Finished systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[2026-12-09 17:19:45]          Activating swap .[0;1;39mdev-zram0.swap.[0m - Compressed Swap on /dev/zram0...
+[2026-12-09 17:19:45] [   42.487978] systemd[1]: Activating swap dev-zram0.swap - Compressed Swap on /dev/zram0...
+[2026-12-09 17:19:45] [   42.593583] systemd[1]: Found device dev-xvdb.device - /dev/xvdb.
+[2026-12-09 17:19:45] [.[0;32m  OK  .[0m] Found device .[0;1;39mdev-xvdb.device.[0m - /dev/xvdb.
+[2026-12-09 17:19:45] [   42.607980] systemd[1]: Starting systemd-fsck@dev-xvdb.service - File System Check on /dev/xvdb...
+[2026-12-09 17:19:45]          Starting .[0;1;39msystemd-fsck@dev-xvdb.ser….[0m- File System Check on /dev/xvdb...
+[2026-12-09 17:19:45] [   43.235363] Adding 348156k swap on /dev/zram0.  Priority:100 extents:1 across:348156k SSDsc
+[2026-12-09 17:19:46] [.[0;32m  OK  .[0m] Activated swap .[0;1;39mdev-zram0.swap.[0m - Compressed Swap on /dev/zram0.
+[2026-12-09 17:19:46] [.[0;32m  OK  .[0m] Reached target .[0;1;39mswap.target.[0m - Swaps.
+[2026-12-09 17:19:46] [   42.867669] systemd[1]: Activated swap dev-zram0.swap - Compressed Swap on /dev/zram0.
+[2026-12-09 17:19:46] [   42.868952] systemd[1]: Reached target swap.target - Swaps.
+[2026-12-09 17:19:46]          Mounting .[0;1;39mtmp.mount.[0m - Temporary Directory /tmp...
+[2026-12-09 17:19:46] [   42.898637] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[2026-12-09 17:19:46]          Starting .[0;1;39msystemd-oomd.service.[0m - Us…space Out-Of-Memory (OOM) Killer...
+[2026-12-09 17:19:46] [   42.929377] systemd[1]: Starting systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+[2026-12-09 17:19:46] [.[0;32m  OK  .[0m] Mounted .[0;1;39mtmp.mount.[0m - Temporary Directory /tmp.
+[2026-12-09 17:19:46] [   42.939944] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[2026-12-09 17:19:46] [   43.092736] systemd-fsck[342]: /dev/xvdb: clean, 120/131072 files, 26910/524288 blocks
+[2026-12-09 17:19:46] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-fsck@dev-xvdb.ser…e.[0m - File System Check on /dev/xvdb.
+[2026-12-09 17:19:46] [   43.127597] systemd[1]: Finished systemd-fsck@dev-xvdb.service - File System Check on /dev/xvdb.
+[2026-12-09 17:19:46] [   43.134593] systemd[1]: Starting qubes-mount-dirs.service - Initialize and mount /rw and /home...
+[2026-12-09 17:19:46]          Starting .[0;1;39mqubes-mount-dirs.service.[0m …itialize and mount /rw and /home...
+[2026-12-09 17:19:46] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-oomd.service.[0m - Userspace Out-Of-Memory (OOM) Killer.
+[2026-12-09 17:19:46] [   43.195484] systemd[1]: Started systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+[2026-12-09 17:19:46] [   43.220951] mount-dirs.sh[346]: Private device management: checking /dev/xvdb
+[2026-12-09 17:19:46] [   43.564846] mount-dirs.sh[346]: Private device management: fsck.ext4 of /dev/xvdb succeeded
+[2026-12-09 17:19:47] [   44.424828] input: PC Speaker as /devices/platform/pcspkr/input/input0
+[2026-12-09 17:19:47] [   44.774377] xen_netfront: Initialising Xen virtual ethernet driver
+[2026-12-09 17:19:47] [   44.791957] EXT4-fs (xvdb): mounted filesystem ea93fabd-5dad-439f-8e2e-cb90e0e1be9a r/w with ordered data mode. Quota mode: none.
+[2026-12-09 17:19:47] [   44.191633] systemd[1]: Condition check resulted in rw.mount - /rw being skipped.
+[2026-12-09 17:19:47] [   44.224442] mount-dirs.sh[356]: Checking /rw
+[2026-12-09 17:19:47] [   44.226337] mount-dirs.sh[356]: Private device size management: enlarging /dev/xvdb
+[2026-12-09 17:19:47] [   44.291457] mount-dirs.sh[356]: Private device size management: resize2fs of /dev/xvdb succeeded
+[2026-12-09 17:19:47] [   44.949916] xen_netfront: backend supports XDP headroom
+[2026-12-09 17:19:47] [   44.952280] vif vif-0: bouncing transmitted data to zeroed pages
+[2026-12-09 17:19:47] [   44.355808] mount-dirs.sh[362]: chcon: failed to set type security context component to ‘system_u:object_r:root_t:s0’: Invalid argument
+[2026-12-09 17:19:47] [   44.371743] mount-dirs.sh[356]: Finished checking /rw
+[2026-12-09 17:19:47] [   44.499379] systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
+[2026-12-09 17:19:47]          Starting .[0;1;39msystemd-vconsole-setup.service.[0m - Virtual Console Setup...
+[2026-12-09 17:19:48] [   45.117543] systemd[1]: Starting dev-xvdc1-swap.service - Enable swap on /dev/xvdc1 early...
+[2026-12-09 17:19:48]          Starting .[0;1;39mdev-xvdc1-swap.service.[0m - Enable swap on /dev/xvdc1 early...
+[2026-12-09 17:19:48] [.[0;32m  OK  .[0m] Created slice .[0;1;39msystem-qubes\x2dnetw….[0mSlice /system/qubes-network-uplink.
+[2026-12-09 17:19:48] [   45.129653] systemd[1]: fips-crypto-policy-overlay.service - Bind-mount FIPS crypto-policy in FIPS mode skipped, unmet condition check ConditionKernelCommandLine=fips=1
+[2026-12-09 17:19:48] [   45.131436] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[2026-12-09 17:19:48] [   45.132317] systemd[1]: Created slice system-qubes\x2dnetwork\x2duplink.slice - Slice /system/qubes-network-uplink.
+[2026-12-09 17:19:48] [   45.345746] systemd[1]: qubes-setup-minimal-vm.service - Apply minimal vm runtime configuration skipped, no trigger condition checks were met.
+[2026-12-09 17:19:48] [   45.346375] systemd[1]: systemd-boot-clear-sysfail.service - Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+[2026-12-09 17:19:48] [   45.350421] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[2026-12-09 17:19:48] [   45.351426] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[2026-12-09 17:19:48] [   45.351873] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:48] [   45.352816] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[2026-12-09 17:19:48] [   45.353686] systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[2026-12-09 17:19:48] [   45.363764] systemd[1]: systemd-timesyncd.service - Network Time Synchronization skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/clocksync
+[2026-12-09 17:19:48] [   45.365734] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:48] [   45.412984] systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[2026-12-09 17:19:48] [   45.419376] systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:48] [   45.419979] systemd[1]: systemd-repart.service - Repartition Root Disk skipped, no trigger condition checks were met.
+[2026-12-09 17:19:48] [   45.420883] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:48] [   45.602569] swapon[382]: swapon: /dev/xvdc1: swapon failed: Device or resource busy
+[2026-12-09 17:19:48] [.[0;32m  OK  .[0m] Finished .[0;1;39mdev-xvdc1-swap.service.[0m - Enable swap on /dev/xvdc1 early.
+[2026-12-09 17:19:48] [   46.221349] kauditd_printk_skb: 23 callbacks suppressed
+[2026-12-09 17:19:48] [   46.221351] audit: type=1130 audit(1796836788.740:35): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=dev-xvdc1-swap comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:48] [   45.625824] systemd[1]: dev-xvdc1-swap.service: Deactivated successfully.
+[2026-12-09 17:19:48] [   45.631443] systemd[1]: Finished dev-xvdc1-swap.service - Enable swap on /dev/xvdc1 early.
+[2026-12-09 17:19:48] [   45.636418] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[2026-12-09 17:19:48] [   46.247792] audit: type=1131 audit(1796836788.740:36): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=dev-xvdc1-swap comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:19:49] [   45.647686] systemd[1]: .[0;1;39mReload requested from client PID 385 ('systemctl') (unit qubes-mount-dirs.service)....[0m
+[2026-12-09 17:19:49] [   45.648877] systemd[1]: Reloading...
+[2026-12-09 17:19:50] [   46.963931] systemd[1]: .[0;1;39m/usr/lib/systemd/system/qubes-gui-agent.service:15: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether..[0m
+[2026-12-09 17:19:50] [   47.040361] systemd[1]: Reloading finished in 1391 ms.
+[2026-12-09 17:19:50] [   47.655326] audit: type=1334 audit(1796836790.175:37): prog-id=24 op=LOAD
+[2026-12-09 17:19:50] [   47.659036] audit: type=1334 audit(1796836790.177:38): prog-id=18 op=UNLOAD
+[2026-12-09 17:19:50] [   47.661017] audit: type=1334 audit(1796836790.178:39): prog-id=25 op=LOAD
+[2026-12-09 17:19:50] [   47.662243] audit: type=1334 audit(1796836790.178:40): prog-id=21 op=UNLOAD
+[2026-12-09 17:19:50] [   47.663465] audit: type=1334 audit(1796836790.178:41): prog-id=26 op=LOAD
+[2026-12-09 17:19:50] [   47.664431] audit: type=1334 audit(1796836790.178:42): prog-id=27 op=LOAD
+[2026-12-09 17:19:50] [   47.665408] audit: type=1334 audit(1796836790.178:43): prog-id=22 op=UNLOAD
+[2026-12-09 17:19:50] [   47.666450] audit: type=1334 audit(1796836790.178:44): prog-id=23 op=UNLOAD
+[2026-12-09 17:19:50] [   47.073741] systemd[1]: Finished systemd-vconsole-setup.service - Virtual Console Setup.
+[2026-12-09 17:19:50] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-vconsole-setup.service.[0m - Virtual Console Setup.
+[2026-12-09 17:19:50] [   47.084937] systemd[1]: Finished qubes-mount-dirs.service - Initialize and mount /rw and /home.
+[2026-12-09 17:19:50] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-mount-dirs.service.[0m …Initialize and mount /rw and /home.
+[2026-12-09 17:19:50]          Mounting .[0;1;39musr-local.mount.[0m - /usr/local...
+[2026-12-09 17:19:50] [   47.121275] systemd[1]: Mounting usr-local.mount - /usr/local...
+[2026-12-09 17:19:50] [   47.125734] systemd[1]: Starting qubes-relabel-rw.service - Relabel /rw and /home...
+[2026-12-09 17:19:50]          Starting .[0;1;39mqubes-relabel-rw.service.[0m - Relabel /rw and /home...
+[2026-12-09 17:19:50] [   47.147832] systemd[1]: Mounted usr-local.mount - /usr/local.
+[2026-12-09 17:19:50] [.[0;32m  OK  .[0m] Mounted .[0;1;39musr-local.mount.[0m - /usr/local.
+[2026-12-09 17:19:51] [   47.782766] systemd[1]: Finished qubes-relabel-rw.service - Relabel /rw and /home.
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-relabel-rw.service.[0m - Relabel /rw and /home.
+[2026-12-09 17:19:51]          Mounting .[0;1;39mhome.mount.[0m - /home...
+[2026-12-09 17:19:51] [   47.798440] systemd[1]: Mounting home.mount - /home...
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Mounted .[0;1;39mhome.mount.[0m - /home.
+[2026-12-09 17:19:51] [   47.847401] systemd[1]: Mounted home.mount - /home.
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Reached target .[0;1;39mlocal-fs.target.[0m - Local File Systems.
+[2026-12-09 17:19:51] [   47.850748] systemd[1]: Reached target local-fs.target - Local File Systems.
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-bootctl.socket.[0m - Boot Entries Service Socket.
+[2026-12-09 17:19:51] [   47.860653] systemd[1]: Listening on systemd-bootctl.socket - Boot Entries Service Socket.
+[2026-12-09 17:19:51] [   47.870958] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-sysext.socket.[0m… System Extension Image Management.
+[2026-12-09 17:19:51] [   47.877337] systemd[1]: Starting qubes-bind-dirs.service - Mount configured bind files and directories...
+[2026-12-09 17:19:51]          Starting .[0;1;39mqubes-bind-dirs.service.[0m -…gured bind files and directories...
+[2026-12-09 17:19:51]          Starting .[0;1;39mqubes-early-vm-config.service.[0m - Early Qubes VM settings...
+[2026-12-09 17:19:51] [   47.882689] systemd[1]: Starting qubes-early-vm-config.service - Early Qubes VM settings...
+[2026-12-09 17:19:51] [   47.884474] systemd[1]: selinux-autorelabel-mark.service - Mark the need to relabel after reboot skipped, unmet condition check ConditionSecurity=!selinux
+[2026-12-09 17:19:51] [   47.897407] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats skipped, no trigger condition checks were met.
+[2026-12-09 17:19:51] [   47.900354] systemd[1]: systemd-boot-random-seed.service - Update Boot Loader Random Seed skipped, no trigger condition checks were met.
+[2026-12-09 17:19:51] [   47.901766] systemd[1]: systemd-confext.service - Merge System Configuration Images into /etc/ skipped, no trigger condition checks were met.
+[2026-12-09 17:19:51] [   47.902682] systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+[2026-12-09 17:19:51] [   48.004763] bind-dirs.sh[433]: /var/spool/cron is not a symlink
+[2026-12-09 17:19:51] [   48.043651] systemd-resolved[274]: System hostname changed to 'disp4664'.
+[2026-12-09 17:19:51] [   48.322588] bind-dirs.sh[433]: /var/spool/cron is neither a directory nor a file and the path does not exist below /rw, skipping.
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-bind-dirs.service.[0m -…figured bind files and directories.
+[2026-12-09 17:19:51] [   48.331500] systemd[1]: Finished qubes-bind-dirs.service - Mount configured bind files and directories.
+[2026-12-09 17:19:51]          Starting .[0;1;39msystemd-tmpfiles-setup.se….[0mate System Files and Directories...
+[2026-12-09 17:19:51] [   48.364941] systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[2026-12-09 17:19:51] [   48.430353] systemd[1]: Finished qubes-early-vm-config.service - Early Qubes VM settings.
+[2026-12-09 17:19:51] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-early-vm-config.service.[0m - Early Qubes VM settings.
+[2026-12-09 17:19:52] [   49.263436] systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[2026-12-09 17:19:52] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-tmpfiles-setup.se….[0mreate System Files and Directories.
+[2026-12-09 17:19:52]          Starting .[0;1;39mauditd.service.[0m - Security Audit Logging Service...
+[2026-12-09 17:19:52] [   49.271456] systemd[1]: Starting auditd.service - Security Audit Logging Service...
+[2026-12-09 17:19:52] [   49.276640] systemd[1]: ldconfig.service - Rebuild Dynamic Linker Cache skipped, no trigger condition checks were met.
+[2026-12-09 17:19:52] [   49.277930] systemd[1]: systemd-firstboot.service - Initial Setup skipped, unmet condition check ConditionFirstBoot=yes
+[2026-12-09 17:19:52] [   49.296293] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[2026-12-09 17:19:52] [   49.298515] systemd[1]: systemd-journal-catalog-update.service - Rebuild Journal Catalog skipped, unmet condition check ConditionNeedsUpdate=/var
+[2026-12-09 17:19:52] [   49.299853] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[2026-12-09 17:19:52] [   49.302787] systemd[1]: systemd-update-done.service - Update is Completed skipped, no trigger condition checks were met.
+[2026-12-09 17:19:53] [   49.725758] auditd[454]: .[0;1;39mNo plugins found, not dispatching events.[0m
+[2026-12-09 17:19:53] [   49.741894] auditd[454]: Init complete, auditd 4.2.1 listening for events (startup state enable)
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39mauditd.service.[0m - Security Audit Logging Service.
+[2026-12-09 17:19:53] [   49.768507] systemd[1]: Started auditd.service - Security Audit Logging Service.
+[2026-12-09 17:19:53] [   49.782342] systemd[1]: Starting audit-rules.service - Load Audit Rules...
+[2026-12-09 17:19:53]          Starting .[0;1;39maudit-rules.service.[0m - Load Audit Rules...
+[2026-12-09 17:19:53]          Starting .[0;1;39msystemd-update-utmp.servi….[0mord System Boot/Shutdown in UTMP...
+[2026-12-09 17:19:53] [   49.809847] systemd[1]: Starting systemd-update-utmp.service - Record System Boot/Shutdown in UTMP...
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-update-utmp.servi….[0mecord System Boot/Shutdown in UTMP.
+[2026-12-09 17:19:53] [   49.991881] systemd[1]: Finished systemd-update-utmp.service - Record System Boot/Shutdown in UTMP.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Reached target .[0;1;39msysinit.target.[0m - System Initialization.
+[2026-12-09 17:19:53] [   50.026899] systemd[1]: Reached target sysinit.target - System Initialization.
+[2026-12-09 17:19:53] [   50.034796] systemd[1]: cups.path - CUPS Scheduler skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/cups
+[2026-12-09 17:19:53] [   50.041610] systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39mfstrim.timer.[0m - Discard unused filesystem blocks once a week.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39mlogrotate.timer.[0m - Daily rotation of log files.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-sync-time.timer.[0m - Update system time each 6h.
+[2026-12-09 17:19:53] [   50.044477] systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-update-check.timer.[0m - Periodically check for updates.
+[2026-12-09 17:19:53] [   50.048437] systemd[1]: Started qubes-sync-time.timer - Update system time each 6h.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39mraid-check.timer.[0m - Weekly RAID setup health check.
+[2026-12-09 17:19:53] [   50.049810] systemd[1]: Started qubes-update-check.timer - Periodically check for updates.
+[2026-12-09 17:19:53] [   50.051939] systemd[1]: Started raid-check.timer - Weekly RAID setup health check.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-tmpfiles-clean.tim….[0my Cleanup of Temporary Directories.
+[2026-12-09 17:19:53] [   50.056980] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Started .[0;1;39munbound-anchor.timer.[0m - dai…f the root trust anchor for DNSSEC.
+[2026-12-09 17:19:53] [   50.059342] systemd[1]: Started unbound-anchor.timer - daily update of the root trust anchor for DNSSEC.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Reached target .[0;1;39mpaths.target.[0m - Path Units.
+[2026-12-09 17:19:53] [   50.060555] systemd[1]: Reached target paths.target - Path Units.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Reached target .[0;1;39mtimers.target.[0m - Timer Units.
+[2026-12-09 17:19:53] [   50.062337] systemd[1]: Reached target timers.target - Timer Units.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Listening on .[0;1;39mdbus.socket.[0m - D-Bus System Message Bus Socket.
+[2026-12-09 17:19:53] [   50.069316] systemd[1]: cups.socket - CUPS Scheduler skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/cups
+[2026-12-09 17:19:53] [   50.072399] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[2026-12-09 17:19:53] [   50.073765] systemd[1]: qubes-updates-proxy-forwarder.socket - Forward connection to updates proxy over Qubes RPC skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/updates-proxy-setup
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Listening on .[0;1;39msssd-kcm.socket.[0m - SSS…ros Cache Manager responder socket.
+[2026-12-09 17:19:53] [   50.076444] systemd[1]: Listening on sssd-kcm.socket - SSSD Kerberos Cache Manager responder socket.
+[2026-12-09 17:19:53] [   50.078598] augenrules[458]: /usr/bin/augenrules: No change
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-hostnamed.socket.[0m - Hostname Service Socket.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Listening on .[0;1;39msystemd-logind-varlin….[0mer Login Management Varlink Socket.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Reached target .[0;1;39msockets.target.[0m - Socket Units.
+[2026-12-09 17:19:53] [   50.081775] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[2026-12-09 17:19:53] [   50.438449] systemd[1]: Listening on systemd-logind-varlink.socket - User Login Management Varlink Socket.
+[2026-12-09 17:19:53] [   50.442323] systemd[1]: Reached target sockets.target - Socket Units.
+[2026-12-09 17:19:53]          Starting .[0;1;39mdbus-broker.service.[0m - D-Bus System Message Bus...
+[2026-12-09 17:19:53] [   50.477365] systemd[1]: Starting dbus-broker.service - D-Bus System Message Bus...
+[2026-12-09 17:19:53] [   50.490514] systemd[1]: rpmdb-rebuild.service - RPM database rebuild skipped, unmet condition check ConditionPathExists=/usr/lib/sysimage/rpm/.rebuilddb
+[2026-12-09 17:19:53] [   50.492440] systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:53] [   50.579926] augenrules[475]: No rules
+[2026-12-09 17:19:53] [   50.583297] systemd[1]: audit-rules.service: Deactivated successfully.
+[2026-12-09 17:19:53] [   50.587644] systemd[1]: Finished audit-rules.service - Load Audit Rules.
+[2026-12-09 17:19:53] [.[0;32m  OK  .[0m] Finished .[0;1;39maudit-rules.service.[0m - Load Audit Rules.
+[2026-12-09 17:19:53] [   50.603612] systemd[1]: efi.automount: Got automount request for /efi, triggered by 470 ((dbus-broker-l))
+[2026-12-09 17:19:53]          Starting .[0;1;39msystemd-fsck@dev-disk-by\….[0m on /dev/disk/by-diskseq/1-part1...
+[2026-12-09 17:19:53] [   50.609347] systemd[1]: Starting systemd-fsck@dev-disk-by\x2ddiskseq-1\x2dpart1.service - File System Check on /dev/disk/by-diskseq/1-part1...
+[2026-12-09 17:19:54] [   51.224359] systemd-fsck[482]: fsck.fat 4.2 (2021-01-31)
+[2026-12-09 17:19:54] [   51.224911] systemd-fsck[482]: /dev/xvda1: 1 files, 0/12783 clusters
+[2026-12-09 17:19:54] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-fsck@dev-disk-by\….[0mck on /dev/disk/by-diskseq/1-part1.
+[2026-12-09 17:19:54] [   51.244560] systemd[1]: Finished systemd-fsck@dev-disk-by\x2ddiskseq-1\x2dpart1.service - File System Check on /dev/disk/by-diskseq/1-part1.
+[2026-12-09 17:19:54]          Mounting .[0;1;39mefi.mount.[0m - EFI System Partition Automount...
+[2026-12-09 17:19:54] [   51.267670] systemd[1]: Mounting efi.mount - EFI System Partition Automount...
+[2026-12-09 17:19:54] [.[0;32m  OK  .[0m] Mounted .[0;1;39mefi.mount.[0m - EFI System Partition Automount.
+[2026-12-09 17:19:54] [   51.373742] systemd[1]: Mounted efi.mount - EFI System Partition Automount.
+[2026-12-09 17:19:55] [   52.111571] systemd[1]: Started dbus-broker.service - D-Bus System Message Bus.
+[2026-12-09 17:19:55] [.[0;32m  OK  .[0m] Started .[0;1;39mdbus-broker.service.[0m - D-Bus System Message Bus.
+[2026-12-09 17:19:55] [.[0;32m  OK  .[0m] Reached target .[0;1;39mbasic.target.[0m - Basic System.
+[2026-12-09 17:19:55] [   52.144722] systemd[1]: Reached target basic.target - Basic System.
+[2026-12-09 17:19:55]          Starting .[0;1;39mabrtd.service.[0m - ABRT Daemon...
+[2026-12-09 17:19:55] [   52.151910] systemd[1]: Starting abrtd.service - ABRT Daemon...
+[2026-12-09 17:19:55]          Starting .[0;1;39mauthselect-apply-changes.…rvice.[0m - Apply authselect changes...
+[2026-12-09 17:19:55] [   52.159764] systemd[1]: Starting authselect-apply-changes.service - Apply authselect changes...
+[2026-12-09 17:19:55]          Starting .[0;1;39mdracut-shutdown.service.[0m -…store /run/initramfs on shutdown...
+[2026-12-09 17:19:55] [   52.168555] systemd[1]: Starting dracut-shutdown.service - Restore /run/initramfs on shutdown...
+[2026-12-09 17:19:55] [   52.173327] systemd[1]: intel_lpmd.service - Intel Linux Energy Optimizer (lpmd) Service skipped, unmet condition check ConditionVirtualization=no
+[2026-12-09 17:19:55]          Starting .[0;1;39mpolkit.service.[0m - Authorization Manager...
+[2026-12-09 17:19:55] [   52.208624] systemd[1]: Starting polkit.service - Authorization Manager...
+[2026-12-09 17:19:55] [   52.218538] dbus-broker-launch[470]: Ready
+[2026-12-09 17:19:55]          Starting .[0;1;39mqubes-antispoof.service.[0m -…bes anti-spoofing firewall rules...
+[2026-12-09 17:19:55] [   52.220405] systemd[1]: Starting qubes-antispoof.service - Qubes anti-spoofing firewall rules...[2026-12-09 17:19:55] 
+[2026-12-09 17:19:55] [   52.236562] systemd[1]: Started qubes-ci-xsession-errors.service - Copy ~user/.xsession-errors to the journal.
+[2026-12-09 17:19:55] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-ci-xsession-errors.s….[0mer/.xsession-errors to the journal.
+[2026-12-09 17:19:55] [   52.262983] systemd[1]: Starting qubes-meminfo-writer.service - Qubes memory information reporter...
+[2026-12-09 17:19:55]          Starting .[0;1;39mqubes-meminfo-writer.serv….[0mubes memory information reporter...
+[2026-12-09 17:19:55] [   52.287651] authselect[489]: Installed profiles did not change. No action is needed.
+[2026-12-09 17:19:55] [   52.299452] systemd[1]: Starting qubes-network-uplink.service - Qubes network uplink wait...
+[2026-12-09 17:19:55] [   52.307670] xsession-errors[493]: X.Org X Server 1.21.1.26
+[2026-12-09 17:19:55]          Starting .[0;1;39mqubes-network-uplink.service.[0m - Qubes network uplink wait...
+[2026-12-09 17:19:55] [   52.321841] xsession-errors[493]: X Protocol Version 11, Revision 0
+[2026-12-09 17:19:55] [   52.322905] xsession-errors[493]: Current Operating System: Linux default-dvm 6.18.64-1.qubes.fc41.x86_64 #1 SMP PREEMPT_DYNAMIC Tue Nov 24 07:25:54 UTC 2026 x86_64
+[2026-12-09 17:19:55] [   52.323682] xsession-errors[493]: Kernel command line: systemd.machine_id=260d54fbb1c94f59a2e5701a7ec6356c root=/dev/mapper/dmroot ro nomodeset console=hvc0 rd_NO_PLYMOUTH rd.plymouth.enable=0 plymouth.enable=0 clocksource=tsc xen_privcmd.unrestricted xen_scrub_pages=0 swiotlb=2048 xen_scrub_pages=0 systemd.journald.forward_to_console=1 systemd.journald.max_level_console=debug sysctl.vm.mem_profiling=1 selinux=1 security=selinux
+[2026-12-09 17:19:55] [   52.325461] xsession-errors[493]: Build ID: xorg-x11-server 21.1.26-1.fc44
+[2026-12-09 17:19:55] [   52.337528] xsession-errors[493]: Current version of pixman: 0.46.2
+[2026-12-09 17:19:55] [   52.338961] xsession-errors[493]: 	Before reporting problems, check http://wiki.x.org
+[2026-12-09 17:19:55] [   52.345358] xsession-errors[493]: 	to make sure that you have the latest version.
+[2026-12-09 17:19:55] [   52.607323] xsession-errors[493]: Markers: (--) probed, (**) from config file, (==) default setting,
+[2026-12-09 17:19:55] [   52.607937] xsession-errors[493]: 	(++) from command line, (!!) notice, (II) informational,
+[2026-12-09 17:19:55] [   52.614391] xsession-errors[493]: 	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[2026-12-09 17:19:55] [   52.618776] xsession-errors[493]: (==) Log file: "/home/user/.local/share/xorg/Xorg.0.log", Time: Fri Dec  4 11:08:25 2026
+[2026-12-09 17:19:55] [   52.619923] xsession-errors[493]: (++) Using config file: "/etc/X11/xorg-qubes.conf"
+[2026-12-09 17:19:55] [   52.621395] xsession-errors[493]: (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[2026-12-09 17:19:55] [   52.622534] xsession-errors[493]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+[2026-12-09 17:19:55] [   52.623835] xsession-errors[493]: > Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+[2026-12-09 17:19:55] [   52.625412] xsession-errors[493]: >                   Using F23, ignoring XF86TouchpadOff
+[2026-12-09 17:19:55] [   52.625996] xsession-errors[493]: > Warning:          Symbol map for key <FK23> redefined
+[2026-12-09 17:19:55] [   52.627594] xsession-errors[493]: >                   Using last definition for conflicting fields
+[2026-12-09 17:19:55] [   52.628729] xsession-errors[493]: > Warning:          Symbol map for key <FK24> redefined
+[2026-12-09 17:19:55] [   52.629536] xsession-errors[493]: >                   Using last definition for conflicting fields
+[2026-12-09 17:19:56] [   52.630675] xsession-errors[493]: Errors from xkbcomp are not fatal to the X server
+[2026-12-09 17:19:56] [   52.631807] xsession-errors[493]: Failed to read /guivm-windows-prefix
+[2026-12-09 17:19:56] [   52.632546] xsession-errors[493]: Failed to process 'org.freedesktop.problems.applet.desktop': 'NoneType' object is not subscriptable
+[2026-12-09 17:19:56] [   52.637377] xsession-errors[493]: Not starting 'blueman-applet', qvm-service 'blueman' is not enabled
+[2026-12-09 17:19:56] [   52.637901] xsession-errors[493]: ** Message: 11:08:58.526: couldn't access control socket: /run/user/1000/keyring/control: No such file or directory
+[2026-12-09 17:19:56] [   52.639344] xsession-errors[493]: discover_other_daemon: 0Not in GuiVM or dom0. Exiting.
+[2026-12-09 17:19:56] [   52.639858] xsession-errors[493]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+[2026-12-09 17:19:56] [   52.640788] systemd[1]: sssd.service - System Security Services Daemon skipped, no trigger condition checks were met.
+[2026-12-09 17:19:56] [   52.641554] xsession-errors[493]: > Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+[2026-12-09 17:19:56] [   52.642330] xsession-errors[493]: >                   Using F23, ignoring XF86TouchpadOff
+[2026-12-09 17:19:56] [   52.642843] xsession-errors[493]: > Warning:          Symbol map for key <FK23> redefined
+[2026-12-09 17:19:56] [   52.648569] xsession-errors[493]: >                   Using last definition for conflicting fields
+[2026-12-09 17:19:56] [   52.651931] xsession-errors[493]: > Warning:          Symbol map for key <FK24> redefined
+[2026-12-09 17:19:56] [   52.652642] xsession-errors[493]: >                   Using last definition for conflicting fields
+[2026-12-09 17:19:56] [   52.653503] xsession-errors[493]: Errors from xkbcomp are not fatal to the X server
+[2026-12-09 17:19:56] [   52.664780] xsession-errors[493]: discover_other_daemon: 1SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+[2026-12-09 17:19:56] [   52.665695] xsession-errors[493]: (xfsettingsd:890): xfsettingsd-WARNING **: 11:08:59.056: Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+[2026-12-09 17:19:56] [   52.670660] xsession-errors[493]: discover_other_daemon: 1SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
+[2026-12-09 17:19:56] [   52.671383] xsession-errors[493]: /run/qubes/gui-agent.status does not exist, not waiting for GUI
+[2026-12-09 17:19:56] [   52.806317] xsession-errors[493]: 2026-12-04 11:09:01,083 icon-sender: running: ['qrexec-client-vm', 'dom0', 'qubes.WindowIconUpdater']
+[2026-12-09 17:19:56] [   52.806656] xsession-errors[493]: Xlib:  extension "DPMS" missing on display ":0".
+[2026-12-09 17:19:56] [   52.807566] xsession-errors[493]: xfsettingsd: No window manager registered on screen 0.
+[2026-12-09 17:19:56] [   52.808294] xsession-errors[493]: (xfsettingsd:890): xfsettingsd-WARNING **: 11:09:05.523: Failed to get the _NET_NUMBER_OF_DESKTOPS property.
+[2026-12-09 17:19:56] [   52.808659] xsession-errors[493]: 2026-12-04 11:11:39.740 qrexec-fork-server[1032]: qrexec-agent-data.c:274:handle_new_process_common: executed: QUBESRPC qubes.VMShell+ dom0 (pid 1034)
+[2026-12-09 17:19:56] [   52.809391] xsession-errors[493]: 2026-12-04 11:11:39.792 qrexec-fork-server[1032]: qrexec-agent-data.c:309:handle_new_process_common: pid 1034 exited with 0
+[2026-12-09 17:19:56] [   52.812637] xsession-errors[493]: /usr/bin/xinit: connection to X server lost
+[2026-12-09 17:19:56] [   52.814396] xsession-errors[493]: 
+[2026-12-09 17:19:56] [   52.814996] xsession-errors[493]: waiting for X server to shut down (II) Server terminated successfully (0). Closing log file.
+[2026-12-09 17:19:56] [   52.815905] systemd[1]: Starting systemd-homed.service - Home Area Manager...
+[2026-12-09 17:19:56]          Starting .[0;1;39msystemd-homed.service.[0m - Home Area Manager...
+[2026-12-09 17:19:56] [   52.824423] systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+[2026-12-09 17:19:56]          Starting .[0;1;39mxendriverdomain.service.[0m - Xen driver domain device daemon...
+[2026-12-09 17:19:56] [   52.841419] systemd[1]: Starting xendriverdomain.service - Xen driver domain device daemon...
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Finished .[0;1;39mauthselect-apply-changes.service.[0m - Apply authselect changes.
+[2026-12-09 17:19:56] [   52.889632] systemd[1]: Finished authselect-apply-changes.service - Apply authselect changes.
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Finished .[0;1;39mdracut-shutdown.service.[0m - Restore /run/initramfs on shutdown.
+[2026-12-09 17:19:56] [   52.908616] systemd[1]: Finished dracut-shutdown.service - Restore /run/initramfs on shutdown.
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-meminfo-writer.servi….[0m Qubes memory information reporter.
+[2026-12-09 17:19:56] [   52.938451] systemd[1]: Started qubes-meminfo-writer.service - Qubes memory information reporter.
+[2026-12-09 17:19:56] [   52.941461] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Reached target .[0;1;39mnss-user-lookup.target.[0m - User and Group Name Lookups.
+[2026-12-09 17:19:56] [   52.953577] systemd-homed[506]: Watching /home.
+[2026-12-09 17:19:56]          Starting .[0;1;39msystemd-logind.service.[0m - User Login Management...
+[2026-12-09 17:19:56] [   53.041840] systemd[1]: Starting systemd-logind.service - User Login Management...
+[2026-12-09 17:19:56] [   53.477749] systemd[1]: Started systemd-homed.service - Home Area Manager.
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-homed.service.[0m - Home Area Manager.
+[2026-12-09 17:19:56] [   53.505992] systemd[1]: Finished systemd-homed-activate.service - Home Area Activation.
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-homed-activate.service.[0m - Home Area Activation.
+[2026-12-09 17:19:56] [   53.513540] xl[509]: libxl: error: libxl_utils.c:818:libxl_cpu_bitmap_alloc: failed to retrieve the maximum number of cpus
+[2026-12-09 17:19:56] [   53.514827] xl[509]: libxl: error: libxl_utils.c:818:libxl_cpu_bitmap_alloc: failed to retrieve the maximum number of cpus
+[2026-12-09 17:19:56] [   53.519346] xl[509]: libxl: error: libxl_utils.c:818:libxl_cpu_bitmap_alloc: failed to retrieve the maximum number of cpus
+[2026-12-09 17:19:56] [.[0;32m  OK  .[0m] Started .[0;1;39mxendriverdomain.service.[0m - Xen driver domain device daemon.
+[2026-12-09 17:19:56] [   53.567475] systemd[1]: Started xendriverdomain.service - Xen driver domain device daemon.
+[2026-12-09 17:19:57] [   53.715387] systemd-logind[514]: New seat seat0.
+[2026-12-09 17:19:57] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-antispoof.service.[0m - Qubes anti-spoofing firewall rules.
+[2026-12-09 17:19:57] [   53.719368] systemd[1]: Finished qubes-antispoof.service - Qubes anti-spoofing firewall rules.
+[2026-12-09 17:19:57] [.[0;32m  OK  .[0m] Started .[0;1;39msystemd-logind.service.[0m - User Login Management.
+[2026-12-09 17:19:57]          Starting .[0;1;39mqubes-iptables.service.[0m - Qubes base firewall settings...
+[2026-12-09 17:19:57] [   53.767330] systemd[1]: Started systemd-logind.service - User Login Management.
+[2026-12-09 17:19:57] [   54.161971] systemd[1]: Starting qubes-iptables.service - Qubes base firewall settings...
+[2026-12-09 17:19:57] [   54.184468] polkitd[491]: Started polkitd version 127
+[2026-12-09 17:19:58] [.[0;32m  OK  .[0m] Started .[0;1;39mpolkit.service.[0m - Authorization Manager.
+[2026-12-09 17:19:58] [   54.922813] systemd[1]: Started polkit.service - Authorization Manager.
+[2026-12-09 17:19:58] [   54.933475] systemd[1]: ModemManager.service - Modem Manager skipped, no trigger condition checks were met.
+[2026-12-09 17:19:58] [   54.972607] systemd[1]: Started abrtd.service - ABRT Daemon.
+[2026-12-09 17:19:58] [.[0;32m  OK  .[0m] Started .[0;1;39mabrtd.service.[0m - ABRT Daemon.
+[2026-12-09 17:19:58] [   54.983915] systemd[1]: Started abrt-journal-core.service - ABRT coredumpctl message creator.
+[2026-12-09 17:19:58] [.[0;32m  OK  .[0m] Started .[0;1;39mabrt-journal-core.service.[0m - ABRT coredumpctl message creator.
+[2026-12-09 17:19:58] [.[0;32m  OK  .[0m] Started .[0;1;39mabrt-oops.service.[0m - ABRT kernel log watcher.
+[2026-12-09 17:19:58] [   55.006476] systemd[1]: Started abrt-oops.service - ABRT kernel log watcher.
+[2026-12-09 17:19:58] [   55.024301] systemd[1]: abrt-vmcore.service - ABRT kernel panic detection skipped, unmet condition check ConditionDirectoryNotEmpty=/var/crash
+[2026-12-09 17:19:58] [.[0;32m  OK  .[0m] Started .[0;1;39mabrt-xorg.service.[0m - ABRT Xorg log watcher.
+[2026-12-09 17:19:58] [   55.040367] systemd[1]: Started abrt-xorg.service - ABRT Xorg log watcher.
+[2026-12-09 17:19:59] [   55.825891] qubes-iptables[531]: nft: Applying firewall rules: OK
+[2026-12-09 17:19:59] [   56.251574] qubes-iptables[531]: nft: Applying firewall rules: OK
+[2026-12-09 17:19:59] [   56.261903] systemd[1]: Finished qubes-iptables.service - Qubes base firewall settings.
+[2026-12-09 17:19:59] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-iptables.service.[0m - Qubes base firewall settings.
+[2026-12-09 17:19:59] [   56.282346] systemd[1]: Reached target network-pre.target - Preparation for Network.
+[2026-12-09 17:19:59] [.[0;32m  OK  .[0m] Reached target .[0;1;39mnetwork-pre.target.[0m - Preparation for Network.
+[2026-12-09 17:19:59] [   56.285943] systemd[1]: qubes-firewall.service - Qubes firewall updater skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/qubes-firewall
+[2026-12-09 17:19:59]          Starting .[0;1;39mqubes-network-uplink@eth0….[0mubes network uplink (eth0) setup...
+[2026-12-09 17:19:59] [   56.290784] systemd[1]: Starting qubes-network-uplink@eth0.service - Qubes network uplink (eth0) setup...
+[2026-12-09 17:19:59] [   56.293635] systemd[1]: qubes-network.service - Qubes network forwarding setup skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/qubes-network
+[2026-12-09 17:19:59] [   56.300402] systemd[1]: Starting qubes-misc-post.service - Qubes misc post-boot actions...
+[2026-12-09 17:19:59]          Starting .[0;1;39mqubes-misc-post.service.[0m - Qubes misc post-boot actions...
+[2026-12-09 17:19:59] [   56.305992] systemd[1]: qubes-updates-proxy.service - Qubes updates proxy (tinyproxy) skipped, no trigger condition checks were met.
+[2026-12-09 17:20:00] [   57.254938] systemd-resolved[274]: eth0: Bus client set DNS server list to: 10.139.1.1, 10.139.1.2
+[2026-12-09 17:20:00] [   57.278412] systemd[1]: Finished qubes-network-uplink@eth0.service - Qubes network uplink (eth0) setup.
+[2026-12-09 17:20:00] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-network-uplink@eth0….[0m Qubes network uplink (eth0) setup.
+[2026-12-09 17:20:00] [   57.287495] systemd[1]: Finished qubes-network-uplink.service - Qubes network uplink wait.
+[2026-12-09 17:20:00] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-network-uplink.service.[0m - Qubes network uplink wait.
+[2026-12-09 17:20:00] [.[0;32m  OK  .[0m] Reached target .[0;1;39mnetwork.target.[0m - Network.
+[2026-12-09 17:20:00] [   57.363864] systemd[1]: NetworkManager.service - Network Manager skipped, unmet condition check ConditionPathExists=/var/run/qubes-service/network-manager
+[2026-12-09 17:20:00] [   57.476803] systemd[1]: Reached target network.target - Network.
+[2026-12-09 17:20:00]          Starting .[0;1;39msystemd-user-sessions.service.[0m - Permit User Sessions...
+[2026-12-09 17:20:00] [   57.621843] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[2026-12-09 17:20:01] [   57.665542] systemd[1]: Finished qubes-misc-post.service - Qubes misc post-boot actions.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Finished .[0;1;39mqubes-misc-post.service.[0m - Qubes misc post-boot actions.
+[2026-12-09 17:20:01] [   57.682653] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-user-sessions.service.[0m - Permit User Sessions.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Started .[0;1;39mgetty@tty1.service.[0m - Getty on tty1.
+[2026-12-09 17:20:01] [   57.715635] systemd[1]: Started getty@tty1.service - Getty on tty1.
+[2026-12-09 17:20:01]          Starting .[0;1;39mqubes-gui-agent.service.[0m - Qubes GUI Agent...
+[2026-12-09 17:20:01] [   57.730654] systemd[1]: Starting qubes-gui-agent.service - Qubes GUI Agent...
+[2026-12-09 17:20:01] [   57.755732] systemd[1]: Starting qubes-qrexec-agent.service - Qubes remote exec agent...
+[2026-12-09 17:20:01]          Starting .[0;1;39mqubes-qrexec-agent.service.[0m - Qubes remote exec agent...
+[2026-12-09 17:20:01] [   57.767556] systemd[1]: Started serial-getty@hvc0.service - Serial Getty on hvc0.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Started .[0;1;39mserial-getty@hvc0.service.[0m - Serial Getty on hvc0.
+[2026-12-09 17:20:01] [   57.770373] systemd[1]: Reached target getty.target - Login Prompts.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Reached target .[0;1;39mgetty.target.[0m - Login Prompts.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-gui-agent.service.[0m - Qubes GUI Agent.
+[2026-12-09 17:20:01] [   57.859821] systemd[1]: Started qubes-gui-agent.service - Qubes GUI Agent.
+[2026-12-09 17:20:01] [   58.369883] systemd[1]: Started qubes-qrexec-agent.service - Qubes remote exec agent.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Started .[0;1;39mqubes-qrexec-agent.service.[0m - Qubes remote exec agent.
+[2026-12-09 17:20:01] [.[0;32m  OK  .[0m] Reached target .[0;1;39mmulti-user.target.[0m - Multi-User System.
+[2026-12-09 17:20:01] [   58.442983] systemd[1]: Reached target multi-user.target - Multi-User System.
+[2026-12-09 17:20:01]          Starting .[0;1;39mqubes-sync-time.service.[0m - Update time from ClockVM...
+[2026-12-09 17:20:01] [   58.555992] systemd[1]: Starting qubes-sync-time.service - Update time from ClockVM...
+[2026-12-09 17:20:01] [   58.629688] systemd-logind[514]: .[0;1;39mThe system will power off now!.[0m
+[2026-12-09 17:20:01] [   58.632768] systemd-logind[514]: .[0;1;39mSystem is powering down..[0m
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Removed slice .[0;1;39msystem-modprobe.slice.[0m - Slice /system/modprobe.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mmulti-user.target.[0m - Multi-User System.
+[2026-12-09 17:20:02] [   58.717849] systemd[1]: Removed slice system-modprobe.slice - Slice /system/modprobe.
+[2026-12-09 17:20:02] [   58.723551] systemd[1]: Stopped target multi-user.target - Multi-User System.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mgetty.target.[0m - Login Prompts.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mnss-lookup.target.[0m - Host and Network Name Lookups.
+[2026-12-09 17:20:02] [   58.763533] systemd[1]: Stopped target getty.target - Login Prompts.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mremote-cryptsetup.target.[0m - Remote Encrypted Volumes.
+[2026-12-09 17:20:02] [   59.075785] systemd[1]: Stopped target nss-lookup.target - Host and Network Name Lookups.
+[2026-12-09 17:20:02] [   59.078317] systemd[1]: Stopped target remote-cryptsetup.target - Remote Encrypted Volumes.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mremote-veritysetup.….[0m - Remote Verity Protected Volumes.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mtimers.target.[0m - Timer Units.
+[2026-12-09 17:20:02] [   59.085485] systemd[1]: Stopped target remote-veritysetup.target - Remote Verity Protected Volumes.
+[2026-12-09 17:20:02] [   59.706160] Fallback order for Node 0: 0 
+[2026-12-09 17:20:02] [   59.706164] Built 1 zonelists, mobility grouping on.  Total pages: 86309
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped .[0;1;39mfstrim.timer.[0m - Discard unused filesystem blocks once a week.[   59.716269] Policy zone: Normal
+[2026-12-09 17:20:02] 
+[2026-12-09 17:20:02] [   59.103657] systemd[1]: Stopped target timers.target - Timer Units.
+[2026-12-09 17:20:02] [   59.140526] systemd[1]: fstrim.timer: Deactivated successfully.
+[2026-12-09 17:20:02] [   59.145386] systemd[1]: Stopped fstrim.timer - Discard unused filesystem blocks once a week.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped .[0;1;39mlogrotate.timer.[0m - Daily rotation of log files.
+[2026-12-09 17:20:02] [   59.146408] systemd[1]: logrotate.timer: Deactivated successfully.
+[2026-12-09 17:20:02] [   59.147396] systemd[1]: Stopped logrotate.timer - Daily rotation of log files.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-update-check.timer.[0m - Periodically check for updates.
+[2026-12-09 17:20:02] [   59.147840] systemd[1]: qubes-update-check.timer: Deactivated successfully.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped .[0;1;39mraid-check.timer.[0m - Weekly RAID setup health check.
+[2026-12-09 17:20:02] [   59.148787] systemd[1]: Stopped qubes-update-check.timer - Periodically check for updates.
+[2026-12-09 17:20:02] [   59.150282] systemd[1]: raid-check.timer: Deactivated successfully.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-tmpfiles-clean.tim….[0my Cleanup of Temporary Directories.
+[2026-12-09 17:20:02] [   59.150601] systemd[1]: Stopped raid-check.timer - Weekly RAID setup health check.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped .[0;1;39munbound-anchor.timer.[0m - dai…f the root trust anchor for DNSSEC.
+[2026-12-09 17:20:02] [   59.151465] systemd[1]: systemd-tmpfiles-clean.timer: Deactivated successfully.
+[2026-12-09 17:20:02] [   59.160457] systemd[1]: Stopped systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[2026-12-09 17:20:02] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mtime-set.target.[0m - System Time Set.
+[2026-12-09 17:20:02] [   59.161970] systemd[1]: unbound-anchor.timer: Deactivated successfully.
+[2026-12-09 17:20:02] [   59.175921] systemd[1]: Stopped unbound-anchor.timer - daily update of the root trust anchor for DNSSEC.
+[2026-12-09 17:20:02] [   59.176983] systemd[1]: Stopped target time-set.target - System Time Set.
+[2026-12-09 17:20:02]          Stopping .[0;1;39mabrt-journal-core.service.[0m…ABRT coredumpctl message creator...
+[2026-12-09 17:20:02] [   59.177976] systemd[1]: Stopping abrt-journal-core.service - ABRT coredumpctl message creator...
+[2026-12-09 17:20:02] [   59.181436] systemd[1]: Stopping abrt-oops.service - ABRT kernel log watcher...
+[2026-12-09 17:20:02]          Stopping .[0;1;39mabrt-oops.service.[0m - ABRT kernel log watcher...
+[2026-12-09 17:20:02] [   59.185965] abrt-dump-journal-core[562]: Cannot save journal watch's position
+[2026-12-09 17:20:02] [   59.191780] abrt-dump-journal-xorg[566]: abrt-dump-journal-xorg: Cannot save journal watch's position
+[2026-12-09 17:20:02] [   59.199305] systemd[1]: Stopping abrt-xorg.service - ABRT Xorg log watcher...
+[2026-12-09 17:20:02]          Stopping .[0;1;39mabrt-xorg.service.[0m - ABRT Xorg log watcher...
+[2026-12-09 17:20:02]          Stopping .[0;1;39mdracut-shutdown.service.[0m -…store /run/initramfs on shutdown...[2026-12-09 17:20:02] 
+[2026-12-09 17:20:02]          Stopping .[0;1;39mgetty@tty1.service.[0m - Getty on tty1...
+[2026-12-09 17:20:02]          Stopping .[0;1;39mpolkit.service.[0m - Authorization Manager...
+[2026-12-09 17:20:02] [   59.236878] systemd[1]: Stopping dracut-shutdown.service - Restore /run/initramfs on shutdown...
+[2026-12-09 17:20:02]          Stopping .[0;1;39mqubes-ci-xsession-errors.….[0m/.xsession-errors to the journal...
+[2026-12-09 17:20:02]          Stopping .[0;1;39mqubes-gui-agent.service.[0m - Qubes GUI Agent...
+[2026-12-09 17:20:02] [   59.656988] systemd[1]: Stopping getty@tty1.service - Getty on tty1...
+[2026-12-09 17:20:03] [   59.658797] systemd[1]: Stopping polkit.service - Authorization Manager...
+[2026-12-09 17:20:03] [   59.660397] systemd[1]: Stopping qubes-ci-xsession-errors.service - Copy ~user/.xsession-errors to the journal...
+[2026-12-09 17:20:03] [   59.662582] systemd[1]: Stopping qubes-gui-agent.service - Qubes GUI Agent...
+[2026-12-09 17:20:03]          Stopping .[0;1;39mqubes-misc-post.service.[0m - Qubes misc post-boot actions...
+[2026-12-09 17:20:03]          Stopping .[0;1;39mserial-getty@hvc0.service.[0m - Serial Getty on hvc0...
+[2026-12-09 17:20:03]          Stopping .[0;1;39msystemd-logind.service.[0m - User Login Management...
+[2026-12-09 17:20:03]          Stopping .[0;1;39msystemd-oomd.service.[0m - Us…space Out-Of-Memory (OOM) Killer...
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-udev-load-credenti….[0m- Load udev Rules from Credentials.
+[2026-12-09 17:20:03] [   59.674946] systemd[1]: Stopping qubes-misc-post.service - Qubes misc post-boot actions...
+[2026-12-09 17:20:03] [   59.691982] systemd[1]: Stopping serial-getty@hvc0.service - Serial Getty on hvc0...
+[2026-12-09 17:20:03] [   59.694455] systemd[1]: Stopping systemd-logind.service - User Login Management...
+[2026-12-09 17:20:03] [   59.711384] systemd[1]: Stopping systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+[2026-12-09 17:20:03] [   59.711724] systemd[1]: systemd-udev-load-credentials.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.712893] systemd[1]: Stopped systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[2026-12-09 17:20:03] [   59.713497] systemd[1]: abrt-journal-core.service: Deactivated successfully.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mabrt-journal-core.service.[0m - ABRT coredumpctl message creator.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-oomd.service.[0m - Userspace Out-Of-Memory (OOM) Killer.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-ci-xsession-errors.s….[0mer/.xsession-errors to the journal.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mabrt-oops.service.[0m - ABRT kernel log watcher.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mabrt-xorg.service.[0m - ABRT Xorg log watcher.
+[2026-12-09 17:20:03] [   59.727813] systemd[1]: Stopped abrt-journal-core.service - ABRT coredumpctl message creator.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mgetty@tty1.service.[0m - Getty on tty1.
+[2026-12-09 17:20:03] [   59.729370] systemd[1]: systemd-oomd.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.729997] systemd[1]: Stopped systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+[2026-12-09 17:20:03] [   59.730767] systemd[1]: qubes-ci-xsession-errors.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.731557] systemd[1]: Stopped qubes-ci-xsession-errors.service - Copy ~user/.xsession-errors to the journal.
+[2026-12-09 17:20:03] [   59.735751] systemd[1]: abrt-oops.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.737466] systemd[1]: Stopped abrt-oops.service - ABRT kernel log watcher.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-logind.service.[0m - User Login Management.
+[2026-12-09 17:20:03] [   59.738839] systemd[1]: abrt-xorg.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.741374] systemd[1]: Stopped abrt-xorg.service - ABRT Xorg log watcher.
+[2026-12-09 17:20:03] [   59.742555] systemd[1]: getty@tty1.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.743989] systemd[1]: Stopped getty@tty1.service - Getty on tty1.
+[2026-12-09 17:20:03] [   59.744992] systemd[1]: systemd-logind.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   59.746396] systemd[1]: Stopped systemd-logind.service - User Login Management.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mserial-getty@hvc0.service.[0m - Serial Getty on hvc0.
+[2026-12-09 17:20:03] [   59.746922] systemd[1]: serial-getty@hvc0.service: Deactivated successfully.
+[2026-12-09 17:20:03] .[!p.]104.\.[0m.[?7h.[1G.[0J.[6n.[32766;32766H.[6n[   59.747950] systemd[1]: Stopped serial-getty@hvc0.service - Serial Getty on hvc0.
+[2026-12-09 17:20:03] [   60.047802] (udev-worker)[315]: .[0;1;31mmemory34: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.049517] (udev-worker)[319]: .[0;1;31mmemory36: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.051436] (udev-worker)[314]: .[0;1;31mmemory35: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.053776] (udev-worker)[321]: .[0;1;31mmemory37: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.055634] (udev-worker)[313]: .[0;1;31mmemory43: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.057793] (udev-worker)[316]: .[0;1;31mmemory38: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.059360] (udev-worker)[317]: .[0;1;31mmemory40: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.060743] (udev-worker)[322]: .[0;1;31mmemory41: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.062569] (udev-worker)[320]: .[0;1;31mmemory39: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] [   60.064656] (udev-worker)[318]: .[0;1;31mmemory42: /usr/lib/udev/rules.d/50-qubes-mem-hotplug.rules:1 ATTR{state}="online": Failed to write "online" to sysfs attribute "state", ignoring: Invalid argument.[0m
+[2026-12-09 17:20:03] .]3008;end=d7e665cef7164542a612b5455e654968.\[   60.303569] systemd[1]: polkit.service: Deactivated successfully.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mpolkit.service.[0m - Authorization Manager.
+[2026-12-09 17:20:03] [   60.304632] systemd[1]: Stopped polkit.service - Authorization Manager.
+[2026-12-09 17:20:03] [   60.311306] systemd[1]: qubes-gui-agent.service: Deactivated successfully.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-gui-agent.service.[0m - Qubes GUI Agent.
+[2026-12-09 17:20:03] [   60.312912] systemd[1]: Stopped qubes-gui-agent.service - Qubes GUI Agent.
+[2026-12-09 17:20:03] [   60.316474] systemd[1]: .[0;1;38:5:185mqubes-sync-time.service: Main process exited, code=killed, status=15/TERM.[0m
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-sync-time.service.[0m - Update time from ClockVM.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mdracut-shutdown.service.[0m - Restore /run/initramfs on shutdown.
+[2026-12-09 17:20:03] [   60.317377] systemd[1]: .[0;1;38:5:185mqubes-sync-time.service: Failed with result 'signal'..[0m
+[2026-12-09 17:20:03] [   60.329367] systemd[1]: Stopped qubes-sync-time.service - Update time from ClockVM.
+[2026-12-09 17:20:03] [   60.433793] systemd[1]: dracut-shutdown.service: Deactivated successfully.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-misc-post.service.[0m - Qubes misc post-boot actions.
+[2026-12-09 17:20:03] [   60.436890] systemd[1]: Stopped dracut-shutdown.service - Restore /run/initramfs on shutdown.
+[2026-12-09 17:20:03] [   60.470438] systemd[1]: qubes-misc-post.service: Deactivated successfully.
+[2026-12-09 17:20:03] [   60.475424] systemd[1]: Stopped qubes-misc-post.service - Qubes misc post-boot actions.
+[2026-12-09 17:20:03] [   60.500636] systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Removed slice .[0;1;39msystem-getty.slice.[0m - Slice /system/getty.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Removed slice .[0;1;39msystem-serial\x2dget…slice.[0m - Slice /system/serial-getty.
+[2026-12-09 17:20:03] [   60.504469] systemd[1]: Removed slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-sync-time.timer.[0m - Update system time each 6h.
+[2026-12-09 17:20:03] [   60.508989] systemd[1]: qubes-sync-time.timer: Deactivated successfully.
+[2026-12-09 17:20:03]          Stopping .[0;1;39mabrtd.service.[0m - ABRT Daemon...
+[2026-12-09 17:20:03] [   60.513528] systemd[1]: Stopped qubes-sync-time.timer - Update system time each 6h.
+[2026-12-09 17:20:03] [   60.519364] systemd[1]: Stopping abrtd.service - ABRT Daemon...
+[2026-12-09 17:20:03]          Stopping .[0;1;39mqubes-qrexec-agent.service.[0m - Qubes remote exec agent...
+[2026-12-09 17:20:03] [   60.522823] systemd[1]: Stopping qubes-qrexec-agent.service - Qubes remote exec agent...
+[2026-12-09 17:20:03] [   60.525309] systemd[1]: qubes-qrexec-agent.service: Deactivated successfully.
+[2026-12-09 17:20:03] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-qrexec-agent.service.[0m - Qubes remote exec agent.
+[2026-12-09 17:20:03] [   60.534362] systemd[1]: Stopped qubes-qrexec-agent.service - Qubes remote exec agent.
+[2026-12-09 17:20:03]          Stopping .[0;1;39msystemd-user-sessions.service.[0m - Permit User Sessions...
+[2026-12-09 17:20:03] [   60.544440] systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+[2026-12-09 17:20:03]          Stopping .[0;1;39mxendriverdomain.service.[0m - Xen driver domain device daemon...
+[2026-12-09 17:20:03] [   60.553323] systemd[1]: Stopping xendriverdomain.service - Xen driver domain device daemon...
+[2026-12-09 17:20:04] [   60.554965] systemd[1]: abrtd.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   60.559790] systemd[1]: Stopped abrtd.service - ABRT Daemon.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mabrtd.service.[0m - ABRT Daemon.
+[2026-12-09 17:20:04] [   60.567894] systemd[1]: xendriverdomain.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   60.569418] systemd[1]: Stopped xendriverdomain.service - Xen driver domain device daemon.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mxendriverdomain.service.[0m - Xen driver domain device daemon.
+[2026-12-09 17:20:04] [   60.587604] systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   60.588837] systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-user-sessions.service.[0m - Permit User Sessions.
+[2026-12-09 17:20:04] [   60.591636] systemd[1]: Stopped target network.target - Network.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mnetwork.target.[0m - Network.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mnss-user-lookup.target.[0m - User and Group Name Lookups.
+[2026-12-09 17:20:04] [   60.594753] systemd[1]: Stopped target nss-user-lookup.target - User and Group Name Lookups.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mremote-fs.target.[0m - Remote File Systems.
+[2026-12-09 17:20:04] [   60.597831] systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[2026-12-09 17:20:04] [   60.598913] systemd[1]: authselect-apply-changes.service: Deactivated successfully.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mauthselect-apply-changes.service.[0m - Apply authselect changes.
+[2026-12-09 17:20:04]          Stopping .[0;1;39mqubes-meminfo-writer.serv….[0mubes memory information reporter...
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-network-uplink.service.[0m - Qubes network uplink wait.
+[2026-12-09 17:20:04] [   60.605775] systemd[1]: Stopped authselect-apply-changes.service - Apply authselect changes.
+[2026-12-09 17:20:04] [   60.609672] systemd[1]: Stopping qubes-meminfo-writer.service - Qubes memory information reporter...
+[2026-12-09 17:20:04] [   60.610775] systemd[1]: qubes-network-uplink.service: Deactivated successfully.
+[2026-12-09 17:20:04]          Stopping .[0;1;39mqubes-network-uplink@eth0….[0mubes network uplink (eth0) setup...
+[2026-12-09 17:20:04] [   60.614969] systemd[1]: Stopped qubes-network-uplink.service - Qubes network uplink wait.
+[2026-12-09 17:20:04]          Stopping .[0;1;39msystemd-homed-activate.service.[0m - Home Area Activation...
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-meminfo-writer.servi….[0m Qubes memory information reporter.
+[2026-12-09 17:20:04] [   60.702976] systemd[1]: Stopping qubes-network-uplink@eth0.service - Qubes network uplink (eth0) setup...
+[2026-12-09 17:20:04] [   60.705618] systemd[1]: Stopping systemd-homed-activate.service - Home Area Activation...
+[2026-12-09 17:20:04] [   60.706781] systemd[1]: qubes-meminfo-writer.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   60.707679] systemd[1]: Stopped qubes-meminfo-writer.service - Qubes memory information reporter.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-network-uplink@eth0.….[0m Qubes network uplink (eth0) setup.
+[2026-12-09 17:20:04] [   61.369744] systemd[1]: qubes-network-uplink@eth0.service: Deactivated successfully.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-homed-activate.service.[0m - Home Area Activation.
+[2026-12-09 17:20:04] [   61.378911] systemd[1]: Stopped qubes-network-uplink@eth0.service - Qubes network uplink (eth0) setup.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Removed slice .[0;1;39msystem-qubes\x2dnetw….[0mSlice /system/qubes-network-uplink.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mnetwork-pre.target.[0m - Preparation for Network.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-iptables.service.[0m - Qubes base firewall settings.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-antispoof.service.[0m - Qubes anti-spoofing firewall rules.
+[2026-12-09 17:20:04] [   61.389531] systemd[1]: systemd-homed-activate.service: Deactivated successfully.
+[2026-12-09 17:20:04]          Stopping .[0;1;39msystemd-homed.service.[0m - Home Area Manager...
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-network-generator.….[0mork Units from Kernel Command Line.
+[2026-12-09 17:20:04] [   61.393676] systemd[1]: Stopped systemd-homed-activate.service - Home Area Activation.
+[2026-12-09 17:20:04] [   61.408992] systemd[1]: Removed slice system-qubes\x2dnetwork\x2duplink.slice - Slice /system/qubes-network-uplink.
+[2026-12-09 17:20:04] [   61.412545] systemd[1]: Stopped target network-pre.target - Preparation for Network.
+[2026-12-09 17:20:04] [   61.417940] systemd[1]: qubes-iptables.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.419873] systemd[1]: Stopped qubes-iptables.service - Qubes base firewall settings.
+[2026-12-09 17:20:04] [   61.420793] systemd[1]: qubes-antispoof.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.422558] systemd[1]: Stopped qubes-antispoof.service - Qubes anti-spoofing firewall rules.[2026-12-09 17:20:04] 
+[2026-12-09 17:20:04] [   61.423469] systemd[1]: Stopping systemd-homed.service - Home Area Manager...
+[2026-12-09 17:20:04] [   61.424360] systemd[1]: systemd-network-generator.service: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.426821] systemd[1]: Stopped systemd-network-generator.service - Generate Network Units from Kernel Command Line.
+[2026-12-09 17:20:04] [   61.444468] systemd[1]: systemd-homed.service: Deactivated successfully.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-homed.service.[0m - Home Area Manager.
+[2026-12-09 17:20:04] [   61.447000] systemd[1]: Stopped systemd-homed.service - Home Area Manager.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mbasic.target.[0m - Basic System.
+[2026-12-09 17:20:04] [   61.452834] systemd[1]: Stopped target basic.target - Basic System.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mpaths.target.[0m - Path Units.
+[2026-12-09 17:20:04] [   61.458398] systemd[1]: Stopped target paths.target - Path Units.
+[2026-12-09 17:20:04] [   61.461631] systemd[1]: Stopped target slices.target - Slice Units.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mslices.target.[0m - Slice Units.
+[2026-12-09 17:20:04] [   61.466339] systemd[1]: Removed slice user.slice - User and Session Slice.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Removed slice .[0;1;39muser.slice.[0m - User and Session Slice.
+[2026-12-09 17:20:04] [   61.468428] systemd[1]: Stopped target sockets.target - Socket Units.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped target .[0;1;39msockets.target.[0m - Socket Units.
+[2026-12-09 17:20:04] [   61.470569] systemd[1]: sssd-kcm.socket: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.472937] systemd[1]: Closed sssd-kcm.socket - SSSD Kerberos Cache Manager responder socket.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Closed .[0;1;39msssd-kcm.socket.[0m - SSSD Kerberos Cache Manager responder socket.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-hostnamed.socket.[0m - Hostname Service Socket.
+[2026-12-09 17:20:04] [   61.476477] systemd[1]: systemd-hostnamed.socket: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.477979] systemd[1]: Closed systemd-hostnamed.socket - Hostname Service Socket.
+[2026-12-09 17:20:04] [   61.478643] systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-logind-varlink.sock….[0mer Login Management Varlink Socket.
+[2026-12-09 17:20:04] [   61.479480] systemd[1]: Closed systemd-logind-varlink.socket - User Login Management Varlink Socket.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-mute-console.socket.[0m…nsole Output Muting Service Socket.
+[2026-12-09 17:20:04] [   61.564772] systemd[1]: systemd-mute-console.socket: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.566375] systemd[1]: Closed systemd-mute-console.socket - Console Output Muting Service Socket.
+[2026-12-09 17:20:04] [   61.570376] systemd[1]: systemd-oomd.socket: Deactivated successfully.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-oomd.socket.[0m - Users… Out-Of-Memory (OOM) Killer Socket.
+[2026-12-09 17:20:04] [   61.574579] systemd[1]: Closed systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-repart.socket.[0m - Disk Repartitioning Service Socket.
+[2026-12-09 17:20:04] [   61.582383] systemd[1]: systemd-repart.socket: Deactivated successfully.
+[2026-12-09 17:20:04] [   61.590765] systemd[1]: Closed systemd-repart.socket - Disk Repartitioning Service Socket.
+[2026-12-09 17:20:04]          Stopping .[0;1;39mdbus-broker.service.[0m - D-Bus System Message Bus...[2026-12-09 17:20:04] 
+[2026-12-09 17:20:04] [   61.595858] dbus-broker[487]: Dispatched 1055 messages @ 5(±42)μs / message.
+[2026-12-09 17:20:04] [.[0;32m  OK  .[0m] Stopped .[0;1;39mdbus-broker.service.[0m - D-Bus System Message Bus.
+[2026-12-09 17:20:04] [   61.600864] systemd[1]: Stopping dbus-broker.service - D-Bus System Message Bus...
+[2026-12-09 17:20:04] [   61.603780] systemd[1]: dbus-broker.service: Deactivated successfully.
+[2026-12-09 17:20:05] [   61.604934] systemd[1]: Stopped dbus-broker.service - D-Bus System Message Bus.
+[2026-12-09 17:20:05] [   61.607834] systemd[1]: dbus.socket: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Closed .[0;1;39mdbus.socket.[0m - D-Bus System Message Bus Socket.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39msysinit.target.[0m - System Initialization.
+[2026-12-09 17:20:05] [   61.612690] systemd[1]: Closed dbus.socket - D-Bus System Message Bus Socket.
+[2026-12-09 17:20:05] [   61.628945] systemd[1]: Stopped target sysinit.target - System Initialization.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Unset automount .[0;1;39mproc-sys-fs-binfmt….[0mormats File System Automount Point.
+[2026-12-09 17:20:05] [   61.630383] systemd[1]: proc-sys-fs-binfmt_misc.automount: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mcryptsetup.target.[0m - Local Encrypted Volumes.
+[2026-12-09 17:20:05] [   61.631804] systemd[1]: Unset automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-ask-password-conso….[0mequests to Console Directory Watch.
+[2026-12-09 17:20:05] [   61.635962] systemd[1]: Stopped target cryptsetup.target - Local Encrypted Volumes.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-ask-password-wall.….[0md Requests to Wall Directory Watch.
+[2026-12-09 17:20:05] [   61.639764] systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[2026-12-09 17:20:05] [   61.640945] systemd[1]: Stopped systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mimports.target.[0m - Image Downloads.
+[2026-12-09 17:20:05] [   61.643590] systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mintegritysetup.targ….[0m Local Integrity Protected Volumes.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mveritysetup.target.[0m - Local Verity Protected Volumes.
+[2026-12-09 17:20:05] [   61.650751] systemd[1]: Stopped systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[2026-12-09 17:20:05] [   61.654599] systemd[1]: Stopped target imports.target - Image Downloads.
+[2026-12-09 17:20:05] [   61.655354] systemd[1]: Stopped target integritysetup.target - Local Integrity Protected Volumes.
+[2026-12-09 17:20:05] [   61.989620] systemd[1]: Stopped target veritysetup.target - Local Verity Protected Volumes.
+[2026-12-09 17:20:05]          Stopping .[0;1;39msystemd-random-seed.service.[0m - Load/Save OS Random Seed...
+[2026-12-09 17:20:05]          Stopping .[0;1;39msystemd-resolved.service.[0m - Network Name Resolution...
+[2026-12-09 17:20:05] [   61.996528] systemd[1]: Stopping systemd-random-seed.service - Load/Save OS Random Seed...
+[2026-12-09 17:20:05] [   61.997549] systemd[1]: Stopping systemd-resolved.service - Network Name Resolution...
+[2026-12-09 17:20:05] [   62.005821] systemd[1]: Stopping systemd-update-utmp.service - Record System Boot/Shutdown in UTMP...
+[2026-12-09 17:20:05]          Stopping .[0;1;39msystemd-update-utmp.servi….[0mord System Boot/Shutdown in UTMP...
+[2026-12-09 17:20:05] [   62.050920] systemd[1]: systemd-resolved.service: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-resolved.service.[0m - Network Name Resolution.
+[2026-12-09 17:20:05] [   62.057275] systemd[1]: Stopped systemd-resolved.service - Network Name Resolution.
+[2026-12-09 17:20:05] [   62.061639] systemd[1]: systemd-update-utmp.service: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-update-utmp.servic….[0mecord System Boot/Shutdown in UTMP.
+[2026-12-09 17:20:05] [   62.064801] systemd[1]: Stopped systemd-update-utmp.service - Record System Boot/Shutdown in UTMP.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-resolved-monitor.so…t.[0m - Resolve Monitor Varlink Socket.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-resolved-varlink.so…t.[0m - Resolve Service Varlink Socket.
+[2026-12-09 17:20:05]          Stopping .[0;1;39mauditd.service.[0m - Security Audit Logging Service...
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-sysctl.service.[0m - Apply Kernel Variables.[2026-12-09 17:20:05] 
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Closed .[0;1;39msystemd-coredump.socket.[0m - Process Core Dump Socket.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-modules-load.service.[0m - Load Kernel Modules.
+[2026-12-09 17:20:05] [   62.067873] systemd[1]: systemd-resolved-monitor.socket: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.077808] systemd[1]: Closed systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[2026-12-09 17:20:05] [   62.078595] systemd[1]: systemd-resolved-varlink.socket: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.084408] systemd[1]: Closed systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[2026-12-09 17:20:05] [   62.086309] systemd[1]: Stopping auditd.service - Security Audit Logging Service...
+[2026-12-09 17:20:05] [   62.087379] systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.088455] systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[2026-12-09 17:20:05] [   62.099801] systemd[1]: systemd-coredump.socket: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.101777] systemd[1]: Closed systemd-coredump.socket - Process Core Dump Socket.
+[2026-12-09 17:20:05] [   62.103342] systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.104396] systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[2026-12-09 17:20:05] [   62.150372] systemd[1]: systemd-random-seed.service: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-random-seed.service.[0m - Load/Save OS Random Seed.
+[2026-12-09 17:20:05] [   62.166438] systemd[1]: Stopped systemd-random-seed.service - Load/Save OS Random Seed.
+[2026-12-09 17:20:05] [   62.776437] kauditd_printk_skb: 16 callbacks suppressed
+[2026-12-09 17:20:05] [   62.776439] audit: type=1305 audit(1796836805.296:146): op=set audit_pid=0 old=454 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39mauditd.service.[0m - Security Audit Logging Service.
+[2026-12-09 17:20:05] [   62.781148] audit: type=1131 audit(1796836805.301:147): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=auditd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-tmpfiles-setup.ser….[0mreate System Files and Directories.
+[2026-12-09 17:20:05] [   62.797368] audit: type=1131 audit(1796836805.317:148): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-bind-dirs.service.[0m - …figured bind files and directories.
+[2026-12-09 17:20:05] [   62.171471] auditd[454]: The audit daemon is exiting.
+[2026-12-09 17:20:05] [   62.206365] systemd[1]: auditd.service: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.207592] systemd[1]: Stopped auditd.service - Security Audit Logging Service.
+[2026-12-09 17:20:05] [   62.209614] systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mlocal-fs.target.[0m - Local File Systems.
+[2026-12-09 17:20:05] [   62.820916] audit: type=1131 audit(1796836805.339:149): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=qubes-bind-dirs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:05] [   62.210965] systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[2026-12-09 17:20:05] [   62.220620] systemd[1]: qubes-bind-dirs.service: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.222502] systemd[1]: Stopped qubes-bind-dirs.service - Mount configured bind files and directories.
+[2026-12-09 17:20:05] [   62.223825] systemd[1]: Stopped target local-fs.target - Local File Systems.
+[2026-12-09 17:20:05] [   62.225762] systemd[1]: Unmounting efi.mount - EFI System Partition Automount...
+[2026-12-09 17:20:05]          Unmounting .[0;1;39mefi.mount.[0m - EFI System Partition Automount...
+[2026-12-09 17:20:05] [   62.227538] systemd[1]: Unmounting home.mount - /home...
+[2026-12-09 17:20:05]          Unmounting .[0;1;39mhome.mount.[0m - /home...
+[2026-12-09 17:20:05]          Unmounting .[0;1;39mtmp.mount.[0m - Temporary Directory /tmp...
+[2026-12-09 17:20:05] [   62.235865] systemd[1]: Unmounting tmp.mount - Temporary Directory /tmp...
+[2026-12-09 17:20:05] [   62.270419] systemd[1]: Unmounting usr-lib-modules.mount - /usr/lib/modules...
+[2026-12-09 17:20:05]          Unmounting .[0;1;39musr-lib-modules.mount.[0m - /usr/lib/modules...
+[2026-12-09 17:20:05] [   62.388420] systemd[1]: Unmounting usr-local.mount - /usr/local...
+[2026-12-09 17:20:05]          Unmounting .[0;1;39musr-local.mount.[0m - /usr/local...
+[2026-12-09 17:20:05] [   62.392578] systemd[1]: efi.mount: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.398334] systemd[1]: Unmounted efi.mount - EFI System Partition Automount.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Unmounted .[0;1;39mefi.mount.[0m - EFI System Partition Automount.
+[2026-12-09 17:20:05] [   62.399495] systemd[1]: tmp.mount: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.400917] systemd[1]: Unmounted tmp.mount - Temporary Directory /tmp.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Unmounted .[0;1;39mtmp.mount.[0m - Temporary Directory /tmp.
+[2026-12-09 17:20:05] [   62.407906] systemd[1]: efi.automount: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.410582] systemd[1]: Unset automount efi.automount - EFI System Partition Automount.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Unset automount .[0;1;39mefi.automount.[0m - EFI System Partition Automount.
+[2026-12-09 17:20:05] [   62.415604] systemd[1]: Stopped target swap.target - Swaps.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mswap.target.[0m - Swaps.
+[2026-12-09 17:20:05] [   62.422471] systemd[1]: Deactivating swap dev-disk-by\x2ddiskseq-3\x2dpart1.swap - /dev/disk/by-diskseq/3-part1...
+[2026-12-09 17:20:05]          Deactivating swap .[0;1;39mdev-disk-by\x2dd…p.[0m - /dev/disk/by-diskseq/3-part1...
+[2026-12-09 17:20:05] [   62.434317] systemd[1]: Deactivating swap dev-disk-by\x2ddiskseq-5.swap - /dev/disk/by-diskseq/5...
+[2026-12-09 17:20:05]          Deactivating swap .[0;1;39mdev-disk-by\x2dd…-5.swap.[0m - /dev/disk/by-diskseq/5...
+[2026-12-09 17:20:05] [   62.437766] systemd[1]: systemd-fsck@dev-disk-by\x2ddiskseq-1\x2dpart1.service: Deactivated successfully.
+[2026-12-09 17:20:05] [   62.438908] systemd[1]: Stopped systemd-fsck@dev-disk-by\x2ddiskseq-1\x2dpart1.service - File System Check on /dev/disk/by-diskseq/1-part1.
+[2026-12-09 17:20:05] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-fsck@dev-disk-by\x….[0mck on /dev/disk/by-diskseq/1-part1.
+[2026-12-09 17:20:05] [   63.048839] audit: type=1131 audit(1796836805.568:150): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck@dev-disk-by\x2ddiskseq-1\x2dpart1 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:06] [   62.693891] systemd[1]: home.mount: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.697539] umount[699]: umount: /usr/lib/modules: target is busy.
+[2026-12-09 17:20:06] [   62.707447] systemd[1]: Unmounted home.mount - /home.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Unmounted .[0;1;39mhome.mount.[0m - /home.
+[2026-12-09 17:20:06] [   62.740395] systemd[1]: .[0;1;39musr-lib-modules.mount: Mount process exited, code=exited, status=32/n/a.[0m
+[2026-12-09 17:20:06] [   62.741336] systemd[1]: .[0;1;31mFailed unmounting usr-lib-modules.mount - /usr/lib/modules..[0m
+[2026-12-09 17:20:06] [.[0;1;31mFAILED.[0m] Failed unmounting .[0;1;39musr-lib-modules.mount.[0m - /usr/lib/modules.
+[2026-12-09 17:20:06] [   62.744757] systemd[1]: dev-disk-by\x2dpartuuid-8cec3f33\x2d01.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.745550] systemd[1]: Deactivated swap dev-disk-by\x2dpartuuid-8cec3f33\x2d01.swap - /dev/disk/by-partuuid/8cec3f33-01.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-disk-by\x2dpa….[0m /dev/disk/by-partuuid/8cec3f33-01.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-disk-by\x2duu….[0mbf9269-b158-4ee2-a611-52abea7dd33f.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-disk-by\x2ddi…wap.[0m - /dev/disk/by-diskseq/3-part1.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-disk-by\x2ddi…eq-5.swap.[0m - /dev/disk/by-diskseq/5.
+[2026-12-09 17:20:06] [   62.750581] systemd[1]: dev-disk-by\x2duuid-82bf9269\x2db158\x2d4ee2\x2da611\x2d52abea7dd33f.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.767737] systemd[1]: Deactivated swap dev-disk-by\x2duuid-82bf9269\x2db158\x2d4ee2\x2da611\x2d52abea7dd33f.swap - /dev/disk/by-uuid/82bf9269-b158-4ee2-a611-52abea7dd33f.
+[2026-12-09 17:20:06] [   62.768374] systemd[1]: dev-disk-by\x2ddiskseq-3\x2dpart1.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.772691] systemd[1]: Deactivated swap dev-disk-by\x2ddiskseq-3\x2dpart1.swap - /dev/disk/by-diskseq/3-part1.
+[2026-12-09 17:20:06] [   62.773355] systemd[1]: dev-disk-by\x2ddiskseq-5.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.773684] systemd[1]: Deactivated swap dev-disk-by\x2ddiskseq-5.swap - /dev/disk/by-diskseq/5.
+[2026-12-09 17:20:06] [   62.777310] systemd[1]: dev-disk-by\x2dlabel-zram0.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.777951] systemd[1]: Deactivated swap dev-disk-by\x2dlabel-zram0.swap - /dev/disk/by-label/zram0.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-disk-by\x2dla…m0.swap.[0m - /dev/disk/by-label/zram0.
+[2026-12-09 17:20:06] [   62.779926] systemd[1]: dev-disk-by\x2duuid-798b5f74\x2d2685\x2d4df4\x2d8679\x2d43c7c4b86fff.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.781830] systemd[1]: Deactivated swap dev-disk-by\x2duuid-798b5f74\x2d2685\x2d4df4\x2d8679\x2d43c7c4b86fff.swap - /dev/disk/by-uuid/798b5f74-2685-4df4-8679-43c7c4b86fff.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-disk-by\x2duu….[0m8b5f74-2685-4df4-8679-43c7c4b86fff.
+[2026-12-09 17:20:06] [   62.789354] systemd[1]: usr-local.mount: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.792566] systemd[1]: Unmounted usr-local.mount - /usr/local.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Unmounted .[0;1;39musr-local.mount.[0m - /usr/local.
+[2026-12-09 17:20:06] [   62.795403] systemd[1]: dev-xvdc1.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.797536] systemd[1]: Deactivated swap dev-xvdc1.swap - /dev/xvdc1.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-xvdc1.swap.[0m - /dev/xvdc1.
+[2026-12-09 17:20:06] [   62.800329] systemd[1]: dev-zram0.swap: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.801523] systemd[1]: Deactivated swap dev-zram0.swap - Compressed Swap on /dev/zram0.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Deactivated swap .[0;1;39mdev-zram0.swap.[0m - Compressed Swap on /dev/zram0.
+[2026-12-09 17:20:06] [   62.823668] systemd[1]: Unmounting rw.mount - /rw...
+[2026-12-09 17:20:06]          Unmounting .[0;1;39mrw.mount.[0m - /rw...
+[2026-12-09 17:20:06] [   62.832369] systemd[1]: Stopping systemd-zram-setup@zram0.service - Create swap on /dev/zram0...
+[2026-12-09 17:20:06]          Stopping .[0;1;39msystemd-zram-setup@zram0.…vice.[0m - Create swap on /dev/zram0...
+[2026-12-09 17:20:06] [   63.509314] EXT4-fs (xvdb): unmounting filesystem ea93fabd-5dad-439f-8e2e-cb90e0e1be9a.
+[2026-12-09 17:20:06] [   63.530945] zram0: detected capacity change from 696320 to 0
+[2026-12-09 17:20:06] [   62.938539] systemd[1]: rw.mount: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.942878] systemd[1]: Unmounted rw.mount - /rw.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Unmounted .[0;1;39mrw.mount.[0m - /rw.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-zram-setup@zram0.service.[0m - Create swap on /dev/zram0.
+[2026-12-09 17:20:06] [   62.944938] systemd[1]: systemd-zram-setup@zram0.service: Deactivated successfully.[   63.555113] audit: type=1131 audit(1796836806.075:151): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-zram-setup@zram0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:06] 
+[2026-12-09 17:20:06] [   62.952361] systemd[1]: Stopped systemd-zram-setup@zram0.service - Create swap on /dev/zram0.
+[2026-12-09 17:20:06] [   62.952805] systemd[1]: Removed slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Removed slice .[0;1;39msystem-systemd\x2dzr….[0m- Slice /system/systemd-zram-setup.
+[2026-12-09 17:20:06] [   62.957870] systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Reached target .[0;1;39mumount.target.[0m - Unmount All Filesystems.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-fsck@dev-xvdb.serv…e.[0m - File System Check on /dev/xvdb.
+[2026-12-09 17:20:06] [   62.959000] systemd[1]: systemd-fsck@dev-xvdb.service: Deactivated successfully.[   63.569022] audit: type=1131 audit(1796836806.088:152): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-fsck@dev-xvdb comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:06] 
+[2026-12-09 17:20:06] [   62.965543] systemd[1]: Stopped systemd-fsck@dev-xvdb.service - File System Check on /dev/xvdb.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Removed slice .[0;1;39msystem-systemd\x2dfs…slice.[0m - Slice /system/systemd-fsck.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Stopped target .[0;1;39mlocal-fs-pre.target.[0m…Preparation for Local File Systems.
+[2026-12-09 17:20:06] [   62.966838] systemd[1]: Removed slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[2026-12-09 17:20:06] [   62.970374] systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-remount-fs.service.[0m…mount Root and Kernel File Systems.
+[2026-12-09 17:20:06] [   62.997496] systemd[1]: systemd-remount-fs.service: Deactivated successfully.
+[2026-12-09 17:20:06] [   62.998480] systemd[1]: Stopped systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[2026-12-09 17:20:06] [   63.606406] audit: type=1131 audit(1796836806.126:153): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-remount-fs comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-tmpfiles-setup-dev….[0mCreate Static Device Nodes in /dev.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Stopped .[0;1;39msystemd-tmpfiles-setup-dev….[0mic Device Nodes in /dev gracefully.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Reached target .[0;1;39mshutdown.target.[0m - System Shutdown.
+[2026-12-09 17:20:06] [   63.003934] systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Reached target .[0;1;39mfinal.target.[0m - Late Shutdown Services.
+[2026-12-09 17:20:06] [   63.007341] systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[2026-12-09 17:20:06] [   63.007925] systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[2026-12-09 17:20:06] [   63.616067] audit: type=1131 audit(1796836806.132:154): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Finished .[0;1;39msystemd-poweroff.service.[0m - System Power Off.
+[2026-12-09 17:20:06] [.[0;32m  OK  .[0m] Reached target .[0;1;39mpoweroff.target.[0m - System Power Off.
+[2026-12-09 17:20:06] [   63.011521] systemd[1]: Stopped systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[2026-12-09 17:20:06] [   63.013817] systemd[1]: Reached target shutdown.target - System Shutdown.
+[2026-12-09 17:20:06] [   63.622979] audit: type=1131 audit(1796836806.133:155): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[2026-12-09 17:20:06] [   63.019373] systemd[1]: Reached target final.target - Late Shutdown Services.
+[2026-12-09 17:20:06] [   63.021757] systemd[1]: systemd-poweroff.service: Deactivated successfully.
+[2026-12-09 17:20:06] [   63.022481] systemd[1]: Finished systemd-poweroff.service - System Power Off.
+[2026-12-09 17:20:06] [   63.026593] systemd[1]: Reached target poweroff.target - System Power Off.
+[2026-12-09 17:20:06] [   63.029601] systemd[1]: .[0;1;39mShutting down..[0m
+[2026-12-09 17:20:06] .]3008;end=0e2e94064455468dae8915779c6d2674.\[   64.092218] systemd-shutdown[1]: Syncing filesystems and block devices.
+[2026-12-09 17:20:06] [   64.258074] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[2026-12-09 17:20:07] [   64.269972] systemd-journald[224]: Received SIGTERM from PID 1 (systemd-shutdow).
+[2026-12-09 17:20:07] [   63.664451] qubesdb-daemon[260]: terminating
+[2026-12-09 17:20:07] [   64.321264] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[2026-12-09 17:20:07] [   64.325234] systemd-shutdown[1]: Unmounting file systems.
+[2026-12-09 17:20:07] [   64.327094] (sd-umount)[720]: Unmounting '/run/credentials/systemd-journald.service'.
+[2026-12-09 17:20:07] [   64.329152] (sd-remount)[721]: Remounting '/usr/lib/modules' read-only with options 'seclabel,lowerdir=/tmp/modules,upperdir=/sysroot/lib/modules,workdir=/sysroot/lib/.modules_work'.
+[2026-12-09 17:20:07] [   64.338241] (sd-umount)[722]: Unmounting '/usr/lib/modules'.
+[2026-12-09 17:20:07] [   64.343199] EXT4-fs (xvdd): unmounting filesystem 229718ce-ac80-4f08-a12b-88f4997dd834.
+[2026-12-09 17:20:07] [   64.382248] (sd-remount)[723]: Remounting '/' read-only with options 'seclabel,discard'.
+[2026-12-09 17:20:07] [   64.757930] EXT4-fs (xvda3): re-mounted 699eaaeb-3a2b-4014-8a25-26bb762f15e5 ro.
+[2026-12-09 17:20:07] [   64.769109] systemd-shutdown[1]: All filesystems unmounted.
+[2026-12-09 17:20:07] [   64.770405] systemd-shutdown[1]: Deactivating swaps.
+[2026-12-09 17:20:07] [   64.771341] systemd-shutdown[1]: All swaps deactivated.
+[2026-12-09 17:20:07] [   64.772282] systemd-shutdown[1]: Detaching loop devices.
+[2026-12-09 17:20:07] [   64.774296] systemd-shutdown[1]: All loop devices detached.
+[2026-12-09 17:20:07] [   64.775815] systemd-shutdown[1]: Stopping MD devices.
+[2026-12-09 17:20:07] [   64.776837] systemd-shutdown[1]: All MD devices stopped.
+[2026-12-09 17:20:07] [   64.777702] systemd-shutdown[1]: Detaching DM devices.
+[2026-12-09 17:20:07] [   64.778832] systemd-shutdown[1]: All DM devices detached.
+[2026-12-09 17:20:07] [   64.779782] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[2026-12-09 17:20:07] [   65.092447] systemd-shutdown[1]: Syncing filesystems and block devices.
+[2026-12-09 17:20:07] [   65.094350] systemd-shutdown[1]: Powering off.
+[2026-12-09 17:20:08] [   65.455960] reboot: Power off not available: System halted instead

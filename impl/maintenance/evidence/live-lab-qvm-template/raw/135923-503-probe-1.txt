@@ -1,0 +1,18 @@
+### host_utc_start=2026-12-09T13:59:23.504Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac probe-1
+echo DOM0_LIVE_OK; date -u +%FT%TZ; uname -r; id -un; getent group qubes; qvm-ls --running
+### output:
+DOM0_LIVE_OK
+2026-12-09T13:59:25Z
+6.18.64-1.qubes.fc41.x86_64
+root
+qubes:x:999:user
+please wait... -\|/-\|/-\|/-\|/-._.-^-._.-^-\|/                NAME          STATE    CLASS    LABEL  TEMPLATE           NETVM
+dom0          Running  AdminVM  black  -                  -
+sys-firewall  Running  DispVM   green  default-dvm        sys-net
+sys-net       Running  AppVM    red    fedora-44-xfce     -
+sys-usb       Running  DispVM   red    default-dvm        -
+sys-whonix    Running  AppVM    black  whonix-gateway-18  sys-firewall
+
+### rc=0 host_utc_end=2026-12-09T13:59:25.983Z

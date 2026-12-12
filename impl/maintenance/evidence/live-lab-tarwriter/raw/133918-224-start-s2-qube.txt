@@ -1,0 +1,9 @@
+### host_utc_start=2026-12-09T13:39:18.225Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setsid -f setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user LOGNAME=user PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin LANG=C.UTF-8 bash -c 'cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s2-qube.start; bash -x ./s2-qube.sh > logs/s2-qube.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s2-qube.rc; }' </dev/null >/dev/null 2>&1; sleep 1; cat /home/user/tw-live/logs/s2-qube.start; pgrep -u user -af "s2-qube.sh" | head -3
+### output:
+start=2026-12-09T13:39:20.579Z
+70531 bash -c cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s2-qube.start; bash -x ./s2-qube.sh > logs/s2-qube.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s2-qube.rc; }
+70534 bash -x ./s2-qube.sh
+
+### rc=0 host_utc_end=2026-12-09T13:39:21.617Z

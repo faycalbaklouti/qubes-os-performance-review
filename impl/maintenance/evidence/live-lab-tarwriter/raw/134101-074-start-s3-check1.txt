@@ -1,0 +1,9 @@
+### host_utc_start=2026-12-09T13:41:01.075Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setsid -f setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user LOGNAME=user PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin LANG=C.UTF-8 bash -c 'cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s3-check1.start; bash -x ./s3-check1.sh > logs/s3-check1.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s3-check1.rc; }' </dev/null >/dev/null 2>&1; sleep 1; cat /home/user/tw-live/logs/s3-check1.start; pgrep -u user -af "s3-check1.sh" | head -3
+### output:
+start=2026-12-09T13:41:03.457Z
+73494 bash -c cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s3-check1.start; bash -x ./s3-check1.sh > logs/s3-check1.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s3-check1.rc; }
+73499 bash -x ./s3-check1.sh
+
+### rc=0 host_utc_end=2026-12-09T13:41:04.456Z

@@ -1,0 +1,12 @@
+### host_utc_start=2026-12-09T14:36:40.681Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac restore-3-cleanup
+command rm -f /var/log/qubes/qrexec.perf2b2-ac-d13min.log /var/log/qubes/qubesdb.perf2b2-ac-d13min.log /var/log/xen/console/guest-perf2b2-ac-d13min.log /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dac_dd13min.menu; echo "rm logs+menu rc=$?"
+rmdir /home/user/.cache/qvm-template; echo "rmdir cache rc=$?"
+command rm -rf /tmp/perf2b2-ac; echo "rm workdir rc=$?"
+### output:
+rm logs+menu rc=0
+rmdir cache rc=0
+rm workdir rc=0
+
+### rc=0 host_utc_end=2026-12-09T14:36:43.029Z

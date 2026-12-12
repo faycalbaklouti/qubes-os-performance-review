@@ -1,0 +1,8 @@
+### host_utc_start=2026-12-09T14:06:07.909Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac ov-reset
+command rm -f /tmp/perf2b2-ac/overlay-patched.b64; echo RESET_OK
+### output:
+RESET_OK
+
+### rc=0 host_utc_end=2026-12-09T14:06:10.251Z

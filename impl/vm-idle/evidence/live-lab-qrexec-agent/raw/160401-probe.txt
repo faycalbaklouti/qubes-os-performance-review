@@ -1,0 +1,46 @@
+### host_utc_start=2026-12-09T16:04:01.208Z timeout=180 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+echo DOM0_LIVE_OK; date -u +%FT%TZ; uname -r
+xl info | grep -E '^(xen_version|xen_extra|total_memory|free_memory)'
+systemctl is-active qubesd qubes-qmemman qubes-qrexec-policy-daemon xenstored xenconsoled
+systemctl show -p MainPID,ExecMainStartTimestamp qubes-qmemman qubesd
+qvm-ls --running --raw-data --fields NAME,STATE,CLASS,TEMPLATE,NETVM
+echo "perf2b2_qubes=$(qvm-ls --raw-list | grep -c '^perf2b2')"
+qvm-ls --raw-list | grep '^perf2b2' || true
+echo "default_template=$(qubes-prefs default_template) default_netvm=$(qubes-prefs default_netvm) updatevm=$(qubes-prefs updatevm) clockvm=$(qubes-prefs clockvm)"
+alias | grep -E 'cp|mv|rm' ; echo "histexpand: $(set -o | grep histexpand)"
+### output:
+DOM0_LIVE_OK
+2026-12-09T16:04:03Z
+6.18.64-1.qubes.fc41.x86_64
+[01;31m[Ktotal_memory[m[K           : 16383
+[01;31m[Kfree_memory[m[K            : 6621
+[01;31m[Kxen_extra[m[K              : .6
+[01;31m[Kxen_version[m[K            : 4.19.6
+active
+active
+active
+active
+active
+MainPID=42149[m
+ExecMainStartTimestamp=Wed 2026-12-09 13:19:12 UTC[m
+[m
+MainPID=297825[m
+ExecMainStartTimestamp=Wed 2026-12-09 15:11:23 UTC[m
+[Kdom0|Running|AdminVM|-|-
+sys-firewall|Running|DispVM|default-dvm|sys-net
+sys-net|Running|AppVM|fedora-44-xfce|-
+sys-usb|Running|DispVM|default-dvm|-
+sys-whonix|Running|AppVM|whonix-gateway-18|sys-firewall
+perf2b2_qubes=0
+default_template=fedora-44-xfce default_netvm=sys-firewall updatevm=sys-net clockvm=sys-net
+alias [01;31m[Kcp[m[K='[01;31m[Kcp[m[K -i'
+alias [01;31m[Kmv[m[K='[01;31m[Kmv[m[K -i'
+alias [01;31m[Krm[m[K='[01;31m[Krm[m[K -i'
+histexpand: histexpand     	on
+
+### rc=0 host_utc_end=2026-12-09T16:04:04.371Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

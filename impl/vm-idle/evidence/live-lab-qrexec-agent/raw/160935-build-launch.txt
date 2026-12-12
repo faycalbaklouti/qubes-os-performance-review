@@ -1,0 +1,45 @@
+### host_utc_start=2026-12-09T16:09:35.740Z timeout=180 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle build-launch
+timeout 60 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf2b2-agentidle 'cat > /root/build.sh' <<'BEOF'
+set -eux
+date -u +%FT%TZ
+dnf -y install gcc make git pam-devel qubes-libvchan-xen-devel pkgconf-pkg-config
+date -u +%FT%TZ
+rpm -q gcc make git pam-devel qubes-libvchan-xen-devel pkgconf-pkg-config
+rm -rf /root/q
+git clone -q https://github.com/QubesOS/qubes-core-qrexec /root/q
+cd /root/q
+git checkout -q 205db68abd6d89dff1bc03bce8ce0c88749b7248
+git log -1 --format='base %H tree %T %s'
+git -c user.name=t -c user.email=t@t am -q /home/user/agentidle.patch
+git log -1 --format='patched %H tree %T author %an <%ae> %s'
+git diff --stat HEAD~1 HEAD
+make -C libqrexec all > /root/make-libqrexec.log 2>&1
+make -C agent qrexec-agent > /root/make-agent.log 2>&1
+grep -c 'warning:' /root/make-libqrexec.log /root/make-agent.log || true
+install -m 755 agent/qrexec-agent /root/qrexec-agent.patched
+if selinuxenabled 2>/dev/null; then chcon --reference=/usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched; fi
+ls -Z /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
+sha256sum /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched
+ldd /root/qrexec-agent.patched
+getenforce
+echo BUILD_OK
+BEOF
+echo "write-rc=$?"
+timeout 60 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf2b2-agentidle 'sha256sum /root/build.sh; wc -l /root/build.sh; setsid -f bash /root/build.sh > /root/build.log 2>&1 < /dev/null; sleep 2; echo "launched; build procs: $(pgrep -fc "bash /root/build.sh")"; tail -3 /root/build.log' </dev/null; echo "launch-rc=$?"
+### output:
+write-rc=0
+dcc229d0ca1b3b4f944feead990d77f38e71bd483376a7ccf2a265c53fbd1696  /root/build.sh
+23 /root/build.sh
+launched; build procs: 1
+2026-12-09T16:09:39Z
++ dnf -y install gcc make git pam-devel qubes-libvchan-xen-devel pkgconf-pkg-config
+Updating and loading repositories:
+launch-rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:09:41.604Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

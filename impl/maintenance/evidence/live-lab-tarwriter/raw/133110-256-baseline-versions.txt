@@ -1,0 +1,52 @@
+### host_utc_start=2026-12-09T13:31:10.257Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; cat /etc/qubes-release; python3 --version
+rpm -q qubes-core-dom0 qubes-core-admin-client qubes-core-dom0-linux qubes-utils python3 xen xen-hypervisor lvm2 patch util-linux sudo
+echo "== users"; getent group qubes; ls -ld /home/*; command -v setpriv runuser patch sha256sum
+echo "== tarwriter"; T=$(python3 -c 'import qubes.tarwriter as t; print(t.__file__)'); echo "T=$T"
+sha256sum "$T"; stat -c '%n size=%s mode=%a owner=%U:%G mtime=%Y' "$T"; rpm -qf "$T"
+ls -la "$(dirname "$T")"/__pycache__/ | grep -i tarwriter
+for f in "$(dirname "$T")"/__pycache__/tarwriter*; do sha256sum "$f"; stat -c '%n size=%s mode=%a owner=%U:%G mtime=%Y' "$f"; done
+echo "== rpm -V tarwriter/backup lines (empty = matches package)"; rpm -V qubes-core-dom0 | grep -e tarwriter -e 'qubes/backup' ; echo "rpmV-grep-rc=$?"
+echo "== tarwriter call sites in backup.py"; grep -n -e tarwriter -e "/dev/" /usr/lib/python3*/site-packages/qubes/backup.py | head -20
+echo "== header fields in tarwriter"; grep -n -e mtime -e getpid -e "def main" "$T"
+### output:
+Qubes release 4.3.2 (R4.3)
+Python 3.13.9
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+qubes-core-dom0-linux-4.3.26-1.fc41.x86_64
+qubes-utils-4.3.19-1.fc41.x86_64
+python3-3.13.9-1.fc41.x86_64
+xen-4.19.6-7.fc41.x86_64
+xen-hypervisor-4.19.6-7.fc41.x86_64
+lvm2-2.03.25-4.fc41.x86_64
+package patch is not installed
+util-linux-2.40.4-1.fc41.x86_64
+sudo-1.9.17-2.p1.fc41.x86_64
+== users
+qubes:x:999:user
+drwx------ 14 user user 4096 Dec  9 02:37 [0m[01;34m/home/user[0m
+/usr/bin/setpriv
+/usr/sbin/runuser
+/usr/bin/sha256sum
+== tarwriter
+T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+d47c52aad5dfdbaab8af66a34d95689f7d9f3d94248464e79e6313b05e59fd62  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py size=6924 mode=644 owner=root:root mtime=1792195200
+qubes-core-dom0-4.3.53-1.fc41.noarch
+-rw-r--r--  2 root root  8996 Oct 17 00:00 [01;31m[Ktarwriter[m[K.cpython-313.opt-1.pyc
+-rw-r--r--  2 root root  8996 Oct 17 00:00 [01;31m[Ktarwriter[m[K.cpython-313.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc size=8996 mode=644 owner=root:root mtime=1792195200
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc size=8996 mode=644 owner=root:root mtime=1792195200
+== rpm -V tarwriter/backup lines (empty = matches package)
+rpmV-grep-rc=1
+== tarwriter call sites in backup.py
+734:                        "qubes.tarwriter",
+== header fields in tarwriter
+[32m[K45[m[K[36m[K:[m[K                os.path.dirname(name), os.[01;31m[Kgetpid[m[K(), os.path.basename(name)
+[32m[K156[m[K[36m[K:[m[K[01;31m[Kdef main[m[K(args=None):
+
+### rc=0 host_utc_end=2026-12-09T13:31:12.974Z

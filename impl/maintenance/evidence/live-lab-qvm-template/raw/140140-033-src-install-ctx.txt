@@ -1,0 +1,99 @@
+### host_utc_start=2026-12-09T14:01:40.034Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac src-install-ctx
+sed -n '1180,1240p' /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py; sed -n '440,470p' /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+### output:
+                f'{PACKAGE_NAME_PREFIX}{name}-{version_str}.rpm'
+            unverified_rpm_list[name] = (
+                (os.path.join(args.cachedir, target_file), entry.reponame))
+    dl_list = dl_list_copy
+
+    # one spec can still expand to several templates
+    if target_name is not None and len(dl_list) + len(verified_rpm_list) > 1:
+        parser.error('--name cannot be used when installing more than one '
+                     'template.')
+
+    # Ask the user for confirmation before we actually download stuff
+    if override_existing and not args.yes:
+        override_tpls = []
+        # Local templates, already verified
+        for _, _, _, vm_name, _ in verified_rpm_list:
+            override_tpls.append(vm_name)
+        # Templates not yet downloaded
+        for name in dl_list:
+            override_tpls.append(name)
+
+        # Only confirm if we have something to do
+        # since confiming w/ an empty list is probably silly
+        if override_tpls:
+            confirm_action(
+                'This will override changes made in the following VMs:',
+                override_tpls)
+
+    package_hdrs = download(args, app,
+                            dl_list=dl_list,
+                            path_override=args.cachedir,
+                            version_selector=version_selector)
+
+    # Verify downloaded templates
+    for name, (rpmfile, reponame) in unverified_rpm_list.items():
+        verify(rpmfile, reponame, package_hdrs[name])
+    del unverified_rpm_list
+
+    # Unpack and install
+    for rpmfile, reponame, name, vm_name, package_hdr in verified_rpm_list:
+        with tempfile.TemporaryDirectory(dir=TEMP_DIR) as target:
+            print(f'Installing template \'{vm_name}\'...', file=sys.stderr)
+            if not extract_rpm(name, rpmfile, target):
+                raise qubesadmin.exc.QubesException(
+                    f'Failed to extract {name} template')
+            cmdline = [
+                'qvm-template-postprocess',
+                '--really',
+                '--no-installed-by-rpm',
+            ]
+            if args.allow_pv:
+                cmdline.append('--allow-pv')
+            if args.skip_start:
+                cmdline.append('--skip-start')
+            if not override_existing and args.pool:
+                cmdline += ['--pool', args.pool]
+            subprocess.check_call(cmdline + [
+                'post-install',
+                vm_name,
+                target + PATH_PREFIX + '/' + name])
+
+            app.domains.refresh_cache(force=True)
+        return None
+    if len(args.templates) != 1:
+        parser.error('--name requires exactly one TEMPLATESPEC.')
+    if len(name) > VM_NAME_MAX_LEN or not VM_NAME_RE.match(name) \
+            or name in VM_NAME_RESERVED or name.endswith('-dm'):
+        parser.error(f"Invalid template name '{name}'.")
+    if name in app.domains:
+        parser.error(f"A qube named '{name}' already exists.")
+    return name
+
+
+def confirm_action(msg: str, affected: typing.List[str]) -> None:
+    """Confirm user action."""
+    print(msg)
+    for name in affected:
+        print('  ' + name)
+
+    confirm = ''
+    while confirm != 'y':
+        confirm = input('Are you sure? [y/N] ').lower()
+        if confirm != 'y':
+            print('command cancelled.')
+            sys.exit(1)
+
+
+def qrexec_popen(
+        args: argparse.Namespace,
+        app: qubesadmin.app.QubesBase,
+        service: str,
+        stdout: typing.Union[int, typing.IO] = subprocess.PIPE,
+        filter_esc: bool = True) -> subprocess.Popen:
+
+### rc=0 host_utc_end=2026-12-09T14:01:42.388Z

@@ -1,0 +1,42 @@
+diff --git a/qubesadmin/tools/qvm_template.py b/qubesadmin/tools/qvm_template.py
+index 338eced..25ebaaa 100644
+--- a/qubesadmin/tools/qvm_template.py
++++ b/qubesadmin/tools/qvm_template.py
+@@ -838,12 +838,14 @@ def extract_rpm(name: str, path: str, target: str) -> bool:
+     :return: Whether the extraction succeeded
+     """
+     with open(path, 'rb') as pkg_f:
+-        with subprocess.Popen(['rpm2archive', "-"],
++        # -n: without it, rpm2archive compresses the whole payload with gzip,
++        # only for tar to decompress it again
++        with subprocess.Popen(['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE) as rpm2archive:
+             # `-D` is GNUism
+             with subprocess.Popen([
+-                'tar', 'xz', '-C', target, f'.{PATH_PREFIX}/{name}/',
++                'tar', 'x', '-C', target, f'.{PATH_PREFIX}/{name}/',
+                 '--exclude=root.img.part.?[!0]',
+                 '--exclude=root.img.part.[!0]0'
+             ], stdin=rpm2archive.stdout, stdout=subprocess.DEVNULL) as tar:
+diff --git a/qubesadmin/tools/qvm_template_postprocess.py b/qubesadmin/tools/qvm_template_postprocess.py
+index 52ada23..2ab85f6 100644
+--- a/qubesadmin/tools/qvm_template_postprocess.py
++++ b/qubesadmin/tools/qvm_template_postprocess.py
+@@ -106,13 +106,14 @@ def import_root_img(vm, source_dir):
+             # note: part files assumed to be in proper order, which is OK
+             #    (generated using an RPM spec file with a glob pattern
+             #    POSIX-required to sort matching files + tar preserves order)
++            # -n: uncompressed archive, gzip would only be undone by tar
+             with subprocess.Popen(
+-                ['rpm2archive', '-'],
++                ['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE
+             ) as rpm2archive:
+                 with subprocess.Popen(
+-                    ['tar', 'xzSOf', '-', '--wildcards', '*/root.img.part.*'],
++                    ['tar', 'xSOf', '-', '--wildcards', '*/root.img.part.*'],
+                     stdin=rpm2archive.stdout,
+                     stdout=subprocess.PIPE
+                 ) as tar_parts:

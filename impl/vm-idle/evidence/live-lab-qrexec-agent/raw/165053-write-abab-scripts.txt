@@ -1,0 +1,80 @@
+### host_utc_start=2026-12-09T16:50:53.865Z timeout=150 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle write-abab-scripts
+timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io -u user perf2b2-agentidle 'cat > /home/user/b4.sh' <<'SEOF'
+# b4.sh <tag> (run as: bash b4.sh TAG): 200 calls of qrexec-client-vm @default qubes.GetDate, 8 at a time,
+# each with timeout 30 (as B4); one line per call: index start_utc exit_code duration_ms; then a summary.
+tag=$1; out=/home/user/b4-$tag.txt
+seq 200 | xargs -P 8 -I{} sh -c 's=$(date +%s%N); st=$(date -u +%T.%3N); timeout 30 qrexec-client-vm @default qubes.GetDate >/dev/null 2>&1 </dev/null; r=$?; e=$(date +%s%N); echo "{} $st $r $(( (e-s)/1000000 ))"' > $out
+echo "== $tag exit-code histogram:"; awk '{print $3}' $out | sort | uniq -c
+echo "== $tag successful-call durations (ms):"; awk '$3==0{print $4}' $out | sort -n | awk '{d[NR]=$1} END{if(NR>0){i50=int(NR*0.5); if(i50<1)i50=1; i90=int(NR*0.9); if(i90<1)i90=1; i99=int(NR*0.99); if(i99<1)i99=1; printf "n=%d min=%d p50=%d p90=%d p99=%d max=%d\n", NR, d[1], d[i50], d[i90], d[i99], d[NR]}}'
+echo "== $tag failed calls (index start_utc rc ms):"; awk '$3 > 0' $out | sort -k2
+SEOF
+echo "b4 write rc=$?"
+timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io -u root perf2b2-agentidle 'cat > /root/watch.sh' <<'SEOF'
+# watch.sh <tag> <max_s> (run as: bash watch.sh TAG MAX): polls /proc locally every 0.5 s (no qrexec use
+# except the nudge). For each qrexec-client-vm process at least 8 s old: records its stage (fds, syscall, stack),
+# the agent's state and its main-thread context switches over 3 s, waits 5 s, then makes one unrelated qrexec
+# call and records whether the hung client ends within 3 s.
+tag=$1; max=$2; out=/root/watch-$tag.txt; end=$(( $(date +%s) + max ))
+declare -A seen
+agent=$(systemctl show -p MainPID --value qubes-qrexec-agent)
+echo "watch start $(date -u +%T.%3N) agent=$agent exe=$(sha256sum /proc/$agent/exe | cut -c1-16)" > $out
+while [ "$(date +%s)" -lt "$end" ]; do
+  [ -e /root/watch-$tag.stop ] && break
+  for c in $(pgrep -x qrexec-client-v); do
+    [ -n "${seen[$c]}" ] && continue
+    age=$(ps -o etimes= -p $c 2>/dev/null | tr -d ' ')
+    [ -n "$age" ] || continue
+    [ "$age" -ge 8 ] || continue
+    seen[$c]=1
+    {
+      echo "=== HUNG client pid=$c age=${age}s at $(date -u +%T.%3N) cmd=$(tr '\0' ' ' < /proc/$c/cmdline)"
+      fds=$(ls -l /proc/$c/fd 2>/dev/null | awk 'NR>1{print $NF}' | tr '\n' ' ')
+      echo "client syscall=$(cut -d' ' -f1-2 /proc/$c/syscall 2>/dev/null) wchan=$(cat /proc/$c/wchan 2>/dev/null)"
+      echo "client fds: $fds"
+      case "$fds" in
+        *gntalloc*|*evtchn*) echo "STAGE: after-forward (the client got the connect reply from the agent and waits as data-vchan server for dom0)";;
+        *) echo "STAGE: before-forward (the client still waits for the agent's reply)";;
+      esac
+      echo "client kernel stack:"; head -6 /proc/$c/stack 2>/dev/null
+      a1=$(awk '/ctxt_switches/{s+=$2} END{print s}' /proc/$agent/status)
+      echo "agent state=$(awk '/^State/{print $2}' /proc/$agent/status) wchan=$(cat /proc/$agent/wchan) syscall=$(cut -d' ' -f1-4 /proc/$agent/syscall)"
+      echo "agent kernel stack:"; head -6 /proc/$agent/stack
+      echo "agent fds: $(ls -l /proc/$agent/fd | awk 'NR>1{print $NF}' | tr '\n' ' ')"
+      sleep 3
+      a2=$(awk '/ctxt_switches/{s+=$2} END{print s}' /proc/$agent/status)
+      echo "agent main-thread context switches during 3 s of the hang: $((a2-a1))"
+      sleep 2
+      if [ -d /proc/$c ]; then
+        echo "after 5 s without a new event: still hung"
+        n0=$(date -u +%T.%3N); timeout 30 qrexec-client-vm @default qubes.GetDate >/dev/null 2>&1 </dev/null; nr=$?
+        echo "nudge at $n0: one unrelated qrexec call, rc=$nr"
+        for i in 1 2 3 4 5 6; do [ -d /proc/$c ] || break; sleep 0.5; done
+        if [ -d /proc/$c ]; then echo "RESULT: still hung after the nudge (not released by a new event)"; else echo "RESULT: released after the nudge (lost-wakeup signature)"; fi
+      else
+        echo "RESULT: ended by itself within 5 s"
+      fi
+    } >> $out 2>&1
+  done
+  sleep 0.5
+done
+echo "watch end $(date -u +%T.%3N)" >> $out
+SEOF
+echo "watch write rc=$?"
+timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io -u root perf2b2-agentidle 'bash -n /home/user/b4.sh && bash -n /root/watch.sh && echo SYNTAX_OK; sha256sum /home/user/b4.sh /root/watch.sh; wc -l /home/user/b4.sh /root/watch.sh' </dev/null
+### output:
+b4 write rc=0
+watch write rc=0
+SYNTAX_OK
+d355f2b5c5a53be477115f440da5aa7ea2390f4ff121c22e98ad240819db5806  /home/user/b4.sh
+67339f2177fffbc6c9ad3a954af62aa4b3b03c9ca005632f8a27a6ce79fee8e0  /root/watch.sh
+   7 /home/user/b4.sh
+  48 /root/watch.sh
+  55 total
+
+### rc=0 host_utc_end=2026-12-09T16:50:59.025Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

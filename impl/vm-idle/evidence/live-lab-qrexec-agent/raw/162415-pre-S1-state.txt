@@ -1,0 +1,54 @@
+### host_utc_start=2026-12-09T16:24:15.540Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle pre-S1-state
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'head -32 /root/build2.log; echo ---; pgrep -a dnf || echo "no dnf"; systemctl show -p MainPID,NRestarts,ExecMainStartTimestamp qubes-qrexec-agent; systemctl list-timers --all | head -5; uptime' </dev/null
+### output:
++ date -u +%FT%TZ
+2026-12-09T16:23:51Z
++ rm -rf /root/b /root/q
++ mkdir /root/b /root/q
++ cd /root/b
++ sha256sum /home/user/bundle.b64
+7cb2517e0c4978edc0b1d8555e19d4cced027087de6c0c36d25f5fe96e647e38  /home/user/bundle.b64
++ base64 -d /home/user/bundle.b64
++ sha256sum bundle.tar
+aa3a29e46bae1d42b7b21563ae62aedc000aafa0d9b12ea45a3223408e3b92fa  bundle.tar
++ tar -xf bundle.tar
++ sha256sum -c SHA256SUMS
+agentidle-src.tar.xz: OK
+pam-devel-1.7.2-2.fc44.x86_64.rpm: OK
+qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64.rpm: OK
++ rpm -K pam-devel-1.7.2-2.fc44.x86_64.rpm qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64.rpm
+pam-devel-1.7.2-2.fc44.x86_64.rpm: digests signatures OK
+qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64.rpm: digests signatures OK
++ rpm -ivh pam-devel-1.7.2-2.fc44.x86_64.rpm qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64.rpm
+Verifying...                          ########################################
+Preparing...                          ########################################
+Updating / installing...
+qubes-libvchan-xen-devel-4.2.8-1.fc44 ########################################
+pam-devel-1.7.2-2.fc44                ########################################
++ rpm -q pam-devel qubes-libvchan-xen-devel gcc make
+pam-devel-1.7.2-2.fc44.x86_64
+qubes-libvchan-xen-devel-4.2.8-1.fc44.x86_64
+gcc-16.2.1-3.fc44.x86_64
+make-4.4.1-12.fc44.x86_64
++ tar -xJf agentidle-src.tar.xz -C /root/q
++ cd /root/q
++ sha256sum -c --quiet FILES.sha256
+---
+no dnf
+MainPID=659
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-09 16:06:46 UTC
+NEXT                             LEFT LAST                             PASSED UNIT                         ACTIVATES
+Wed 2026-12-09 16:26:02 UTC  1min 44s Thu 2026-12-03 01:03:42 UTC           - logrotate.timer              logrotate.service
+Wed 2026-12-09 16:51:16 UTC     26min Thu 2026-12-03 01:03:42 UTC           - fstrim.timer                 fstrim.service
+Wed 2026-12-09 22:06:46 UTC  5h 42min Wed 2026-12-09 16:06:42 UTC   17min ago qubes-sync-time.timer        qubes-sync-time.service
+Thu 2026-12-10 00:00:00 UTC        7h Wed 2026-12-09 12:37:41 UTC           - unbound-anchor.timer         unbound-anchor.service
+ 16:24:18 up 18 min,  0 users,  load average: 0.30, 0.23, 0.17
+
+### rc=0 host_utc_end=2026-12-09T16:24:18.784Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

@@ -1,0 +1,16 @@
+### host_utc_start=2026-12-09T13:44:06.992Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; date -u +%FT%T.%3NZ; qvm-ls --running | cat; journalctl --since "2026-12-09 13:43:40 UTC" -o short-iso-precise --no-pager > /home/user/tw-live/logs/W3b-journal.txt; echo "journal lines: $(wc -l < /home/user/tw-live/logs/W3b-journal.txt)"; echo "sudo COMMAND lines: $(grep -c "COMMAND=" /home/user/tw-live/logs/W3b-journal.txt), of them not naming tw-live: $(grep "COMMAND=" /home/user/tw-live/logs/W3b-journal.txt | grep -vc tw-live)"; echo "== non-audit journal lines with sshd/sudo/qvm-/qubesd not naming tw-live or perf2b2:"; grep -E "sshd|sudo|qvm-|qubesd" /home/user/tw-live/logs/W3b-journal.txt | grep -v -e tw-live -e perf2b2 -e "pam_unix(sudo:session)" -e " audit" -e "kernel: audit" | tail -n 40
+### output:
+2026-12-09T13:44:09.334Z
+please wait... -\|/-\|/-\|/-\|/-._.-^-._.-^-\|/                NAME          STATE    CLASS    LABEL  TEMPLATE           NETVM
+dom0          Running  AdminVM  black  -                  -
+sys-firewall  Running  DispVM   green  default-dvm        sys-net
+sys-net       Running  AppVM    red    fedora-44-xfce     -
+sys-usb       Running  DispVM   red    default-dvm        -
+sys-whonix    Running  AppVM    black  whonix-gateway-18  sys-firewall
+journal lines: 1
+sudo COMMAND lines: 0, of them not naming tw-live: 0
+== non-audit journal lines with sshd/sudo/qvm-/qubesd not naming tw-live or perf2b2:
+
+### rc=0 host_utc_end=2026-12-09T13:44:09.501Z

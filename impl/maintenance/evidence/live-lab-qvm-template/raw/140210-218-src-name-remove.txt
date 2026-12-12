@@ -1,0 +1,39 @@
+### host_utc_start=2026-12-09T14:02:10.219Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac src-name-remove
+F=/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+sed -n '180,200p' $F; grep -n "'--name'\|def remove\|def get_target_name\|installed_by_rpm\|template-name\|template-installtime" $F | head -30
+### output:
+             ' Requires exactly one TEMPLATESPEC.')
+    parser_reinstall = parser_add_command('reinstall',
+        help_str='Reinstall template packages.')
+    parser_downgrade = parser_add_command('downgrade',
+        help_str='Downgrade template packages.')
+    parser_upgrade = parser_add_command('upgrade',
+        help_str='Upgrade template packages.')
+    for parser_x in [parser_install, parser_reinstall,
+            parser_downgrade, parser_upgrade]:
+        parser_x.add_argument('--allow-pv', action='store_true',
+            help='Allow templates that set virt_mode to pv.')
+        parser_x.add_argument('--skip-start', action='store_true',
+            help='Do not start templates to call their '
+                 'qubes.PostInstall service.')
+        parser_x.add_argument('templates', nargs='*', metavar='TEMPLATESPEC')
+
+    # qvm-template download
+    parser_download = parser_add_command('download',
+        help_str='Download template packages.')
+    for parser_x in [parser_install, parser_reinstall,
+            parser_downgrade, parser_upgrade, parser_download]:
+178:    parser_install.add_argument('--name', metavar='NAME',
+391:        vm.features['template-name'],
+417:    return vm.features.get('template-name', None) == vm.name
+1244:            tpl.features['template-name'] = name
+1257:            tpl.features['template-installtime'] = \
+1373:        append(query_local(vm), status, vm.features['template-installtime'])
+1547:def remove(
+1746:            vm.features['template-name'] = vm.name
+1755:            vm.features['template-installtime'] = \
+1764:            vm.installed_by_rpm = False
+
+### rc=0 host_utc_end=2026-12-09T14:02:12.563Z

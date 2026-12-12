@@ -1,0 +1,94 @@
+### host_utc_start=2026-12-09T14:35:27.671Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac restore-2-readback
+N=perf2b2-ac-d13min; SP=/usr/lib/python3.13/site-packages; date -u +%FT%T.%3NZ
+echo "perf2b2 qubes: $(qvm-ls --raw-list | grep -c perf2b2)"; qvm-ls --raw-list | grep perf2b2
+echo "perf2b2 LVs: $(lvs --noheadings -o lv_name qubes_dom0 | grep -c perf2b2)"
+qvm-check debian-13-minimal; qvm-check $N
+command ls -ld --color=never /tmp/qvmt-ab /tmp/qvmt-shim /var/tmp/qvmt-dl 2>&1
+sha256sum $SP/qubesadmin/tools/qvm_template.py $SP/qubesadmin/tools/qvm_template_postprocess.py /usr/bin/qvm-template /usr/bin/qvm-template-postprocess /usr/bin/rpm2archive
+rpm -V python3-qubesadmin qubes-core-admin-client; echo "rpmV_rc=$?"
+systemctl is-active qubesd qubes-qmemman qubes-qrexec-policy-daemon
+echo "== /var/tmp"; command ls -la --color=never /var/tmp/ | grep -v systemd-private
+echo "== lock holders"; fuser -v /var/tmp/qvm-template.lck 2>&1
+echo "== user cache"; command ls -la --color=never /home/user/.cache/ /home/user/.cache/qvm-template 2>&1
+echo "== appmenus/vm-templates/appvms perf2b2"; command ls /home/user/.local/share/qubes-appmenus/ /var/lib/qubes/vm-templates/ /var/lib/qubes/appvms/ 2>&1 | grep -c perf2b2
+echo "== logs naming perf2b2"; command ls -la --color=never /var/log/qubes/ /var/log/xen/console/ 2>/dev/null | grep perf2b2
+qvm-ls --running 2>/dev/null | cat
+### output:
+2026-12-09T14:35:30.020Z
+perf2b2 qubes: 0
+perf2b2 LVs: 0
+qvm-check: debian-13-minimal: non-existent!
+qvm-check: perf2b2-ac-d13min: non-existent!
+ls: cannot access '/tmp/qvmt-ab': No such file or directory
+ls: cannot access '/tmp/qvmt-shim': No such file or directory
+ls: cannot access '/var/tmp/qvmt-dl': No such file or directory
+86c489a75832f5165cf0a92f4dac693a05f5c31d5430b6828ed9290d333a19fb  /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+74b1e2d5eb89768e8a5926ac9a88da28bf34adcb8d3abff311770da8c39981f8  /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+e6f1eea67ddf68694e274441ffc791a9e2349ac5b995a98fbbde7a7c416c248b  /usr/bin/qvm-template
+c8123ae048ab12cbfd3162868c481e76f5bf057d66401390b1ab743c6c3cfad3  /usr/bin/qvm-template-postprocess
+4e0c4cf17e9381c2b16d4deef5c6958414c6c2867ceeacbf5652700d5ba6703d  /usr/bin/rpm2archive
+rpmV_rc=0
+active
+active
+active
+== /var/tmp
+total 1700
+drwxrwxrwt 12 root root    4096 Dec  9 14:35 .
+drwxr-xr-x 19 root root    4096 Dec  3 00:47 ..
+-rw-r--r--  1 root root 1144368 Dec  6 04:46 connect_udp-tests
+-rw-------  1 root root  543174 Dec  6 04:41 openssh-server-9.9p1-4.fc41.x86_64.rpm
+drwxr-xr-x  3 root root    4096 Dec  7 09:33 udp703-r24
+drwxr-xr-x  3 root root    4096 Dec  8 00:04 udp703-r26
+drwxr-xr-x  3 root root    4096 Dec  8 18:47 udp703-r27
+drwx------  5 user user    4096 Dec  7 09:46 udp703-small
+== lock holders
+Specified filename /var/tmp/qvm-template.lck does not exist.
+== user cache
+/home/user/.cache/:
+total 28
+drwx------  7 user user 4096 Dec  9 14:15 .
+drwx------ 15 user user 4096 Dec  9 13:47 ..
+drwx------  2 user user 4096 Dec  3 11:56 mesa_shader_cache
+drwx------ 52 user user 4096 Dec  3 11:56 mesa_shader_cache_db
+drwxr-xr-x  2 user user 4096 Dec  9 14:32 qvm-template
+drwx------  2 user user 4096 Dec  3 11:57 sessions
+drwxr-xr-x  3 user user 4096 Dec  3 11:57 xfce4
+
+/home/user/.cache/qvm-template:
+total 8
+drwxr-xr-x 2 user user 4096 Dec  9 14:32 .
+drwx------ 7 user user 4096 Dec  9 14:15 ..
+== appmenus/vm-templates/appvms perf2b2
+0
+== logs naming perf2b2
+-rw-rw----  1 user qubes    387 Dec  9 14:31 qrexec.[01;31m[Kperf2b2[m[K-ac-d13min.log
+-rw-rw----  1 user qubes    381 Dec  9 13:19 qrexec.[01;31m[Kperf2b2[m[K-qm-1.log
+-rw-rw----  1 user qubes    384 Dec  9 13:19 qrexec.[01;31m[Kperf2b2[m[K-qm-2.log
+-rw-rw----  1 user qubes    384 Dec  9 13:19 qrexec.[01;31m[Kperf2b2[m[K-qm-3.log
+-rw-rw----  1 user qubes    234 Dec  9 13:16 qrexec.[01;31m[Kperf2b2[m[K-qm-4.log
+-rw-rw----  1 user qubes    827 Dec  9 11:39 qrexec.[01;31m[Kperf2b2[m[K-qm-5.log
+-rw-rw----  1 user qubes   1140 Dec  9 13:40 qrexec.[01;31m[Kperf2b2[m[K-tw-live-test.log
+-rw-rw-r--  1 user qubes     78 Dec  9 14:31 qubesdb.[01;31m[Kperf2b2[m[K-ac-d13min.log
+-rw-rw-r--  1 user qubes     78 Dec  9 13:19 qubesdb.[01;31m[Kperf2b2[m[K-qm-1.log
+-rw-rw-r--  1 user qubes     78 Dec  9 13:19 qubesdb.[01;31m[Kperf2b2[m[K-qm-2.log
+-rw-rw-r--  1 user qubes     78 Dec  9 13:19 qubesdb.[01;31m[Kperf2b2[m[K-qm-3.log
+-rw-rw-r--  1 user qubes     65 Dec  9 13:16 qubesdb.[01;31m[Kperf2b2[m[K-qm-4.log
+-rw-rw-r--  1 user qubes     52 Dec  9 11:39 qubesdb.[01;31m[Kperf2b2[m[K-qm-5.log
+-rw-rw-r--  1 user qubes     39 Dec  9 13:40 qubesdb.[01;31m[Kperf2b2[m[K-tw-live-test.log
+-rw-r--r-- 1 root qubes    222441 Dec  9 14:31 guest-[01;31m[Kperf2b2[m[K-ac-d13min.log
+-rw-r--r-- 1 root qubes    322566 Dec  9 13:19 guest-[01;31m[Kperf2b2[m[K-qm-1.log
+-rw-r--r-- 1 root qubes    327713 Dec  9 13:19 guest-[01;31m[Kperf2b2[m[K-qm-2.log
+-rw-r--r-- 1 root qubes    318684 Dec  9 13:19 guest-[01;31m[Kperf2b2[m[K-qm-3.log
+-rw-r--r-- 1 root qubes    206001 Dec  9 13:16 guest-[01;31m[Kperf2b2[m[K-qm-4.log
+-rw-r--r-- 1 root qubes    214946 Dec  9 11:39 guest-[01;31m[Kperf2b2[m[K-qm-5.log
+-rw-r--r-- 1 root qubes    171016 Dec  9 13:40 guest-[01;31m[Kperf2b2[m[K-tw-live-test.log
+NAME          STATE    CLASS    LABEL  TEMPLATE           NETVM
+dom0          Running  AdminVM  black  -                  -
+sys-firewall  Running  DispVM   green  default-dvm        sys-net
+sys-net       Running  AppVM    red    fedora-44-xfce     -
+sys-usb       Running  DispVM   red    default-dvm        -
+sys-whonix    Running  AppVM    black  whonix-gateway-18  sys-firewall
+
+### rc=0 host_utc_end=2026-12-09T14:35:30.883Z

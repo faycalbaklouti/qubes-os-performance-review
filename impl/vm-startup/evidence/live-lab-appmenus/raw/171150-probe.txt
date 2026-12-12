@@ -1,0 +1,12 @@
+### host_utc_start=2026-12-09T17:11:50.616Z timeout=180 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 probe
+echo DOM0_LIVE_OK; date -u +%FT%T.%3NZ; uname -r; cat /etc/qubes-release; uptime
+### output:
+DOM0_LIVE_OK
+2026-12-09T17:11:52.928Z
+6.18.64-1.qubes.fc41.x86_64
+Qubes release 4.3.2 (R4.3)
+ 17:11:52 up  4:26,  4 users,  load average: 1.27, 2.43, 2.11
+
+### rc=0 host_utc_end=2026-12-09T17:11:52.998Z

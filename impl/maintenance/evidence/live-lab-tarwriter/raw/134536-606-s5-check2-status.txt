@@ -1,0 +1,8 @@
+### host_utc_start=2026-12-09T13:45:36.607Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; cat /home/user/tw-live/logs/s5-check2.rc 2>/dev/null || echo RUNNING; date -u +%FT%T.%3NZ
+### output:
+rc=0 end=2026-12-09T13:45:00.819Z
+2026-12-09T13:45:38.948Z
+
+### rc=0 host_utc_end=2026-12-09T13:45:38.953Z

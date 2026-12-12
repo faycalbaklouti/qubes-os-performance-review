@@ -1,0 +1,8 @@
+### host_utc_start=2026-12-09T13:48:23.008Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; date -u +%FT%T.%3NZ; pgrep -af 'tw-live|perf2b2' | grep -v pgrep; echo "leftover-proc-count=$(pgrep -fc 'tw-live|perf2b2')"
+### output:
+2026-12-09T13:48:25.353Z
+leftover-proc-count=0
+
+### rc=0 host_utc_end=2026-12-09T13:48:25.430Z

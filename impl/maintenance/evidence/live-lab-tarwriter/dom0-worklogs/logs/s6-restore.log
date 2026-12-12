@@ -1,0 +1,67 @@
++ : begin s6
++ date -u +%FT%T.%3NZ
+2026-12-09T13:46:33.277Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
+++ dirname /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ C=/usr/lib/python3.13/site-packages/qubes/__pycache__
++ sudo cp /home/user/tw-live/tarwriter.py.stock /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ sha256sum -c installed.sha
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py: OK
++ : extra, not in the request: original mtime of the module and the original bytecode hard link
++ sudo touch -m -d @1792195200 /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ sha256sum /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc /home/user/tw-live/orig-tarwriter.cpython-313.opt-1.pyc
+143cad30df19c3994e6d108837da42a0777908660897af3cb618de0e9aeac096  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /home/user/tw-live/orig-tarwriter.cpython-313.opt-1.pyc
+++ sha256sum
+++ sha256sum
++ '[' '1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  -' = '1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  -' ']'
+++ stat -c %i /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
+++ stat -c %i /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
++ '[' 970244 = 972556 ']'
++ sudo ln -f /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
++ stat -c '%n size=%s mode=%a owner=%U:%G mtime=%Y inode=%i links=%h' /usr/lib/python3.13/site-packages/qubes/tarwriter.py /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py size=6924 mode=644 owner=root:root mtime=1792195200 inode=972848 links=1
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=2
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=2
++ sha256sum /usr/lib/python3.13/site-packages/qubes/tarwriter.py /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+d47c52aad5dfdbaab8af66a34d95689f7d9f3d94248464e79e6313b05e59fd62  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
++ rpm -V qubes-core-dom0
++ grep tarwriter
++ echo 'rpm-V-tarwriter grep rc=1 (1: no line, the files match the package)'
+rpm-V-tarwriter grep rc=1 (1: no line, the files match the package)
++ : lab rule: shut down and remove the throwaway qube
++ qvm-shutdown --wait perf2b2-tw-live-test
++ qvm-remove --force perf2b2-tw-live-test
++ : extra, read-back
++ qvm-ls --raw-list
++ grep -c perf2b2
+0
++ sudo lvs --noheadings -o lv_name qubes_dom0
++ grep -c perf2b2
+0
++ ls -la /etc/qubes/backup/
+total 8
+drwxrwx--- 2 root qubes 4096 Dec  9 13:44 .
+drwxr-xr-x 7 root root  4096 Dec  3 00:41 ..
++ ls -A /var/tmp
+connect_udp-tests
+openssh-server-9.9p1-4.fc41.x86_64.rpm
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-dbus-broker.service-xGrk1x
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-polkit.service-jbRpkn
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-rtkit-daemon.service-A8YZTi
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-systemd-hostnamed.service-IZUb61
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-systemd-logind.service-EwpMpc
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-upower.service-Z1HOMV
+udp703-r24
+udp703-r26
+udp703-r27
+udp703-small
++ : end s6
++ date -u +%FT%T.%3NZ
+2026-12-09T13:46:51.970Z

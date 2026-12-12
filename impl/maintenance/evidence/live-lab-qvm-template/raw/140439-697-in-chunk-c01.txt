@@ -1,0 +1,17 @@
+### host_utc_start=2026-12-09T14:04:39.698Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac in-chunk-c01
+cat >> /tmp/perf2b2-ac/dom0-in.b64 <<'B64EOF'
+We7tcLTBHh9crn5S1UKiLEyB8Co8t3ySrK8uWGYyZMh5qMzVkgswwMXPTYyP8MNGIVtoOy4L13cN
+i6XkxLmXwYVnxw7LWPpoWahXvpTkAS5k4qH4A4HMH7fgwqLX4ODTFoTWJ3YNDn+Mm/h+C5nkRACZ
+sgt57/0TCGPqwdhGM8ER/l0Uizilnp6hFGuj1pQfl5vfgwpaM26/xARV0fv6gdbTDzoZKfgM+YFV
+IrvpFCqb8zd9XlXwZQHPf/Vrn/9av1M6/5Xq++97gVuf/yoRL9YYHUB6keYA2XsIfmrH09nC+4dv
+NhHI1/q/nwpseNlTpQhVirA9RUj48heL4sWa8LnnwkIBnTq0PDcpyVP5jvk7eX7PvZr4fKAh9pBF
+ppxY9iid18gb9HzqPp+w2KHfuaEv2KN+kZX6VKzZjdEEP3PbWeuwVbJTQQUVVFBBBRVUUEEFFVRQ
+QQUVVFBBBRX8XeG/YHQxaQBQAAA=
+B64EOF
+wc -l /tmp/perf2b2-ac/dom0-in.b64
+### output:
+46 /tmp/perf2b2-ac/dom0-in.b64
+
+### rc=0 host_utc_end=2026-12-09T14:04:42.039Z

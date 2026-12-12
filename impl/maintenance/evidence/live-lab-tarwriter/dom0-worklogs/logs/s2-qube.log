@@ -1,0 +1,68 @@
++ : begin s2
++ date -u +%FT%T.%3NZ
+2026-12-09T13:39:20.587Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ qvm-create --class AppVM --label red perf2b2-tw-live-test
++ : extra, not in the request: longer qrexec start timeout for this throwaway qube only, the nested lab starts qubes slowly
++ qvm-prefs perf2b2-tw-live-test qrexec_timeout 600
++ qvm-run --pass-io perf2b2-tw-live-test 'head -c 200M /dev/urandom > /home/user/rand && sync'
++ echo 'write rc=0'
+write rc=0
++ : extra, not in the request: show the written file
++ qvm-run --pass-io perf2b2-tw-live-test 'ls -l /home/user/rand; df -h /rw'
+-rw-r--r--. 1 user user 209715200 Dec  9 13:39 /home/user/rand
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/xvdb       2.0G  201M  1.7G  11% /rw
++ qvm-shutdown --wait perf2b2-tw-live-test
+++ qvm-volume info perf2b2-tw-live-test:private pool
++ P=vm-pool
++ qvm-pool info vm-pool
+name                vm-pool
+driver              lvm_thin
+ephemeral_volatile  False
+revisions_to_keep   2
+size                91591016448
+thin_pool           vm-pool
+usage               23090095246
+volume_group        qubes_dom0
+++ qvm-pool info vm-pool
+++ awk '$1=="driver"{print $2}'
++ D=lvm_thin
++ echo driver=lvm_thin
+driver=lvm_thin
++ '[' lvm_thin = lvm_thin ']'
+++ qvm-pool info vm-pool
+++ awk '$1=="volume_group"{print $2}'
++ VG=qubes_dom0
++ sudo lvchange -ay qubes_dom0/vm-perf2b2-tw-live-test-private
++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ echo V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
+V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ : extra, not in the request: keep V for the later steps, show the volume and the qube state
++ echo V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ qvm-volume info perf2b2-tw-live-test:private
+pool               vm-pool
+vid                qubes_dom0/vm-perf2b2-tw-live-test-private
+rw                 True
+source             
+save_on_stop       True
+snap_on_start      False
+size               2147483648
+usage              312888367
+revisions_to_keep  2
+ephemeral          False
+is_outdated        False
+List of available revisions (for revert):
+  1796823601-back
++ sudo lvs -o lv_name,lv_size,data_percent,lv_attr qubes_dom0
++ grep -e LV -e perf2b2
+  LV                                               LSize  Data%  Attr      
+  vm-perf2b2-tw-live-test-private                   2.00g 14.57  Vwi-a-tz--
+  vm-perf2b2-tw-live-test-private-1796823601-back   2.00g 0.00   Vwi-a-tz--
++ qvm-ls --raw-data --fields NAME,STATE perf2b2-tw-live-test
+perf2b2-tw-live-test|Halted
++ : end s2
++ date -u +%FT%T.%3NZ
+2026-12-09T13:40:03.953Z

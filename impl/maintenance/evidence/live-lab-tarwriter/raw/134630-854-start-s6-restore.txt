@@ -1,0 +1,9 @@
+### host_utc_start=2026-12-09T13:46:30.855Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setsid -f setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user LOGNAME=user PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin LANG=C.UTF-8 bash -c 'cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s6-restore.start; bash -x ./s6-restore.sh > logs/s6-restore.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s6-restore.rc; }' </dev/null >/dev/null 2>&1; sleep 1; cat /home/user/tw-live/logs/s6-restore.start; pgrep -u user -af "s6-restore.sh" | head -3
+### output:
+start=2026-12-09T13:46:33.229Z
+80845 bash -c cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s6-restore.start; bash -x ./s6-restore.sh > logs/s6-restore.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s6-restore.rc; }
+80850 bash -x ./s6-restore.sh
+
+### rc=0 host_utc_end=2026-12-09T13:46:34.840Z

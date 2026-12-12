@@ -1,0 +1,27 @@
+== W2-patched start 2026-12-09T14:25:39Z as user
+RPM=/var/tmp/qvmt-dl/qubes-template-debian-13-minimal-0:4.3.0-202607181310.rpm
+Installing template 'perf2b2-ac-d13min'...
+perf2b2-ac-d13min: Importing data
+
+real	1m21.085s
+user	0m36.184s
+sys	1m34.464s
+install exit 0
+== calls.log: 2 lines
+rpm2archive -n -
+rpm2archive -n -
+== root volume
+pool=vm-pool vid=qubes_dom0/vm-perf2b2-ac-d13min-root size=21474836480
+lrwxrwxrwx 1 root root 8 Dec  9 14:26 /dev/qubes_dom0/vm-perf2b2-ac-d13min-root -> ../dm-75
+21474836480
+== digest start 2026-12-09T14:27:00Z
+3bd59fca54f29a282340e5e8e24642291f14822aada2c8ac500c29f17a03c4b4  -
+== digest end 2026-12-09T14:27:20Z
+== start and print the Debian version
+2026-12-09 14:27:22.850 qrexec-client[159650]: qrexec-daemon-common.c:268:connect_unix_socket: connect /var/run/qubes/qrexec.perf2b2-ac-d13min: No such file or directory
+start+run rc=125
+qvm-shutdown: error: Failed to shut down: perf2b2-ac-d13min
+shutdown rc=1
+NAME               STATE    CLASS       LABEL  TEMPLATE  NETVM
+perf2b2-ac-d13min  Running  TemplateVM  black  -         -
+== W2-patched end 2026-12-09T14:28:23Z

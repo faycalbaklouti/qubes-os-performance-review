@@ -1,0 +1,27 @@
+### host_utc_start=2026-12-09T14:35:01.936Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac w1r-result
+cat /tmp/perf2b2-ac/w1r.done; tr '\r' '\n' < /tmp/perf2b2-ac/w1r.log | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | grep -v '^ *$'
+### output:
+STEPRC=0
+== W1-stock start 2026-12-09T14:32:32Z as user
+RPM=/var/tmp/qvmt-dl/qubes-template-debian-13-minimal-0:4.3.0-202607181310.rpm
+Installing template 'perf2b2-ac-d13min'...
+perf2b2-ac-d13min: Importing data
+real	1m38.017s
+user	1m19.315s
+sys	1m33.376s
+install exit 0
+== calls.log: 2 lines
+rpm2archive -
+rpm2archive -
+== root volume
+pool=vm-pool vid=qubes_dom0/vm-perf2b2-ac-d13min-root size=21474836480
+lrwxrwxrwx 1 root root 8 Dec  9 14:34 /dev/qubes_dom0/vm-perf2b2-ac-d13min-root -> ../dm-75
+21474836480
+== digest start 2026-12-09T14:34:11Z
+3bd59fca54f29a282340e5e8e24642291f14822aada2c8ac500c29f17a03c4b4  -
+== digest end 2026-12-09T14:34:30Z
+== W1-stock end 2026-12-09T14:34:30Z
+
+### rc=0 host_utc_end=2026-12-09T14:35:04.283Z

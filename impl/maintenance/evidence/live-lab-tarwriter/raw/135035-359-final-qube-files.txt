@@ -1,0 +1,11 @@
+### host_utc_start=2026-12-09T13:50:35.360Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; date -u +%FT%T.%3NZ; ls -d /var/lib/qubes/appvms/perf2b2-tw-live-test 2>&1; echo "appmenu dirs: $(ls -A /home/user/.local/share/qubes-appmenus/ 2>/dev/null | grep -c perf2b2)"; echo "desktop files: $(ls -A /home/user/.local/share/applications/ 2>/dev/null | grep -c perf2b2)"; echo "qubes.xml mentions: $(grep -c perf2b2 /var/lib/qubes/qubes.xml)"
+### output:
+2026-12-09T13:50:37.700Z
+ls: cannot access '/var/lib/qubes/appvms/perf2b2-tw-live-test': No such file or directory
+appmenu dirs: 0
+desktop files: 0
+qubes.xml mentions: 0
+
+### rc=0 host_utc_end=2026-12-09T13:50:37.728Z

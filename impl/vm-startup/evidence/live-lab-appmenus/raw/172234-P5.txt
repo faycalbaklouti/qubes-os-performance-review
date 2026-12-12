@@ -1,0 +1,32 @@
+### host_utc_start=2026-12-09T17:22:34.070Z timeout=180 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 P5 leftovers-scan
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ
+find /var/lib/qubes /etc/qubes /usr/lib/python3.13/site-packages/qubesappmenusext /home/user/.local/share/qubes-appmenus /home/user/.config/menus -xdev -maxdepth 2 -newermt @1796836639 -printf '%TT %y %s [%p]\n' 2>/dev/null | sort | head -n 30
+echo "-- qubesd tracebacks from T1 to now: $(journalctl --no-pager -u qubesd --since @1796836836 -o cat | command grep -c Traceback)"
+echo "-- perf2b2 menu files of other nodes (left alone)"; command ls -1 /home/user/.config/menus/applications-merged/ | command grep --color=never perf2b2
+qvm-ls --raw-data --fields NAME < /dev/null | wc -l
+date -u +%FT%T.%3NZ
+### output:
+2026-12-09T17:22:36.411Z
+17:18:56.7539944760 d 4096 [/usr/lib/python3.13/site-packages/qubesappmenusext]
+17:20:31.7119954260 d 4096 [/home/user/.local/share/qubes-appmenus]
+17:20:31.9039954280 d 4096 [/var/lib/qubes/appvms]
+17:20:33.8159954470 f 60384 [/var/lib/qubes/qubes.xml]
+17:20:33.8859954480 d 4096 [/var/lib/qubes]
+17:21:52.4069962330 d 4096 [/usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__]
+17:21:52.8359962380 d 36864 [/home/user/.config/menus/applications-merged]
+-- qubesd tracebacks from T1 to now: 0
+-- perf2b2 menu files of other nodes (left alone)
+user-qubes-vm-directory_perf2b2_dagentidle.menu
+user-qubes-vm-directory_perf2b2_dqm_d1.menu
+user-qubes-vm-directory_perf2b2_dqm_d2.menu
+user-qubes-vm-directory_perf2b2_dqm_d3.menu
+user-qubes-vm-directory_perf2b2_dqm_d4.menu
+user-qubes-vm-directory_perf2b2_dqm_d5.menu
+user-qubes-vm-directory_perf2b2_dtw_dlive_dtest.menu
+20
+2026-12-09T17:22:36.722Z
+
+### rc=0 host_utc_end=2026-12-09T17:22:36.773Z

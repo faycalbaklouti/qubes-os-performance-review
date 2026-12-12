@@ -1,0 +1,35 @@
+### host_utc_start=2026-12-09T16:32:58.629Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle diag-b4-stock-124
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+S="2026-12-09 16:29:50"; U="2026-12-09 16:31:12"
+echo "policy lines GetDate allowed in B4 period: $(journalctl --no-pager -u qubes-qrexec-policy-daemon --since "$S" --until "$U" | command grep -c 'qubes.GetDate+: perf2b2-agentidle -> @default: allowed to dom0')"
+journalctl --no-pager -u qubes-qrexec-policy-daemon --since "$S" --until "$U" | command grep -v 'qubes.GetDate+: perf2b2-agentidle -> @default: allowed to dom0' | tail -5
+echo "--- qrexec daemon log for the qube (lines, tail):"; wc -l < /var/log/qubes/qrexec.perf2b2-agentidle.log; tail -15 /var/log/qubes/qrexec.perf2b2-agentidle.log
+echo "--- dom0 journal qrexec/vchan lines in the B4 period (not policy-daemon):"; journalctl --no-pager -o short-iso-precise --since "$S" --until "$U" | command grep -iE "qrexec|vchan" | command grep -v "qrexec-policy-daemon" | tail -15
+echo "--- per-second rate of allowed decisions (first/last):"; journalctl --no-pager -o short-iso -u qubes-qrexec-policy-daemon --since "$S" --until "$U" | command grep 'GetDate+: perf2b2' | awk '{print $1}' | uniq -c | awk '{print $2, $1}' | sed -n '1p;$p'
+### output:
+policy lines GetDate allowed in B4 period: 201
+Dec 09 16:29:54 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: perf2b2-agentidle -> @default: allowed to dom0
+Dec 09 16:29:55 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: sys-net -> @default: allowed to dom0
+Dec 09 16:30:40 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: perf2b2-agentidle -> @default: allowed to dom0
+Dec 09 16:30:42 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: sys-net -> @default: allowed to dom0
+--- qrexec daemon log for the qube (lines, tail):
+7
+2026-12-09 16:15:50.902 qrexec-daemon[622095]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:15:50.902 qrexec-daemon[622095]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:15:50.903 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET12 exited with code 125, but the response (allow) was already sent
+gnttab: error: mmap failed: Invalid argument
+2026-12-09 16:30:39.451 qrexec-daemon[724928]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:30:39.451 qrexec-daemon[724928]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:30:39.452 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET16 exited with code 125, but the response (allow) was already sent
+--- dom0 journal qrexec/vchan lines in the B4 period (not policy-daemon):
+--- per-second rate of allowed decisions (first/last):
+2026-12-09T16:29:54+00:00 1
+2026-12-09T16:31:01+00:00 3
+
+### rc=0 host_utc_end=2026-12-09T16:33:01.116Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

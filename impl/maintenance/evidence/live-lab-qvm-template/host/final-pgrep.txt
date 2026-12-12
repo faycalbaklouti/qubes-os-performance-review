@@ -1,0 +1,2 @@
+### host_utc=2026-12-09T14:36:45.946Z
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qubes-4.3.2.qcow2,format=qcow2,if=none,id=hd0,cache=writeback -device scsi-hd,bus=scsi0.0,drive=hd0,bootindex=1 -netdev user,id=net0 -device e1000e,netdev=net0 -device virtio-serial-pci -chardev socket,i

@@ -1,0 +1,74 @@
+### host_utc_start=2026-12-09T16:41:18.418Z timeout=150 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle diag-b4-patched-124
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+S="2026-12-09 16:36:40"; U="2026-12-09 16:38:46"
+echo "policy GetDate allowed decisions in period: $(journalctl --no-pager -u qubes-qrexec-policy-daemon --since "$S" --until "$U" | command grep -c 'qubes.GetDate+: perf2b2-agentidle -> @default: allowed to dom0')"
+echo "--- dom0 qrexec daemon log for the qube, all lines after 16:31:"; awk '$2 >= "16:31:00"' /var/log/qubes/qrexec.perf2b2-agentidle.log | cut -c1-220 | tail -40
+echo "--- non-timestamped lines (e.g. gnttab) in the whole log:"; command grep -vn '^2026-' /var/log/qubes/qrexec.perf2b2-agentidle.log | tail -10
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'echo "--- qube agent journal 16:36:40-16:38:46 (non-executed lines):"; journalctl --no-pager -o short-iso-precise --since "2026-12-09 16:36:40" --until "2026-12-09 16:38:46" -u qubes-qrexec-agent | grep -vE "executed:|exited with 0" | tail -20; echo "--- qrexec-client-vm / agent processes now:"; ps -eo pid,ppid,etimes,stat,wchan:30,args | grep -E "[q]rexec" | cut -c1-160' </dev/null
+### output:
+policy GetDate allowed decisions in period: 201
+--- dom0 qrexec daemon log for the qube, all lines after 16:31:
+2026-12-09 16:33:32.327 qrexec-daemon[725131]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-09 16:33:32.350 qrexec-daemon[657032]: qrexec-daemon-common.c:409:wait_for_session_maybe: wait-for-session exited with status 256
+2026-12-09 16:33:32.355 qrexec-daemon[657032]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:33:32.355 qrexec-daemon[657032]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-09 16:33:32.410 qrexec-daemon[562969]: qrexec-daemon.c:1659:handle_agent_restart: qrexec-agent has reconnected
+2026-12-09 16:36:42.749 qrexec-daemon[773160]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:36:42.749 qrexec-daemon[773160]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:36:42.750 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET13 exited with code 125, but the response (allow) was already sent
+2026-12-09 16:37:13.685 qrexec-daemon[777118]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:37:13.685 qrexec-daemon[777118]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:37:13.686 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET14 exited with code 125, but the response (allow) was already sent
+2026-12-09 16:37:14.061 qrexec-daemon[777190]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:37:14.061 qrexec-daemon[777190]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:37:14.062 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET19 exited with code 125, but the response (allow) was already sent
+2026-12-09 16:37:35.395 qrexec-daemon[780305]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:37:35.395 qrexec-daemon[780305]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:37:35.396 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET12 exited with code 125, but the response (allow) was already sent
+2026-12-09 16:37:43.836 qrexec-daemon[781562]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:37:43.836 qrexec-daemon[781562]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:37:43.837 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET14 exited with code 125, but the response (allow) was already sent
+gnttab: error: mmap failed: Invalid argument
+2026-12-09 16:37:43.972 qrexec-daemon[781582]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:37:43.972 qrexec-daemon[781582]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:37:43.973 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET19 exited with code 125, but the response (allow) was already sent
+gnttab: error: mmap failed: Invalid argument
+2026-12-09 16:38:05.613 qrexec-daemon[784730]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:38:05.613 qrexec-daemon[784730]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:38:05.614 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET12 exited with code 125, but the response (allow) was already sent
+2026-12-09 16:38:13.877 qrexec-daemon[785909]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:38:13.878 qrexec-daemon[785909]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:38:13.878 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET14 exited with code 125, but the response (allow) was already sent
+2026-12-09 16:38:14.102 qrexec-daemon[785940]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:38:14.102 qrexec-daemon[785940]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:38:14.103 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET19 exited with code 125, but the response (allow) was already sent
+--- non-timestamped lines (e.g. gnttab) in the whole log:
+22:
+23:thread 'main' (747808) panicked at src/bin/notification-proxy-server.rs:24:6:
+24:Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+25:note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+29:
+30:thread 'main' (747824) panicked at src/bin/notification-proxy-server.rs:24:6:
+31:Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+32:note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+49:gnttab: error: mmap failed: Invalid argument
+53:gnttab: error: mmap failed: Invalid argument
+--- qube agent journal 16:36:40-16:38:46 (non-executed lines):
+--- qrexec-client-vm / agent processes now:
+  13122       1     469 Ss   poll_schedule_timeout.constpro /usr/lib/qubes/qrexec-agent
+  21411   13122       0 S    poll_schedule_timeout.constpro /usr/lib/qubes/qrexec-agent
+  21413   21411       0 S    do_wait                        /usr/lib/qubes/qrexec-agent
+
+### rc=0 host_utc_end=2026-12-09T16:41:21.857Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

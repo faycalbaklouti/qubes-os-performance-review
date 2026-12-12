@@ -1,0 +1,30 @@
+### host_utc_start=2026-12-09T17:13:09.401Z timeout=420 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 F1 freshness-current
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ
+echo "-- dom0 features before"; qvm-features dom0 < /dev/null
+echo "-- qubes-dom0-update --check-only"; timeout 300 qubes-dom0-update --check-only < /dev/null 2>&1 | tail -n 15; echo "check rc=${PIPESTATUS[0]}"
+date -u +%FT%T.%3NZ
+### output:
+2026-12-09T17:13:11.710Z
+-- dom0 features before
+preload-dispvm-threshold  1500
+preload-dispvm-max        1
+updates-available         
+last-update               2026-12-09 12:36:11
+last-updates-check        2026-12-09 03:25:14
+-- qubes-dom0-update --check-only
+Using sys-net as UpdateVM for Dom0
+Checking for dom0 updates...
+[0;31mUpdating and loading repositories:
+ Fedora 41 - x86_64 - Updates           100% |   4.8 KiB/s |   3.2 KiB |  00m01s
+ Qubes Host Repository (updates)        100% |   4.8 KiB/s |   3.2 KiB |  00m01s
+ Fedora 41 - x86_64                     100% |   4.8 KiB/s |   3.3 KiB |  00m01s
+Repositories loaded.
+No new updates available
+[0mNo dom0 updates available
+check rc=0
+2026-12-09T17:14:26.996Z
+
+### rc=0 host_utc_end=2026-12-09T17:14:27.036Z

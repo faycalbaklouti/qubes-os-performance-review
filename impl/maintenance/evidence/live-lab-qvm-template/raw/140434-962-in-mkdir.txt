@@ -1,0 +1,8 @@
+### host_utc_start=2026-12-09T14:04:34.966Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac in-mkdir
+install -d -o user -g user -m 0755 /tmp/perf2b2-ac && command rm -f /tmp/perf2b2-ac/dom0-in.b64 && command ls -ld --color=never /tmp/perf2b2-ac
+### output:
+drwxr-xr-x 2 user user 40 Dec  9 14:04 /tmp/perf2b2-ac
+
+### rc=0 host_utc_end=2026-12-09T14:04:37.319Z

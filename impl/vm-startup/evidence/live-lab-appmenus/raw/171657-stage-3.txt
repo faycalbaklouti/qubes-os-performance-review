@@ -1,0 +1,21 @@
+### host_utc_start=2026-12-09T17:16:57.855Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 stage-3
+cd /tmp/perf2b2-appmenus-lab2 && S=$(sha256sum < in.tgz | cut -d' ' -f1) && echo "in.tgz $S" && [ "$S" = 8b46bc1b5024214fd3bb7ad42176410fe6ccad921fedc985c3ac4227ba1327f6 ] && echo "TGZ_OK" || echo "TGZ_MISMATCH"
+if [ -e /home/user/appmenus-live ]; then echo "STOP: /home/user/appmenus-live exists"; else mkdir /home/user/appmenus-live && tar -xzf /tmp/perf2b2-appmenus-lab2/in.tgz -C /home/user/appmenus-live --no-same-owner && chown -R user:user /home/user/appmenus-live && echo "extracted"; fi
+cd /home/user/appmenus-live && command ls -la && sha256sum live-check.sh live-check-perf2b2.sh qubesappmenusext-__init__.py.r1-release4.3
+### output:
+in.tgz 8b46bc1b5024214fd3bb7ad42176410fe6ccad921fedc985c3ac4227ba1327f6
+TGZ_OK
+extracted
+total 28
+drwxr-xr-x  2 user user  4096 Dec  9 17:17 .
+drwx------ 16 user user  4096 Dec  9 17:17 ..
+-rw-rw-r--  1 user user  3569 Dec  9 17:11 live-check-perf2b2.sh
+-rw-r--r--  1 user user  3561 Dec  9 11:45 live-check.sh
+-rw-rw-r--  1 user user 11510 Dec  9 16:38 qubesappmenusext-__init__.py.r1-release4.3
+fad50631f4cbf3a47ea0f833b4fa0ec7124c4789bab15fee8cc6518ed52733ce  live-check.sh
+52a9bf7220282df39197a0544d90c78cd7f4ba2687fc6782591bfd580fcb6ac0  live-check-perf2b2.sh
+8c395e4c2157956c732d1db88c500c7a7b4d556fad6a0187a2f8a11f8d50d2cc  qubesappmenusext-__init__.py.r1-release4.3
+
+### rc=0 host_utc_end=2026-12-09T17:17:00.310Z

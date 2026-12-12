@@ -1,0 +1,56 @@
+### host_utc_start=2026-12-09T17:21:49.972Z timeout=300 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 P3 restore
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ; . /tmp/perf2b2-appmenus-lab2/window.env; echo "T0=$T0 T1=$T1"
+D=/usr/lib/python3.13/site-packages/qubesappmenusext
+S=$(sha256sum < $D/__init__.py | cut -d' ' -f1); echo "ext sha256 $S"; [ "$S" = 43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5 ] && echo "EXT_IS_STOCK yes" || echo "EXT_IS_STOCK NO"
+echo "-- pyc before"; stat -c '%i %h %s %Y %n' $D/__pycache__/*; sha256sum $D/__pycache__/*
+O1=$(sha256sum < $D/__pycache__/__init__.cpython-313.opt-1.pyc | cut -d' ' -f1); echo "opt-1 pyc $O1"
+if [ "$O1" = c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6 ]; then ln -f $D/__pycache__/__init__.cpython-313.opt-1.pyc $D/__pycache__/__init__.cpython-313.pyc; echo "ln rc=$?"; else echo "opt-1 pyc not stock: no relink"; fi
+echo "-- pyc after"; stat -c '%i %h %s %Y %n' $D/__pycache__/*; sha256sum $D/__pycache__/*
+rpm -V qubes-desktop-linux-common; echo "rpmV rc=$?"
+N=$(command grep --color=never -oE 'disposable disp[0-9]+' /home/user/appmenus-live/live-check.out | awk '{print $2}' | tr '\n' ' '); echo "my disposables: $N"
+P=perf2b2-am-ctl; for q in $N; do P="$P|$q"; done; echo "name pattern: $P"
+for q in $N perf2b2-am-ctl-stock perf2b2-am-ctl-patched; do for f in /var/log/qubes/*.$q.log /var/log/xen/console/guest-$q.log /var/log/libvirt/libxl/$q.log; do [ -e "$f" ] || continue; b=$(stat -c %W "$f"); if [ "$b" -ge "$T0" ]; then command rm -f "$f" && echo "removed $f (born $b)"; else echo "kept pre-existing $f (born $b)"; fi; done; done
+for f in /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dam_dctl_d*.menu; do [ -e "$f" ] || continue; b=$(stat -c %W "$f"); if [ "$b" -ge "$T0" ]; then command rm -f "$f" && echo "removed $f (born $b)"; else echo "kept pre-existing $f (born $b)"; fi; done
+command rm -f /root/qubesappmenusext-__init__.py.stock; echo "backup rm rc=$?"
+command rm -rf /home/user/appmenus-live /tmp/perf2b2-appmenus-lab2; echo "workdirs rm rc=$?"
+command ls -la /root/qubesappmenusext-__init__.py.stock /home/user/appmenus-live /tmp/perf2b2-appmenus-lab2 2>&1
+### output:
+2026-12-09T17:21:52.341Z
+T0=1796836639 T1=1796836836
+ext sha256 43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5
+EXT_IS_STOCK yes
+-- pyc before
+1088940 1 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+1103238 1 17779 1796836834 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+e8ebb639b9feb8ed7d8e18b5848e5ca1d599d6b7a89c25f703b43644c8c8dfe0  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+opt-1 pyc c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6
+ln rc=0
+-- pyc after
+1088940 2 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+1088940 2 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+rpmV rc=0
+my disposables: disp8276 disp4664 
+name pattern: perf2b2-am-ctl|disp8276|disp4664
+removed /var/log/qubes/qrexec.disp8276.log (born 1796836646)
+removed /var/log/qubes/qubesdb.disp8276.log (born 1796836646)
+removed /var/log/xen/console/guest-disp8276.log (born 1796836645)
+removed /var/log/libvirt/libxl/disp8276.log (born 1796836645)
+removed /var/log/qubes/qrexec.disp4664.log (born 1796836742)
+removed /var/log/qubes/qubesdb.disp4664.log (born 1796836741)
+removed /var/log/xen/console/guest-disp4664.log (born 1796836741)
+removed /var/log/libvirt/libxl/disp4664.log (born 1796836741)
+removed /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dam_dctl_dpatched.menu (born 1796836813)
+removed /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dam_dctl_dstock.menu (born 1796836723)
+backup rm rc=0
+workdirs rm rc=0
+ls: cannot access '/root/qubesappmenusext-__init__.py.stock': No such file or directory
+ls: cannot access '/home/user/appmenus-live': No such file or directory
+ls: cannot access '/tmp/perf2b2-appmenus-lab2': No such file or directory
+
+### rc=2 host_utc_end=2026-12-09T17:21:52.987Z

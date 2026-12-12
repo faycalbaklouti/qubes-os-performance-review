@@ -1,0 +1,33 @@
+### host_utc_start=2026-12-09T16:45:44.756Z timeout=330 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle sigterm-patched
+Q=perf2b2-agentidle
+timeout 250 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "old MainPID=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16)"; sleep 5; grep -E "^(State|SigBlk|SigCgt)" /proc/$p/status; echo "idle wchan=$(cat /proc/$p/wchan) syscall=$(cut -d" " -f1-4 /proc/$p/syscall)"; s=$(date +%s.%N); systemctl restart qubes-qrexec-agent; rc=$?; e=$(date +%s.%N); echo "restart rc=$rc secs=$(awk -v s=$s -v e=$e "BEGIN{printf \"%.3f\", e-s}")"; if test -d /proc/$p; then echo "old pid $p STILL EXISTS"; else echo "old pid $p gone"; fi; q=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "new MainPID=$q exe_sha256=$(sha256sum /proc/$q/exe | cut -c1-16)"; journalctl --no-pager -o short-iso-precise -u qubes-qrexec-agent --since @${s%.*} | grep -vE "left-over|usually indicates" | tail -10' </dev/null; echo "qvm-run rc=$?"
+sleep 3
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'echo ok-after-sigterm-restart' </dev/null; echo "echo rc=$?"
+### output:
+old MainPID=13122 exe_sha256=251ba3fa7c4e3f19
+State:	S (sleeping)
+SigBlk:	0000000000000000
+SigCgt:	0000000000014000
+idle wchan=poll_schedule_timeout.constprop.0 syscall=271 0x7ffd3b53b350 0x2 0x0
+restart rc=0 secs=0.396
+old pid 13122 gone
+new MainPID=21553 exe_sha256=251ba3fa7c4e3f19
+2026-12-09T16:45:53.243670+00:00 perf2b2-agentidle systemd[1]: Stopping qubes-qrexec-agent.service - Qubes remote exec agent...
+2026-12-09T16:45:53.247532+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: Deactivated successfully.
+2026-12-09T16:45:53.248282+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: Unit process 21507 (qrexec-agent) remains running after unit stopped.
+2026-12-09T16:45:53.248314+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: Unit process 21510 (logger) remains running after unit stopped.
+2026-12-09T16:45:53.248503+00:00 perf2b2-agentidle systemd[1]: Stopped qubes-qrexec-agent.service - Qubes remote exec agent.
+2026-12-09T16:45:53.248675+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: Consumed 14.379s CPU time over 12min 21.042s wall clock time, 41.1M memory peak.
+2026-12-09T16:45:53.265525+00:00 perf2b2-agentidle systemd[1]: Starting qubes-qrexec-agent.service - Qubes remote exec agent...
+2026-12-09T16:45:53.386644+00:00 perf2b2-agentidle systemd[1]: Started qubes-qrexec-agent.service - Qubes remote exec agent.
+qvm-run rc=0
+ok-after-sigterm-restart
+echo rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:45:57.555Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

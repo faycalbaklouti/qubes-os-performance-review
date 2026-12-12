@@ -1,0 +1,120 @@
+### host_utc_start=2026-12-09T13:32:27.339Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; Q=/usr/lib/python3.13/site-packages/qubesadmin
+echo "== qvm_backup.py 180-240"; sed -n '180,240p' $Q/tools/qvm_backup.py
+echo "== qvm_backup_restore.py 30-45, 286-330"; sed -n '30,45p;286,330p' $Q/tools/qvm_backup_restore.py
+### output:
+== qvm_backup.py 180-240
+    except QubesException as err:
+        print('\nBackup preparation error: {}'.format(err), file=sys.stderr)
+        if not isinstance(err, QubesDaemonAccessError):
+            return 1
+        print('Skipping error as summary is not required to execute backup')
+
+    if not args.yes:
+        if input("Do you want to proceed? [y/N] ").upper() != "Y":
+            if args.profile is None and not args.save_profile:
+                os.unlink(profile_path)
+            return 0
+
+    if args.profile is None:
+        if args.passphrase_file is not None:
+            if args.passphrase_file == '-':
+                passphrase = sys.stdin.readline().rstrip()
+            else:
+                with open(args.passphrase_file, encoding='utf-8') as pass_f:
+                    passphrase = pass_f.readline().rstrip()
+        else:
+            prompt = ("Please enter the passphrase that will be used to "
+                      "encrypt and verify the backup: ")
+            passphrase = getpass.getpass(prompt)
+
+            if getpass.getpass("Enter again for verification: ") != passphrase:
+                parser.error_runtime("Passphrase mismatch!")
+
+        with open(profile_path, 'w', encoding='utf-8') as f_profile:
+            write_backup_profile(f_profile, args, passphrase)
+
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if have_events:
+        # pylint: disable=no-member
+        events_dispatcher = qubesadmin.events.EventsDispatcher(args.app)
+        events_dispatcher.add_handler('backup-progress',
+            functools.partial(print_progress, profile_name))
+        events_task = asyncio.ensure_future(
+            events_dispatcher.listen_for_events())
+    loop.add_signal_handler(signal.SIGINT,
+        args.app.qubesd_call, 'dom0', 'admin.backup.Cancel', profile_name)
+    try:
+        loop.run_until_complete(loop.run_in_executor(None,
+            args.app.qubesd_call, 'dom0', 'admin.backup.Execute', profile_name))
+    except QubesException as err:
+        print('\nBackup error: {}'.format(err), file=sys.stderr)
+        return 1
+    finally:
+        if have_events:
+            events_task.cancel()
+            try:
+                loop.run_until_complete(events_task)
+            except asyncio.CancelledError:
+                pass
+        loop.close()
+        if args.profile is None and not args.save_profile:
+            os.unlink(profile_path)
+        print('\n')
+    return 0
+
+if __name__ == '__main__':
+== qvm_backup_restore.py 30-45, 286-330
+import qubesadmin.tools
+import qubesadmin.utils
+
+parser = qubesadmin.tools.QubesArgumentParser()
+
+# WARNING:
+# When adding options, update/verify also
+# qubeadmin.restore.dispvm.RestoreInDisposableVM.arguments
+#
+parser.add_argument("--verify-only", action="store_true",
+    dest="verify_only", default=False,
+    help="Verify backup integrity without restoring any "
+         "data")
+
+parser.add_argument("--skip-broken", action="store_true", dest="skip_broken",
+    default=False,
+    backup.options.verify_only = args.verify_only
+
+    restore_info = None
+    try:
+        restore_info = backup.get_restore_info()
+    except qubesadmin.exc.QubesException as e:
+        parser.error_runtime(str(e))
+
+    if args.vms:
+        # use original name here, not renamed
+        backup.options.exclude += [vm_info.vm.name
+            for vm_info in restore_info.values()
+            if vm_info.vm.name not in args.vms]
+        restore_info = backup.restore_info_verify(restore_info)
+
+    print(backup.get_restore_summary(restore_info))
+
+    try:
+        handle_broken(args.app, args, restore_info)
+    except qubesadmin.exc.QubesException as e:
+        parser.error_runtime(str(e))
+
+    if args.pass_file is None:
+        if input("Do you want to proceed? [y/N] ").upper() != "Y":
+            sys.exit(0)
+
+    try:
+        backup.restore_do(restore_info)
+    except qubesadmin.exc.QubesException as e:
+        parser.error_runtime(str(e))
+
+if __name__ == '__main__':
+    main()
+
+### rc=0 host_utc_end=2026-12-09T13:32:29.693Z

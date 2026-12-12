@@ -1,0 +1,27 @@
+### host_utc_start=2026-12-09T13:37:38.095Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; cd /home/user/tw-live && base64 -d in.b64 > in.tgz && sha256sum in.tgz && tar --no-same-owner -xzf in.tgz && chown -R user:user /home/user/tw-live && sha256sum ./*.sh ./*.diff && ls -la
+### output:
+2dc20da82d97aa7f65e15391316b4ff8e3e521e33fcfc176d97b3f15b5201614  in.tgz
+2282502f91cfcecf1ff1256647f4b36fb3ccdcb4c386f4186c4db6817fc1f13d  ./s1-prep.sh
+3d5c9304899b750d0fdcd9bc8a6d4918c614e306c13550c681092b5d3d0cd6a7  ./s2-qube.sh
+0846b934731a29adb7d8e8147afec5a8d7a6cd4bef6a82e20c97f014582bfd07  ./s3-check1.sh
+41a68c2155e08f6bd0173b905388a89305881b33930bb9114efefe419075d7ad  ./s4-control.sh
+a097b0a312c09d03e49e5f41cfb6f4f9f596b5db5953d7dd3fe386a3b4504954  ./s5-check2.sh
+ec6a76d395a578c57b7563acff02843e9c5a9c01105dbff3144113f58712736d  ./s6-restore.sh
+9eaea1791c8943d53f503707b8c8d7a2f0820030c8519b022152f593e165f583  ./tarwriter-fastzero.diff
+total 52
+drwxr-xr-x  3 user user 4096 Dec  9 13:37 [0m[01;34m.[0m
+drwx------ 15 user user 4096 Dec  9 13:37 [01;34m..[0m
+-rw-r--r--  1 user user 4860 Dec  9 13:37 in.b64
+-rw-r--r--  1 user user 3595 Dec  9 13:37 [01;31min.tgz[0m
+drwxr-xr-x  2 user user 4096 Dec  9 13:37 [01;34mlogs[0m
+-rw-r--r--  1 user user 1033 Dec  9  2025 s1-prep.sh
+-rw-r--r--  1 user user 1594 Dec  9  2025 s2-qube.sh
+-rw-r--r--  1 user user  665 Dec  9  2025 s3-check1.sh
+-rw-r--r--  1 user user  649 Dec  9  2025 s4-control.sh
+-rw-r--r--  1 user user 1336 Dec  9  2025 s5-check2.sh
+-rw-r--r--  1 user user 1690 Dec  9  2025 s6-restore.sh
+-rw-r--r--  1 user user 2259 Dec  9  2025 tarwriter-fastzero.diff
+
+### rc=0 host_utc_end=2026-12-09T13:37:40.461Z

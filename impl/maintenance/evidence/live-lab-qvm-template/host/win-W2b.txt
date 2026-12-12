@@ -1,0 +1,12 @@
+SAMPLE 2026-12-09T14:30:18.997Z qemu=[4125789 ] dom0exec=[]
+SAMPLE 2026-12-09T14:30:38.393Z qemu=[4125789 ] dom0exec=[2403605 flock -w 120 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac W2b-before-qvmls date -u +%FT%T.%3NZ; qvm-ls --running 2>/dev/null | cat 90|2403606 python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac W2b-before-qvmls date -u +%FT%T.%3NZ; qvm-ls --running 2>/dev/null | cat 90|]
+SAMPLE 2026-12-09T14:30:40.527Z qemu=[4125789 ] dom0exec=[]
+SAMPLE 2026-12-09T14:30:44.809Z qemu=[4125789 ] dom0exec=[2405905 flock -w 60 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac poll-w2b cat /tmp/perf2b2-ac/w2b.done 2>/dev/null || echo NOT_DONE; tail -n 2 /tmp/perf2b2-ac/w2b.log 2>/dev/null 30|2405906 python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac poll-w2b cat /tmp/perf2b2-ac/w2b.done 2>/dev/null || echo NOT_DONE; tail -n 2 /tmp/perf2b2-ac/w2b.log 2>/dev/null 30|]
+SAMPLE 2026-12-09T14:30:46.967Z qemu=[4125789 ] dom0exec=[]
+SAMPLE 2026-12-09T14:31:06.758Z qemu=[4125789 ] dom0exec=[2414050 flock -w 60 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac poll-w2b cat /tmp/perf2b2-ac/w2b.done 2>/dev/null || echo NOT_DONE; tail -n 2 /tmp/perf2b2-ac/w2b.log 2>/dev/null 30|2414051 python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac poll-w2b cat /tmp/perf2b2-ac/w2b.done 2>/dev/null || echo NOT_DONE; tail -n 2 /tmp/perf2b2-ac/w2b.log 2>/dev/null 30|]
+SAMPLE 2026-12-09T14:31:09.441Z qemu=[4125789 ] dom0exec=[]
+SAMPLE 2026-12-09T14:31:29.319Z qemu=[4125789 ] dom0exec=[2422566 flock -w 60 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac poll-w2b cat /tmp/perf2b2-ac/w2b.done 2>/dev/null || echo NOT_DONE; tail -n 2 /tmp/perf2b2-ac/w2b.log 2>/dev/null 30|2422567 python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac poll-w2b cat /tmp/perf2b2-ac/w2b.done 2>/dev/null || echo NOT_DONE; tail -n 2 /tmp/perf2b2-ac/w2b.log 2>/dev/null 30|]
+SAMPLE 2026-12-09T14:31:31.473Z qemu=[4125789 ] dom0exec=[]
+SAMPLE 2026-12-09T14:32:04.669Z qemu=[4125789 ] dom0exec=[2436604 flock -w 120 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac W2b-after-qvmls date -u +%FT%T.%3NZ; qvm-ls --running 2>/dev/null | cat 90|2436605 python3 /srv/qubes-lab/scripts/dom0-exec.py : perf2b2-ac W2b-after-qvmls date -u +%FT%T.%3NZ; qvm-ls --running 2>/dev/null | cat 90|]
+QEMU qemu=[4125789 ]
+FOREIGN_COUNT 0

@@ -1,0 +1,39 @@
+### versions
+qubes-desktop-linux-common-4.3.1-1.fc41.noarch
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+### extension /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5  /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+8c395e4c2157956c732d1db88c500c7a7b4d556fad6a0187a2f8a11f8d50d2cc  ./qubesappmenusext-__init__.py.r1-release4.3
+### disposable template default-dvm
+True
+dom0
+menu-items       qubes-run-terminal.desktop org.mozilla.firefox.desktop
+### phase stock
+stock: disposable disp8276 auto_cleanup=True
+stock: qvm-start exit 0
+stock: qvm-shutdown exit 0
+stock: qvm-create perf2b2-am-ctl-stock exit 0
+stock: qvm-remove perf2b2-am-ctl-stock exit 0
+2026-12-09T17:17:22+00:00 dom0 qubesd[297825]: INFO: Updating appmenus for 'disp8276' in 'dom0'
+2026-12-09T17:17:22+00:00 dom0 qubesd[297825]: INFO: Updating appmenus for 'disp8276' in 'dom0'
+2026-12-09T17:18:41+00:00 dom0 qubesd[297825]: INFO: Removing appmenus for 'disp8276' in 'dom0'
+2026-12-09T17:18:42+00:00 dom0 qubesd[297825]: INFO: Updating appmenus for 'perf2b2-am-ctl-stock' in 'dom0'
+2026-12-09T17:18:42+00:00 dom0 qubesd[297825]: INFO: Updating appmenus for 'perf2b2-am-ctl-stock' in 'dom0'
+2026-12-09T17:18:45+00:00 dom0 qubesd[297825]: INFO: Removing appmenus for 'perf2b2-am-ctl-stock' in 'dom0'
+RESULT stock disposable=disp8276 calls=3 control=perf2b2-am-ctl-stock calls=3
+### phase patched
+patched: disposable disp4664 auto_cleanup=True
+patched: qvm-start exit 0
+patched: qvm-shutdown exit 0
+patched: qvm-create perf2b2-am-ctl-patched exit 0
+patched: qvm-remove perf2b2-am-ctl-patched exit 0
+2026-12-09T17:20:11+00:00 dom0 qubesd[1138639]: INFO: Removing appmenus for 'disp4664' in 'dom0'
+2026-12-09T17:20:12+00:00 dom0 qubesd[1138639]: INFO: Updating appmenus for 'perf2b2-am-ctl-patched' in 'dom0'
+2026-12-09T17:20:12+00:00 dom0 qubesd[1138639]: INFO: Updating appmenus for 'perf2b2-am-ctl-patched' in 'dom0'
+2026-12-09T17:20:15+00:00 dom0 qubesd[1138639]: INFO: Removing appmenus for 'perf2b2-am-ctl-patched' in 'dom0'
+RESULT patched disposable=disp4664 calls=1 control=perf2b2-am-ctl-patched calls=3
+### qubesd tracebacks while the patched file was installed: 0
+### restore
+restored sha256 43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5 (stock 43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5)
+RESTORED: yes

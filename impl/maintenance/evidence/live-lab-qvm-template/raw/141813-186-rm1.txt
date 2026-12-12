@@ -1,0 +1,15 @@
+### host_utc_start=2026-12-09T14:18:13.187Z timeout=240 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac rm1
+runuser -l user -c 'bash /tmp/perf2b2-ac/rm1.sh > /tmp/perf2b2-ac/rm1.log 2>&1'; echo "rm1 runuser rc=$?"; tr -d '\r' < /tmp/perf2b2-ac/rm1.log; qvm-ls --raw-list | grep -c perf2b2; lvs --noheadings -o lv_name qubes_dom0 | grep -c perf2b2
+### output:
+rm1 runuser rc=0
+== RM1 start 2026-12-09T14:18:15Z as user
+remove exit 0
+qvm-check: perf2b2-ac-d13min: non-existent!
+qvm-check rc=1
+== RM1 end 2026-12-09T14:18:21Z
+0
+0
+
+### rc=1 host_utc_end=2026-12-09T14:18:21.929Z

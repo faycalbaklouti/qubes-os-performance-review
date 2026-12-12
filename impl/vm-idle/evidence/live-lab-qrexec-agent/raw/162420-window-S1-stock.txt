@@ -1,0 +1,31 @@
+### host_utc_start=2026-12-09T16:24:20.426Z timeout=240 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle window-S1-stock
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+echo "PRE dom0_utc=$(date -u +%FT%T.%3NZ) running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+t0=$(date +%s)
+timeout 150 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); c(){ awk "/ctxt_switches/{s+=\$2} END{print s}" /proc/$p/status; }; sleep 2; a=$(c); ta=$(date +%s); sleep 60; b=$(c); tb=$(date +%s); echo "pid=$p wakeups_60s=$((b-a))"; echo "detail a=$a b=$b window_s=$((tb-ta)) exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16) state=$(awk "/^State/{print \$2}" /proc/$p/status) threads=$(awk "/^Threads/{print \$2}" /proc/$p/status) wchan=$(cat /proc/$p/wchan)"; grep -E "^(voluntary|nonvoluntary)_ctxt" /proc/$p/status; echo "agent_journal_in_window_begin"; journalctl --no-pager -o short-iso -u qubes-qrexec-agent --since @$ta --until @$tb | tail -20; echo "agent_journal_in_window_end"' </dev/null; echo "qvm-run rc=$?"
+t1=$(date +%s)
+echo "POST dom0_utc=$(date -u +%FT%T.%3NZ) running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+echo "policy_journal_in_window_begin"; journalctl --no-pager -o short-iso -u qubes-qrexec-policy-daemon --since "@$t0" --until "@$t1" | tail -20; echo "policy_journal_in_window_end"
+### output:
+PRE dom0_utc=2026-12-09T16:24:22.770Z running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+pid=659 wakeups_60s=60
+detail a=1439 b=1499 window_s=60 exe_sha256=f99fd87a97fe0806 state=S threads=1 wchan=poll_schedule_timeout.constprop.0
+voluntary_ctxt_switches:	1368
+nonvoluntary_ctxt_switches:	131
+agent_journal_in_window_begin
+-- No entries --
+agent_journal_in_window_end
+qvm-run rc=0
+POST dom0_utc=2026-12-09T16:25:25.513Z running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+policy_journal_in_window_begin
+-- No entries --
+policy_journal_in_window_end
+
+### rc=0 host_utc_end=2026-12-09T16:25:25.691Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

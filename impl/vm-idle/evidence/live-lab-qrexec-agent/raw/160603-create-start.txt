@@ -1,0 +1,34 @@
+### host_utc_start=2026-12-09T16:06:03.462Z timeout=720 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+echo "== perf2b2 qubes before: $(qvm-ls --raw-list | command grep -c '^perf2b2')"
+qvm-create --class AppVM --template fedora-44-xfce --label red $Q && echo "created $Q"
+qvm-prefs $Q qrexec_timeout 600 && echo "qrexec_timeout=$(qvm-prefs $Q qrexec_timeout) (throwaway qube only)"
+echo "prefs: template=$(qvm-prefs $Q template) netvm=$(qvm-prefs $Q netvm) memory=$(qvm-prefs $Q memory) maxmem=$(qvm-prefs $Q maxmem) vcpus=$(qvm-prefs $Q vcpus) virt_mode=$(qvm-prefs $Q virt_mode) kernel=$(qvm-prefs $Q kernel) guivm=$(qvm-prefs $Q guivm)"
+qvm-ls --running --raw-data --fields NAME,STATE
+s=$(date +%s.%N); timeout 600 qvm-start $Q </dev/null; rc=$?; e=$(date +%s.%N); echo "qvm-start rc=$rc secs=$(echo "$e - $s" | bc)"
+qvm-ls --running --raw-data --fields NAME,STATE
+### output:
+== perf2b2 qubes before: 0
+created perf2b2-agentidle
+qrexec_timeout=600 (throwaway qube only)
+prefs: template=fedora-44-xfce netvm=sys-firewall memory=400 maxmem=4000 vcpus=2 virt_mode=pvh kernel=6.18.64-1.fc41 guivm=dom0
+dom0|Running
+sys-firewall|Running
+sys-net|Running
+sys-usb|Running
+sys-whonix|Running
+qvm-start rc=0 secs=37.296131889
+dom0|Running
+perf2b2-agentidle|Running
+sys-firewall|Running
+sys-net|Running
+sys-usb|Running
+sys-whonix|Running
+
+### rc=0 host_utc_end=2026-12-09T16:06:46.570Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

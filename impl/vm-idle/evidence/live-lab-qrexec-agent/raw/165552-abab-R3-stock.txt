@@ -1,0 +1,163 @@
+### host_utc_start=2026-12-09T16:55:52.385Z timeout=1500 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle abab-R3-stock
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle; D=$(xl domid $Q)
+stale(){ xenstore-list /local/domain/$D/data/vchan/0 2>/dev/null | awk '$1 >= 513 && $1 < 1024' | sort -n | tr '\n' ' '; }
+echo "all vchan entries of the qube (peer dom0): [$(xenstore-list /local/domain/$D/data/vchan/0 2>/dev/null | sort -n | tr '\n' ' ')]"
+echo "data-port entries before clean: [$(stale)]"
+for port in $(stale); do xenstore-rm /local/domain/$D/data/vchan/0/$port; done
+echo "data-port entries after clean: [$(stale)]"
+echo "running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "agent pid=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16)"; rm -f /root/watch-R3-stock.stop; setsid -f bash /root/watch.sh R3-stock 900 > /dev/null 2>&1 < /dev/null; echo "watcher started"' </dev/null
+t=$(date -u +%H:%M:%S); s=$(date +%s)
+timeout 900 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'bash /home/user/b4.sh R3-stock' </dev/null; echo "b4 qvm-run rc=$? secs=$(( $(date +%s) - s ))"
+sleep 12
+timeout 90 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'touch /root/watch-R3-stock.stop; for i in $(seq 45); do pgrep -f "bash /root/[w]atch.sh" >/dev/null || break; sleep 1; done; echo "watcher running after stop: $(pgrep -fc "bash /root/[w]atch.sh")"; cat /root/watch-R3-stock.txt' </dev/null
+echo "data-port entries after round: [$(stale)]"
+echo "policy: allowed GetDate decisions since $t: $(journalctl --no-pager -u qubes-qrexec-policy-daemon --since "$t" | command grep -c 'qubes.GetDate+: perf2b2-agentidle -> @default: allowed to dom0')"
+echo "policy: other decisions for the qube since $t:"; journalctl --no-pager -u qubes-qrexec-policy-daemon --since "$t" | command grep perf2b2 | command grep -v 'qubes.GetDate+: perf2b2-agentidle -> @default: allowed to dom0' | tail -5
+echo "daemon log lines for the qube since $t:"; awk -v t=$t '$2 >= t' /var/log/qubes/qrexec.$Q.log | cut -c1-200 | tail -40
+### output:
+all vchan entries of the qube (peer dom0): [517 526 6000 ]
+data-port entries before clean: [517 526 ]
+data-port entries after clean: []
+running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+agent pid=29196 exe_sha256=f99fd87a97fe0806
+watcher started
+== R3-stock exit-code histogram:
+    199 0
+      1 124
+== R3-stock successful-call durations (ms):
+n=199 min=1454 p50=3063 p90=4137 p99=4891 max=5160
+== R3-stock failed calls (index start_utc rc ms):
+111 16:56:41.446 124 30126
+b4 qvm-run rc=0 secs=85
+watcher running after stop: 0
+watch start 16:55:55.507 agent=29196 exe=f99fd87a97fe0806
+=== HUNG client pid=29316 age=8s at 16:56:04.541 cmd=/usr/bin/qrexec-client-vm  qubes.Notifications /usr/bin/qubes-notification-proxy-client 
+client syscall=271 0x7ffe219ba358 wchan=poll_schedule_timeout.constprop.0
+client fds: /dev/null socket:[147756] /dev/xen/privcmd /dev/xen/privcmd /dev/xen/hypercall /dev/xen/privcmd socket:[147756] socket:[147424] /dev/xen/gntalloc socket:[147427] socket:[147428] /dev/xen/evtchn /dev/xen/privcmd /dev/xen/hypercall 
+STAGE: after-forward (the client got the connect reply from the agent and waits as data-vchan server for dom0)
+client kernel stack:
+[<0>] poll_schedule_timeout.constprop.0+0x3a/0x80
+[<0>] do_poll.constprop.0+0x258/0x380
+[<0>] do_sys_poll+0x1e2/0x290
+[<0>] __x64_sys_ppoll+0xdf/0x160
+[<0>] do_syscall_64+0x87/0x7e0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+agent state=S wchan=poll_schedule_timeout.constprop.0 syscall=271 0x7ffcaf0499c0 0xa 0x7ffcaf049730
+agent kernel stack:
+[<0>] poll_schedule_timeout.constprop.0+0x3a/0x80
+[<0>] do_poll.constprop.0+0x258/0x380
+[<0>] do_sys_poll+0x1e2/0x290
+[<0>] __x64_sys_ppoll+0xdf/0x160
+[<0>] do_syscall_64+0x87/0x7e0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+agent fds: /dev/null socket:[146961] /dev/xen/privcmd socket:[146966] socket:[147425] socket:[148792] socket:[148851] socket:[148958] socket:[148869] socket:[148965] socket:[148969] socket:[146961] socket:[148388] /dev/xen/gntalloc /dev/xen/evtchn /dev/xen/privcmd /dev/xen/hypercall /dev/xen/privcmd /dev/xen/privcmd /dev/xen/hypercall 
+agent main-thread context switches during 3 s of the hang: 60
+after 5 s without a new event: still hung
+nudge at 16:56:10.430: one unrelated qrexec call, rc=0
+RESULT: still hung after the nudge (not released by a new event)
+=== HUNG client pid=30996 age=8s at 16:56:50.180 cmd=qrexec-client-vm @default qubes.GetDate 
+client syscall=271 0x7ffedb988418 wchan=poll_schedule_timeout.constprop.0
+client fds: /dev/null /dev/null /dev/xen/hypercall /dev/xen/privcmd /dev/null socket:[151447] /dev/xen/gntalloc /dev/xen/evtchn /dev/xen/privcmd /dev/xen/hypercall /dev/xen/privcmd /dev/xen/privcmd 
+STAGE: after-forward (the client got the connect reply from the agent and waits as data-vchan server for dom0)
+client kernel stack:
+[<0>] poll_schedule_timeout.constprop.0+0x3a/0x80
+[<0>] do_poll.constprop.0+0x258/0x380
+[<0>] do_sys_poll+0x1e2/0x290
+[<0>] __x64_sys_ppoll+0xdf/0x160
+[<0>] do_syscall_64+0x87/0x7e0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+agent state=S wchan=poll_schedule_timeout.constprop.0 syscall=271 0x7ffcaf0499c0 0xb 0x7ffcaf049730
+agent kernel stack:
+[<0>] poll_schedule_timeout.constprop.0+0x3a/0x80
+[<0>] do_poll.constprop.0+0x258/0x380
+[<0>] do_sys_poll+0x1e2/0x290
+[<0>] __x64_sys_ppoll+0xdf/0x160
+[<0>] do_syscall_64+0x87/0x7e0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+agent fds: /dev/null socket:[146961] /dev/xen/privcmd socket:[146966] socket:[152261] socket:[152884] socket:[152918] socket:[153790] socket:[153756] socket:[153772] socket:[153774] socket:[152881] socket:[146961] socket:[151521] /dev/xen/gntalloc /dev/xen/evtchn /dev/xen/privcmd /dev/xen/hypercall /dev/xen/privcmd /dev/xen/privcmd /dev/xen/hypercall 
+agent main-thread context switches during 3 s of the hang: 59
+after 5 s without a new event: still hung
+nudge at 16:56:55.533: one unrelated qrexec call, rc=0
+RESULT: still hung after the nudge (not released by a new event)
+=== HUNG client pid=31030 age=19s at 16:57:02.578 cmd=/usr/bin/qrexec-client-vm  qubes.Notifications /usr/bin/qubes-notification-proxy-client 
+client syscall=271 0x7fff201e4178 wchan=poll_schedule_timeout.constprop.0
+client fds: /dev/null socket:[152406] /dev/xen/privcmd /dev/xen/privcmd /dev/xen/hypercall /dev/xen/privcmd socket:[152406] socket:[152409] /dev/xen/gntalloc socket:[152411] socket:[152412] /dev/xen/evtchn /dev/xen/privcmd /dev/xen/hypercall 
+STAGE: after-forward (the client got the connect reply from the agent and waits as data-vchan server for dom0)
+client kernel stack:
+[<0>] poll_schedule_timeout.constprop.0+0x3a/0x80
+[<0>] do_poll.constprop.0+0x258/0x380
+[<0>] do_sys_poll+0x1e2/0x290
+[<0>] __x64_sys_ppoll+0xdf/0x160
+[<0>] do_syscall_64+0x87/0x7e0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+agent state=S wchan=poll_schedule_timeout.constprop.0 syscall=271 0x7ffcaf0499c0 0xb 0x7ffcaf049730
+agent kernel stack:
+[<0>] poll_schedule_timeout.constprop.0+0x3a/0x80
+[<0>] do_poll.constprop.0+0x258/0x380
+[<0>] do_sys_poll+0x1e2/0x290
+[<0>] __x64_sys_ppoll+0xdf/0x160
+[<0>] do_syscall_64+0x87/0x7e0
+[<0>] entry_SYSCALL_64_after_hwframe+0x76/0x7e
+agent fds: /dev/null socket:[146961] /dev/xen/privcmd socket:[146966] socket:[152261] socket:[154052] socket:[154038] socket:[153065] socket:[153060] socket:[153072] socket:[154046] socket:[154047] socket:[146961] socket:[151521] /dev/xen/gntalloc /dev/xen/evtchn /dev/xen/privcmd /dev/xen/hypercall /dev/xen/privcmd /dev/xen/privcmd /dev/xen/hypercall 
+agent main-thread context switches during 3 s of the hang: 50
+after 5 s without a new event: still hung
+nudge at 16:57:07.919: one unrelated qrexec call, rc=0
+RESULT: still hung after the nudge (not released by a new event)
+watch end 16:57:33.426
+data-port entries after round: [518 527 ]
+policy: allowed GetDate decisions since 16:55:55: 203
+policy: other decisions for the qube since 16:55:55:
+Dec 09 16:55:56 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: perf2b2-agentidle -> @default: allowed to dom0
+Dec 09 16:56:42 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: perf2b2-agentidle -> @default: allowed to dom0
+Dec 09 16:57:29 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: perf2b2-agentidle -> @default: allowed to dom0
+daemon log lines for the qube since 16:55:55:
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+gnttab: error: mmap failed: Invalid argument
+gnttab: error: mmap failed: Invalid argument
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+gnttab: error: mmap failed: Invalid argument
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Cannot connect to notifcation daemon: InputOutput(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-09 16:56:41.527 qrexec-daemon[941191]: vchan_timeout.c:61:qubes_wait_for_vchan_connection_with_timeout: vchan connection error
+2026-12-09 16:56:41.527 qrexec-daemon[941191]: qrexec-daemon-common.c:540:run_qrexec_to_dom0: qrexec connection timeout
+2026-12-09 16:56:41.535 qrexec-daemon[562969]: qrexec-daemon.c:827:reap_children: qrexec-policy-exec for connection SOCKET12 exited with code 125, but the response (allow) was already sent
+
+### rc=0 host_utc_end=2026-12-09T16:57:34.637Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

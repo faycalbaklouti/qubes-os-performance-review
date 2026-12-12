@@ -1,0 +1,37 @@
+### host_utc_start=2026-12-09T17:02:04.809Z timeout=300 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle shutdown-step8
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "agent before shutdown: pid=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16) syscall=$(cut -d" " -f1-4 /proc/$p/syscall)"; findmnt -n /usr/lib/qubes/qrexec-agent' </dev/null
+L=/var/log/xen/console/guest-$Q.log; n0=$(wc -l < $L); echo "console log lines before: $n0"
+sleep 5
+s=$(date +%s.%N); timeout 150 qvm-shutdown --wait --timeout 60 $Q </dev/null; rc=$?; e=$(date +%s.%N); echo "step8 qvm-shutdown rc=$rc secs=$(echo "$e - $s" | bc)"
+qvm-ls --raw-data --fields NAME,STATE $Q
+echo "console log lines after: $(wc -l < $L)"
+tail -n +$((n0+1)) $L | tr -d '\r' | command grep -E "qrexec-agent|stop job|Killing|Abort|SIGKILL|timed out|Power down|reboot" | cut -c1-200 | tail -20
+### output:
+agent before shutdown: pid=32241 exe_sha256=251ba3fa7c4e3f19 syscall=271 0x7ffe22d0e4d0 0x2 0x0
+/usr/lib/qubes/qrexec-agent /dev/mapper/dmroot[/root/qrexec-agent.patched] ext4 rw,noatime,seclabel,discard
+console log lines before: 5959
+step8 qvm-shutdown rc=0 secs=9.503589639
+perf2b2-agentidle|Halted
+console log lines after: 6398
+[2026-12-09 17:02:14]          Stopping .[0;1;39mqubes-qrexec-agent.service.[0m - Qubes remote exec agent...
+[2026-12-09 17:02:14] [ 3361.817780] systemd[1]: Stopping qubes-qrexec-agent.service - Qubes remote exec agent...
+[2026-12-09 17:02:14] [.[0;32m  OK  .[0m] Stopped .[0;1;39mqubes-qrexec-agent.service.[0m - Qubes remote exec agent.
+[2026-12-09 17:02:14] [ 3362.664367] systemd[1]: qubes-qrexec-agent.service: Deactivated successfully.
+[2026-12-09 17:02:14] [ 3362.664912] systemd[1]: Stopped qubes-qrexec-agent.service - Qubes remote exec agent.
+[2026-12-09 17:02:14] [ 3362.666422] systemd[1]: qubes-qrexec-agent.service: Consumed 1.430s CPU time over 4min 25.260s wall clock time, 41.1M memory peak.
+[2026-12-09 17:02:16] [ 3363.862654] systemd[1]: Unmounting usr-lib-qubes-qrexec\x2dagent.mount - /usr/lib/qubes/qrexec-agent...
+[2026-12-09 17:02:16]          Unmounting .[0;1;39musr-lib-qubes-qrexec\x2…nt.[0m - /usr/lib/qubes/qrexec-agent...
+[2026-12-09 17:02:16] [.[0;32m  OK  .[0m] Unmounted .[0;1;39musr-lib-qubes-qrexec\x2d…ount.[0m - /usr/lib/qubes/qrexec-agent.
+[2026-12-09 17:02:16] [ 3364.010849] systemd[1]: Unmounted usr-lib-qubes-qrexec\x2dagent.mount - /usr/lib/qubes/qrexec-agent.
+[2026-12-09 17:02:18] [ 3366.678777] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[2026-12-09 17:02:18] [ 3367.419810] reboot: Power off not available: System halted instead
+
+### rc=0 host_utc_end=2026-12-09T17:02:23.544Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

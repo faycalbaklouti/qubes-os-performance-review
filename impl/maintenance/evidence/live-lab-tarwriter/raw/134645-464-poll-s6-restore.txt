@@ -1,0 +1,10 @@
+### host_utc_start=2026-12-09T13:46:45.465Z timeout=30 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; cat /home/user/tw-live/logs/s6-restore.rc 2>/dev/null || { echo RUNNING; tail -c 300 /home/user/tw-live/logs/s6-restore.log | tr -d '\r' | tail -n 3; }
+### output:
+RUNNING
++ : lab rule: shut down and remove the throwaway qube
++ qvm-shutdown --wait perf2b2-tw-live-test
++ qvm-remove --force perf2b2-tw-live-test
+
+### rc=0 host_utc_end=2026-12-09T13:46:47.939Z

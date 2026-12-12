@@ -1,0 +1,31 @@
+### host_utc_start=2026-12-09T14:11:11.246Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac fresh-result
+cat /tmp/perf2b2-ac/fresh.done; tr -d '\r' < /tmp/perf2b2-ac/fresh.log | sed 's/\x1b\[[0-9;]*m//g'
+### output:
+STEPRC=0
+== FRESH start 2026-12-09T14:04:57Z
+Using sys-net as UpdateVM for Dom0
+Checking for dom0 updates...
+Updating and loading repositories:
+ Fedora 41 - x86_64 - Updates           100% |   4.4 KiB/s |   3.2 KiB |  00m01s
+ Qubes Host Repository (updates)        100% |   4.4 KiB/s |   3.2 KiB |  00m01s
+ Fedora 41 - x86_64                     100% |   4.4 KiB/s |   3.3 KiB |  00m01s
+Repositories loaded.
+No new updates available
+No dom0 updates available
+check-only rc=0
+Using sys-net as UpdateVM for Dom0
+Checking for dom0 updates...
+Updating and loading repositories:
+ Fedora 41 - x86_64 - Updates           100% | 704.0   B/s |   3.2 KiB |  00m05s
+ Qubes Host Repository (security-testin 100% | 752.0   B/s |   3.4 KiB |  00m05s
+ Qubes Host Repository (updates)        100% | 713.0   B/s |   3.2 KiB |  00m05s
+ Fedora 41 - x86_64                     100% |   6.4 KiB/s |   3.3 KiB |  00m01s
+Repositories loaded.
+No new updates available
+No dom0 updates available
+check-only security-testing rc=0
+== FRESH end 2026-12-09T14:10:35Z
+
+### rc=0 host_utc_end=2026-12-09T14:11:13.626Z

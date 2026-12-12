@@ -1,0 +1,11 @@
+== RESTORE start 2026-12-09T14:35:22Z as user
+qvm-check: perf2b2-ac-d13min: exists
+shutdown rc=0
+remove exit 0
+qvm-check: perf2b2-ac-d13min: non-existent!
+qvm-check rc=1
+rm rc=0
+ls: cannot access '/tmp/qvmt-ab': No such file or directory
+ls: cannot access '/tmp/qvmt-shim': No such file or directory
+ls: cannot access '/var/tmp/qvmt-dl': No such file or directory
+== RESTORE end 2026-12-09T14:35:27Z

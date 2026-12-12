@@ -1,0 +1,51 @@
+### host_utc_start=2026-12-09T14:06:54.645Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac ov-install
+D=/tmp/perf2b2-ac; cd $D && wc -l overlay-patched.b64 && base64 -d overlay-patched.b64 > overlay-patched.tgz && sha256sum overlay-patched.tgz
+runuser -u user -- tar -xzf $D/overlay-patched.tgz -C /tmp/qvmt-ab; echo "extract rc=$?"
+sha256sum /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+grep -c "'rpm2archive', '-n', '-'" /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+SP=/usr/lib/python3.13/site-packages; diff -rq $SP/qubesadmin /tmp/qvmt-ab/qubesadmin; echo "diff rc=$?"
+diff -u $SP/qubesadmin/tools/qvm_template_postprocess.py /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+command ls -l --color=never /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py /tmp/qvmt-shim/
+sha256sum $SP/qubesadmin/tools/qvm_template.py $SP/qubesadmin/tools/qvm_template_postprocess.py
+### output:
+417 overlay-patched.b64
+809ca2df978f9c1eb34b3cbbbd00276d3f0af17b5ba7e5c552f81f1b36d44b0b  overlay-patched.tgz
+extract rc=0
+61b78d228756bd810670ffaa320c363997f889e70388a9483f032feffbfb08f5  /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py
+a2ff8b362f8729116160d34ceb63b252655c47afe78040a72895b69cdc8f32db  /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+[35m[K/tmp/qvmt-ab/qubesadmin/tools/qvm_template.py[m[K[36m[K:[m[K1
+[35m[K/tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py[m[K[36m[K:[m[K1
+Files /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py and /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py differ
+Files /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py and /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py differ
+diff rc=1
+--- /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py	2026-11-16 00:00:00.000000000 +0000
++++ /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py	2026-12-09 14:05:53.000000000 +0000
+@@ -106,13 +106,14 @@
+             # note: part files assumed to be in proper order, which is OK
+             #    (generated using an RPM spec file with a glob pattern
+             #    POSIX-required to sort matching files + tar preserves order)
++            # -n: uncompressed archive, gzip would only be undone by tar
+             with subprocess.Popen(
+-                ['rpm2archive', '-'],
++                ['rpm2archive', '-n', '-'],
+                 stdin=pkg_f,
+                 stdout=subprocess.PIPE
+             ) as rpm2archive:
+                 with subprocess.Popen(
+-                    ['tar', 'xzSOf', '-', '--wildcards', '*/root.img.part.*'],
++                    ['tar', 'xSOf', '-', '--wildcards', '*/root.img.part.*'],
+                     stdin=rpm2archive.stdout,
+                     stdout=subprocess.PIPE
+                 ) as tar_parts:
+-rw-r--r-- 1 user user 17650 Dec  9 14:05 /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+-rw-r--r-- 1 user user 74041 Dec  9 14:05 /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py
+
+/tmp/qvmt-shim/:
+total 4
+-rwxr-xr-x 1 user user 91 Dec  9 14:05 rpm2archive
+86c489a75832f5165cf0a92f4dac693a05f5c31d5430b6828ed9290d333a19fb  /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+74b1e2d5eb89768e8a5926ac9a88da28bf34adcb8d3abff311770da8c39981f8  /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+
+### rc=0 host_utc_end=2026-12-09T14:07:05.290Z

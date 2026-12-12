@@ -1,0 +1,17 @@
+### host_utc_start=2026-12-09T14:32:19.791Z timeout=240 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac rm2
+runuser -l user -c 'bash /tmp/perf2b2-ac/rm1.sh > /tmp/perf2b2-ac/rm2.log 2>&1'; echo "rm2 runuser rc=$?"; tr -d '\r' < /tmp/perf2b2-ac/rm2.log; echo "perf2b2 qubes: $(qvm-ls --raw-list | grep -c perf2b2) perf2b2 LVs: $(lvs --noheadings -o lv_name qubes_dom0 | grep -c perf2b2)"
+command cp -f /tmp/perf2b2-ac/w1.sh /tmp/perf2b2-ac/w1r.sh && sha256sum /tmp/perf2b2-ac/w1.sh /tmp/perf2b2-ac/w1r.sh
+### output:
+rm2 runuser rc=0
+== RM1 start 2026-12-09T14:32:22Z as user
+remove exit 0
+qvm-check: perf2b2-ac-d13min: non-existent!
+qvm-check rc=1
+== RM1 end 2026-12-09T14:32:27Z
+perf2b2 qubes: 0 perf2b2 LVs: 0
+98995b01ad4abb0475899a012fe8ee039e6745e6c2ddd6461f5c28f4218a6c59  /tmp/perf2b2-ac/w1.sh
+98995b01ad4abb0475899a012fe8ee039e6745e6c2ddd6461f5c28f4218a6c59  /tmp/perf2b2-ac/w1r.sh
+
+### rc=0 host_utc_end=2026-12-09T14:32:27.904Z

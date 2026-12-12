@@ -1,0 +1,28 @@
+== PREP start 2026-12-09T14:05:01Z as user
+python3-qubesadmin-4.3.36-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+rpm-4.20.1-1.fc41.x86_64
+tar-1.35-4.fc41.x86_64
+qvm-check: debian-13-minimal: non-existent!
+qvm-check: perf2b2-ac-d13min: non-existent!
+overlay-4.3.patch: OK
+SP=/usr/lib/python3.13/site-packages
+/tmp/perf2b2-ac/prep.sh: line 13: patch: command not found
+patch rc=127
+/tmp/qvmt-ab/qubesadmin/tools/qvm_template.py:0
+/tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py:0
+== shim
+#!/bin/sh
+echo "rpm2archive $*" >> /tmp/qvmt-shim/calls.log
+exec /usr/bin/rpm2archive "$@"
+== overlay copy vs installed package (diff -rq)
+diff rc=0
+86c489a75832f5165cf0a92f4dac693a05f5c31d5430b6828ed9290d333a19fb  /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+74b1e2d5eb89768e8a5926ac9a88da28bf34adcb8d3abff311770da8c39981f8  /usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template_postprocess.py
+86c489a75832f5165cf0a92f4dac693a05f5c31d5430b6828ed9290d333a19fb  /tmp/qvmt-ab/qubesadmin/tools/qvm_template.py
+74b1e2d5eb89768e8a5926ac9a88da28bf34adcb8d3abff311770da8c39981f8  /tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+== module resolution with and without the overlay PYTHONPATH
+/tmp/qvmt-ab/qubesadmin/tools/qvm_template.py
+/tmp/qvmt-ab/qubesadmin/tools/qvm_template_postprocess.py
+/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_template.py
+== PREP end 2026-12-09T14:05:02Z

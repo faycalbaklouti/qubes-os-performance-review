@@ -1,0 +1,11 @@
+### host_utc_start=2026-12-09T13:47:56.052Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user PATH=/usr/bin:/bin bash -x -c 'cd ~ && rm -rf ~/tw-live; ls -d ~/tw-live' 2>&1; echo "s7 done rc=$?"
+### output:
++ cd /home/user
++ rm -rf /home/user/tw-live
++ ls -d /home/user/tw-live
+ls: cannot access '/home/user/tw-live': No such file or directory
+s7 done rc=2
+
+### rc=0 host_utc_end=2026-12-09T13:47:58.454Z

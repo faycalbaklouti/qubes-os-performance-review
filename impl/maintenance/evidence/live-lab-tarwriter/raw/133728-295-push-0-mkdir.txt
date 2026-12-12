@@ -1,0 +1,11 @@
+### host_utc_start=2026-12-09T13:37:28.296Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; test ! -e /home/user/tw-live && mkdir -p /home/user/tw-live/logs && : > /home/user/tw-live/in.b64 && chown -R user:user /home/user/tw-live && ls -la /home/user/tw-live
+### output:
+total 12
+drwxr-xr-x  3 user user 4096 Dec  9 13:37 [0m[01;34m.[0m
+drwx------ 15 user user 4096 Dec  9 13:37 [01;34m..[0m
+-rw-r--r--  1 user user    0 Dec  9 13:37 in.b64
+drwxr-xr-x  2 user user 4096 Dec  9 13:37 [01;34mlogs[0m
+
+### rc=0 host_utc_end=2026-12-09T13:37:30.656Z

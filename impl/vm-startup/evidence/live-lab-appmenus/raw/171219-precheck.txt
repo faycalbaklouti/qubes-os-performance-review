@@ -1,0 +1,302 @@
+### host_utc_start=2026-12-09T17:12:19.368Z timeout=300 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 precheck
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ
+rpm -q qubes-desktop-linux-common qubes-core-dom0 qubes-core-admin-client python3-qubesadmin qubes-core-dom0-linux qubes-core-qrexec-dom0 qubes-utils xen xen-hypervisor python3 2>&1
+uname -r; cat /etc/qubes-release
+xl info 2>/dev/null | grep -E '^(xen_version|xen_extra|cc_compile_date|total_memory|free_memory)'
+echo "-- rpm -qa --last (10)"; rpm -qa --last | head -n 10
+D=/usr/lib/python3.13/site-packages/qubesappmenusext
+rpm -qf $D/__init__.py
+python3 -c 'import qubesappmenusext; print(qubesappmenusext.__file__)'
+sha256sum $D/__init__.py $D/__pycache__/*
+stat -c '%i %h %A %U:%G %s %Y %n' $D/__init__.py $D/__pycache__/*
+rpm -V qubes-desktop-linux-common; echo "rpmV rc=$?"
+echo "-- services"; systemctl is-active qubesd qubes-qmemman qubes-qrexec-policy-daemon xenstored xenconsoled
+systemctl --no-pager show -p MainPID,ActiveEnterTimestamp,Environment,DropInPaths qubesd qubes-qmemman
+for s in qubesd qubes-qmemman; do p=$(systemctl show -p MainPID --value $s); echo "$s pid=$p cmdline: $(tr '\0' ' ' < /proc/$p/cmdline) PYTHONPATH=[$(tr '\0' '\n' < /proc/$p/environ | grep '^PYTHONPATH=')]"; done
+echo "-- who"; who; loginctl --no-pager list-sessions 2>&1 | head -n 12
+echo "-- all qubes"; qvm-ls --raw-data --fields NAME,STATE,CLASS,TEMPLATE < /dev/null
+echo "-- perf2b2/disp qubes"; qvm-ls --raw-data --fields NAME < /dev/null | grep -E '^(perf2b2|disp[0-9])' || echo "none"
+echo "-- running"; qvm-ls --running --raw-data --fields NAME,STATE,CLASS < /dev/null
+echo "-- global prefs"; echo "default_dispvm=[$(qubes-prefs default_dispvm < /dev/null 2>&1)] updatevm=[$(qubes-prefs updatevm < /dev/null 2>&1)]"
+echo "-- dom0 features"; qvm-features dom0 < /dev/null
+echo "-- default-dvm prefs"; for p in klass template template_for_dispvms guivm qrexec_timeout netvm label; do echo "$p=$(qvm-prefs default-dvm $p < /dev/null 2>&1)"; done
+echo "-- default-dvm features"; qvm-features default-dvm < /dev/null
+echo "-- names the check will use"; for q in am-ctl-stock am-ctl-patched perf2b2-am-ctl-stock perf2b2-am-ctl-patched; do qvm-check "$q" < /dev/null 2>&1; done
+echo "-- work paths"; ls -la /root/qubesappmenusext-__init__.py.stock /home/user/appmenus-live /tmp/perf2b2-appmenus-lab2 /tmp/perf2b2-appmenus 2>&1
+echo "-- user menu dirs"; ls -1 /home/user/.local/share/qubes-appmenus/ | tr '\n' ' '; echo; ls -1 /home/user/.config/menus/applications-merged/ | tr '\n' ' '; echo
+echo "-- logs disp/perf2b2-am"; ls -la --time-style=full-iso /var/log/qubes/ /var/log/xen/console/ /var/log/libvirt/libxl/ 2>&1 | grep -E "disp[0-9]|perf2b2-am" || echo "(none)"
+echo "-- qubesd tracebacks since boot: $(journalctl --no-pager -b -u qubesd -o cat | grep -c Traceback)"
+echo "-- dnf/rpm/update processes"; pgrep -af 'dnf|rpm |qubes-dom0-update|qvm-' || echo none
+date -u +%FT%T.%3NZ
+### output:
+2026-12-09T17:12:21.694Z
+qubes-desktop-linux-common-4.3.1-1.fc41.noarch
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+python3-qubesadmin-4.3.36-1.fc41.noarch
+qubes-core-dom0-linux-4.3.26-1.fc41.x86_64
+qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64
+qubes-utils-4.3.19-1.fc41.x86_64
+xen-4.19.6-7.fc41.x86_64
+xen-hypervisor-4.19.6-7.fc41.x86_64
+python3-3.13.9-1.fc41.x86_64
+6.18.64-1.qubes.fc41.x86_64
+Qubes release 4.3.2 (R4.3)
+[01;31m[Ktotal_memory[m[K           : 16383
+[01;31m[Kfree_memory[m[K            : 6621
+[01;31m[Kxen_extra[m[K              : .6
+[01;31m[Kxen_version[m[K            : 4.19.6
+[01;31m[Kcc_compile_date[m[K        : Fri Dec  4 04:44:15 UTC 2026
+-- rpm -qa --last (10)
+xen-4.19.6-7.fc41.x86_64                      Wed 09 Dec 2026 12:36:03 PM UTC
+qubes-gui-dom0-4.3.20-1.fc41.x86_64           Wed 09 Dec 2026 12:36:03 PM UTC
+qubes-gui-daemon-4.3.20-1.fc41.x86_64         Wed 09 Dec 2026 12:36:03 PM UTC
+qubes-audio-dom0-4.3.20-1.fc41.x86_64         Wed 09 Dec 2026 12:36:03 PM UTC
+qubes-audio-daemon-4.3.20-1.fc41.x86_64       Wed 09 Dec 2026 12:36:03 PM UTC
+python3-xen-4.19.6-7.fc41.x86_64              Wed 09 Dec 2026 12:36:03 PM UTC
+qubes-gui-daemon-selinux-4.3.20-1.fc41.x86_64 Wed 09 Dec 2026 12:36:00 PM UTC
+xen-runtime-4.19.6-7.fc41.x86_64              Wed 09 Dec 2026 12:35:59 PM UTC
+xen-licenses-4.19.6-7.fc41.x86_64             Wed 09 Dec 2026 12:35:59 PM UTC
+xen-libs-4.19.6-7.fc41.x86_64                 Wed 09 Dec 2026 12:35:59 PM UTC
+qubes-desktop-linux-common-4.3.1-1.fc41.noarch
+/usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5  /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+1088907 1 -rw-r--r-- root:root 10991 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+1088940 2 -rw-r--r-- root:root 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+1088940 2 -rw-r--r-- root:root 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+rpmV rc=0
+-- services
+active
+active
+active
+active
+active
+MainPID=297825
+Environment=SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0
+DropInPaths=/usr/lib/systemd/system/service.d/10-timeout-abort.conf /usr/lib/systemd/system/service.d/50-keep-warm.conf
+ActiveEnterTimestamp=Wed 2026-12-09 15:11:24 UTC
+
+MainPID=42149
+Environment=SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0
+DropInPaths=/usr/lib/systemd/system/service.d/10-timeout-abort.conf /usr/lib/systemd/system/service.d/50-keep-warm.conf
+ActiveEnterTimestamp=Wed 2026-12-09 13:19:12 UTC
+qubesd pid=297825 cmdline: /usr/bin/python3 /usr/bin/qubesd  PYTHONPATH=[]
+qubes-qmemman pid=42149 cmdline: /usr/bin/python3 /usr/bin/qmemmand  PYTHONPATH=[]
+-- who
+root     hvc1         2026-12-09 12:46
+SESSION UID USER    SEAT  LEADER CLASS         TTY  IDLE SINCE
+      1 995 lightdm -     4196   manager-early -    no   -
+      2   0 root    -     4145   user-early    hvc1 no   -
+      3   0 root    -     4661   manager-early -    no   -
+     c1 995 lightdm seat0 4144   greeter       -    no   -
+
+4 sessions listed.
+-- all qubes
+anon-whonix|Halted|AppVM|whonix-workstation-18
+debian-13-xfce|Halted|TemplateVM|-
+default-dvm|Halted|AppVM|fedora-44-xfce
+default-mgmt-dvm|Halted|AppVM|fedora-44-xfce
+dom0|Running|AdminVM|-
+fedora-44-xfce|Halted|TemplateVM|-
+personal|Halted|AppVM|fedora-44-xfce
+qdb-test|Halted|AppVM|fedora-44-xfce
+qrx-dst|Halted|AppVM|fedora-44-xfce
+qrx-src|Halted|AppVM|fedora-44-xfce
+sys-firewall|Running|DispVM|default-dvm
+sys-net|Running|AppVM|fedora-44-xfce
+sys-usb|Running|DispVM|default-dvm
+sys-whonix|Running|AppVM|whonix-gateway-18
+untrusted|Halted|AppVM|fedora-44-xfce
+vault|Halted|AppVM|fedora-44-xfce
+whonix-gateway-18|Halted|TemplateVM|-
+whonix-workstation-18|Halted|TemplateVM|-
+whonix-workstation-18-dvm|Halted|AppVM|whonix-workstation-18
+work|Halted|AppVM|fedora-44-xfce
+-- perf2b2/disp qubes
+none
+-- running
+dom0|Running|AdminVM
+sys-firewall|Running|DispVM
+sys-net|Running|AppVM
+sys-usb|Running|DispVM
+sys-whonix|Running|AppVM
+-- global prefs
+default_dispvm=[] updatevm=[sys-net]
+-- dom0 features
+preload-dispvm-threshold  1500
+preload-dispvm-max        1
+updates-available         
+last-update               2026-12-09 12:36:11
+last-updates-check        2026-12-09 03:25:14
+-- default-dvm prefs
+klass=AppVM
+template=fedora-44-xfce
+template_for_dispvms=True
+guivm=dom0
+qrexec_timeout=120
+netvm=sys-firewall
+label=red
+-- default-dvm features
+menu-items       qubes-run-terminal.desktop org.mozilla.firefox.desktop
+appmenus-dispvm  1
+-- names the check will use
+qvm-check: am-ctl-stock: non-existent!
+qvm-check: am-ctl-patched: non-existent!
+qvm-check: perf2b2-am-ctl-stock: non-existent!
+qvm-check: perf2b2-am-ctl-patched: non-existent!
+-- work paths
+ls: cannot access '/root/qubesappmenusext-__init__.py.stock': No such file or directory
+ls: cannot access '/home/user/appmenus-live': No such file or directory
+ls: cannot access '/tmp/perf2b2-appmenus-lab2': No such file or directory
+ls: cannot access '/tmp/perf2b2-appmenus': No such file or directory
+-- user menu dirs
+anon-whonix debian-13-xfce default-dvm fedora-44-xfce personal qdb-test qrx-dst qrx-src sys-firewall sys-net sys-usb sys-whonix untrusted vault whonix-gateway-18 whonix-workstation-18 whonix-workstation-18-dvm work 
+user-qubes-dispvm-directory_default_ddvm.menu user-qubes-dispvm-directory_whonix_dworkstation_d18_ddvm.menu user-qubes-vm-directory_anon_dwhonix.menu user-qubes-vm-directory_appmenu_dtest.menu user-qubes-vm-directory_appmenu_dvictim.menu user-qubes-vm-directory_bkp_dsrc_dvm.menu user-qubes-vm-directory_bkp_dstore_dvm.menu user-qubes-vm-directory_debian_d13_dxfce.menu user-qubes-vm-directory_default_ddvm.menu user-qubes-vm-directory_default_dmgmt_ddvm.menu user-qubes-vm-directory_disp_dbackup_drestore.menu user-qubes-vm-directory_disp_duser_dkeep.menu user-qubes-vm-directory_esc_da.menu user-qubes-vm-directory_esc_db.menu user-qubes-vm-directory_esc_dpvh.menu user-qubes-vm-directory_fedora_d44_dxfce.menu user-qubes-vm-directory_fw_dcli_dtest.menu user-qubes-vm-directory_fw_dnet_dtest.menu user-qubes-vm-directory_fw_dup_dtest.menu user-qubes-vm-directory_gui_dtest.menu user-qubes-vm-directory_imq_dsr1.menu user-qubes-vm-directory_ip_dtest_d1.menu user-qubes-vm-directory_ip_dtest_d2.menu user-qubes-vm-directory_lc_dmd_ddebian13xfce_dapp.menu user-qubes-vm-directory_lc_dmd_ddebian13xfce_dtpl.menu user-qubes-vm-directory_lc_dmd_dfedora44xfce_dapp.menu user-qubes-vm-directory_lc_dmd_dfedora44xfce_dtpl.menu user-qubes-vm-directory_live_d11318_ddvm.menu user-qubes-vm-directory_live_d11318_dnamed.menu user-qubes-vm-directory_m401_dtest.menu user-qubes-vm-directory_m502_dtest.menu user-qubes-vm-directory_mgmt_dcaller.menu user-qubes-vm-directory_notif_dpw_dtest.menu user-qubes-vm-directory_pb_daudio_d1.menu user-qubes-vm-directory_pb_ddesk_d1.menu user-qubes-vm-directory_pb_dfilecopy_dcrc_d1.menu user-qubes-vm-directory_pb_dfilecopy_dcrc_d2.menu user-qubes-vm-directory_pb_dgui_d1.menu user-qubes-vm-directory_pb_didle_d1.menu user-qubes-vm-directory_pb_didle_d2.menu user-qubes-vm-directory_pb_didle_d3.menu user-qubes-vm-directory_pb_dmaint_d1.menu user-qubes-vm-directory_pb_dnet_d1.menu user-qubes-vm-directory_pb_dnet_d2.menu user-qubes-vm-directory_pb_dplatform_d1.menu user-qubes-vm-directory_pb_dplatform_d2.menu user-qubes-vm-directory_pb_dqmm_d1.menu user-qubes-vm-directory_pb_dqmm_d2.menu user-qubes-vm-directory_pb_dqrx_d1.menu user-qubes-vm-directory_pb_dqrx_d2.menu user-qubes-vm-directory_pb_dstart_d1.menu user-qubes-vm-directory_pb_dstart_d2.menu user-qubes-vm-directory_pb_dstartup_d1.menu user-qubes-vm-directory_pb_dverify_d1.menu user-qubes-vm-directory_pb_dverify_dgui_d1.menu user-qubes-vm-directory_pb_dverify_dpf1.menu user-qubes-vm-directory_pb_dverify_dpf2.menu user-qubes-vm-directory_pb_dverify_dpf3.menu user-qubes-vm-directory_pb_dverify_dt.menu user-qubes-vm-directory_pb_dvm_didle_d1.menu user-qubes-vm-directory_perf2b2_dagentidle.menu user-qubes-vm-directory_perf2b2_dqm_d1.menu user-qubes-vm-directory_perf2b2_dqm_d2.menu user-qubes-vm-directory_perf2b2_dqm_d3.menu user-qubes-vm-directory_perf2b2_dqm_d4.menu user-qubes-vm-directory_perf2b2_dqm_d5.menu user-qubes-vm-directory_perf2b2_dtw_dlive_dtest.menu user-qubes-vm-directory_personal.menu user-qubes-vm-directory_preload_dtest_ddvm.menu user-qubes-vm-directory_qb_dq1_dsrc.menu user-qubes-vm-directory_qb_dq2_ddst.menu user-qubes-vm-directory_qb_dq2_dsrc.menu user-qubes-vm-directory_qb_dq3_ddst.menu user-qubes-vm-directory_qb_dq3_dsrc.menu user-qubes-vm-directory_qdb_dtest.menu user-qubes-vm-directory_qperf_da.menu user-qubes-vm-directory_qperf_db.menu user-qubes-vm-directory_qrexec_ddst.menu user-qubes-vm-directory_qrexec_ddvm.menu user-qubes-vm-directory_qrexec_dsrc.menu user-qubes-vm-directory_qrx_ddst.menu user-qubes-vm-directory_qrx_dsrc.menu user-qubes-vm-directory_qrx_dtpl.menu user-qubes-vm-directory_sdw_dtest_dgw.menu user-qubes-vm-directory_sys_dfirewall.menu user-qubes-vm-directory_sys_dnet.menu user-qubes-vm-directory_sys_dusb.menu user-qubes-vm-directory_sys_dwhonix.menu user-qubes-vm-directory_t42_dgui_dvm.menu user-qubes-vm-directory_t43_dgui_dvm.menu user-qubes-vm-directory_t44_dqdb_dvm.menu user-qubes-vm-directory_t45_dclient.menu user-qubes-vm-directory_t45_ddeb13_dchk.menu user-qubes-vm-directory_t45_dsys_ddns.menu user-qubes-vm-directory_t45_dsys_dvpn.menu user-qubes-vm-directory_test_dnamed_ddisp.menu user-qubes-vm-directory_test_doom_ddvm.menu user-qubes-vm-directory_udp11335_dab13r131_ddst.menu user-qubes-vm-directory_udp11335_dab13r131_dsrc.menu user-qubes-vm-directory_udp11335_dab13r132_ddst.menu user-qubes-vm-directory_udp11335_dab13r132_dsrc.menu user-qubes-vm-directory_udp11335_dab13v431_ddst.menu user-qubes-vm-directory_udp11335_dab13v431_dsrc.menu user-qubes-vm-directory_udp11335_dab13v432_ddst.menu user-qubes-vm-directory_udp11335_dab13v432_dsrc.menu user-qubes-vm-directory_udp11335_dbatch_ddst.menu user-qubes-vm-directory_udp11335_dbatch_dsrc.menu user-qubes-vm-directory_udp11335_ddrops_ddst.menu user-qubes-vm-directory_udp11335_ddrops_dsrc.menu user-qubes-vm-directory_udp11335_ddsched_ddst.menu user-qubes-vm-directory_udp11335_ddsched_dsrc.menu user-qubes-vm-directory_udp11335_ddst_def.menu user-qubes-vm-directory_udp11335_dechoab_ddst.menu user-qubes-vm-directory_udp11335_dechoab_dsrc.menu user-qubes-vm-directory_udp11335_dfinal_ddst.menu user-qubes-vm-directory_udp11335_dfinal_dsrc.menu user-qubes-vm-directory_udp11335_dgig_ddst.menu user-qubes-vm-directory_udp11335_dgig_dsrc.menu user-qubes-vm-directory_udp11335_dnatbuf_ddst.menu user-qubes-vm-directory_udp11335_dnatbuf_dsrc.menu user-qubes-vm-directory_udp11335_dnative1_ddst.menu user-qubes-vm-directory_udp11335_dnative1_dsrc.menu user-qubes-vm-directory_udp11335_drabp18n1_ddst.menu user-qubes-vm-directory_udp11335_drabp18n1_dsrc.menu user-qubes-vm-directory_udp11335_draw_ddst.menu user-qubes-vm-directory_udp11335_draw_dsrc.menu user-qubes-vm-directory_udp11335_drgfast_ddst.menu user-qubes-vm-directory_udp11335_drgfast_dsrc.menu user-qubes-vm-directory_udp11335_drings_ddst.menu user-qubes-vm-directory_udp11335_drings_dsrc.menu user-qubes-vm-directory_udp11335_drqueue_ddst.menu user-qubes-vm-directory_udp11335_drqueue_dsrc.menu user-qubes-vm-directory_udp11335_drrb12_ddst.menu user-qubes-vm-directory_udp11335_drrb12_dsrc.menu user-qubes-vm-directory_udp11335_drrb3r1_ddst.menu user-qubes-vm-directory_udp11335_drrb3r1_dsrc.menu user-qubes-vm-directory_udp11335_drrb3r2_ddst.menu user-qubes-vm-directory_udp11335_drrb3r2_dsrc.menu user-qubes-vm-directory_udp11335_drrb4r1_ddst.menu user-qubes-vm-directory_udp11335_drrb4r1_dsrc.menu user-qubes-vm-directory_udp11335_drrb4r2_ddst.menu user-qubes-vm-directory_udp11335_drrb4r2_dsrc.menu user-qubes-vm-directory_udp11335_drrb5c_ddst.menu user-qubes-vm-directory_udp11335_drrb5c_dsrc.menu user-qubes-vm-directory_udp11335_drrb6_ddst.menu user-qubes-vm-directory_udp11335_drrb6_dsrc.menu user-qubes-vm-directory_udp11335_drrbatch_ddst.menu user-qubes-vm-directory_udp11335_drrbatch_dsrc.menu user-qubes-vm-directory_udp11335_drrbatchz_ddst.menu user-qubes-vm-directory_udp11335_drrbatchz_dsrc.menu user-qubes-vm-directory_udp11335_drrbf19_ddst.menu user-qubes-vm-directory_udp11335_drrbf19_dsrc.menu user-qubes-vm-directory_udp11335_drrboth_ddst.menu user-qubes-vm-directory_udp11335_drrboth_dsrc.menu user-qubes-vm-directory_udp11335_drrbytes_ddst.menu user-qubes-vm-directory_udp11335_drrbytes_dsrc.menu user-qubes-vm-directory_udp11335_drrcost_ddst.menu user-qubes-vm-directory_udp11335_drrcost_dsrc.menu user-qubes-vm-directory_udp11335_drrcpu4_ddst.menu user-qubes-vm-directory_udp11335_drrcpu4_dsrc.menu user-qubes-vm-directory_udp11335_drref16pre1_ddst.menu user-qubes-vm-directory_udp11335_drref16pre1_dsrc.menu user-qubes-vm-directory_udp11335_drref17pre1_ddst.menu user-qubes-vm-directory_udp11335_drref17pre1_dsrc.menu user-qubes-vm-directory_udp11335_drref18pre1_ddst.menu user-qubes-vm-directory_udp11335_drref18pre1_dsrc.menu user-qubes-vm-directory_udp11335_drref18pre2_ddst.menu user-qubes-vm-directory_udp11335_drref18pre2_dsrc.menu user-qubes-vm-directory_udp11335_drref19post_ddst.menu user-qubes-vm-directory_udp11335_drref19post_dsrc.menu user-qubes-vm-directory_udp11335_drref19pre1_ddst.menu user-qubes-vm-directory_udp11335_drref19pre1_dsrc.menu user-qubes-vm-directory_udp11335_drref19pre2_ddst.menu user-qubes-vm-directory_udp11335_drref19pre2_dsrc.menu user-qubes-vm-directory_udp11335_drref19pst2_ddst.menu user-qubes-vm-directory_udp11335_drref19pst2_dsrc.menu user-qubes-vm-directory_udp11335_drrefp18n1_ddst.menu user-qubes-vm-directory_udp11335_drrefp18n1_dsrc.menu user-qubes-vm-directory_udp11335_drrefp18n2_ddst.menu user-qubes-vm-directory_udp11335_drrefp18n2_dsrc.menu user-qubes-vm-directory_udp11335_drrf16svc_ddst.menu user-qubes-vm-directory_udp11335_drrf16svc_dsrc.menu user-qubes-vm-directory_udp11335_drrf17svc_ddst.menu user-qubes-vm-directory_udp11335_drrf17svc_dsrc.menu user-qubes-vm-directory_udp11335_drrf18svc_ddst.menu user-qubes-vm-directory_udp11335_drrf18svc_dsrc.menu user-qubes-vm-directory_udp11335_drrf19both2_ddst.menu user-qubes-vm-directory_udp11335_drrf19both2_dsrc.menu user-qubes-vm-directory_udp11335_drrf19both_ddst.menu user-qubes-vm-directory_udp11335_drrf19both_dsrc.menu user-qubes-vm-directory_udp11335_drrf19svc_ddst.menu user-qubes-vm-directory_udp11335_drrf19svc_dsrc.menu user-qubes-vm-directory_udp11335_drrf19wide_ddst.menu user-qubes-vm-directory_udp11335_drrf19wide_dsrc.menu user-qubes-vm-directory_udp11335_drrmode_ddst.menu user-qubes-vm-directory_udp11335_drrmode_dsrc.menu user-qubes-vm-directory_udp11335_drrmux_ddst.menu user-qubes-vm-directory_udp11335_drrmux_dsrc.menu user-qubes-vm-directory_udp11335_drronecall_ddst.menu user-qubes-vm-directory_udp11335_drronecall_dsrc.menu user-qubes-vm-directory_udp11335_drrpump_ddst.menu user-qubes-vm-directory_udp11335_drrpump_dsrc.menu user-qubes-vm-directory_udp11335_drrr12both_ddst.menu user-qubes-vm-directory_udp11335_drrr12both_dsrc.menu user-qubes-vm-directory_udp11335_drrr12svc_ddst.menu user-qubes-vm-directory_udp11335_drrr12svc_dsrc.menu user-qubes-vm-directory_udp11335_drrr12wide_ddst.menu user-qubes-vm-directory_udp11335_drrr12wide_dsrc.menu user-qubes-vm-directory_udp11335_drrr14svc_ddst.menu user-qubes-vm-directory_udp11335_drrr14svc_dsrc.menu user-qubes-vm-directory_udp11335_drrr3both2_ddst.menu user-qubes-vm-directory_udp11335_drrr3both2_dsrc.menu user-qubes-vm-directory_udp11335_drrr3both_ddst.menu user-qubes-vm-directory_udp11335_drrr3both_dsrc.menu user-qubes-vm-directory_udp11335_drrr3svc2_ddst.menu user-qubes-vm-directory_udp11335_drrr3svc2_dsrc.menu user-qubes-vm-directory_udp11335_drrr3svc_ddst.menu user-qubes-vm-directory_udp11335_drrr3svc_dsrc.menu user-qubes-vm-directory_udp11335_drrr3wide_ddst.menu user-qubes-vm-directory_udp11335_drrr3wide_dsrc.menu user-qubes-vm-directory_udp11335_drrr4both2_ddst.menu user-qubes-vm-directory_udp11335_drrr4both2_dsrc.menu user-qubes-vm-directory_udp11335_drrr4both_ddst.menu user-qubes-vm-directory_udp11335_drrr4both_dsrc.menu user-qubes-vm-directory_udp11335_drrr4svc_ddst.menu user-qubes-vm-directory_udp11335_drrr4svc_dsrc.menu user-qubes-vm-directory_udp11335_drrr4wide_ddst.menu user-qubes-vm-directory_udp11335_drrr4wide_dsrc.menu user-qubes-vm-directory_udp11335_drrr5both_ddst.menu user-qubes-vm-directory_udp11335_drrr5both_dsrc.menu user-qubes-vm-directory_udp11335_drrr5cboth_ddst.menu user-qubes-vm-directory_udp11335_drrr5cboth_dsrc.menu user-qubes-vm-directory_udp11335_drrr5csvc_ddst.menu user-qubes-vm-directory_udp11335_drrr5csvc_dsrc.menu user-qubes-vm-directory_udp11335_drrr5cwide_ddst.menu user-qubes-vm-directory_udp11335_drrr5cwide_dsrc.menu user-qubes-vm-directory_udp11335_drrr5svc_ddst.menu user-qubes-vm-directory_udp11335_drrr5svc_dsrc.menu user-qubes-vm-directory_udp11335_drrr6both_ddst.menu user-qubes-vm-directory_udp11335_drrr6both_dsrc.menu user-qubes-vm-directory_udp11335_drrr6svc_ddst.menu user-qubes-vm-directory_udp11335_drrr6svc_dsrc.menu user-qubes-vm-directory_udp11335_drrr6wide_ddst.menu user-qubes-vm-directory_udp11335_drrr6wide_dsrc.menu user-qubes-vm-directory_udp11335_drrreply_ddst.menu user-qubes-vm-directory_udp11335_drrreply_dsrc.menu user-qubes-vm-directory_udp11335_drrslice_ddst.menu user-qubes-vm-directory_udp11335_drrslice_dsrc.menu user-qubes-vm-directory_udp11335_drrsvc_ddst.menu user-qubes-vm-directory_udp11335_drrsvc_dsrc.menu user-qubes-vm-directory_udp11335_drrtrain_ddst.menu user-qubes-vm-directory_udp11335_drrtrain_dsrc.menu user-qubes-vm-directory_udp11335_drrupboth_ddst.menu user-qubes-vm-directory_udp11335_drrupboth_dsrc.menu user-qubes-vm-directory_udp11335_drruprates4_ddst.menu user-qubes-vm-directory_udp11335_drruprates4_dsrc.menu user-qubes-vm-directory_udp11335_drruprates_ddst.menu user-qubes-vm-directory_udp11335_drruprates_dsrc.menu user-qubes-vm-directory_udp11335_drrupsizes2_ddst.menu user-qubes-vm-directory_udp11335_drrupsizes2_dsrc.menu user-qubes-vm-directory_udp11335_drrupsizes4_ddst.menu user-qubes-vm-directory_udp11335_drrupsizes4_dsrc.menu user-qubes-vm-directory_udp11335_drrupsizes_ddst.menu user-qubes-vm-directory_udp11335_drrupsizes_dsrc.menu user-qubes-vm-directory_udp11335_drrupsvc_ddst.menu user-qubes-vm-directory_udp11335_drrupsvc_dsrc.menu user-qubes-vm-directory_udp11335_drrupwide_ddst.menu user-qubes-vm-directory_udp11335_drrupwide_dsrc.menu user-qubes-vm-directory_udp11335_drrv31both_ddst.menu user-qubes-vm-directory_udp11335_drrv31both_dsrc.menu user-qubes-vm-directory_udp11335_drrv31rate_ddst.menu user-qubes-vm-directory_udp11335_drrv31rate_dsrc.menu user-qubes-vm-directory_udp11335_drrv31svc_ddst.menu user-qubes-vm-directory_udp11335_drrv31svc_dsrc.menu user-qubes-vm-directory_udp11335_drrv3both_ddst.menu user-qubes-vm-directory_udp11335_drrv3both_dsrc.menu user-qubes-vm-directory_udp11335_drrv3svc_ddst.menu user-qubes-vm-directory_udp11335_drrv3svc_dsrc.menu user-qubes-vm-directory_udp11335_drrv43both5_ddst.menu user-qubes-vm-directory_udp11335_drrv43both5_dsrc.menu user-qubes-vm-directory_udp11335_drrv43both_ddst.menu user-qubes-vm-directory_udp11335_drrv43both_dsrc.menu user-qubes-vm-directory_udp11335_drrv43svc_ddst.menu user-qubes-vm-directory_udp11335_drrv43svc_dsrc.menu user-qubes-vm-directory_udp11335_drrv43wide_ddst.menu user-qubes-vm-directory_udp11335_drrv43wide_dsrc.menu user-qubes-vm-directory_udp11335_drrworkers_ddst.menu user-qubes-vm-directory_udp11335_drrworkers_dsrc.menu user-qubes-vm-directory_udp11335_dseqpy_ddst.menu user-qubes-vm-directory_udp11335_dseqpy_dsrc.menu user-qubes-vm-directory_udp11335_dsrc_def.menu user-qubes-vm-directory_udp11335_dtuned_ddst.menu user-qubes-vm-directory_udp11335_dtuned_dsrc.menu user-qubes-vm-directory_udp703_dr20a_ddst.menu user-qubes-vm-directory_udp703_dr20a_dsrc.menu user-qubes-vm-directory_udp703_dr20c_ddst.menu user-qubes-vm-directory_udp703_dr20c_dsrc.menu user-qubes-vm-directory_udp703_dr20d_ddst.menu user-qubes-vm-directory_udp703_dr20d_dsrc.menu user-qubes-vm-directory_udp703_dr20h_ddst.menu user-qubes-vm-directory_udp703_dr20h_dsrc.menu user-qubes-vm-directory_udp703_dr20j_ddst.menu user-qubes-vm-directory_udp703_dr20j_dsrc.menu user-qubes-vm-directory_udp703_dr20m_ddst.menu user-qubes-vm-directory_udp703_dr20m_dsrc.menu user-qubes-vm-directory_udp703_dr20o_ddst.menu user-qubes-vm-directory_udp703_dr20o_dsrc.menu user-qubes-vm-directory_udp703_dr20q_ddst.menu user-qubes-vm-directory_udp703_dr20q_dsrc.menu user-qubes-vm-directory_udp703_dr20s_ddst.menu user-qubes-vm-directory_udp703_dr20s_dsrc.menu user-qubes-vm-directory_udp703_dr20t_ddst.menu user-qubes-vm-directory_udp703_dr20t_dsrc.menu user-qubes-vm-directory_udp703_dr20v_ddst.menu user-qubes-vm-directory_udp703_dr20v_dsrc.menu user-qubes-vm-directory_udp703_dr20w_ddst.menu user-qubes-vm-directory_udp703_dr20w_dsrc.menu user-qubes-vm-directory_udp703_dr21x_ddst.menu user-qubes-vm-directory_udp703_dr21x_dsrc.menu user-qubes-vm-directory_udp703_dr22a_ddst.menu user-qubes-vm-directory_udp703_dr22a_dsrc.menu user-qubes-vm-directory_udp703_dr22b_ddst.menu user-qubes-vm-directory_udp703_dr22b_dsrc.menu user-qubes-vm-directory_udp703_dr22g2_ddst.menu user-qubes-vm-directory_udp703_dr22g2_dsrc.menu user-qubes-vm-directory_udp703_dr22g_ddst.menu user-qubes-vm-directory_udp703_dr22g_dsrc.menu user-qubes-vm-directory_udp703_dr22pre_ddst.menu user-qubes-vm-directory_udp703_dr22pre_dsrc.menu user-qubes-vm-directory_udp703_dr22t_ddst.menu user-qubes-vm-directory_udp703_dr22t_dsrc.menu user-qubes-vm-directory_udp703_dr24_ddst.menu user-qubes-vm-directory_udp703_dr24_dsrc.menu user-qubes-vm-directory_udp703_dr26_ddst.menu user-qubes-vm-directory_udp703_dr26_dsrc.menu user-qubes-vm-directory_udp703_dr27b_ddst.menu user-qubes-vm-directory_udp703_dr27b_dsrc.menu user-qubes-vm-directory_udp703_dr27_ddst.menu user-qubes-vm-directory_udp703_dr27_dsrc.menu user-qubes-vm-directory_udp703_dsmall.menu user-qubes-vm-directory_udp703_dt21_dunit.menu user-qubes-vm-directory_untrusted.menu user-qubes-vm-directory_vault.menu user-qubes-vm-directory_vga_db1c5e39a.menu user-qubes-vm-directory_vgc_d289acb5c.menu user-qubes-vm-directory_vgc_d3b99555f.menu user-qubes-vm-directory_vgc_d984b9829.menu user-qubes-vm-directory_vgc_de01e5c7e.menu user-qubes-vm-directory_vgn_db1c5e39a.menu user-qubes-vm-directory_vgp_d289acb5c.menu user-qubes-vm-directory_vgp_d3b99555f.menu user-qubes-vm-directory_vgp_d984b9829.menu user-qubes-vm-directory_vgp_de01e5c7e.menu user-qubes-vm-directory_whonix_dgateway_d18.menu user-qubes-vm-directory_whonix_dworkstation_d18_ddvm.menu user-qubes-vm-directory_whonix_dworkstation_d18.menu user-qubes-vm-directory_work.menu xdg-desktop-menu-dummy.menu 
+-- logs disp/perf2b2-am
+-rw-r--r-- 1 root root   5202 2026-12-08 01:09:54.747798535 +0000 [01;31m[Kdisp1[m[K980.log
+-rw-r--r-- 1 root root   5202 2026-12-08 01:18:42.775682677 +0000 [01;31m[Kdisp2[m[K200.log
+-rw-r--r-- 1 root root   5729 2026-12-05 23:46:47.075867996 +0000 [01;31m[Kdisp2[m[K94.log
+-rw-r--r-- 1 root root   5735 2026-12-05 23:53:32.695283233 +0000 [01;31m[Kdisp2[m[K999.log
+-rw-r--r-- 1 root root   5735 2026-12-03 15:05:25.999229541 +0000 [01;31m[Kdisp3[m[K021.log
+-rw-r--r-- 1 root root   5735 2026-12-09 05:20:32.712945007 +0000 [01;31m[Kdisp3[m[K535.log
+-rw-r--r-- 1 root root   5734 2026-12-05 23:55:39.910176268 +0000 [01;31m[Kdisp3[m[K646.log
+-rw-r--r-- 1 root root   5735 2026-12-09 04:24:55.548237749 +0000 [01;31m[Kdisp3[m[K656.log
+-rw-r--r-- 1 root root   5734 2026-12-05 23:59:17.061747478 +0000 [01;31m[Kdisp4[m[K414.log
+-rw-r--r-- 1 root root   5734 2026-12-03 15:03:59.048979953 +0000 [01;31m[Kdisp4[m[K652.log
+-rw-r--r-- 1 root root   5735 2026-12-05 23:49:45.532687007 +0000 [01;31m[Kdisp5[m[K692.log
+-rw-r--r-- 1 root root   5729 2026-12-05 23:59:11.908723145 +0000 [01;31m[Kdisp5[m[K83.log
+-rw-r--r-- 1 root root   5733 2026-12-03 15:07:47.320010089 +0000 [01;31m[Kdisp5[m[K849.log
+-rw-r--r-- 1 root root   5735 2026-12-05 23:53:42.384630680 +0000 [01;31m[Kdisp5[m[K976.log
+-rw-r--r-- 1 root root   5325 2026-12-03 12:33:36.881324678 +0000 [01;31m[Kdisp6[m[K797.log
+-rw-r--r-- 1 root root   5734 2026-12-09 04:25:28.296173349 +0000 [01;31m[Kdisp6[m[K875.log
+-rw-r--r-- 1 root root   5735 2026-12-03 15:06:37.898277902 +0000 [01;31m[Kdisp7[m[K055.log
+-rw-r--r-- 1 root root   5730 2026-12-05 23:56:42.060920891 +0000 [01;31m[Kdisp7[m[K17.log
+-rw-r--r-- 1 root root   5735 2026-12-09 05:11:20.093892945 +0000 [01;31m[Kdisp7[m[K519.log
+-rw-r--r-- 1 root root   5735 2026-12-06 00:00:11.929367759 +0000 [01;31m[Kdisp7[m[K589.log
+-rw-r--r-- 1 root root   5735 2026-12-03 15:09:05.573890692 +0000 [01;31m[Kdisp8[m[K065.log
+-rw-r--r-- 1 root root   5734 2026-12-05 23:57:28.027795708 +0000 [01;31m[Kdisp8[m[K720.log
+-rw-r--r-- 1 root root   5735 2026-12-05 23:55:28.476339008 +0000 [01;31m[Kdisp8[m[K741.log
+-rw-r--r-- 1 root root   5734 2026-12-05 23:52:36.275007992 +0000 [01;31m[Kdisp8[m[K953.log
+-rw-r--r-- 1 root root   5734 2026-12-05 23:48:35.751728915 +0000 [01;31m[Kdisp9[m[K232.log
+-rw-r--r-- 1 root root   5735 2026-12-05 23:48:22.566490677 +0000 [01;31m[Kdisp9[m[K366.log
+-rw-r--r-- 1 root root   5325 2026-12-03 12:31:54.881740809 +0000 [01;31m[Kdisp9[m[K438.log
+-rw-r--r-- 1 root root   5735 2026-12-05 23:56:36.691797171 +0000 [01;31m[Kdisp9[m[K800.log
+-rw-r--r-- 1 root root   5730 2026-12-06 00:00:06.754370916 +0000 [01;31m[Kdisp9[m[K90.log
+-rw-r-----  1 root qubes    177 2026-12-08 01:25:15.545558507 +0000 guid.[01;31m[Kdisp1[m[K980.log
+-rw-r-----  1 root qubes    176 2026-12-03 15:06:04.420219456 +0000 guid.[01;31m[Kdisp3[m[K021.log
+-rw-r-----  1 root qubes    176 2026-12-09 05:21:24.243771074 +0000 guid.[01;31m[Kdisp3[m[K535.log
+-rw-r-----  1 root qubes    176 2026-12-09 04:28:05.833875409 +0000 guid.[01;31m[Kdisp3[m[K656.log
+-rw-r-----  1 root qubes    176 2026-12-03 15:04:34.244218554 +0000 guid.[01;31m[Kdisp4[m[K652.log
+-rw-r-----  1 root qubes    176 2026-12-03 15:08:19.686220809 +0000 guid.[01;31m[Kdisp5[m[K849.log
+-rw-r-----  1 root qubes    176 2026-12-03 12:34:13.464584964 +0000 guid.[01;31m[Kdisp6[m[K797.log
+-rw-r-----  1 root qubes    176 2026-12-09 04:28:29.567874018 +0000 guid.[01;31m[Kdisp6[m[K875.log
+-rw-r-----  1 root qubes    176 2026-12-03 15:07:19.134220203 +0000 guid.[01;31m[Kdisp7[m[K055.log
+-rw-r-----  1 root qubes    176 2026-12-09 05:13:23.238970169 +0000 guid.[01;31m[Kdisp7[m[K519.log
+-rw-r-----  1 root qubes    176 2026-12-03 15:09:53.479221748 +0000 guid.[01;31m[Kdisp8[m[K065.log
+-rw-r-----  1 root qubes    176 2026-12-03 12:32:26.339583892 +0000 guid.[01;31m[Kdisp9[m[K438.log
+-rw-rw----  1 user qubes   1031 2026-12-08 01:25:15.996558541 +0000 qrexec.[01;31m[Kdisp1[m[K980.log
+-rw-rw----  1 user qubes    248 2026-12-08 01:20:36.545537886 +0000 qrexec.[01;31m[Kdisp2[m[K200.log
+-rw-rw----  1 user qubes   1156 2026-12-05 23:48:24.496374171 +0000 qrexec.[01;31m[Kdisp2[m[K94.log
+-rw-rw----  1 user qubes    248 2026-12-05 23:53:35.512397160 +0000 qrexec.[01;31m[Kdisp2[m[K999.log
+-rw-rw----  1 user qubes    671 2026-12-03 15:06:11.610219528 +0000 qrexec.[01;31m[Kdisp3[m[K021.log
+-rw-rw----  1 user qubes   1215 2026-12-09 05:21:28.008941767 +0000 qrexec.[01;31m[Kdisp3[m[K535.log
+-rw-rw----  1 user qubes   1156 2026-12-05 23:56:31.207410146 +0000 qrexec.[01;31m[Kdisp3[m[K646.log
+-rw-rw----  1 user qubes    818 2026-12-09 04:28:14.654874892 +0000 qrexec.[01;31m[Kdisp3[m[K656.log
+-rw-rw----  1 user qubes    380 2026-12-05 23:59:56.230425300 +0000 qrexec.[01;31m[Kdisp4[m[K414.log
+-rw-rw----  1 user qubes    671 2026-12-03 15:04:39.737218609 +0000 qrexec.[01;31m[Kdisp4[m[K652.log
+-rw-rw----  1 user qubes    248 2026-12-05 23:49:51.142380576 +0000 qrexec.[01;31m[Kdisp5[m[K692.log
+-rw-rw----  1 user qubes   1156 2026-12-05 23:59:53.078425067 +0000 qrexec.[01;31m[Kdisp5[m[K83.log
+-rw-rw----  1 user qubes    671 2026-12-03 15:08:25.700220869 +0000 qrexec.[01;31m[Kdisp5[m[K849.log
+-rw-rw----  1 user qubes   1932 2026-12-05 23:55:29.309405571 +0000 qrexec.[01;31m[Kdisp5[m[K976.log
+-rw-rw----  1 user qubes    671 2026-12-03 12:34:19.950585029 +0000 qrexec.[01;31m[Kdisp6[m[K797.log
+-rw-rw----  1 user qubes    818 2026-12-09 04:28:38.637873487 +0000 qrexec.[01;31m[Kdisp6[m[K875.log
+-rw-rw----  1 user qubes    671 2026-12-03 15:07:26.955220282 +0000 qrexec.[01;31m[Kdisp7[m[K055.log
+-rw-rw----  1 user qubes    380 2026-12-05 23:57:21.718413879 +0000 qrexec.[01;31m[Kdisp7[m[K17.log
+-rw-rw----  1 user qubes   1215 2026-12-09 05:13:28.203969878 +0000 qrexec.[01;31m[Kdisp7[m[K519.log
+-rw-rw----  1 user qubes   1156 2026-12-06 00:00:53.517981135 +0000 qrexec.[01;31m[Kdisp7[m[K589.log
+-rw-rw----  1 user qubes    671 2026-12-03 15:10:00.028221813 +0000 qrexec.[01;31m[Kdisp8[m[K065.log
+-rw-rw----  1 user qubes   1440 2026-12-05 23:59:06.899421653 +0000 qrexec.[01;31m[Kdisp8[m[K720.log
+-rw-rw----  1 user qubes    248 2026-12-05 23:55:32.698405821 +0000 qrexec.[01;31m[Kdisp8[m[K741.log
+-rw-rw----  1 user qubes   1156 2026-12-05 23:53:31.294396848 +0000 qrexec.[01;31m[Kdisp8[m[K953.log
+-rw-rw----  1 user qubes   1166 2026-12-05 23:49:46.493380232 +0000 qrexec.[01;31m[Kdisp9[m[K232.log
+-rw-rw----  1 user qubes    248 2026-12-05 23:48:28.306374453 +0000 qrexec.[01;31m[Kdisp9[m[K366.log
+-rw-rw----  1 user qubes    671 2026-12-03 12:32:34.828583977 +0000 qrexec.[01;31m[Kdisp9[m[K438.log
+-rw-rw----  1 user qubes   1156 2026-12-05 23:57:17.610413575 +0000 qrexec.[01;31m[Kdisp9[m[K800.log
+-rw-rw----  1 user qubes   1156 2026-12-06 00:00:49.383980829 +0000 qrexec.[01;31m[Kdisp9[m[K90.log
+-rw-rw-r--  1 user qubes     39 2026-12-08 01:25:26.784559338 +0000 qubesdb.[01;31m[Kdisp1[m[K980.log
+-rw-rw-r--  1 user qubes     13 2026-12-08 01:20:37.836537981 +0000 qubesdb.[01;31m[Kdisp2[m[K200.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:48:24.941374204 +0000 qubesdb.[01;31m[Kdisp2[m[K94.log
+-rw-rw-r--  1 user qubes     13 2026-12-05 23:53:36.440397228 +0000 qubesdb.[01;31m[Kdisp2[m[K999.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 15:06:15.076219562 +0000 qubesdb.[01;31m[Kdisp3[m[K021.log
+-rw-rw-r--  1 user qubes     39 2026-12-09 05:21:31.540941560 +0000 qubesdb.[01;31m[Kdisp3[m[K535.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:56:41.541410910 +0000 qubesdb.[01;31m[Kdisp3[m[K646.log
+-rw-rw-r--  1 user qubes     39 2026-12-09 04:28:16.461874786 +0000 qubesdb.[01;31m[Kdisp3[m[K656.log
+-rw-rw-r--  1 user qubes     39 2026-12-06 00:00:07.047977700 +0000 qubesdb.[01;31m[Kdisp4[m[K414.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 15:04:44.484218656 +0000 qubesdb.[01;31m[Kdisp4[m[K652.log
+-rw-rw-r--  1 user qubes     13 2026-12-05 23:49:52.249380657 +0000 qubesdb.[01;31m[Kdisp5[m[K692.log
+-rw-rw-r--  1 user qubes     39 2026-12-06 00:00:03.283977422 +0000 qubesdb.[01;31m[Kdisp5[m[K83.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 15:08:30.109220914 +0000 qubesdb.[01;31m[Kdisp5[m[K849.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:55:36.638406112 +0000 qubesdb.[01;31m[Kdisp5[m[K976.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 12:34:24.018585070 +0000 qubesdb.[01;31m[Kdisp6[m[K797.log
+-rw-rw-r--  1 user qubes     39 2026-12-09 04:28:39.844873416 +0000 qubesdb.[01;31m[Kdisp6[m[K875.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 15:07:30.490220317 +0000 qubesdb.[01;31m[Kdisp7[m[K055.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:57:32.206414654 +0000 qubesdb.[01;31m[Kdisp7[m[K17.log
+-rw-rw-r--  1 user qubes     39 2026-12-09 05:13:33.737969554 +0000 qubesdb.[01;31m[Kdisp7[m[K519.log
+-rw-rw-r--  1 user qubes     39 2026-12-06 00:00:59.281981561 +0000 qubesdb.[01;31m[Kdisp7[m[K589.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 15:10:03.428221847 +0000 qubesdb.[01;31m[Kdisp8[m[K065.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:59:16.519422364 +0000 qubesdb.[01;31m[Kdisp8[m[K720.log
+-rw-rw-r--  1 user qubes     13 2026-12-05 23:55:33.500405880 +0000 qubesdb.[01;31m[Kdisp8[m[K741.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:53:32.842396962 +0000 qubesdb.[01;31m[Kdisp8[m[K953.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:49:57.588381052 +0000 qubesdb.[01;31m[Kdisp9[m[K232.log
+-rw-rw-r--  1 user qubes     13 2026-12-05 23:48:29.371374532 +0000 qubesdb.[01;31m[Kdisp9[m[K366.log
+-rw-rw-r--  1 user qubes     39 2026-12-03 12:32:32.662583955 +0000 qubesdb.[01;31m[Kdisp9[m[K438.log
+-rw-rw-r--  1 user qubes     39 2026-12-05 23:57:28.111414352 +0000 qubesdb.[01;31m[Kdisp9[m[K800.log
+-rw-rw-r--  1 user qubes     39 2026-12-06 00:00:59.281981561 +0000 qubesdb.[01;31m[Kdisp9[m[K90.log
+-rw-r--r-- 1 root qubes     90252 2026-12-08 01:20:42.683538339 +0000 guest-[01;31m[Kdisp1[m[K980.log
+-rw-r--r-- 1 root qubes        37 2026-12-08 01:18:42.771529476 +0000 guest-[01;31m[Kdisp2[m[K200.log
+-rw-r--r-- 1 root qubes    121556 2026-12-05 23:48:22.561374028 +0000 guest-[01;31m[Kdisp2[m[K94.log
+-rw-r--r-- 1 root qubes        37 2026-12-05 23:53:32.643396947 +0000 guest-[01;31m[Kdisp2[m[K999.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.534143301 +0000 guest-[01;31m[Kdisp3[m[K021.log
+-rw-r--r-- 1 root qubes     24368 2026-12-03 15:06:02.966219441 +0000 guest-[01;31m[Kdisp3[m[K021.log-20261206.gz
+-rw-r--r-- 1 root qubes    129651 2026-12-09 05:21:23.111942054 +0000 guest-[01;31m[Kdisp3[m[K535.log
+-rw-r--r-- 1 root qubes    117683 2026-12-05 23:56:23.885409604 +0000 guest-[01;31m[Kdisp3[m[K646.log
+-rw-r--r-- 1 root qubes    132300 2026-12-09 04:28:01.761875647 +0000 guest-[01;31m[Kdisp3[m[K656.log
+-rw-r--r-- 1 root qubes    111310 2026-12-05 23:59:55.345425234 +0000 guest-[01;31m[Kdisp4[m[K414.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.570143304 +0000 guest-[01;31m[Kdisp4[m[K652.log
+-rw-r--r-- 1 root qubes     25411 2026-12-03 15:04:33.214218543 +0000 guest-[01;31m[Kdisp4[m[K652.log-20261206.gz
+-rw-r--r-- 1 root qubes        37 2026-12-05 23:49:45.441380154 +0000 guest-[01;31m[Kdisp5[m[K692.log
+-rw-r--r-- 1 root qubes    115751 2026-12-05 23:59:51.630424960 +0000 guest-[01;31m[Kdisp5[m[K83.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.607143306 +0000 guest-[01;31m[Kdisp5[m[K849.log
+-rw-r--r-- 1 root qubes     25952 2026-12-03 15:08:18.881220801 +0000 guest-[01;31m[Kdisp5[m[K849.log-20261206.gz
+-rw-r--r-- 1 root qubes    127394 2026-12-05 23:55:28.183405487 +0000 guest-[01;31m[Kdisp5[m[K976.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.665143311 +0000 guest-[01;31m[Kdisp6[m[K797.log
+-rw-r--r-- 1 root qubes     24645 2026-12-03 12:34:12.639584956 +0000 guest-[01;31m[Kdisp6[m[K797.log-20261206.gz
+-rw-r--r-- 1 root qubes    132978 2026-12-09 04:28:28.502874080 +0000 guest-[01;31m[Kdisp6[m[K875.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.716143315 +0000 guest-[01;31m[Kdisp7[m[K055.log
+-rw-r--r-- 1 root qubes     24499 2026-12-03 15:07:18.471220197 +0000 guest-[01;31m[Kdisp7[m[K055.log-20261206.gz
+-rw-r--r-- 1 root qubes    116107 2026-12-05 23:57:20.677413802 +0000 guest-[01;31m[Kdisp7[m[K17.log
+-rw-r--r-- 1 root qubes    126076 2026-12-09 05:13:22.255970227 +0000 guest-[01;31m[Kdisp7[m[K519.log
+-rw-r--r-- 1 root qubes    117118 2026-12-06 00:00:51.843981011 +0000 guest-[01;31m[Kdisp7[m[K589.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.763143318 +0000 guest-[01;31m[Kdisp8[m[K065.log
+-rw-r--r-- 1 root qubes     24294 2026-12-03 15:09:51.789221731 +0000 guest-[01;31m[Kdisp8[m[K065.log-20261206.gz
+-rw-r--r-- 1 root qubes        37 2026-12-08 01:06:21.778474707 +0000 guest-[01;31m[Kdisp8[m[K320.log
+-rw-r--r-- 1 root qubes    117620 2026-12-05 23:58:11.320417545 +0000 guest-[01;31m[Kdisp8[m[K720.log
+-rw-r--r-- 1 root qubes        37 2026-12-05 23:55:28.399405503 +0000 guest-[01;31m[Kdisp8[m[K741.log
+-rw-r--r-- 1 root qubes    118371 2026-12-05 23:53:30.015396753 +0000 guest-[01;31m[Kdisp8[m[K953.log
+-rw-r--r-- 1 root qubes    119727 2026-12-05 23:49:45.180380135 +0000 guest-[01;31m[Kdisp9[m[K232.log
+-rw-r--r-- 1 root qubes        37 2026-12-05 23:48:21.564373955 +0000 guest-[01;31m[Kdisp9[m[K366.log
+-rw-r--r-- 1 root qubes         0 2026-12-06 00:37:27.810143321 +0000 guest-[01;31m[Kdisp9[m[K438.log
+-rw-r--r-- 1 root qubes     23502 2026-12-03 12:32:25.945583888 +0000 guest-[01;31m[Kdisp9[m[K438.log-20261206.gz
+-rw-r--r-- 1 root qubes    117653 2026-12-05 23:57:16.578413499 +0000 guest-[01;31m[Kdisp9[m[K800.log
+-rw-r--r-- 1 root qubes    116734 2026-12-06 00:00:48.028980729 +0000 guest-[01;31m[Kdisp9[m[K90.log
+-- qubesd tracebacks since boot: 0
+-- dnf/rpm/update processes
+none
+2026-12-09T17:12:25.056Z
+
+### rc=0 host_utc_end=2026-12-09T17:12:25.099Z

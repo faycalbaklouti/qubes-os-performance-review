@@ -1,0 +1,17 @@
+### host_utc=2026-12-09T14:05:53.484Z host-side patch (dom0 has no 'patch' binary); GNU patch 2.7.6
+### originals (must equal dom0's installed sha256 86c489a7... / 74b1e2d5...):
+86c489a75832f5165cf0a92f4dac693a05f5c31d5430b6828ed9290d333a19fb  /srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host/qubesadmin/tools/qvm_template.py
+74b1e2d5eb89768e8a5926ac9a88da28bf34adcb8d3abff311770da8c39981f8  /srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host/qubesadmin/tools/qvm_template_postprocess.py
+### patch -d /srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host -p1 --dry-run < overlay-4.3.patch && patch -d /srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host -p1 < overlay-4.3.patch
+checking file qubesadmin/tools/qvm_template.py
+checking file qubesadmin/tools/qvm_template_postprocess.py
+patching file qubesadmin/tools/qvm_template.py
+patching file qubesadmin/tools/qvm_template_postprocess.py
+patch rc=0
+/srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host/qubesadmin/tools/qvm_template.py:1
+/srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host/qubesadmin/tools/qvm_template_postprocess.py:1
+### patched:
+61b78d228756bd810670ffaa320c363997f889e70388a9483f032feffbfb08f5  /srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host/qubesadmin/tools/qvm_template.py
+a2ff8b362f8729116160d34ceb63b252655c47afe78040a72895b69cdc8f32db  /srv/qubes-lab/runs/perf2-batch2-20261209/lanes/adminclient/lab/overlay-host/qubesadmin/tools/qvm_template_postprocess.py
+qvm_template.py
+qvm_template_postprocess.py

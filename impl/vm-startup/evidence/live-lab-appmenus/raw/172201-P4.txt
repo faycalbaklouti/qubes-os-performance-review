@@ -1,0 +1,53 @@
+### host_utc_start=2026-12-09T17:22:01.311Z timeout=300 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 P4 final-readback
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ
+qvm-ls --raw-data --fields NAME,STATE,CLASS < /dev/null | command grep --color=never -E '^(perf2b2|disp[0-9])' || echo "perf2b2/disp qubes: none"
+qvm-ls --running --raw-data --fields NAME,STATE,CLASS < /dev/null
+lvs --noheadings -o lv_name 2>/dev/null | command grep --color=never -E 'perf2b2|disp[0-9]' || echo "perf2b2/disp LVs: none"
+D=/usr/lib/python3.13/site-packages/qubesappmenusext
+sha256sum $D/__init__.py $D/__pycache__/*; stat -c '%i %h %A %U:%G %s %Y %n' $D/__init__.py $D/__pycache__/*
+rpm -V qubes-desktop-linux-common; echo "rpmV rc=$?"
+systemctl is-active qubesd qubes-qmemman qubes-qrexec-policy-daemon xenstored xenconsoled; systemctl --no-pager show -p MainPID,ActiveEnterTimestamp qubesd
+command ls -la /root/qubesappmenusext-__init__.py.stock /home/user/appmenus-live /tmp/perf2b2-appmenus-lab2 2>&1
+command ls -1 /home/user/.local/share/qubes-appmenus/ | command grep --color=never -E 'perf2b2|disp[0-9]' || echo "appmenus dirs perf2b2/disp: none"
+command ls -1 /home/user/.config/menus/applications-merged/ /home/user/.local/share/applications/ /home/user/.local/share/desktop-directories/ | command grep --color=never -E 'perf2b2_dam|perf2b2-am|disp[0-9]' || echo "menu files perf2b2-am/disp: none"
+echo "-- files newer than T0 (excluding dirs and ~/.cache)"; find /home/user /root /var/log/qubes /var/log/xen /var/log/libvirt /tmp /var/tmp -xdev -newermt @1796836639 -not -type d -not -path '/home/user/.cache/*' -printf '%TT %y %s [%p]\n' 2>/dev/null | sort | head -n 40
+who
+### output:
+2026-12-09T17:22:03.638Z
+perf2b2/disp qubes: none
+dom0|Running|AdminVM
+sys-firewall|Running|DispVM
+sys-net|Running|AppVM
+sys-usb|Running|DispVM
+sys-whonix|Running|AppVM
+perf2b2/disp LVs: none
+43514622494ae967230165cf2bc256ecfbfcc3612ebac8b7bcf506b88bbfbbf5  /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+c6afebddcd80d9f6896be0eed7a0cf625c47e7c71b9648727fdbe0ff34d35aa6  /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+1088907 1 -rw-r--r-- root:root 10991 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+1088940 2 -rw-r--r-- root:root 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+1088940 2 -rw-r--r-- root:root 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+rpmV rc=0
+active
+active
+active
+active
+active
+MainPID=1153296
+ActiveEnterTimestamp=Wed 2026-12-09 17:20:35 UTC
+ls: cannot access '/root/qubesappmenusext-__init__.py.stock': No such file or directory
+ls: cannot access '/home/user/appmenus-live': No such file or directory
+ls: cannot access '/tmp/perf2b2-appmenus-lab2': No such file or directory
+appmenus dirs perf2b2/disp: none
+menu files perf2b2-am/disp: none
+-- files newer than T0 (excluding dirs and ~/.cache)
+17:19:27.3689947820 f 872887 [/var/log/xen/console/hypervisor.log]
+17:20:09.0709951990 f 787108 [/var/log/xen/console/guest-sys-firewall.log]
+17:20:35.0249954590 f 4509276 [/var/log/xen/console/guest-sys-net.log]
+17:22:03.9729963490 f 308130286 [/var/log/xen/console/guest-sys-whonix.log]
+root     hvc1         2026-12-09 12:46
+
+### rc=0 host_utc_end=2026-12-09T17:22:04.408Z

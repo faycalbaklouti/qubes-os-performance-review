@@ -1,0 +1,103 @@
+2026-12-09T13:39:20.674680+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-tw-live-test: Creating directory: /var/lib/qubes/appvms/perf2b2-tw-live-test
+2026-12-09T13:39:20.908152+00:00 dom0 qubesd[3411]: INFO: Updating appmenus for 'perf2b2-tw-live-test' in 'dom0'
+2026-12-09T13:39:20.923000+00:00 dom0 audit[70581]: CRED_ACQ pid=70581 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:20.933360+00:00 dom0 kernel: kauditd_printk_skb: 2 callbacks suppressed
+2026-12-09T13:39:20.933447+00:00 dom0 kernel: audit: type=1103 audit(1796823560.923:318): pid=70581 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:20.954365+00:00 dom0 runuser[70581]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+2026-12-09T13:39:20.980762+00:00 dom0 kernel: audit: type=1105 audit(1796823560.953:319): pid=70581 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:20.953000+00:00 dom0 audit[70581]: USER_START pid=70581 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.002000+00:00 dom0 audit: BPF prog-id=69 op=UNLOAD
+2026-12-09T13:39:21.041792+00:00 dom0 kernel: audit: type=1334 audit(1796823561.002:320): prog-id=69 op=UNLOAD
+2026-12-09T13:39:21.041852+00:00 dom0 kernel: audit: type=1334 audit(1796823561.002:321): prog-id=68 op=UNLOAD
+2026-12-09T13:39:21.041876+00:00 dom0 kernel: audit: type=1334 audit(1796823561.002:322): prog-id=70 op=LOAD
+2026-12-09T13:39:21.041904+00:00 dom0 kernel: audit: type=1334 audit(1796823561.002:323): prog-id=71 op=LOAD
+2026-12-09T13:39:21.041925+00:00 dom0 kernel: audit: type=1334 audit(1796823561.002:324): prog-id=72 op=LOAD
+2026-12-09T13:39:21.002000+00:00 dom0 audit: BPF prog-id=68 op=UNLOAD
+2026-12-09T13:39:21.002000+00:00 dom0 audit: BPF prog-id=70 op=LOAD
+2026-12-09T13:39:21.002000+00:00 dom0 audit: BPF prog-id=71 op=LOAD
+2026-12-09T13:39:21.002000+00:00 dom0 audit: BPF prog-id=72 op=LOAD
+2026-12-09T13:39:21.012356+00:00 dom0 systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+2026-12-09T13:39:21.097686+00:00 dom0 systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+2026-12-09T13:39:21.097000+00:00 dom0 audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.121596+00:00 dom0 kernel: audit: type=1130 audit(1796823561.097:325): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.484034+00:00 dom0 qubesd[3411]: INFO: Updating appmenus for 'perf2b2-tw-live-test' in 'dom0'
+2026-12-09T13:39:21.492000+00:00 dom0 audit[70674]: CRED_ACQ pid=70674 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.515634+00:00 dom0 kernel: audit: type=1103 audit(1796823561.492:326): pid=70674 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.524880+00:00 dom0 runuser[70674]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+2026-12-09T13:39:21.524000+00:00 dom0 audit[70674]: USER_START pid=70674 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.548708+00:00 dom0 kernel: audit: type=1105 audit(1796823561.524:327): pid=70674 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.988829+00:00 dom0 runuser[70581]: pam_unix(runuser:session): session closed for user user
+2026-12-09T13:39:21.988000+00:00 dom0 audit[70581]: USER_END pid=70581 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:21.988000+00:00 dom0 audit[70581]: CRED_DISP pid=70581 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:22.317132+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-tw-live-test: Starting qube perf2b2-tw-live-test
+2026-12-09T13:39:22.378951+00:00 dom0 dmeventd[2476]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:39:22.393805+00:00 dom0 runuser[70674]: pam_unix(runuser:session): session closed for user user
+2026-12-09T13:39:22.393000+00:00 dom0 audit[70674]: USER_END pid=70674 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:22.393000+00:00 dom0 audit[70674]: CRED_DISP pid=70674 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:22.399067+00:00 dom0 dmeventd[2476]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:39:22.491695+00:00 dom0 dmeventd[2476]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:39:22.515800+00:00 dom0 dmeventd[2476]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:39:23.801652+00:00 dom0 kernel: loop6: detected capacity change from 0 to 1486968
+2026-12-09T13:39:23.901672+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-tw-live-test: Setting Qubes DB info for the qube
+2026-12-09T13:39:23.902190+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-tw-live-test: Starting Qubes DB
+2026-12-09T13:39:23.911000+00:00 dom0 audit[71069]: CRED_ACQ pid=71069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:23.918741+00:00 dom0 runuser[71069]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+2026-12-09T13:39:23.918000+00:00 dom0 audit[71069]: USER_START pid=71069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:23.926784+00:00 dom0 runuser[71069]: pam_unix(runuser:session): session closed for user user
+2026-12-09T13:39:23.926000+00:00 dom0 audit[71069]: USER_END pid=71069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:23.926000+00:00 dom0 audit[71069]: CRED_DISP pid=71069 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:23.934921+00:00 dom0 qubesd[3411]: INFO: vm.perf2b2-tw-live-test: Activating qube
+2026-12-09T13:39:23.944000+00:00 dom0 audit[71072]: CRED_ACQ pid=71072 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:23.955519+00:00 dom0 runuser[71072]: pam_unix(runuser:session): session opened for user user(uid=1000) by (uid=0)
+2026-12-09T13:39:23.955000+00:00 dom0 audit[71072]: USER_START pid=71072 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:40.554661+00:00 dom0 kernel: xen-blkback: backend/vbd/12/51712: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+2026-12-09T13:39:40.571764+00:00 dom0 kernel: xen-blkback: backend/vbd/12/51728: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+2026-12-09T13:39:40.590663+00:00 dom0 kernel: xen-blkback: backend/vbd/12/51744: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+2026-12-09T13:39:40.609637+00:00 dom0 kernel: xen-blkback: backend/vbd/12/51760: using 2 queues, protocol 1 (x86_64-abi) persistent grants
+2026-12-09T13:39:51.602912+00:00 dom0 systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+2026-12-09T13:39:51.602000+00:00 dom0 audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:51.609029+00:00 dom0 kernel: kauditd_printk_skb: 10 callbacks suppressed
+2026-12-09T13:39:51.609142+00:00 dom0 kernel: audit: type=1131 audit(1796823591.602:338): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:51.655000+00:00 dom0 audit: BPF prog-id=70 op=UNLOAD
+2026-12-09T13:39:51.666642+00:00 dom0 kernel: audit: type=1334 audit(1796823591.655:339): prog-id=70 op=UNLOAD
+2026-12-09T13:39:52.319790+00:00 dom0 runuser[71072]: pam_unix(runuser:session): session closed for user user
+2026-12-09T13:39:52.319000+00:00 dom0 audit[71072]: USER_END pid=71072 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:52.319000+00:00 dom0 audit[71072]: CRED_DISP pid=71072 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:52.367225+00:00 dom0 kernel: audit: type=1106 audit(1796823592.319:340): pid=71072 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_unix acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:52.367291+00:00 dom0 kernel: audit: type=1104 audit(1796823592.319:341): pid=71072 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_rootok acct="user" exe="/usr/sbin/runuser" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:39:52.486759+00:00 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.GetDate+nanoseconds: perf2b2-tw-live-test -> @default: allowed to dom0
+2026-12-09T13:39:53.405830+00:00 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: sys-net -> @default: allowed to dom0
+2026-12-09T13:39:53.806076+00:00 dom0 qrexec-policy-daemon[3462]: qrexec: qubes.Notifications+: perf2b2-tw-live-test -> @default: allowed to dom0
+2026-12-09T13:40:01.074219+00:00 dom0 kernel: xen-backend console-12-0: xenbus: device forcefully removed from xenstore
+2026-12-09T13:40:01.551099+00:00 dom0 dmeventd[2476]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:40:02.309759+00:00 dom0 dmeventd[2476]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:40:02.652594+00:00 dom0 dmeventd[2476]: No longer monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:40:02.707637+00:00 dom0 dmeventd[2476]: Monitoring thin pool qubes_dom0-vm--pool-tpool.
+2026-12-09T13:40:03.402000+00:00 dom0 audit[72153]: USER_ACCT pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.403000+00:00 dom0 audit[72153]: USER_CMD pid=72153 uid=1000 auid=0 ses=2 msg='cwd="/home/user/tw-live" cmd=6C766368616E6765202D61792071756265735F646F6D302F766D2D706572663262322D74772D6C6976652D746573742D70726976617465 exe="/usr/bin/sudo" terminal=? res=success'
+2026-12-09T13:40:03.502638+00:00 dom0 kernel: audit: type=1101 audit(1796823603.402:342): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.502689+00:00 dom0 kernel: audit: type=1123 audit(1796823603.403:343): pid=72153 uid=1000 auid=0 ses=2 msg='cwd="/home/user/tw-live" cmd=6C766368616E6765202D61792071756265735F646F6D302F766D2D706572663262322D74772D6C6976652D746573742D70726976617465 exe="/usr/bin/sudo" terminal=? res=success'
+2026-12-09T13:40:03.502712+00:00 dom0 kernel: audit: type=1110 audit(1796823603.404:344): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.502738+00:00 dom0 kernel: audit: type=1105 audit(1796823603.417:345): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.404000+00:00 dom0 audit[72153]: CRED_REFR pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.417000+00:00 dom0 audit[72153]: USER_START pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.404341+00:00 dom0 sudo[72153]:     user : PWD=/home/user/tw-live ; USER=root ; COMMAND=/usr/sbin/lvchange -ay qubes_dom0/vm-perf2b2-tw-live-test-private
+2026-12-09T13:40:03.418452+00:00 dom0 sudo[72153]: pam_unix(sudo:session): session opened for user root(uid=0) by root(uid=1000)
+2026-12-09T13:40:03.543174+00:00 dom0 sudo[72153]: pam_unix(sudo:session): session closed for user root
+2026-12-09T13:40:03.542000+00:00 dom0 audit[72153]: USER_END pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.542000+00:00 dom0 audit[72153]: CRED_DISP pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.587693+00:00 dom0 kernel: audit: type=1106 audit(1796823603.542:346): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.587766+00:00 dom0 kernel: audit: type=1104 audit(1796823603.542:347): pid=72153 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.718000+00:00 dom0 audit[72167]: USER_ACCT pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.720234+00:00 dom0 sudo[72167]:     user : PWD=/home/user/tw-live ; USER=root ; COMMAND=/usr/sbin/lvs -o lv_name,lv_size,data_percent,lv_attr qubes_dom0
+2026-12-09T13:40:03.731691+00:00 dom0 sudo[72167]: pam_unix(sudo:session): session opened for user root(uid=0) by root(uid=1000)
+2026-12-09T13:40:03.810477+00:00 dom0 kernel: audit: type=1101 audit(1796823603.718:348): pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:accounting grantors=pam_unix acct="user" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.810533+00:00 dom0 kernel: audit: type=1123 audit(1796823603.719:349): pid=72167 uid=1000 auid=0 ses=2 msg='cwd="/home/user/tw-live" cmd=6C7673202D6F206C765F6E616D652C6C765F73697A652C646174615F70657263656E742C6C765F617474722071756265735F646F6D30 exe="/usr/bin/sudo" terminal=? res=success'
+2026-12-09T13:40:03.810562+00:00 dom0 kernel: audit: type=1110 audit(1796823603.720:350): pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.810589+00:00 dom0 kernel: audit: type=1105 audit(1796823603.731:351): pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.719000+00:00 dom0 audit[72167]: USER_CMD pid=72167 uid=1000 auid=0 ses=2 msg='cwd="/home/user/tw-live" cmd=6C7673202D6F206C765F6E616D652C6C765F73697A652C646174615F70657263656E742C6C765F617474722071756265735F646F6D30 exe="/usr/bin/sudo" terminal=? res=success'
+2026-12-09T13:40:03.720000+00:00 dom0 audit[72167]: CRED_REFR pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.731000+00:00 dom0 audit[72167]: USER_START pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.846273+00:00 dom0 sudo[72167]: pam_unix(sudo:session): session closed for user root
+2026-12-09T13:40:03.845000+00:00 dom0 audit[72167]: USER_END pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'
+2026-12-09T13:40:03.846000+00:00 dom0 audit[72167]: CRED_DISP pid=72167 uid=1000 auid=0 ses=2 msg='op=PAM:setcred grantors=pam_env,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'

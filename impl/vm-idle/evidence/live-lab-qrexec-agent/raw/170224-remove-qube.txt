@@ -1,0 +1,39 @@
+### host_utc_start=2026-12-09T17:02:24.237Z timeout=300 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle remove
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+qvm-remove -f $Q </dev/null; echo "qvm-remove rc=$?"
+echo "perf2b2 qubes left: $(qvm-ls --raw-list | command grep -c '^perf2b2')"
+qvm-ls --raw-list | command grep '^perf2b2' || echo "qvm-ls: no perf2b2 qube"
+echo "perf2b2 LVM volumes: $(lvs --noheadings -o lv_name 2>/dev/null | command grep -c perf2b2)"
+echo "xenstore entries mentioning perf2b2: $(xenstore-ls -f / 2>/dev/null | command grep -c perf2b2)"
+echo "running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+systemctl is-active qubesd qubes-qmemman qubes-qrexec-policy-daemon xenstored xenconsoled | tr '\n' ' '; echo
+systemctl show -p MainPID qubes-qmemman | cat
+for p in $(rpm -qa 'qubes-core-qrexec*'); do echo "rpm -V $p: $(rpm -V $p | wc -l) differing files"; done
+echo "dom0 log files of the removed qube:"; ls -la /var/log/qubes/ /var/log/xen/console/ | command grep perf2b2-agentidle
+echo "perf2b2 log files of earlier lanes still in dom0: $(ls /var/log/qubes/ /var/log/xen/console/ | command grep perf2b2 | command grep -vc agentidle)"
+### output:
+qvm-remove rc=0
+perf2b2 qubes left: 0
+qvm-ls: no perf2b2 qube
+perf2b2 LVM volumes: 0
+xenstore entries mentioning perf2b2: 0
+running: dom0 sys-firewall sys-net sys-usb sys-whonix 
+active active active active active 
+MainPID=42149
+rpm -V qubes-core-qrexec-libs-4.3.15-1.fc41.x86_64: 0 differing files
+rpm -V qubes-core-qrexec-4.3.15-1.fc41.x86_64: 0 differing files
+rpm -V qubes-core-qrexec-dom0-4.3.15-1.fc41.x86_64: 0 differing files
+dom0 log files of the removed qube:
+-rw-rw----  1 user qubes  32475 Dec  9 17:02 qrexec.perf2b2-agentidle.log
+-rw-rw-r--  1 user qubes     39 Dec  9 17:02 qubesdb.perf2b2-agentidle.log
+-rw-r--r-- 1 root qubes    830087 Dec  9 17:02 guest-perf2b2-agentidle.log
+perf2b2 log files of earlier lanes still in dom0: 18
+
+### rc=0 host_utc_end=2026-12-09T17:02:37.638Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

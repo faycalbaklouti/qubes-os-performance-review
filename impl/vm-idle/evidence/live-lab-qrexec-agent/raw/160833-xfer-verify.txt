@@ -1,0 +1,15 @@
+### host_utc_start=2026-12-09T16:08:33.752Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle xfer-verify
+timeout 60 qvm-run --pass-io -u user perf2b2-agentidle 'cd /home/user && sha256sum agentidle.patch.gz.b64 && base64 -d agentidle.patch.gz.b64 | gunzip > agentidle.patch && sha256sum agentidle.patch && wc -c agentidle.patch' </dev/null; echo "verify-rc=$?"
+### output:
+[0;31m[0;31mc77c395281b50e7dd5af5450c8eb40d96a3171c8c772d3d16d8101d6826e829d  agentidle.patch.gz.b64
+18d04183b7fd903f1fb0915c82e66d296f0607d67c4c3cb7acbb9ab0c2be30ab  agentidle.patch
+13071 agentidle.patch
+[0m[0mverify-rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:08:36.683Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

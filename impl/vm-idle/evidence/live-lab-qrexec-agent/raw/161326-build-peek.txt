@@ -1,0 +1,38 @@
+### host_utc_start=2026-12-09T16:13:26.357Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle build-peek
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'date -u +%T; tail -c 1500 /root/build.log | tr "\r" "\n" | grep -v "^$" | tail -12; echo ---; ps -eo pid,etimes,pcpu,rss,args --sort=start_time | grep -E "[d]nf|[c]url|[u]pdate-check|[u]pgrades" | cut -c1-150; echo ---; systemctl show -p ActiveState,SubState,ExecMainStartTimestamp qubes-update-check.service; ip -4 route | head -3; getent hosts github.com | head -1' </dev/null
+### output:
+16:13:29
+ pam-devel                x86_64 0:1.7.2-2.fc44   updates               165.3 KiB
+ qubes-libvchan-xen-devel x86_64 0:4.2.8-1.fc44   qubes-vm-r4.3-current   3.1 KiB
+Installing dependencies:
+ git-core                 x86_64 0:2.56.1-1.fc44  updates                27.7 MiB
+ git-core-doc             noarch 0:2.56.1-1.fc44  updates                19.1 MiB
+ perl-Error               noarch 1:0.17030-3.fc44 fedora                 76.8 KiB
+ perl-Git                 noarch 0:2.56.1-1.fc44  updates                64.4 KiB
+Transaction Summary:
+ Installing:         7 packages
+ Changing reason:    1 package
+Total size of inbound packages is 9 MiB. Need to download 9 MiB.
+After this operation, 47 MiB extra will be used (install 47 MiB, remove 0 B).
+---
+    988     229  1.6 200248 dnf -y install gcc make git pam-devel qubes-libvchan-xen-devel pkgconf-pkg-config
+   1087     134  0.0  3660 /usr/bin/bash /usr/lib/qubes/upgrades-status-notify started-by-init
+   1088     134  0.0  3796 /usr/bin/bash /usr/lib/qubes/upgrades-installed-check
+   1089     134  0.0 31980 dnf -yq check-update
+---
+ActiveState=activating
+SubState=start
+ExecMainStartTimestamp=Wed 2026-12-09 16:11:14 UTC
+default via 10.138.18.33 dev eth0 onlink 
+10.138.18.33 dev eth0 scope link 
+48.202.91.176   github.com
+
+### rc=0 host_utc_end=2026-12-09T16:13:29.550Z
+### host_pgrep_after:
+534331 flock -w 120 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py # perf2b2-agentidle build-poll timeout 40 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf
+535031 python3 /srv/qubes-lab/scripts/dom0-exec.py # perf2b2-agentidle build-poll timeout 40 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf2b2-agentidle 'tail -2 /root/build.log; i
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

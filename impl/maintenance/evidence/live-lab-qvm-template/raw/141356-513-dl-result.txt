@@ -1,0 +1,52 @@
+### host_utc_start=2026-12-09T14:13:56.514Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac dl-result
+cat /tmp/perf2b2-ac/dl.done; tr '\r' '\n' < /tmp/perf2b2-ac/dl.log | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | grep -v '^ *$' | tail -n 40; command ls -la --color=never /var/tmp/qvmt-dl/
+### output:
+STEPRC=0
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  85%|████████▍ | 186M/219M [01:44<00:12, 2.64MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  85%|████████▌ | 187M/219M [01:44<00:12, 2.61MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  86%|████████▌ | 188M/219M [01:45<00:11, 2.63MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  86%|████████▋ | 189M/219M [01:45<00:11, 2.70MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  87%|████████▋ | 190M/219M [01:46<00:10, 2.68MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  87%|████████▋ | 191M/219M [01:46<00:10, 2.67MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  88%|████████▊ | 192M/219M [01:46<00:09, 2.72MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  88%|████████▊ | 193M/219M [01:47<00:09, 2.76MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  89%|████████▊ | 194M/219M [01:47<00:08, 2.78MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  89%|████████▉ | 195M/219M [01:47<00:08, 2.89MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  90%|████████▉ | 196M/219M [01:48<00:07, 2.95MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  90%|█████████ | 197M/219M [01:48<00:07, 2.93MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  91%|█████████ | 198M/219M [01:48<00:06, 3.04MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  91%|█████████ | 199M/219M [01:49<00:06, 3.11MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  92%|█████████▏| 200M/219M [01:49<00:05, 3.16MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  92%|█████████▏| 201M/219M [01:49<00:05, 3.01MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  93%|█████████▎| 202M/219M [01:50<00:05, 2.88MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  93%|█████████▎| 203M/219M [01:50<00:05, 2.76MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  93%|█████████▎| 204M/219M [01:51<00:05, 2.50MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  94%|█████████▍| 206M/219M [01:51<00:05, 2.41MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  94%|█████████▍| 207M/219M [01:52<00:05, 2.30MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  95%|█████████▍| 208M/219M [01:52<00:04, 2.30MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  95%|█████████▌| 209M/219M [01:53<00:04, 2.27MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  96%|█████████▌| 210M/219M [01:53<00:03, 2.31MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  96%|█████████▋| 211M/219M [01:54<00:03, 2.25MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  97%|█████████▋| 212M/219M [01:54<00:03, 2.29MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  97%|█████████▋| 213M/219M [01:55<00:02, 2.27MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  98%|█████████▊| 214M/219M [01:55<00:02, 2.12MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  98%|█████████▊| 215M/219M [01:56<00:01, 2.04MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  99%|█████████▉| 216M/219M [01:56<00:01, 2.03MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310:  99%|█████████▉| 217M/219M [01:57<00:00, 2.02MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310: 100%|█████████▉| 218M/219M [01:57<00:00, 1.91MB/s]
+qubes-template-debian-13-minimal-0:4.3.0-202607181310: 100%|█████████▉| 218M/219M [01:58<00:00, 1.84MB/s]
+download exit 0
+9c1e647435eaee4575538403f7b5ce084bf068ef87119ecdc6305e0fbb27624a  /var/tmp/qvmt-dl/qubes-template-debian-13-minimal-0:4.3.0-202607181310.rpm
+total 213580
+drwxr-xr-x  2 user user      4096 Dec  9 14:13 .
+drwxrwxrwt 12 root root      4096 Dec  9 14:11 ..
+-rw-r-----  1 user user 218697632 Dec  9 14:13 qubes-template-debian-13-minimal-0:4.3.0-202607181310.rpm
+== DL end 2026-12-09T14:13:24Z
+total 213580
+drwxr-xr-x  2 user user      4096 Dec  9 14:13 .
+drwxrwxrwt 12 root root      4096 Dec  9 14:11 ..
+-rw-r-----  1 user user 218697632 Dec  9 14:13 qubes-template-debian-13-minimal-0:4.3.0-202607181310.rpm
+
+### rc=0 host_utc_end=2026-12-09T14:13:58.870Z

@@ -1,0 +1,100 @@
+### host_utc_start=2026-12-09T13:47:59.075Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; date -u +%FT%T.%3NZ; ls -d /home/user/tw-live 2>&1; echo "== running"; qvm-ls --running | cat; echo "perf2b2 qubes: $(qvm-ls --raw-list | grep -c perf2b2)"; echo "perf2b2/tw-live LVs: $(lvs --noheadings -o lv_name qubes_dom0 | grep -c -e perf2b2 -e tw-live)"; T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py; C=/usr/lib/python3.13/site-packages/qubes/__pycache__; sha256sum $T $C/tarwriter.cpython-313.pyc $C/tarwriter.cpython-313.opt-1.pyc; stat -c '%n size=%s mode=%a owner=%U:%G mtime=%Y inode=%i links=%h' $T $C/tarwriter.cpython-313.pyc $C/tarwriter.cpython-313.opt-1.pyc; echo "rpm -V tarwriter lines: $(rpm -V qubes-core-dom0 | grep -c tarwriter)"; echo "== services"; systemctl is-active qubesd qubes-qmemman qubes-qrexec-policy-daemon; echo "== backup profiles"; ls -A /etc/qubes/backup/ | wc -l; echo "== /var/tmp"; ls -A /var/tmp; echo "hostnamed: $(systemctl is-active systemd-hostnamed)"; journalctl -u systemd-hostnamed --since "2026-12-09 13:30:00 UTC" --no-pager -o short-iso | tail -n 6; echo "== leftover processes"; pgrep -af -e tw-live -e perf2b2 | grep -v pgrep; echo "== xl list"; xl list | cat
+### output:
+2026-12-09T13:48:01.425Z
+ls: cannot access '/home/user/tw-live': No such file or directory
+== running
+please wait... -\|/-\|/-\|/-\|/-._.-^-._.-^-\|/                NAME          STATE    CLASS    LABEL  TEMPLATE           NETVM
+dom0          Running  AdminVM  black  -                  -
+sys-firewall  Running  DispVM   green  default-dvm        sys-net
+sys-net       Running  AppVM    red    fedora-44-xfce     -
+sys-usb       Running  DispVM   red    default-dvm        -
+sys-whonix    Running  AppVM    black  whonix-gateway-18  sys-firewall
+perf2b2 qubes: 0
+perf2b2/tw-live LVs: 0
+d47c52aad5dfdbaab8af66a34d95689f7d9f3d94248464e79e6313b05e59fd62  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc
+1309d7f001e54265f3afe690e9c0bc52c4663d66352f0640cc12029ba8e300da  /usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py size=6924 mode=644 owner=root:root mtime=1792195200 inode=972848 links=1
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=2
+/usr/lib/python3.13/site-packages/qubes/__pycache__/tarwriter.cpython-313.opt-1.pyc size=8996 mode=644 owner=root:root mtime=1792195200 inode=972556 links=2
+rpm -V tarwriter lines: 0
+== services
+active
+active
+active
+== backup profiles
+0
+== /var/tmp
+connect_udp-tests
+[0m[01;31mopenssh-server-9.9p1-4.fc41.x86_64.rpm[0m
+[01;34msystemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-dbus-broker.service-xGrk1x[0m
+[01;34msystemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-polkit.service-jbRpkn[0m
+[01;34msystemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-rtkit-daemon.service-A8YZTi[0m
+[01;34msystemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-systemd-logind.service-EwpMpc[0m
+[01;34msystemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-upower.service-Z1HOMV[0m
+[01;34mudp703-r24[0m
+[01;34mudp703-r26[0m
+[01;34mudp703-r27[0m
+[01;34mudp703-small[0m
+hostnamed: inactive
+2026-12-09T13:39:21+00:00 dom0 systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+2026-12-09T13:39:21+00:00 dom0 systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+2026-12-09T13:39:51+00:00 dom0 systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+2026-12-09T13:46:36+00:00 dom0 systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+2026-12-09T13:46:36+00:00 dom0 systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+2026-12-09T13:47:06+00:00 dom0 systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+== leftover processes
+pgrep: invalid option -- 'e'
+
+Usage:
+ pgrep [options] <pattern>
+
+Options:
+ -d, --delimiter <string>  specify output delimiter
+ -l, --list-name           list PID and process name
+ -a, --list-full           list PID and full command line
+ -v, --inverse             negates the matching
+ -w, --lightweight         list all TID
+ -c, --count               count of matching processes
+ -f, --full                use full process name to match
+ -g, --pgroup <PGID,...>   match listed process group IDs
+ -G, --group <GID,...>     match real group IDs
+ -i, --ignore-case         match case insensitively
+ -n, --newest              select most recently started
+ -o, --oldest              select least recently started
+ -O, --older <seconds>     select where older than seconds
+ -P, --parent <PPID,...>   match only child processes of the given parent
+ -s, --session <SID,...>   match session IDs
+     --signal <sig>        signal to send (either number or name)
+ -t, --terminal <tty,...>  match by controlling terminal
+ -u, --euid <ID,...>       match by effective IDs
+ -U, --uid <ID,...>        match by real IDs
+ -x, --exact               match exactly with the command name
+ -F, --pidfile <file>      read PIDs from file
+ -L, --logpidfile          fail if PID file is not locked
+ -r, --runstates <state>   match runstates [D,S,Z,...]
+ -A, --ignore-ancestors    exclude our ancestors from results
+ --cgroup <grp,...>        match by cgroup v2 names
+ --ns <PID>                match the processes that belong to the same
+                           namespace as <pid>
+ --nslist <ns,...>         list which namespaces will be considered for
+                           the --ns option.
+                           Available namespaces: ipc, mnt, net, pid, user, uts
+
+ -h, --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see pgrep(1).
+== xl list
+Name                                        ID   Mem VCPUs	State	Time(s)
+Domain-0                                     0  4080    10     r-----    1688.3
+sys-net                                      1   384     2     -b----     906.2
+sys-net-dm                                   2   144     1     -b----      18.5
+sys-usb                                      3   284     2     -b----     500.1
+sys-usb-dm                                   4   144     1     -b----      17.9
+sys-firewall                                 5  3984     2     -b----    1727.4
+sys-whonix                                   6   500     2     -b----    2641.9
+
+### rc=0 host_utc_end=2026-12-09T13:48:02.253Z

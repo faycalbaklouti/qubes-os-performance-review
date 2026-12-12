@@ -1,0 +1,54 @@
+### host_utc_start=2026-12-09T16:33:25.463Z timeout=400 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle install-patched
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'echo "getenforce=$(getenforce)"; ls -Z /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched; sha256sum /usr/lib/qubes/qrexec-agent /root/qrexec-agent.patched; findmnt -n /usr/lib/qubes/qrexec-agent || echo "no bind mount"; p=$(systemctl show -p MainPID --value qubes-qrexec-agent); sleep 3; echo "MainPID before=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16) idle_syscall=$(cut -d" " -f1-4 /proc/$p/syscall)"' </dev/null
+echo "== step 5: bind mount + restart"; s=$(date +%s); timeout 150 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'mount --bind /root/qrexec-agent.patched /usr/lib/qubes/qrexec-agent && systemctl restart qubes-qrexec-agent; echo "mount+restart rc=$?"' </dev/null; echo "step5 qvm-run rc=$? secs=$(( $(date +%s) - s ))"
+sleep 5
+timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'echo ok' </dev/null; echo "step5 echo-ok rc=$?"
+echo "== step 6: running binary"; timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "MainPID after=$p"; readlink /proc/$p/exe; findmnt -n /usr/lib/qubes/qrexec-agent; sha256sum /proc/$p/exe /root/qrexec-agent.patched /usr/lib/qubes/qrexec-agent; ls -Z /usr/lib/qubes/qrexec-agent; echo "context=$(tr -d "\0" < /proc/$p/attr/current)"; systemctl show -p ActiveState,SubState,NRestarts,ExecMainStartTimestamp qubes-qrexec-agent; journalctl --no-pager -o short-iso -u qubes-qrexec-agent -n 10; echo "AVC denials since boot: $(journalctl --no-pager -b | grep -c "avc:  denied") (with qrexec: $(journalctl --no-pager -b | grep "avc:  denied" | grep -c qrexec))"' </dev/null; echo "step6 rc=$?"
+### output:
+getenforce=Enforcing
+system_u:object_r:qubes_qrexec_agent_exec_t:s0 /root/qrexec-agent.patched
+system_u:object_r:qubes_qrexec_agent_exec_t:s0 /usr/lib/qubes/qrexec-agent
+f99fd87a97fe0806a7a700775ebc688916da154c22144fcdfbcfee13f5fb4236  /usr/lib/qubes/qrexec-agent
+251ba3fa7c4e3f190d5628c7d9aac5eef9c6f49fcef20d36c8ad2783766ad0c9  /root/qrexec-agent.patched
+no bind mount
+MainPID before=659 exe_sha256=f99fd87a97fe0806 idle_syscall=271 0x7ffc8f1b8ac0 0x2 0x7ffc8f1b8830
+== step 5: bind mount + restart
+mount+restart rc=0
+step5 qvm-run rc=0 secs=1
+ok
+step5 echo-ok rc=0
+== step 6: running binary
+MainPID after=13122
+/usr/lib/qubes/qrexec-agent
+/usr/lib/qubes/qrexec-agent /dev/mapper/dmroot[/root/qrexec-agent.patched] ext4 rw,noatime,seclabel,discard
+251ba3fa7c4e3f190d5628c7d9aac5eef9c6f49fcef20d36c8ad2783766ad0c9  /proc/13122/exe
+251ba3fa7c4e3f190d5628c7d9aac5eef9c6f49fcef20d36c8ad2783766ad0c9  /root/qrexec-agent.patched
+251ba3fa7c4e3f190d5628c7d9aac5eef9c6f49fcef20d36c8ad2783766ad0c9  /usr/lib/qubes/qrexec-agent
+system_u:object_r:qubes_qrexec_agent_exec_t:s0 /usr/lib/qubes/qrexec-agent
+context=system_u:system_r:local_login_t:s0-s0:c0.c1023
+ActiveState=active
+SubState=running
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-09 16:33:32 UTC
+2026-12-09T16:33:32+00:00 perf2b2-agentidle systemd[1]: Starting qubes-qrexec-agent.service - Qubes remote exec agent...
+2026-12-09T16:33:32+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: Found left-over process 13088 (qrexec-agent) in control group while starting unit. Ignoring.
+2026-12-09T16:33:32+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-12-09T16:33:32+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: Found left-over process 13091 (logger) in control group while starting unit. Ignoring.
+2026-12-09T16:33:32+00:00 perf2b2-agentidle systemd[1]: qubes-qrexec-agent.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-12-09T16:33:32+00:00 perf2b2-agentidle systemd[1]: Started qubes-qrexec-agent.service - Qubes remote exec agent.
+2026-12-09T16:33:32+00:00 perf2b2-agentidle qrexec-agent[13088]: 2026-12-09 16:33:32.388 qrexec-agent[13088]: qrexec-agent-data.c:309:handle_new_process_common: pid 13090 exited with 0
+2026-12-09T16:33:37+00:00 perf2b2-agentidle qrexec-agent[13126]: 2026-12-09 16:33:37.607 qrexec-agent[13126]: qrexec-agent-data.c:274:handle_new_process_common: executed: user:QUBESRPC qubes.VMShell+ dom0 (pid 13128)
+2026-12-09T16:33:38+00:00 perf2b2-agentidle qrexec-agent[13126]: 2026-12-09 16:33:38.876 qrexec-agent[13126]: qrexec-agent-data.c:309:handle_new_process_common: pid 13128 exited with 0
+2026-12-09T16:33:39+00:00 perf2b2-agentidle qrexec-agent[13190]: 2026-12-09 16:33:39.054 qrexec-agent[13190]: qrexec-agent-data.c:274:handle_new_process_common: executed: user:QUBESRPC qubes.VMRootShell+ dom0 (pid 13192)
+AVC denials since boot: 1 (with qrexec: 0)
+step6 rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:33:40.134Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

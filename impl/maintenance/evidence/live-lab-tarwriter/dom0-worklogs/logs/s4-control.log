@@ -1,0 +1,81 @@
++ : begin s4
++ date -u +%FT%T.%3NZ
+2026-12-09T13:42:13.306Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ sha256sum -c installed.sha
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py: OK
++ echo tw-live-passphrase
++ mkdir -p /home/user/tw-live/backup-stock
++ qvm-backup --yes -p /home/user/tw-live/pass /home/user/tw-live/backup-stock perf2b2-tw-live-test
+Making a backup... 0.00%Making a backup... 0.02%Making a backup... 0.04%Making a backup... 10.18%Making a backup... 21.66%Making a backup... 33.60%Making a backup... 44.87%Making a backup... 55.76%Making a backup... 67.06%Making a backup... 100.02%------------------+--------------+--------------+
+               VM |         type |         size |
+------------------+--------------+--------------+
+perf2b2-tw-live-test |           VM |    298.4 MiB |
+------------------+--------------+--------------+
+      Total size: |                   298.4 MiB |
+------------------+--------------+--------------+
+VMs not selected for backup:
+ - anon-whonix
+ - debian-13-xfce
+ - default-dvm
+ - default-mgmt-dvm
+ - dom0
+ - fedora-44-xfce
+ - personal
+ - qdb-test
+ - qrx-dst
+ - qrx-src
+ - sys-firewall
+ - sys-net
+ - sys-usb
+ - sys-whonix
+ - untrusted
+ - vault
+ - whonix-gateway-18
+ - whonix-workstation-18
+ - whonix-workstation-18-dvm
+ - work
+
+
+
++ echo 'backup rc=0'
+backup rc=0
++ qvm-backup-restore --verify-only -p /home/user/tw-live/pass '/home/user/tw-live/backup-stock/qubes-backup-*'
+app: Checking backup content...
+Traceback (most recent call last):
+  File "/usr/bin/qvm-backup-restore", line 5, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/tools/qvm_backup_restore.py", line 271, in main
+    backup = BackupRestore(args.app, args.backup_location,
+        appvm, passphrase, location_is_service=args.location_is_service,
+        force_compression_filter=args.compression)
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 999, in __init__
+    self.header_data = self._retrieve_backup_header()
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 1310, in _retrieve_backup_header
+    header_files = self._retrieve_backup_header_files(
+        ['backup-header', 'backup-header.hmac'], allow_none=True)
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 1247, in _retrieve_backup_header_files
+    self._start_retrieval_process(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        files, len(files), 1024 * 1024)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/site-packages/qubesadmin/backup/restore.py", line 1056, in _start_retrieval_process
+    backup_stdin = open(self.backup_location, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/tw-live/backup-stock/qubes-backup-*'
++ echo 'verify rc=1'
+verify rc=1
++ ls -la /home/user/tw-live/backup-stock
+total 204920
+drwxr-xr-x 2 user user      4096 Dec  9 13:42 .
+drwxr-xr-x 4 user user      4096 Dec  9 13:42 ..
+-rw-r--r-- 1 root root 209827840 Dec  9 13:42 qubes-2026-12-09T134213
++ sha256sum -c installed.sha
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py: OK
++ : end s4
++ date -u +%FT%T.%3NZ
+2026-12-09T13:42:30.475Z

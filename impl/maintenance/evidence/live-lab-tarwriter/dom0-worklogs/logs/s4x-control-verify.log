@@ -1,0 +1,33 @@
++ : begin s4x
++ date -u +%FT%T.%3NZ
+2026-12-09T13:43:46.460Z
++ cd /home/user/tw-live
++ . ./state.env
+++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
+++ V=/dev/qubes_dom0/vm-perf2b2-tw-live-test-private
++ ls -la /home/user/tw-live/backup-stock/
+total 204924
+drwxr-xr-x 2 user user      4096 Dec  9 13:42 .
+drwxr-xr-x 4 user user      4096 Dec  9 13:43 ..
+-rw-r--r-- 1 root root 209827840 Dec  9 13:42 qubes-2026-12-09T134213
++ qvm-backup-restore --verify-only -p /home/user/tw-live/pass /home/user/tw-live/backup-stock/qubes-2026-12-09T134213
+app: Checking backup content...
+app: The above VM archive(s) will be verified.
+app: Existing VMs will NOT be removed or altered.
+qubesadmin.backup: -> Verifying perf2b2-tw-live-test...
+qubesadmin.backup: Extracting data: 298.4 MiB to restore
+The following VMs are included in the backup:
+
+----------------------+-------+----------------+-----------+-------+
+                 name |  type |       template |     netvm | label |
+----------------------+-------+----------------+-----------+-------+
+ perf2b2-tw-live-test | AppVM | fedora-44-xfce | (default) |   red |
+
+qubesadmin.backup: -> Done.
++ echo 'verify rc=0'
+verify rc=0
++ sha256sum -c installed.sha
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py: OK
++ : end s4x
++ date -u +%FT%T.%3NZ
+2026-12-09T13:44:01.117Z

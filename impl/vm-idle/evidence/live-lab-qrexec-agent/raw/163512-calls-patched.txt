@@ -1,0 +1,52 @@
+### host_utc_start=2026-12-09T16:35:12.520Z timeout=1500 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle calls-patched
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+echo "PRE dom0_utc=$(date -u +%FT%T.%3NZ) running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "agent pid=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16)"' </dev/null
+echo "== C1 single dom0->qube call as user:"; timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'echo ok' </dev/null; echo "C1 rc=$?"
+echo "== C2 single dom0->qube call as root:"; timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'echo ok-root' </dev/null; echo "C2 rc=$?"
+echo "== C3 single qube->dom0 qubes.GetDate (policy: allow target=dom0):"; timeout 90 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'timeout 30 qrexec-client-vm dom0 qubes.GetDate </dev/null; echo "C3 exit=$?"' </dev/null; echo "C3 qvm-run rc=$?"
+echo "== C4 single qube->dom0 call of a service without policy (refused):"; timeout 90 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'timeout 30 qrexec-client-vm dom0 perf2b2.NoSuchService </dev/null; echo "C4 exit=$?"' </dev/null; echo "C4 qvm-run rc=$?"
+echo "== C5 incomplete trigger request, expected closed after TRIGGER_CLIENT_TIMEOUT 5 s:"; timeout 90 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'python3 /home/user/trig.py 30' </dev/null; echo "C5 qvm-run rc=$?"
+echo "== B1 dom0->qube 100 calls, xargs -P 8, exit-code histogram:"; s=$(date +%s); seq 100 | xargs -P 8 -I{} sh -c 'timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io perf2b2-agentidle true </dev/null >/dev/null 2>&1; echo $?' | sort | uniq -c; echo "B1 secs=$(( $(date +%s) - s ))"
+echo "== B2 dom0->qube 100 calls, xargs -P 20 (request step 7), exit-code histogram:"; s=$(date +%s); seq 100 | xargs -P 20 -I{} sh -c 'timeout 60 qvm-run --no-color-output --no-color-stderr --pass-io perf2b2-agentidle true </dev/null >/dev/null 2>&1; echo $?' | sort | uniq -c; echo "B2 secs=$(( $(date +%s) - s ))"
+echo "== B3 qube->dom0 200 qubes.GetDate calls, xargs -P 8, exit-code histogram:"; s=$(date +%s); timeout 900 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'seq 200 | xargs -P 8 -I{} sh -c "timeout 30 qrexec-client-vm dom0 qubes.GetDate >/dev/null 2>&1 </dev/null; echo \$?" | sort | uniq -c' </dev/null; echo "B3 qvm-run rc=$? secs=$(( $(date +%s) - s ))"
+echo "POST dom0_utc=$(date -u +%FT%T.%3NZ) running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+### output:
+PRE dom0_utc=2026-12-09T16:35:14.871Z running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+agent pid=13122 exe_sha256=251ba3fa7c4e3f19
+== C1 single dom0->qube call as user:
+ok
+C1 rc=0
+== C2 single dom0->qube call as root:
+ok-root
+C2 rc=0
+== C3 single qube->dom0 qubes.GetDate (policy: allow target=dom0):
+Request refused
+C3 exit=126
+C3 qvm-run rc=0
+== C4 single qube->dom0 call of a service without policy (refused):
+Request refused
+C4 exit=126
+C4 qvm-run rc=0
+== C5 incomplete trigger request, expected closed after TRIGGER_CLIENT_TIMEOUT 5 s:
+C5 incomplete trigger request closed by agent after 5.008 s (recv=b'')
+C5 qvm-run rc=0
+== B1 dom0->qube 100 calls, xargs -P 8, exit-code histogram:
+    100 0
+B1 secs=32
+== B2 dom0->qube 100 calls, xargs -P 20 (request step 7), exit-code histogram:
+    100 0
+B2 secs=35
+== B3 qube->dom0 200 qubes.GetDate calls, xargs -P 8, exit-code histogram:
+    200 126
+B3 qvm-run rc=0 secs=4
+POST dom0_utc=2026-12-09T16:36:35.357Z running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+
+### rc=0 host_utc_end=2026-12-09T16:36:35.503Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

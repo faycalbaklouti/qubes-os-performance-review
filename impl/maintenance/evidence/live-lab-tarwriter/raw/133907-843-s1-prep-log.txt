@@ -1,0 +1,42 @@
+### host_utc_start=2026-12-09T13:39:07.844Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; cat /home/user/tw-live/logs/s1-prep.log /home/user/tw-live/logs/s1-prep.rc
+### output:
++ command -v patch
++ : begin s1
++ date -u +%FT%T.%3NZ
+2026-12-09T13:39:03.251Z
++ cd /home/user/tw-live
++ sha256sum tarwriter-fastzero.diff
+9eaea1791c8943d53f503707b8c8d7a2f0820030c8519b022152f593e165f583  tarwriter-fastzero.diff
++ rpm -q qubes-core-dom0 qubes-core-admin-client
+qubes-core-dom0-4.3.53-1.fc41.noarch
+qubes-core-admin-client-4.3.36-1.fc41.noarch
+++ python3 -c 'import qubes.tarwriter as t; print(t.__file__)'
++ T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ echo /usr/lib/python3.13/site-packages/qubes/tarwriter.py
+/usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ sha256sum /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ tee installed.sha
+d47c52aad5dfdbaab8af66a34d95689f7d9f3d94248464e79e6313b05e59fd62  /usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ cp /usr/lib/python3.13/site-packages/qubes/tarwriter.py tarwriter.py.stock
++ cp /usr/lib/python3.13/site-packages/qubes/tarwriter.py tarwriter.py
++ patch tarwriter.py
++ busybox patch tarwriter.py
+patching file tarwriter.py
++ echo 'patch rc=0'
+patch rc=0
++ grep -c zero_buf tarwriter.py.stock tarwriter.py
+tarwriter.py.stock:0
+tarwriter.py:2
++ : extra, not in the request: keep T for the later steps and hash the two work copies
++ echo T=/usr/lib/python3.13/site-packages/qubes/tarwriter.py
++ sha256sum tarwriter.py.stock tarwriter.py
+d47c52aad5dfdbaab8af66a34d95689f7d9f3d94248464e79e6313b05e59fd62  tarwriter.py.stock
+158a1f9e32ef7081a2a194ed4d0b47f2358a03e5cb6b6d79d618dc8caa4d0f43  tarwriter.py
++ : end s1
++ date -u +%FT%T.%3NZ
+2026-12-09T13:39:03.471Z
+rc=0 end=2026-12-09T13:39:03.476Z
+
+### rc=0 host_utc_end=2026-12-09T13:39:10.189Z

@@ -1,0 +1,63 @@
+### host_utc_start=2026-12-09T13:31:50.405Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; command -v git busybox patch gpatch || true
+echo "== user sudo"; setpriv --reuid=user --regid=user --init-groups env HOME=/home/user id; setpriv --reuid=user --regid=user --init-groups env HOME=/home/user sudo -n true </dev/null; echo "user-sudo-n rc=$?"
+echo "== prefs"; qubes-prefs default_pool; qubes-prefs default_template; qubes-prefs default_dispvm
+echo "== pools"; qvm-pool list 2>&1 | cat
+DP=$(qubes-prefs default_pool); qvm-pool info "$DP" 2>&1 | cat
+echo "== disk"; df -h /home /var/tmp /tmp /var/lib/qubes | cat; free -m | cat
+echo "== backup profile dir"; ls -la /etc/qubes/backup/ | cat
+echo "== var tmp"; ls -A /var/tmp | cat
+echo "== existing"; ls -d /home/user/tw-live 2>&1; qvm-ls --raw-list | grep -c -e perf2b2 -e tw-live; sudo lvs --noheadings -o lv_name 2>/dev/null | grep -c -e perf2b2 -e tw-live
+### output:
+/usr/sbin/busybox
+== user sudo
+uid=1000(user) gid=1000(user) groups=1000(user),10(wheel),999(qubes)
+user-sudo-n rc=0
+== prefs
+vm-pool
+fedora-44-xfce
+== pools
+NAME          DRIVER
+varlibqubes   file
+linux-kernel  linux-kernel
+vm-pool       lvm_thin
+name                vm-pool
+driver              lvm_thin
+ephemeral_volatile  False
+revisions_to_keep   2
+size                91591016448
+thin_pool           vm-pool
+usage               22778685790
+volume_group        qubes_dom0
+== disk
+Filesystem                   Size  Used Avail Use% Mounted on
+/dev/mapper/qubes_dom0-root   20G  7.3G   12G  40% /
+/dev/mapper/qubes_dom0-root   20G  7.3G   12G  40% /
+tmpfs                        2.0G  4.0K  2.0G   1% /tmp
+/dev/mapper/qubes_dom0-root   20G  7.3G   12G  40% /
+               total        used        free      shared  buff/cache   available
+Mem:            3877         640        2080          17        1230        3237
+Swap:           7916           0        7916
+== backup profile dir
+total 8
+drwxrwx--- 2 root qubes 4096 Dec  8 01:08 .
+drwxr-xr-x 7 root root  4096 Dec  3 00:41 ..
+== var tmp
+connect_udp-tests
+openssh-server-9.9p1-4.fc41.x86_64.rpm
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-dbus-broker.service-xGrk1x
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-polkit.service-jbRpkn
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-rtkit-daemon.service-A8YZTi
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-systemd-logind.service-EwpMpc
+systemd-private-14c2d83d3b6843bcbb6091d6f890a4f9-upower.service-Z1HOMV
+udp703-r24
+udp703-r26
+udp703-r27
+udp703-small
+== existing
+ls: cannot access '/home/user/tw-live': No such file or directory
+0
+0
+
+### rc=1 host_utc_end=2026-12-09T13:31:53.842Z

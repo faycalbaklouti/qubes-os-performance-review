@@ -1,0 +1,19 @@
+### host_utc_start=2026-12-09T14:35:19.664Z timeout=300 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac restore-1
+runuser -l user -c 'bash /tmp/perf2b2-ac/restore.sh > /tmp/perf2b2-ac/restore.log 2>&1'; echo "restore runuser rc=$?"; tr -d '\r' < /tmp/perf2b2-ac/restore.log
+### output:
+restore runuser rc=0
+== RESTORE start 2026-12-09T14:35:22Z as user
+qvm-check: perf2b2-ac-d13min: exists
+shutdown rc=0
+remove exit 0
+qvm-check: perf2b2-ac-d13min: non-existent!
+qvm-check rc=1
+rm rc=0
+ls: cannot access '/tmp/qvmt-ab': No such file or directory
+ls: cannot access '/tmp/qvmt-shim': No such file or directory
+ls: cannot access '/var/tmp/qvmt-dl': No such file or directory
+== RESTORE end 2026-12-09T14:35:27Z
+
+### rc=0 host_utc_end=2026-12-09T14:35:27.665Z

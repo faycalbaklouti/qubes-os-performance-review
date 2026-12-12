@@ -1,0 +1,22 @@
+### host_utc_start=2026-12-09T16:15:33.542Z timeout=150 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle net-mtu-test
+timeout 120 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'ip -o link show eth0 | cut -c1-120; ethtool -k eth0 2>/dev/null | grep -E "^(tcp-segmentation-offload|generic-segmentation-offload|tx-checksumming|scatter-gather):"; curl -sS -m 15 -o /dev/null -w "mtu1500 http=%{http_code} bytes=%{size_download} t=%{time_total}\n" https://github.com/QubesOS/qubes-core-qrexec 2>&1 | tail -1; ip link set eth0 mtu 1400 && curl -sS -m 15 -o /dev/null -w "mtu1400 http=%{http_code} bytes=%{size_download} t=%{time_total}\n" https://github.com/QubesOS/qubes-core-qrexec 2>&1 | tail -1; ip -o link show eth0 | cut -c1-80' </dev/null; echo "rc=$?"
+### output:
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group 1 qlen 1000\    link/ether 00:1
+tx-checksumming: on
+scatter-gather: on
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+mtu1500 http=000 bytes=0 t=15.004631
+mtu1400 http=000 bytes=0 t=15.004097
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1400 qdisc mq state UP mode DEFAU
+rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:16:06.699Z
+### host_pgrep_after:
+581636 flock -w 120 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py # perf2b2-agentidle build-poll timeout 40 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf
+590252 python3 /srv/qubes-lab/scripts/dom0-exec.py # perf2b2-agentidle build-poll timeout 40 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf2b2-agentidle 'tail -2 /root/build.log; i
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

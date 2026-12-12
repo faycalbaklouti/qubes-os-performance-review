@@ -1,0 +1,7 @@
+### host_utc_start=2026-12-09T13:39:00.884Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setsid -f setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user LOGNAME=user PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin LANG=C.UTF-8 bash -c 'cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s1-prep.start; bash -x ./s1-prep.sh > logs/s1-prep.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s1-prep.rc; }' </dev/null >/dev/null 2>&1; sleep 1; cat /home/user/tw-live/logs/s1-prep.start; pgrep -u user -af "s1-prep.sh" | head -3
+### output:
+start=2026-12-09T13:39:03.243Z
+
+### rc=0 host_utc_end=2026-12-09T13:39:04.275Z

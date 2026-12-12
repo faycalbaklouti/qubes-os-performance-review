@@ -1,0 +1,50 @@
+### host_utc_start=2026-12-09T17:17:00.929Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 baseline
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ
+D=/usr/lib/python3.13/site-packages/qubesappmenusext
+od -A d -t x1 -N 16 $D/__pycache__/__init__.cpython-313.pyc
+stat -c '%i %h %A %U:%G %s %Y %n' $D/__init__.py $D/__pycache__/*
+python3 -c 'import importlib.util,sys; print("magic", importlib.util.MAGIC_NUMBER.hex(), "optimize", sys.flags.optimize, "dont_write_bytecode", sys.dont_write_bytecode)'
+systemctl --no-pager show -p MainPID,ActiveEnterTimestamp qubesd
+echo "-- user menu dirs"; command ls -1 /home/user/.local/share/qubes-appmenus/ | tr '\n' ' '; echo
+echo "-- applications-merged perf2b2/disp"; command ls -1 /home/user/.config/menus/applications-merged/ | command grep --color=never -E 'perf2b2|disp[0-9]' || echo "(none)"
+echo "applications count $(command ls -1 /home/user/.local/share/applications/ | wc -l)"; command ls -1 /home/user/.local/share/applications/ | command grep --color=never -E "disp[0-9]|perf2b2" || echo "(no disp/perf2b2 entries)"
+echo "-- desktop-directories perf2b2/disp"; command ls -1 /home/user/.local/share/desktop-directories/ 2>&1 | command grep --color=never -E 'perf2b2|disp[0-9]' || echo "(none)"
+who
+qvm-ls --raw-data --fields NAME < /dev/null | command grep --color=never -E '^(perf2b2|disp[0-9])' || echo "perf2b2/disp qubes: none"
+qvm-ls --running --raw-data --fields NAME,STATE,CLASS < /dev/null
+### output:
+2026-12-09T17:17:03.263Z
+0000000 f3 0d 0d 0a 00 00 00 00 80 4c e8 68 ef 2a 00 00
+0000016
+1088907 1 -rw-r--r-- root:root 10991 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__init__.py
+1088940 2 -rw-r--r-- root:root 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.opt-1.pyc
+1088940 2 -rw-r--r-- root:root 17779 1760054400 /usr/lib/python3.13/site-packages/qubesappmenusext/__pycache__/__init__.cpython-313.pyc
+magic f30d0d0a optimize 0 dont_write_bytecode False
+MainPID=297825
+ActiveEnterTimestamp=Wed 2026-12-09 15:11:24 UTC
+-- user menu dirs
+anon-whonix debian-13-xfce default-dvm fedora-44-xfce personal qdb-test qrx-dst qrx-src sys-firewall sys-net sys-usb sys-whonix untrusted vault whonix-gateway-18 whonix-workstation-18 whonix-workstation-18-dvm work 
+-- applications-merged perf2b2/disp
+user-qubes-vm-directory_perf2b2_dagentidle.menu
+user-qubes-vm-directory_perf2b2_dqm_d1.menu
+user-qubes-vm-directory_perf2b2_dqm_d2.menu
+user-qubes-vm-directory_perf2b2_dqm_d3.menu
+user-qubes-vm-directory_perf2b2_dqm_d4.menu
+user-qubes-vm-directory_perf2b2_dqm_d5.menu
+user-qubes-vm-directory_perf2b2_dtw_dlive_dtest.menu
+applications count 108
+(no disp/perf2b2 entries)
+-- desktop-directories perf2b2/disp
+(none)
+root     hvc1         2026-12-09 12:46
+perf2b2/disp qubes: none
+dom0|Running|AdminVM
+sys-firewall|Running|DispVM
+sys-net|Running|AppVM
+sys-usb|Running|DispVM
+sys-whonix|Running|AppVM
+
+### rc=0 host_utc_end=2026-12-09T17:17:03.781Z

@@ -1,0 +1,47 @@
+### host_utc_start=2026-12-09T17:14:28.544Z timeout=420 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-appmenus-lab2 F2 freshness-security-testing
+export SYSTEMD_PAGER=cat PAGER=cat
+date -u +%FT%T.%3NZ
+echo "-- qubes-dom0-update --check-only --enablerepo=qubes-dom0-security-testing"; timeout 300 qubes-dom0-update --check-only --enablerepo=qubes-dom0-security-testing < /dev/null 2>&1 | tail -n 15; echo "check rc=${PIPESTATUS[0]}"
+echo "-- dom0 features after"; qvm-features dom0 < /dev/null
+echo "-- repo files enabled flags"; command grep --color=never -H -E '^\[|^enabled' /etc/yum.repos.d/qubes-dom0.repo | head -n 40
+qvm-ls --running --raw-data --fields NAME,STATE,CLASS < /dev/null
+date -u +%FT%T.%3NZ
+### output:
+2026-12-09T17:14:30.859Z
+-- qubes-dom0-update --check-only --enablerepo=qubes-dom0-security-testing
+Using sys-net as UpdateVM for Dom0
+Checking for dom0 updates...
+[0;31mUpdating and loading repositories:
+ Fedora 41 - x86_64 - Updates           100% |   5.1 KiB/s |   3.2 KiB |  00m01s
+ Qubes Host Repository (security-testin 100% |   5.4 KiB/s |   3.4 KiB |  00m01s
+ Qubes Host Repository (updates)        100% |   5.1 KiB/s |   3.2 KiB |  00m01s
+ Fedora 41 - x86_64                     100% |  10.9 KiB/s |   3.3 KiB |  00m00s
+Repositories loaded.
+No new updates available
+[0mNo dom0 updates available
+check rc=0
+-- dom0 features after
+preload-dispvm-threshold  1500
+preload-dispvm-max        1
+updates-available         
+last-update               2026-12-09 12:36:11
+last-updates-check        2026-12-09 03:25:14
+-- repo files enabled flags
+/etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-current]
+/etc/yum.repos.d/qubes-dom0.repo:enabled = 1
+/etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-current-testing]
+/etc/yum.repos.d/qubes-dom0.repo:enabled = 0
+/etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-security-testing]
+/etc/yum.repos.d/qubes-dom0.repo:enabled = 0
+/etc/yum.repos.d/qubes-dom0.repo:[qubes-dom0-unstable]
+/etc/yum.repos.d/qubes-dom0.repo:enabled = 0
+dom0|Running|AdminVM
+sys-firewall|Running|DispVM
+sys-net|Running|AppVM
+sys-usb|Running|DispVM
+sys-whonix|Running|AppVM
+2026-12-09T17:15:55.513Z
+
+### rc=0 host_utc_end=2026-12-09T17:15:55.553Z

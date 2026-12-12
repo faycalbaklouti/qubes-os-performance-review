@@ -1,0 +1,33 @@
+### host_utc_start=2026-12-09T16:12:50.000Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle write-trig
+timeout 60 qvm-run --pass-io --no-color-output --no-color-stderr -u user perf2b2-agentidle 'cat > /home/user/trig.py' <<'TEOF'
+import socket, sys, time
+lim = float(sys.argv[1]) if len(sys.argv) > 1 else 30.0
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect("/var/run/qubes/qrexec-agent")
+t = time.monotonic()
+s.settimeout(lim)
+try:
+    d = s.recv(1)
+    print("C5 incomplete trigger request closed by agent after %.3f s (recv=%r)" % (time.monotonic() - t, d))
+except socket.timeout:
+    print("C5 incomplete trigger request NOT closed within %.0f s" % lim)
+except ConnectionResetError:
+    print("C5 incomplete trigger request reset by agent after %.3f s" % (time.monotonic() - t))
+TEOF
+echo "write-rc=$?"
+timeout 60 qvm-run --pass-io --no-color-output --no-color-stderr -u user perf2b2-agentidle 'sha256sum /home/user/trig.py; python3 -m py_compile /home/user/trig.py && echo PYC_OK; ls -l /var/run/qubes/qrexec-agent' </dev/null
+### output:
+write-rc=0
+58e8e68aa1bdf99c554b2c33c103e2e7c0c6c463d34487b87e0a450790dc77cf  /home/user/trig.py
+PYC_OK
+srwxrwxrwx. 1 root root 0 Dec  9 16:06 /var/run/qubes/qrexec-agent
+
+### rc=0 host_utc_end=2026-12-09T16:12:54.373Z
+### host_pgrep_after:
+521556 flock -w 120 /srv/qubes-lab/vm/hvc1.lock python3 /srv/qubes-lab/scripts/dom0-exec.py # perf2b2-agentidle build-poll timeout 40 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf
+522506 python3 /srv/qubes-lab/scripts/dom0-exec.py # perf2b2-agentidle build-poll timeout 40 qvm-run --pass-io --no-color-output --no-color-stderr -u root perf2b2-agentidle 'tail -2 /root/build.log; i
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

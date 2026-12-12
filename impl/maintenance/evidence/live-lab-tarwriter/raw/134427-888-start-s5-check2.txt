@@ -1,0 +1,9 @@
+### host_utc_start=2026-12-09T13:44:27.889Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; setsid -f setpriv --reuid=user --regid=user --init-groups env -i HOME=/home/user USER=user LOGNAME=user PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin LANG=C.UTF-8 bash -c 'cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s5-check2.start; bash -x ./s5-check2.sh > logs/s5-check2.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s5-check2.rc; }' </dev/null >/dev/null 2>&1; sleep 1; cat /home/user/tw-live/logs/s5-check2.start; pgrep -u user -af "s5-check2.sh" | head -3
+### output:
+start=2026-12-09T13:44:30.259Z
+78218 bash -c cd /home/user/tw-live && { echo "start=$(date -u +%FT%T.%3NZ)" > logs/s5-check2.start; bash -x ./s5-check2.sh > logs/s5-check2.log 2>&1; echo "rc=$? end=$(date -u +%FT%T.%3NZ)" > logs/s5-check2.rc; }
+78221 bash -x ./s5-check2.sh
+
+### rc=0 host_utc_end=2026-12-09T13:44:31.283Z

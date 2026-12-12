@@ -1,0 +1,7 @@
+### host_utc_start=2026-12-09T13:43:25.754Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; printf '%s' 'IyBzNHggKGNvbnRyb2wsIE5PVCByZXF1ZXN0ZWQpOiB2ZXJpZnktb25seSByZXN0b3JlIG9mIHRoZSBzdG9jay1jb250cm9sIGJhY2t1cCBvbiB0aGUgZmlsZSBxdm0tYmFja3VwIGNyZWF0ZWQuCiMgSW4gczQgdGhlIHJlcXVlc3QncyBnbG9iIHF1YmVzLWJhY2t1cC0qIG1hdGNoZWQgbm8gZmlsZTogdGhpcyBxdm0tYmFja3VwIG5hbWVzIHRoZSBmaWxlIHF1YmVzLTxkYXRlPlQ8dGltZT4uCjogYmVnaW4gczR4OyBkYXRlIC11ICslRlQlVC4lM05aCmNkIH4vdHctbGl2ZSAmJiAuIC4vc3RhdGUuZW52CmxzIC1sYSB+L3R3LWxpdmUvYmFja3VwLXN0b2NrLwpxdm0tYmFja3VwLXJlc3RvcmUgLS12ZXJpZnktb25seSAtcCB+L3R3LWxpdmUvcGFzcyB+L3R3LWxpdmUvYmFja3VwLXN0b2NrL3F1YmVzLSo7IGVjaG8gInZlcmlmeSByYz0kPyIKc2hhMjU2c3VtIC1jIGluc3RhbGxlZC5zaGEKOiBlbmQgczR4OyBkYXRlIC11ICslRlQlVC4lM05aCg==' | base64 -d > /home/user/tw-live/s4x-control-verify.sh && chown user:user /home/user/tw-live/s4x-control-verify.sh && sha256sum /home/user/tw-live/s4x-control-verify.sh
+### output:
+daa31885d81423885a872f65f8f5e763a09fe877546271a95f86ba8354fe9fe9  /home/user/tw-live/s4x-control-verify.sh
+
+### rc=0 host_utc_end=2026-12-09T13:43:28.111Z

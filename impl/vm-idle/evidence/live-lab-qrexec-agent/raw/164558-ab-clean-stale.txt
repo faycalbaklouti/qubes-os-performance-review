@@ -1,0 +1,26 @@
+### host_utc_start=2026-12-09T16:45:58.195Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle ab-clean-stale
+Q=perf2b2-agentidle
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'echo "qrexec-client-vm processes: $(pgrep -c qrexec-client-v)"; echo "agent children: $(pgrep -c -P $(systemctl show -p MainPID --value qubes-qrexec-agent))"' </dev/null
+D=$(xl domid $Q)
+echo "entries before: $(xenstore-list /local/domain/$D/data/vchan/0 | sort -n | tr '\n' ' ')"
+for port in $(xenstore-list /local/domain/$D/data/vchan/0 | command grep -vx 6000); do xenstore-rm /local/domain/$D/data/vchan/0/$port && echo "removed stale entry of port $port"; done
+echo "entries after: $(xenstore-list /local/domain/$D/data/vchan/0 | sort -n | tr '\n' ' ')"
+### output:
+qrexec-client-vm processes: 0
+agent children: 1
+entries before: 513 514 515 522 523 529 6000 
+removed stale entry of port 514
+removed stale entry of port 513
+removed stale entry of port 522
+removed stale entry of port 515
+removed stale entry of port 529
+removed stale entry of port 523
+entries after: 6000 
+
+### rc=0 host_utc_end=2026-12-09T16:46:01.225Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

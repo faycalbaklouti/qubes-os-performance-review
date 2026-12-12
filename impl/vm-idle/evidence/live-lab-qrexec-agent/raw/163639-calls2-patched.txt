@@ -1,0 +1,29 @@
+### host_utc_start=2026-12-09T16:36:39.123Z timeout=1200 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle calls2-patched
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+echo "PRE dom0_utc=$(date -u +%FT%T.%3NZ) running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "agent pid=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16)"' </dev/null
+echo "== C6 single qube->dom0 qubes.GetDate to @default (rule: @anyvm @anyvm allow target=dom0):"; timeout 90 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'timeout 30 qrexec-client-vm @default qubes.GetDate </dev/null; echo "C6 exit=$?"' </dev/null; echo "C6 qvm-run rc=$?"
+echo "== B4 qube->dom0 200 qubes.GetDate calls to @default, xargs -P 8, exit-code histogram:"; s=$(date +%s); timeout 900 qvm-run --no-color-output --no-color-stderr --pass-io $Q 'seq 200 | xargs -P 8 -I{} sh -c "timeout 30 qrexec-client-vm @default qubes.GetDate >/dev/null 2>&1 </dev/null; echo \$?" | sort | uniq -c' </dev/null; echo "B4 qvm-run rc=$? secs=$(( $(date +%s) - s ))"
+echo "POST dom0_utc=$(date -u +%FT%T.%3NZ) running: $(qvm-ls --running --raw-list | tr '\n' ' ')"
+echo "allowed GetDate calls from the qube in the policy journal (last 10 min): $(journalctl --no-pager -u qubes-qrexec-policy-daemon --since -10min | command grep -c 'qubes.GetDate: perf2b2-agentidle -> @default: allowed to dom0')"
+### output:
+PRE dom0_utc=2026-12-09T16:36:41.475Z running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+agent pid=13122 exe_sha256=251ba3fa7c4e3f19
+== C6 single qube->dom0 qubes.GetDate to @default (rule: @anyvm @anyvm allow target=dom0):
+C6 exit=124
+C6 qvm-run rc=0
+== B4 qube->dom0 200 qubes.GetDate calls to @default, xargs -P 8, exit-code histogram:
+    192 0
+      8 124
+B4 qvm-run rc=0 secs=92
+POST dom0_utc=2026-12-09T16:38:44.108Z running: dom0 perf2b2-agentidle sys-firewall sys-net sys-usb sys-whonix 
+allowed GetDate calls from the qube in the policy journal (last 10 min): 0
+
+### rc=0 host_utc_end=2026-12-09T16:38:44.365Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

@@ -1,0 +1,63 @@
+### host_utc_start=2026-12-09T13:32:12.077Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-coreadmin-lab; busybox --list | grep -x -e patch -e sha256sum; busybox 2>&1 | head -1
+Q=/usr/lib/python3.13/site-packages/qubesadmin
+echo "== qvm_backup profile handling"; grep -n -e "profile_path" -e "unlink" -e "os.remove" -e "input(" $Q/tools/qvm_backup.py | head -20
+echo "== qvm_backup_restore prompts/verify"; grep -n -e "verify_only" -e "input(" -e "skip_broken\|ignore_missing" -e "def main" $Q/tools/qvm_backup_restore.py | head -30
+echo "== restore.py verify/exists"; grep -n -e "verify_only" -e "ALREADY_EXISTS" -e "already exists" $Q/backup/restore.py | head -40
+### output:
+[01;31m[Kpatch[m[K
+[01;31m[Ksha256sum[m[K
+BusyBox v1.36.1 (2024-07-17 00:00:00 UTC) multi-call binary.
+== qvm_backup profile handling
+129:    profile_path = None
+145:            profile_path = os.path.join(
+147:            with open(profile_path, 'w', encoding='utf-8') as f_profile:
+187:        if input("Do you want to proceed? [y/N] ").upper() != "Y":
+189:                os.unlink(profile_path)
+207:        with open(profile_path, 'w', encoding='utf-8') as f_profile:
+236:            os.unlink(profile_path)
+== qvm_backup_restore prompts/verify
+40:    dest="verify_only", default=False,
+44:parser.add_argument("--skip-broken", action="store_true", dest="skip_broken",
+50:    dest="ignore_missing", default=False,
+154:    if args.verify_only:
+164:        if not (args.skip_broken or args.ignore_missing):
+168:        if args.skip_broken:
+171:        elif args.ignore_missing:
+182:        if not (args.skip_broken or args.ignore_missing):
+186:        if args.skip_broken:
+189:        elif args.ignore_missing:
+197:        and not args.verify_only:
+226:def main(args=None, app=None):
+279:    backup.options.use_default_template = args.ignore_missing
+280:    backup.options.use_default_netvm = args.ignore_missing
+286:    backup.options.verify_only = args.verify_only
+309:        if input("Do you want to proceed? [y/N] ").upper() != "Y":
+== restore.py verify/exists
+367:                 compression_filter: str | None=None, verify_only: bool=False,
+391:        :param bool verify_only: only verify data integrity, do not extract
+415:        self.verify_only = verify_only
+672:                            '-%s' % ("t" if self.verify_only else "x"),
+683:                        '-%svvO' % ("t" if self.verify_only else "x"),
+877:        self.verify_only = False
+902:        #: VM with such name already exists on the host
+903:        ALREADY_EXISTS = object()
+1375:            'verify_only': self.options.verify_only,
+1560:                if not self.options.verify_only:
+1649:            if not self.options.verify_only and \
+1658:                        vm_info.problems.add(self.VMToRestore.ALREADY_EXISTS)
+1660:                    vm_info.problems.add(self.VMToRestore.ALREADY_EXISTS)
+1851:            elif BackupRestore.VMToRestore.ALREADY_EXISTS in vm_info.problems:
+1853:                    " <-- A VM with the same name already exists on the host!"
+1991:                    if self.options.verify_only:
+1999:                    if self.options.verify_only:
+2020:            if self.options.verify_only:
+2032:        if not self.options.verify_only:
+2065:            if self.options.verify_only:
+2081:            if self.options.verify_only or vm.name == 'dom0':
+2110:            if not self.options.verify_only:
+2118:        if self.options.verify_only:
+2183:                        if not self.options.verify_only:
+
+### rc=0 host_utc_end=2026-12-09T13:32:14.459Z

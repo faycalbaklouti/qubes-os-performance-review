@@ -1,0 +1,14 @@
+### host_utc_start=2026-12-09T14:32:30.399Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac w1r-launch
+D=/tmp/perf2b2-ac; S=w1r; command rm -f $D/$S.done $D/$S.log
+setsid -f runuser -l user -c "bash $D/$S.sh > $D/$S.log 2>&1; echo STEPRC=\$? > $D/$S.done" < /dev/null > /dev/null 2>&1
+sleep 1; pgrep -af "$S.sh" | head -3; date -u +%FT%T.%3NZ; echo LAUNCHED $S
+### output:
+176278 runuser -l user -c bash /tmp/perf2b2-ac/w1r.sh > /tmp/perf2b2-ac/w1r.log 2>&1; echo STEPRC=$? > /tmp/perf2b2-ac/w1r.done
+176280 -bash -c bash /tmp/perf2b2-ac/w1r.sh > /tmp/perf2b2-ac/w1r.log 2>&1; echo STEPRC=$? > /tmp/perf2b2-ac/w1r.done
+176316 bash /tmp/perf2b2-ac/w1r.sh
+2026-12-09T14:32:33.797Z
+LAUNCHED w1r
+
+### rc=0 host_utc_end=2026-12-09T14:32:33.792Z

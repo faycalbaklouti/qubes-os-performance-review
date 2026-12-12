@@ -1,0 +1,9 @@
+### host_utc_start=2026-12-09T14:36:17.705Z timeout=60 transport=dom0-exec-locked.sh(hvc1)
+### cmd:
+: perf2b2-ac stage-menu
+command cp -f /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dac_dd13min.menu /tmp/perf2b2-ac/qube-logs/ && sha256sum /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dac_dd13min.menu /tmp/perf2b2-ac/qube-logs/*.menu
+### output:
+5212538c281216eece0a8adbd2cf50718de301ad5953fb6c28c0459fba88669f  /home/user/.config/menus/applications-merged/user-qubes-vm-directory_perf2b2_dac_dd13min.menu
+5212538c281216eece0a8adbd2cf50718de301ad5953fb6c28c0459fba88669f  /tmp/perf2b2-ac/qube-logs/user-qubes-vm-directory_perf2b2_dac_dd13min.menu
+
+### rc=0 host_utc_end=2026-12-09T14:36:20.047Z

@@ -1,0 +1,53 @@
+### host_utc_start=2026-12-09T16:22:59.953Z timeout=120 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle xfer2-065
+timeout 60 qvm-run --pass-io --no-color-output --no-color-stderr -u user perf2b2-agentidle 'cat >> /home/user/bundle.b64' <<'B64EOF'
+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
+B64EOF
+echo "chunk-rc=$?"
+### output:
+chunk-rc=0
+
+### rc=0 host_utc_end=2026-12-09T16:23:02.927Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

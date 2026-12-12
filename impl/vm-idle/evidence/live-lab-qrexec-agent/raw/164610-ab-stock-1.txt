@@ -1,0 +1,31 @@
+### host_utc_start=2026-12-09T16:46:10.343Z timeout=1200 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle ab-stock-1
+export SYSTEMD_PAGER= SYSTEMD_COLORS=0 PAGER=cat
+Q=perf2b2-agentidle
+D=$(xl domid $Q)
+stale(){ xenstore-list /local/domain/$D/data/vchan/0 2>/dev/null | command grep -vx 6000 | sort -n | tr '\n' ' '; }
+echo "data-port entries before: [$(stale)]"
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'p=$(systemctl show -p MainPID --value qubes-qrexec-agent); echo "agent pid=$p exe_sha256=$(sha256sum /proc/$p/exe | cut -c1-16)"' </dev/null
+s=$(date +%s); t=$(date -u +%H:%M:%S)
+timeout 900 qvm-run --no-color-output --no-color-stderr -u root --pass-io $Q 'echo "parallel 100 calls -P 8 to @default:"; seq 100 | xargs -P 8 -I{} sh -c "timeout 30 qrexec-client-vm @default qubes.GetDate >/dev/null 2>&1 </dev/null; echo \$?" | sort | uniq -c; echo "sequential 20 calls to @default:"; for i in $(seq 20); do timeout 30 qrexec-client-vm @default qubes.GetDate >/dev/null 2>&1 </dev/null; echo $?; done | sort | uniq -c' </dev/null; echo "ab qvm-run rc=$? secs=$(( $(date +%s) - s ))"
+echo "data-port entries after: [$(stale)]"
+echo "dom0 'vchan connection error' lines for the qube since $t: $(awk -v t=$t '$2 >= t' /var/log/qubes/qrexec.$Q.log | command grep -c 'vchan connection error')"
+echo "dom0 'vchan connection timeout' lines for the qube since $t: $(awk -v t=$t '$2 >= t' /var/log/qubes/qrexec.$Q.log | command grep -c 'vchan connection timeout')"
+### output:
+data-port entries before: []
+agent pid=21672 exe_sha256=f99fd87a97fe0806
+parallel 100 calls -P 8 to @default:
+    100 0
+sequential 20 calls to @default:
+     20 0
+ab qvm-run rc=0 secs=46
+data-port entries after: []
+dom0 'vchan connection error' lines for the qube since 16:46:13: 0
+dom0 'vchan connection timeout' lines for the qube since 16:46:13: 0
+
+### rc=0 host_utc_end=2026-12-09T16:46:59.809Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub

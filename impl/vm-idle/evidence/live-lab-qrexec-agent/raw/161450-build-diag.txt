@@ -1,0 +1,33 @@
+### host_utc_start=2026-12-09T16:14:50.449Z timeout=90 transport=dom0-exec-locked.sh(hvc1)
+### host_pgrep_before (dom0-exec|qemu-system-x86_64 -name qubes):
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
+### cmd:
+# perf2b2-agentidle build-diag
+timeout 60 qvm-run --no-color-output --no-color-stderr -u root --pass-io perf2b2-agentidle 'date -u +%T; for p in $(pgrep -x dnf); do echo "pid=$p etimes=$(ps -o etimes= -p $p) wchan=$(cat /proc/$p/wchan) state=$(awk "/^State/{print \$2}" /proc/$p/status) args=$(tr "\0" " " < /proc/$p/cmdline | cut -c1-60)"; done; echo ---; ss -tnp 2>/dev/null | head -12; echo ---; find /var/cache/libdnf5 -name "*.rpm" -newer /root/build.sh 2>/dev/null | head; du -sh /var/cache/libdnf5 2>/dev/null; ls -la /var/cache/libdnf5/*/packages 2>/dev/null | tail -5; echo ---; tail -c 400 /root/build.log | tr "\r" "\n" | tail -3; journalctl --no-pager -o short-iso -n 8 _COMM=dnf 2>/dev/null | cut -c1-200' </dev/null
+### output:
+16:14:53
+pid=988 etimes=    314 wchan=poll_schedule_timeout.constprop.0 state=S args=dnf -y install gcc make git pam-devel qubes-libvchan-xen-dev
+pid=1089 etimes=    219 wchan=fcntl_setlk state=S args=dnf -yq check-update 
+---
+State      Recv-Q Send-Q Local Address:Port    Peer Address:PortProcess                       
+FIN-WAIT-1 0      1590     10.137.0.18:34092   38.145.32.48:443                               
+FIN-WAIT-1 0      1590     10.137.0.18:38628   38.145.32.48:443                               
+ESTAB      0      1589     10.137.0.18:34472   35.90.167.38:443  users:(("dnf",pid=988,fd=17))
+FIN-WAIT-1 0      1590     10.137.0.18:58016 54.205.131.252:443                               
+FIN-WAIT-1 0      1590     10.137.0.18:33822 54.205.131.252:443                               
+---
+88M	/var/cache/libdnf5
+
+/var/cache/libdnf5/updates-3cc07c89a20302f2/packages:
+total 32
+drwxr-xr-x. 2 root root 28672 Dec  9 12:43 .
+drwxr-xr-x. 5 root root  4096 Dec  9 12:39 ..
+---
+
+Total size of inbound packages is 9 MiB. Need to download 9 MiB.
+After this operation, 47 MiB extra will be used (install 47 MiB, remove 0 B).
+-- No entries --
+
+### rc=0 host_utc_end=2026-12-09T16:14:54.034Z
+### host_pgrep_after:
+4125789 qemu-system-x86_64 -name qubes-4.3.2-live -machine q35,kernel-irqchip=split,accel=kvm -cpu host,+vmx,+invtsc -smp 10 -m 16384 -device virtio-scsi-pci,id=scsi0 -drive file=/srv/qubes-lab/vm/qub
