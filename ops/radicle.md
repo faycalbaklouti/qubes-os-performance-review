@@ -27,6 +27,6 @@ the HTTP APIs of seven of these seeds reported the same head commit.
 
 Updates: `sync-perf-review.sh` on the lab host, next to the audit mirror's `sync-tracker.sh`, fetches GitHub `main`
 into a dedicated clone whose push URL for GitHub is disabled, refuses anything that is not a fast-forward, pushes it to
-Radicle and announces it. It takes the Radicle key's passphrase on stdin and is run
-after each push to this repository and every 2 hours. The node itself, its key backup and how to restart it are described in the
+Radicle and announces it. It takes the Radicle key's passphrase on stdin. The security audit's 2-hourly
+ops-sync job runs it right after it updates the audit's own mirror, so a commit here reaches Radicle within about 2 hours. The node itself, its key backup and how to restart it are described in the
 security audit's [ops/radicle.md](https://github.com/faycalbaklouti/qubes-os-security-lab/blob/main/ops/radicle.md).
